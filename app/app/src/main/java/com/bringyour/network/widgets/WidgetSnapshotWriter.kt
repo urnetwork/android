@@ -7,6 +7,7 @@ import android.os.SystemClock
 import android.util.Log
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.TransportDelayUi
+import com.bringyour.network.ui.components.ComputeBarUi
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.ConnectedProviderLocationList
 import com.bringyour.sdk.ContractDetailsViewController
@@ -17,6 +18,9 @@ import com.bringyour.sdk.ProviderLocationsViewController
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
 import com.bringyour.sdk.SubscriptionBalanceCallback
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * Which widgets exist and how to re-render them. Implemented by the Glance
@@ -136,6 +140,16 @@ class WidgetSnapshotWriter(
         }
     }
 
+    private val balancePlacedState = MutableStateFlow(false)
+
+    /** Whether a widget with the balance bars is placed or previewed: the compute balance is read for it while the app is away. */
+    val balancePlaced: StateFlow<Boolean> = balancePlacedState.asStateFlow()
+
+    private fun lookForBalanceWidgets() {
+        balancePlacedState.value =
+            previewVisible || refresh.hasWidgets(WidgetKinds.DASHBOARD) || refresh.hasWidgets(WidgetKinds.OVERVIEW)
+    }
+
     /** Follows the device for the life of the process. Call once. */
     fun start() {
         deviceManager.addDeviceChangeListener { device ->
@@ -147,6 +161,7 @@ class WidgetSnapshotWriter(
     fun widgetsChanged() {
         handler.post {
             ensureControllers()
+            lookForBalanceWidgets()
             write()
             refresh.reloadAll()
             // a dashboard just placed shows the unpaid data line without
@@ -164,6 +179,21 @@ class WidgetSnapshotWriter(
     fun publishBalance(snapshot: WidgetBalanceSnapshot) {
         handler.post {
             if (WidgetSnapshotStore.save(context, snapshot)) refresh.reloadDashboard()
+        }
+    }
+
+    /**
+     * The compute balance bar was read (ComputeBarHost), or there is none any
+     * more: null. A read that failed keeps what the widgets show, as a failed
+     * balance read does.
+     */
+    internal fun publishCompute(bar: ComputeBarUi?) {
+        handler.post {
+            // what comes after the sign-out is of the account that left
+            if (bar != null && (device == null || bar.shown && !bar.hasAmounts)) return@post
+            val next = widgetCompute(bar)
+            if (next == WidgetSnapshotStore.loadCompute(context)) return@post
+            if (WidgetSnapshotStore.saveCompute(context, next)) refresh.reloadDashboard()
         }
     }
 
@@ -204,10 +234,10 @@ class WidgetSnapshotWriter(
             return
         }
         this.device = device
-        connectEnabled = device.connectEnabled
-        providing = device.provideEnabled
-        provideMode = device.provideControlMode ?: ""
-        location = locationSnapshot(device.connectLocation)
+        // the counters are asked for before their listeners are added: a
+        // change missed in between is in the next report, which counts on
+        // from here, and a report older than the answer would read as a
+        // counter that started over
         device.packetStats?.let { accumulator.recordClient(it.remoteEgressByteCount, it.remoteIngressByteCount) }
         device.providerPacketStats?.let {
             accumulator.recordProvider(
@@ -253,6 +283,13 @@ class WidgetSnapshotWriter(
                 routineReload.request(urgent = true)
             }
         }
+        // asked only now, with the listeners in place: a change that comes
+        // while the device answers is posted to this thread, so it is applied
+        // after the answer and the newest state stays
+        connectEnabled = device.connectEnabled
+        providing = device.provideEnabled
+        provideMode = device.provideControlMode ?: ""
+        location = locationSnapshot(device.connectLocation)
         // the dashboard says connected only once the window holds its
         // providers and the tunnel is up: follow both, re-rendering it when
         // what it says changes
@@ -303,6 +340,7 @@ class WidgetSnapshotWriter(
         }
 
         ensureControllers()
+        lookForBalanceWidgets()
         refreshProviders()
         write()
         refresh.reloadAll()
@@ -347,6 +385,7 @@ class WidgetSnapshotWriter(
         handler.post {
             if (previewVisible == visible) return@post
             previewVisible = visible
+            lookForBalanceWidgets()
             if (device == null) return@post
             ensureControllers()
             write()
@@ -657,3 +696,20 @@ class WidgetReloadThrottle(
  */
 internal fun widgetWaitMillis(lastAtMillis: Long?, nowMillis: Long, intervalMillis: Long): Long =
     if (lastAtMillis == null) 0L else (lastAtMillis + intervalMillis - nowMillis).coerceIn(0L, intervalMillis)
+
+/** What a widget draws of the app's compute balance [bar]. */
+internal fun widgetCompute(bar: ComputeBarUi?): WidgetComputeSnapshot? = bar?.takeIf { it.shown }?.let {
+    WidgetComputeSnapshot(
+        usedPoints = it.usedPoints,
+        setAsidePoints = it.setAsidePoints,
+        availablePoints = it.availablePoints,
+        usedNanoUsd = it.usedNanoUsd,
+        setAsideNanoUsd = it.setAsideNanoUsd,
+        availableNanoUsd = it.availableNanoUsd,
+        storageShown = it.storageShown,
+        storageUsedByteCount = it.storageUsedByteCount,
+        storageIncludedByteCount = it.storageIncludedByteCount,
+        storageUsedPoints = it.storageUsedPoints,
+        storageLeftPoints = it.storageLeftPoints,
+    )
+}

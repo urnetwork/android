@@ -63,8 +63,8 @@ class AndroidMemoryStartupTest {
         assertEquals(expectedLimitBytes, MainApplication.SDK_EFFECTIVE_PROCESS_MEMORY_LIMIT_MIB * 1024 * 1024)
         // only v4 and v5 run the iOS memory policy (28/32 plus the policy)
         assertEquals(profile in setOf("ios-memory-audit-v4", "ios-memory-audit-v5"), MainApplication.IOS_MEMORY_POLICY)
-        // only v5 starts goroutines at the minimum stack
-        assertEquals(profile == "ios-memory-audit-v5", MainApplication.MINIMUM_STACK_START)
+        // every profile starts goroutines at the minimum stack, v5 exactly as v4
+        assertTrue(MainApplication.MINIMUM_STACK_START)
 
         instrumentation.sendStatus(0, Bundle().apply {
             putString("memoryProfile", profile)

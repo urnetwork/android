@@ -33,9 +33,16 @@ internal fun isSessionLimitReached(code: String?): Boolean = code == Sdk.Session
 internal fun isSessionLimitReached(completion: LoginClientCompletion): Boolean =
     (completion as? LoginClientCompletion.Failed)?.failure == LoginStartupFailure.AUTH_CLIENT_SESSION_LIMIT_REACHED
 
-/** What a sign-in screen shows for a result's error: the refusal's message in place of [message]. */
-internal fun signInErrorMessage(context: Context, code: String?, message: String?): String? =
-    if (isSessionLimitReached(code)) sessionLimitMessage(context) else message
+/**
+ * What a sign-in screen shows for a result's error: the refusal's message in
+ * place of [message], and the way in where the person's Team takes only its own
+ * provider's sign-in (TeamSignIn.kt).
+ */
+internal fun signInErrorMessage(context: Context, code: String?, message: String?): String? = when {
+    isSessionLimitReached(code) -> sessionLimitMessage(context)
+    code == Sdk.TeamSsoRequiredErrorCode -> teamSsoRequiredMessage(context)
+    else -> message
+}
 
 /**
  * What a sign-in screen shows when the client creation after the sign-in

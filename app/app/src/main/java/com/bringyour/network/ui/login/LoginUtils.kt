@@ -796,7 +796,8 @@ fun finishBrowserSignIn(
     } catch (e: Exception) {
         val message = e.message ?: ""
         val code = errorCodeOf(message)
-        log("${provider.authJwtType} sign-in: $message")
+        // the code alone: the message can be the provider's own text
+        log("${provider.authJwtType} sign-in failed: $code")
         if (code == Sdk.BrowserSignInErrorCodeNotThisAttempt) {
             return BrowserSignInOutcome.Ignored
         }
@@ -861,7 +862,7 @@ fun ssoJwtPayload(jwt: String): JSONObject? {
     }
 }
 
-private fun launchInBrowser(context: Context, uri: Uri): Boolean {
+internal fun launchInBrowser(context: Context, uri: Uri): Boolean {
     return try {
         CustomTabsIntent.Builder()
             .build()
@@ -887,6 +888,8 @@ private fun launchInBrowser(context: Context, uri: Uri): Boolean {
 fun handleLoginFlow(
     request: LoginRequest,
     networkJwt: String,
+    // whether the person made this sign-in on the screen itself (MainApplication.authenticateOwnSignIn)
+    ownSignIn: Boolean,
     scope: CoroutineScope,
     application: MainApplication?,
     finishAuthenticatedLoginAfterWelcome: () -> Unit,
@@ -899,7 +902,7 @@ fun handleLoginFlow(
         scope.launch { onErr(null) }
         return
     }
-    app.authenticateNetworkSession(request, networkJwt, newNetwork = false) { completion ->
+    val completed: (LoginClientCompletion) -> Unit = completed@{ completion ->
         if (completion is LoginClientCompletion.Ready) {
             finishAuthenticatedLoginAfterWelcome()
         }
@@ -912,7 +915,7 @@ fun handleLoginFlow(
                 onWelcomeOverlayVisibilityChange(visibility.welcomeOverlayVisible)
                 // the network's client limit refused the client: what to do,
                 // and the device list (LoginNavHost), in place of the error
-                if (!app.offerSignInClientLimit(request, networkJwt, newNetwork = false, completion.failure)) {
+                if (!app.offerSignInClientLimit(request, request.byJwt ?: networkJwt, newNetwork = false, completion.failure)) {
                     onErr(signInClientFailureMessage(app, completion))
                 }
                 return@launch
@@ -922,5 +925,10 @@ fun handleLoginFlow(
             delay(500)
             if (app.isCurrentLoginRequest(request)) onWelcomeOverlayVisibilityChange(true)
         }
+    }
+    if (ownSignIn) {
+        app.authenticateOwnSignIn(request, networkJwt, newNetwork = false, completed)
+    } else {
+        app.authenticateNetworkSession(request, networkJwt, newNetwork = false, completed)
     }
 }

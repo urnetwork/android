@@ -96,6 +96,20 @@ class PendingAccountsTest {
     }
 
     @Test
+    fun anotherNetworkThatFailedToOpenIsForgottenAndANewAccountIsNot() {
+        val store = MemoryStore()
+        val accounts = PendingAccounts(store) { 1_000L }
+
+        assertTrue(accounts.opening(byJwt(other)))
+        accounts.notOpened(byJwt(other))
+        assertNull(store.account)
+
+        assertTrue(accounts.created(byJwt(other), recoveryPhrase = false))
+        accounts.notOpened(byJwt(other))
+        assertEquals(PendingAccountOffer.FinishSigningIn(byJwt(other)), accounts.offer(sessionNetworkId = null))
+    }
+
+    @Test
     fun signedInWithThePhraseUnconfirmedOffersShowRecoveryPhrase() {
         val store = MemoryStore()
         val accounts = PendingAccounts(store) { 1_000L }

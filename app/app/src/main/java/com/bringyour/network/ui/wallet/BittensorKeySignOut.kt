@@ -111,6 +111,14 @@ object BittensorKeySignOut {
         val owner = PayoutKeyOwner.active(context, networkId) ?: return null
         return AndroidBittensorLocalKeyStore.shared(context).reviewDeletion(owner)
     }
+
+    /**
+     * After an account or Team deletion: the key of the network's Top 200
+     * spot, whose own reminder goes at the sign out that follows. False if it
+     * could not be shown gone.
+     */
+    internal fun forgetSpot(context: Context, networkId: String): Boolean =
+        AndroidSnFleetClaimStore.shared(context).forgetNetwork(networkId)
 }
 
 /**

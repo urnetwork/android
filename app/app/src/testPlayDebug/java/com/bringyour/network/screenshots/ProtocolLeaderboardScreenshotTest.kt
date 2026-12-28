@@ -42,11 +42,12 @@ class ProtocolLeaderboardScreenshotTest : ScreenshotTest() {
             bindingOpen = true,
             mePosition = 196,
             meLabel = ProtocolLabel.BORDERLINE,
-            meCloseToLine = true,
         ),
     )
 
     private fun capture(name: String, client: SampleProtocolTopClient, scrollToKey: String? = null) {
+        // the card's name switch as it stands before the points controller
+        // answers, which with no device it never does (LeaderboardScreenshotTest)
         viewModels.protocolLeaderboard.useClient(client)
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.LEADERBOARD) {

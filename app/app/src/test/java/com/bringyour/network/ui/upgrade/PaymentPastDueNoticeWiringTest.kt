@@ -97,7 +97,7 @@ class PaymentPastDueNoticeWiringTest {
         // the screen hands the lines on and renders them under the plan row's manage line
         val settings = code(src("main/java/com/bringyour/network/ui/settings/SettingsScreen.kt"))
         assertTrue(settings.contains("planNotices = planNotices,"))
-        val manageLine = settings.indexOf("SubscriptionManageLine(currentStore = currentStore, stripePortalUrl = stripePortalUrl)")
+        val manageLine = settings.indexOf("SubscriptionManageLine(currentStore = currentStore, openStripePortal = openStripePortal)")
         val rendered = settings.indexOf("planNotices()")
         assertTrue(0 <= manageLine && manageLine < rendered)
         assertTrue(rendered < settings.indexOf("R.string.developer"))
@@ -127,14 +127,15 @@ class PaymentPastDueNoticeWiringTest {
         // one tracker per signed-in device, told whether this build sells crypto
         assertTrue(viewModel.contains("Sdk.newSubscriptionStateTracker(api, CRYPTO_PAY_SUPPORTED)"))
         // every balance read goes to the tracker of the device it was read from:
-        // this view model's, and the ones MainApplication reads elsewhere
-        assertTrue(viewModel.contains("updateStateTrackerBalance(device, result)"))
+        // this view model's, and the widgets' (WidgetSnapshotWriter), published
+        // through MainApplication, which reads none itself
+        assertTrue(viewModel.contains("updateStateTrackerBalance(device, answer.result)"))
         assertTrue(viewModel.contains("stateTracker?.updateBalance(balance)"))
         assertTrue(viewModel.contains("addBalanceReadListener { device, balance -> updateStateTrackerBalance(device, balance) }"))
         val app = code(src("main/java/com/bringyour/network/MainApplication.kt"))
-        assertTrue(app.contains("publishBalanceRead(readDevice, result)"))
+        assertFalse(app.contains(".subscriptionBalance("))
         val widgets = code(src("main/java/com/bringyour/network/widgets/WidgetSnapshotWriter.kt"))
-        assertTrue(widgets.contains("app.publishBalanceRead(readDevice, result)"))
+        assertTrue(widgets.contains(".publishBalanceRead(readDevice, result)"))
         // the notice is the tracker's, never the raw balance's
         assertFalse(viewModel.contains("paymentPastDue"))
         assertTrue(viewModel.contains("state?.paymentFailed?.let { paymentFailedSnapshot(it) }"))
@@ -162,7 +163,7 @@ class PaymentPastDueNoticeWiringTest {
 
     @Test
     fun playShowsTheNoticeWithoutTheUpdatePaymentAction() {
-        // Play's Manage subscription opens nothing, so its notice is the text alone
+        // Play's Manage subscription opens nothing, so its notice has no action that pays
         val playHooks = code(src("google/$upgrade/PaymentMethodHooks.kt"))
         assertTrue(
             Regex("""fun rememberUpdatePaymentAction\([^)]*\): \(\(\) -> Unit\)\? = null""").containsMatchIn(playHooks)
@@ -221,7 +222,7 @@ class PaymentPastDueNoticeWiringTest {
         val missing = mutableListOf<String>()
         for (locale in locales) {
             val values = strings(locale)
-            for (key in listOf("payment_past_due_notice", "payment_past_due_update_payment")) {
+            for (key in listOf("payment_past_due_notice", "payment_past_due_update_payment", "site_sub_past_due_title")) {
                 val value = values[key]
                 if (value == null || value.textContent.isBlank() || value.getAttribute("translatable") == "false") {
                     missing.add("${locale.name}/$key")

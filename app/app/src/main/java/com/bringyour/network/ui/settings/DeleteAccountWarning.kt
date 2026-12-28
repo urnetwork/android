@@ -16,7 +16,10 @@ import com.bringyour.sdk.Sdk
  * subscriptions to name, with when each renews and whether deleting the
  * account stops it (the App Store's never does). Its cancel page is the
  * controller's too (AccountDeletionViewController.cancelPage). Here a store
- * becomes this app's words.
+ * becomes this app's words, and so does where the network's mail, saved
+ * logins, sessions and files are, which the deletion takes away (owner
+ * decision 1167), and what each Team that still needs the person's signature
+ * asks for first (owner decision 1446).
  */
 
 /** One subscription the warning names, the sdk's AccountDeletionSubscription. */
@@ -48,6 +51,23 @@ data class DeleteAccountSubscription(
         }
 }
 
+/** A Team that would be left with too few admins, the sdk's AccountDeletionTeam. [name] is somebody's own words. */
+data class DeleteAccountTeam(
+    val networkId: String,
+    val name: String,
+    // Sdk.SidecarTeamError*: what the person can do first
+    val reasonId: String,
+) {
+    /** Its line, which takes the Team's name. A reason that this app doesn't know still says that the Team is to be looked at. */
+    @get:StringRes
+    val lineRes: Int
+        get() = when (reasonId) {
+            Sdk.SidecarTeamErrorAdminsUnsigned -> R.string.delete_account_team_unsigned
+            Sdk.SidecarTeamErrorTooFewAdmins -> R.string.delete_account_team_too_few
+            else -> R.string.delete_account_team_unread
+        }
+}
+
 /** The warning, the sdk's AccountDeletionSnapshot. */
 data class DeleteAccountWarning(
     // no check has ended yet: the dialog says so and its delete button waits
@@ -58,7 +78,24 @@ data class DeleteAccountWarning(
     val showWarning: Boolean = false,
     // the App Store's first, then Google Play's, then Stripe's
     val subscriptions: List<DeleteAccountSubscription> = emptyList(),
+    // Sdk.AccountDeletionStorage*: where the network's own content is, empty for a network with no sidecar
+    val storage: String = "",
+    // it takes another network than the one that is open here, as from a Team: a copy made here has nothing of it
+    val otherNetwork: Boolean = false,
+    // the Teams that still need the person's signature, and whether they couldn't be read. Neither holds up the deletion
+    val teams: List<DeleteAccountTeam> = emptyList(),
+    val teamsUnread: Boolean = false,
 ) {
+    /** What is lost for good, under the question; null while it is read and for a network with none of it. */
+    @get:StringRes
+    val storageRes: Int?
+        get() = when {
+            checking || storage == Sdk.AccountDeletionStorageNone -> null
+            storage == Sdk.AccountDeletionStorageHosted -> R.string.delete_account_storage_hosted
+            storage == Sdk.AccountDeletionStorageOwnDevices -> R.string.delete_account_storage_own_devices
+            else -> R.string.delete_account_storage_either
+        }
+
     companion object {
         /** A snapshot of the controller's; none reads as checking. */
         fun of(snapshot: AccountDeletionSnapshot?): DeleteAccountWarning {
@@ -82,6 +119,12 @@ data class DeleteAccountWarning(
                 checkFailed = snapshot.checkFailed,
                 showWarning = snapshot.showWarning,
                 subscriptions = subscriptions,
+                storage = snapshot.storage,
+                otherNetwork = snapshot.otherNetwork,
+                teams = snapshot.teams?.let { teams ->
+                    (0 until teams.len()).mapNotNull { i -> teams.get(i) }.map { DeleteAccountTeam(it.networkId, it.name, it.reasonId) }
+                }.orEmpty(),
+                teamsUnread = snapshot.teamsUnread,
             )
         }
     }

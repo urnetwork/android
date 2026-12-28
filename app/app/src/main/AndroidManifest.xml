@@ -10,6 +10,10 @@
 <!--    <uses-permission android:name="android.permission.TURN_SCREEN_ON" />-->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SYSTEM_EXEMPTED" />
+    <!-- a session of the person's goes on with the screen off (sidecar/SidecarWorkService) -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 <!--    <uses-permission android:name="android.permission.USE_FINGERPRINT" />-->
 <!--    <uses-permission android:name="android.permission.USE_BIOMETRIC" />-->
@@ -174,7 +178,27 @@
                 <data android:scheme="http" />
                 <data android:scheme="https" />
                 <data android:host="ur.io" />
-                <data android:pathPrefix="/c" />
+                <!-- the page itself, not what else begins with /c: the app has no screen for
+                     /checkout, /cli or /changelog -->
+                <data android:path="/c" />
+            </intent-filter>
+            <!-- the app's sections as pages of ur.io/app, the same under a language as /de/app/burner
+                 (Q-UI-34; the sdk's SidecarShellSectionForAddress knows the same ones). Nothing else
+                 under /app: sign-in links end there, and it has pages that the app does not -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="ur.io" />
+                <data android:path="/app/burner" />
+                <data android:pathPattern="/../app/burner" />
+                <data android:path="/app/bot" />
+                <data android:pathPattern="/../app/bot" />
+                <data android:path="/app/support" />
+                <data android:pathPattern="/../app/support" />
+                <data android:path="/app/account" />
+                <data android:pathPattern="/../app/account" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
@@ -201,24 +225,30 @@
             android:exported="false">
         </activity>
 
-        <!-- no-UI trampoline behind the launcher shortcuts, the widgets' quick connect button,
-             the notifications' taps and the hotspot proxy's devices links -->
+        <!-- no-UI trampoline behind the launcher shortcuts, the widgets' quick connect button
+             and the notifications' taps. Not exported: it connects and disconnects, so only
+             the app starts it, by its class. The launcher starts a static shortcut as the
+             app, and the widgets and notifications hold the app's PendingIntents. No other
+             app, automation apps such as Tasker included, can toggle the VPN through it. -->
         <activity
             android:name=".QuickConnectActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- the hotspot proxy's devices links (sdk HotspotProxyDevicesLink) from any app,
+             the one entry besides the launcher another app may start: a link only opens
+             the devices screen on the device it names, never acts on one, and never
+             connects or disconnects -->
+        <activity
+            android:name=".HotspotProxyLinkActivity"
             android:exported="true"
             android:excludeFromRecents="true"
             android:noHistory="true"
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar">
-            <intent-filter>
-                <action android:name="com.bringyour.network.action.QUICK_CONNECT" />
-                <action android:name="com.bringyour.network.action.QUICK_DISCONNECT" />
-                <action android:name="com.bringyour.network.action.QUICK_TOGGLE" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-            <!-- the hotspot proxy's devices links (sdk HotspotProxyDevicesLink),
-                 a join notification's tap or any app's: they only open the
-                 devices screen on the device they name, never act on one -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -226,6 +256,28 @@
                 <data
                     android:host="hotspot-proxy"
                     android:scheme="urnetwork" />
+            </intent-filter>
+        </activity>
+
+        <!-- the sidecar's sign-ins to other services, in the person's browser
+             (sidecar/SidecarConnectPages.kt), and the links that end them -->
+        <activity
+            android:name=".sidecar.SidecarConnectActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity
+            android:name=".sidecar.SidecarConnectRedirectActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="${applicationId}" />
+                <!-- ChatGPT's return (T67): the same in every app, SidecarPlanAppScheme in the sdk -->
+                <data android:scheme="network.ur" />
             </intent-filter>
         </activity>
 
@@ -355,10 +407,59 @@
                 android:resource="@xml/burner_credentials" />
         </service>
 
+        <!-- keeps the process running for a mail that is being sent as the person leaves the app
+             (sidecar/SidecarSendWindow) -->
+        <service
+            android:name=".sidecar.SidecarSendJobService"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- keeps the process running while the person signs in in their browser, for the few
+             minutes that a short service has (sidecar/SidecarSignInService) -->
+        <service
+            android:name=".sidecar.SidecarSignInService"
+            android:exported="false"
+            android:foregroundServiceType="shortService" />
+
+        <!-- keeps the person's sessions at work after they left the app, with a notice that has
+             a button to pause them: dataSync where the model is elsewhere, specialUse where it
+             runs on the phone, which no type fits -->
+        <service
+            android:name=".sidecar.SidecarWorkService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync|specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="An AI model that runs on the phone finishes the answer that the person asked for in the app, after they turn off the screen or open another app. A notification stays up while it works and has a button that pauses it. It ends with the answer, and pauses when the battery is low or the phone is hot." />
+        </service>
+
+        <!-- builds and runs the person's Go apps in a hidden web view, in a process of its
+             own: its storage is apart from the app's, and the VPN service's process never
+             loads it (goapp/GoAppEngineService) -->
+        <service
+            android:name=".goapp.GoAppEngineService"
+            android:exported="false"
+            android:process=":goapp" />
+
+        <!-- runs an AI model on the phone, in a process of its own while one is loaded: the
+             VPN service's process has neither its memory nor its crashes
+             (localmodel/LocalModelEngine) -->
+        <service
+            android:name=".localmodel.LocalModelService"
+            android:exported="false"
+            android:process=":model" />
+
         <activity
             android:name=".ui.burner.tools.BurnerSetupActivity"
             android:exported="false"
             android:excludeFromRecents="true" />
+
+        <!-- the phone's prompt for its approval key, over the page that is in front -->
+        <activity
+            android:name=".sidecar.PresencePromptActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/Theme.BringYour.Prompt" />
 
         <activity
             android:name=".credential.BurnerCredentialActivity"

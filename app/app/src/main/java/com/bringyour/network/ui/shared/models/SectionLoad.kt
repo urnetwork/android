@@ -32,6 +32,30 @@ enum class SectionLoad {
 }
 
 /**
+ * The balance figures (the usage bar's split and its daily balance): the
+ * balance once a read loaded it, a spinner while the first read is on its way,
+ * and the failure with Try again once a read failed, or ran past its deadline
+ * (BalanceReadGate), with none loaded. A balance that loaded stays through a
+ * later failure. The figures printed "0 B" before the server answered, and a
+ * read whose answer never came back kept them there for the session (monitor
+ * alert 213).
+ */
+fun balanceFiguresLoad(loaded: Boolean, readFailed: Boolean): SectionLoad = when {
+    loaded -> SectionLoad.Loaded
+    readFailed -> SectionLoad.Failed
+    else -> SectionLoad.Loading
+}
+
+/**
+ * Try again under the figures for their failed read, unless the plan above
+ * shows its own ([planShowsRetry]): a Pro claim reads Pro and a guest reads
+ * Guest before the server answers, so their failed first read shows only in
+ * the figures. One retry reads the balance for both.
+ */
+fun balanceFiguresOfferRetry(figuresLoad: SectionLoad, planShowsRetry: Boolean): Boolean =
+    figuresLoad == SectionLoad.Failed && !planShowsRetry
+
+/**
  * The account points section for the sdk's load state (an
  * Sdk.AccountPointsLoad*; AccountPointsLoadAfterRead decides it: a failed
  * reload keeps the points shown).

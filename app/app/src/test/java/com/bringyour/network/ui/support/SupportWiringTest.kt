@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.support
 
 import com.bringyour.network.QuickConnectActivity
+import com.bringyour.network.R
+import com.bringyour.sdk.Sdk
 import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -10,10 +12,10 @@ import org.junit.Test
 
 /**
  * The Support tab as wired into the app, read from the sources where it calls
- * the sdk or draws, which a JVM test cannot run: what each call is and where
- * it runs, that a conversation is read only while it shows, that replies are
- * plain text, what the notification says, and where the badge and the tap go.
- * The rules are SupportScreenModelTest's and SupportNoticesModelTest's.
+ * the sdk or draws, which a JVM test cannot run: the notice stands above the
+ * field, the acknowledgment is the person's button alone, replies are plain
+ * text, what the notification says and where its tap goes. The rules of the
+ * conversation are the sdk's own (sidecar_support_view_controller_test.go).
  */
 class SupportWiringTest {
     companion object {
@@ -45,14 +47,6 @@ class SupportWiringTest {
     }
 
     @Test
-    fun onlyTheTwoViewModelsAndTheWakeSurfaceReachTheSdk() {
-        val reaching = supportFiles
-            .filter { Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(it.readText()) }
-            .map { it.name }
-        assertEquals(listOf("SdkSupportWakeSurface.kt", "SupportNoticesViewModel.kt", "SupportViewModel.kt"), reaching)
-    }
-
-    @Test
     fun aWakesCallsAreTheSdksOnTheSurfacesWorker() {
         // a vendor wake's Support (android-ui-push): SupportWakeHandler, which
         // names no sdk type, asks this surface to listen and then to wake
@@ -63,104 +57,125 @@ class SupportWiringTest {
         assertTrue(between(surface, "override fun listen(", "\n    }\n").contains("sidecar.support().addNotificationListener("))
         assertTrue(between(surface, "override fun wake(", "\n    }\n").contains("sidecar.support().wake { result, error ->"))
         // a listener of the sdk's never throws back across the binding
-        assertTrue(surface.contains("runCatching { json?.let { SupportJson.notification(it) }?.let(onNotification) }"))
+        assertTrue(surface.contains("runCatching { json?.let { supportNotificationOf(it) }?.let(onNotification) }"))
         assertFalse(Regex("""com\.bringyour\.sdk\.\w""").containsMatchIn(source("ui/support/SupportWakeHandler.kt")))
     }
 
     @Test
-    fun theConversationIsReadOnlyWhileTheScreenShows() {
-        val screen = source("ui/support/SupportConversationScreen.kt")
-        val effect = between(screen, "LifecycleStartEffect(viewModel) {", "\n    }\n")
-        assertTrue(effect.contains("viewModel.setVisible(true)"))
-        assertTrue(effect.contains("onStopOrDispose { viewModel.setVisible(false) }"))
-        // the badge reads a count, never the conversation, which a read marks read
-        assertFalse(source("ui/support/SupportNoticesViewModel.kt").contains(".conversation("))
-        assertTrue(source("ui/support/SupportNoticesViewModel.kt").contains("sidecar.support().unread()"))
-    }
-
-    @Test
-    fun eachCallIsTheSdksOnAWorkerThread() {
-        val viewModel = source("ui/support/SupportViewModel.kt")
-        val adapter = viewModel.substring(viewModel.indexOf("private class SdkSupportController("))
-        for (call in listOf(
-            "read(answer) { SupportJson.conversation(sidecar.support().conversation(\"\")) }",
-            "act(answer) { sidecar.openDisclosure(SUPPORT_DISCLOSURE_ID) }",
-            "act(answer) { sidecar.ackDisclosure(SUPPORT_DISCLOSURE_ID) }",
-            "SupportJson.send(sidecar.support().send(SupportJson.sendRequest(message)))",
-            "act(answer) { sidecar.support().delete(entry) }",
-            "read(answer) { SupportJson.erasure(sidecar.support().eraseRecord(entry)) }",
-            "read(answer) { SupportJson.erasure(sidecar.support().eraseRecordProgress(erasureId)) }",
-            "read(answer) { SupportJson.bundle(sidecar.support().logs(\"\")) }",
-            "read(answer) { SupportJson.agents(sidecar.support().settings()) }",
-            "act(answer) { sidecar.support().setSettings(SupportJson.agentsRequest(moved, on)) }",
-            "read(answer) { SupportJson.automatic(sidecar.support().automaticReports()) }",
-            "act(answer) { sidecar.support().setAutomaticReports(SupportJson.automaticRequest(on)) }",
-        )) {
-            assertTrue(call, adapter.contains(call))
-        }
-        // the notice is read in the app's language
-        val notice = between(adapter, "override fun disclosure(", "override fun openDisclosure(")
-        assertTrue(notice.indexOf("sidecar.setDisclosureLocale(languageTag())") < notice.indexOf("sidecar.disclosures()"))
-        for (helper in listOf("override fun send(", "private fun <T> read(", "private fun act(")) {
-            assertTrue(helper, between(adapter, helper, "\n    }\n").contains("worker.executeOrDrop {"))
-        }
-        // a listener of the sdk's never throws back across the binding
-        assertTrue(adapter.contains("SidecarSupportListener { runCatching { listener.onUpdate() } },"))
-        assertTrue(adapter.contains("SidecarDisclosuresListener { runCatching { listener.onDisclosuresChanged() } },"))
-    }
-
-    @Test
     fun theAcknowledgmentIsThePersonsButtonAlone() {
-        // the one act that acknowledges is the model's, which the sheet's
-        // button calls (SupportScreenModelTest holds when)
-        val callers = supportFiles.filter { it.readText().contains(".ackDisclosure") }.map { it.name }
-        assertEquals(listOf("SupportScreenModel.kt", "SupportViewModel.kt"), callers)
-        val buttons = supportFiles.sumOf { Regex("""actions::acknowledge""").findAll(it.readText()).count() }
+        val buttons = supportFiles.sumOf { Regex("""actions\.acknowledge\(|actions::acknowledge""").findAll(it.readText()).count() }
         assertEquals(1, buttons)
-        val sheet = between(source("ui/support/SupportSheets.kt"), "private fun SupportNoticeSheet(", "\n}\n")
-        // the text is there whole, above the button
-        for (text in listOf("disclosure.summary", "lines = disclosure.exposedLines", "lines = disclosure.privateLines")) {
-            assertTrue(text, sheet.indexOf(text) in 0 until sheet.indexOf("actions::acknowledge"))
-        }
+        val sheet = between(source("ui/support/SupportSheets.kt"), "internal fun SupportNoticeSheet(", "\n}\n")
+        // it names the very text the sheet shows, which is there whole
+        assertTrue(sheet.contains("KitAction(stringResource(R.string.support_understand), enabled = reading?.read == true) { actions.acknowledge(text) }"))
+        assertTrue(sheet.contains("SupportNoticeText(text)"))
+        val whole = between(source("ui/support/SupportSheets.kt"), "internal fun ColumnScope.SupportNoticeText(", "\n}\n")
+        for (part in listOf("text.summary", "text.exposed", "text.privateLines", "words.edition")) assertTrue(part, whole.contains(part))
+    }
+
+    // nothing of the phone's logs goes before the person was shown them whole and pressed Add there
+    @Test
+    fun thisPhonesLogsAreShownWholeBeforeTheirOneAdd() {
+        assertEquals(1, supportFiles.sumOf { Regex("""actions\.addDeviceLogs\(|actions::addDeviceLogs""").findAll(it.readText()).count() })
+        val sheets = source("ui/support/SupportSheets.kt")
+        assertTrue(between(sheets, "internal fun ColumnScope.SupportDeviceLogsFoot(", "\n}\n").contains("enabled = logs.canAdd && read, onClick = actions::addDeviceLogs"))
+        val shown = between(sheets, "internal fun ColumnScope.SupportDeviceLogsContent(", "\n}\n")
+        assertTrue(shown.indexOf("R.string.support_device_logs_warning") in 0 until shown.indexOf("items(logs.partCount)"))
+        // before the page can open the sheet, since the row is the host's
+        val model = source("ui/support/SupportViewModel.kt")
+        assertTrue(model.contains("opened.setDeviceLogsHost { \"\" }"))
     }
 
     @Test
-    fun theRecordIsErasedByItsOwnDialogsButtonAlone() {
-        // Delete erases nothing of the person's own, and the card's button only asks
-        val buttons = supportFiles.sumOf { Regex("""actions::confirmRecordErase""").findAll(it.readText()).count() }
+    fun theNoticesLineStandsAboveTheOneFieldAndIsNeverCut() {
+        val composer = source("ui/support/SupportComposer.kt")
+        val drawn = between(composer, "internal fun SupportComposer(", "\n}\n")
+        assertTrue(drawn.indexOf("SupportNoticeLine(ui, onNotice)") in 0 until drawn.indexOf("SupportField("))
+        assertEquals(1, Regex("""\n\s+SupportField\(""").findAll(composer).count())
+        val line = between(composer, "private fun SupportNoticeLine(", "\n}\n")
+        assertTrue(line.contains("Text(notice.summary,"))
+        assertTrue(line.contains("if (notice.changed)"))
+        assertFalse(line.contains("maxLines"))
+    }
+
+    @Test
+    fun theUnreadLinkLeadsWhereTheSdkSays() {
+        val composer = between(source("ui/support/SupportComposer.kt"), "internal fun SupportComposer(", "\n}\n")
+        // whether there is a link, and which way it points, is the sdk's to say
+        assertTrue(composer.contains("if (ui.unreadWay.isNotEmpty()) {"))
+        assertTrue(composer.contains("onClick = actions::unread,"))
+        val screen = source("ui/support/SupportScreen.kt")
+        assertTrue(screen.contains("override fun unread() = call { showUnread() }"))
+        assertTrue(screen.contains("state.show(ui.scrollKey)"))
+        assertTrue(screen.contains("actions.visible(seen.firstKey, seen.lastKey)"))
+    }
+
+    @Test
+    fun withoutASidecarTheTabHasTheFormAndOneMessageGoesBetweenThem() {
+        val screen = between(source("ui/support/SupportScreen.kt"), "internal fun SupportScreen(", "\n}\n")
+        // the sdk's host decides which of the two it is
+        val formShown = between(screen, "if (help.reasonId.isNotEmpty()) {", "\n    }\n")
+        assertTrue(formShown.contains("SupportFormFrame(form, host, viewModel.field, viewModel::typeForm, viewModel::sendForm)"))
+        val model = source("ui/support/SupportViewModel.kt")
+        assertTrue(model.contains("wanted = wantsForm,"))
+        // each controller leaves its message as it ends, and the next one is given it
+        assertTrue(model.contains("supportController(it, ::keep)"))
+        assertTrue(model.contains("supportFormController(it, ::keep)"))
+        for (controller in listOf("SupportUi.kt", "SupportForm.kt")) {
+            assertTrue(controller, source("ui/support/$controller").contains("closing(controller.save())\n            controller.close()"))
+        }
+        // a conversation that is still open keeps nothing of what the form has
+        assertTrue(between(model, "private suspend fun handOver()", "\n    }\n").contains("chat.handOver()"))
+        // the text of one that ends leaves the field, so that the next person finds none of it
+        assertTrue(between(model, "private fun keep(", "\n    }\n").contains("field = TextFieldValue()"))
+    }
+
+    @Test
+    fun theRecordIsErasedByItsOwnSheetsButtonAlone() {
+        // Delete erases nothing of the person's own: the sheet after it asks apart
+        val buttons = supportFiles.sumOf { Regex("""actions\.eraseRecord\(""").findAll(it.readText()).count() }
         assertEquals(1, buttons)
-        val dialog = between(source("ui/support/SupportSheets.kt"), "is SupportConfirm.EraseRecord ->", "\n        )\n")
-        assertTrue(dialog.contains("TextButton(onClick = actions::confirmRecordErase)"))
-        // what a Team keeps is said before the act
-        assertTrue(dialog.indexOf("R.string.support_record_team") in 0 until dialog.indexOf("actions::confirmRecordErase"))
-        assertTrue(source("ui/support/SupportRecordCards.kt").contains("onClick = { actions.requestRecordErase(card.entry) }"))
-        assertTrue(source("ui/support/SupportConversationScreen.kt").contains("SupportRecordCards(cards = ui.records,"))
+        val sheets = source("ui/support/SupportSheets.kt")
+        assertTrue(between(sheets, "internal fun SupportErasureSheet(", "\n}\n").contains("actions.eraseRecord(erasure.entry)"))
+        // what a Team keeps is said before the act, since only its answer tells whether the person is in one
+        assertTrue(
+            between(sheets, "internal fun ColumnScope.SupportErasureContent(", "\n}\n")
+                .contains("erasure.stateId == Sdk.SidecarSupportErasureOffered -> KitNote(stringResource(R.string.support_record_team)"),
+        )
     }
 
+    // a page that has no other way on hands its words to the field, and sends nothing
     @Test
-    fun theNoticesLineStandsAboveEveryFieldThePersonWritesIn() {
-        val bar = source("ui/support/SupportComposerBar.kt")
-        for (case in listOf("is SupportComposer.AsksFirst -> {", "is SupportComposer.Open -> {")) {
-            val drawn = between(bar, case, "SupportField(")
-            assertTrue(case, drawn.contains("SupportDisclosureLine(disclosure = composer.disclosure"))
+    fun anotherPagesWordsGoAfterThePersonsOwnAndWaitToBeSent() {
+        val screen = between(source("ui/support/SupportScreen.kt"), "internal fun SupportScreen(", "\n}\n")
+        for ((take, ask) in listOf("viewModel.take(form)" to "viewModel.ask(asked, form = true)", "viewModel.take(ui)" to "viewModel.ask(asked, form = false)")) {
+            assertTrue(ask, screen.indexOf(take) in 0 until screen.indexOf(ask))
         }
-        val line = between(bar, "private fun SupportDisclosureLine(", "\n}\n")
-        assertTrue(line.contains("disclosure.summary,"))
-        // marked at a new version until the text is opened (§2.8)
-        assertTrue(line.contains("if (disclosure.changed) {"))
-        // the field is made in those two cases alone
-        assertEquals(2, Regex("""\n\s+SupportField\(""").findAll(bar).count())
+        val ask = between(source("ui/support/SupportViewModel.kt"), "fun ask(", "\n    }\n")
+        assertTrue(ask.contains("\"\$written\\n\\n\$text\""))
+        assertFalse(ask.contains("send"))
     }
 
     @Test
-    fun theKeyboardTheModelAsksForIsKeptWhileTheFieldIsNotThereYet() {
-        // the field is made as the composer opens, after the model asked: a
-        // count kept in it would start at the new one and take no keyboard
-        val bar = source("ui/support/SupportComposerBar.kt")
-        val opening = between(bar, "internal fun SupportComposerBar(", "if (composer is SupportComposer.Hidden) {")
-        assertTrue(opening.contains("var focusTaken by rememberSaveable { mutableIntStateOf(composerFocus) }"))
-        assertTrue(bar.contains("takesFocus = composerFocus != focusTaken,"))
-        assertFalse(between(bar, "private fun SupportTextField(", "\n}\n").contains("rememberSaveable"))
+    fun theFormShowsWhatGoesWithTheMessageAboveTheField() {
+        val foot = between(source("ui/support/SupportForm.kt"), "private fun SupportFormFoot(", "\n}\n")
+        val shown = listOf("R.string.support_form_goes_to", "Text(ui.attached,", "SupportInput(").map(foot::indexOf)
+        assertTrue(shown.toString(), shown.all { 0 <= it } && shown == shown.sorted())
+        // the version alone is the app's to give; the rest of the line is the sdk's
+        assertTrue(source("ui/support/SupportViewModel.kt").contains("api.openSidecarSupportFormViewController(BuildConfig.VERSION_NAME)"))
+    }
+
+    @Test
+    fun theFormSaysWhatBecameOfTheMessage() {
+        val writing = SupportFormUi(canSend = true)
+        assertEquals(null, supportFormLine(writing))
+        assertEquals(R.string.support_form_offline, supportFormLine(writing.copy(offline = true, canSend = false)))
+        assertEquals(R.string.sent_thanks_for_your_feedback, supportFormLine(writing.copy(stateId = Sdk.SidecarSupportFormSent)))
+        assertEquals(R.string.feedback_send_failed, supportFormLine(writing.copy(errorId = Sdk.SidecarSupportFormErrorFailed)))
+        // that it may have arrived counts more than that there is no network now
+        val unknown = writing.copy(errorId = Sdk.SidecarSupportFormErrorUnknown)
+        assertEquals(R.string.feedback_send_outcome_unknown, supportFormLine(unknown))
+        assertEquals(R.string.feedback_send_outcome_unknown, supportFormLine(unknown.copy(offline = true)))
     }
 
     @Test
@@ -171,12 +186,12 @@ class SupportWiringTest {
                 assertFalse("${file.name} $link", text.contains(link))
             }
         }
-        val bubble = between(source("ui/support/SupportConversationScreen.kt"), "private fun SupportBubble(", "\n}\n")
-        assertTrue(bubble.contains("Text(\n            text,"))
+        val bubble = between(source("ui/support/SupportScreen.kt"), "private fun SupportBubble(", "\n}\n")
+        assertTrue(bubble.contains("SelectionContainer { Text(text, "))
     }
 
     @Test
-    fun nothingOfAMessageIsLoggedOrSaved() {
+    fun nothingOfAMessageIsLoggedOrLeavesTheSavedState() {
         for (file in supportFiles) {
             val text = file.readText()
             val logs = Regex("""Log\.\w+\([^)]*""").findAll(text).map { it.value }.toList()
@@ -185,7 +200,11 @@ class SupportWiringTest {
             } else {
                 assertEquals(file.name, listOf<String>(), logs)
             }
-            for (store in listOf("SavedStateHandle", "getSharedPreferences", "openFileOutput", "println(")) {
+            // beside an item's number, whose its notification is, and nothing else
+            val kept = if (file.name == "SupportReplyNotification.kt") listOf("putString(notification.entry, owner)") else emptyList()
+            assertEquals(file.name, kept, Regex("""\bput(?!Extra)\w+\([^)]*\)""").findAll(text).map { it.value }.toList())
+            assertEquals(file.name, kept.size, Regex("getSharedPreferences").findAll(text).count())
+            for (store in listOf("openFileOutput", "println(")) {
                 assertFalse("${file.name} $store", text.contains(store))
             }
         }
@@ -203,8 +222,8 @@ class SupportWiringTest {
         }
         // a notification carries nothing a reply could be in
         assertEquals(
-            listOf("entry", "reply", "unread"),
-            Regex("""val (\w+):""").findAll(between(source("ui/support/SupportJson.kt"), "internal data class SupportNotification(", "\n)\n"))
+            listOf("entry", "reply"),
+            Regex("""val (\w+):""").findAll(between(source("ui/support/SupportNotifications.kt"), "internal data class SupportNotification(", ")\n"))
                 .map { it.groupValues[1] }.toList(),
         )
         // the app's other ids, which a notification of the same id would replace
@@ -223,46 +242,21 @@ class SupportWiringTest {
         assertTrue(notification.contains(".setAction(QuickConnectActivity.ACTION_OPEN)"))
         assertTrue(notification.contains(".putExtra(QuickConnectActivity.EXTRA_ROUTE, QuickConnectActivity.ROUTE_SUPPORT),"))
         assertTrue(notification.contains("PendingIntent.FLAG_IMMUTABLE"))
-        assertTrue(source("ui/MainNavHost.kt")
-            .contains("LinkLanding.SupportTab -> selectTopLevelRoute(TopLevelScaffoldRoutes.SUPPORT_CONVERSATION)"))
+        // where the word lands is the sdk's shell's to say
+        assertTrue(source("ui/MainNavHost.kt").contains("mainNavViewModel.landing(route)?.let(openLanding)"))
     }
 
     @Test
-    fun theBadgeIsTheShellsSupportTabsAlone() {
-        val host = source("ui/MainNavHost.kt")
-        val badge = between(host, "badge = if (", "\n                                    },\n")
-        assertTrue(badge.contains("screen == TopLevelScaffoldRoutes.SUPPORT_CONVERSATION && 0 < supportUnread"))
-        assertTrue(badge.contains("SupportTabBadge(unread = supportUnread)"))
-        assertTrue(host.contains("val supportUnread by supportNoticesViewModel.unread.collectAsState()"))
-        // the count is read out in words
-        assertTrue(source("ui/support/SupportTabBadge.kt").contains("R.plurals.support_unread"))
-        // the form reaches support while its conversation is not open
-        assertTrue(host.contains("SupportConversationScreen(openFeedback = openFeedbackSurvey)"))
-    }
-
-    @Test
-    fun aScreenshotIsMadeAgainAndGoesUnderANameOfTheAppsOwn() {
+    fun aPictureIsMadeAgainAndGoesUnderANameOfTheAppsOwn() {
         val images = source("ui/support/SupportImageFiles.kt")
-        assertTrue(between(images, "private fun readOne(", "\n    }\n").contains("return encode(bitmap)"))
-        assertTrue(images.contains("name = \"screenshot-\$number.\$extension\""))
+        assertTrue(images.contains("File(directory, \"screenshot-"))
         // nothing of the file itself: not its name, nor its own bytes
         for (own in listOf("DISPLAY_NAME", "lastPathSegment", "readBytes", "OpenableColumns", "ExifInterface")) {
             assertFalse(own, images.contains(own))
         }
         // chosen in the system's photo picker, which needs no permission
         val sheets = source("ui/support/SupportSheets.kt")
-        assertTrue(sheets.contains("ActivityResultContracts.PickMultipleVisualMedia(settings.imageMaxCount)"))
+        assertTrue(sheets.contains("ActivityResultContracts.PickMultipleVisualMedia("))
         assertTrue(sheets.contains("ActivityResultContracts.PickVisualMedia.ImageOnly"))
-    }
-
-    @Test
-    fun whatTheSdkCannotAttachYetIsARowWithNoControl() {
-        val sheets = source("ui/support/SupportSheets.kt")
-        val row = between(sheets, "// coming: no checkbox", "HorizontalDivider()")
-        assertTrue(row.contains("R.string.support_attach_device_logs"))
-        assertTrue(row.contains("R.string.coming_soon"))
-        for (control in listOf("Checkbox", "toggleable", "onClick", "clickable", "enabled = false")) {
-            assertFalse(control, row.substringAfter("so nothing looks like it should work").contains(control))
-        }
     }
 }

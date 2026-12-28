@@ -268,6 +268,51 @@ class ConnectionRegionTest {
         assertFalse(prompt.visible.value)
     }
 
+    // Without a connection the balance fails every minute, and the prompt was
+    // back over the page 48 s after a Close. The Close is the sdk's to keep;
+    // what else takes the prompt away is no Close.
+    @Test
+    fun onlyTheUsersCloseIsToldToTheSdk() {
+        var closed = 0
+        val prompt = CantReachPrompt(
+            cantReachText = { closed == 0 },
+            cantReachOnStall = { previous, current -> current == "platform-unreachable" && previous != current },
+            noteCantReachClosed = { closed += 1 },
+        )
+        val failure = Exception("dial tcp 192.0.2.1:443: i/o timeout")
+
+        assertTrue(prompt.report(failure))
+        prompt.dismiss()
+        assertTrue(prompt.report(failure))
+        prompt.noteConnection(connected = true, stallReason = "")
+        assertFalse(prompt.visible.value)
+        assertEquals(0, closed)
+
+        assertTrue(prompt.report(failure))
+        prompt.close()
+        assertFalse(prompt.visible.value)
+        assertEquals(1, closed)
+        assertFalse(prompt.report(failure))
+        assertFalse(prompt.visible.value)
+
+        // a connect that fails still raises it
+        assertTrue(prompt.reportStall("evaluating", "platform-unreachable"))
+        assertTrue(prompt.visible.value)
+    }
+
+    // Close, Back and a tap beside the box are the user's Close. The way to the
+    // picker is not.
+    @Test
+    fun theBoxClosesByCloseAndOpensThePickerByDismiss() {
+        val file = listOf("", "app/", "app/app/")
+            .map { java.io.File(it + "src/main/java/com/bringyour/network/ui/connection_region/ConnectionRegionUi.kt") }
+            .first { it.isFile }
+        val box = file.readText().substringAfter("fun CantReachRegionPrompt(").substringBefore("fun ConnectionRegionPicker(")
+        assertTrue(box, box.contains("onDismissRequest = { prompt.close() }"))
+        assertTrue(box, Regex("""dismissButton = \{\s+TextButton\(onClick = \{ prompt\.close\(\) \}\)""").containsMatchIn(box))
+        assertTrue(box, Regex("""prompt\.dismiss\(\)\s+viewModel\.model\.refresh\(\)\s+showPicker = true""").containsMatchIn(box))
+    }
+
     // The service reports no connection before first unlock, when no sdk object
     // is loaded: that report asks the sdk nothing.
     @Test

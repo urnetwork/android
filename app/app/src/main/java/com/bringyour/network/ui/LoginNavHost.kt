@@ -57,11 +57,19 @@ import com.bringyour.network.ui.login.LoginVerify
 import com.bringyour.network.ui.login.LoginViewModel
 import com.bringyour.network.ui.login.SeedphraseDisplayScreen
 import com.bringyour.network.ui.login.SignInNotice
+import com.bringyour.network.ui.login.NetworkSwitchScreen
+import com.bringyour.network.ui.account.team.TeamRepairPage
+import com.bringyour.network.ui.login.SignInLinkScreen
 import com.bringyour.network.ui.login.SignInNoticeAlert
+import com.bringyour.network.ui.login.DeletedNetworkScreen
+import com.bringyour.network.ui.login.DeletedNetworkViewModel
 import com.bringyour.network.ui.login.SwitchAccountScreen
+import com.bringyour.network.ui.login.TeamSignInHost
 import com.bringyour.network.ui.login.VerifySendError
 import com.bringyour.network.ui.login.signInClientFailureMessage
+import com.bringyour.network.ui.login.switchesNetwork
 import com.bringyour.network.ui.login.toWalletCreateBundle
+import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import kotlinx.coroutines.delay
@@ -72,6 +80,11 @@ fun LoginNavHost(
     loginViewModel: LoginViewModel,
     promptAccountSwitch: Boolean,
     currentNetworkName: String? = null,
+    // "Sign in to <network>?" for a sign-in a link brought from outside the
+    // app while signed out (SignInLinkScreen), with the network it names;
+    // targetJwt and targetLoginRequest are its sign-in
+    promptLinkSignIn: Boolean = false,
+    linkNetworkName: String? = null,
     targetJwt: String? = null,
     targetLoginRequest: LoginRequest? = null,
     startInstantCreate: Boolean = false,
@@ -102,16 +115,30 @@ fun LoginNavHost(
     val signInNotices = (LocalContext.current.applicationContext as? MainApplication)?.signInNotices
     val lifecycleOwner = LocalLifecycleOwner.current
     var signInNotice by rememberSaveable { mutableStateOf<SignInNotice?>(null) }
+    var leftTeam by rememberSaveable { mutableStateOf("") }
     LaunchedEffect(signInNotices, lifecycleOwner) {
         val notices = signInNotices ?: return@LaunchedEffect
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
             notices.waiting.collect { waiting ->
                 if (waiting != null) {
+                    leftTeam = notices.leftTeam
                     notices.take()?.let { signInNotice = it }
                 }
             }
         }
     }
+
+    // an account or a team that is gone and whose data this phone still has:
+    // its page stands in place of the sign-in screens until the person erased
+    // it or put it off. Over an account that is signed in, a switch comes first
+    val deletedNetworks: DeletedNetworkViewModel = hiltViewModel()
+    val deletedNetwork = deletedNetworks.page?.shown()?.takeIf { it.shows && currentNetworkName.isNullOrEmpty() }
+    LaunchedEffect(deletedNetwork == null, signInNotice) {
+        if (deletedNetwork != null && signInNotice == SignInNotice.NetworkDeleted) signInNotice = null
+    }
+
+    val teamSignIn = (LocalContext.current.applicationContext as? MainApplication)?.teamSignIn
+    val teamRepair = teamSignIn?.repair?.collectAsState()?.value
 
     // the window's size class and fold, for the sign-in screens, their sheets
     // and dialogs (ui/components/AdaptiveLayout.kt), and the touch each dialog
@@ -124,9 +151,17 @@ fun LoginNavHost(
         Box(
            modifier = Modifier.fillMaxSize().recordDialogAnchor(dialogAnchor)
         ) {
+            TeamSignInHost(loginViewModel.setLoginError)
 
             if (isLoadingAuthCode) {
                 AuthCodeLoadingScreen()
+            } else if (switchesNetwork(loginViewModel.setLoginError)) {
+                NetworkSwitchScreen()
+            } else if (teamSignIn != null && teamRepair != null) {
+                // an Owner whom their Team's own provider keeps out: its page alone
+                TeamRepairPage(teamRepair, onClose = { teamSignIn.closeRepair() })
+            } else if (deletedNetwork != null) {
+                DeletedNetworkScreen(deletedNetwork, deletedNetworks::erase, deletedNetworks::dismiss)
             } else {
 
                 // a new account's saved token without a device client: Finish
@@ -140,6 +175,12 @@ fun LoginNavHost(
                         request = targetLoginRequest,
                         setSwitchAccount = { switchAccount = it },
                         setLoginError = loginViewModel.setLoginError,
+                    )
+                } else if (promptLinkSignIn && !linkNetworkName.isNullOrEmpty()) {
+                    SignInLinkScreen(
+                        linkNetworkName = linkNetworkName,
+                        targetJwt = targetJwt,
+                        request = targetLoginRequest,
                     )
                 } else {
                     NavHost(
@@ -374,12 +415,12 @@ fun LoginNavHost(
                                     val request = createNetworkInstantViewModel.loginRequest ?: return@continueIntoApp
                                     if (!app.isCurrentLoginRequest(request)) return@continueIntoApp
                                     finishInProgress = true
-                                    app.authenticateLoginClient(request) { completion ->
+                                    val completed: (LoginRequest, LoginClientCompletion) -> Unit = { asked, completion ->
                                         if (completion is LoginClientCompletion.Ready) {
-                                            activity.finishAuthenticatedLoginAfterWelcome(request)
+                                            activity.finishAuthenticatedLoginAfterWelcome(asked)
                                         }
                                         scope.launch {
-                                            if (!app.ownsLoginRequest(request)) return@launch
+                                            if (!app.ownsLoginRequest(asked)) return@launch
                                             if (completion is LoginClientCompletion.Failed) {
                                                 finishInProgress = false
                                                 android.util.Log.e(
@@ -399,7 +440,17 @@ fun LoginNavHost(
                                             }
                                             contentVisible = false
                                             delay(500)
-                                            if (app.isCurrentLoginRequest(request)) welcomeVisible = true
+                                            if (app.isCurrentLoginRequest(asked)) welcomeVisible = true
+                                        }
+                                    }
+                                    // the new account is linked to a Team's provider that waits for one, and the
+                                    // Team's sign-in takes its place where that lets the person in at once
+                                    app.teamSignIn.linkFirst(request.networkSpace, request.byJwt.orEmpty()) { teamByJwt ->
+                                        val teamRequest = teamByJwt?.let { app.beginLoginRequest() }
+                                        if (teamByJwt != null && teamRequest != null) {
+                                            app.authenticateNetworkSession(teamRequest, teamByJwt, newNetwork = false) { completed(teamRequest, it) }
+                                        } else {
+                                            app.authenticateLoginClient(request) { completed(request, it) }
                                         }
                                     }
                                 }
@@ -506,6 +557,7 @@ fun LoginNavHost(
                 SignInNoticeAlert(
                     notice = notice,
                     onDismiss = { signInNotice = null },
+                    leftTeam = leftTeam,
                 )
             }
 

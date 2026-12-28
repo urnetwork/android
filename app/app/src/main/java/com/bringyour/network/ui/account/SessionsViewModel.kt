@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.account
 
+import android.content.Context
 import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
@@ -9,6 +10,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.bringyour.network.ConflatedReadCache
 import com.bringyour.network.DeviceManager
+import com.bringyour.network.MainApplication
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.ClientSessionAction
 import com.bringyour.sdk.ClientSessionError
@@ -20,6 +22,7 @@ import com.bringyour.sdk.NetworkSessionInfo
 import com.bringyour.sdk.NetworkSessionInfoList
 import com.bringyour.sdk.Sdk
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.launch
 import java.util.concurrent.Executor
 import java.util.concurrent.ExecutorService
@@ -51,6 +54,7 @@ private const val TAG = "SessionsViewModel"
 @HiltViewModel
 class SessionsViewModel @Inject constructor(
     deviceManager: DeviceManager,
+    @ApplicationContext context: Context,
 ) : ViewModel(), DefaultLifecycleObserver {
 
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
@@ -62,6 +66,7 @@ class SessionsViewModel @Inject constructor(
         openController = { device, onChange -> SdkSessionsController(device.api, reads, onChange) },
         post = { block -> viewModelScope.launch { block() } },
         clock = { System.currentTimeMillis() },
+        signOutHere = { (context as? MainApplication)?.beginSignOut(confirmed = true) },
     )
     private var removeDeviceChangeListener: (() -> Unit)? = null
 

@@ -104,8 +104,9 @@ fun LoginPasswordResetAfterSend(
                     resetNotice = passwordResetNotice(true, null, outcomeUnknown = true)
                 } else if (err != null) {
                     CantReachPrompt.shared.report(err)
-                    // never the call's own error (Sdk.signInErrorText)
-                    passwordResetError = signInErrorLine(err.message, null, passwordResetErrorMsg)
+                    // never the call's own error: its kind's line, such as too
+                    // many tries for the edge's 429 (signInFailureMessage)
+                    passwordResetError = signInFailureMessage(context, err, null, null, passwordResetErrorMsg)
                 } else if (passwordResetNotice(result == null, error) != VerifySendNotice.Sent) {
                     resetNotice = passwordResetNotice(result == null, error)
                     nowMillis = System.currentTimeMillis()

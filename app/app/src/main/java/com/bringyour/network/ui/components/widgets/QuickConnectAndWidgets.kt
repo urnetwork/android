@@ -38,6 +38,8 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -62,9 +64,11 @@ import com.bringyour.network.ui.theme.DarkURColors
 import com.bringyour.network.widgets.ContractsWidgetReceiver
 import com.bringyour.network.widgets.DashboardWidgetReceiver
 import com.bringyour.network.widgets.ProviderGlobeWidgetReceiver
+import com.bringyour.network.widgets.WidgetComputeSnapshot
 import com.bringyour.network.widgets.WidgetEntry
 import com.bringyour.network.widgets.WidgetTheme
 import com.bringyour.network.widgets.LOCATION_MARK_SIZE_DP
+import com.bringyour.network.widgets.computeWords
 import com.bringyour.network.widgets.locationMarkColor
 import com.bringyour.network.widgets.locationTitle
 import com.bringyour.network.widgets.providerChartHeading
@@ -367,6 +371,7 @@ private fun DashboardPreview(entry: WidgetEntry) {
             contentScale = ContentScale.FillBounds
         )
     }
+    entry.compute?.let { PreviewComputeBar(it) }
 
     Spacer(modifier = Modifier.height(10.dp))
 
@@ -392,6 +397,45 @@ private fun DashboardPreview(entry: WidgetEntry) {
                 unpaidDataProvidedFigure(unpaid),
                 style = MaterialTheme.typography.bodySmall,
                 color = DarkURColors.textMuted
+            )
+        }
+    }
+}
+
+/** The compute balance under the transfer balance, as the dashboard draws it. */
+@Composable
+private fun PreviewComputeBar(compute: WidgetComputeSnapshot) {
+    val density = LocalDensity.current.density
+    val words = computeWords(LocalContext.current, compute)
+    Column(Modifier.clearAndSetSemantics { contentDescription = words.spoken }) {
+        Spacer(modifier = Modifier.height(8.dp))
+        Row(modifier = Modifier.fillMaxWidth()) {
+            Text(
+                stringResource(id = R.string.account_compute_balance),
+                style = MaterialTheme.typography.bodySmall,
+                color = DarkURColors.textMuted,
+                modifier = Modifier.weight(1f)
+            )
+            Text(words.amount, style = MaterialTheme.typography.bodySmall, color = DarkURColors.textMuted)
+        }
+        Spacer(modifier = Modifier.height(4.dp))
+        BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+            val widthPx = (maxWidth.value * density).toInt()
+            val bar = remember(widthPx, compute) {
+                BalanceBarRenderer.render(
+                    widthPx, (10 * density).toInt(), compute,
+                    WidgetTheme.computeStorageUsedArgb, WidgetTheme.computeStorageLeftArgb,
+                    WidgetTheme.computeUsedArgb, WidgetTheme.computeSetAsideArgb, WidgetTheme.balanceAvailableArgb,
+                    density
+                ).asImageBitmap()
+            }
+            Image(
+                bitmap = bar,
+                contentDescription = null,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(10.dp),
+                contentScale = ContentScale.FillBounds
             )
         }
     }

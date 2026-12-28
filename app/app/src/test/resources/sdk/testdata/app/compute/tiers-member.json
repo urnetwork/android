@@ -1,5 +1,6 @@
 {
   "sales_open": true,
+  "credit_open": true,
   "plans": [
     {
       "plan": "community",

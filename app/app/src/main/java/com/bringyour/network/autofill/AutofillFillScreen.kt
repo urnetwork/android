@@ -1,42 +1,47 @@
 package com.bringyour.network.autofill
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.HourglassEmpty
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.referral.rememberReducedMotion
-import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.kit.KIT_WHOLE
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitMore
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSearch
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.theme.URNetworkTheme
 
 /** Who the sheet fills for, as it names them. */
@@ -49,12 +54,11 @@ internal sealed interface AutofillAsking {
 }
 
 /**
- * The sheet Burner shows when the person picked Fill with Burner on a
+ * The page Burner shows when the person picked Fill with Burner on a
  * sign-in form (B8's sign-in): opening, the site's logins to pick from (or,
- * for a native app, a search of the vault's logins), asking the picked
- * login's site about the app, or why it fills nothing. A login shows its
- * username, title and site, never a secret. One column, at most the readable
- * width, so a wide window keeps it on one side.
+ * for a native app, the vault's), asking the picked login's site about the
+ * app, or why it fills nothing. A login shows its username, title and site,
+ * never a secret. Back cancels.
  */
 @Composable
 internal fun AutofillFillScreen(
@@ -62,136 +66,128 @@ internal fun AutofillFillScreen(
     ui: AutofillFillUi,
     onChoose: (entryId: String) -> Unit,
     onSearch: (query: String) -> Unit,
+    onMore: () -> Unit,
+    onRetry: () -> Unit,
     onCancel: () -> Unit,
 ) {
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(PageBackground)
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Column(
-            modifier = Modifier
-                .widthIn(max = 640.dp)
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            when (ui) {
-                AutofillFillUi.Waiting,
-                AutofillFillUi.Reading,
-                is AutofillFillUi.Filled,
-                AutofillFillUi.Ended -> {
-                    AutofillProgress(modifier = Modifier.align(Alignment.CenterHorizontally))
-                    Text(
-                        stringResource(id = R.string.burner_autofill_opening),
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.align(Alignment.CenterHorizontally),
-                    )
-                }
-                is AutofillFillUi.Choosing -> {
-                    Text(
-                        stringResource(id = R.string.burner_autofill_choose, (asking as? AutofillAsking.Site)?.host.orEmpty()),
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    AutofillChoices(ui.choices, onChoose)
-                }
-                is AutofillFillUi.Searching -> {
-                    Text(stringResource(id = R.string.burner_autofill_choose_app), style = MaterialTheme.typography.titleLarge)
-                    (asking as? AutofillAsking.App)?.let {
-                        Text(it.packageName, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-                    }
-                    OutlinedTextField(
-                        value = ui.query,
-                        onValueChange = onSearch,
-                        singleLine = true,
-                        label = { Text(stringResource(id = R.string.burner_autofill_search)) },
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    if (ui.choices.isEmpty()) {
-                        Text(
-                            stringResource(id = R.string.burner_autofill_search_none),
-                            style = MaterialTheme.typography.bodyLarge,
-                        )
-                    } else {
-                        AutofillChoices(ui.choices, onChoose)
-                    }
-                    if (ui.more) {
-                        Text(
-                            stringResource(id = R.string.burner_autofill_search_more),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = TextMuted,
-                        )
-                    }
-                }
-                is AutofillFillUi.Checking -> {
-                    AutofillProgress(modifier = Modifier.align(Alignment.CenterHorizontally))
-                    Text(
-                        stringResource(id = R.string.burner_autofill_checking, ui.site),
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.align(Alignment.CenterHorizontally),
-                    )
-                }
-                is AutofillFillUi.AppNotLinked -> Text(
-                    stringResource(id = R.string.burner_autofill_app_not_linked, ui.site),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                AutofillFillUi.NoLogin -> Text(
-                    stringResource(id = R.string.burner_autofill_no_login, (asking as? AutofillAsking.Site)?.host.orEmpty()),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                is AutofillFillUi.Unavailable -> {
-                    Text(stringResource(id = R.string.burner_autofill_unavailable), style = MaterialTheme.typography.bodyLarge)
-                    if (ui.message.isNotEmpty()) {
-                        Text(ui.message, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-                    }
-                }
-                is AutofillFillUi.Refused -> {
-                    Text(
-                        stringResource(id = R.string.burner_category_login_unavailable),
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    if (ui.failure.message.isNotEmpty()) {
-                        Text(ui.failure.message, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-                    }
-                }
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            val ended = ui is AutofillFillUi.NoLogin || ui is AutofillFillUi.Unavailable ||
-                ui is AutofillFillUi.Refused || ui is AutofillFillUi.AppNotLinked
-            TextButton(
-                onClick = onCancel,
-                modifier = Modifier.align(Alignment.End).heightIn(min = 48.dp),
-            ) {
-                Text(stringResource(id = if (ended) R.string.close else R.string.cancel))
-            }
+    val host = (asking as? AutofillAsking.Site)?.host.orEmpty()
+    KitScreen(title = stringResource(R.string.burner_autofill_fill), onBack = onCancel) {
+        when (ui) {
+            AutofillFillUi.Waiting,
+            AutofillFillUi.Reading,
+            is AutofillFillUi.Filled,
+            AutofillFillUi.Ended -> KitColumn { block("wait") { AutofillWait(stringResource(R.string.burner_autofill_opening)) } }
+            is AutofillFillUi.Checking -> KitColumn { block("wait") { AutofillWait(stringResource(R.string.burner_autofill_checking, ui.site)) } }
+            is AutofillFillUi.Choosing -> AutofillChooser(asking, ui.list, onChoose, onSearch, onMore, onRetry)
+            is AutofillFillUi.AppNotLinked -> AutofillEnd(stringResource(R.string.burner_autofill_app_not_linked, ui.site), "", onCancel)
+            AutofillFillUi.NoLogin -> AutofillEnd(stringResource(R.string.burner_autofill_no_login, host), "", onCancel)
+            is AutofillFillUi.Unavailable -> AutofillEnd(stringResource(R.string.burner_autofill_unavailable), ui.message, onCancel)
+            is AutofillFillUi.Refused -> AutofillEnd(stringResource(R.string.burner_category_login_unavailable), ui.failure.message, onCancel)
         }
     }
 }
 
-/** The logins to pick from: each its username (or title), its title, and the site a search found it for. */
+/** Why nothing fills: the page's words, and the sdk's or the host's own where they gave any. */
 @Composable
-private fun AutofillChoices(choices: List<AutofillChoice>, onChoose: (entryId: String) -> Unit) {
-    Column {
-        choices.forEach { choice ->
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Button) { onChoose(choice.entryId) }
-                    .padding(vertical = 12.dp),
-            ) {
-                Text(choice.username.ifEmpty { choice.title }, style = MaterialTheme.typography.bodyLarge)
-                if (choice.username.isNotEmpty() && choice.title.isNotEmpty()) {
-                    Text(choice.title, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-                }
-                if (choice.site.isNotEmpty() && choice.site != choice.title) {
-                    Text(choice.site, style = MaterialTheme.typography.bodyMedium, color = TextMuted)
-                }
-            }
-            HorizontalDivider()
+private fun AutofillEnd(text: String, detail: String, onClose: () -> Unit) {
+    KitColumn {
+        block("end") { KitMessage(if (detail.isEmpty()) text else "$text\n$detail", action = KitAction(stringResource(R.string.close), onClick = onClose)) }
+    }
+}
+
+@Composable
+private fun AutofillChooser(
+    asking: AutofillAsking,
+    list: AutofillList<AutofillChoice>,
+    onChoose: (entryId: String) -> Unit,
+    onSearch: (query: String) -> Unit,
+    onMore: () -> Unit,
+    onRetry: () -> Unit,
+) {
+    val words = AutofillListWords(
+        search = stringResource(R.string.burner_autofill_search),
+        none = stringResource(R.string.burner_autofill_search_none),
+        failed = stringResource(R.string.burner_logins_failed),
+    )
+    KitColumn(Modifier.imePadding()) {
+        block("asks") {
+            Text(
+                when (asking) {
+                    is AutofillAsking.Site -> stringResource(R.string.burner_autofill_choose, asking.host)
+                    is AutofillAsking.App -> stringResource(R.string.burner_autofill_choose_app)
+                },
+                style = KitType.body,
+            )
         }
+        if (asking is AutofillAsking.App) note(asking.packageName, key = "app")
+        autofillList(list, words, onSearch, onMore, onRetry, key = { "login:${it.entryId}" }) { choice ->
+            KitRow(
+                title = choice.username.ifEmpty { choice.title },
+                titleLines = KIT_WHOLE,
+                supporting = kitFacts(choice.title.takeIf { choice.username.isNotEmpty() }, choice.site.takeIf { it != choice.title }),
+                onClick = { onChoose(choice.entryId) },
+            )
+        }
+    }
+}
+
+/** What a chooser says about its list. */
+@Immutable
+internal data class AutofillListWords(val search: String, val none: String, val failed: String)
+
+/**
+ * A chooser's search field, its rows and what stands after them, for
+ * Burner's two system sheets. The next page comes as its end scrolls into
+ * view, so no list ends before the vault does.
+ */
+internal fun <T> KitColumnScope.autofillList(
+    list: AutofillList<T>,
+    words: AutofillListWords,
+    onSearch: (String) -> Unit,
+    onMore: () -> Unit,
+    onRetry: () -> Unit,
+    key: (T) -> Any,
+    row: @Composable (T) -> Unit,
+) {
+    if (list.search) block("search") { AutofillSearch(list.query, words.search, onSearch) }
+    rows(list.rows, key, row)
+    if (list.rows.isEmpty() && !list.busy && !list.failed) block("none") { KitMessage(words.none) }
+    more(
+        state = when {
+            list.failed -> KitMore.Failed
+            list.busy -> KitMore.Loading
+            list.more -> KitMore.Ready
+            else -> KitMore.End
+        },
+        failed = words.failed,
+        onMore = { if (list.failed) onRetry() else onMore() },
+    )
+}
+
+// the field shows what is asked: the pager may take less than was typed
+@Composable
+private fun AutofillSearch(query: String, label: String, onSearch: (String) -> Unit) {
+    var field by remember { mutableStateOf(TextFieldValue(query)) }
+    KitSearch(
+        value = if (field.text == query) field else field.copy(text = query),
+        onChange = {
+            field = it
+            onSearch(it.text)
+        },
+        label = label,
+    )
+}
+
+/** Something on its way, and what for. */
+@Composable
+internal fun AutofillWait(text: String) {
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(vertical = KitSpace.xxl),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(KitSpace.l),
+    ) {
+        AutofillProgress()
+        Text(text, style = KitType.body, textAlign = TextAlign.Center)
     }
 }
 
@@ -223,13 +219,17 @@ private fun AutofillFillScreenChoosingPreview() {
         AutofillFillScreen(
             asking = AutofillAsking.Site("shop.example"),
             ui = AutofillFillUi.Choosing(
-                listOf(
-                    AutofillChoice("1", "shop.example", "shop@otter-4821.net.example"),
-                    AutofillChoice("2", "shop.example", "orders@heron-0937.net.example"),
+                AutofillList(
+                    listOf(
+                        AutofillChoice("1", "shop.example", "shop@otter-4821.net.example"),
+                        AutofillChoice("2", "shop.example", "orders@heron-0937.net.example"),
+                    ),
                 ),
             ),
             onChoose = {},
             onSearch = {},
+            onMore = {},
+            onRetry = {},
             onCancel = {},
         )
     }
@@ -241,13 +241,17 @@ private fun AutofillFillScreenSearchingPreview() {
     URNetworkTheme {
         AutofillFillScreen(
             asking = AutofillAsking.App("org.example.shop"),
-            ui = AutofillFillUi.Searching(
-                query = "shop",
-                choices = listOf(AutofillChoice("1", "Shop", "shop@otter-4821.net.example", "shop.example")),
-                more = false,
+            ui = AutofillFillUi.Choosing(
+                AutofillList(
+                    rows = listOf(AutofillChoice("1", "Shop", "shop@otter-4821.net.example", "shop.example")),
+                    query = "shop",
+                    search = true,
+                ),
             ),
             onChoose = {},
             onSearch = {},
+            onMore = {},
+            onRetry = {},
             onCancel = {},
         )
     }
@@ -262,6 +266,8 @@ private fun AutofillFillScreenNoLoginPreview() {
             ui = AutofillFillUi.NoLogin,
             onChoose = {},
             onSearch = {},
+            onMore = {},
+            onRetry = {},
             onCancel = {},
         )
     }

@@ -1,7 +1,5 @@
 package com.bringyour.network.ui.settings
 
-import com.bringyour.network.ui.bot.amplifiers.AmplifierPanel
-import com.bringyour.network.ui.bot.amplifiers.AmplifierScope
 
 import com.bringyour.network.ui.components.StillWorkingText
 import com.bringyour.network.ui.components.URSnackbarHost
@@ -105,6 +103,7 @@ import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
@@ -115,6 +114,7 @@ import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.PlanAccountNameLine
+import com.bringyour.network.ui.components.proBenefits
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.TAG
 import com.bringyour.network.ui.Route
@@ -126,7 +126,6 @@ import com.bringyour.network.ui.shared.models.ProvidePowerMode
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
-import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.PageBackground
@@ -140,6 +139,7 @@ import com.bringyour.network.ui.wallet.BittensorKeySignOut
 import com.bringyour.network.ui.wallet.EarningsViewModel
 import com.bringyour.network.ui.wallet.SeekerSignOutcome
 import com.bringyour.network.ui.wallet.SeekerVerifyNotice
+import com.bringyour.network.ui.wallet.requestSeekerVerifyChallenge
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import com.solana.mobilewalletadapter.clientlib.ConnectionIdentity
 import com.solana.mobilewalletadapter.clientlib.MobileWalletAdapter
@@ -149,7 +149,6 @@ import com.solana.mobilewalletadapter.clientlib.successPayload
 import com.solana.publickey.SolanaPublicKey
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.util.Date
 import java.util.TimeZone
 import androidx.core.net.toUri
 import androidx.lifecycle.Lifecycle
@@ -161,7 +160,6 @@ import com.bringyour.network.ui.components.ProvideCellPicker
 import com.bringyour.network.ui.components.ProvideControlModePicker
 import com.bringyour.network.ui.components.ProvidePowerModePicker
 import com.bringyour.network.ui.components.ProvideShareLimitsPicker
-import com.bringyour.network.ui.components.focusRing
 import com.bringyour.sdk.ProvideShareLimits
 import com.bringyour.sdk.ProvideShareStatus
 import com.bringyour.network.location.MockLocationStatus
@@ -210,29 +208,28 @@ fun SettingsScreen(
     // server answers, never Free; retryPlan reads the balance again
     shownPlan: ShownPlan = if (isPro) ShownPlan.Pro else ShownPlan.Free,
     retryPlan: () -> Unit = {},
+    // follows a restored purchase until the plan shows it (RestorePurchasesRow)
+    pollSubscriptionBalance: () -> Unit = {},
     trialReminderEnabled: Boolean = true,
     setTrialReminderEnabled: (Boolean) -> Unit = {},
     // opens Rate URnetwork, the feedback survey, in the five-tab shell
     // (Q-UI-16); null leaves the row out, as today's Support tab holds it
     openRateUrnetwork: (() -> Unit)? = null,
-    openCalendarLinks: (() -> Unit)? = null,
-    openConnectedServices: (() -> Unit)? = null,
-    openModelsSettings: (() -> Unit)? = null,
-    openAgentSettings: (() -> Unit)? = null,
-    openAutomaticApprovals: (() -> Unit)? = null,
-    openPendingApprovals: (() -> Unit)? = null,
-    openPrivacy: (() -> Unit)? = null,
-    openPersonalDisclosures: (() -> Unit)? = null,
+    // the sidecar's pages, in the five-tab shell alone; null leaves them out
+    sidecarSettings: SidecarSettingsLinks? = null,
+    // the way to what a removed device left to confirm, null for none
+    settingsToConfirm: (@Composable () -> Unit)? = null,
+    // leads to one of the person's Teams, in the five-tab shell alone
+    openTeam: ((networkId: String) -> Unit)? = null,
     productUpdatesOpenedByPrompt: Boolean = false,
     mockLocationViewModel: MockLocationViewModel = hiltViewModel(),
     logExportViewModel: LogExportViewModel = hiltViewModel(),
-    openNetworkDisclosures: (() -> Unit)? = null,
-    // this member's other devices and their revocation review (L18); null leaves the row out
-    openOtherDevices: (() -> Unit)? = null,
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val activity = LocalView.current.findViewTreeLifecycleOwner() as? ComponentActivity
     val mockLocationState by mockLocationViewModel.state.collectAsState()
+    val hostedProxies = (LocalContext.current.applicationContext as? MainApplication)?.hostedProxies
+    val cloudProxyEntry = hostedProxies?.collectAsState()?.value?.entry ?: Sdk.HostedProxiesEntryUnchanged
 
     LaunchedEffect(Unit) {
         mockLocationViewModel.refreshEligibility()
@@ -265,9 +262,9 @@ fun SettingsScreen(
     val planAccountName = remember(planAccountNetworkName, planAccountGuest) {
         Sdk.planAccountName(planAccountNetworkName, planAccountGuest)
     }
-    val authMethods = remember(networkUser) { networkUser?.let { parseAuthMethods(it) } ?: emptyList() }
+    val authMethods = networkUser?.authMethods ?: emptyList()
     // Change email, while the account has an email sign-in (NetworkUser.EmailSignIn)
-    val emailChangeAvailable = remember(networkUser) { networkUser?.emailSignIn()?.isNotEmpty() == true }
+    val emailChangeAvailable = networkUser?.emailSignIn?.isNotEmpty() == true
     val isAddingAuth = settingsViewModel.isAddingAuth.collectAsState().value
     val isRemovingAuth = settingsViewModel.isRemovingAuth.collectAsState().value
 
@@ -356,22 +353,6 @@ fun SettingsScreen(
             // `connect` dispatches an association intent to MWA-compatible wallet apps.
             activityResultSender?.let { activityResultSender ->
 
-                // Instantiate the MWA client object
-                val walletAdapter = MobileWalletAdapter(
-                    connectionIdentity = ConnectionIdentity(
-                        identityUri = solanaUri,
-                        iconUri = iconUri,
-                        identityName = identityName,
-                    ),
-                )
-                walletAdapter.blockchain = Solana.Mainnet
-
-                val timestamp = Date().time.toString()
-                val message = "Verify Seeker Token Holder - $timestamp"
-                val result = walletAdapter.transact(activityResultSender) { authResult ->
-                    signMessagesDetached(arrayOf(message.toByteArray()), arrayOf((authResult.accounts.first().publicKey)))
-                }
-
                 val showNotice: (SeekerVerifyNotice) -> Unit = { notice ->
                     val noticeMessage = when (notice) {
                         SeekerVerifyNotice.NoWalletApp ->
@@ -389,6 +370,29 @@ fun SettingsScreen(
                             duration = SnackbarDuration.Indefinite
                         )
                     }
+                }
+
+                // the wallet signs a challenge issued to this network for a
+                // Seeker verify, which the server takes once
+                val api = (context.applicationContext as? MainApplication)?.api
+                val message = api?.let { requestSeekerVerifyChallenge(it) }
+                if (message == null) {
+                    showNotice(SeekerVerifyNotice.Failed)
+                    return@let
+                }
+
+                // Instantiate the MWA client object
+                val walletAdapter = MobileWalletAdapter(
+                    connectionIdentity = ConnectionIdentity(
+                        identityUri = solanaUri,
+                        iconUri = iconUri,
+                        identityName = identityName,
+                    ),
+                )
+                walletAdapter.blockchain = Solana.Mainnet
+
+                val result = walletAdapter.transact(activityResultSender) { authResult ->
+                    signMessagesDetached(arrayOf(message.toByteArray()), arrayOf((authResult.accounts.first().publicKey)))
                 }
 
                 // a wallet app that cannot sign is shown, not only logged
@@ -459,6 +463,13 @@ fun SettingsScreen(
                 onLanded = { productUpdatesLanded = true },
             )
         },
+        restorePurchasesRow = {
+            RestorePurchasesRow(
+                planViewModel = planViewModel,
+                snackbarHostState = snackbarHostState,
+                pollSubscriptionBalance = pollSubscriptionBalance,
+            )
+        },
         earningsEmailRow = {
             EarningsEmailRow(
                 state = settingsViewModel.earningsEmail,
@@ -483,6 +494,7 @@ fun SettingsScreen(
         deleteAccountWarning = settingsViewModel.deleteAccountWarning.collectAsState().value,
         deleteAccountConnections = settingsViewModel.deleteAccountConnections.collectAsState().value,
         openSubscriptionCancelPage = settingsViewModel.openSubscriptionCancelPage,
+        openTeam = openTeam,
         routeLocal = settingsViewModel.routeLocal.collectAsState().value,
         toggleRouteLocal = settingsViewModel.toggleRouteLocal,
         snackbarHostState = snackbarHostState,
@@ -507,7 +519,7 @@ fun SettingsScreen(
         setDisplayAuthCodeDialog = settingsViewModel.setIsPresentingAuthCodeDialog,
         provideIndicatorColor = settingsViewModel.provideIndicatorColor,
         provideIndicatorRingColor = settingsViewModel.provideIndicatorRingColor,
-        stripePortalUrl = settingsViewModel.stripePortalUrl.collectAsState().value,
+        openStripePortal = settingsViewModel.openStripePortal,
         currentStore = currentStore,
         planNotices = planNotices,
         authMethods = authMethods,
@@ -535,12 +547,22 @@ fun SettingsScreen(
             navController.navigate(Route.MockLocationGuide)
         },
         showCloudProxyEntry = CloudProxy.entryVisible(accountViewModel.loginMode),
-        onCloudProxyClick = {
+        cloudProxyEntry = cloudProxyEntry,
+        onCloudProxyClick = click@{
+            // an account that needs Pro for a hosted proxy: the app's own
+            // upgrade screen, never the page, which sells Pro
+            if (CloudProxy.entryOpensUpgrade(cloudProxyEntry)) {
+                navController.navigateToUpgrade(Sdk.PaywallEntryPointFeatureGate, Sdk.PaywallFeatureProxyProtocol)
+                return@click
+            }
             // Open the existing ur.io cloud proxies page (P150). Opened without a
             // one-time auth code for now; see CloudProxy for the signed-in follow-up.
             val linkHostName = (context.applicationContext as? MainApplication)
                 ?.deviceManager?.networkSpace?.linkHostName
-            val proxiesUrl = CloudProxy.proxiesUrl(linkHostName)
+            val proxiesUrl = CloudProxy.proxiesUrl(
+                linkHostName,
+                storeApp = CloudProxy.isStoreApp(BuildConfig.BRINGYOUR_BUNDLE_DISTRIBUTION),
+            )
             runCatching {
                 context.startActivity(Intent(Intent.ACTION_VIEW, proxiesUrl.toUri()))
             }
@@ -553,16 +575,8 @@ fun SettingsScreen(
             navController.navigate(Route.LogViewer)
         },
         openRateUrnetwork = openRateUrnetwork,
-        openCalendarLinks = openCalendarLinks,
-        openConnectedServices = openConnectedServices,
-        openModelsSettings = openModelsSettings,
-        openAgentSettings = openAgentSettings,
-        openAutomaticApprovals = openAutomaticApprovals,
-        openPendingApprovals = openPendingApprovals,
-        openPrivacy = openPrivacy,
-        openPersonalDisclosures = openPersonalDisclosures,
-        openNetworkDisclosures = openNetworkDisclosures,
-        openOtherDevices = openOtherDevices,
+        sidecarSettings = sidecarSettings,
+        settingsToConfirm = settingsToConfirm,
     )
 
     if (isPresentingRenameDevice) {
@@ -805,6 +819,8 @@ private fun SettingsScreen(
     productUpdatesRow: @Composable () -> Unit = {},
     // the "Send me earnings emails" row under it (EarningsEmailRow)
     earningsEmailRow: @Composable () -> Unit = {},
+    // "Restore purchases" under the balance codes, on the Play build (RestorePurchasesRow)
+    restorePurchasesRow: @Composable () -> Unit = {},
     provideControlMode: ProvideControlMode,
     setProvideControlMode: (ProvideControlMode) -> Unit,
     deviceName: String = "",
@@ -820,9 +836,11 @@ private fun SettingsScreen(
     // the delete dialog's warning about store subscriptions, the sdk's
     // (DeleteAccountWarning), and each subscription's cancel page
     deleteAccountWarning: DeleteAccountWarning = DeleteAccountWarning(checking = false),
+    openSubscriptionCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit = { _, onPage -> PortalPages.unavailable(onPage) },
+    // leads to a Team that the dialog names, null where the app has no page of it
+    openTeam: ((networkId: String) -> Unit)? = null,
     // the sign-ins at other companies the deletion ends first
     deleteAccountConnections: DeleteAccountConnections = DeleteAccountConnections.None,
-    openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { _, onPage -> onPage(null) },
     routeLocal: Boolean,
     toggleRouteLocal: () -> Unit,
     snackbarHostState: SnackbarHostState,
@@ -846,7 +864,8 @@ private fun SettingsScreen(
     setDisplayAuthCodeDialog: (Boolean) -> Unit,
     provideIndicatorColor: Color,
     provideIndicatorRingColor: Color? = null,
-    stripePortalUrl: String?,
+    // Manage subscription's billing portal, made on the tap (PortalPage)
+    openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit = PortalPages.unavailable,
     currentStore: String? = null,
     // the lines under the plan row (PaymentPastDueNotice, TrialStatusLine)
     planNotices: @Composable () -> Unit = {},
@@ -869,6 +888,8 @@ private fun SettingsScreen(
     onToggleMockLocation: () -> Unit = {},
     onOpenMockLocationGuide: () -> Unit = {},
     showCloudProxyEntry: Boolean = false,
+    // what the entry says and opens: a Sdk.HostedProxiesEntry constant
+    cloudProxyEntry: String = Sdk.HostedProxiesEntryUnchanged,
     onCloudProxyClick: () -> Unit = {},
     // Export Logs and View Logs, under Developer (LogExport.kt,
     // LogViewerScreen.kt)
@@ -878,16 +899,10 @@ private fun SettingsScreen(
     // the Rate URnetwork row under Stay in touch, in the five-tab shell
     // alone (Q-UI-16); null leaves it out
     openRateUrnetwork: (() -> Unit)? = null,
-    openCalendarLinks: (() -> Unit)? = null,
-    openConnectedServices: (() -> Unit)? = null,
-    openModelsSettings: (() -> Unit)? = null,
-    openAgentSettings: (() -> Unit)? = null,
-    openAutomaticApprovals: (() -> Unit)? = null,
-    openPendingApprovals: (() -> Unit)? = null,
-    openPrivacy: (() -> Unit)? = null,
-    openPersonalDisclosures: (() -> Unit)? = null,
-    openNetworkDisclosures: (() -> Unit)? = null,
-    openOtherDevices: (() -> Unit)? = null,
+    // the sidecar's pages, in the five-tab shell alone; null leaves them out
+    sidecarSettings: SidecarSettingsLinks? = null,
+    // the way to what a removed device left to confirm, null for none
+    settingsToConfirm: (@Composable () -> Unit)? = null,
 ) {
 
     val context = LocalContext.current
@@ -1038,6 +1053,7 @@ private fun SettingsScreen(
                 )
             }
 
+            restorePurchasesRow()
 
             Spacer(modifier = Modifier.height(32.dp))
 
@@ -1201,42 +1217,13 @@ private fun SettingsScreen(
              */
             AppearanceSettingsRow()
 
-            if (openPendingApprovals != null) {
-                SidecarSettingsRow(R.string.settings_pending_approvals, onClick = openPendingApprovals)
-                com.bringyour.network.ui.bot.providers.ProviderSettingsRow { open ->
-                    SidecarSettingsRow(R.string.overrun_title, onClick = open)
+            if (sidecarSettings != null) {
+                Spacer(modifier = Modifier.height(32.dp))
+                settingsToConfirm?.let {
+                    it()
+                    Spacer(modifier = Modifier.height(16.dp))
                 }
-            }
-            if (openAutomaticApprovals != null) {
-                SidecarSettingsRow(R.string.settings_auto_approval_title, onClick = openAutomaticApprovals)
-            }
-            if (openPrivacy != null) {
-                SidecarSettingsRow(R.string.private_title, onClick = openPrivacy)
-            }
-            if (openPersonalDisclosures != null) {
-                SidecarSettingsRow(R.string.settings_personal_disclosures, onClick = openPersonalDisclosures)
-            }
-            if (openNetworkDisclosures != null) {
-                SidecarSettingsRow(R.string.network_disclosures_title, onClick = openNetworkDisclosures)
-            }
-            if (openOtherDevices != null) {
-                SidecarSettingsRow(R.string.other_device_title, onClick = openOtherDevices)
-            }
-            if (openCalendarLinks != null) {
-                SidecarSettingsRow(R.string.calendar_links_title, onClick = openCalendarLinks)
-            }
-            if (openModelsSettings != null) {
-                SidecarSettingsRow(R.string.models_title, onClick = openModelsSettings)
-                var target by remember { mutableStateOf<AmplifierScope?>(null) }
-                SidecarSettingsRow(R.string.amp_memory) { target = AmplifierScope(memoryOnly = true) }
-                SidecarSettingsRow(R.string.amp_default) { target = AmplifierScope() }
-                target?.let { AmplifierPanel(it, { target = null }) }
-            }
-            if (openConnectedServices != null) {
-                SidecarSettingsRow(R.string.settings_connected_services, onClick = openConnectedServices)
-            }
-            if (openAgentSettings != null) {
-                SidecarSettingsRow(R.string.bot_agents_title, onClick = openAgentSettings)
+                SidecarSettings(sidecarSettings)
             }
 
             Spacer(modifier = Modifier.height(32.dp))
@@ -1632,7 +1619,8 @@ private fun SettingsScreen(
             // WireGuard, OpenVPN and SOCKS profiles are available on Pro. Hidden
             // for guests (no account). "Use on a TV, console or router" (owner
             // D7, 2026-12-15): the title and note are the other apps' proxies row
-            // strings, so the entry reads the same on every platform.
+            // strings, so the entry reads the same on every platform. The note
+            // follows what the server reports of hosted proxies (cloudProxyEntry).
             if (showCloudProxyEntry) {
                 Spacer(modifier = Modifier.height(18.dp))
 
@@ -1652,16 +1640,25 @@ private fun SettingsScreen(
                             modifier = Modifier.testTag("acceptance.cloud_proxy_entry")
                         )
 
-                        // decorative: the note below says the row opens the browser
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Outlined.Outbound,
-                            contentDescription = null,
-                            tint = TextMuted
-                        )
+                        // decorative: the note below says the row opens the
+                        // browser, or that a hosted proxy needs Pro
+                        if (CloudProxy.entryOpensUpgrade(cloudProxyEntry)) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                                contentDescription = null,
+                                tint = TextFaint
+                            )
+                        } else {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Outlined.Outbound,
+                                contentDescription = null,
+                                tint = TextMuted
+                            )
+                        }
                     }
 
                     Text(
-                        stringResource(id = R.string.use_on_tv_console_router_note),
+                        stringResource(id = CloudProxy.entryNoteId(cloudProxyEntry)),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
@@ -1698,6 +1695,13 @@ private fun SettingsScreen(
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
+            if (sidecarSettings != null && notificationsAllowed) {
+                Text(
+                    stringResource(id = R.string.sidecar_notice_late),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = TextMuted
+                )
+            }
 
             Spacer(modifier = Modifier.height(12.dp))
 
@@ -1988,7 +1992,7 @@ private fun SettingsScreen(
                             Column() {
 
                                 Text(
-                                    stringResource(id = R.string.pro_benefits_tooltip),
+                                    proBenefits(),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = BlueLight
                                 )
@@ -2024,8 +2028,9 @@ private fun SettingsScreen(
                 }
 
                 if (shownPlan.sellsPro) {
+                    // the free plan's plan row offers Pro in the Get Pro words, not "Change" (owner 2026-12-21)
                     Text(
-                        stringResource(id = R.string.change),
+                        stringResource(id = R.string.get_pro),
                         style = TextStyle(
                             color = BlueMedium
                         ),
@@ -2039,7 +2044,7 @@ private fun SettingsScreen(
 
                     // a one-time crypto payment does not renew and has nothing to manage
                     // (src/cryptoPay); otherwise the flavor's manage button
-                    SubscriptionManageLine(currentStore = currentStore, stripePortalUrl = stripePortalUrl)
+                    SubscriptionManageLine(currentStore = currentStore, openStripePortal = openStripePortal)
 
                 }
             }
@@ -2106,24 +2111,27 @@ private fun SettingsScreen(
                 )
             }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
-                        navController.navigate(Route.Developer)
-                    }
-                    .padding(vertical = 6.dp),
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(
-                    stringResource(id = R.string.dev_open_tools),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                Icon(
-                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                    contentDescription = null,
-                    tint = TextFaint,
-                )
+            // the five-tab shell has them in Account
+            if (sidecarSettings == null) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            navController.navigate(Route.Developer)
+                        }
+                        .padding(vertical = 6.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        stringResource(id = R.string.dev_open_tools),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    Icon(
+                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                        contentDescription = null,
+                        tint = TextFaint,
+                    )
+                }
             }
 
             Spacer(modifier = Modifier.height(20.dp))
@@ -2372,6 +2380,19 @@ private fun SettingsScreen(
                         )
                     }
 
+                    DeleteAccountStorage(deleteAccountWarning, enabled = !isDeletingAccount) { setShowDeleteAccountDialog(false) }
+
+                    DeleteAccountTeams(
+                        warning = deleteAccountWarning,
+                        openTeam = openTeam?.let { open ->
+                            { networkId ->
+                                setShowDeleteAccountDialog(false)
+                                open(networkId)
+                            }
+                        },
+                        enabled = !isDeletingAccount,
+                    )
+
                     if (keyNeedsBackup) {
                         Spacer(modifier = Modifier.height(8.dp))
 
@@ -2449,7 +2470,7 @@ private fun SettingsScreen(
 
                     // waits while the sdk checks the subscriptions and this device its sign-ins
                     val deleteEnabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking &&
-                        deleteAccountConnections != DeleteAccountConnections.Checking
+                        deleteAccountConnections.canDelete
                     val askForDeletion: (Boolean) -> Unit = { anyway ->
                         deleteAccount(
                             { signedOutDevice, committedNetworkId ->
@@ -2489,9 +2510,7 @@ private fun SettingsScreen(
                         )
                     }
 
-                    if (deleteAccountConnections is DeleteAccountConnections.NotEnded ||
-                        deleteAccountConnections == DeleteAccountConnections.CheckFailed
-                    ) {
+                    if (deleteAccountConnections.canDeleteAnyway) {
                         URButton(
                             onClick = { askForDeletion(true) },
                             style = ButtonStyle.OUTLINE,
@@ -2547,47 +2566,60 @@ private fun SettingsScreen(
     }
 }
 
+/** Which Teams still need the person's signature, with the way to each. The person may go without giving it. */
+@Composable
+private fun DeleteAccountTeams(warning: DeleteAccountWarning, openTeam: ((networkId: String) -> Unit)?, enabled: Boolean) {
+    warning.teams.forEach { team ->
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(stringResource(id = team.lineRes, pageName(team.name)), style = MaterialTheme.typography.bodyLarge)
+        if (openTeam != null) {
+            TextButton(onClick = { openTeam(team.networkId) }, enabled = enabled, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)) {
+                Text(stringResource(id = R.string.provider_key_open, pageName(team.name)))
+            }
+        }
+    }
+    if (warning.teamsUnread) {
+        Spacer(modifier = Modifier.height(12.dp))
+        Text(stringResource(id = R.string.delete_account_teams_unread), style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
 /**
  * The sign-ins at other companies that deleting the account ends first: those
  * it will end, or those a company did not, each with the page where the person
  * removes URnetwork themselves where the company ends no single sign-in.
  */
 @Composable
-private fun DeleteAccountConnectionsList(connections: DeleteAccountConnections) {
+internal fun DeleteAccountConnectionsList(connections: DeleteAccountConnections) {
     val uriHandler = LocalUriHandler.current
-    val signIns = when (connections) {
-        DeleteAccountConnections.None -> return
-        DeleteAccountConnections.Checking, DeleteAccountConnections.CheckFailed -> emptyList()
-        is DeleteAccountConnections.Listed -> connections.signIns
-        is DeleteAccountConnections.NotEnded -> connections.signIns
-    }
-    val line = when (connections) {
-        DeleteAccountConnections.Checking -> R.string.delete_account_connections_checking
-        DeleteAccountConnections.CheckFailed -> R.string.delete_account_connections_check_failed
-        is DeleteAccountConnections.NotEnded -> R.string.delete_account_connections_not_ended
+    val line = when (connections.stateId) {
+        Sdk.SidecarAccountSignInsNone -> return
+        Sdk.SidecarAccountSignInsReading -> R.string.delete_account_connections_checking
+        Sdk.SidecarAccountSignInsUnread -> R.string.delete_account_connections_check_failed
+        Sdk.SidecarAccountSignInsNotEnded -> R.string.delete_account_connections_not_ended
         else -> R.string.delete_account_connections
     }
-    val failed = connections is DeleteAccountConnections.NotEnded || connections == DeleteAccountConnections.CheckFailed
+    val reading = connections.stateId == Sdk.SidecarAccountSignInsReading
     Spacer(modifier = Modifier.height(12.dp))
     Text(
         stringResource(id = line),
-        style = if (connections is DeleteAccountConnections.Listed) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodyMedium,
+        style = if (reading || connections.canDeleteAnyway) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
         color = when {
-            failed -> TextDanger
-            connections == DeleteAccountConnections.Checking -> TextMuted
+            connections.canDeleteAnyway -> TextDanger
+            reading -> TextMuted
             else -> Color.Unspecified
         }
     )
-    signIns.forEach { signIn ->
+    connections.signIns.forEach { signIn ->
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             if (signIn.account.isEmpty()) signIn.name
             else stringResource(id = R.string.delete_account_connections_row, signIn.name, signIn.account),
             style = MaterialTheme.typography.bodyMedium
         )
-        signIn.page?.let { page ->
+        if (signIn.page.isNotEmpty()) {
             TextButton(
-                onClick = { runCatching { uriHandler.openUri(page) } },
+                onClick = { runCatching { uriHandler.openUri(signIn.page) } },
                 contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
             ) {
                 Text(stringResource(id = R.string.delete_account_connections_page, signIn.name))
@@ -2607,13 +2639,14 @@ private fun DeleteAccountConnectionsList(connections: DeleteAccountConnections) 
 @Composable
 private fun DeleteAccountSubscriptionWarning(
     warning: DeleteAccountWarning,
-    openCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit,
+    openCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit,
 ) {
     val uriHandler = LocalUriHandler.current
     val locale = LocalConfiguration.current.locales[0]
-    // the store whose page is on its way, and a page that did not open
+    // the store whose page is on its way, and the line of a page that did not
+    // open (sign in again when the network credential stops the portal)
     var openingStore by remember { mutableStateOf<String?>(null) }
-    var openFailed by remember { mutableStateOf(false) }
+    var openFailedLine by remember { mutableStateOf<Int?>(null) }
 
     if (warning.checking) {
         Spacer(modifier = Modifier.height(8.dp))
@@ -2658,13 +2691,14 @@ private fun DeleteAccountSubscriptionWarning(
         TextButton(
             onClick = {
                 openingStore = subscription.store
-                openFailed = false
-                openCancelPage(subscription.store) { url ->
+                openFailedLine = null
+                openCancelPage(subscription.store) { page ->
                     openingStore = null
-                    if (url == null) {
-                        openFailed = true
-                    } else {
-                        runCatching { uriHandler.openUri(url) }.onFailure { openFailed = true }
+                    when (page) {
+                        is PortalPage.Failed -> openFailedLine = page.line
+                        is PortalPage.Opened -> runCatching { uriHandler.openUri(page.url) }.onFailure {
+                            openFailedLine = R.string.subscription_portal_open_failed
+                        }
                     }
                 }
             },
@@ -2674,9 +2708,9 @@ private fun DeleteAccountSubscriptionWarning(
             Text(stringResource(id = R.string.site_sub_cancel))
         }
     }
-    if (openFailed) {
+    openFailedLine?.let { line ->
         Text(
-            stringResource(id = R.string.subscription_portal_open_failed),
+            stringResource(id = line),
             style = MaterialTheme.typography.bodyMedium,
             color = TextDanger
         )
@@ -2724,7 +2758,6 @@ private fun SettingsScreenPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2799,7 +2832,6 @@ private fun SettingsScreenSupporterPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2842,7 +2874,6 @@ private fun SettingsScreenNotificationsDisabledPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2885,7 +2916,6 @@ private fun SettingsScreenNotificationsAllowedPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2897,9 +2927,13 @@ private fun SettingsScreenNotificationsAllowedPreview() {
     }
 }
 
+/** The delete dialog over Settings, drawn from state alone. */
 @Preview
 @Composable
-private fun SettingsScreenDeleteAccountDialogPreview() {
+internal fun SettingsScreenDeleteAccountDialogPreview(
+    warning: DeleteAccountWarning = DeleteAccountWarning(checking = false),
+    networkName: String? = "ur_network",
+) {
     val navController = rememberNavController()
     URNetworkTheme {
         SettingsScreen(
@@ -2911,11 +2945,12 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
             requestAllowNotifications = {},
             provideControlMode = ProvideControlMode.AUTO,
             setProvideControlMode = {},
-            networkName = "ur_network",
+            networkName = networkName,
             showDeleteAccountDialog = true,
             setShowDeleteAccountDialog = {},
             deleteAccount = { _, _, _ -> },
             isDeletingAccount = false,
+            deleteAccountWarning = warning,
             routeLocal = false,
             toggleRouteLocal = {},
             snackbarHostState = remember { SnackbarHostState() },
@@ -2929,7 +2964,6 @@ private fun SettingsScreenDeleteAccountDialogPreview() {
             isCreatingAuthCode = false,
             setDisplayAuthCodeDialog = {},
             provideIndicatorColor = Green,
-            stripePortalUrl = null,
             authMethods = listOf("email"),
             onRemoveAuthMethod = {},
             onAddAuthMethodClick = {},
@@ -2956,17 +2990,4 @@ internal fun seedphraseLineText(context: Context, line: SeedphraseLine): String 
     SeedphraseLine.GenerateOutcomeUnknown -> context.getString(R.string.seedphrase_generate_outcome_unknown)
     SeedphraseLine.Busy -> context.getString(R.string.api_error_busy)
     SeedphraseLine.SignInAgain -> context.getString(R.string.api_error_sign_in_again)
-}
-
-@Composable
-private fun SidecarSettingsRow(@androidx.annotation.StringRes title: Int, onClick: () -> Unit) {
-    Row(
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).focusRing()
-            .clickable(role = Role.Button, onClick = onClick).padding(vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(stringResource(title), style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextFaint)
-    }
 }

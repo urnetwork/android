@@ -62,6 +62,15 @@ class AdaptiveLayoutTest {
     }
 
     @Test
+    fun aShortWindowTakesTheRailWhereEveryTabFitsIt() {
+        assertEquals(NavigationLayout.Rail, navigationLayoutFor(phoneLandscape.first, phoneLandscape.second, tabletop = false, railFits = true))
+        // nothing else about the rule changes
+        assertEquals(NavigationLayout.BottomBar, navigationLayoutFor(599f, 360f, tabletop = false, railFits = true))
+        assertEquals(NavigationLayout.BottomBar, navigationLayoutFor(fold8InnerLandscape.first, fold8InnerLandscape.second, tabletop = true, railFits = true))
+        assertEquals(NavigationLayout.Rail, navigationLayoutFor(600f, 900f, tabletop = false, railFits = false))
+    }
+
+    @Test
     fun compactWidthKeepsThePhoneDrawer() {
         assertEquals(ConnectArrangement.Drawer, connectArrangementFor(phonePortrait.first, phonePortrait.second, null))
         assertEquals(ConnectArrangement.Drawer, connectArrangementFor(flipCover.first, flipCover.second, null))

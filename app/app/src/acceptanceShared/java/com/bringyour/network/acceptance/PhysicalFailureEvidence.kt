@@ -83,6 +83,11 @@ internal class PhysicalFailureEvidence {
                 timeoutMillis = error.timeoutMillis
                 publicReadiness = error.publicReadiness
             }
+            is PhysicalEgressProbeFailure -> {
+                stage = "egress-probe"
+                failure = "egress-probe-failed"
+                publicReadiness = error.publicReadiness
+            }
             is PhysicalVpnConsentMissing -> {
                 stage = "vpn-consent"
                 failure = "vpn-consent-missing"

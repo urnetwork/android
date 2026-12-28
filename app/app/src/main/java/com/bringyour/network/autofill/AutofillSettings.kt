@@ -27,10 +27,13 @@ data class AutofillSettings(
     val maxNodeCount: Int,
     // The fields one fill sets. A form with more is offered nothing.
     val maxFieldCount: Int,
-    // The logins the chooser lists for one site; past this many the fill
-    // refuses rather than show a part as the whole. A native app's search
-    // shows this many of its matches, and says when more match.
+    // The logins or addresses in one page of a chooser. A longer list goes
+    // on as it scrolls, and narrows by what the person types.
     val maxLoginCount: Int,
+    // What a chooser's search asks for: this much of what the person typed,
+    val maxSearchChars: Int,
+    // once they paused for this long.
+    val searchWaitMillis: Long,
     // How long the fill waits for the app's Sidecar and its mail once the
     // person picked Fill with Burner (QD-1705).
     val sidecarWaitMillis: Long,
@@ -72,6 +75,8 @@ data class AutofillSettings(
             maxNodeCount = 4_000,
             maxFieldCount = 16,
             maxLoginCount = 64,
+            maxSearchChars = 64,
+            searchWaitMillis = 250,
             sidecarWaitMillis = 30_000,
             chooserWaitMillis = 1_500,
             fillWindowMillis = 120_000,

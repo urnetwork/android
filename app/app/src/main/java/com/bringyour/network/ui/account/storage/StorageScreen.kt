@@ -1,469 +1,662 @@
 package com.bringyour.network.ui.account.storage
 
-import android.text.BidiFormatter
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
+import android.text.format.DateUtils
 import android.text.format.Formatter
-import androidx.compose.foundation.layout.Arrangement
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material3.Button
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
-import com.bringyour.network.sidecar.sidecarStateWords
-import com.bringyour.network.sidecar.sidecarSurfaceShows
-import com.bringyour.network.ui.components.focusRing
-import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.shell.ComingScreen
-import com.bringyour.network.ui.shell.SidecarArea
-import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.TopBarTitleTextStyle
-import com.bringyour.network.ui.theme.URNetworkTheme
-import kotlinx.coroutines.delay
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.bot.balance.StorageKept
+import com.bringyour.network.ui.kit.KIT_WHOLE
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAttention
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitColumn
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitDot
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitPanes
+import com.bringyour.network.ui.kit.KitProgress
+import com.bringyour.network.ui.kit.KitProgressLines
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitStaleLine
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
 
-/**
- * Account › Storage (ST3): where the network's data lives, the quiet sync
- * status (ST2), "Storage full" (ST2), this device's part with its cap or its
- * cache and the held store's format (ST4, StorageCapCard.kt), and a phone
- * island's backup switch (Q-UI-72), over the sdk's Storage(); a controller
- * that answers Coming draws the area's coming state.
- * Island holders can open Paired devices (ST18) and join the network's store
- * they found (ST7's first step). Future work includes
- * Export (ST5), Import (ST16), Keep offline, a grace's days and
- * Move now (ST14), and an enclave's countdown (ST17).
- */
+/** What Storage asks for. */
+internal interface StorageActions {
+    fun refresh() = Unit
+    fun saveCap(part: StoragePart, byteCount: Long) = Unit
+
+    /** What follows from a cap, an Sdk.SidecarStorageCap*. */
+    fun capEffect(byteCount: Long): String = Sdk.SidecarStorageCapFits
+    fun setBackup(on: Boolean) = Unit
+    fun export(folder: Uri) = Unit
+    fun resumeExport() = Unit
+    fun dismissNotice() = Unit
+    fun deleteLeft(key: String) = Unit
+    fun removeCompiler() = Unit
+
+    /** Makes a git repository, or finishes the one of that name. [forTeam] lets the Team see it. */
+    fun makeRepository(name: String, forTeam: Boolean) = Unit
+    fun dismissRepositoryAnswer() = Unit
+}
+
+/** Where Storage leads. [chooseIndexer] is null for a person who may not choose. */
+internal class StorageLinks(
+    val pair: () -> Unit = {},
+    val chooseIndexer: (() -> Unit)? = null,
+    // CL10, for storage on a machine in the person's own cloud
+    val cloudMachines: () -> Unit = {},
+    // moves this network's storage to URnetwork, as Pro includes it
+    val moveToHosted: () -> Unit = {},
+    // moves it to this phone, or to another of the person's devices
+    val moveHome: () -> Unit = {},
+    val moveToDevice: () -> Unit = {},
+    // the pages that the card about a plan's end opens; the export is this page's own
+    val planEnd: StorageMoveLinks = StorageMoveLinks(),
+    // to a storage of this device's own that isn't in use, by the id the device had with it
+    val takeBack: (String) -> Unit = {},
+    // ST19, the versions that each change of a file left
+    val oldVersions: () -> Unit = {},
+    // T45, the changes made here that the storage didn't take
+    val unsent: () -> Unit = {},
+    // a whole copy of what the person has, readable without the app
+    val takeout: () -> Unit = {},
+    // the files that this phone has beside its network's storage come into it
+    val join: () -> Unit = {},
+    // the devices that keep a full copy
+    val copies: () -> Unit = {},
+    // an export or a takeout comes back into the storage
+    val bringBack: () -> Unit = {},
+)
+
+/** ST2 to ST5: where the network's data lives, this device's part of it, and an export. */
 @Composable
 internal fun StorageScreen(
     viewModel: StorageViewModel,
+    links: StorageLinks,
     onBack: () -> Unit,
-    onChooseStore: (() -> Unit)? = null,
+    // whether another page leads to "New repository", until its form is open
+    wantsRepository: Boolean = false,
+    onRepositoryOpened: () -> Unit = {},
+    // the same for the export
+    wantsExport: Boolean = false,
+    onExportOpened: () -> Unit = {},
+    // the key of the repository whose page another page leads to, "" for none
+    wantedPage: String = "",
+    onPageOpened: () -> Unit = {},
 ) {
-    var showPairing by remember { mutableStateOf(false) }
-    if (showPairing) {
-        StoragePairScreen(onBack = { showPairing = false }, onChooseStore = onChooseStore)
-        return
-    }
+    val page = viewModel.storage
     val host by viewModel.hostState.collectAsState()
-    LifecycleResumeEffect(viewModel) {
-        viewModel.setVisible(true)
-        onPauseOrDispose { viewModel.setVisible(false) }
-    }
-    val model = viewModel.model
-    val ui = model.ui
-    // nothing tells of a join's progress, which waits on another device
-    LaunchedEffect(viewModel) {
-        while (true) {
-            delay(STORAGE_JOIN_READ_MILLIS)
-            model.readJoin()
+    val actions = remember(viewModel) {
+        object : StorageActions {
+            override fun refresh() {
+                page.controller?.refresh()
+            }
+
+            override fun saveCap(part: StoragePart, byteCount: Long) {
+                page.controller?.saveCap(part.id, byteCount)
+            }
+
+            override fun capEffect(byteCount: Long) = page.controller?.getCapEffect(byteCount) ?: Sdk.SidecarStorageCapFits
+
+            override fun setBackup(on: Boolean) {
+                page.controller?.setBackupOn(on)
+            }
+
+            override fun export(folder: Uri) = viewModel.export(folder)
+
+            override fun resumeExport() {
+                page.controller?.resumeExport()
+            }
+
+            override fun dismissNotice() {
+                page.controller?.dismissNotice()
+            }
+
+            override fun deleteLeft(key: String) {
+                viewModel.left.controller?.delete(key)
+            }
+
+            override fun removeCompiler() {
+                viewModel.compiler.controller?.remove()
+            }
+
+            override fun makeRepository(name: String, forTeam: Boolean) {
+                page.controller?.makeRepository(name, forTeam)
+            }
+
+            override fun dismissRepositoryAnswer() {
+                page.controller?.dismissRepositoryAnswer()
+            }
         }
     }
-    if (ui.view == StorageView.Coming) {
-        ComingScreen(area = SidecarArea.STORAGE, onBack = onBack)
-        return
+    StorageFrame(
+        page.shown(), host, actions, links, onBack,
+        left = viewModel.left.shown().orEmpty(),
+        takeout = viewModel.takeout.shown(),
+        compiler = viewModel.compiler.shown(),
+        wantsRepository = wantsRepository,
+        onRepositoryOpened = onRepositoryOpened,
+        wantsExport = wantsExport,
+        onExportOpened = onExportOpened,
+        wantedPage = wantedPage,
+        onPageOpened = onPageOpened,
+    ) { row, new, close -> RepositoryPage(viewModel, row, new, close) }
+}
+
+private const val CAP = "cap"
+private const val EXPORT = "export"
+private const val REPOSITORY = "repository:"
+
+/** The page in its frame, drawn from state alone. */
+@Composable
+internal fun StorageFrame(
+    ui: StorageUi?,
+    host: SidecarHostState,
+    actions: StorageActions,
+    links: StorageLinks,
+    onBack: () -> Unit,
+    opened: String = "",
+    left: List<LeftStorage> = emptyList(),
+    // the readable copy, null until it is known: its row is there all the same
+    takeout: TakeoutUi? = null,
+    compiler: GoCompilerUi? = null,
+    // another page leads to "New repository"
+    wantsRepository: Boolean = false,
+    onRepositoryOpened: () -> Unit = {},
+    // another page leads to the export
+    wantsExport: Boolean = false,
+    onExportOpened: () -> Unit = {},
+    // another page leads to a repository's, by its key
+    wantedPage: String = "",
+    onPageOpened: () -> Unit = {},
+    // the page of one repository, which the Team's part belongs to
+    repositoryPage: @Composable (row: Repository, onNew: () -> Unit, onClose: () -> Unit) -> Unit = { row, _, close ->
+        RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
+    },
+) {
+    var open by rememberSaveable { mutableStateOf(opened) }
+    // the name that the form for a repository begins with, null while it is closed
+    var form by rememberSaveable { mutableStateOf<String?>(null) }
+    // in the place of what is open: how it went is said on the page itself
+    val new = {
+        open = ""
+        form = ""
     }
-    StorageContent(
-        ui = ui,
-        hostShows = sidecarSurfaceShows(host),
-        hostLine = sidecarStateWords(host).lineId,
-        actions = StorageActions(
-            setBackup = model::setBackup,
-            dismissRefusal = model::dismissRefusal,
-            retry = model::retry,
-            pair = { showPairing = true },
-            setCap = model::setCap,
-            setCacheCap = model::setCacheCap,
-            setFormat = model::setFormat,
-            judgeJoin = model::judgeJoin,
-        ),
-        onBack = onBack,
+    // a device that may make none stays on the page, which has no button for it either
+    val canMake = ui?.repositories?.canMake == true
+    LaunchedEffect(wantsRepository, canMake) {
+        if (!wantsRepository || !canMake) return@LaunchedEffect
+        onRepositoryOpened()
+        new()
+    }
+    val canExport = ui?.canExport == true
+    LaunchedEffect(wantsExport, canExport) {
+        if (!wantsExport || !canExport) return@LaunchedEffect
+        onExportOpened()
+        open = EXPORT
+    }
+    LaunchedEffect(wantedPage) {
+        if (wantedPage.isEmpty()) return@LaunchedEffect
+        onPageOpened()
+        open = REPOSITORY + wantedPage
+    }
+    val part = ui?.part
+    // one that this list doesn't have any more has no page
+    val repository = ui?.repositories?.rows?.firstOrNull { !it.unfinished && open == REPOSITORY + it.key }
+    KitPanes(
+        detail = when {
+            open == CAP && part != null -> ({ CapPane(part, ui.actId == Sdk.SidecarStorageActCap, actions) { open = "" } })
+            open == EXPORT && ui != null && ui.canExport -> ({ ExportPane(ui, actions) { open = "" } })
+            repository != null -> ({ repositoryPage(repository, new) { open = "" } })
+            else -> null
+        },
+        onCloseDetail = { open = "" },
+        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }) { open = it } },
+    )
+    val repositories = ui?.repositories
+    form?.let { begins -> if (repositories != null) RepositorySheet(repositories, begins, actions) { form = null } }
+}
+
+@Composable
+private fun StorageList(
+    ui: StorageUi?,
+    left: List<LeftStorage>,
+    host: SidecarHostState,
+    actions: StorageActions,
+    links: StorageLinks,
+    open: String,
+    onBack: () -> Unit,
+    formOpen: Boolean,
+    onForm: (String) -> Unit,
+    takeout: TakeoutUi?,
+    // null where none was downloaded
+    compiler: GoCompilerUi?,
+    onOpen: (String) -> Unit,
+) {
+    val read = ui?.read ?: pageReadOf(host)
+    val unread = stringResource(R.string.storage_unread)
+    val words = pageWords(read, host, empty = unread, failed = unread)
+    val notice = ui?.let { storageNotice(it.noticeId, it.noticeText) }
+    val partUnread = stringResource(R.string.storage_part_unread)
+    val about = storageAbout(ui)
+    val notOpen = ui?.let { storageNotOpen(it.notOpenId) }
+    val thisDevice = stringResource(R.string.manage_devices_this_device)
+    val leftWords = leftStorageWords()
+    // what this page can't show at all is said once
+    val repositories = ui?.repositories?.takeIf { read.shown.body == KitBody.Content || read.shown.body == KitBody.Failed }
+    val repositoryWords = repositories?.let { repositoriesWords(it, host) }
+    KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
+        KitColumn {
+            ui?.planEnd?.let { end -> block("plan-end") { StoragePlanEndCard(end, links.planEnd) } }
+            // it is tried again by itself, so there is nothing to press
+            if (notOpen != null) block("not-open") { KitMessage(notOpen, inCard = true) }
+            if (notice != null) {
+                block("notice") {
+                    KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
+                }
+            }
+            // over the read, which fails meanwhile
+            ui?.moving?.let { moving -> block("moving") { KitMessage(storageMovingLine(moving), inCard = true) } }
+            read(read.shown, words, onRetry = actions::refresh) {
+                if (ui == null) return@read
+                if (ui.keysMissing) block("keys") { KitAttention(stringResource(R.string.storage_keys_missing), emptyList()) }
+                if (ui.fullHolderName.isNotEmpty()) block("full") { FullStore(ui) { onOpen(CAP) } }
+                if (ui.partsUnread) block("parts") { KitStaleLine(partUnread, onRetry = actions::refresh) }
+                if (ui.where == null && ui.whereNotKnown) {
+                    block("where") { KitMessage(stringResource(R.string.storage_where_not_known)) }
+                } else if (ui.where == null) {
+                    block("where") { KitMessage(unread, action = KitAction(stringResource(R.string.retry), onClick = actions::refresh)) }
+                } else {
+                    group("where") { WhereRow(ui.where, ui.sync, links.cloudMachines) }
+                }
+                if (ui.joinStateId.isNotEmpty()) {
+                    group("join") {
+                        KitRow(
+                            title = stringResource(R.string.storage_join_title),
+                            titleLines = KIT_WHOLE,
+                            supporting = storageJoinLine(ui.joinStateId, ui.joinHolderKindId, pageName(ui.joinHolderName)),
+                            end = KitEnd.Go(),
+                            onClick = links.join,
+                        )
+                    }
+                }
+                about.forEach { note(it) }
+                if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
+                if (ui.part != null || ui.backup != null || compiler != null) {
+                    title(thisDevice, key = "part-title")
+                    group("part") {
+                        ui.part?.let { PartRow(it, busy = ui.actId == Sdk.SidecarStorageActCap, selected = open == CAP) { onOpen(CAP) } }
+                        ui.backup?.let { BackupRow(it, busy = ui.actId == Sdk.SidecarStorageActBackup, actions::setBackup) }
+                        compiler?.let { GoCompilerRow(it, actions::removeCompiler) }
+                    }
+                }
+                if (0 < ui.unsentCount) unsent(ui.unsentCount, links.unsent)
+                oldVersions(links.oldVersions)
+                val choose = links.chooseIndexer.takeIf { ui.canChooseIndexer }
+                group("more") {
+                    if (ui.canPair) {
+                        KitRow(
+                            title = stringResource(R.string.storage_pair_title),
+                            end = KitEnd.Go(ui.pairedCount.takeIf { it != 0L }?.toString()),
+                            onClick = links.pair,
+                        )
+                    }
+                    if (choose != null) {
+                        KitRow(
+                            title = stringResource(R.string.storage_indexer),
+                            end = KitEnd.Go(ui.where?.holderName?.ifEmpty { null } ?: stringResource(R.string.none)),
+                            onClick = choose,
+                        )
+                    }
+                    if (ui.canKeepCopies) {
+                        val copies = ui.copyCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+                        KitRow(
+                            title = stringResource(R.string.storage_copy_title),
+                            supporting = if (copies == 0) {
+                                stringResource(R.string.storage_copy_none)
+                            } else {
+                                pluralStringResource(R.plurals.storage_copy_count, copies, copies)
+                            },
+                            end = KitEnd.Go(),
+                            onClick = links.copies,
+                        )
+                    }
+                    if (ui.canMoveToHosted) KitRow(stringResource(R.string.storage_move_to_urnetwork), end = KitEnd.Go(), onClick = links.moveToHosted)
+                    if (ui.canMoveHome) KitRow(stringResource(R.string.storage_home_row), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = links.moveHome)
+                    if (ui.canMoveToDevice) KitRow(stringResource(R.string.storage_device_row), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = links.moveToDevice)
+                    TakeoutRow(takeout, links.takeout)
+                    if (ui.canExport) {
+                        KitRow(
+                            title = stringResource(R.string.programs_export),
+                            supporting = exportLine(ui),
+                            end = KitEnd.Go(),
+                            selected = open == EXPORT,
+                            onClick = { onOpen(EXPORT) },
+                        )
+                    }
+                    if (ui.canBringBack) KitRow(stringResource(R.string.storage_back_title), end = KitEnd.Go(), onClick = links.bringBack)
+                }
+            }
+            // these are there also while the rest of the page can't be read
+            if (read.shown.body != KitBody.Content && !read.isLoading) {
+                oldVersions(links.oldVersions)
+                group("takeout") { TakeoutRow(takeout, links.takeout) }
+                if (compiler != null) group("compiler") { GoCompilerRow(compiler, actions::removeCompiler) }
+            }
+            if (repositories != null && repositoryWords != null) {
+                repositories(repositories, repositoryWords, formOpen, actions, onForm, openKey = open.removePrefix(REPOSITORY)) { onOpen(REPOSITORY + it) }
+            }
+            // it is there also while the network's own storage can't be read
+            leftStorage(left, leftWords, actions::deleteLeft, links.takeBack)
+        }
+    }
+}
+
+/** The whole copy that is readable without the app, on every plan: once one has ended too. */
+@Composable
+private fun TakeoutRow(takeout: TakeoutUi?, onOpen: () -> Unit) =
+    KitRow(stringResource(R.string.takeout_title), titleLines = KIT_WHOLE, supporting = takeoutLine(takeout), end = KitEnd.Go(), onClick = onOpen)
+
+private fun KitColumnScope.unsent(count: Long, onOpen: () -> Unit) = group("unsent") {
+    val shown = count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+    KitRow(pluralStringResource(R.plurals.unsent_row, shown, shown), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = onOpen)
+}
+
+private fun KitColumnScope.oldVersions(onOpen: () -> Unit) = group("old-versions") {
+    KitRow(
+        stringResource(R.string.old_versions_title),
+        titleLines = KIT_WHOLE,
+        supporting = stringResource(R.string.old_versions_row_line),
+        end = KitEnd.Go(),
+        onClick = onOpen,
     )
 }
 
-/** What the screen's controls do: the model's calls, or nothing in a preview. */
-internal class StorageActions(
-    val setBackup: (Boolean) -> Unit = {},
-    val dismissRefusal: () -> Unit = {},
-    val retry: () -> Unit = {},
-    val pair: () -> Unit = {},
-    val setCap: (Long) -> Unit = {},
-    val setCacheCap: (Long) -> Unit = {},
-    val setFormat: (StorageFormat, StorageFormat) -> Unit = { _, _ -> },
-    val judgeJoin: (StorageJoinCandidate, Boolean) -> Unit = { _, _ -> },
-)
-
-// how often the screen reads a join again while it shows
-private const val STORAGE_JOIN_READ_MILLIS = 5_000L
-
-@OptIn(ExperimentalMaterial3Api::class)
+/** Where bringing this phone's files in stands, as the page of it says it. */
 @Composable
-private fun StorageContent(
-    ui: StorageUi,
-    hostShows: Boolean,
-    hostLine: Int,
-    actions: StorageActions,
-    onBack: () -> Unit,
-) {
-    Scaffold(
-        containerColor = PageBackground,
-        topBar = {
-            CenterAlignedTopAppBar(
-                title = { Text(stringResource(R.string.account_storage), style = TopBarTitleTextStyle) },
-                navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.focusRing(shape = CircleShape)) {
-                        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
-                    }
-                },
-                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(containerColor = PageBackground),
+private fun storageJoinLine(stateId: String, holderKindId: String, holder: String): String? = when (stateId) {
+    Sdk.SidecarStorageJoinAway -> stringResource(R.string.storage_join_away, holder)
+    Sdk.SidecarStorageJoinCompare, Sdk.SidecarStorageJoinAsk -> storageJoinAbout(holderKindId, holder)
+    Sdk.SidecarStorageJoinLetIn -> stringResource(R.string.storage_join_let_in, holder)
+    Sdk.SidecarStorageJoinLooking -> stringResource(R.string.storage_join_looking)
+    Sdk.SidecarStorageJoinBringing -> stringResource(R.string.storage_join_bringing)
+    Sdk.SidecarStorageJoinDeclined -> stringResource(R.string.storage_join_declined)
+    Sdk.SidecarStorageJoinDone -> stringResource(R.string.storage_join_done)
+    Sdk.SidecarStorageJoinDoneSome -> stringResource(R.string.storage_join_done_some)
+    else -> null
+}
+
+/** Why the storage that this phone is to hold isn't open, null while it is. */
+@Composable
+internal fun storageNotOpen(notOpenId: String): String? = when (notOpenId) {
+    Sdk.SidecarStorageNotOpenNone -> null
+    Sdk.SidecarStorageNotOpenUnsupported -> stringResource(R.string.storage_not_open_unsupported)
+    Sdk.SidecarStorageNotOpenHeld -> stringResource(R.string.storage_not_open_held)
+    Sdk.SidecarStorageNotOpenDiskFull -> stringResource(R.string.storage_not_open_disk_full)
+    Sdk.SidecarStorageNotOpenUnreachable -> stringResource(R.string.storage_not_open_unreachable)
+    else -> stringResource(R.string.storage_not_open_failed)
+}
+
+/** What an act that did not simply succeed says. The storage page, its pairings and its moves share the ids. */
+@Composable
+internal fun storageNotice(noticeId: String, text: String): String? = when (noticeId) {
+    Sdk.SidecarStorageNoticeNone -> null
+    // NoUnlock is of a computer that has no window to ask in: nothing was done there either
+    Sdk.SidecarStorageNoticeRefused, Sdk.SidecarStorageNoticeNoUnlock -> text.ifEmpty { stringResource(R.string.storage_act_refused) }
+    else -> stringResource(R.string.storage_act_check)
+}
+
+@Composable
+private fun WhereRow(where: StoragePlace, sync: StorageSync?, onCloudMachines: () -> Unit) {
+    val inCloud = where.id == Sdk.SidecarStorageWhereCloudVm || where.id == Sdk.SidecarStorageWhereCloudEnclave
+    KitRow(
+        title = when (where.id) {
+            Sdk.SidecarStorageWhereHosted -> stringResource(R.string.storage_hosted)
+            Sdk.SidecarStorageWhereIsland -> stringResource(R.string.storage_on_this_device)
+            Sdk.SidecarStorageWhereIndexer -> stringResource(R.string.storage_on_indexer, pageName(where.holderName))
+            Sdk.SidecarStorageWhereCloudVm -> where.holderName
+            else -> stringResource(R.string.storage_on_enclave)
+        },
+        supporting = kitFacts(
+            if (where.id != Sdk.SidecarStorageWhereCloudVm) null else stringResource(
+                if (where.cloudId == Sdk.SidecarStorageCloudAws) R.string.storage_on_cloud_vm_aws else R.string.storage_on_cloud_vm_gcp,
+                pageName(where.holderName),
+                pageName(where.accountName),
+            ),
+            sync?.let { storageSyncLine(it) },
+        ),
+        end = if (inCloud) KitEnd.Go() else KitEnd.None,
+        onClick = if (inCloud) onCloudMachines else null,
+    )
+}
+
+/** ST2: "12 changes waiting for nas", or that nas is away. */
+@Composable
+internal fun storageSyncLine(sync: StorageSync): String {
+    val count = sync.queuedCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+    return when {
+        sync.waitsId == Sdk.SidecarStorageWaitsFull -> pluralStringResource(R.plurals.unsaved_waits_full, count, count)
+        sync.waitsId == Sdk.SidecarStorageWaitsLocked -> pluralStringResource(R.plurals.unsaved_waits_locked, count, count)
+        sync.stateId != Sdk.SidecarStorageSyncOffline ->
+            pluralStringResource(R.plurals.storage_sync_waiting_for_holder, count, count, pageName(sync.holderName))
+        count == 0 -> stringResource(R.string.storage_sync_offline, pageName(sync.holderName))
+        else -> pluralStringResource(R.plurals.storage_sync_offline_waiting, count, pageName(sync.holderName), count)
+    }
+}
+
+/** Until this phone uses the network's store its reads and saves fail, and none is lost. */
+@Composable
+internal fun storageMovingLine(moving: StorageMoving): String = when (moving.stateId) {
+    Sdk.SidecarStorageMovingWaits -> stringResource(R.string.storage_moving_waits, pageName(moving.holderName))
+    Sdk.SidecarStorageMovingWaitsUnnamed -> stringResource(R.string.storage_moving_waits_unnamed)
+    else -> stringResource(R.string.storage_moving)
+}
+
+/** What the place means for the person's data: who else sees what of it, and until when it is there. */
+@Composable
+private fun storageAbout(ui: StorageUi?): List<String> {
+    val where = ui?.where ?: return emptyList()
+    val aws = where.cloudId == Sdk.SidecarStorageCloudAws
+    val ends = where.endsAtMillis.takeIf { it != 0L } ?: where.graceEndsAtMillis
+    return listOfNotNull(
+        if (ui.joinedAfterStartOver) stringResource(R.string.storage_start_joined, pageName(where.holderName)) else null,
+        when (where.id) {
+            Sdk.SidecarStorageWhereHosted -> stringResource(R.string.storage_hosted_line)
+            Sdk.SidecarStorageWhereIsland ->
+                stringResource(if (ui.backup?.applied == true && ui.backup.on) R.string.storage_where_devices else R.string.storage_where_devices_only)
+            Sdk.SidecarStorageWhereCloudVm ->
+                stringResource(if (aws) R.string.storage_cloud_vm_memory_aws else R.string.storage_cloud_vm_memory_gcp)
+            Sdk.SidecarStorageWhereProviderEnclave -> stringResource(R.string.storage_enclave_provider, pageName(where.providerName))
+            Sdk.SidecarStorageWhereCloudEnclave ->
+                stringResource(if (aws) R.string.storage_enclave_cloud_aws else R.string.storage_enclave_cloud_gcp, pageName(where.accountName))
+            else -> null
+        },
+        if (ui.includedByteCount <= 0L) null else {
+            stringResource(R.string.storage_included, storageSize(ui.hostedByteCount), storageSize(ui.includedByteCount))
+        },
+        if (ends == 0L) null else stringResource(R.string.storage_ends_on, storageDay(ends)),
+        if (ui.canPair) stringResource(R.string.storage_devices_own) else null,
+    )
+}
+
+@Composable
+private fun FullStore(ui: StorageUi, onCap: () -> Unit) {
+    val holder = ui.part?.id == Sdk.SidecarStoragePartStore
+    KitAttention(
+        title = stringResource(R.string.storage_full_on_holder, pageName(ui.fullHolderName)),
+        body = stringResource(R.string.storage_full_body),
+        actions = if (holder) listOf(KitAction(stringResource(R.string.storage_cap_change), onClick = onCap)) else emptyList(),
+    )
+}
+
+@Composable
+private fun PartRow(part: StoragePart, busy: Boolean, selected: Boolean, onCap: () -> Unit) {
+    val store = part.id == Sdk.SidecarStoragePartStore
+    val free = part.diskFreeByteCount.takeIf { store && part.diskByteCount != 0L }
+    KitRow(
+        title = stringResource(if (store) R.string.storage_part_store else R.string.storage_part_cache),
+        supporting = if (free == null) storageSize(part.usedByteCount) else {
+            stringResource(R.string.storage_size_and_room, storageSize(part.usedByteCount), storageSize(free))
+        },
+        end = if (busy) KitEnd.Busy(stringResource(R.string.storage_cap)) else KitEnd.Go(capWords(part.capByteCount)),
+        selected = selected,
+        onClickLabel = stringResource(R.string.storage_cap_change),
+        onClick = onCap,
+    )
+}
+
+@Composable
+private fun capWords(byteCount: Long): String =
+    if (byteCount == 0L) stringResource(R.string.storage_cap_none) else stringResource(R.string.storage_cap_of, storageSize(byteCount))
+
+/** The backup is spoken of as on only once this phone's backup has the store in it. */
+@Composable
+private fun BackupRow(backup: StorageBackup, busy: Boolean, onChange: (Boolean) -> Unit) {
+    KitRow(
+        title = stringResource(R.string.storage_backup_switch),
+        supporting = stringResource(
+            if (backup.on && !backup.applied) R.string.storage_backup_not_yet else R.string.storage_backup_line,
+        ),
+        end = if (busy) KitEnd.Busy(stringResource(R.string.storage_backup_switch)) else KitEnd.Switch(backup.on, onChange),
+    )
+}
+
+/** ST4: no cap or a size, with what follows from one below what is used. */
+@Composable
+private fun CapPane(part: StoragePart, saving: Boolean, actions: StorageActions, onClose: () -> Unit) {
+    // the choice is of the cap it was made over
+    var chosen by rememberSaveable(part.id, part.capByteCount) { mutableLongStateOf(part.capByteCount) }
+    val choices = if (part.hasUsualCap) listOf(Sdk.SidecarStorageCapUsual) + part.capChoices else part.capChoices
+    val store = part.id == Sdk.SidecarStoragePartStore
+    val used = stringResource(R.string.storage_used_now, storageSize(part.usedByteCount))
+    val effect = when (remember(actions, chosen, part) { actions.capEffect(chosen) }) {
+        Sdk.SidecarStorageCapRefuses -> stringResource(R.string.storage_cap_refuses)
+        Sdk.SidecarStorageCapLetsGo -> stringResource(R.string.storage_cap_lets_go)
+        else -> stringResource(if (store) R.string.storage_cap_store_note else R.string.storage_cap_cache_note)
+    }
+    KitScreen(
+        title = stringResource(R.string.storage_cap),
+        onBack = onClose,
+        foot = {
+            KitButton(
+                KitAction(stringResource(R.string.save), enabled = chosen != part.capByteCount) { actions.saveCap(part, chosen) },
+                KitWeight.Primary,
+                fill = true,
+                busy = saving,
             )
         },
-    ) { padding ->
-        LazyColumn(
-            modifier = Modifier.padding(padding).tabletReadableColumn().fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            // the host's own words while the sidecar's calls cannot run, whatever was read before
-            if (!hostShows) {
-                item { StorageCard { Text(stringResource(hostLine), style = MaterialTheme.typography.titleMedium) } }
-            } else when (val view = ui.view) {
-                StorageView.Loading -> item {
-                    StorageCard { CircularProgressIndicator(modifier = Modifier.align(Alignment.CenterHorizontally)) }
-                }
-                StorageView.Coming -> Unit
-                StorageView.Unreadable -> item {
-                    StorageCard {
-                        Text(
-                            stringResource(R.string.storage_unread),
-                            style = MaterialTheme.typography.titleMedium,
-                            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                        )
-                        Button(
-                            onClick = actions.retry,
-                            modifier = Modifier.fillMaxWidth().focusRing(shape = CircleShape),
-                        ) {
-                            Text(stringResource(R.string.retry))
-                        }
-                    }
-                }
-                is StorageView.Ready -> {
-                    item { StorageWhereCard(view.state) }
-                    ui.join?.let { join ->
-                        for (candidate in join.shown) {
-                            item { StorageJoinCard(join, candidate, enabled = ui.step == null, judge = actions.judgeJoin) }
-                        }
-                    }
-                    item { com.bringyour.network.ui.bot.balance.ComputePlanSummary(storageOnly = true) }
-                    storageDevicePart(view.state.status)?.let { part ->
-                        item { StorageDevicePartCard(part, ui.step, actions) }
-                        if (part is StorageDevicePart.Holder) {
-                            item { StorageFormatCard(part.format, ui.step, actions.setFormat) }
-                        }
-                    }
-                    if (view.state.offersPairing()) {
-                        item {
-                            Button(
-                                onClick = actions.pair,
-                                modifier = Modifier.fillMaxWidth().focusRing(shape = CircleShape),
-                                enabled = ui.step == null,
-                            ) {
-                                Text(stringResource(R.string.storage_pair_title))
-                            }
-                        }
-                    }
-                    if (storageOffersBackup(view.state.status)) {
-                        item {
-                            StorageBackupCard(
-                                on = view.state.status?.backup == true,
-                                sending = (ui.step as? StorageStep.Sending)?.act == StorageAct.BACKUP,
-                                enabled = ui.step == null,
-                                onChange = actions.setBackup,
-                            )
-                        }
-                    }
-                    if (view.state.unavailable.isNotEmpty()) {
-                        item { StorageUnreadPartsCard(view.state.unavailable) }
-                    }
-                }
-            }
-            (ui.step as? StorageStep.Refused)?.let { refused ->
-                item { StorageRefusedCard(refused, actions.dismissRefusal) }
-            }
-        }
-    }
-}
-
-@Composable
-internal fun StorageCard(content: @Composable ColumnScope.() -> Unit) {
-    Surface(
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            content = content,
-        )
+        KitColumn {
+            note(used, key = "used")
+            group("sizes") {
+                choices.forEach { byteCount ->
+                    KitRow(
+                        title = when (byteCount) {
+                            Sdk.SidecarStorageCapUsual -> stringResource(R.string.storage_cache_default)
+                            0L -> stringResource(R.string.storage_cap_none)
+                            else -> storageSize(byteCount)
+                        },
+                        end = KitEnd.Choice(byteCount == chosen),
+                        enabled = !saving,
+                        onClick = { chosen = byteCount },
+                    )
+                }
+            }
+            note(effect, key = "effect")
+        }
     }
 }
 
-/** A name or a size, isolated in its line's direction. */
 @Composable
-internal fun storageWrap(): (String) -> String {
-    val bidi = BidiFormatter.getInstance(LocalLayoutDirection.current == LayoutDirection.Rtl)
-    return { value -> bidi.unicodeWrap(value) }
+private fun exportLine(ui: StorageUi): String? = when (ui.export?.stateId) {
+    Sdk.SidecarStorageExportRunning -> stringResource(R.string.storage_exporting, storageSize(ui.export.byteCount))
+    Sdk.SidecarStorageExportFailed -> stringResource(R.string.storage_export_stopped)
+    else -> ui.exportWaitsForName.ifEmpty { null }?.let { stringResource(R.string.storage_export_waits, it) }
 }
 
+/** ST5: a sealed copy of the store in a folder the person chose. */
 @Composable
-private fun storageSize(byteCount: Long): String =
-    storageWrap()(Formatter.formatShortFileSize(LocalContext.current, byteCount))
-
-@Composable
-private fun StorageWhereCard(state: StorageState) {
-    val wrap = storageWrap()
-    val status = state.status
-    StorageCard {
-        when (val where = storageWhere(status)) {
-            null -> Text(stringResource(R.string.storage_unread), style = MaterialTheme.typography.bodyMedium)
-            StorageWhere.Island -> {
-                Text(stringResource(R.string.storage_where_devices), style = MaterialTheme.typography.bodyMedium)
-                Text(stringResource(R.string.storage_on_this_device), style = MaterialTheme.typography.titleMedium)
-            }
-            is StorageWhere.Indexer -> Text(
-                stringResource(R.string.storage_on_indexer, wrap(where.holder)),
-                style = MaterialTheme.typography.titleMedium,
-            )
-            is StorageWhere.CloudVm -> {
-                Text(
-                    stringResource(
-                        when (where.cloud) {
-                            StorageCloud.GCP -> R.string.storage_on_cloud_vm_gcp
-                            StorageCloud.AWS -> R.string.storage_on_cloud_vm_aws
-                        },
-                        wrap(where.holder), wrap(where.account),
-                    ),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    stringResource(
-                        when (where.cloud) {
-                            StorageCloud.GCP -> R.string.storage_cloud_vm_memory_gcp
-                            StorageCloud.AWS -> R.string.storage_cloud_vm_memory_aws
-                        },
-                    ),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = TextMuted,
-                )
-            }
-            is StorageWhere.ProviderEnclave -> Text(
-                stringResource(R.string.storage_enclave_provider, wrap(where.provider)),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            is StorageWhere.CloudEnclave -> Text(
-                stringResource(
-                    when (where.cloud) {
-                        StorageCloud.GCP -> R.string.storage_enclave_cloud_gcp
-                        StorageCloud.AWS -> R.string.storage_enclave_cloud_aws
+private fun ExportPane(ui: StorageUi, actions: StorageActions, onClose: () -> Unit) {
+    val picker = rememberLauncherForActivityResult(WritableFolder()) { folder -> folder?.let(actions::export) }
+    val export = ui.export
+    val running = export?.stateId == Sdk.SidecarStorageExportRunning
+    val failed = export?.stateId == Sdk.SidecarStorageExportFailed
+    val about = stringResource(R.string.storage_export_about)
+    val open = stringResource(R.string.storage_export_open_app)
+    val waits = ui.exportWaitsForName.ifEmpty { null }?.let { stringResource(R.string.storage_export_waits, it) }
+    KitScreen(
+        title = stringResource(R.string.programs_export),
+        onBack = onClose,
+        foot = if (running) null else {
+            {
+                KitButton(
+                    if (failed) {
+                        KitAction(stringResource(R.string.templates_resume), onClick = actions::resumeExport)
+                    } else {
+                        KitAction(stringResource(R.string.storage_export_choose), enabled = waits == null) { picker.launch(null) }
                     },
-                    wrap(where.account),
-                ),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            is StorageWhere.Hosted -> Text(
-                stringResource(R.string.storage_hosted_line),
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
-        if (status != null && status.mode != StorageMode.HOSTED && status.diskByteCount > 0) {
-            Text(
-                stringResource(
-                    R.string.storage_size_and_room,
-                    storageSize(status.storeByteCount),
-                    storageSize(status.diskFreeByteCount),
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = TextMuted,
-            )
-        }
-        storageFullHolder(status)?.let { holder ->
-            Text(
-                stringResource(R.string.storage_full_on_holder, wrap(holder)),
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            )
-        }
-        StorageSyncStatusLine(storageSyncStatusInput(status))
-    }
-}
-
-@Composable
-private fun StorageDevicePartCard(part: StorageDevicePart, step: StorageStep?, actions: StorageActions) {
-    StorageCard {
-        when (part) {
-            is StorageDevicePart.Holder -> Text(
-                if (part.capByteCount == 0L) {
-                    stringResource(R.string.storage_store_cap_none, storageSize(part.storeByteCount))
-                } else {
-                    stringResource(
-                        R.string.storage_store_cap,
-                        storageSize(part.storeByteCount),
-                        storageSize(part.capByteCount),
-                    )
-                },
-                style = MaterialTheme.typography.bodyMedium,
-            )
-            is StorageDevicePart.Cache -> Text(
-                if (part.cacheCapByteCount == 0L) {
-                    stringResource(R.string.storage_cache_cap_none, storageSize(part.cacheByteCount))
-                } else {
-                    stringResource(
-                        R.string.storage_cache_cap,
-                        storageSize(part.cacheByteCount),
-                        storageSize(part.cacheCapByteCount),
-                    )
-                },
-                style = MaterialTheme.typography.bodyMedium,
-            )
-        }
-        StorageCapEditor(part, step, actions.setCap, actions.setCacheCap)
-    }
-}
-
-@Composable
-private fun StorageBackupCard(on: Boolean, sending: Boolean, enabled: Boolean, onChange: (Boolean) -> Unit) {
-    StorageCard {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(
-                stringResource(R.string.storage_backup_switch),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.weight(1f),
-            )
-            if (sending) {
-                CircularProgressIndicator(modifier = Modifier.size(24.dp))
-            } else {
-                Switch(checked = on, onCheckedChange = onChange, enabled = enabled)
+                    KitWeight.Primary,
+                    fill = true,
+                )
             }
-        }
-        Text(stringResource(R.string.storage_backup_line), style = MaterialTheme.typography.bodySmall, color = TextMuted)
-    }
-}
-
-@Composable
-private fun StorageUnreadPartsCard(parts: List<StorageUnavailable>) {
-    StorageCard {
-        Text(stringResource(R.string.storage_part_unread), style = MaterialTheme.typography.bodyMedium)
-        for (part in parts) {
-            if (part.message.isNotEmpty()) {
-                Text(part.message, style = MaterialTheme.typography.bodySmall, color = TextMuted)
+        },
+    ) {
+        KitColumn {
+            note(about, key = "about")
+            waits?.let { note(it, key = "waits") }
+            if (export != null) {
+                block("export") {
+                    val size = storageSize(export.byteCount)
+                    when {
+                        running -> KitProgressLines(KitProgress.Indefinite, KitDot.Working, size, activity = stringResource(R.string.storage_export_copying))
+                        failed -> KitMessage(export.errorText.ifEmpty { stringResource(R.string.storage_export_stopped) }, inCard = true)
+                        else -> KitProgressLines(null, KitDot.Good, stringResource(R.string.storage_export_done, size))
+                    }
+                }
             }
+            if (running) note(open, key = "open")
         }
     }
 }
 
-@Composable
-internal fun StorageRefusedCard(refused: StorageStep.Refused, onDismiss: () -> Unit) {
-    StorageCard {
-        Text(
-            refused.message.ifEmpty { stringResource(R.string.storage_act_refused) },
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-        TextButton(onClick = onDismiss, modifier = Modifier.focusRing(shape = CircleShape)) {
-            Text(stringResource(R.string.dismiss))
-        }
-    }
+/** A folder the app may read and write from now on: an export resumes in it. */
+internal class WritableFolder : ActivityResultContracts.OpenDocumentTree() {
+    override fun createIntent(context: Context, input: Uri?): Intent = super.createIntent(context, input).addFlags(
+        Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION or Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION,
+    )
 }
 
-@Preview
+/** The day a grace or a provider's disk ends. */
 @Composable
-private fun StorageScreenIslandPreview() {
-    URNetworkTheme {
-        StorageContent(
-            ui = StorageUi(
-                view = StorageView.Ready(
-                    StorageState(
-                        status = StorageStatus(
-                            mode = StorageMode.ISLAND,
-                            holder = "fixture-phone",
-                            holderThis = true,
-                            backup = true,
-                            storeByteCount = 1_200_000_000,
-                            diskByteCount = 64_000_000_000,
-                            diskFreeByteCount = 20_000_000_000,
-                        ),
-                    ),
-                ),
-            ),
-            hostShows = true,
-            hostLine = R.string.account_storage,
-            actions = StorageActions(),
-            onBack = {},
-        )
-    }
-}
+internal fun storageDay(millis: Long): String =
+    DateUtils.formatDateTime(LocalContext.current, millis, DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_SHOW_YEAR)
 
-@Preview
 @Composable
-private fun StorageScreenIndexerPreview() {
-    URNetworkTheme {
-        StorageContent(
-            ui = StorageUi(
-                view = StorageView.Ready(
-                    StorageState(
-                        status = StorageStatus(
-                            mode = StorageMode.NETWORK,
-                            holder = "fixture-store",
-                            queuedCount = 12,
-                            holderReachable = false,
-                            cacheByteCount = 400_000_000,
-                            cacheCapByteCount = 2L shl 30,
-                        ),
-                    ),
-                ),
-            ),
-            hostShows = true,
-            hostLine = R.string.account_storage,
-            actions = StorageActions(),
-            onBack = {},
-        )
-    }
-}
+internal fun storageSize(byteCount: Long): String = Formatter.formatShortFileSize(LocalContext.current, byteCount)

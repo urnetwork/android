@@ -10,8 +10,10 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundWorkOwner
 import com.bringyour.network.TAG
-import com.bringyour.sdk.ReliabilityWindow
+import com.bringyour.network.ui.wallet.NetworkReliabilityReading
+import com.bringyour.network.ui.wallet.readNetworkReliability
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -34,8 +36,9 @@ class NetworkReliabilityViewModel @Inject constructor(
         stop = { stopPolling() },
     )
 
-    private val _reliabilityWindow = MutableStateFlow<ReliabilityWindow?>(null)
-    val reliabilityWindow: StateFlow<ReliabilityWindow?> = _reliabilityWindow.asStateFlow()
+    private val _reliabilityWindow = MutableStateFlow<NetworkReliabilityReading?>(null)
+    /** The last reading of the network's reliability window (readNetworkReliability), made off the main thread. */
+    val reliabilityWindow: StateFlow<NetworkReliabilityReading?> = _reliabilityWindow.asStateFlow()
 
     val fetchReliabilityWindow = {
 
@@ -51,8 +54,11 @@ class NetworkReliabilityViewModel @Inject constructor(
                 return@getNetworkReliability
             }
 
-            viewModelScope.launch {
-                _reliabilityWindow.value = result.reliabilityWindow
+            // the window and every value of it are calls over JNI: read them
+            // off the main thread and publish the plain reading (factury
+            // crash/android A23)
+            viewModelScope.launch(Dispatchers.Default) {
+                _reliabilityWindow.value = result.reliabilityWindow?.let { readNetworkReliability(it) }
             }
 
         }

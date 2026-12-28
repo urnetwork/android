@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
 import com.bringyour.sdk.SidecarComponentsListener
 import com.bringyour.sdk.SidecarSearch
@@ -42,26 +43,25 @@ import kotlin.coroutines.resume
  */
 
 /**
- * What the search host is held to (QD-702: no limit is a constant). Its
- * defaults are [default]'s alone.
+ * What the search host is held to. Its defaults are the sdk's, one place for
+ * every phone; WorkManager stops a worker at 10 minutes.
  */
 data class SidecarSearchHostSettings(
-    // how long a window waits for its Sidecar and its search: a minute
+    // how long a window waits for its Sidecar and its search
     val windowOpenTimeoutMillis: Long,
-    // one window's budget: 8 minutes, since WorkManager stops a worker at 10
+    // one window's budget
     val windowBudgetMillis: Long,
     // how long past its budget a window still waits for the sdk's answer
     val windowGraceMillis: Long,
-    // how often a window is asked for: every 6 hours, so a phone charging
-    // overnight on Wi-Fi gets one or two
+    // how often a window is asked for
     val windowIntervalMillis: Long,
 ) {
     companion object {
         fun default() = SidecarSearchHostSettings(
-            windowOpenTimeoutMillis = 60_000,
-            windowBudgetMillis = 8 * 60_000,
-            windowGraceMillis = 30_000,
-            windowIntervalMillis = 6 * 60 * 60_000,
+            windowOpenTimeoutMillis = Sdk.SidecarAppSearchOpenMillis,
+            windowBudgetMillis = Sdk.SidecarAppSearchWindowMillis,
+            windowGraceMillis = Sdk.SidecarAppSearchGraceMillis,
+            windowIntervalMillis = Sdk.SidecarAppSearchIntervalMillis,
         )
     }
 }
@@ -353,7 +353,9 @@ class SidecarSearchHost @Inject constructor(
     }
 
     private val windows = SidecarSearchWindows(
-        setWindow = { open -> host.setSearchWindow(open) },
+        setWindow = { open ->
+            host.setSearchWindow(if (open) settings.windowOpenTimeoutMillis + settings.windowBudgetMillis + settings.windowGraceMillis else 0)
+        },
         schedule = schedule,
         post = { block -> mainHandler.post(block) },
         settings = settings,
@@ -400,9 +402,9 @@ class SidecarSearchHost @Inject constructor(
                 reports.setForeground(false)
             }
         })
-        // at most one is open: the app's in the foreground, a window's in the background
+        // at most one runs: the app's in the foreground, a window's in the background
         scope.launch {
-            combine(host.sidecar, host.windowSidecar) { app, window -> app ?: window }
+            combine(host.frontSidecar, host.searchSidecar) { app, window -> app ?: window }
                 .collect { sidecar -> reports.setSidecar(sidecar) }
         }
         scope.launch { host.state.collect { reports.lookAgain() } }

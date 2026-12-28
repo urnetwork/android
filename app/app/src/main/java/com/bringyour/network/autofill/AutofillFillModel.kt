@@ -10,7 +10,6 @@ import com.bringyour.network.ui.burner.BurnerFailure
 import com.bringyour.network.ui.burner.BurnerRead
 import com.bringyour.network.ui.burner.BurnerSchedule
 import com.bringyour.network.ui.burner.BurnerTimer
-import java.util.Locale
 
 /**
  * What the fill asks of one open Sidecar's mail (the sdk's SidecarMailBook:
@@ -24,8 +23,8 @@ internal interface AutofillFillController {
     // this Sidecar (AN-51), until close
     fun watchComponents(changed: () -> Unit)
 
-    // the vault's logins, without their secrets
-    fun logins(target: AutofillTarget, limit: Int, answer: (BurnerRead<List<AutofillLogin>>) -> Unit)
+    // one page of the vault's logins, without their secrets
+    fun logins(ask: AutofillAsk, answer: (BurnerRead<AutofillPage<AutofillLogin>>) -> Unit)
 
     // one login's username and password
     fun secret(entryId: String, site: AutofillSite, answer: (BurnerRead<AutofillSecret>) -> Unit)
@@ -37,7 +36,7 @@ internal interface AutofillFillController {
     fun close()
 }
 
-/** One login as the chooser shows it: no secret. A native app's search also shows the site it is for. */
+/** One login as the chooser shows it: no secret. A native app's chooser also shows the site it is for. */
 data class AutofillChoice(val entryId: String, val title: String, val username: String, val site: String = "")
 
 /** What a fill sets, by what each field takes. Never logged, and dropped once handed to the platform. */
@@ -50,12 +49,9 @@ internal sealed interface AutofillFillUi {
     // waiting for the app's Sidecar, its mail and the vault's logins
     data object Waiting : AutofillFillUi
 
-    // more than one login for the site: the person picks one
-    data class Choosing(val choices: List<AutofillChoice>) : AutofillFillUi
-
-    // a native app's form, which names no site: the person searches the
-    // vault and picks the app's login; [more] when more match than are shown
-    data class Searching(val query: String, val choices: List<AutofillChoice>, val more: Boolean) : AutofillFillUi
+    // more than one login for the site, or a native app's form, which names
+    // no site: the person picks one, and searches where there are many
+    data class Choosing(val list: AutofillList<AutofillChoice>) : AutofillFillUi
 
     // asking [site], the picked login's, whether it lets the app use its logins (QD-1828)
     data class Checking(val site: String) : AutofillFillUi
@@ -90,7 +86,8 @@ internal sealed interface AutofillFillUi {
  * drives it over fakes.
  *
  * It waits for the app's Sidecar (open while the app shows, owner decision
- * 197) and its mail, and reads the vault's logins without their secrets.
+ * 197) and its mail, and reads the vault's logins without their secrets, a
+ * page at a time (AutofillPager): the vault may hold any number.
  * For a site it keeps those for that site alone: a login stored for exactly
  * its host. With one it reads that one; with several the person picks.
  *
@@ -125,7 +122,7 @@ internal class AutofillFillModel<S : Any>(
     var ui: AutofillFillUi by mutableStateOf<AutofillFillUi>(AutofillFillUi.Waiting)
         private set
 
-    private enum class Phase { WAITING, CHOOSING, SEARCHING, CHECKING, READING, DONE }
+    private enum class Phase { WAITING, CHOOSING, CHECKING, READING, DONE }
 
     private var phase = Phase.WAITING
 
@@ -133,8 +130,8 @@ internal class AutofillFillModel<S : Any>(
     // app's once one of the picked login's sites delegated to it
     private var site: AutofillSite? = (target as? AutofillSiteCheck.Verified)?.site
 
-    // what the person typed into a native app's search
-    private var query = ""
+    // a form that takes a login with a code alone
+    private val codeOnly = roles == setOf(AutofillRole.CODE)
 
     private var started = false
     private var host: SidecarHostState = SidecarHostState.Off
@@ -146,8 +143,21 @@ internal class AutofillFillModel<S : Any>(
     private var generation = 0L
     private var listing = false
     private var mailMissing = false
-    private var listed: List<AutofillLogin> = emptyList()
+
+    // what the first pages held, and where the next one starts
+    private var found: AutofillPage<AutofillLogin> = NOTHING
     private var timer: BurnerTimer? = null
+    private val pager = AutofillPager<AutofillLogin>(
+        idOf = { it.entryId },
+        read = { query, cursor, answer ->
+            page(query, cursor) { read ->
+                answer((read as? BurnerRead.Ok)?.value)
+                showChoices()
+            }
+        },
+        schedule = schedule,
+        settings = settings,
+    )
 
     /** Starts the wait. Once. */
     fun start() {
@@ -155,12 +165,18 @@ internal class AutofillFillModel<S : Any>(
             return
         }
         started = true
+        await()
+        list()
+    }
+
+    // the wait for the Sidecar, its mail and the next page of logins
+    private fun await() {
+        cancelTimer()
         timer = schedule(settings.sidecarWaitMillis) {
             if (phase == Phase.WAITING) {
                 end(AutofillFillUi.Unavailable(hostMessage()))
             }
         }
-        list()
     }
 
     /** Where the sidecar host stands. */
@@ -185,7 +201,7 @@ internal class AutofillFillModel<S : Any>(
         }
         sidecar = next
         closeController()
-        if (phase == Phase.CHOOSING || phase == Phase.SEARCHING || phase == Phase.CHECKING || phase == Phase.READING) {
+        if (phase == Phase.CHOOSING || phase == Phase.CHECKING || phase == Phase.READING) {
             // what was listed is another Sidecar's: nothing of it fills
             end(AutofillFillUi.Unavailable(""))
             return
@@ -200,23 +216,32 @@ internal class AutofillFillModel<S : Any>(
         list()
     }
 
-    /** The person picked a login of the chooser's, or of a native app's search. */
+    /** The person picked a login of the chooser's. */
     fun choose(entryId: String) {
-        val login = listed.firstOrNull { it.entryId == entryId } ?: return
-        when (phase) {
-            Phase.CHOOSING -> read(login)
-            Phase.SEARCHING -> check(login)
-            else -> Unit
+        if (phase != Phase.CHOOSING) {
+            return
+        }
+        val login = pager.list.rows.firstOrNull { it.entryId == entryId } ?: return
+        when (target) {
+            is AutofillSiteCheck.Verified -> read(login)
+            is AutofillSiteCheck.App -> check(login, target.requester)
         }
     }
 
-    /** The person typed into a native app's search. */
-    fun search(next: String) {
-        if (phase != Phase.SEARCHING) {
-            return
+    /** The person typed into the chooser's search. */
+    fun search(typed: String) = choosing { pager.search(typed) }
+
+    /** The end of the chooser's list came into view. */
+    fun more() = choosing { pager.more() }
+
+    /** The person asks again for a page that could not be read. */
+    fun retry() = choosing { pager.retry() }
+
+    private fun choosing(change: () -> Unit) {
+        if (phase == Phase.CHOOSING) {
+            change()
+            showChoices()
         }
-        query = next
-        showSearch()
     }
 
     /** The person canceled: nothing fills, and nothing late does. */
@@ -252,22 +277,33 @@ internal class AutofillFillModel<S : Any>(
     private fun mayRead(): Boolean = cold || host == SidecarHostState.Online || host is SidecarHostState.Offline
 
     private fun list() {
-        val opened = controller ?: return
-        if (!started || phase != Phase.WAITING || listing || !mayRead()) {
+        if (controller == null || !started || phase != Phase.WAITING || listing || !mayRead()) {
             return
         }
         listing = true
         mailMissing = false
-        val readGeneration = generation
-        opened.logins(target, settings.maxLoginCount) { answer -> post { onLogins(readGeneration, answer) } }
+        page("", found.cursor, ::onLogins)
     }
 
-    private fun onLogins(readGeneration: Long, answer: BurnerRead<List<AutofillLogin>>) {
-        if (readGeneration != generation || phase != Phase.WAITING) {
+    // one page of the logins this form can take; an answer of an earlier Sidecar's is dropped
+    private fun page(query: String, cursor: String, answer: (BurnerRead<AutofillPage<AutofillLogin>>) -> Unit) {
+        val opened = controller ?: return
+        val readGeneration = generation
+        opened.logins(AutofillAsk(target, settings.maxLoginCount, codeOnly, query, cursor)) { read ->
+            post {
+                if (readGeneration == generation) {
+                    answer(if (read is BurnerRead.Ok) BurnerRead.Ok(read.value.copy(rows = read.value.rows.filter(::takes))) else read)
+                }
+            }
+        }
+    }
+
+    private fun onLogins(answer: BurnerRead<AutofillPage<AutofillLogin>>) {
+        if (phase != Phase.WAITING) {
             return
         }
         listing = false
-        val logins = when (answer) {
+        val read = when (answer) {
             is BurnerRead.Failed -> {
                 if (answer.failure.code == BurnerFailure.CODE_NO_MAIL) {
                     // the sdk attaches mail a moment after the Sidecar opens: its next attachment lists again
@@ -279,66 +315,62 @@ internal class AutofillFillModel<S : Any>(
             }
             is BurnerRead.Ok -> answer.value
         }
-        val forSite = when (target) {
-            is AutofillSiteCheck.Verified -> logins.filter { login -> autofillMatches(login.urls, target.site) && fits(login) }
-            is AutofillSiteCheck.App -> {
-                // a login with no site an app could be tied to is no answer for one
-                listed = logins.filter { login -> autofillStoredHostsOf(login.urls).isNotEmpty() && fits(login) }
-                cancelTimer()
-                phase = Phase.SEARCHING
-                showSearch()
-                return
-            }
+        found = AutofillPage(found.rows + read.rows, read.cursor)
+        // a site's only login is read without a question, so a second one is looked for to the vault's end
+        val enough = if (target is AutofillSiteCheck.Verified) 2 else 1
+        if (found.rows.size < enough && found.cursor.isNotEmpty()) {
+            await()
+            return list()
         }
+        val logins = found.rows
         when {
-            forSite.isEmpty() -> end(AutofillFillUi.NoLogin)
-            settings.maxLoginCount < forSite.size ->
-                end(AutofillFillUi.Refused(BurnerFailure(CODE_TOO_MANY_LOGINS, "")))
-            forSite.size == 1 -> {
-                listed = forSite
-                read(forSite.single())
-            }
+            target is AutofillSiteCheck.Verified && logins.isEmpty() -> end(AutofillFillUi.NoLogin)
+            target is AutofillSiteCheck.Verified && logins.size == 1 -> read(logins.single())
             else -> {
-                listed = forSite
                 cancelTimer()
                 phase = Phase.CHOOSING
-                ui = AutofillFillUi.Choosing(forSite.map { AutofillChoice(it.entryId, it.title, it.username) })
+                pager.start(found, search = target is AutofillSiteCheck.App || found.cursor.isNotEmpty())
+                showChoices()
             }
         }
     }
 
-    // a code-only form takes a login with a code alone
-    private fun fits(login: AutofillLogin): Boolean = roles != setOf(AutofillRole.CODE) || login.hasCode
+    // the sdk was asked for no other login; one that came all the same is not offered. A login with no site an app
+    // could be tied to is no answer for one
+    private fun takes(login: AutofillLogin): Boolean = (!codeOnly || login.hasCode) && when (target) {
+        is AutofillSiteCheck.Verified -> autofillMatches(login.urls, target.site)
+        is AutofillSiteCheck.App -> autofillStoredHostsOf(login.urls).isNotEmpty()
+    }
 
-    private fun showSearch() {
-        val words = query.trim().lowercase(Locale.ROOT)
-        val matches = if (words.isEmpty()) {
-            listed
-        } else {
-            listed.filter { login ->
-                login.title.lowercase(Locale.ROOT).contains(words) ||
-                    login.username.lowercase(Locale.ROOT).contains(words) ||
-                    autofillStoredHostsOf(login.urls).any { it.contains(words) }
-            }
+    private fun showChoices() {
+        if (phase != Phase.CHOOSING) {
+            return
         }
-        ui = AutofillFillUi.Searching(
-            query = query,
-            choices = matches.take(settings.maxLoginCount).map { login ->
-                AutofillChoice(login.entryId, login.title, login.username, autofillStoredHostsOf(login.urls).first())
-            },
-            more = settings.maxLoginCount < matches.size,
+        val list = pager.list
+        ui = AutofillFillUi.Choosing(
+            AutofillList(
+                rows = list.rows.map { login ->
+                    val site = if (target is AutofillSiteCheck.App) autofillStoredHostsOf(login.urls).first() else ""
+                    AutofillChoice(login.entryId, login.title, login.username, site)
+                },
+                query = list.query,
+                search = list.search,
+                more = list.more,
+                busy = list.busy,
+                failed = list.failed,
+            ),
         )
     }
 
     // asks the picked login's sites, in turn, whether they let the native app use their logins
-    private fun check(login: AutofillLogin) {
-        val requester = (target as? AutofillSiteCheck.App)?.requester ?: return
+    private fun check(login: AutofillLogin, requester: AutofillRequester) {
         val hosts = autofillStoredHostsOf(login.urls).take(settings.maxAppSiteCount)
         if (hosts.isEmpty() || controller == null) {
             return end(AutofillFillUi.Unavailable(""))
         }
         cancelTimer()
         phase = Phase.CHECKING
+        pager.close()
         val checkGeneration = generation
         timer = schedule(settings.appCheckWaitMillis) {
             if (checkGeneration == generation && phase == Phase.CHECKING) {
@@ -385,6 +417,7 @@ internal class AutofillFillModel<S : Any>(
         }
         cancelTimer()
         phase = Phase.READING
+        pager.close()
         ui = AutofillFillUi.Reading
         val readGeneration = generation
         timer = schedule(settings.readWaitMillis) {
@@ -472,7 +505,7 @@ internal class AutofillFillModel<S : Any>(
         phase = Phase.DONE
         generation += 1
         listing = false
-        listed = emptyList()
+        pager.close()
         cancelTimer()
         closeController()
         ui = next
@@ -484,6 +517,8 @@ internal class AutofillFillModel<S : Any>(
         controller = null
         generation += 1
         listing = false
+        // another Sidecar's vault is listed from its start
+        found = NOTHING
         closing.close()
     }
 
@@ -500,9 +535,10 @@ internal class AutofillFillModel<S : Any>(
 
     companion object {
         // the app's own codes for a fill that stopped
-        const val CODE_TOO_MANY_LOGINS = "autofill_too_many_logins"
         const val CODE_SITE_CHANGED = "autofill_site_changed"
         const val CODE_NOTHING_TO_FILL = "autofill_nothing_to_fill"
+
+        private val NOTHING = AutofillPage<AutofillLogin>(emptyList(), "")
     }
 }
 

@@ -1,0 +1,23 @@
+{
+  "default": "chutes-qwen3.8-27b-tee-high",
+  "allow": [
+    "chutes-*",
+    "local-*"
+  ],
+  "tiers": [
+    "enterprise",
+    "light"
+  ],
+  "tee_only": true,
+  "sign_in_mail": "withhold",
+  "mcp_mail": false,
+  "harness": {
+    "pi": {
+      "fast": "local-gemma-4-e2b-off",
+      "smart": "chutes-qwen3.8-27b-tee-high"
+    }
+  },
+  "agents": {
+    "planner": "chutes-qwen3.8-27b-tee-high"
+  }
+}

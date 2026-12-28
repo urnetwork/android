@@ -196,10 +196,11 @@ fun LoginVerify(
                     scope.launch {
                         if (!application.ownsLoginRequest(request)) return@launch
                         verifyInProgress = false
-                        // the sdk's kind, in this app's words (Sdk.verifyRefusalKindFor)
+                        // the sdk's kind, in this app's words (Sdk.verifyRefusalKindForError),
+                        // read from the call's error as the sdk handed it over
                         verifyError = verifyFailureMessage(
                             context,
-                            Sdk.verifyRefusalKindFor(err.message ?: err.toString(), false, "", ""),
+                            Sdk.verifyRefusalKindForError(err, false, "", ""),
                             verifyErrMsg,
                             verifyCodeErrMsg,
                         )
@@ -214,9 +215,9 @@ fun LoginVerify(
                     }
                 } else if (result.error != null) {
                     // the sdk's kind, in this app's words, never the server's English
-                    val errorMessage = verifyFailureMessage(
+                    val errorMessage = signInErrorMessage(context, result.error.code, null) ?: verifyFailureMessage(
                         context,
-                        Sdk.verifyRefusalKindFor("", true, result.error.code ?: "", result.error.message ?: ""),
+                        Sdk.verifyRefusalKindForError(null, true, result.error.code ?: "", result.error.message ?: ""),
                         verifyErrMsg,
                         verifyCodeErrMsg,
                     )
@@ -228,7 +229,7 @@ fun LoginVerify(
                     }
                 } else if (result.network != null && result.network.byJwt.isNotEmpty()) {
                     // a verified sign-up is a new network: it gets the onboarding flow
-                    application.authenticateNetworkSession(
+                    application.authenticateOwnSignIn(
                         request,
                         result.network.byJwt,
                         newNetwork = true,

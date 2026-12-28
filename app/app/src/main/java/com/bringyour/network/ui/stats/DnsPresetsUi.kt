@@ -304,6 +304,9 @@ fun dnsKeyResId(keyId: String): Int? = when (keyId) {
     "dns_lookup_source_local" -> R.string.dns_lookup_source_local
     "fast_dns_on_connect" -> R.string.fast_dns_on_connect
     "dns_builtin_blocker_label" -> R.string.dns_builtin_blocker_label
+    // a name a host bypass rule decides, answered by the device's own
+    // resolver (the sdk's source native)
+    "bypass_vpn" -> R.string.bypass_vpn
     else -> null
 }
 

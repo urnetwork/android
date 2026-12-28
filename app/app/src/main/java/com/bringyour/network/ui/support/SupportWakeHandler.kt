@@ -26,8 +26,8 @@ internal interface SupportWakeSurface {
  * read raises becomes the app's own notification, over the item's number and
  * never a reply's text.
  *
- * In the foreground the Support tab's notices ([SupportNoticesModel]) already
- * listen on the app's Sidecar, so only the wake runs. In a window nothing else
+ * In the foreground the main screen ([SupportNoticesViewModel]) already
+ * listens on the app's Sidecar, so only the wake runs. In a window nothing else
  * listens: the handler listens before it wakes, shows each notification
  * through [notifier] as it comes, and answers once it has shown as many as
  * the wake said its read raised, or after the settings' settle, since those

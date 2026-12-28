@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.upgrade
 
 import android.util.Log
-import android.widget.Toast
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -13,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -34,6 +34,7 @@ import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.PurchaseAttempt
 import com.bringyour.sdk.Sdk
 import com.stripe.android.PaymentConfiguration
+import com.stripe.android.core.exception.StripeException
 import com.stripe.android.paymentsheet.PaymentSheet
 import com.stripe.android.paymentsheet.PaymentSheetResult
 import java.text.DateFormat
@@ -66,8 +67,9 @@ fun rememberPlanPurchaser(
     onPurchaseSuccess: () -> Unit,
 ): PlanPurchaser {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val merchantName = stringResource(id = R.string.app_name)
-    val notCompleted = stringResource(id = R.string.payment_not_completed)
+    val notCharged = stringResource(id = CheckoutRefusal.notChargedLine)
     val accountNotReady = stringResource(id = R.string.account_isn_t_ready_for_purchases)
     val pending = remember { arrayOfNulls<PurchaseInFlight>(1) }
     // a prepared trial sheet waiting on the buyer's Continue; saved, so a
@@ -106,7 +108,14 @@ fun rememberPlanPurchaser(
                     subscriptionBalanceViewModel.cancelPurchaseConfirmation()
                     Log.e("PlanPurchaser", "payment sheet failed", result.error)
                     ClientEvents.endPurchase(attempt) { it.fail("sheet", subscriptionId) }
-                    planViewModel.setChangePlanError(listOfNotNull(notCompleted, result.error.localizedMessage).joinToString("\n"))
+                    // whether money moved, then Stripe's own sentence
+                    val line = CheckoutRefusal.sheetFailedLine(
+                        savesCardOnly = inFlight?.savesCardOnly == true,
+                        stripeStatus = (result.error as? StripeException)?.statusCode,
+                    )
+                    planViewModel.setChangePlanError(
+                        listOfNotNull(context.getString(line), result.error.localizedMessage).joinToString("\n")
+                    )
                 }
             }
         }
@@ -136,7 +145,8 @@ fun rememberPlanPurchaser(
             subscriptionBalanceViewModel.cancelPurchaseConfirmation()
             planViewModel.setInProgress(false)
             ClientEvents.endPurchase(inFlight?.attempt) { it.fail("no_intent", inFlight?.subscriptionId.orEmpty()) }
-            Toast.makeText(context, notCompleted, Toast.LENGTH_SHORT).show()
+            // nothing to pay was prepared
+            planViewModel.setChangePlanError(notCharged)
         }
     }
 
@@ -161,71 +171,68 @@ fun rememberPlanPurchaser(
 
     return remember(planViewModel, paymentSheet) {
         PlanPurchaser(store = Sdk.EventStoreStripe) { plan, presentation ->
-            val api = planViewModel.api
-            when (purchaseStartFor(api != null, planViewModel.inProgress)) {
-                PurchaseStart.InProgress -> return@PlanPurchaser
-                PurchaseStart.AccountNotReady -> {
-                    planViewModel.setChangePlanError(accountNotReady)
-                    return@PlanPurchaser
-                }
-                PurchaseStart.Start -> Unit
-            }
-            // Start implies an api
-            api ?: return@PlanPurchaser
-            planViewModel.setInProgress(true)
-            // the confirmation baseline loads while the sheet is up
-            subscriptionBalanceViewModel.preparePurchaseConfirmation()
-            val yearly = plan == PlanType.YEARLY
-            val planName = if (yearly) Sdk.PlanYearly else Sdk.PlanMonthly
-            // the attempt the sheet's result, or the preparation's failure, ends
-            val attempt = ClientEvents.startPurchase(
-                Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly,
-                presentation.firstChargeAmount(plan),
-                presentation.currency,
-            )
-            StripeSheetRequest.request(api, plan, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->
-                if (result == null) {
-                    subscriptionBalanceViewModel.cancelPurchaseConfirmation()
-                    planViewModel.setInProgress(false)
-                    if (refusal == PurchaseRefusal.AddSignInMethod) {
-                        // a guest network: the add-sign-in sheet instead of the error
-                        ClientEvents.endPurchase(attempt) { it.fail(GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED, "") }
-                        subscriptionBalanceViewModel.guestSignInRequired()
+            scope.startPurchaseWhenReady(
+                inProgress = planViewModel.inProgress,
+                setInProgress = planViewModel.setInProgress,
+                api = { planViewModel.api },
+                notReady = { planViewModel.setChangePlanError(accountNotReady) },
+            ) { api ->
+                planViewModel.setInProgress(true)
+                // the confirmation baseline loads while the sheet is up
+                subscriptionBalanceViewModel.preparePurchaseConfirmation()
+                val yearly = plan == PlanType.YEARLY
+                val planName = if (yearly) Sdk.PlanYearly else Sdk.PlanMonthly
+                // the attempt the sheet's result, or the preparation's failure, ends
+                val attempt = ClientEvents.startPurchase(
+                    Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly,
+                    presentation.firstChargeAmount(plan),
+                    presentation.currency,
+                )
+                StripeSheetRequest.request(api, plan, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->
+                    if (result == null) {
+                        subscriptionBalanceViewModel.cancelPurchaseConfirmation()
+                        planViewModel.setInProgress(false)
+                        if (refusal == PurchaseRefusal.AddSignInMethod) {
+                            // a guest network: the add-sign-in sheet instead of the error
+                            ClientEvents.endPurchase(attempt) { it.fail(GuestAccount.PURCHASE_ERROR_GUEST_SIGN_IN_REQUIRED, "") }
+                            subscriptionBalanceViewModel.guestSignInRequired()
+                            return@request
+                        }
+                        ClientEvents.endPurchase(attempt) { it.fail("prepare", "") }
+                        // a refusal the app has a line for reads that line, in the reader's language
+                        planViewModel.setChangePlanError(
+                            failure?.let { CheckoutRefusal.message(it, notCharged) { id -> context.getString(id) } } ?: notCharged
+                        )
                         return@request
                     }
-                    ClientEvents.endPurchase(attempt) { it.fail("prepare", "") }
-                    // a refusal the app has a line for reads that line, in the reader's language
-                    planViewModel.setChangePlanError(
-                        failure?.let { CheckoutRefusal.message(it, notCompleted) { id -> context.getString(id) } } ?: notCompleted
+                    // what the server prepared is what the sheet charges: the trial and
+                    // the first period's price (the offer applied) go on the attempt's end
+                    attempt.setTerms(0 < result.trialDays, result.amountFirstPeriodUsd, result.currency.ifEmpty { "USD" })
+                    pending[0] = PurchaseInFlight(
+                        subscriptionId = result.subscriptionId,
+                        attempt = attempt,
+                        savesCardOnly = result.intentType == Sdk.StripeIntentTypeSetup,
                     )
-                    return@request
-                }
-                // what the server prepared is what the sheet charges: the trial and
-                // the first period's price (the offer applied) go on the attempt's end
-                attempt.setTerms(0 < result.trialDays, result.amountFirstPeriodUsd, result.currency.ifEmpty { "USD" })
-                pending[0] = PurchaseInFlight(
-                    subscriptionId = result.subscriptionId,
-                    attempt = attempt,
-                )
-                val sheet = PreparedSheet(
-                    setupIntentClientSecret = if (result.intentType == Sdk.StripeIntentTypeSetup) result.setupIntentClientSecret else "",
-                    paymentIntentClientSecret = result.paymentIntentClientSecret,
-                    publishableKey = result.publishableKey,
-                    customerId = result.customerId,
-                    ephemeralKeySecret = result.ephemeralKeySecret,
-                    currency = result.currency.ifEmpty { "USD" },
-                )
-                // the trial's first charge and its date, when the server named
-                // them (an older server does not: the sheet opens as before)
-                val disclosure = Sdk.paySheetDisclosureFor(result)
-                if (sheet.setupIntentClientSecret.isNotEmpty() && disclosure.kind == Sdk.PaySheetDisclosureTrial) {
-                    disclosedTrial = DisclosedTrial(
-                        sheet = sheet,
-                        amountUsd = disclosure.amountUsd,
-                        firstChargeTimeMillis = disclosure.firstChargeTimeUnixMillis,
+                    val sheet = PreparedSheet(
+                        setupIntentClientSecret = if (result.intentType == Sdk.StripeIntentTypeSetup) result.setupIntentClientSecret else "",
+                        paymentIntentClientSecret = result.paymentIntentClientSecret,
+                        publishableKey = result.publishableKey,
+                        customerId = result.customerId,
+                        ephemeralKeySecret = result.ephemeralKeySecret,
+                        currency = result.currency.ifEmpty { "USD" },
                     )
-                } else {
-                    present(sheet)
+                    // the trial's first charge and its date, when the server named
+                    // them (an older server does not: the sheet opens as before)
+                    val disclosure = Sdk.paySheetDisclosureFor(result)
+                    if (sheet.setupIntentClientSecret.isNotEmpty() && disclosure.kind == Sdk.PaySheetDisclosureTrial) {
+                        disclosedTrial = DisclosedTrial(
+                            sheet = sheet,
+                            amountUsd = disclosure.amountUsd,
+                            firstChargeTimeMillis = disclosure.firstChargeTimeUnixMillis,
+                        )
+                    } else {
+                        present(sheet)
+                    }
                 }
             }
         }
@@ -289,6 +296,8 @@ private class PurchaseInFlight(
     // the server's id for the subscription the sheet pays; "" from an older server
     val subscriptionId: String,
     val attempt: PurchaseAttempt,
+    // a trial's sheet: it saves the card and charges nothing
+    val savesCardOnly: Boolean,
 )
 
 /** What the sheet needs to open, from the server's answer (StripeSheetRequest). */

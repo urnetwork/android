@@ -47,6 +47,8 @@ class WidgetEntry(
      * while the sdk holds no notice. The sample shows none.
      */
     val postQuantumUnavailableLocationName: String? = null,
+    /** The compute balance under the transfer balance, null where there is none to show. */
+    val compute: WidgetComputeSnapshot? = null,
 ) {
     /** The tunnel snapshot is meaningful only while the tunnel that wrote it is up. */
     val showsTunnelData: Boolean get() = isOn && tunnel.tunnelActive
@@ -91,6 +93,7 @@ class WidgetEntry(
                 status = status,
                 slowInternet = WidgetSnapshotStore.slowInternet,
                 postQuantumUnavailableLocationName = app?.let { QuickConnect.postQuantumUnavailable(it, status) },
+                compute = WidgetSnapshotStore.loadCompute(context),
             )
         }
 
@@ -112,7 +115,7 @@ class WidgetEntry(
          */
         fun loadOrSample(context: Context): WidgetEntry {
             val entry = load(context)
-            return if (entry.isConfigured && WidgetSnapshotStore.hasTunnelSnapshot(context)) entry else sample(entry.nowMillis)
+            return if (entry.isConfigured && WidgetSnapshotStore.hasTunnelSnapshot(context)) entry else sample(entry.nowMillis, entry.compute)
         }
 
         /**
@@ -121,7 +124,7 @@ class WidgetEntry(
          * providing set to never, so the provider block reads the way it does
          * for a fresh account.
          */
-        fun sample(nowMillis: Long = System.currentTimeMillis()): WidgetEntry {
+        fun sample(nowMillis: Long = System.currentTimeMillis(), compute: WidgetComputeSnapshot? = null): WidgetEntry {
             val now = nowMillis / 1000
             val bucketSeconds = WidgetThroughputAccumulator.BUCKET_SECONDS
             val count = WidgetThroughputAccumulator.BUCKET_COUNT
@@ -190,7 +193,7 @@ class WidgetEntry(
                 openTransferByteCount = 1L * 1024 * 1024 * 1024,
                 isPro = false,
             )
-            return WidgetEntry(nowMillis, tunnel, balance, isOn = true, isConfigured = true)
+            return WidgetEntry(nowMillis, tunnel, balance, isOn = true, isConfigured = true, compute = compute)
         }
     }
 }

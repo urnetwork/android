@@ -9,6 +9,7 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
+import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.theme.TextMuted
 import java.text.DateFormat
 import java.util.Date
@@ -46,7 +47,7 @@ internal fun computeBalanceRowValue(state: ComputeBalanceState): (@Composable ()
                 state.amounts.creditExpiry?.let {
                     val date = DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date.from(it))
                     Text(
-                        stringResource(R.string.expires) + " · " + date,
+                        kitFacts(stringResource(R.string.expires), date).orEmpty(),
                         style = MaterialTheme.typography.labelSmall,
                         color = TextMuted,
                     )

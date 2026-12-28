@@ -1,71 +1,28 @@
 package com.bringyour.network.ui.bot.balance
 
-import com.bringyour.network.R
 import java.io.File
-import java.time.LocalDate
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ComputeBalanceWiringTest {
     @Test
-    fun theLabelsFollowTheRecentDaysEachSpendReadReturned() {
-        fun read(count: Int): ComputeSpend {
-            val last = LocalDate.of(2026, 12, 8)
-            val days = (count - 1 downTo 0).joinToString { "\"${last.minusDays(it.toLong())}\"" }
-            return (ComputeJson.spend("""{"days":[$days]}""") as ComputeRead.Ok).value
-        }
-        val month = read(30)
-        val week = read(7)
-        assertEquals(R.string.compute_window_month, computeRecentWindowLabel(null))
-        assertEquals(R.string.compute_window_month, computeRecentWindowLabel(month))
-        assertEquals(R.string.compute_window_week, computeRecentWindowLabel(week))
-        assertNull(computeAgentWindowLabel(ComputeWindow.RECENT, month, month))
-        assertNull(computeAgentWindowLabel(ComputeWindow.RECENT, week, week))
-        assertEquals(R.string.compute_by_agent_week, computeAgentWindowLabel(ComputeWindow.RECENT, month, week))
-        assertEquals(R.string.compute_by_agent_month, computeAgentWindowLabel(ComputeWindow.RECENT, week, month))
-        assertEquals(R.string.compute_by_agent_week, computeAgentWindowLabel(ComputeWindow.ALL, week, week))
-        assertEquals(R.string.compute_by_agent_month, computeAgentWindowLabel(ComputeWindow.ALL, month, month))
-    }
-
-    @Test
     fun accountOpensTheBalanceScreenThroughTheSidecarGate() {
         val account = source("account/AccountSidecarRows.kt")
-        assertTrue(account.contains("COMPUTE_BALANCE(Route.ComputeBalance, R.string.account_compute_balance,"))
-        assertTrue(account.contains("onClick = { navigate(row.route) }"))
+        assertTrue(account.contains("Sdk.SidecarAccountRowComputeBalance to page(R.string.account_compute_balance, Icons.Outlined.Toll, Route.ComputeBalance)"))
+        assertTrue(account.contains("val open = { navigate(page.routeFor(guest)) }"))
 
         val nav = source("MainNavHost.kt")
         val balance = nav.substringAfter("composable<Route.ComputeBalance>(", "")
             .substringBefore("composable<Route.Team>(")
-        assertTrue(Regex("""if\s*\(sidecarShell\)\s*\{\s*ComputeBalanceScreen\(""").containsMatchIn(balance))
+        assertTrue(Regex("""if\s*\(sidecarShell\)\s*\{\s*BalanceScreen\(""").containsMatchIn(balance))
         assertTrue(balance.contains("if (currentEntry === entry) navController.popBackStack()"))
     }
 
+    /** Account's row reads the balance itself, for the member it was asked for. */
     @Test
-    fun visibleScreenLoadsWithTheExistingEnrollmentAndOffersRetry() {
-        val screen = source("bot/balance/ComputeBalanceScreen.kt")
-        assertTrue(screen.contains("LifecycleResumeEffect(viewModel) {"))
-        assertTrue(screen.contains("viewModel.setVisible(true)"))
-        assertTrue(screen.contains("onPauseOrDispose { viewModel.setVisible(false) }"))
-        // T7's card shows the balance part of its state, with Try again over the reads that failed
-        assertTrue(screen.contains("ComputeBalanceCard(computeCardState(ui.account), onRetry = actions::retry, held = ui.account.heldAndPromo())"))
-        assertTrue(screen.contains("override fun retry() = model.retry()"))
-        val card = screen.substringAfter("private fun ComputeBalanceCard(", "")
-            .substringBefore("private fun ComputeBalanceUnavailable(")
-        assertTrue(card.contains("R.string.account_compute_balance"))
-        assertTrue(card.contains("progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate"))
-        assertTrue(card.contains("val hidden = Modifier.alpha(0f).clearAndSetSemantics {}"))
-        assertTrue(card.contains("onRetry = onRetry.takeIf { failed }"))
-        val failure = screen.substringAfter("private fun ComputeBalanceUnavailable(", "")
-            .substringBefore("private fun ComputeBalanceFigures(")
-        assertTrue(failure.contains("R.string.sidecar_state_unavailable"))
-        assertTrue(failure.contains("enabled = onRetry != null"))
-        assertTrue(failure.contains("R.string.try_again"))
-        assertTrue(screen.contains("listOf(Long.MIN_VALUE, Long.MAX_VALUE, -1L, 1L)"))
-        assertTrue(screen.contains("FlowRow("))
-        assertTrue(screen.contains("sizingSamples.forEach { Text(it, style = style) }"))
-
+    fun theAccountRowReadsWithTheExistingEnrollment() {
         val viewModel = source("bot/balance/ComputeBalanceViewModel.kt")
         val worker = viewModel.substringAfter("withContext(Dispatchers.IO) {", "")
             .substringBefore("if (visible && sameTarget())")
@@ -75,6 +32,49 @@ class ComputeBalanceWiringTest {
         assertTrue(worker.contains("read = { sidecar.compute().balance() }"))
         assertTrue(viewModel.contains("result?.takeIf { it.enrollment.current }?.amounts"))
         assertTrue(viewModel.contains("model.finishRead(request, amounts)"))
+    }
+
+    /** Every amount, date and outcome of a refund is the controller's: the page asks with the revision it shows. */
+    @Test
+    fun aRefundIsTheControllers() {
+        val viewModel = source("bot/balance/BalanceViewModel.kt")
+        for (act in listOf("openRefund(key)", "sendRefund(revision)", "closeRefund()")) assertTrue(act, viewModel.contains("= act { $act }"))
+        val screen = source("bot/balance/BalanceScreen.kt")
+        assertTrue(screen.contains("actions.sendRefund(refund.revision)"))
+        assertTrue(screen.contains("onDismiss = actions::closeRefund"))
+    }
+
+    /** Pay as you go is the plans' controller's: what is sent has the revision on the screen, and no build is told apart here. */
+    @Test
+    fun payAsYouGoIsTheControllers() {
+        val viewModel = source("bot/balance/PlansViewModel.kt")
+        assertTrue(viewModel.contains("override fun openPaygo() = ask { openPaygo() }"))
+        val acts = listOf("closePaygo()", "askPaygo(kind)", "setPaygoLimit(limitId, text)", "sendPaygo(revision)", "openPaygoWeb()", "openBilling()")
+        for (act in acts) assertTrue(act, viewModel.contains("= act { $act }"))
+        val page = source("bot/balance/Paygo.kt")
+        assertEquals(2, Regex("""actions\.sendPaygo\(ask\.revision\)""").findAll(page).count())
+        for (own in listOf("BuildConfig", "Distribution", "http")) assertFalse(own, page.contains(own))
+        // an amount that outlives the controller would be shown while the service's own is sent
+        assertFalse("an amount is saved", page.contains("rememberSaveable"))
+    }
+
+    /** A plan's page opens as its address is: none gets the code of a sign-in. */
+    @Test
+    fun noPageOfAPlanOpensSignedIn() {
+        val host = source("bot/balance/PlanHost.kt")
+        assertTrue(host.contains("""Uri.parse(url).scheme == "https" && openPayment(context, url)"""))
+        for (page in listOf(host, source("account/team/TeamPlanScreen.kt"))) {
+            assertTrue(page.contains("override fun openPage(url: String): Boolean = openPlanPage(context, url)"))
+            assertFalse(page.contains("openUpdatePayment"))
+        }
+    }
+
+    /** "Add credit" at a call that nobody could pay opens the balance, in a session here and in one elsewhere. */
+    @Test
+    fun aCallThatNobodyCouldPayOpensTheBalance() {
+        assertTrue(source("bot/run/BotRunConnected.kt").contains("BotRunRequestCard(it, calls, openKey = routes.key, openBalance = routes.balance, openService = routes.service)"))
+        assertTrue(source("bot/run/BotRunNavigation.kt").contains("balance = { navigate(Route.BotBalance) }"))
+        assertTrue(source("bot/sessions/BotSessionsNavigation.kt").contains("openBalance = { navController.navigate(Route.BotBalance) }"))
     }
 
     private fun source(path: String): String {

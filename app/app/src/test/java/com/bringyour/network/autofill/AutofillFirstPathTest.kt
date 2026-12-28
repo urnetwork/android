@@ -60,8 +60,13 @@ class AutofillFirstPathTest {
             val origin = request["origin"]?.jsonPrimitive?.content
             require((origin == null) == (request["app"]?.jsonPrimitive?.boolean == true))
             require(request.getValue("max").jsonPrimitive.content.toInt() > 0)
-            calls.add("summaries")
-            val all = (AutofillLegacyFixtureDecoder.logins(AutofillFixtures.state) as BurnerRead.Ok).value
+            val words = request["query"]?.jsonPrimitive?.content.orEmpty()
+            calls.add(if (words.isEmpty()) "summaries" else "summaries $words")
+            // the core's rule, for one word: the title, the username or the site holds it
+            val all = (AutofillLegacyFixtureDecoder.logins(AutofillFixtures.state) as BurnerRead.Ok).value.filter { login ->
+                (login.hasCode || request["with_code"] == null) &&
+                    (listOf(login.title, login.username) + autofillStoredHostsOf(login.urls)).any { words in it }
+            }
             return buildJsonObject {
                 put("ok", true)
                 putJsonObject("accounts") {
@@ -145,7 +150,11 @@ class AutofillFirstPathTest {
                 nanoTime = { 0L },
             ),
             post = { posted.addLast(it) },
-            schedule = { _, _ -> BurnerTimer {} },
+            // the pause after typing is over at once; no wait runs out
+            schedule = { delay, run ->
+                if (delay == settings.searchWaitMillis) posted.addLast(run)
+                BurnerTimer {}
+            },
             nowMillis = { now },
             settings = settings,
         )
@@ -186,9 +195,11 @@ class AutofillFirstPathTest {
         // shop.example's two live logins, never the burned category's, another site's or the main address's
         assertEquals(
             AutofillFillUi.Choosing(
-                listOf(
-                    AutofillChoice(AutofillFixtures.shopOtter, "shop.example", "shop@otter-4821.net.example"),
-                    AutofillChoice(AutofillFixtures.shopHeron, "shop.example", "orders@heron-0937.net.example"),
+                AutofillList(
+                    listOf(
+                        AutofillChoice(AutofillFixtures.shopOtter, "shop.example", "shop@otter-4821.net.example"),
+                        AutofillChoice(AutofillFixtures.shopHeron, "shop.example", "orders@heron-0937.net.example"),
+                    ),
                 ),
             ),
             run.model.ui,
@@ -288,21 +299,29 @@ class AutofillFirstPathTest {
     fun aNativeAppsFormFillsThePickedLoginOnceItsSiteNamesTheAppAndItsSigner() {
         val (run, form) = appRun(assetLinks("org.example.bank", bankCert))
         // the vault's logins, searchable, before anything is fetched or any entry read
-        val all = run.model.ui as AutofillFillUi.Searching
-        assertEquals(4, all.choices.size)
+        val all = run.model.ui as AutofillFillUi.Choosing
+        assertEquals(4, all.list.rows.size)
+        assertTrue(all.list.search)
         assertTrue(run.fetched.isEmpty())
         run.model.search("bank")
+        run.settle()
         assertEquals(
-            AutofillFillUi.Searching("bank", listOf(AutofillChoice(AutofillFixtures.mainLogin, "a login for the main address", "sam@net.example", "bank.example")), false),
+            AutofillFillUi.Choosing(
+                AutofillList(
+                    rows = listOf(AutofillChoice(AutofillFixtures.mainLogin, "a login for the main address", "sam@net.example", "bank.example")),
+                    query = "bank",
+                    search = true,
+                ),
+            ),
             run.model.ui,
         )
         run.model.choose(AutofillFixtures.mainLogin)
         assertEquals(AutofillFillUi.Checking("bank.example"), run.model.ui)
-        assertEquals(listOf("summaries"), run.book.calls)
+        assertEquals(listOf("summaries", "summaries bank"), run.book.calls)
         run.settle()
         // one fetch, of the picked login's site alone, then its entry alone
         assertEquals(listOf("https://bank.example/.well-known/assetlinks.json"), run.fetched)
-        assertEquals(listOf("summaries", "entry ${AutofillFixtures.mainLogin}"), run.book.calls)
+        assertEquals(listOf("summaries", "summaries bank", "entry ${AutofillFixtures.mainLogin}"), run.book.calls)
         val values = autofillValues(form, (run.model.ui as AutofillFillUi.Filled).fill)
         assertEquals(mapOf("user" to "sam@net.example", "pass" to "a synthetic bank password"), values)
     }

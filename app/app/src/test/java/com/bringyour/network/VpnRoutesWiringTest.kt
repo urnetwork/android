@@ -112,7 +112,6 @@ class VpnRoutesWiringTest {
             "captureRoutesIpv4 = sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv4())",
             "captureRoutesIpv6 = sdkStringListToList(Sdk.getTunnelCaptureRoutesIpv6())",
             "packageName = packageName",
-            "defaultExcludedPackageNames = defaultExcludedPackageNames()",
         )) {
             assertTrue("updatePfd does not pass `$argument`", configure.contains(argument))
         }

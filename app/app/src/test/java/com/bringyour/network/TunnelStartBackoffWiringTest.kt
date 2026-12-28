@@ -100,8 +100,9 @@ class TunnelStartBackoffWiringTest {
                 apply.contains("app.noteTunnelStopped() scheduleTunnelRetry( TunnelRetryKind.CONFIGURATION, configuration, \"$reason\","),
             )
         }
-        // connected once its packet flow runs
-        assertTrue(apply.contains("device.tunnelStarted = true app.noteTunnelConnected()"))
+        // connected once its packet flow runs, or its interface holds the
+        // user's connect (started once a flow runs on it)
+        assertTrue(apply.contains("device.tunnelStarted = !configuration.held app.noteTunnelConnected()"))
     }
 
     /** The service start retry waits the backoff, and nothing resets it on a start Android accepted. */
@@ -135,7 +136,8 @@ class TunnelStartBackoffWiringTest {
         val application = normalized(MAIN_APPLICATION)
         assertBefore(body(application, "fun reconnectVpnService("), "resetTunnelStartBackoff()", "vpnStartPrepare.ask {")
         val reconcile = body(application, "private fun reconcileVpnService(")
-        assertBefore(reconcile, "noteTunnelStartWanted(wanted, connectRequested = connectEnabled)", "startVpnService()")
+        // the user's connect, from the tap: a start waiting on the gate and a connect queued
+        assertBefore(reconcile, "noteTunnelStartWanted(wanted, connectRequested = connectEnabled || connectCapture)", "startVpnService()")
         assertTrue(body(application, "private fun stopVpnService(").startsWith("{ noteTunnelStartWanted(wanted = false, connectRequested = false)"))
         // a rebuild of a tunnel that is down is a start, after the caller's reset
         val rebuild = body(normalized(MAIN_SERVICE), "fun rebuildTunnelNow(")

@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,11 +17,19 @@ import kotlinx.coroutines.flow.getAndUpdate
 /**
  * What the sign-in screen says about the sign-out that brought the user there
  * (server session/REVOKE-UI-FINAL.md §5). Only a cause the sdk trusts has a
- * notice; every other sign-out, the app's own included, shows nothing new.
+ * notice, and the person's own leaving of a Team; every other sign-out, the
+ * app's own included, shows nothing new.
  */
 enum class SignInNotice(@get:StringRes val messageRes: Int) {
     // the server confirmed that another device signed this session out
-    SignedOutRemotely(R.string.sessions_signed_out_remotely);
+    SignedOutRemotely(R.string.sessions_signed_out_remotely),
+
+    // the account or the team was deleted elsewhere. Where this phone still
+    // has its data, DeletedNetworkScreen says so in this notice's place
+    NetworkDeleted(R.string.deleted_network_either),
+
+    // the person left the Team on this phone (MainApplication.leftTeam). It names it
+    LeftTeam(R.string.team_left);
 
     companion object {
         /**
@@ -31,6 +40,7 @@ enum class SignInNotice(@get:StringRes val messageRes: Int) {
          */
         fun forAuthLogoutCause(cause: String?): SignInNotice? = when (cause) {
             Sdk.AuthLogoutCauseSessionRevoked -> SignedOutRemotely
+            Sdk.AuthLogoutCauseNetworkDeleted -> NetworkDeleted
             else -> null
         }
     }
@@ -45,6 +55,10 @@ enum class SignInNotice(@get:StringRes val messageRes: Int) {
 class SignInNotices {
     private val pending = MutableStateFlow<SignInNotice?>(null)
 
+    /** The Team that the last [SignInNotice.LeftTeam] is about, as its people named it. */
+    var leftTeam = ""
+        private set
+
     /** The notice waiting for a sign-in screen, if any. */
     val waiting: StateFlow<SignInNotice?> = pending.asStateFlow()
 
@@ -54,6 +68,12 @@ class SignInNotices {
      */
     fun authLoggedOut(cause: String?) {
         pending.value = SignInNotice.forAuthLogoutCause(cause)
+    }
+
+    /** The person left the Team named [name], which ended the sign-in: said in place of what the sdk saw of it. */
+    fun leftTeam(name: String) {
+        leftTeam = name
+        pending.value = SignInNotice.LeftTeam
     }
 
     /** The user signed out, or signed in again: there is nothing to say. */
@@ -70,11 +90,14 @@ class SignInNotices {
 fun SignInNoticeAlert(
     notice: SignInNotice,
     onDismiss: () -> Unit,
+    leftTeam: String = "",
 ) {
     FoldSafeAlertDialog(
         onDismissRequest = onDismiss,
         text = {
-            Text(text = stringResource(id = notice.messageRes))
+            Text(
+                text = if (notice == SignInNotice.LeftTeam) stringResource(notice.messageRes, pageName(leftTeam)) else stringResource(notice.messageRes),
+            )
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {

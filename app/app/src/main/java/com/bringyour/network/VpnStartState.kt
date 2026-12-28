@@ -3,9 +3,9 @@ package com.bringyour.network
 /*
  * What the user and Android change about the VPN start outside the app, as
  * MainApplication acts on it: the user's answer to Android's VPN connection
- * request (VpnConsentRequests), and the system's Always-on VPN
- * (VpnAlwaysOnState). Main thread only, but the work they hand to the VPN
- * start queue.
+ * request (VpnConsentRequests), the request while it is up (VpnConsentLaunch,
+ * askVpnConsent), and the system's Always-on VPN (VpnAlwaysOnState). Main
+ * thread only, but the work they hand to the VPN start queue.
  */
 
 /**
@@ -32,6 +32,94 @@ internal class VpnConsentRequests {
             return true
         }
         return !declined
+    }
+}
+
+/**
+ * Android's VPN connection request while it is up: launched by a main screen
+ * (MainActivity's consent launcher) and not answered yet. One per process, in
+ * MainApplication, so it holds across a recreation of the screen, whose new
+ * launcher still gets the answer (the activity result registry's saved state).
+ *
+ * Every start the app decides while the request is up asks for it again: the
+ * reconcile of each later state change (startVpnService), the screen's next
+ * start with vpnRequestStart still set, the start retry, the drawer's
+ * Reconnect. The screen stays started under the request, a dialog over it, so
+ * its listener and its started check let each through, and Android's request
+ * is an activity of the standard launch mode: each launch was another request
+ * over the one before (two after Connect on a fresh install; the device runs
+ * granted the consent before they connected, so they never saw one).
+ */
+internal class VpnConsentLaunch {
+    private var up = false
+
+    /**
+     * Launches [consentIntent] with [launch] unless a request is up already;
+     * true when it launched. A launch that throws (nothing on the device shows
+     * the request) leaves none up, and the throw reaches the caller.
+     */
+    fun <T> show(consentIntent: T, launch: (T) -> Unit): Boolean {
+        if (up) return false
+        up = true
+        try {
+            launch(consentIntent)
+        } catch (e: Throwable) {
+            up = false
+            throw e
+        }
+        return true
+    }
+
+    /**
+     * The request was answered, OK or not, or its answer can no longer come:
+     * the screen that launched it finished.
+     */
+    fun answered() {
+        up = false
+    }
+}
+
+/**
+ * A main screen's ask for Android's VPN connection request
+ * (MainActivity.prepareVpnService): [prepare], VpnService.prepare, on the VPN
+ * start queue ([queue]), and with its answer on the main thread while the
+ * screen is [started]: no consent needed, the start ([start]); else the
+ * consent intent launched ([launch]) while the app still [wanted] the request
+ * (MainApplication.vpnRequestStart) and none is up ([consentLaunch]). An
+ * answer to the request can come between the ask and its answer, when the
+ * request hid the screen and the screen's start asked again: a Cancel clears
+ * vpnRequestStart, and the request is not shown again for it. A prepare or a
+ * launch that throws goes to [onFailure].
+ *
+ * Main thread only, but the prepare.
+ */
+internal fun <T : Any> askVpnConsent(
+    queue: VpnStartQueue,
+    prepare: () -> T?,
+    started: () -> Boolean,
+    wanted: () -> Boolean,
+    consentLaunch: VpnConsentLaunch,
+    launch: (T) -> Unit,
+    start: () -> Unit,
+    onFailure: (Throwable) -> Unit,
+) {
+    queue.submit(work = prepare) { answer ->
+        // stopped meanwhile: the next start asks again (vpnRequestStart)
+        if (!started()) return@submit
+        answer.fold(
+            onSuccess = { consentIntent ->
+                if (consentIntent == null) {
+                    start()
+                } else if (wanted()) {
+                    try {
+                        consentLaunch.show(consentIntent, launch)
+                    } catch (e: Exception) {
+                        onFailure(e)
+                    }
+                }
+            },
+            onFailure = onFailure,
+        )
     }
 }
 

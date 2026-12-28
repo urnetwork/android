@@ -22,13 +22,17 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
-import com.bringyour.network.ui.account.AccountSidecarRowsState
 import com.bringyour.network.ui.account.AccountDetailPlaceholder
+import com.bringyour.network.ui.account.AccountPagesScreen
+import com.bringyour.network.ui.account.AccountRow
 import com.bringyour.network.ui.account.AccountScreen
+import com.bringyour.network.ui.account.AccountSidecarRowsState
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.sideBySideSplit
 import com.bringyour.network.ui.components.sidePaneWidth
+import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.sdk.Sdk
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -55,15 +59,68 @@ class AccountScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT_HEIGHT)
     fun compactHeight() = capture("account-compact-height")
 
-    private fun capture(name: String) {
+    // the whole list with the five tabs (UI-87), in a window as tall as it
+    @Test
+    @Config(qualifiers = "w411dp-h1400dp-port-xhdpi")
+    fun wholeListWithTheFiveTabs() = capture("account-five-tabs-list", TopLevelTabs.open, shellAccountRows)
+
+    // the points could not be read, for a person who reads the largest text
+    @Test
+    @Config(qualifiers = "w411dp-h1400dp-port-xhdpi", fontScale = 2f)
+    fun pointsNotReadLargestText() = capture("account-points-failed-largest", pointsFailed = true)
+
+    // the page behind the list's first row, beside it
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun accountsOwnPages() {
         compose.setContent {
-            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER) {
-                AccountListDetail(viewModels)
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = TopLevelTabs.open) {
+                AccountListDetail(viewModels, chosenRoute = Route.AccountPages, sidecarRows = shellAccountRows) {
+                    AccountPagesScreen(
+                        rows = listOf(
+                            Sdk.SidecarAccountRowProfile, Sdk.SidecarAccountRowSessions, Sdk.SidecarAccountRowApiKeys, Sdk.SidecarAccountRowDomains,
+                            Sdk.SidecarAccountRowReferrals,
+                        ).map { AccountRow(it, Sdk.SidecarAccountGroupAccount) },
+                        guest = false,
+                        navigate = {},
+                        onBack = {},
+                    )
+                }
+            }
+        }
+        compose.captureWindow("account-pages-expanded")
+    }
+
+    private fun capture(
+        name: String,
+        tabs: List<TopLevelScaffoldRoutes> = TopLevelTabs.closed,
+        rows: AccountSidecarRowsState? = null,
+        pointsFailed: Boolean = false,
+    ) {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, tabs = tabs) {
+                AccountListDetail(viewModels, sidecarRows = rows, pointsFailed = pointsFailed)
             }
         }
         compose.captureWindow(name)
     }
 }
+
+/** Account's list with the five tabs, as the sdk gives a team's Android phone (sidecar_account_rows_view_controller_test.go). */
+internal val shellAccountRows = AccountSidecarRowsState(
+    rows = {
+        listOf(
+            AccountRow(Sdk.SidecarAccountRowAccount, Sdk.SidecarAccountGroupAccount),
+            AccountRow(Sdk.SidecarAccountRowTeam, Sdk.SidecarAccountGroupAccount, valueId = Sdk.SidecarAccountValueTeamName, name = "Example Team"),
+            AccountRow(Sdk.SidecarAccountRowBridge, Sdk.SidecarAccountGroupAccount, valueId = Sdk.SidecarAccountValueDevices, count = 5),
+            AccountRow(Sdk.SidecarAccountRowLeaderboard, Sdk.SidecarAccountGroupAccount, valueId = Sdk.SidecarAccountValueProjected, count = 173),
+        ) + listOf(
+            Sdk.SidecarAccountRowComputeBalance, Sdk.SidecarAccountRowConnectedApps, Sdk.SidecarAccountRowPlans, Sdk.SidecarAccountRowStorage,
+        ).map { AccountRow(it, Sdk.SidecarAccountGroupAccount) } + listOf(
+            Sdk.SidecarAccountRowNetwork, Sdk.SidecarAccountRowEarnings, Sdk.SidecarAccountRowSettings, Sdk.SidecarAccountRowDeveloper,
+        ).map { AccountRow(it, Sdk.SidecarAccountGroupApp) }
+    },
+)
 
 /**
  * The Account destination as MainNavContent lays it out around the NavHost:
@@ -78,6 +135,7 @@ internal fun AccountListDetail(
     chosenRoute: Route? = null,
     sidecarRows: AccountSidecarRowsState? = null,
     teamIdentity: @Composable (String) -> Unit = {},
+    pointsFailed: Boolean = false,
     detail: (@Composable () -> Unit)? = null,
 ) {
     val navController = rememberNavController()
@@ -89,6 +147,7 @@ internal fun AccountListDetail(
             viewModels.account,
             totalAccountPoints = 0.0,
             accountPointsLoaded = true,
+            accountPointsFailed = pointsFailed,
             planViewModel = viewModels.plan,
             subscriptionBalanceViewModel = viewModels.subscriptionBalance,
             overlayViewModel = viewModels.overlay,

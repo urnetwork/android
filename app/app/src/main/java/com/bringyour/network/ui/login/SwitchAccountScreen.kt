@@ -1,6 +1,5 @@
 package com.bringyour.network.ui.login
 
-import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,6 +12,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -23,9 +27,13 @@ import com.bringyour.network.LoginClientCompletion
 import com.bringyour.network.LoginRequest
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.signout.SignOutQuestionHost
+import com.bringyour.network.ui.account.GuestPaidSignOutAlert
+import com.bringyour.network.ui.account.GuestPaidSignOutGate
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.theme.URNetworkTheme
+import com.bringyour.sdk.SubscriptionBalanceCallback
 
 @Composable
 fun SwitchAccountScreen(
@@ -44,12 +52,8 @@ fun SwitchAccountScreen(
     val onAccept: () -> Unit = accept@{
         if (request == null || !application.isCurrentLoginRequest(request)) return@accept
         if (targetJwt.isNullOrEmpty()) return@accept
-        application.logout()
-        val acceptedRequest = application.beginLoginRequest() ?: return@accept
-
-        if (!targetJwt.isNullOrEmpty()) {
-            // switch to different account
-
+        application.leaveForAnother {
+            val acceptedRequest = application.beginLoginRequest() ?: return@leaveForAnother
             application.authenticateNetworkSession(acceptedRequest, targetJwt, newNetwork = false) { completion ->
                 if (!application.ownsLoginRequest(acceptedRequest)) return@authenticateNetworkSession
                 if (completion is LoginClientCompletion.Ready) {
@@ -65,15 +69,28 @@ fun SwitchAccountScreen(
                     }
                 }
             }
-
-        } else {
-            Log.i("SwitchAccountScreen", "No target jwt found")
         }
     }
+    SignOutQuestionHost()
+
+    // the switch signs this network out: a guest that has paid is asked first.
+    // This screen has no balance of its own, so it reads one as it opens
+    var paidWithoutSignIn by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        application.device?.api?.subscriptionBalance(SubscriptionBalanceCallback { result, err ->
+            if (err == null && result != null) {
+                paidWithoutSignIn = result.paidWithoutSignIn
+            }
+        })
+    }
+    val guestPaidGate = remember { GuestPaidSignOutGate(asks = { paidWithoutSignIn }) }
 
     val onDecline: () -> Unit = {
         if (request != null && application.isCurrentLoginRequest(request)) loginActivity.navigateToMain()
     }
+
+    // the app itself asks for the sign-in as it opens again
+    GuestPaidSignOutAlert(guestPaidGate, addSignIn = onDecline)
 
     Scaffold() { innerPadding ->
         Column(
@@ -98,7 +115,7 @@ fun SwitchAccountScreen(
             )
 
             URButton(
-                onClick = onAccept
+                onClick = { guestPaidGate.signOut(onAccept) }
             ) { textStyle ->
                 Text(
                     stringResource(id = R.string.switch_account),

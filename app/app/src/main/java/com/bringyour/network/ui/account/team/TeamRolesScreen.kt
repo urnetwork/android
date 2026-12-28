@@ -1,362 +1,488 @@
 package com.bringyour.network.ui.account.team
 
-import android.text.BidiFormatter
-import android.text.TextDirectionHeuristics
-import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.RadioButton
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.isSensitiveData
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardCapitalization
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.kit.KIT_WHOLE
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBlock
+import com.bringyour.network.ui.kit.KitBody
+import com.bringyour.network.ui.kit.KitColumnScope
+import com.bringyour.network.ui.kit.KitEnd
+import com.bringyour.network.ui.kit.KitFact
+import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitListSearch
+import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNewest
+import com.bringyour.network.ui.kit.KitNote
+import com.bringyour.network.ui.kit.KitReadWords
+import com.bringyour.network.ui.kit.KitRow
+import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSkeleton
+import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitCount
+import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageDate
+import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageReadOf
+import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.pageWritten
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.sdk.Sdk
 
-/** An access and an identity provider's group as the team's rules write them, the same in every language. */
-private const val REACH_EXAMPLE = "tag:build#tcp:22"
-private const val GROUP_EXAMPLE = "staff@idp.example"
+/** What the roles' pages ask for. They change nothing. */
+internal interface TeamRolesActions : TeamDraftActions {
+    fun refresh() = Unit
+    fun search(query: String) = Unit
+    fun older() = Unit
+    fun open(key: String) = Unit
+    fun searchHolders(query: String) = Unit
+    fun olderHolders() = Unit
+    // the access rules of the role, group or tag with key
+    fun openRules(key: String) = Unit
 
-/** The team's own roles (DESIGN-UI TM5 and TM6): the list, one role, its change, and what the change does. */
-internal fun LazyListScope.teamRolesItems(ui: TeamRolesUi, actions: TeamRolesActions) {
-    ui.refusal?.let { refusal ->
-        item { TeamRoleNotice(refusal.ifBlank { stringResource(R.string.sidecar_state_unavailable) }) }
-    }
-    when (val page = ui.page) {
-        TeamRolesPage.Opening -> item { TeamPeopleStatusText(R.string.loading) }
-        is TeamRolesPage.Failed -> {
-            item { TeamRoleNotice(page.message.ifBlank { stringResource(R.string.sidecar_state_unavailable) }) }
-            item { TeamPeopleButton(R.string.retry, actions::reload, !ui.busy, primary = true) }
-        }
-        is TeamRolesPage.Roles -> {
-            if (page.saved) item { TeamPeopleStatusText(R.string.bridge_visitor_saved) }
-            if (page.all.roles.isEmpty()) item { TeamPeopleStatusText(R.string.team_role_none) }
-            items(page.all.roles, key = { it.id }) { role -> TeamRoleRow(role) { actions.show(role) } }
-            if (page.all.roles.isNotEmpty()) item { TeamMovesNoticeText(page.all.moves, planned = false) }
-            item { TeamPeopleButton(R.string.team_role_new, { actions.edit(null) }, !ui.busy, primary = true) }
-            item { TeamPeopleButton(R.string.team_wait_refresh, actions::reload, !ui.busy) }
-        }
-        is TeamRolesPage.Role -> {
-            teamRoleItems(page.role, page.all.moves)
-            item { TeamMovesNoticeText(page.all.moves, planned = false) }
-            item { TeamPeopleButton(R.string.team_role_edit, { actions.edit(page.role) }, !ui.busy, primary = true) }
-            item { TeamPeopleButton(R.string.team_role_remove, { actions.takeAway(page.role) }, !ui.busy) }
-        }
-        is TeamRolesPage.Edit -> teamRoleEditItems(page, ui.busy, actions)
-        is TeamRolesPage.Review -> teamRoleReviewItems(page, ui.busy, actions)
-    }
-    if (ui.busy && ui.page != TeamRolesPage.Opening) item { TeamPeopleStatusText(R.string.loading) }
+    // a role of the Team's own, by its key
+    fun newRole() = Unit
+    fun editRole(key: String) = Unit
+    fun removeRole(key: String) = Unit
+    fun restoreRole(key: String) = Unit
+    fun openRights(key: String) = Unit
+    fun openGroup(key: String) = Unit
+    // the roles that follow the provider's groups
+    fun openGroups() = Unit
 }
 
-/** Ids, addresses and emails read left to right in every language. */
+/** The roles (TM5) and one of them (TM6). */
 @Composable
-private fun ltr(text: String): String =
-    BidiFormatter.getInstance(LocalLayoutDirection.current == LayoutDirection.Rtl)
-        .unicodeWrap(text, TextDirectionHeuristics.LTR)
+internal fun TeamRolesPage(viewModel: TeamViewModel, onBack: () -> Unit) {
+    val page = viewModel.roles
+    val ui = page.shown()
+    val actions = remember(viewModel) {
+        object : TeamRolesActions {
+            override fun refresh() {
+                page.controller?.refresh()
+            }
 
-@Composable
-private fun TeamRoleNotice(text: String) {
-    Text(
-        text,
-        modifier = Modifier.semantics {
-            liveRegion = LiveRegionMode.Polite
-            isSensitiveData = true
-        },
-        style = MaterialTheme.typography.bodyLarge,
-    )
-}
+            override fun search(query: String) {
+                page.controller?.setQuery(query)
+            }
 
-@Composable
-private fun TeamRoleHeading(@StringRes title: Int) {
-    Text(stringResource(title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
-}
+            override fun older() {
+                page.controller?.loadOlder()
+            }
 
-@Composable
-private fun TeamRoleRow(role: TeamOwnRole, open: () -> Unit) {
-    Surface(
-        onClick = open,
-        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surfaceVariant,
-    ) {
-        Column(
-            Modifier.fillMaxWidth().padding(16.dp).semantics { isSensitiveData = true },
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(role.name, style = MaterialTheme.typography.bodyLarge)
-            TeamRoleRange(role)
-            Text(
-                stringResource(R.string.team_people) + ": " + role.people.size + " · " +
-                    stringResource(R.string.devices) + ": " + role.devices.size,
-                style = MaterialTheme.typography.labelMedium,
-            )
-        }
-    }
-}
+            override fun open(key: String) = viewModel.openRole(key)
 
-@Composable
-private fun TeamRoleRange(role: TeamOwnRole) {
-    Text(ltr(role.range), style = MaterialTheme.typography.bodyMedium)
-    Text(
-        stringResource(R.string.team_role_usage, role.heldCount, role.hostCount),
-        style = MaterialTheme.typography.labelMedium,
-    )
-}
+            override fun searchHolders(query: String) {
+                page.controller?.setHolderQuery(query)
+            }
 
-/** Who and what a role holds and reaches. The name is read before the range. */
-private fun LazyListScope.teamRoleItems(role: TeamOwnRole, moves: TeamAddressMoves?) {
-    item {
-        Column(Modifier.semantics { isSensitiveData = true }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(role.name, Modifier.semantics { heading() }, style = MaterialTheme.typography.headlineSmall)
-            TeamRoleRange(role)
-            if (role.managementName.isNotEmpty()) {
-                Text(stringResource(R.string.team_role_rights) + ": " + stringResource(teamRoleOf(role.managementName).label()))
+            override fun olderHolders() {
+                page.controller?.loadOlderHolders()
+            }
+
+            override fun openRules(key: String) = viewModel.openRules(key)
+
+            override fun openGroup(key: String) = viewModel.openGroup(key)
+
+            override fun openGroups() = viewModel.open(TeamPlace.GroupRoles)
+
+            override fun newRole() = viewModel.newRole()
+
+            override fun editRole(key: String) = viewModel.editRole(key, TeamPlace.OwnRole)
+
+            override fun openRights(key: String) = viewModel.editRole(key, TeamPlace.Rights)
+
+            override fun removeRole(key: String) {
+                viewModel.roleEdit.controller?.openRole(key)
+                viewModel.roleEdit.controller?.removeRole()
+            }
+
+            override fun restoreRole(key: String) {
+                viewModel.roleEdit.controller?.openRole(key)
+                viewModel.roleEdit.controller?.restoreRole()
+            }
+
+            override fun discard() {
+                page.controller?.discardDraft()
+            }
+
+            override fun review() {
+                page.controller?.review()
+            }
+
+            override fun confirm(id: Long) {
+                page.controller?.confirmChange(id)
+            }
+
+            override fun close(id: Long) {
+                page.controller?.closeChange(id)
+            }
+
+            override fun understood(id: Long, on: Boolean) {
+                page.controller?.setChangeUnderstood(id, on)
+            }
+
+            override fun removeCheck(id: Long, key: String) {
+                page.controller?.removeCheck(id, key)
+            }
+
+            override fun dropDeparted(id: Long) {
+                page.controller?.dropDeparted(id)
             }
         }
     }
-    item { TeamRoleHeading(R.string.team_people) }
-    if (role.people.isEmpty()) item { Text(stringResource(R.string.none)) }
-    items(role.people) { person ->
-        Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { isSensitiveData = true }) {
-            Text(ltr(person.email), style = MaterialTheme.typography.bodyLarge)
-            Text(
-                stringResource(if (person.memberId == null) R.string.team_role_no_member else person.role.label()),
-                style = MaterialTheme.typography.labelMedium,
-            )
-            if (person.rightsDue) Text(stringResource(R.string.team_role_rights_due), style = MaterialTheme.typography.labelMedium)
-        }
+    LaunchedEffect(page.holder) { viewModel.rolesOpened() }
+    val host = viewModel.hostState.now()
+    // the list keeps its place while a role stands over it, and each role starts from its top
+    val list = rememberSaveableStateHolder()
+    val review = ui?.change?.takeIf { it.isReview }
+    if (review != null) {
+        TeamRulesReviewFrame(review, actions)
+        return
     }
-    item { TeamRoleHeading(R.string.team_role_reach) }
-    if (role.reach.isEmpty() && !role.further) item { Text(stringResource(R.string.none)) }
-    items(role.reach) { reach -> Text(ltr(reach.line), Modifier.semantics { isSensitiveData = true }) }
-    if (role.further) item { Text(stringResource(R.string.team_role_reach_more)) }
-    item { TeamRoleHeading(R.string.devices) }
-    if (role.devices.isEmpty()) item { Text(stringResource(R.string.none)) }
-    items(role.devices) { device ->
-        Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { isSensitiveData = true }) {
-            Text(ltr(device.address ?: device.id), style = MaterialTheme.typography.bodyLarge)
-            if (device.address != null) Text(ltr(device.id), style = MaterialTheme.typography.labelMedium)
-            role.deviceNotice(device, moves).label()?.let {
-                Text(stringResource(it), style = MaterialTheme.typography.labelMedium)
-            }
-        }
-    }
-}
-
-@StringRes
-private fun TeamRoleDeviceNotice.label(): Int? = when (this) {
-    TeamRoleDeviceNotice.None -> null
-    TeamRoleDeviceNotice.NoAddress -> R.string.team_role_no_address
-    TeamRoleDeviceNotice.MovesOnceOn -> R.string.team_role_moves_on
-    TeamRoleDeviceNotice.MovesWithRoom -> R.string.team_role_moves_room
-    TeamRoleDeviceNotice.Outside -> R.string.team_role_outside
-}
-
-/** Whether devices keep the addresses they hold, until when, and which devices that waits for (DESIGN 17.4). */
-@Composable
-private fun TeamMovesNoticeText(moves: TeamAddressMoves?, planned: Boolean) {
-    val label = when (teamMovesNotice(moves, planned)) {
-        TeamMovesNotice.None -> return
-        TeamMovesNotice.FromThisSave -> R.string.team_role_moves_save
-        TeamMovesNotice.FromNextChange -> R.string.team_role_moves_next
-        TeamMovesNotice.UpdateFirst -> R.string.team_role_moves_update
-        TeamMovesNotice.Unknown -> R.string.team_role_moves_unknown
-    }
-    Column(Modifier.fillMaxWidth().semantics { isSensitiveData = true }, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(label))
-        if (moves != null && moves.state == TeamAddressMovesState.Waiting) {
-            moves.devices.forEach { Text(ltr(it), style = MaterialTheme.typography.labelMedium) }
-            if (moves.more) Text(stringResource(R.string.team_role_moves_more), style = MaterialTheme.typography.labelMedium)
-        }
-    }
-}
-
-private fun LazyListScope.teamRoleEditItems(page: TeamRolesPage.Edit, busy: Boolean, actions: TeamRolesActions) {
-    val role = page.role
-    val draft = page.draft
-    if (role == null) {
-        item { TeamRoleField(R.string.team_role_name, draft.name, busy) { actions.draft(draft.copy(name = it)) } }
-        item {
-            TeamRoleField(
-                R.string.team_role_group, draft.group, busy, hint = stringResource(R.string.team_role_group_hint, GROUP_EXAMPLE),
-                keyboard = KeyboardType.Email,
-            ) { actions.draft(draft.copy(group = it)) }
-        }
+    if (viewModel.places.last() == TeamPlace.Role) {
+        // why the open role can't be taken out is its own controller's to say
+        val edited = viewModel.roleEdit.shown()
+        val role = ui?.role
+        val refused = if (role != null && role.key == edited?.key) edited.errorId else ""
+        TeamRoleFrame(ui?.copy(role = role?.copy(errorId = refused)), host, actions, onBack)
     } else {
-        item {
-            Text(
-                role.name, Modifier.semantics { heading(); isSensitiveData = true },
-                style = MaterialTheme.typography.headlineSmall,
+        list.SaveableStateProvider(TeamPlace.Roles) { TeamRolesFrame(ui, host, actions, onBack) }
+    }
+}
+
+/** What a page over the Team's signed policy says where it has none to show. */
+@Composable
+internal fun teamPolicyWords(read: PageRead, host: SidecarHostState): KitReadWords {
+    val policy = when (read.errorId) {
+        Sdk.SidecarTeamAccessNotHeld -> stringResource(R.string.team_roles_not_held)
+        Sdk.SidecarTeamAccessUpgrade -> stringResource(R.string.team_roles_upgrade)
+        Sdk.SidecarTeamAccessForked -> stringResource(R.string.team_roles_forked)
+        else -> null
+    }
+    return pageWords(
+        read = read,
+        host = host,
+        empty = "",
+        failed = policy ?: stringResource(R.string.team_failed),
+        notAllowed = stringResource(R.string.team_reason_role),
+        unavailable = policy ?: teamSignInWords(read),
+    )
+}
+
+/** Every role in its frame, drawn from state alone: the built-in ones, then the policy's groups and tags. */
+@Composable
+internal fun TeamRolesFrame(ui: TeamRolesUi?, host: SidecarHostState, actions: TeamRolesActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = teamPolicyWords(read, host)
+    val defaultPolicy = stringResource(R.string.team_roles_default_policy)
+    val noMatch = stringResource(R.string.bot_agents_no_match)
+    val headings = ui?.roles?.rows.orEmpty().map { it.group }.distinct().associateWith { stringResource(teamRolesHeading(it)) }
+    val content = ui != null && read.shown.body == KitBody.Content
+    val new = KitAction(stringResource(R.string.team_own_role_new), icon = Icons.Filled.Add, onClick = actions::newRole)
+    KitScreen(
+        title = stringResource(R.string.team_roles),
+        onBack = onBack,
+        action = if (content && ui?.editReasonId?.isEmpty() == true) new else null,
+        foot = teamDraftFoot(ui?.draft?.takeIf { content }, actions),
+    ) {
+        KitWindowList(
+            window = ui?.roles ?: noRoles,
+            failed = words.failed,
+            onOlder = actions::older,
+            onNewer = {},
+            groupTitle = { headings.getValue(it) },
+            head = {
+                if (ui?.showSearch == true) {
+                    block("search") { KitListSearch(ui.query, stringResource(R.string.team_roles_search), actions::search) }
+                }
+                read(read.shown, words, onRetry = actions::refresh, skeletonRows = 7) {
+                    if (ui == null) return@read
+                    if (ui.query.isEmpty()) {
+                        ui.addresses?.let { group("addresses") { TeamAddresses(it) } }
+                        if (!ui.hasPolicy) note(defaultPolicy)
+                    } else if (ui.roles.rows.isEmpty()) {
+                        block("none") { KitMessage(noMatch) }
+                    }
+                }
+            },
+        ) { role ->
+            KitRow(
+                title = teamRoleName(role),
+                supporting = role.facts(),
+                end = KitEnd.Go(),
+                onClick = { actions.open(role.key) },
             )
         }
     }
-    item {
-        TeamRoleField(R.string.team_role_range, draft.range, busy, hint = stringResource(R.string.team_role_range_hint)) {
-            actions.draft(draft.copy(range = it))
-        }
-    }
-    item { TeamRoleHeading(R.string.team_people) }
-    items(role?.people.orEmpty()) { person ->
-        TeamRoleCheck(person.email, person.email !in draft.leaving, busy) { stays ->
-            actions.draft(draft.copy(leaving = if (stays) draft.leaving - person.email else draft.leaving + person.email))
-        }
-    }
-    item {
-        TeamRoleField(R.string.team_role_people_add, draft.people, busy, lines = true, keyboard = KeyboardType.Email) {
-            actions.draft(draft.copy(people = it))
-        }
-    }
-    item { TeamRoleHeading(R.string.team_role_reach) }
-    items(role?.reach.orEmpty()) { reach ->
-        TeamRoleCheck(reach.line, reach !in draft.dropped, busy) { stays ->
-            actions.draft(draft.copy(dropped = if (stays) draft.dropped - reach else draft.dropped + reach))
-        }
-    }
-    item {
-        TeamRoleField(
-            R.string.team_role_reach_add, draft.reach, busy, lines = true, wrong = !draft.reachReads,
-            hint = stringResource(R.string.team_role_reach_hint, REACH_EXAMPLE),
-        ) { actions.draft(draft.copy(reach = it)) }
-    }
-    item { TeamRoleHeading(R.string.team_role_rights) }
-    item {
-        Column(Modifier.selectableGroup()) {
-            TeamRoleRight(R.string.none, draft.management.isEmpty(), busy) { actions.draft(draft.copy(management = "")) }
-            for (right in teamRoleRights) {
-                TeamRoleRight(right.label(), draft.management == right.wireName, busy) {
-                    actions.draft(draft.copy(management = right.wireName))
-                }
-            }
-        }
-    }
-    item { TeamPeopleButton(R.string.other_device_review, actions::review, !busy && draft.change(role) != null, primary = true) }
 }
 
+private val noRoles = KitWindow<TeamRoleRow>(emptyList(), KitNewest.First)
+private val noHolders = KitWindow<TeamRoleHolder>(emptyList(), KitNewest.First)
+
+/** A built-in role in words, or a group's or a tag's own name. */
 @Composable
-private fun TeamRoleField(
-    @StringRes label: Int,
-    value: String,
-    busy: Boolean,
-    hint: String? = null,
-    lines: Boolean = false,
-    wrong: Boolean = false,
-    keyboard: KeyboardType = KeyboardType.Text,
-    change: (String) -> Unit,
-) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = change,
-        modifier = Modifier.fillMaxWidth().semantics { isSensitiveData = true },
-        enabled = !busy,
-        label = { Text(stringResource(label)) },
-        supportingText = hint?.let { { Text(it) } },
-        isError = wrong,
-        singleLine = !lines,
-        // names, addresses and rules are typed as they are written
-        keyboardOptions = KeyboardOptions(
-            capitalization = KeyboardCapitalization.None, autoCorrectEnabled = false, keyboardType = keyboard,
+internal fun teamRoleName(role: TeamRoleRow): String =
+    if (role.kindId == Sdk.SidecarTeamAccessBuiltIn) stringResource(teamRole(role.roleId)) else pageName(role.name)
+
+@Composable
+private fun TeamRoleRow.facts(): String? = kitFacts(
+    teamMark(markId)?.let { stringResource(it) },
+    if (kindId == Sdk.SidecarTeamAccessTag) stringResource(R.string.team_role_tag) else null,
+    if (kindId == Sdk.SidecarTeamAccessTag) {
+        pluralStringResource(R.plurals.team_roles_devices, deviceCount.toInt(), deviceCount.toInt())
+    } else {
+        pluralStringResource(R.plurals.burner_group_people, personCount.toInt(), personCount.toInt())
+    },
+    pluralStringResource(R.plurals.team_roles_rule_count, ruleCount.toInt(), ruleCount.toInt()),
+    if (directory) stringResource(R.string.team_role_directory) else null,
+)
+
+@Composable
+private fun TeamAddresses(addresses: TeamAddressesUi) {
+    KitRow(
+        title = stringResource(R.string.team_roles_block),
+        supporting = stringResource(R.string.team_roles_block_taken, kitCount(addresses.takenCount), kitCount(addresses.deviceLimit)),
+        end = KitEnd.Value(pageAddress(addresses.block)),
+    )
+    KitRow(title = stringResource(R.string.team_roles_block_services), end = KitEnd.Value(pageAddress(addresses.services)))
+}
+
+/**
+ * One role, group or tag: what it reaches and what it manages, then who or
+ * what holds it, a list without an end.
+ */
+@Composable
+internal fun TeamRoleFrame(ui: TeamRolesUi?, host: SidecarHostState, actions: TeamRolesActions, onBack: () -> Unit) {
+    val read = ui?.read ?: pageReadOf(host)
+    val words = teamPolicyWords(read, host)
+    val role = ui?.role
+    val row = role?.row
+    val names = roleWords(row?.kindId.orEmpty())
+    val manages = if (row?.own == true) {
+        teamRightNames(role?.rights.orEmpty())
+    } else {
+        kitFacts(role?.manages.orEmpty().map { id -> teamManages(id)?.let { stringResource(it) } })
+    }
+    val error = role?.errorId?.let { teamOwnRoleError(it) }
+    // only what the Team made itself is changed here; a built-in role's people are, on their own pages
+    val edits = row?.own == true && read.shown.body == KitBody.Content && ui?.editReasonId?.isEmpty() == true && row.markId != MARK_REMOVED
+    KitScreen(
+        title = row?.let { teamRoleName(it) } ?: stringResource(R.string.team_roles),
+        onBack = onBack,
+        overflow = if (!edits || row == null) emptyList() else listOf(
+            KitAction(stringResource(R.string.programs_edit), onClick = { actions.editRole(row.key) }),
+            KitAction(stringResource(R.string.team_own_role_remove), danger = true, onClick = { actions.removeRole(row.key) }),
         ),
+        foot = if (row?.own == true) teamDraftFoot(ui?.draft, actions) else null,
+    ) {
+        KitWindowList(
+            // a role that is gone has nobody, and one that isn't read yet neither
+            window = ui?.holders?.takeIf { row != null } ?: noHolders,
+            failed = words.failed,
+            onOlder = actions::olderHolders,
+            onNewer = {},
+            head = {
+                read(read.shown, words, onRetry = actions::refresh) {
+                    when {
+                        ui == null || role == null -> block("reading") { KitSkeleton(2) }
+                        row == null -> block("gone") { KitMessage(stringResource(R.string.team_role_gone)) }
+                        else -> {
+                            error?.let { note(it, key = "error") }
+                            if (row.own && row.markId.isNotEmpty()) {
+                                block("mark") {
+                                    KitMessage(
+                                        text = kitFacts(teamMark(row.markId)?.let { stringResource(it) }, stringResource(R.string.team_rule_unsaved)).orEmpty(),
+                                        // the whole draft is discarded at the foot; one role comes back alone
+                                        action = if (row.markId != MARK_REMOVED) null else KitAction(stringResource(R.string.burner_undo)) { actions.restoreRole(row.key) },
+                                        inCard = true,
+                                    )
+                                }
+                            }
+                            role(role, row, ui, names, manages, actions)
+                        }
+                    }
+                }
+            },
+        ) { holder -> TeamHolderRow(holder) }
+    }
+}
+
+/** The headings and the empty lines of a role's page, by what it is of. */
+private class RoleWords(
+    val directory: String,
+    val reaches: String,
+    val noRules: String,
+    val manages: String,
+    val owners: String,
+    val holders: String,
+    val noHolders: String,
+    val noMatch: String,
+)
+
+@Composable
+private fun roleWords(kindId: String) = RoleWords(
+    directory = stringResource(R.string.team_role_directory),
+    reaches = stringResource(R.string.approval_field_reaches),
+    noRules = stringResource(R.string.team_role_no_rules),
+    manages = stringResource(R.string.team_role_manages),
+    owners = stringResource(R.string.team_role_tag_owners),
+    holders = stringResource(
+        when (kindId) {
+            Sdk.SidecarTeamAccessTag -> R.string.team_role_tag_devices
+            Sdk.SidecarTeamAccessGroup -> R.string.team_role_group_people
+            else -> R.string.team_role_people
+        },
+    ),
+    noHolders = stringResource(
+        when (kindId) {
+            Sdk.SidecarTeamAccessTag -> R.string.team_role_tag_empty
+            Sdk.SidecarTeamAccessGroup -> R.string.team_role_group_empty
+            else -> R.string.team_role_empty
+        },
+    ),
+    noMatch = stringResource(R.string.bot_agents_no_match),
+)
+
+private fun KitColumnScope.role(
+    role: TeamRoleUi,
+    row: TeamRoleRow,
+    ui: TeamRolesUi,
+    words: RoleWords,
+    manages: String?,
+    actions: TeamRolesActions,
+) {
+    if (row.rangeId == Sdk.SidecarTeamRangeNone) {
+        group("range") {
+            KitFacts(listOf(KitFact(stringResource(R.string.team_roles_range), stringResource(R.string.team_roles_range_none))))
+        }
+    }
+    if (row.rangeId == RANGE_OWN) {
+        group("range") {
+            KitRow(
+                title = stringResource(R.string.team_roles_range),
+                supporting = stringResource(R.string.team_roles_block_taken, kitCount(row.rangeTaken), kitCount(row.rangeSize)),
+                end = KitEnd.Value(pageAddress(row.range)),
+            )
+        }
+    }
+    if (row.directory) note(words.directory)
+    title(words.reaches, key = "title:reaches")
+    if (role.rules.isEmpty()) block("rules:none") { KitMessage(words.noRules, inCard = true) }
+    rows(role.rules, key = { "rule:" + it.key }) { TeamRuleLines(it) }
+    if (role.rules.size < row.ruleCount) {
+        block("rules:more", KitBlock.Note) {
+            KitNote(stringResource(R.string.team_role_rules_shown, kitCount(role.rules.size), kitCount(row.ruleCount)))
+        }
+        group("rules:all") { KitRow(stringResource(R.string.bot_agents_show_all), end = KitEnd.Go(), onClick = { actions.openRules(row.key) }) }
+    }
+    if (row.own) {
+        // the half that Owners and Admins sign has a page of its own
+        group("manages") {
+            KitRow(
+                title = words.manages,
+                titleLines = KIT_WHOLE,
+                supporting = manages,
+                end = KitEnd.Go(if (manages == null) stringResource(R.string.none) else null),
+                onClick = { actions.openRights(row.key) },
+            )
+        }
+    } else if (manages != null) {
+        title(words.manages, key = "title:manages")
+        group("manages") { KitRow(title = manages, titleLines = KIT_WHOLE) }
+    }
+    if (role.owners.isNotEmpty()) {
+        title(words.owners, key = "title:owners")
+        group("owners") { KitRow(title = teamSelectors(role.owners), titleLines = KIT_WHOLE) }
+    }
+    title(words.holders, key = "title:holders")
+    // a group's people are changed on their own page, in the same draft
+    if (ui.editReasonId.isEmpty() && !row.directory && (row.own || row.kindId == Sdk.SidecarTeamAccessGroup) && row.markId != MARK_REMOVED) {
+        group("holders:edit") {
+            KitRow(stringResource(R.string.team_group_edit), end = KitEnd.Go(), onClick = { actions.openGroup(row.key) })
+        }
+    }
+    if (role.canFollow) {
+        group("holders:groups") { KitRow(stringResource(R.string.team_groups_follow), end = KitEnd.Go(), onClick = actions::openGroups) }
+    }
+    if (ui.showHolderSearch) {
+        block("holders:search") { KitListSearch(ui.holderQuery, stringResource(R.string.team_people_search), actions::searchHolders) }
+    }
+    if (ui.holders.rows.isEmpty()) {
+        block("holders:none") { KitMessage(if (ui.holderQuery.isEmpty()) words.noHolders else words.noMatch, inCard = true) }
+    }
+}
+
+/** The policy's selectors, group:design or tag:db, as it writes them. */
+internal fun teamSelectors(selectors: List<String>): String = pageAddress(selectors.joinToString(", "))
+
+/** One rule from the side of whom it is for: where it leads, with what, and until when. */
+@Composable
+internal fun TeamRuleLines(rule: TeamRuleRow) {
+    KitRow(
+        title = teamRuleTitle(rule),
+        titleLines = KIT_WHOLE,
+        supporting = listOfNotNull(
+            teamSelectors(rule.to),
+            kitFacts(teamSelectors(rule.allow), rule.ports.ifEmpty { null }?.let(::teamSelectors)),
+            if (rule.request) stringResource(R.string.team_role_rule_request) else null,
+            when {
+                rule.expired -> stringResource(R.string.claim_expired)
+                0 < rule.expiresMillis -> kitFacts(stringResource(R.string.expires), pageDate(rule.expiresMillis))
+                else -> null
+            },
+            rule.note.ifEmpty { null }?.let(::pageWritten),
+        ).filter { it.isNotBlank() }.joinToString("\n"),
     )
 }
 
 @Composable
-private fun TeamRoleCheck(text: String, checked: Boolean, busy: Boolean, change: (Boolean) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp).semantics { isSensitiveData = true }
-            .toggleable(value = checked, enabled = !busy, role = Role.Checkbox, onValueChange = change),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Checkbox(checked = checked, onCheckedChange = null, enabled = !busy)
-        Text(ltr(text))
-    }
+private fun TeamHolderRow(holder: TeamRoleHolder) {
+    KitRow(
+        title = if (holder.isPerson) teamPersonName(holder.email) else holder.deviceName.ifEmpty { null }?.let(::pageName) ?: teamShortId(holder.deviceId).orEmpty(),
+        modifier = Modifier.semantics { isSensitiveData = true },
+        supporting = holder.facts(),
+    )
 }
 
 @Composable
-private fun TeamRoleRight(@StringRes label: Int, chosen: Boolean, busy: Boolean, choose: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().heightIn(min = 48.dp)
-            .selectable(selected = chosen, enabled = !busy, role = Role.RadioButton, onClick = choose),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        RadioButton(selected = chosen, onClick = null, enabled = !busy)
-        Text(stringResource(label))
-    }
-}
-
-/** What the save signs, whole: the role, each name with the member it stands for, and what the rules change. */
-private fun LazyListScope.teamRoleReviewItems(page: TeamRolesPage.Review, busy: Boolean, actions: TeamRolesActions) {
-    val plan = page.plan
-    val removed = page.change.remove
-    val role = (if (removed) plan.previous else plan.role) ?: return
-    teamRoleItems(role, plan.moves)
-    item { HorizontalDivider() }
-    item { TeamMovesNoticeText(plan.moves, planned = true) }
-    if (removed) {
-        item { Text(stringResource(R.string.team_role_remove_effect)) }
-        if (plan.moves != null && plan.moves.state != TeamAddressMovesState.Waiting) {
-            item { Text(stringResource(R.string.team_role_remove_moves)) }
-        }
-    }
-    items(plan.rightsKept) { person ->
-        TeamRoleNotice(stringResource(R.string.team_role_rights_kept, ltr(person.email), stringResource(person.role.label())))
-    }
-    items(plan.names) { name -> TeamRoleNameRow(name) }
-    items(plan.readers) { TeamRoleNotice(stringResource(R.string.team_role_readers, ltr(it.repoId), it.added, it.removed)) }
-    items(plan.unseated) { TeamRoleNotice(stringResource(R.string.team_role_unseated, ltr(it.repoId), it.devices)) }
-    items(plan.enclaves) { TeamRoleNotice(stringResource(R.string.team_role_enclave, ltr(it))) }
-    item { Text(stringResource(R.string.team_role_rules, plan.rulesAdded, plan.rulesRemoved)) }
-    if (plan.failedTests > 0) item { TeamRoleNotice(stringResource(R.string.team_role_tests_fail, plan.failedTests)) }
-    if (plan.previewOnly) item { TeamPeopleStatusText(R.string.team_role_preview) }
-    item {
-        Button(
-            onClick = actions::save,
-            enabled = plan.canSave && !busy,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) { Text(stringResource(if (removed) R.string.team_role_remove else R.string.team_role_save)) }
-    }
-}
-
-@Composable
-private fun TeamRoleNameRow(name: TeamRoleName) {
-    Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { isSensitiveData = true }) {
-        Text(stringResource(if (name.stranger) R.string.team_role_stranger else R.string.team_role_stands, ltr(name.text), ltr(name.id)))
-        if (name.person && !name.stranger) {
-            Text(
-                stringResource(name.role.label()) + " · " + stringResource(R.string.devices) + ": " + name.deviceCount,
-                style = MaterialTheme.typography.labelMedium,
-            )
-        }
-        name.previousId?.let {
-            Text(stringResource(R.string.team_role_stood, ltr(it)), style = MaterialTheme.typography.labelMedium)
-        }
-    }
+private fun TeamRoleHolder.facts(): String? = if (isPerson) {
+    kitFacts(
+        if (me) stringResource(R.string.team_people_you) else null,
+        teamPersonId(email, memberId),
+        if (0 < deviceCount) pluralStringResource(R.plurals.team_roles_devices, deviceCount.toInt(), deviceCount.toInt()) else null,
+        when {
+            !inTeam -> stringResource(R.string.team_role_not_in_team)
+            !inForce -> stringResource(R.string.team_role_not_in_force)
+            else -> null
+        },
+    )
+} else {
+    kitFacts(
+        address.ifEmpty { null }?.let(::pageAddress),
+        email.ifEmpty { null }?.let(::pageAddress),
+        if (ephemeral) stringResource(R.string.team_role_temporary_device) else null,
+        when (stateId) {
+            "" -> null
+            Sdk.SidecarTeamAccessDeviceSuspended -> stringResource(R.string.bridge_device_suspended)
+            Sdk.SidecarTeamAccessDeviceExpired -> stringResource(R.string.claim_expired)
+            // somebody has to let it in anew
+            Sdk.SidecarTeamAccessDeviceParked -> stringResource(R.string.waiting_for_approval)
+            else -> stringResource(R.string.sidecar_state_unavailable)
+        },
+    )
 }

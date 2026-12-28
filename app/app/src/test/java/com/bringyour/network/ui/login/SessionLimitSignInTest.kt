@@ -156,10 +156,13 @@ class SessionLimitSignInTest {
         val client = between(application, "currentApi.authNetworkClient(args) { result, error ->", "callback(")
         assertTrue(client.contains("authClientRefusal(it.code, it.clientLimitPrompt)"))
         assertTrue(client.contains("signInFailureWords("))
-        val password = between(application, "currentApi.authLoginWithPassword(args) { result, error ->", "mappedResult to error?.message")
+        val password = between(application, "currentApi.authLoginWithPassword(args) { result, error ->", "mappedResult to error?.let {")
         // the session limit's message, never "incorrect password"; else the
         // server's words by the sdk's rule (Sdk.signInErrorText)
         assertTrue(password.contains("failureMessage = com.bringyour.network.ui.login.signInFailureWords("))
+        // a failed call is worded by its kind (too many tries), never its own text
+        val failedCall = between(application, "mappedResult to error?.let {", "mappedResponse.fold(")
+        assertTrue(failedCall, failedCall.contains("com.bringyour.network.ui.login.signInFailureMessage("))
         // a retry from the device list says so too, not "something went wrong"
         val retry = between(application, "internal fun retrySignInClientLimit(", "\n    }\n")
         assertTrue(retry.contains("signInClientFailureMessage(this@MainApplication, completion)"))
@@ -169,7 +172,7 @@ class SessionLimitSignInTest {
     fun everySharedSignInScreenShowsTheRefusal() {
         // result errors of verify, network create (both ways), code sign-in and Bittensor
         val shown = mapOf(
-            "ui/login/LoginVerify.kt" to "Sdk.verifyRefusalKindFor(\"\", true, result.error.code ?: \"\", result.error.message ?: \"\")",
+            "ui/login/LoginVerify.kt" to "Sdk.verifyRefusalKindForError(null, true, result.error.code ?: \"\", result.error.message ?: \"\")",
             // the sign-up's refusal: the limit's line, else the server's words (SignInRefusal.kt)
             "ui/login/LoginCreateNetwork.kt" to "signInRefusalMessage(context, line.code, line.message, generic)",
             "ui/login/SignInRefusal.kt" to "signInErrorMessage(context, code, null) ?: signInRefusalLine(message, fallback)",
@@ -177,7 +180,7 @@ class SessionLimitSignInTest {
             "ui/login/AuthCodeLoginSheet.kt" to "signInFailureMessage(context, null, line.code, line.message, context.getString(R.string.auth_code_error))",
             "ui/login/BittensorLogin.kt" to "signInFailureWords(application, err, result?.error?.code, result?.error?.message)",
             // a signed-in device: the signed-in line (sessions_limit_reached)
-            "ui/settings/AddAuthMethodSheet.kt" to "signedInErrorMessage(context, result.error.code, result.error.message)",
+            "ui/settings/AddAuthMethodSheet.kt" to "signedInErrorMessage(context, refusalCode, refusalMessage)",
             // the client after a sign-in, where its failure shows
             "ui/login/LoginUtils.kt" to "onErr(signInClientFailureMessage(app, completion))",
             "ui/LoginNavHost.kt" to "signInClientFailureMessage(context, completion)",

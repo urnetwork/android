@@ -63,7 +63,7 @@ import com.bringyour.network.ui.theme.NoticeBackground
 import com.bringyour.network.ui.theme.OnHueFill
 import kotlinx.coroutines.delay
 
-/** The pill's outline: the 35% amber the island draws around a Live Activity. Also the kill switch notice's. */
+/** The pill's outline: the 35% amber the island draws around a Live Activity. Also the pill stack's notices'. */
 internal val SlowInternetPillOutline: Color get() = Amber.copy(alpha = 0.35f)
 
 // the design's sizes in the system font, the island's (the app's font ships
@@ -99,8 +99,8 @@ private const val SLOW_INTERNET_PILL_CHANGE_MILLIS = 350
  * content shows on the visible screen, [setPillVisible] has its numbers read
  * again: they move without a report.
  *
- * [stackGap] is the room under the pill while it is drawn, for a notice
- * stacked under it (KillSwitchNotice): it goes with the pill, so the notice
+ * [stackGap] is the room under the pill while it is drawn, for the pill
+ * stack under it (ConnectPillStack): it goes with the pill, so the stack
  * takes the pill's spot when the pill is not up.
  */
 @Composable

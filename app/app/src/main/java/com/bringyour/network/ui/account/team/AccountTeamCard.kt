@@ -1,79 +1,67 @@
 package com.bringyour.network.ui.account.team
 
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.isSensitiveData
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.compose.LifecycleResumeEffect
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.ViewModel
 import com.bringyour.network.R
-import com.bringyour.network.ui.Route
-import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.sidecar.SidecarHost
+import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.kit.shown
+import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.sdk.Sdk
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-/** The same local sign-in projection as Team, scoped to the visible compact or two-pane Account card. */
+/** The Team page's controller, for its name and the role on Account's card (A3), and for who may buy its plan. */
+@HiltViewModel
+internal class AccountTeamViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel() {
+    val team = sidecarPage(
+        host, access, { sidecar, api -> sidecar.openTeamViewController(api) }, ::teamController, enrolled = false, isLoading = { it.read.isLoading },
+    )
+}
+
+/** Nothing in a network of the person's own, or while it isn't known which it is. */
 @Composable
 internal fun AccountTeamCard(
     planAccountName: String,
-    navigate: (Route) -> Unit,
-    viewModel: TeamPeopleViewModel = hiltViewModel(key = "account-team-card"),
-    networks: TeamNetworksViewModel = hiltViewModel(key = "account-team-networks"),
+    viewModel: AccountTeamViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(),
 ) {
-    val owner = LocalLifecycleOwner.current
-    val destination = remember(owner) {
-        TeamPeopleDestination(teamDetails = false) { owner.lifecycle.currentState == Lifecycle.State.RESUMED }
-    }
-    LifecycleResumeEffect(viewModel, destination, lifecycleOwner = owner) {
-        viewModel.show(destination)
-        onPauseOrDispose { viewModel.hide(destination) }
-    }
-    val ownDevice = remember(owner) {
-        TeamNetworksDestination(TeamNetworksPage.Card) { owner.lifecycle.currentState == Lifecycle.State.RESUMED }
-    }
-    LifecycleResumeEffect(networks, ownDevice, lifecycleOwner = owner) {
-        networks.show(ownDevice)
-        onPauseOrDispose { networks.hide(ownDevice) }
-    }
-    AccountTeamIdentity(viewModel.home.account as? TeamOverviewAccount.Team, planAccountName)
-    AccountTeamNetworks(viewModel.home.account != null, networks.deviceWaiting, navigate)
+    val team = viewModel.team.shown() ?: return
+    AccountTeamIdentity(team.identity() ?: return, planAccountName)
 }
 
-/** The person's other networks, and what this device waits for in the one it is in. */
+/** [open] for whoever may buy this Team's plan, null for anybody else and while it isn't known. */
 @Composable
-private fun AccountTeamNetworks(signedIn: Boolean, deviceWaiting: String?, navigate: (Route) -> Unit) {
-    if (!signedIn) return
-    deviceWaiting?.let { TeamDeviceWaiting(it) }
-    Column {
-        for ((page, route) in listOf(TeamNetworksPage.Networks to Route.TeamNetworks, TeamNetworksPage.Join to Route.TeamJoin)) {
-            TextButton(
-                onClick = { navigate(route) },
-                modifier = Modifier.heightIn(min = 48.dp).focusRing(shape = CircleShape),
-                contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
-            ) { Text(stringResource(page.title)) }
-        }
-    }
-}
+internal fun teamPlanWay(
+    open: () -> Unit,
+    viewModel: AccountTeamViewModel = androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel(),
+): (() -> Unit)? = open.takeIf { viewModel.team.shown()?.buysPlan == true }
+
+internal val TeamUi.buysPlan: Boolean get() = hasRow(Sdk.SidecarTeamRowBilling)
+
+internal fun TeamUi.hasRow(id: String): Boolean = sections.any { section -> section.rows.any { it.id == id } }
+
+/** The Team of this sign-in; [roleId] is "" where no device has verified it. */
+@Immutable
+internal data class AccountTeam(val networkName: String, val roleId: String)
+
+private fun TeamUi.identity(): AccountTeam? =
+    if (accountId == Sdk.SidecarTeamAccountMember || accountId == Sdk.SidecarTeamAccountStanding) AccountTeam(networkName, roleId) else null
 
 @Composable
-internal fun AccountTeamIdentity(team: TeamOverviewAccount.Team?, planAccountName: String) {
-    if (team != null) {
-        Column(Modifier.semantics(mergeDescendants = true) { isSensitiveData = true }) {
-            Text(stringResource(R.string.account_team), style = MaterialTheme.typography.labelMedium)
-            if (team.networkName.isNotBlank() && team.networkName != planAccountName) {
-                Text(team.networkName, style = MaterialTheme.typography.titleMedium)
-            }
-            Text(stringResource(R.string.team_people_role_unavailable), style = MaterialTheme.typography.bodySmall)
+internal fun AccountTeamIdentity(team: AccountTeam, planAccountName: String) {
+    Column(Modifier.semantics(mergeDescendants = true) { isSensitiveData = true }) {
+        Text(stringResource(R.string.account_team), style = MaterialTheme.typography.labelMedium)
+        if (team.networkName.isNotBlank() && team.networkName != planAccountName) {
+            Text(team.networkName, style = MaterialTheme.typography.titleMedium)
         }
+        Text(stringResource(teamRole(team.roleId)), style = MaterialTheme.typography.bodySmall)
     }
 }

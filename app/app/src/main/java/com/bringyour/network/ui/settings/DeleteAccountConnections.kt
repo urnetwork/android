@@ -1,188 +1,89 @@
 package com.bringyour.network.ui.settings
 
-import com.bringyour.network.sidecar.SidecarJson
-import com.bringyour.network.ui.bot.models.modelsPlanName
-import kotlinx.coroutines.CancellationException
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
-import kotlinx.serialization.SerializationException
+import androidx.compose.runtime.Immutable
+import com.bringyour.network.ConflatedSnapshot
+import com.bringyour.network.ui.kit.sdkValues
+import com.bringyour.network.openLiveReadings
+import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarAccountSignInsSnapshot
+import com.bringyour.sdk.SidecarAccountSignInsViewController
+import com.bringyour.sdk.Sub
+import kotlin.coroutines.resume
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
 
-/*
- * The sign-ins at other companies that go with the account (DESIGN.md 7.5's
- * "Delete my account", DESIGN-COMPUTE.md 25.7's Leave). Their credentials are
- * on the person's own devices alone, so no server can end one and nothing can
- * once the account is gone. The delete-account dialog lists them, and the app
- * ends them by the person's own Leave (the sdk's Connections().leavePlan and
- * leave) before it asks for the deletion. One that its company did not end is
- * named and the deletion waits until the person tries again or goes on
- * without it.
- */
-
-/** One sign-in the deletion ends. */
+/** One sign-in at another company that the deletion ends. */
+@Immutable
 internal data class DeletionSignIn(
-    val repoId: String,
-    // the connection's label, or the company of a plan's login
+    // the connection's name, or the company of a plan's login
     val name: String,
     val account: String,
-    // where the person removes URnetwork themselves: the company ends no single sign-in
-    val page: String?,
+    // where the person removes URnetwork themselves, "" where the company needs none
+    val page: String,
 )
-
-/** What the dialog shows of them. */
-internal sealed interface DeleteAccountConnections {
-    /** There is none, or this device runs no sidecar that could hold one. */
-    data object None : DeleteAccountConnections
-
-    /** They are being read, and the delete button waits. */
-    data object Checking : DeleteAccountConnections
-
-    /** They could not be read, so the dialog cannot say what would be left standing. */
-    data object CheckFailed : DeleteAccountConnections
-
-    /** Deleting the account ends these first. */
-    data class Listed(val signIns: List<DeletionSignIn>) : DeleteAccountConnections
-
-    /** The person asked and these still stand. */
-    data class NotEnded(val signIns: List<DeletionSignIn>) : DeleteAccountConnections
-}
-
-@Serializable
-private data class DeletionLeavePlan(
-    val plans: List<DeletionPlanLogin> = emptyList(),
-    val connections: List<DeletionConnection>,
-)
-
-@Serializable
-private data class DeletionPlanLogin(
-    @SerialName("plan_id") val planId: String,
-    @SerialName("repo_id") val repoId: String,
-    val account: String = "",
-)
-
-@Serializable
-private data class DeletionConnection(
-    @SerialName("repo_id") val repoId: String,
-    val label: String,
-    val account: String = "",
-    val pages: List<DeletionPage> = emptyList(),
-)
-
-@Serializable
-private data class DeletionPage(val url: String)
-
-/** The sign-ins of the sdk's leave plan, or null for text that is not one. */
-internal fun decodeDeletionSignIns(planJson: String): List<DeletionSignIn>? {
-    val plan = try {
-        SidecarJson.decodeFromString(DeletionLeavePlan.serializer(), planJson)
-    } catch (_: SerializationException) {
-        return null
-    } catch (_: IllegalArgumentException) {
-        return null
-    }
-    return plan.connections.map { connection ->
-        // a page of a policy the app opens: https alone
-        val page = connection.pages.firstOrNull { it.url.startsWith("https://") }?.url
-        DeletionSignIn(connection.repoId, connection.label, connection.account, page)
-    } + plan.plans.map { DeletionSignIn(it.repoId, modelsPlanName(it.planId), it.account, null) }
-}
 
 /**
- * Reads the sign-ins and ends them for one opening of the dialog. Its calls
- * are made one at a time, and each [publish] is what the dialog shows then.
- *
- * @param readPlan the sdk's leave plan, null on a device that runs no sidecar;
- *   it throws where the plan cannot be read
- * @param leave the sdk's leave of a plan that was shown; it throws where
- *   nothing was done
+ * What the question before the deletion says of the sign-ins at other
+ * companies, whose credentials are on the person's own devices alone
+ * (sidecar_account_sign_ins_view_controller.go).
  */
-internal class AccountDeletionConnections(
-    private val readPlan: suspend () -> String?,
-    private val leave: suspend (planJson: String, anyway: Boolean) -> String,
-    private val publish: (DeleteAccountConnections) -> Unit,
+@Immutable
+internal data class DeleteAccountConnections(
+    // an Sdk.SidecarAccountSignIns*
+    val stateId: String,
+    val signIns: List<DeletionSignIn> = emptyList(),
+    val canDelete: Boolean = false,
+    // some may stand after it, and the person can go on without them
+    val canDeleteAnyway: Boolean = false,
 ) {
-    // the plan the dialog shows, and what it shows of it
-    private var planJson: String? = null
-    private var shown: DeleteAccountConnections = DeleteAccountConnections.Checking
+    companion object {
+        /** There is none, or this device runs no Sidecar that could hold one. */
+        val None = DeleteAccountConnections(Sdk.SidecarAccountSignInsNone, canDelete = true)
+        val Reading = DeleteAccountConnections(Sdk.SidecarAccountSignInsReading)
 
-    suspend fun check() {
-        show(DeleteAccountConnections.Checking)
-        show(standing()?.let { if (it.isEmpty()) DeleteAccountConnections.None else DeleteAccountConnections.Listed(it) }
-            ?: DeleteAccountConnections.CheckFailed)
-    }
-
-    /**
-     * Ends the sign-ins the dialog shows. Answers whether the account may be
-     * deleted now: none stands, or the person goes on [anyway].
-     */
-    suspend fun end(anyway: Boolean): Boolean {
-        val listed = when (val shown = shown) {
-            DeleteAccountConnections.None -> return true
-            DeleteAccountConnections.Checking -> return false
-            DeleteAccountConnections.CheckFailed -> {
-                if (anyway) return true
-                // what is read now was never shown, so it is shown before it is ended
-                check()
-                return this.shown == DeleteAccountConnections.None
-            }
-            is DeleteAccountConnections.Listed -> shown.signIns
-            is DeleteAccountConnections.NotEnded -> shown.signIns
-        }
-        val refused = try {
-            leaveRefused(leave(planJson ?: return false, anyway))
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
-            true
-        }
-        if (anyway) return true
-        if (!refused) {
-            show(DeleteAccountConnections.None)
-            return true
-        }
-        val left = standing() ?: listed
-        val shownIds = listed.map { it.repoId }.toSet()
-        show(
-            when {
-                left.isEmpty() -> DeleteAccountConnections.None
-                // one made since refuses the whole act: the person reads the list again
-                left.any { it.repoId !in shownIds } -> DeleteAccountConnections.Listed(left)
-                else -> DeleteAccountConnections.NotEnded(left)
-            },
+        fun of(snapshot: SidecarAccountSignInsSnapshot) = DeleteAccountConnections(
+            snapshot.stateId,
+            sdkValues(snapshot.signIns.len(), snapshot.signIns::get) { DeletionSignIn(it.name, it.account, it.pageUrl) },
+            snapshot.canDelete,
+            snapshot.canDeleteAnyway,
         )
-        return left.isEmpty()
-    }
-
-    /** What stands now, or null where it cannot be read. */
-    private suspend fun standing(): List<DeletionSignIn>? = try {
-        val read = readPlan()
-        if (read == null) emptyList() else decodeDeletionSignIns(read)?.also { planJson = read }
-    } catch (cancelled: CancellationException) {
-        throw cancelled
-    } catch (_: Exception) {
-        null
-    }
-
-    private fun show(state: DeleteAccountConnections) {
-        shown = state
-        publish(state)
     }
 }
 
-/** Whether the sdk's answer names a sign-in that was not ended; text that is no answer counts as one. */
-private fun leaveRefused(answerJson: String): Boolean = try {
-    val answer = SidecarJson.decodeFromString(DeletionLeaveAnswer.serializer(), answerJson)
-    answer.refusal != null || answer.connections == null
-} catch (_: SerializationException) {
-    true
-} catch (_: IllegalArgumentException) {
-    true
+/** The sdk's controller of them for one opening of the question; null on a device that holds none. Main thread, and on [scope]'s. */
+internal class AccountDeletionConnections(
+    scope: CoroutineScope,
+    private val controller: SidecarAccountSignInsViewController?,
+    publish: (DeleteAccountConnections) -> Unit,
+) {
+    private var sub: Sub? = null
+    private val readings: ConflatedSnapshot<DeleteAccountConnections>? = controller?.let { opened ->
+        openLiveReadings(
+            scope = scope,
+            readContext = Dispatchers.Default,
+            read = { DeleteAccountConnections.of(opened.snapshot) },
+            publish = publish,
+            subscribe = { request -> sub = opened.addListener { request() } },
+            start = {},
+        )
+    }
+
+    init {
+        if (controller == null) publish(DeleteAccountConnections.None)
+    }
+
+    /** Ends the sign-ins that the question lists. Answers whether the account may be deleted now, and nothing once this is closed. */
+    suspend fun end(anyway: Boolean): Boolean {
+        val controller = controller ?: return true
+        return suspendCancellableCoroutine { waiting ->
+            controller.end(anyway) { mayDelete -> if (waiting.isActive) waiting.resume(mayDelete) }
+        }
+    }
+
+    fun close() {
+        sub?.close()
+        readings?.close()
+        controller?.close()
+    }
 }
-
-@Serializable
-private data class DeletionLeaveAnswer(
-    val refusal: DeletionRefusal? = null,
-    val connections: List<DeletionConnection>? = null,
-)
-
-@Serializable
-private data class DeletionRefusal(val code: String)

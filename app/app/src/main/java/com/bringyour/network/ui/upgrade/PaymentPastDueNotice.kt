@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.storage.LocalTakeout
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.BlueMedium
 
@@ -37,8 +38,9 @@ import com.bringyour.network.ui.theme.BlueMedium
  * - Pay with crypto opens Get Pro on a coin, for the yearly plan
  *   (rememberPayWithCryptoAction), while the sdk offers it.
  * Retry payment leads while there is a page; without one, Update payment
- * method does. On Play the notice is the text alone. Laid out as the crypto
- * renewal notice is (CryptoTermNotice).
+ * method does. On Play no action pays. Take everything out is offered where
+ * the app has a Sidecar. Laid out as the crypto renewal notice is
+ * (CryptoTermNotice).
  */
 @Composable
 fun PaymentPastDueNotice(
@@ -59,6 +61,8 @@ fun PaymentPastDueNotice(
         null
     }
     val crypto = payWithCrypto?.takeIf { current.cryptoOffered }
+    // no payment: what the person has can be taken out whatever becomes of the plan
+    val takeOut = LocalTakeout.current
 
     Spacer(modifier = Modifier.height(8.dp))
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -66,7 +70,7 @@ fun PaymentPastDueNotice(
             stringResource(id = SubscriptionStateText.paymentFailedMessage(current.messageKey)),
             style = MaterialTheme.typography.bodyMedium
         )
-        if (retry != null || updatePayment != null || crypto != null) {
+        if (retry != null || updatePayment != null || crypto != null || takeOut != null) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 if (retry != null) {
                     NoticeAction(labelId = R.string.payment_failed_retry, leads = true, onClick = retry)
@@ -83,14 +87,18 @@ fun PaymentPastDueNotice(
                 if (crypto != null) {
                     NoticeAction(labelId = R.string.payment_failed_pay_with_crypto, leads = false, onClick = crypto)
                 }
+                if (takeOut != null) NoticeAction(labelId = R.string.takeout_title, leads = false, onClick = takeOut)
             }
         }
     }
 }
 
-/** One of the notice's actions, a link as the notices' actions are; the one that leads in bold. */
+/**
+ * One of a plan notice's actions (this one's, and OtherPlanNotice's), a link as
+ * the notices' actions are; the one that leads in bold.
+ */
 @Composable
-private fun NoticeAction(
+internal fun NoticeAction(
     @StringRes labelId: Int,
     leads: Boolean,
     enabled: Boolean = true,

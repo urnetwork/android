@@ -1,7 +1,9 @@
 package com.bringyour.network.ui.upgrade
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import com.bringyour.network.ui.settings.ManageSubscriptionButton
+import com.bringyour.network.ui.settings.PortalPage
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
@@ -27,6 +29,13 @@ internal const val CRYPTO_PAY_SUPPORTED = false
  * (DataPlanAlerts): this build reads none.
  */
 internal fun cryptoTermWindowOf(result: com.bringyour.sdk.SubscriptionBalanceResult): com.bringyour.network.CryptoTermWindow? = null
+
+/**
+ * The event product of a Solana Pay year the balance poll sees completed
+ * (SubscriptionBalanceViewModel): none, since this build records no Solana
+ * purchase, so the view model sends no event.
+ */
+internal fun solanaPurchaseEventProduct(): String? = null
 
 /** No crypto invoice to provide: the content as it is. */
 @Composable
@@ -66,11 +75,11 @@ fun AccountPaymentNotices(
  * so; any other keeps this flavor's manage button, as before.
  */
 @Composable
-fun SubscriptionManageLine(currentStore: String?, stripePortalUrl: String?) {
+fun SubscriptionManageLine(currentStore: String?, openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit) {
     if (isGiftStore(currentStore)) {
         GiftDoesNotRenewLine()
     } else {
-        ManageSubscriptionButton(stripePortalUrl)
+        ManageSubscriptionButton(openStripePortal)
     }
 }
 
@@ -92,3 +101,24 @@ fun rememberPayWithCryptoAction(
     subscriptionBalanceViewModel: SubscriptionBalanceViewModel,
     openUpgrade: () -> Unit,
 ): (() -> Unit)? = null
+
+/**
+ * The Account button's "Change to yearly" (BuyProOffer.kt): the plans with the
+ * yearly one chosen, whose purchase replaces the monthly plan
+ * (MainActivity.upgradePlan). Google Play sells the change.
+ */
+@Composable
+fun rememberChangeToYearlyAction(
+    planViewModel: PlanViewModel,
+    openUpgrade: () -> Unit,
+    openChangeToYearly: () -> Unit,
+): () -> Unit = {
+    planViewModel.setSelectedPlan(PlanType.YEARLY)
+    openUpgrade()
+}
+
+/** The change of a monthly card plan is billing outside Play Billing: never opened here. */
+@Composable
+fun ChangeToYearlyScreen(close: (changed: Boolean) -> Unit, openPlans: () -> Unit) {
+    LaunchedEffect(Unit) { openPlans() }
+}

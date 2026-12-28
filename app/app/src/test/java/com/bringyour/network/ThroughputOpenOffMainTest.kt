@@ -78,7 +78,8 @@ class ThroughputOpenOffMainTest {
 
     private fun <T> onMain(work: () -> T): T = main.submit(Callable(work)).get(10, TimeUnit.SECONDS)
 
-    private fun thread() = Thread.currentThread().name
+    // without the " @coroutine#N" kotlinx's debug mode (on under -ea, as Gradle runs tests) adds in a coroutine
+    private fun thread() = Thread.currentThread().name.substringBefore(" @coroutine#")
 
     /** openLiveUpdates' open: the reports subscribed, the controller started, the opening reading asked. */
     private fun open(): ConflatedSnapshot<String> = openLiveReadings(

@@ -45,13 +45,13 @@ if (!(urnetworkMemoryProfileRateBytes ==~ /[0-9]+/)) {
     throw new GradleException('urnetworkMemoryProfileRateBytes must be a non-negative integer')
 }
 
-// The Burner and Bot beta's test-channel switch (QD-1902): the Play testing
-// build, the one the Play open-testing track gets, is built with
+// Whether this is the store's test build (QD-1902): the Play testing build,
+// the one the Play open-testing track gets, is built with
 // -PurnetworkBetaTestChannel=true by the owner's release step; without the
-// property every build is the production build and shows nothing about the
-// beta (owner decision Q15). Only the play flavor reads it (Q11): the other
-// flavors ship through no testing track. Even on, the account decides what
-// turns on, never the build (Q1; ui/account/beta).
+// property every build is the production build. Only the play flavor reads
+// it (Q11): the other flavors ship through no testing track. The plans' pages
+// go by it, since a test build can't sell, and nothing else that a person
+// sees does (sidecar/BetaChannel.kt).
 def urnetworkBetaTestChannel =
         (project.findProperty('urnetworkBetaTestChannel') ?: 'false').toString()
 if (!(urnetworkBetaTestChannel in ['true', 'false'])) {
@@ -64,13 +64,10 @@ def urnetworkMemoryProfile =
 if (!(urnetworkMemoryProfile in ['android', 'ios-memory-audit-v1', 'ios-memory-audit-v2', 'ios-memory-audit-v3', 'ios-memory-audit-v4', 'ios-memory-audit-v5'])) {
     throw new GradleException('urnetworkMemoryProfile must be android, ios-memory-audit-v1, ios-memory-audit-v2, ios-memory-audit-v3, ios-memory-audit-v4 or ios-memory-audit-v5')
 }
-// v5's native sdk links the Go runtime with adaptivestackstart=0, so new
-// goroutines start at the minimum stack. A Go runtime reads it only at its own
-// start, and the app process has no launch environment, so it is a link-time
-// default (the sdk Makefile's MOBILE_RUNTIME_GODEBUG_EXTRA). Every other
-// profile, and every release library, links none.
-def urnetworkRuntimeGodebugExtra =
-        urnetworkMemoryProfile == 'ios-memory-audit-v5' ? 'adaptivestackstart=0' : ''
+// Every profile's native sdk, and every release library, starts goroutines at
+// the minimum stack: the sdk Makefile links adaptivestackstart=0 into every
+// mobile library (sdk 18434d1d, owner 2026-12-17), so the app passes no runtime
+// setting (MOBILE_RUNTIME_GODEBUG_EXTRA) for any profile, v5 included.
 
 ext.signingSecret = { key ->
     def signingPropertiesFile = file("${warpHomeDir}/release/android/signing/app.properties")
@@ -159,6 +156,13 @@ ext.envSecret = { envName ->
     }
 }
 
+// The name of the engine that runs AI models on the phone, "" in a build that carries none: local-engine.gradle sets it
+// and puts the library among the native ones. An F-Droid build has no program built by others, so no engine.
+ext.localEngineLibrary = ''
+/*build:google*/apply from: 'local-engine.gradle'
+// The engine that Automatic approvals check with on the phone. F-Droid takes packages from Maven Central, so every build has it
+apply from: 'check-engine.gradle'
+
 android {
     ext.appVersion = { ->
         def warpVersion = ''
@@ -240,6 +244,9 @@ android {
         // AARs start with profiling disabled at native-runtime initialization.
         buildConfigField "long", "URNETWORK_MEMORY_PROFILE_RATE_BYTES", "${urnetworkMemoryProfileRateBytes}L"
         buildConfigField "String", "URNETWORK_MEMORY_PROFILE", "\"${urnetworkMemoryProfile}\""
+
+        // what SidecarLocalEngine.kt names to the sdk
+        buildConfigField "String", "LOCAL_ENGINE_LIBRARY", "\"${localEngineLibrary}\""
 
         // see https://developer.android.com/build/shrink-code
         ndk {
@@ -362,7 +369,7 @@ android {
             // every DNS preset is offered; only the play flavor may hide the
             // ones that block ads (see play)
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
-            // never the beta's test channel: only the play flavor has one
+            // never the store's test build: only the play flavor has one
             buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", 'false'
 
             signingConfig = signingConfigs.github
@@ -411,8 +418,8 @@ android {
             // filtering, personal IDs and Custom stay. MainApplication hands it
             // to Sdk.setDnsPresetsHideAdBlocking before any device is built.
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
-            // the beta's test-channel switch: the property's value, off when
-            // absent (urnetworkBetaTestChannel above)
+            // the store's test build: the property's value, off when absent
+            // (urnetworkBetaTestChannel above)
             buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", urnetworkBetaTestChannel
 
             // the owner's Firebase project for FCM wake pushes (firebaseProject
@@ -455,7 +462,7 @@ android {
             // every DNS preset is offered; only the play flavor may hide the
             // ones that block ads (see play)
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
-            // never the beta's test channel: only the play flavor has one
+            // never the store's test build: only the play flavor has one
             buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", 'false'
 
             signingConfig = signingConfigs.solana_dapp
@@ -500,7 +507,7 @@ android {
             // every DNS preset is offered; only the play flavor may hide the
             // ones that block ads (see play)
             buildConfigField "boolean", "BRINGYOUR_BUNDLE_DNS_PRESETS_HIDE_AD_BLOCKING", 'false'
-            // never the beta's test channel: only the play flavor has one
+            // never the store's test build: only the play flavor has one
             buildConfigField "boolean", "URNETWORK_BETA_TEST_CHANNEL", 'false'
 
             signingConfig = signingConfigs.ethos_dapp
@@ -525,7 +532,19 @@ android {
         }
     }
 
+    androidResources {
+        // gzip already, and read as a stream
+        noCompress += '.z'
+    }
+
     sourceSets {
+        main {
+            assets {
+                // the Go compiler and its library for Go apps, which sdk/goapp/pack.mjs
+                // puts there. Without them this app runs Go apps and builds none
+                srcDirs += ['goapp']
+            }
+        }
         androidTest {
             java {
                 srcDirs += ['src/acceptanceShared/java']
@@ -703,7 +722,6 @@ android {
         environment 'WARP_VERSION', "${appVersion()}+${appVersionCode()}"
         environment 'ANDROID_NDK_HOME', android.ndkDirectory
         environment 'MOBILE_MEMORY_PROFILE_RATE', urnetworkMemoryProfileRateBytes
-        environment 'MOBILE_RUNTIME_GODEBUG_EXTRA', urnetworkRuntimeGodebugExtra
     }
 
     tasks.register('goclientBuild') {
@@ -753,6 +771,9 @@ dependencies {
 
     // custom tabs, used for the wallet-connect sign message flow
     implementation 'androidx.browser:browser:1.8.0'
+
+    // the messages of the hidden web view that builds and runs Go apps (goapp/)
+    implementation 'androidx.webkit:webkit:1.15.0'
 
     // serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.11.0")

@@ -50,6 +50,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bringyour.network.R
+import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.stats.NetworkPeersListOff
 import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.components.PlanAccountNameLine
@@ -62,6 +64,7 @@ import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.UsageBar
 import com.bringyour.network.ui.components.dataInfoShowsFreeRefresh
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.device_clock.DeviceClockNotice
 import com.bringyour.network.ui.components.rememberFreeRefreshCountdown
 import com.bringyour.network.ui.navigateToUpgradeForBalanceBlock
 import com.bringyour.network.ui.shared.models.ConnectStatus
@@ -83,14 +86,14 @@ import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.SheetCardBackground
 import com.bringyour.network.ui.upgrade.PLAN_CHECKOUT_RIDES_TUNNEL
 import com.bringyour.network.ui.upgrade.ProOutOfDataActions
-import com.bringyour.sdk.ConnectLocation
 import kotlin.math.roundToInt
 
 @Composable
 internal fun ConnectActions(
     navController: NavController,
-    selectedLocation: ConnectLocation?,
+    selectedLocation: SelectedLocationUi?,
     peerCount: Int,
+    peerListOff: Boolean,
     providerDiscoverable: Boolean,
     deviceName: String,
     selectedPeerName: String?,
@@ -290,6 +293,11 @@ internal fun ConnectActions(
                     turnOffPostQuantum = turnOffPostQuantum,
                 )
 
+                // connected, the window status says the device clock is wrong:
+                // how far, and to set the date and time automatically (sdk
+                // device_clock.go); a tap opens the system date and time settings
+                DeviceClockNotice(connected = connectStatus == ConnectStatus.CONNECTED)
+
                 // the network's client limit holds the device off: what to
                 // do, above the fold with the other alerts
                 ClientLimitNotice(navController = navController)
@@ -331,6 +339,8 @@ internal fun ConnectActions(
              */
             NetworkPeersStatusLine(
                 peerCount = peerCount,
+                listOff = peerListOff,
+                onManageDevices = { navController.navigate(Route.ManageDevices) },
                 onClick = { presentSelectProvider(true) }
             )
 
@@ -1052,6 +1062,8 @@ internal fun ConnectPlanCard(
             onReferralClick = onReferralClick,
             // the free plan's refresh, once the server said Free
             showFreeRefresh = shownPlan == ShownPlan.Free && dataInfoShowsFreeRefresh(currentPlan),
+            // the plan above shows its own Try again for a failed read
+            retryFigures = retryPlan.takeIf { shownPlan != ShownPlan.Unreachable },
         )
 
     }
@@ -1071,7 +1083,7 @@ internal fun shortClientIdLabel(label: String, clientId: String?): String {
 
 @Composable
 fun OpenProviderListButton(
-    selectedLocation: ConnectLocation?,
+    selectedLocation: SelectedLocationUi?,
     selectedPeerName: String?,
     providerCount: Int,
     getLocationColor: (String) -> Color,
@@ -1086,22 +1098,22 @@ fun OpenProviderListButton(
     val text = when {
         // a selected network peer: show its live device name (the same label as the peer list)
         selectedPeerName != null -> selectedPeerName
-        selectedLocation == null || selectedLocation.connectLocationId.bestAvailable ->
+        selectedLocation == null || selectedLocation.bestAvailable ->
             stringResource(id = R.string.best_available_provider)
         // the location list's name for it: a country in the app's language
-        else -> locationDisplayName(selectedLocation)
+        else -> selectedLocation.displayName()
     }.let { label ->
         // a client id label (a direct client connection, or a peer without a device name)
         // is shortened to "abcd…1234" so it does not crowd the Change button
-        shortClientIdLabel(label, selectedLocation?.connectLocationId?.clientId?.idStr)
+        shortClientIdLabel(label, selectedLocation?.clientId)
     }
 
-    val iconTint = if (selectedLocation == null || selectedLocation.connectLocationId.bestAvailable) {
+    val iconTint = if (selectedLocation == null || selectedLocation.bestAvailable) {
         RedIcon
     } else {
 
         val key =
-            if (selectedLocation.countryCode.isNullOrEmpty()) selectedLocation.connectLocationId.toString()
+            if (selectedLocation.countryCode.isNullOrEmpty()) selectedLocation.id
             else selectedLocation.countryCode
 
         getLocationColor(key)
@@ -1204,9 +1216,16 @@ fun OpenProviderListButton(
 fun NetworkPeersStatusLine(
     peerCount: Int,
     onClick: () -> Unit,
+    // the network has more devices than the live list carries: never "0 peers" then
+    listOff: Boolean,
+    onManageDevices: () -> Unit,
     // centered under the connect status in the stacked arrangement
     horizontalArrangement: Arrangement.Horizontal = Arrangement.Start,
 ) {
+    if (listOff) {
+        NetworkPeersListOff(onManageDevices, horizontalArrangement = horizontalArrangement)
+        return
+    }
     Row(
         modifier = Modifier
             .fillMaxWidth()

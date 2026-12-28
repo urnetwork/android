@@ -149,6 +149,9 @@ fun DnsSettingsScreen(
     }
 
     val isDirty = draft != null && draft != original
+    // Update stays off while the draft names no resolver: saved, it would
+    // answer no lookup (the sdk's rule, read once per draft)
+    val draftHasResolver = remember(draft) { draft?.let { dnsSettingsViewModel.hasResolver(it) } == true }
     val selection = dnsSettingsViewModel.selection
     // Custom's editor shows while custom settings are in force, or once Custom
     // is tapped
@@ -477,7 +480,7 @@ fun DnsSettingsScreen(
                             }
                         }
                     },
-                    enabled = isDirty
+                    enabled = isDirty && draftHasResolver
                 ) { buttonTextStyle ->
                     Text(
                         stringResource(id = R.string.update),

@@ -12,9 +12,11 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
 import com.bringyour.network.R
+import com.bringyour.network.openLiveReadings
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Pink
@@ -29,6 +31,7 @@ import com.bringyour.sdk.Sub
 import com.bringyour.sdk.TransportSettings
 import com.bringyour.sdk.TransportStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -266,12 +269,27 @@ fun transportSettingsEqual(a: TransportSettings, b: TransportSettings): Boolean 
 }
 
 /**
+ * One reading of the device's policies and their statuses. A null (a device
+ * with none) is not published.
+ */
+private class TransportReading(
+    // the edits applied when the reading began (TransportSettingsViewModel.edits)
+    val edits: Long,
+    val clientSettings: TransportSettingsUi?,
+    val providerSettings: TransportSettingsUi?,
+    val clientStatus: TransportRuntimeStatusUi?,
+    val providerStatus: TransportRuntimeStatusUi?,
+)
+
+/**
  * Publishes the device transport settings (client and provider) and applies
  * edits.
  *
- * The device's change listeners deliver every change (the same pattern as the
- * dns resolver settings), so the published value is the policy in force. One
- * initial read covers the time before the first event.
+ * The device's change listeners report every change, and each asks for a
+ * reading of the policies in force and their statuses. One initial reading
+ * covers the time before the first event. Every reading is made off the main
+ * thread and published on it (openLiveReadings): a policy's carriers are read
+ * one at a time over JNI (factury crash/android A12).
  *
  * Persistence: the device runs in this process (`DeviceLocal`) and persists
  * the policy in the shared local state on every change, restoring it when it
@@ -284,6 +302,14 @@ class TransportSettingsViewModel @Inject constructor(
 
     private val subs = mutableListOf<Sub>()
     private var subscribedDevice: DeviceLocal? = null
+
+    // the subscribed device's readings, off the main thread
+    private var readings: ConflatedSnapshot<TransportReading>? = null
+
+    // moves on each edit applied here: a reading begun before one is of the
+    // policy it replaced
+    @Volatile
+    private var edits = 0L
     private var removeDeviceChangeListener: (() -> Unit)? = null
     private val processLifecycle = ProcessLifecycleOwner.get().lifecycle
     private val subscriptionOwner =
@@ -305,8 +331,8 @@ class TransportSettingsViewModel @Inject constructor(
         private set
 
     // the applied policy each status was computed for. The device fires the
-    // paired settings event before its status event (and refresh() reads
-    // settings first), so the published settings at status arrival are the
+    // paired settings event before its status event, and a reading reads the
+    // settings first (read), so the settings published with a status are the
     // paired snapshot. The editor renders status decorations only while its
     // draft equals this policy.
     var clientStatusPolicy by mutableStateOf<TransportSettingsUi?>(null)
@@ -364,38 +390,25 @@ class TransportSettingsViewModel @Inject constructor(
 
     private fun openDeviceSubscription(device: DeviceLocal) {
         subscribedDevice = device
-        subs.add(device.addTransportSettingsChangeListener { sdkSettings ->
-            viewModelScope.launch {
-                if (subscribedDevice === device) {
-                    publish(sdkSettings, TransportSettingsKind.CLIENT)
-                }
-            }
-        })
-        subs.add(device.addProviderTransportSettingsChangeListener { sdkSettings ->
-            viewModelScope.launch {
-                if (subscribedDevice === device) {
-                    publish(sdkSettings, TransportSettingsKind.PROVIDER)
-                }
-            }
-        })
-        subs.add(device.addTransportStatusChangeListener { sdkStatus ->
-            viewModelScope.launch {
-                if (subscribedDevice === device) {
-                    publish(sdkStatus, TransportSettingsKind.CLIENT)
-                }
-            }
-        })
-        subs.add(device.addProviderTransportStatusChangeListener { sdkStatus ->
-            viewModelScope.launch {
-                if (subscribedDevice === device) {
-                    publish(sdkStatus, TransportSettingsKind.PROVIDER)
-                }
-            }
-        })
-        refresh(device)
+        readings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { read(device) },
+            publish = { publish(it) },
+            subscribe = { request ->
+                subs.add(device.addTransportSettingsChangeListener { request() })
+                subs.add(device.addProviderTransportSettingsChangeListener { request() })
+                subs.add(device.addTransportStatusChangeListener { request() })
+                subs.add(device.addProviderTransportStatusChangeListener { request() })
+            },
+            // the device is running: there is no controller to start
+            start = {},
+        )
     }
 
     private fun closeDeviceSubscription(device: DeviceLocal) {
+        readings?.close()
+        readings = null
         subs.forEach { it.close() }
         subs.clear()
         if (subscribedDevice === device) {
@@ -404,24 +417,42 @@ class TransportSettingsViewModel @Inject constructor(
     }
 
     /**
-     * re-reads both policies from the device
+     * Reads both policies from the device, then their statuses. Off the main
+     * thread, but for the one reading of an edit (apply).
      */
-    private fun refresh(device: DeviceLocal) {
-        publish(device.transportSettings, TransportSettingsKind.CLIENT)
-        publish(device.providerTransportSettings, TransportSettingsKind.PROVIDER)
-        publish(device.transportStatus, TransportSettingsKind.CLIENT)
-        publish(device.providerTransportStatus, TransportSettingsKind.PROVIDER)
+    private fun read(device: DeviceLocal): TransportReading {
+        val edits = edits
+        val clientSettings = device.transportSettings?.let { TransportSettingsUi(it) }
+        val providerSettings = device.providerTransportSettings?.let { TransportSettingsUi(it) }
+        return TransportReading(
+            edits = edits,
+            clientSettings = clientSettings,
+            providerSettings = providerSettings,
+            clientStatus = device.transportStatus?.let { TransportRuntimeStatusUi.fromSdk(it) },
+            providerStatus = device.providerTransportStatus?.let { TransportRuntimeStatusUi.fromSdk(it) },
+        )
+    }
+
+    /** Publishes a reading, the settings before the statuses they pair with. Main thread. */
+    private fun publish(reading: TransportReading) {
+        if (reading.edits != edits) {
+            // begun before an edit, which published the policies itself
+            return
+        }
+        publish(reading.clientSettings, TransportSettingsKind.CLIENT)
+        publish(reading.providerSettings, TransportSettingsKind.PROVIDER)
+        publish(reading.clientStatus, TransportSettingsKind.CLIENT)
+        publish(reading.providerStatus, TransportSettingsKind.PROVIDER)
     }
 
     /**
-     * Publishes a policy delivered by the device. null (a device with no policy
+     * Publishes a policy read from the device. null (a device with no policy
      * at all) keeps the published value stable rather than flashing to null
      */
-    private fun publish(sdkSettings: TransportSettings?, kind: TransportSettingsKind) {
-        if (sdkSettings == null) {
+    private fun publish(settings: TransportSettingsUi?, kind: TransportSettingsKind) {
+        if (settings == null) {
             return
         }
-        val settings = TransportSettingsUi(sdkSettings)
         when (kind) {
             TransportSettingsKind.CLIENT -> {
                 if (settings != clientSettings) {
@@ -436,11 +467,10 @@ class TransportSettingsViewModel @Inject constructor(
         }
     }
 
-    private fun publish(sdkStatus: TransportStatus?, kind: TransportSettingsKind) {
-        if (sdkStatus == null) {
+    private fun publish(status: TransportRuntimeStatusUi?, kind: TransportSettingsKind) {
+        if (status == null) {
             return
         }
-        val status = TransportRuntimeStatusUi.fromSdk(sdkStatus)
         // pair the status with the settings current at its arrival, also when
         // the status value itself is unchanged (the policy it decorates moved)
         when (kind) {
@@ -478,14 +508,18 @@ class TransportSettingsViewModel @Inject constructor(
             TransportSettingsKind.PROVIDER -> device.providerTransportSettings
         }?.let { TransportSettingsUi(it) }
         if (!settingsEditApplies(original, current)) {
-            refresh(device)
+            publish(read(device))
             return false
         }
         when (kind) {
             TransportSettingsKind.CLIENT -> device.transportSettings = sdkSettings
             TransportSettingsKind.PROVIDER -> device.providerTransportSettings = sdkSettings
         }
-        refresh(device)
+        edits += 1
+        // the editor shows the applied policy on its own tap; the reading
+        // asked for then replaces any this edit overtook
+        publish(read(device))
+        readings?.request()
         return true
     }
 

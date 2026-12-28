@@ -1,0 +1,107 @@
+{
+  "about": "The kit's rules as inputs and answers, the same in every app: Android runs them in KitRulesTest, and Apple, Windows, Linux and ur.io/app through their own copies of the rules. Change a rule here first. Names are Android's in lower case; nanoUsd are billionths of a dollar, written in en-US.",
+  "tiers": [
+    {"count": -1, "tier": "empty"},
+    {"count": 0, "tier": "empty"},
+    {"count": 1, "tier": "small"},
+    {"count": 12, "tier": "small"},
+    {"count": 13, "tier": "medium"},
+    {"count": 100, "tier": "medium"},
+    {"count": 101, "tier": "large"},
+    {"count": 10000, "tier": "large"}
+  ],
+  "open_groups": [
+    {"why": "a small list shows every group in a narrow pane", "total": 8, "wide": false, "folds": false,
+     "groups": [{"key": "a", "count": 3}, {"key": "b", "count": 5}], "chosen": {}, "open": ["a", "b"]},
+    {"why": "a small list ignores an earlier fold", "total": 8, "wide": false, "folds": false,
+     "groups": [{"key": "a", "count": 3}, {"key": "b", "count": 5}], "chosen": {"a": false}, "open": ["a", "b"]},
+    {"why": "a wide pane shows every group of a medium list", "total": 40, "wide": true, "folds": false,
+     "groups": [{"key": "a", "count": 10}, {"key": "b", "count": 30}], "chosen": {"b": false}, "open": ["a", "b"]},
+    {"why": "a narrow pane opens the first group where none is urgent", "total": 40, "wide": false, "folds": true,
+     "groups": [{"key": "a", "count": 10}, {"key": "b", "count": 30}], "chosen": {}, "open": ["a"]},
+    {"why": "an empty first group is not the first", "total": 30, "wide": false, "folds": true,
+     "groups": [{"key": "a", "count": 0}, {"key": "b", "count": 30}], "chosen": {}, "open": ["b"]},
+    {"why": "every urgent group opens and the others fold", "total": 40, "wide": false, "folds": true,
+     "groups": [{"key": "a", "count": 10}, {"key": "b", "count": 5, "urgent": true}, {"key": "c", "count": 20}, {"key": "d", "count": 5, "urgent": true}],
+     "chosen": {}, "open": ["b", "d"]},
+    {"why": "what the person chose wins", "total": 40, "wide": false, "folds": true,
+     "groups": [{"key": "a", "count": 10}, {"key": "b", "count": 5, "urgent": true}, {"key": "c", "count": 25}],
+     "chosen": {"b": false, "c": true}, "open": ["c"]},
+    {"why": "the group with the open row stays open over a fold", "total": 40, "wide": false, "folds": true,
+     "groups": [{"key": "a", "count": 10}, {"key": "b", "count": 30, "selected": true}], "chosen": {"b": false}, "open": ["a", "b"]},
+    {"why": "a large list folds as a medium one does", "total": 500, "wide": false, "folds": true,
+     "groups": [{"key": "a", "count": 200}, {"key": "b", "count": 300}], "chosen": {}, "open": ["a"]}
+  ],
+  "place": [
+    {"index": 0, "count": 1, "place": "only"},
+    {"index": 0, "count": 2, "place": "first"},
+    {"index": 1, "count": 2, "place": "last"},
+    {"index": 1, "count": 3, "place": "middle"},
+    {"index": 2, "count": 3, "place": "last"}
+  ],
+  "gap": [
+    {"previous": null, "next": "title", "gap": "none"},
+    {"previous": null, "next": "card", "gap": "none"},
+    {"previous": "card", "next": "title", "gap": "section"},
+    {"previous": "note", "next": "title", "gap": "section"},
+    {"previous": "title", "next": "card", "gap": "tight"},
+    {"previous": "title", "next": "other", "gap": "tight"},
+    {"previous": "card", "next": "note", "gap": "tight"},
+    {"previous": "card", "next": "card", "gap": "block"},
+    {"previous": "note", "next": "card", "gap": "block"},
+    {"previous": "other", "next": "card", "gap": "block"}
+  ],
+  "split": [
+    {"why": "both fit on one line", "start": 100, "end": 60, "gap": 12, "width": 200, "split": "beside"},
+    {"why": "exactly", "start": 128, "end": 60, "gap": 12, "width": 200, "split": "beside"},
+    {"why": "a long label wraps beside a short value", "start": 400, "end": 60, "gap": 12, "width": 200, "split": "beside"},
+    {"why": "a long value goes under", "start": 128, "end": 90, "gap": 12, "width": 200, "split": "under"}
+  ],
+  "title_lines": [
+    {"font_scale": 0.85, "lines": 1}, {"font_scale": 1.0, "lines": 1}, {"font_scale": 1.15, "lines": 1}, {"font_scale": 1.3, "lines": 2}, {"font_scale": 2.0, "lines": 2}
+  ],
+  "choice": [
+    {"widths": [80, 90, 100], "width": 300, "fits": true},
+    {"widths": [80, 90, 101], "width": 300, "fits": false},
+    {"widths": [], "width": 300, "fits": false}
+  ],
+  "actions": [
+    {"count": 0, "shown": 0}, {"count": 1, "shown": 1}, {"count": 2, "shown": 2}, {"count": 3, "shown": 2}, {"count": 6, "shown": 2}
+  ],
+  "progress_steps": [
+    {"why": "no steps yet has no end to show", "parts": [], "form": "indefinite", "share": null},
+    {"why": "each step counts as one", "parts": [[1, 0], [1, 1], [0.5, 0], [0, 0]], "form": "segments", "share": 0.625},
+    {"why": "twelve steps are twelve segments", "parts": [[1, 0], [1, 0], [1, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], "form": "segments", "share": 0.25},
+    {"why": "thirteen are one bar", "parts": [[1, 0], [1, 1], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], "form": "filled", "share": 0.153846, "failed": 0.076923},
+    {"why": "a share past the end stops at it", "parts": [[1.5, 2]], "form": "segments", "share": 1, "failed": 1}
+  ],
+  "progress_count": [
+    {"why": "finished is done and failed", "done": 7, "failed": 1, "total": 20, "form": "filled", "share": 0.4, "failed_share": 0.05},
+    {"why": "a total that isn't known", "done": 7, "failed": 1, "total": 0, "form": "indefinite", "share": null},
+    {"why": "more done than was planned", "done": 30, "failed": 0, "total": 20, "form": "filled", "share": 1, "failed_share": 0}
+  ],
+  "strip": [
+    {"why": "in proportion", "counts": [1, 1, 2], "shares": [0.25, 0.25, 0.5]},
+    {"why": "nothing takes nothing", "counts": [0, 3], "shares": [0, 1]},
+    {"why": "one among thousands still shows", "counts": [9999, 1], "shares": [0.980390, 0.019610]},
+    {"why": "an empty list", "counts": [0, 0], "shares": [0, 0]}
+  ],
+  "facts": [
+    {"facts": ["This device", "9 min. ago"], "text": "This device · 9 min. ago"},
+    {"facts": [null, "9 min. ago", ""], "text": "9 min. ago"},
+    {"facts": ["", null], "text": null}
+  ],
+  "money": [
+    {"nano_usd": 0, "form": "balance", "text": "$0.00"},
+    {"nano_usd": 12400000000, "form": "balance", "text": "$12.40"},
+    {"nano_usd": 1234567890000, "form": "balance", "text": "$1,234.57"},
+    {"nano_usd": 4000000, "form": "balance", "text": "< $0.01"},
+    {"nano_usd": 5000000, "form": "balance", "text": "$0.01"},
+    {"nano_usd": -4000000, "form": "balance", "text": "> -$0.01"},
+    {"nano_usd": 600000000, "form": "price", "text": "$0.60"},
+    {"nano_usd": 1200000, "form": "price", "text": "$0.0012"},
+    {"nano_usd": 20000, "form": "price", "text": "< $0.0001"},
+    {"nano_usd": 1234567891, "form": "exact", "text": "$1.234567891"},
+    {"nano_usd": 5000000000, "form": "exact", "text": "$5.00"}
+  ]
+}

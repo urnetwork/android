@@ -2,49 +2,46 @@ package com.bringyour.network.ui
 
 import androidx.annotation.StringRes
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
+import com.bringyour.network.sidecar.SdkSidecarHost
 import com.bringyour.network.sidecar.SidecarAppGate
-import com.bringyour.network.ui.account.beta.BetaAccess
 import com.bringyour.network.ui.shell.DeviceClockNotice
 import com.bringyour.network.ui.shell.DeviceClockSource
-import com.bringyour.network.ui.shell.MigrationBar
-import com.bringyour.network.ui.shell.StorageBarSource
+import com.bringyour.network.ui.shell.ShellLanding
+import com.bringyour.network.ui.shell.ShellUi
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
 import javax.inject.Inject
 import kotlinx.serialization.Serializable
 
 @HiltViewModel
 class MainNavViewModel @Inject constructor(
     deviceManager: DeviceManager,
-    sidecarAppGate: SidecarAppGate,
-    storageBarSource: StorageBarSource,
+    private val gate: SidecarAppGate,
+    sidecarHost: SdkSidecarHost,
     deviceClockSource: DeviceClockSource,
-    private val betaAccess: BetaAccess,
 ): ViewModel() {
 
-    // the five-tab shell while the sidecar gate is open (DESIGN-UI.md Tabs);
-    // closed, today's four tabs exactly (ui/shell/TopLevelTabs.kt)
-    val sidecarShell: StateFlow<Boolean> = sidecarAppGate.open
+    // a touch anywhere in the app is a use of the sidecar's keychain
+    val touched: () -> Unit = sidecarHost::used
 
-    // the Play testing build's beta preview: the account is offered the
-    // Burner and Bot beta and is not in it, so the bar shows their tabs with
-    // the explainer (TopLevelTabs.betaPreviewTabs); always false in a
-    // production build (ui/account/beta)
-    val betaPreview: StateFlow<Boolean> = betaAccess.status
-        .map { it.preview }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, betaAccess.status.value.preview)
+    // the tabs that show, the migration bar and the sidecar's rows, as the
+    // sdk's shell says them (DESIGN-UI.md Tabs; ui/shell/ShellUi.kt)
+    val shell: StateFlow<ShellUi> = gate.ui
 
-    // the migration bar (ST1) the shell shows above each tab's content
-    val migrationBar: StateFlow<MigrationBar> = storageBarSource.bar
+    // what a tap on a tab does (ShellTap), and the tab that stays once the bar's tabs changed
+    val tabTap: (selected: TopLevelScaffoldRoutes, tapped: TopLevelScaffoldRoutes, atRoot: Boolean) -> String =
+        { selected, tapped, atRoot -> gate.tap(selected.tabId, tapped.tabId, atRoot) }
+
+    val tabAfterChange: (TopLevelScaffoldRoutes) -> String = { selected -> gate.tabAfterChange(selected.tabId) }
+
+    // where a widget's, a notification's or an email's link lands, and the feedback survey
+    val landing: (link: String) -> ShellLanding? = gate::land
+    val surveyLanding: () -> ShellLanding? = gate::landSurvey
 
     // this device's wrong clock, which the shell names above each tab's content
     val deviceClock: StateFlow<DeviceClockNotice?> = deviceClockSource.notice
@@ -117,6 +114,7 @@ sealed class IntroRoute {
 
     @Serializable object IntroductionInitial: Route()
     @Serializable object IntroductionUsageBar: Route()
+    @Serializable object IntroductionComputeBalance: Route()
     @Serializable object IntroductionSettings: Route()
     @Serializable object IntroductionReferral: Route()
     @Serializable object IntroductionQuickConnect: Route()
@@ -142,6 +140,8 @@ sealed class Route {
     @Serializable object Upgrade: Route()
     // a legacy guest adds a sign-in method to its network (GuestConversionSheet)
     @Serializable object GuestConversion: Route()
+    // Account -> Change to yearly: a monthly card plan (src/cryptoPay's ChangeToYearlyScreen)
+    @Serializable object ChangeToYearly: Route()
     @Serializable object Account : Route()
     @Serializable object Support : Route()
     @Serializable object Profile : Route()
@@ -151,19 +151,38 @@ sealed class Route {
     @Serializable object ApiKeys : Route()
     @Serializable object Settings : Route()
     @Serializable object CalendarLinks : Route()
+    // Calendars, with this one set up again: a removed device could still open it
+    @Serializable data class CalendarSetAgain(val key: String) : Route()
     @Serializable object ConnectedServices : Route()
+    // the same with what an agent asks for chosen, or at the connection that it wants more of
+    @Serializable data class ServiceAsked(val serviceId: String, val featureIds: String, val connection: String = "") : Route()
     @Serializable object AutomaticApprovals : Route()
+    @Serializable object LastingApprovals : Route()
+
+    @Serializable object Assistants : Route()
     @Serializable object PendingApprovals : Route()
+    // what a removed device may have set, until the person says that it is theirs
+    @Serializable object SettingsToConfirm : Route()
+
+    /** The same page, open at the approval a notice named. */
+    @Serializable data class WaitingApproval(val approvalId: String) : Route()
     @Serializable object Privacy : Route()
-    @Serializable object PersonalDisclosures : Route()
-    @Serializable object NetworkDisclosures : Route()
+    @Serializable object Disclosures : Route()
+    // what a closed phone tells its person
+    @Serializable object NoticeSettings : Route()
     @Serializable object OtherDevices : Route()
+    // the same at the removal that answers an alarm, from the approvals: the alarm, and the device it names
+    @Serializable data class AlarmedDevice(val alarmId: String, val deviceKey: String) : Route()
     // Settings -> Manage devices, and the client limit notice's Manage devices:
     // the network's devices, each removable to free a slot (ManageDevicesScreen)
     @Serializable object ManageDevices : Route()
     @Serializable object Earnings : Route()
     // Earnings › Top 200 › Sign fleet binding (also opened by ur://top200/sign)
     @Serializable object Top200Sign : Route()
+    // Earnings › Top 200: the network's spot (also opened by its notification)
+    @Serializable object Top200Claim : Route()
+    // Earnings › Convert to TAO
+    @Serializable object BittensorConvert : Route()
     @Serializable object Referrals : Route()
     @Serializable object Widgets : Route()
     @Serializable object BlockedRegions: Route()
@@ -203,38 +222,79 @@ sealed class Route {
     // the Bot tab's Models (T4) and its compute balance (T7), opened from T1's
     // model and balance pills; T7 is also Account's Compute balance row
     @Serializable object BotModels : Route()
+    // T49, from Settings and from the picker
+    @Serializable object BotModelSettings : Route()
+    // who can read what a model is given, from Settings > Models and the picker
+    @Serializable object BotModelTiers : Route()
+    // better settings for a model, found on this device: from Settings > Models
+    @Serializable object BotTuning : Route()
     @Serializable object BotBalance : Route()
     @Serializable object SupportConversation : Route()
     // Account -> Leaderboard (A2): the Leaderboard tab's screen, pushed from
     // Account in the shell and beside its list from medium width (Q-UI-17)
     @Serializable object AccountLeaderboard : Route()
-    // Account's rows that open an area the sdk does not serve yet (A1), each
-    // its coming screen until the area's track builds it: Compute balance
-    // (T7), Team (TM1), Bridge (BR1), Connected apps (A5), Plans (A6),
-    // Storage (ST3)
+    // the locations and providers, opened from Account's list (UI-87)
+    @Serializable object AccountNetwork : Route()
+    // the person's own pages, behind the list's first row (UI-87)
+    @Serializable object AccountPages : Route()
+    // the own domains of a network that is no Team, among them (decision 1527). A Team's are in Team (TM9)
+    @Serializable object AccountDomains : Route()
+    // Account's rows (A1): Compute balance (T7), Team (TM1), Bridge (BR1),
+    // Connected apps (A5), Plans (A6), Storage (ST3)
     @Serializable object ComputeBalance : Route()
     @Serializable object Team : Route()
-    // Account's card (A3): the person's other networks, and joining a Team by an invite
-    @Serializable object TeamNetworks : Route()
+    // The network's name (N1 to N4), from Profile, a notice and X's answer to a claim, which it takes itself
+    @Serializable object NetworkName : Route()
+    @Serializable data class NameCase(val caseId: String) : Route()
+    @Serializable object NameRights : Route()
+    // Report this name (N6): the name that was shown, "" to type it, and where (Sdk.SidecarNameReportPlace*)
+    @Serializable data class NameReport(val name: String, val placeId: String) : Route()
+    // the logins in the person's own Sidecar that use an address at a host under a name that goes
+    @Serializable data class NameAddresses(val host: String) : Route()
+    // Joining a Team with an invitation (TM2), from Team or from the invitation's link. It carries nothing: the invitation is a secret
     @Serializable object TeamJoin : Route()
+    // Asking to be let into the Team as its newcomer's first device (TM2), from Team, S8 or by itself after joining. It carries nothing either
+    @Serializable object TeamAsk : Route()
+    // The approval of the person's own new device (TM3), from Other devices: the answer of the sdk's OpenDeviceAdmission, and the device
+    @Serializable data class DeviceApproval(val approvalId: String, val sidecarId: String) : Route()
     @Serializable object Bridge : Route()
+    // what is shared with other networks, from Bridge. targetKey: the row of Bridge to share, "" for the list
+    @Serializable data class NetworkShares(val targetKey: String = "") : Route()
     @Serializable object ConnectedApps : Route()
+    // the applications that the person let use their account, from Connected apps
+    @Serializable object Applications : Route()
     @Serializable object Plans : Route()
     // T4 opens T61 without carrying an account, machine, offer, code or URL.
-    @Serializable object GooglePlans : Route()
     @Serializable object Storage : Route()
+    // Its paired devices (ST18), and moving what is stored elsewhere to it (ST7 to ST16)
+    @Serializable object StoragePairing : Route()
+    // The files of this phone come into its network's storage, an export comes back into it, and who keeps a copy of it
+    @Serializable object StorageJoin : Route()
+    @Serializable object StorageBringBack : Route()
+    @Serializable object StorageCopies : Route()
+    @Serializable object OldVersions : Route()
+    @Serializable object UnsentChanges : Route()
+    @Serializable object Takeout : Route()
+    // [wanted]: what it was opened for, the plan, an Sdk.SidecarStorageMovePlan*, to move the storage to, MOVE_HOME or MOVE_TO_DEVICE
+    @Serializable data class StorageMove(val wanted: String = "") : Route()
+    // The first run of Burner, Bot and Storage on the account's first device, from every page that waits for it
+    @Serializable object SetUp : Route()
+    // A device that waits to be let into its network: the number to compare, and the person's recovery code
+    @Serializable object Waiting : Route()
+    // The free plan's storage from an export and the 12 words, from the set-up page and from every page that waits for it
+    @Serializable object RestoreExport : Route()
+    // The ways back for a device that lost its keys, and back to the old device once it started new (DESIGN.md 5.9)
+    @Serializable object LostKeys : Route()
+    // sidecarId: of the kept device that a row of Storage leads to, "" for whichever the recovery code opens
+    @Serializable data class TakeBack(val sidecarId: String = "") : Route()
     // The cloud setup wizard's first screen (CL1), from B10's indexer setup,
-    // ST6's store indexer or T3's remote harness: entry is a CloudEntry's name
-    @Serializable data class CloudSetup(val entry: String) : Route()
+    // ST6's store indexer or T3's remote harness: entry is a CloudEntry's name,
+    // key a machine it goes on making. CL10: the machines, with key's open
+    @Serializable data class CloudSetup(val entry: String, val key: String = "") : Route()
+    @Serializable data class CloudMachines(val key: String = "") : Route()
     // Account -> Settings -> Rate URnetwork: the feedback survey, which leaves
     // the tab bar in the shell (Q-UI-16)
     @Serializable object RateUrnetwork : Route()
-    // the Burner and Bot beta's, in the Play testing build alone
-    // (ui/account/beta): Account › Beta, and the Burner and Bot tabs'
-    // explainer while the account is offered the beta and not in it
-    @Serializable object Beta : Route()
-    @Serializable object BetaBurner : Route()
-    @Serializable object BetaBot : Route()
 }
 
 // Set on the upgrade destination's saved state when a start connect blocked by
@@ -311,11 +371,12 @@ fun NavController.navigateToSettingsForProductUpdatesPrompt() {
 
 
 /**
- * The app's tabs. Which of them the bar shows, and in what order, is
- * ui/shell/TopLevelTabs.kt's: today's four while the sidecar gate is closed,
- * the five-tab shell's while it is open.
+ * The app's tabs. Which of them the bar shows, in what order and what a tap
+ * does is the sdk's shell controller's (ui/shell/ShellUi.kt): the four the
+ * app always had, or the sidecar's five.
  */
 enum class TopLevelScaffoldRoutes(
+    // Burner's and Bot's are one drawing, which its tint shows as selected (DESIGN-ICON.md)
     val selectedIcon: Int,
     val unselectedIcon: Int,
     // the tab's name: read out for the icon-only bar of today's four tabs,
@@ -324,6 +385,9 @@ enum class TopLevelScaffoldRoutes(
     // how the device tests find the tab; never shown or read out
     val testTag: String,
     val route: Route,
+    // the sdk's ids of the tab's place and of the first screen it draws
+    val tabId: String,
+    val screenId: String,
     // the tab's first screen, which a tap on the selected tab returns to
     val root: Route = route,
 ) {
@@ -333,6 +397,8 @@ enum class TopLevelScaffoldRoutes(
         R.string.connect,
         "acceptance.nav.connect",
         route = Route.ConnectContainer,
+        tabId = "connect",
+        screenId = "connect",
         root = Route.Connect,
     ),
     ACCOUNT_CONTAINER(
@@ -341,6 +407,8 @@ enum class TopLevelScaffoldRoutes(
         R.string.account,
         "acceptance.nav.account",
         route = Route.AccountContainer,
+        tabId = "account",
+        screenId = "account",
         root = Route.Account,
     ),
     LEADERBOARD(
@@ -348,30 +416,38 @@ enum class TopLevelScaffoldRoutes(
         R.drawable.main_nav_user,
         R.string.leaderboard,
         "acceptance.nav.leaderboard",
-        route = Route.Leaderboard
+        route = Route.Leaderboard,
+        tabId = "leaderboard",
+        screenId = "leaderboard",
     ),
     SUPPORT(
         R.drawable.main_nav_chat_filled,
         R.drawable.main_nav_chat,
         R.string.support,
         "acceptance.nav.support",
-        route = Route.Support
+        route = Route.Support,
+        tabId = "support",
+        screenId = "survey",
     ),
     // the five-tab shell's tabs that today's four do not have
     BURNER_CONTAINER(
-        R.drawable.main_nav_burner_filled,
+        R.drawable.main_nav_burner,
         R.drawable.main_nav_burner,
         R.string.tab_burner,
         "acceptance.nav.burner",
         route = Route.BurnerContainer,
+        tabId = "burner",
+        screenId = "burner",
         root = Route.BurnerHome,
     ),
     BOT_CONTAINER(
-        R.drawable.main_nav_bot_filled,
+        R.drawable.main_nav_bot,
         R.drawable.main_nav_bot,
         R.string.tab_bot,
         "acceptance.nav.bot",
         route = Route.BotContainer,
+        tabId = "bot",
+        screenId = "bot",
         root = Route.BotHome,
     ),
     // Support as the conversation with support (S1), where today's Support
@@ -382,21 +458,7 @@ enum class TopLevelScaffoldRoutes(
         R.string.support,
         "acceptance.nav.support_conversation",
         route = Route.SupportConversation,
-    ),
-    // the beta preview's Burner and Bot (TopLevelTabs.betaPreviewTabs): the
-    // same icons and names, the explainer in place of the tab's screens
-    BETA_BURNER(
-        R.drawable.main_nav_burner_filled,
-        R.drawable.main_nav_burner,
-        R.string.tab_burner,
-        "acceptance.nav.beta_burner",
-        route = Route.BetaBurner,
-    ),
-    BETA_BOT(
-        R.drawable.main_nav_bot_filled,
-        R.drawable.main_nav_bot,
-        R.string.tab_bot,
-        "acceptance.nav.beta_bot",
-        route = Route.BetaBot,
+        tabId = "support",
+        screenId = "support_conversation",
     ),
 }

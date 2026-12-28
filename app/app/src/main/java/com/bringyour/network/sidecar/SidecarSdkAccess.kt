@@ -1,9 +1,15 @@
 package com.bringyour.network.sidecar
 
 import com.bringyour.sdk.Api
+import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.Sidecar
+import com.bringyour.sdk.SidecarDeletedNetworkViewController
+import com.bringyour.sdk.SidecarLeftDataViewController
+import com.bringyour.sdk.SidecarNoticeSettingsViewController
+import com.bringyour.sdk.SidecarTeamJoinViewController
 import java.util.Base64
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
@@ -35,6 +41,9 @@ interface SidecarSdkAccess {
     // the open Sidecar of the signed-in network, or null while none is open
     val sidecar: SessionHandles<Sidecar>
 
+    /** Whether the phone is without any network of its own, for a page that waits for one. */
+    val phoneOffline: StateFlow<Boolean>
+
     /** Changes to the app's network sign-in, independently of when the Sidecar closes. */
     val teamSignInChanges: Flow<Unit>
 
@@ -50,8 +59,51 @@ interface SidecarSdkAccess {
     /** The signed-in device's committed enrollment once its generation is runnable on this Sidecar. */
     fun memberEnrollment(sidecar: Sidecar): SidecarMemberEnrollment?
 
-    /** One confirmed enrollment action on this app session. No action on unsupported hosts. */
-    fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> Boolean)? = null
+    /**
+     * One confirmed enrollment of a passkey on this app session, once. Null
+     * where this phone can make none now. Neither on the main thread.
+     */
+    fun presenceRegistration(sidecar: Sidecar, enrollment: SidecarMemberEnrollment): (() -> PasskeyEnd)? = null
+
+    /** Whether this build's first way to an approval key is a passkey, whatever this phone can do. */
+    val asksPasskeyFirst: Boolean get() = false
+
+    /**
+     * Whether this phone can have an approval key, an
+     * Sdk.SidecarPresenceKey*: in its own key store, or as a passkey. Null
+     * before that can be said. Not on the main thread.
+     */
+    fun ownPresenceKey(): String? = null
+
+    /**
+     * The sdk's page of an account or a team that was deleted while this
+     * phone keeps its data (owner decisions 1170, 1181), for whoever shows
+     * the sign-in screen, and closes it. It needs no sign-in. Null on a host
+     * that runs no Sidecar.
+     */
+    fun openDeletedNetwork(): SidecarDeletedNetworkViewController? = null
+
+    /**
+     * The sdk's page that joins a Team (TM2) and keeps the invitation in this
+     * app's store, until this phone asked the Team to be let in by it. It needs
+     * no open Sidecar. Null on a host that runs none: the page is the Api's then.
+     */
+    fun openTeamJoin(api: Api): SidecarTeamJoinViewController? = null
+
+    /**
+     * The sdk's page of what this phone tells its person while the app is
+     * closed, for whoever shows it, and closes it. Null on a host that runs no
+     * Sidecar.
+     */
+    fun openNoticeSettings(): SidecarNoticeSettingsViewController? = null
+
+    /**
+     * The sdk's page of what earlier sign-ins left on this phone (owner
+     * decision 1471), for the screen where nobody is signed in, and closes it.
+     * [networkSpace] is the app's own, which says whether anybody is. It needs
+     * no sign-in. Null on a host that runs no Sidecar.
+     */
+    fun openLeftData(networkSpace: NetworkSpace): SidecarLeftDataViewController? = null
 }
 
 /** The app's sign-in and Sidecar enrollment, checked against the same handle while it stays open. */

@@ -110,13 +110,35 @@ func locationFeedInOrder(t *testing.T, where, code string, parts ...string) {
 
 func TestLocationListTakesTheSdkSnapshot(t *testing.T) {
 	model := locationFeedKotlin(t, "LocationsListViewModel.kt")
+	// a report asks for a reading of the snapshot, made off the main thread:
+	// the rows, their counts, the notice and the state of one snapshot
 	listener := locationFeedSection(t, "LocationsListViewModel.kt", model,
-		"private fun addFilteredLocationsListener(vc: LocationsViewController) {", "private fun clearLocations()")
+		"private fun addFilteredLocationsListener(vc: LocationsViewController) {", "init {")
 	locationFeedInOrder(t, "the locations listener", listener,
+		"ConflatedSnapshot(",
+		"readContext = Dispatchers.Default,",
+		"read = { readLocations(vc) },",
+		"publishLocations(it)",
+		"vc.addFilteredLocationsListener { _, _ -> readings.request() }",
+	)
+	reading := locationFeedSection(t, "LocationsListViewModel.kt", model,
+		"private fun readLocations(vc: LocationsViewController): LocationsReading? {", "private fun publishLocations(")
+	locationFeedInOrder(t, "the locations reading", reading,
 		"val snapshot = vc.snapshot",
-		"(if (snapshot.showLocations) snapshot.locations else null)?.let {",
-		"_feedNotice.value = snapshot.feedNotice",
+		"if (snapshot.showLocations) snapshot.locations else null",
+		"providerCounts = providerCounts,",
+		"feedNotice = snapshot.feedNotice,",
 		"FilterLocationsState.fromString(snapshot.state)",
+	)
+	if n := strings.Count(model, "vc.snapshot"); n != 1 {
+		t.Errorf("the snapshot is read in %d places, not only in the reading", n)
+	}
+	publish := locationFeedSection(t, "LocationsListViewModel.kt", model,
+		"private fun publishLocations(reading: LocationsReading) {", "private fun addFilteredLocationsListener(")
+	locationFeedInOrder(t, "the locations drawn", publish,
+		"providerCounts = reading.providerCounts",
+		"_feedNotice.value = reading.feedNotice",
+		"reading.state?.let { _filterLocationsState.value = it }",
 	)
 	filter := locationFeedSection(t, "LocationsListViewModel.kt", model,
 		"val filterLocations:(String) -> Unit = { search ->", "}")

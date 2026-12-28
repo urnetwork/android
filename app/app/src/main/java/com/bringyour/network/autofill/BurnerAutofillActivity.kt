@@ -111,6 +111,8 @@ class BurnerAutofillActivity : ComponentActivity(), SidecarFillActivity {
                     ui = ui,
                     onChoose = model::choose,
                     onSearch = model::search,
+                    onMore = model::more,
+                    onRetry = model::retry,
                     onCancel = model::cancel,
                 )
             }

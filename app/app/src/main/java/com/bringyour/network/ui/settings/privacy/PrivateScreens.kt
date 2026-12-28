@@ -2,11 +2,11 @@ package com.bringyour.network.ui.settings.privacy
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.sidecar.PasskeyEnd
 import com.bringyour.network.sidecar.SidecarAppGate
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.sidecar.sidecarSurfaceRuns
-import com.bringyour.sdk.SidecarHumanInputSnapshot
 import com.bringyour.sdk.SidecarHumanInputViewController
 import com.bringyour.sdk.SidecarPrivacySnapshot
 import com.bringyour.sdk.SidecarPrivacyViewController
@@ -30,8 +30,10 @@ import kotlinx.coroutines.withContext
 /** A new binding has a distinct identity even if gomobile equates the handles. */
 internal class PrivateReading(
     val privacy: SidecarPrivacySnapshot? = null,
-    val prompt: SidecarHumanInputSnapshot? = null,
+    val prompt: PrivatePrompt? = null,
     val canRegister: Boolean = false,
+    // the same as values: Settings > Privacy, or one run's part of it
+    val page: PrivacyUi? = null,
 )
 
 /** One private SDK controller per visible surface. The host owns the Sidecar. */
@@ -51,8 +53,13 @@ class PrivateScreens @Inject constructor(
         val valid: () -> Boolean,
         val privacy: SidecarPrivacyViewController?,
         val input: SidecarHumanInputViewController?,
-        val register: (() -> Boolean)?,
+        val register: (() -> PasskeyEnd)?,
     )
+
+    private val passkeyEndFlow = MutableStateFlow<PasskeyEnd?>(null)
+
+    /** How the last attempt to make a passkey here ended, null before one and while one runs. It outlives the platform's page over this one. */
+    internal val passkeyEnd = passkeyEndFlow.asStateFlow()
 
     /** Replace the entire binding on sign-out or reconnection. */
     internal fun show(run: String? = null, prompts: Boolean = false) {
@@ -99,8 +106,10 @@ class PrivateScreens @Inject constructor(
                     changed.trySend(Unit)
                     for (signal in changed) {
                         val next = withContext(Dispatchers.IO) {
+                            val privacy = reading.privacy?.snapshot
                             val data = PrivateReading(
-                                reading.privacy?.snapshot, reading.input?.snapshot, reading.register != null,
+                                privacy, reading.input?.snapshot?.toUi(), reading.register != null,
+                                page = privacy?.toUi(),
                             )
                             data.takeIf { valid() }
                         }
@@ -139,7 +148,7 @@ class PrivateScreens @Inject constructor(
     private fun act(
         displayed: PrivateReading,
         release: () -> Unit = {},
-        action: (Session) -> Unit,
+        action: suspend (Session) -> Unit,
     ) {
         val bound = session
         if (bound == null || displayed !== current.value) {
@@ -164,13 +173,19 @@ class PrivateScreens @Inject constructor(
         }
     }
 
+    /** Shows the rows with [text] in a section, all with none. The controller answers with a reading of the same version. */
+    internal fun narrow(displayed: PrivateReading, text: String, sectionId: String) = act(displayed) {
+        it.privacy?.setSection(sectionId)
+        it.privacy?.setSearch(text)
+    }
+
     /** The explicit confirmation belongs to the exact settings reading that displayed it. */
     internal fun register(displayed: PrivateReading) = act(displayed) {
-        if (it.register?.invoke() != true) {
-            if (displayed === current.value) current.value = null
-        } else if (displayed === current.value) {
-            current.value = PrivateReading(privacy = displayed.privacy)
-        }
+        val register = it.register ?: return@act
+        passkeyEndFlow.value = null
+        passkeyEndFlow.value = register()
+        // the action is spent. Under the platform's page this reading went, and coming back made the next one
+        if (displayed === current.value) withContext(Dispatchers.Main) { show() }
     }
 
     /** Read the live list, leaving a visible confirmation untouched. */
@@ -200,4 +215,7 @@ class PrivateScreens @Inject constructor(
     /** Reject the current request only. */
     internal fun decline(displayed: PrivateReading) =
         act(displayed) { it.input?.decline(displayed.prompt!!.version) }
+
+    /** The person read why the last request ended. */
+    internal fun dismissEnded(displayed: PrivateReading) = act(displayed) { it.input?.dismissEnded() }
 }

@@ -13,27 +13,35 @@ import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
+import java.util.Locale
 
-/** The existing sign-in and app gate still run on every tap. Even Stop only opens a fresh preview. */
+/** One notification for each of the controller's notices, gone with it. The sign-in and the app's gate still run on a tap, and even Stop only opens the question. */
 internal class ProviderNotifications(private val context: Context) {
     private val manager by lazy { NotificationManagerCompat.from(context) }
-    private val routes = ProviderRoutes()
     private val posted = mutableSetOf<String>()
 
-    private fun open(id: String): PendingIntent = PendingIntent.getActivity(
-        context,
-        0,
-        Intent(context, QuickConnectActivity::class.java)
-            .setAction(QuickConnectActivity.ACTION_OPEN)
-            .addCategory(id)
-            .putExtra(QuickConnectActivity.EXTRA_ROUTE, id),
-        PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE,
-    )
+    /** Posts what is new in [notices] and withdraws what is no longer in it. */
+    fun show(notices: List<ProviderNoticeUi>) {
+        val keys = notices.map { it.key }.toSet()
+        (posted - keys).forEach(::withdraw)
+        notices.filter { posted.add(it.key) }.forEach(::post)
+    }
+
+    /** Withdraws every one, those of an earlier process too. */
+    fun clear() {
+        posted.clear()
+        runCatching {
+            manager.activeNotifications.mapNotNull { it.tag }.filter { it.startsWith(CHANNEL) }.forEach { manager.cancel(it, 0) }
+        }
+    }
+
+    private fun withdraw(key: String) {
+        posted.remove(key)
+        runCatching { manager.cancel(CHANNEL + key, 0) }
+    }
 
     @SuppressLint("MissingPermission")
-    fun post(alert: ProviderAlert) {
-        val provider = alert.notice.row.id
-        withdraw(provider)
+    private fun post(notice: ProviderNoticeUi) {
         if (Build.VERSION.SDK_INT >= 33 &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) return
@@ -43,37 +51,32 @@ internal class ProviderNotifications(private val context: Context) {
                 NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_DEFAULT)
                     .setName(context.getString(R.string.overrun_title)).build(),
             )
-            val message = alert.notice.words(context)
-            val targets = routes.keep(alert)
-            val notice = NotificationCompat.Builder(context, CHANNEL)
+            val body = providerNoticeBody(notice, context, context.resources.configuration.locales.get(0) ?: Locale.getDefault())
+            val built = NotificationCompat.Builder(context, CHANNEL)
                 .setSmallIcon(R.drawable.ic_status)
-                .setContentTitle(message.title)
-                .setContentText(message.body)
-                .setStyle(NotificationCompat.BigTextStyle().bigText(message.body))
-                .setContentIntent(open(targets.first()))
+                .setContentTitle(context.getString(providerNoticeTitle(notice), notice.name))
+                .setContentText(body)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+                .setContentIntent(open(ProviderRoute(notice.key, stop = false)))
                 .setVisibility(NotificationCompat.VISIBILITY_SECRET)
                 .setAutoCancel(true)
-            if (alert.offerStop) {
-                notice.addAction(0, context.getString(R.string.overrun_stop), open(targets.last()))
+            if (notice.canStop) {
+                built.addAction(0, context.getString(R.string.overrun_stop), open(ProviderRoute(notice.key, stop = true)))
             }
-            manager.notify(CHANNEL + provider, 0, notice.build())
-            posted += provider
-        }.onFailure { withdraw(provider) }
+            manager.notify(CHANNEL + notice.key, 0, built.build())
+        }
     }
 
-    fun take(id: String): ProviderRoutes.Target? = routes.take(id)?.also { withdraw(it.alert.notice.row.id) }
-
-    fun withdraw(provider: String) {
-        routes.forget(provider)
-        if (posted.remove(provider)) runCatching { manager.cancel(CHANNEL + provider, 0) }
-    }
-
-    fun clear() {
-        // An old process may have exited without withdrawing its alerts.
-        posted.addAll(directProviderIds())
-        posted.toList().forEach(::withdraw)
-        routes.clear()
-    }
+    private fun open(route: ProviderRoute): PendingIntent = PendingIntent.getActivity(
+        context,
+        0,
+        Intent(context, QuickConnectActivity::class.java)
+            .setAction(QuickConnectActivity.ACTION_OPEN)
+            // its own, or two notifications would share one intent
+            .addCategory(route.toString())
+            .putExtra(QuickConnectActivity.EXTRA_ROUTE, route.toString()),
+        PendingIntent.FLAG_ONE_SHOT or PendingIntent.FLAG_IMMUTABLE,
+    )
 
     private companion object {
         const val CHANNEL = "compute_overrun"

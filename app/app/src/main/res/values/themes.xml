@@ -8,6 +8,15 @@
         <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/by_light_system_bars</item>
     </style>
 
+    <!-- The page under the phone's own prompt (PresencePromptActivity), which draws nothing. Before Android 9 the prompt
+         is an AppCompat dialog, so its theme is one. -->
+    <style name="Theme.BringYour.Prompt" parent="Theme.BringYour">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
     <!-- The launch splash of each appearance, on Android 13 and later: the
          system draws the one AppAppearance hands it (SplashScreen
          setSplashScreenTheme) from the next launch on, so the splash follows

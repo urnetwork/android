@@ -8,13 +8,13 @@ import java.util.Base64
  * constant). Its defaults are [default]'s alone.
  */
 data class SidecarPresenceSettings(
-    // §16.6's Android origin: android:apk-key-hash: and the unpadded base64url
-    // SHA-256 of the one certificate that signs released builds
-    // ([androidApkKeyHashOrigin]). Empty until the owner names that
-    // certificate (K-104, QD-073), and while it is empty the app hands the sdk
-    // no presence signer: the core's origin table refuses every Android
-    // assertion until the same certificate's entry lands there.
-    val releaseOrigin: String,
+    // §16.6's Android origins, one for each certificate that a released build
+    // is signed with (QD-073), each android:apk-key-hash: and the unpadded
+    // base64url of its SHA-256 ([androidApkKeyHashOrigin]). The app holds no
+    // list of its own: the host fills this from the core's one table
+    // ([presenceReleaseOrigins]), the one the verifiers read. Empty here, and
+    // while it is empty the app hands the sdk no presence signer.
+    val releaseOrigins: List<String>,
     // How long one presence check may take, in milliseconds, from asking the
     // platform for the ceremony to the person's answer, past which it is
     // refused: 2 minutes, WebAuthn's usual ceiling for a user-verifying
@@ -27,7 +27,7 @@ data class SidecarPresenceSettings(
 ) {
     companion object {
         fun default() = SidecarPresenceSettings(
-            releaseOrigin = "",
+            releaseOrigins = emptyList(),
             ceremonyTimeoutMillis = 120_000,
             messageMaxByteCount = 4 * 1024,
         )
@@ -70,6 +70,21 @@ class SidecarPresenceCreation(
     val attestationObject: ByteArray,
 )
 
+/** How an attempt to make a passkey ended. */
+enum class PasskeyEnd {
+    /** The passkey was made and has proved itself. Whether the network took it is the sdk's to say. */
+    Made,
+
+    /** The person left the platform's page, or answered nothing. */
+    Cancelled,
+
+    /** The platform can make none here. */
+    Impossible,
+}
+
+/** The platform made no passkey, and [end] says why. */
+class PasskeyNotMade(val end: PasskeyEnd) : Exception(end.name)
+
 /** What a platform authenticator answered for one assertion, byte for byte. */
 class SidecarPresenceAssertion(
     val keyId: ByteArray,
@@ -89,7 +104,10 @@ class SidecarPresenceAssertion(
 fun interface SidecarPresenceAuthenticator {
     fun assert(request: SidecarPresenceAssertionRequest): SidecarPresenceAssertion?
 
-    /** A platform without a creation ceremony cannot enroll here. */
+    /** Whether the platform can make a passkey now. It asks the platform, so never on the main thread. */
+    fun canCreate(): Boolean = false
+
+    /** A platform without a creation ceremony cannot enroll here. Throws [PasskeyNotMade] where one ended without a passkey. */
     fun create(request: SidecarPresenceCreationRequest): SidecarPresenceCreation? = null
 }
 
@@ -157,6 +175,9 @@ internal class SidecarPresenceSigning(
     } catch (e: Throwable) {
         ""
     }
+
+    /** Whether a registration could be asked for here now. Never on the main thread. */
+    fun canCreateCredential(): Boolean = runCatching(authenticator::canCreate).getOrDefault(false)
 
     /** Only the separately confirmed registration requests credential creation. */
     fun createCredential(challenge: ByteArray, userHandle: ByteArray): SidecarPresenceCreation? {
@@ -232,19 +253,33 @@ internal class SidecarPresenceEnrollment(
     private var started = false
     private var staged: ByteArray? = null
 
+    /** How it went, [PasskeyEnd.Made] only after the passkey's own proof. */
+    @Volatile
+    var end = PasskeyEnd.Impossible
+        private set
+
     fun current(): Boolean = runCatching(stillCurrent).getOrDefault(false)
 
     @Synchronized
     fun createCredential(challenge: ByteArray?, userHandle: ByteArray?): String {
         if (started || challenge == null || userHandle == null || !current()) return ""
         started = true
-        return runCatching {
+        return try {
             val answer = signing.createCredential(challenge, userHandle) ?: return ""
             if (!current()) return ""
             val encoded = encode(answer)
-            if (encoded.isNotEmpty()) staged = answer.keyId.copyOf()
+            if (encoded.isNotEmpty()) {
+                staged = answer.keyId.copyOf()
+                // the platform makes passkeys: without the proof that follows, it was the person who left
+                end = PasskeyEnd.Cancelled
+            }
             encoded
-        }.getOrDefault("")
+        } catch (e: PasskeyNotMade) {
+            end = e.end
+            ""
+        } catch (e: Throwable) {
+            ""
+        }
     }
 
     @Synchronized
@@ -252,7 +287,9 @@ internal class SidecarPresenceEnrollment(
         val expected = staged ?: return ""
         staged = null
         if (keyId == null || messageBase64 == null || !expected.contentEquals(keyId) || !current()) return ""
-        return signing.proveCredential(expected, messageBase64).takeIf { current() }.orEmpty()
+        val proof = signing.proveCredential(expected, messageBase64).takeIf { current() }.orEmpty()
+        if (proof.isNotEmpty()) end = PasskeyEnd.Made
+        return proof
     }
 }
 
@@ -276,15 +313,17 @@ internal fun androidApkKeyHashOrigin(certificate: ByteArray): String =
  * signer (§18.5: none means another device approves, and an act the log
  * covers is not signed here). It hands one only when all of these hold:
  *
- * - the settings name §16.6's Android release origin, which waits on the
- *   owner's release certificate (K-104);
- * - this build's own signing certificate gives that origin ([appOrigin]), so a
- *   debug build, or one signed by any other certificate, never prompts for an
- *   assertion the core refuses;
+ * - the settings name §16.6's Android release origins;
+ * - this build's own signing certificate gives one of them, exactly
+ *   ([appOrigin]), so a debug build, or one signed by any other certificate,
+ *   never prompts for an assertion the core refuses;
  * - the flavor has a platform authenticator: the play flavor's Google Play
  *   services FIDO2 API; github, solana_dapp and ethos_dapp have none.
  *
- * The checks run in that order, so a build without the release origin asks
+ * None here still leaves the phone's own key ([phonePresenceKeyHost]), which
+ * every flavor can make (owner decision 1154, for Play's as well since 1455).
+ *
+ * The checks run in that order, so a build without release origins asks
  * nothing of the package manager or the flavor. Any fault answers none.
  */
 internal class SidecarPresenceSignerSource(
@@ -300,15 +339,21 @@ internal class SidecarPresenceSignerSource(
         null
     }
 
+    /** This build's origin where a released build has it, which a registration names; null for any other. */
+    fun releaseOrigin(): String? = try {
+        val origins = settings.releaseOrigins.filter {
+            it.startsWith(ANDROID_APK_KEY_HASH_ORIGIN_PREFIX) && ANDROID_APK_KEY_HASH_ORIGIN_PREFIX.length < it.length
+        }
+        if (origins.isEmpty()) null else appOrigin()?.takeIf { it in origins }
+    } catch (e: Throwable) {
+        null
+    }
+
+    /** Whether this flavor's platform makes passkeys at all, whatever this build is signed with and this phone can do. */
+    fun hasPlatform(): Boolean = runCatching { authenticators.authenticator() != null }.getOrDefault(false)
+
     private fun signingNow(instance: String): SidecarPresenceSigning? {
-        if (!settings.releaseOrigin.startsWith(ANDROID_APK_KEY_HASH_ORIGIN_PREFIX) ||
-            settings.releaseOrigin.length == ANDROID_APK_KEY_HASH_ORIGIN_PREFIX.length
-        ) {
-            return null
-        }
-        if (appOrigin() != settings.releaseOrigin) {
-            return null
-        }
+        releaseOrigin() ?: return null
         val authenticator = authenticators.authenticator() ?: return null
         return SidecarPresenceSigning(instance, settings, authenticator, keys, encoder)
     }

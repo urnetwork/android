@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -82,9 +83,13 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.upgrade.AccountPaymentNotices
+import com.bringyour.network.ui.upgrade.BuyProSnapshot
+import com.bringyour.network.ui.upgrade.rememberBuyProAction
 import com.bringyour.network.ui.upgrade.GiftPlanNotice
+import com.bringyour.network.ui.upgrade.OtherPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
-import com.bringyour.network.ui.account.beta.AccountBetaRow
+import com.bringyour.network.ui.account.name.NameNoticeBanner
+import com.bringyour.network.ui.account.name.NameNoticeUi
 import com.bringyour.network.ui.account.team.AccountTeamCard
 import com.bringyour.network.ui.upgrade.TrialStatusLine
 import com.bringyour.network.utils.formatDecimalString
@@ -121,11 +126,10 @@ fun AccountScreen(
     // the five-tab shell's rows at the top of the list (A1); null while the
     // sidecar gate is closed
     sidecarRows: AccountSidecarRowsState? = null,
-    // Account › Beta's row: the Play testing build while the Burner and Bot
-    // beta is offered (ui/account/beta); never in a production build (Q15)
-    betaRow: Boolean = false,
+    // somebody's claim on the network's name, null for none
+    nameNotice: NameNoticeUi? = null,
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel = hiltViewModel(),
-    teamIdentity: @Composable (String) -> Unit = { AccountTeamCard(planAccountName = it, navigate = navigate) },
+    teamIdentity: @Composable (String) -> Unit = { AccountTeamCard(planAccountName = it) },
 ) {
 
     val scope = rememberCoroutineScope()
@@ -152,6 +156,17 @@ fun AccountScreen(
     val planAccountName = remember(planAccountNetworkName, planAccountGuest) {
         Sdk.planAccountName(planAccountNetworkName, planAccountGuest)
     }
+
+    // the button that sells Pro beside the plan: the sdk's (BuyProOffer.kt). A
+    // guest the server takes no payment from yet has Create an account alone
+    val buyPro by subscriptionBalanceViewModel.buyPro.collectAsState()
+    val guestCanPay by subscriptionBalanceViewModel.guestCanPay.collectAsState()
+    val openBuyPro = rememberBuyProAction(
+        planViewModel = planViewModel,
+        subscriptionBalanceViewModel = subscriptionBalanceViewModel,
+        openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro) },
+        openChangeToYearly = { navController.navigate(Route.ChangeToYearly) },
+    )
 
     val refreshState = rememberPullToRefreshState()
 
@@ -209,6 +224,8 @@ fun AccountScreen(
                         onPlanLabelTap = { overlayViewModel.launchSunglassesFlight() },
                         shownPlan = shownPlan,
                         retryPlan = subscriptionBalanceViewModel.refreshSubscriptionBalance,
+                        buyPro = buyPro?.takeIf { accountViewModel.loginMode != LoginMode.Guest || guestCanPay },
+                        onBuyPro = { buyPro?.let { openBuyPro(it) } },
                         isProcessingUpgrade = subscriptionBalanceViewModel.isPollingSubscriptionBalance,
                         isCheckingSolanaTransaction = subscriptionBalanceViewModel.isCheckingSolanaTransaction.collectAsState().value,
                         isPollingSubscriptionBalance = subscriptionBalanceViewModel.isPolling,
@@ -222,17 +239,19 @@ fun AccountScreen(
                             setPresentingRedeemTransferBalanceSheet(true)
                         },
                         sidecarRows = sidecarRows,
-                        betaRow = betaRow,
+                        nameNotice = nameNotice,
                         postQuantumIdentityViewModel = postQuantumIdentityViewModel,
-                        // a payment that did not go through and the free trial's status
-                        // (every flavor), then a crypto payment in progress, a one-time
-                        // term (src/cryptoPay; nothing on Play), then a gift's year of
-                        // Pro, which does not renew (every flavor)
+                        // a payment that did not go through, another plan beside a crypto
+                        // payment and the free trial's status (every flavor), then a
+                        // crypto payment in progress, a one-time term (src/cryptoPay;
+                        // nothing on Play), then a gift's year of Pro, which does not
+                        // renew (every flavor)
                         planNotices = {
                             PaymentPastDueNotice(
                                 subscriptionBalanceViewModel = subscriptionBalanceViewModel,
                                 openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
                             )
+                            OtherPlanNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                             TrialStatusLine(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                             AccountPaymentNotices(
                                 subscriptionBalanceViewModel = subscriptionBalanceViewModel,
@@ -293,6 +312,9 @@ fun AccountScreenContent(
     // server answers, never Free; retryPlan reads the balance again
     shownPlan: ShownPlan = if (currentPlan == Plan.Supporter) ShownPlan.Pro else ShownPlan.Free,
     retryPlan: () -> Unit = {},
+    // the button that sells Pro beside the plan (BuyProOffer.kt); null for none
+    buyPro: BuyProSnapshot? = null,
+    onBuyPro: () -> Unit = {},
     isProcessingUpgrade: Boolean, // checking for Stripe, Apple, Play
     isCheckingSolanaTransaction: Boolean, // checking for potential Solana transaction
     isPollingSubscriptionBalance: Boolean,
@@ -307,8 +329,8 @@ fun AccountScreenContent(
     // moved in from the tab bar, and the areas the shell adds; null while
     // the sidecar gate is closed
     sidecarRows: AccountSidecarRowsState? = null,
-    // Account › Beta's row (AccountScreen)
-    betaRow: Boolean = false,
+    // the notice above the first row (AccountScreen)
+    nameNotice: NameNoticeUi? = null,
     // null in previews, rendering the panel's empty (no key) state
     postQuantumIdentityViewModel: PostQuantumIdentityViewModel? = null,
     // the flavor's lines under the plan (AccountPaymentNotices)
@@ -365,6 +387,8 @@ fun AccountScreenContent(
                     onPlanLabelTap = onPlanLabelTap,
                     shownPlan = shownPlan,
                     retryPlan = retryPlan,
+                    buyPro = buyPro,
+                    onBuyPro = onBuyPro,
                     currentStore = currentStore,
 //                    scope = scope,
                     // never logs out: that stranded a guest's plan and balance on
@@ -412,6 +436,11 @@ fun AccountScreenContent(
                     },
                     // the free plan's refresh, once the server said Free
                     showFreeRefresh = shownPlan == ShownPlan.Free && dataInfoShowsFreeRefresh(currentPlan),
+                    // the plan row shows its own Try again for a failed read,
+                    // except a guest's, which reads Guest
+                    retryFigures = retryPlan.takeIf {
+                        loginMode == LoginMode.Guest || shownPlan != ShownPlan.Unreachable
+                    },
                 )
 
                 /**
@@ -473,13 +502,13 @@ fun AccountScreenContent(
                             // a failed fetch is an error, not "0 points"
                             SectionLoadError(
                                 onRetry = retryAccountPoints,
-                                modifier = Modifier.height(42.dp),
+                                modifier = Modifier.heightIn(min = 42.dp),
                             )
                         } else if (accountPointsLoaded) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(42.dp),
+                                    .heightIn(min = 42.dp),
                                 horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.Bottom
                             ) {
@@ -508,7 +537,7 @@ fun AccountScreenContent(
                             }
                         } else {
                             Row(
-                                modifier = Modifier.height(42.dp),
+                                modifier = Modifier.heightIn(min = 42.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 CircularProgressIndicator(
@@ -528,165 +557,170 @@ fun AccountScreenContent(
 
         Spacer(modifier = Modifier.height(16.dp))
 
+        if (nameNotice != null) {
+            NameNoticeBanner(nameNotice, Modifier.padding(horizontal = 16.dp)) { navigate(Route.NetworkName) }
+            Spacer(modifier = Modifier.height(16.dp))
+        }
+
         if (sidecarRows != null) {
             AccountSidecarRows(
                 rows = sidecarRows,
+                guest = loginMode != LoginMode.Authenticated,
                 navigate = navigate,
                 chosenRoute = chosenRoute,
             )
         }
 
-        if (betaRow) {
-            AccountBetaRow(navigate = navigate, selected = chosenRoute == Route.Beta)
-        }
+        // with the five tabs the sdk's list above has these too
+        if (sidecarRows == null) {
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_user,
+                text = stringResource(id = R.string.profile),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Profile)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Profile
+            )
+            HorizontalDivider()
+            // the account's sign-ins, with sign out; always listed, and the
+            // screen says when the server has no session list yet. A guest
+            // network has no sign-in method to come back with, so it adds one
+            // first, like Profile
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_sessions,
+                text = stringResource(id = R.string.sessions_title),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Sessions)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Sessions
+            )
+            HorizontalDivider()
+            // the network's API keys, with create and delete, beside Sessions,
+            // the other credentials. A key gives full access to the network, so
+            // a guest network adds a sign-in method first, like Sessions
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_api_keys,
+                text = stringResource(id = R.string.api_keys_title),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.ApiKeys)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.ApiKeys
+            )
+            HorizontalDivider()
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_settings,
+                text = stringResource(id = R.string.settings),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Settings)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Settings
+            )
+            HorizontalDivider()
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_wallet,
+                text = stringResource(id = R.string.earnings),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Earnings)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Earnings
+            )
+            HorizontalDivider()
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_refer,
+                text = stringResource(id = R.string.referrals),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Referrals)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Referrals
+            )
+            HorizontalDivider()
+            // the quick connect tile and the home screen widgets need no account,
+            // so the row is open to guests too
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_widgets,
+                text = stringResource(id = R.string.widgets),
+                onClick = {
+                    navigate(Route.Widgets)
+                },
+                selected = chosenRoute == Route.Widgets
+            )
+            HorizontalDivider()
+            // the extender settings of this network space, and the share and
+            // import of an extender list (EXTENDER.md K6, K7)
+            URNavListItem(
+                iconResourceId = R.drawable.nav_list_item_extenders,
+                text = stringResource(id = R.string.extenders),
+                onClick = {
+                    if (loginMode == LoginMode.Authenticated) {
+                        navigate(Route.Extenders)
+                    } else {
+                        navigate(Route.GuestConversion)
+                    }
+                },
+                selected = chosenRoute == Route.Extenders,
+                helpTopic = HelpTopic.Extender,
+            )
+            HorizontalDivider()
 
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_user,
-            text = stringResource(id = R.string.profile),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Profile)
-                } else {
-                    navigate(Route.GuestConversion)
+            /**
+             * view IP
+             */
+            Row(
+                modifier = Modifier.fillMaxWidth()
+                    .clickable {
+                        uriHandler.openUri("https://ur.io/ip")
+                    }
+                    .padding(vertical = 12.dp, horizontal = 16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row {
+                    Icon(
+                        Icons.Filled.LocationOn,
+                        contentDescription = null,
+                        tint = TextMuted
+                    )
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Text(stringResource(id = R.string.check_ip))
                 }
-            },
-            selected = chosenRoute == Route.Profile
-        )
-        HorizontalDivider()
-        // the account's sign-ins, with sign out; always listed, and the
-        // screen says when the server has no session list yet. A guest
-        // network has no sign-in method to come back with, so it adds one
-        // first, like Profile
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_sessions,
-            text = stringResource(id = R.string.sessions_title),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Sessions)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Sessions
-        )
-        HorizontalDivider()
-        // the network's API keys, with create and delete, beside Sessions,
-        // the other credentials. A key gives full access to the network, so
-        // a guest network adds a sign-in method first, like Sessions
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_api_keys,
-            text = stringResource(id = R.string.api_keys_title),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.ApiKeys)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.ApiKeys
-        )
-        HorizontalDivider()
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_settings,
-            text = stringResource(id = R.string.settings),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Settings)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Settings
-        )
-        HorizontalDivider()
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_wallet,
-            text = stringResource(id = R.string.earnings),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Earnings)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Earnings
-        )
-        HorizontalDivider()
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_refer,
-            text = stringResource(id = R.string.referrals),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Referrals)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Referrals
-        )
-        HorizontalDivider()
-        // the quick connect tile and the home screen widgets need no account,
-        // so the row is open to guests too
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_widgets,
-            text = stringResource(id = R.string.widgets),
-            onClick = {
-                navigate(Route.Widgets)
-            },
-            selected = chosenRoute == Route.Widgets
-        )
-        HorizontalDivider()
-        // the extender settings of this network space, and the share and
-        // import of an extender list (EXTENDER.md K6, K7)
-        URNavListItem(
-            iconResourceId = R.drawable.nav_list_item_extenders,
-            text = stringResource(id = R.string.extenders),
-            onClick = {
-                if (loginMode == LoginMode.Authenticated) {
-                    navigate(Route.Extenders)
-                } else {
-                    navigate(Route.GuestConversion)
-                }
-            },
-            selected = chosenRoute == Route.Extenders,
-            helpTopic = HelpTopic.Extender,
-        )
-        HorizontalDivider()
+                Row {
+                    Icon(
+                        Icons.Filled.ArrowOutward,
+                        contentDescription = null,
+                        tint = TextMuted,
+                        modifier = Modifier
+                            .size(18.dp)
+                    )
 
-        /**
-         * view IP
-         */
-        Row(
-            modifier = Modifier.fillMaxWidth()
-                .clickable {
-                    uriHandler.openUri("https://ur.io/ip")
+                    Spacer(modifier = Modifier.width(4.dp))
                 }
-                .padding(vertical = 12.dp, horizontal = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Row {
-                Icon(
-                    Icons.Filled.LocationOn,
-                    contentDescription = null,
-                    tint = TextMuted
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-                Text(stringResource(id = R.string.check_ip))
             }
-            Row {
-                Icon(
-                    Icons.Filled.ArrowOutward,
-                    contentDescription = null,
-                    tint = TextMuted,
-                    modifier = Modifier
-                        .size(18.dp)
-                )
-
-                Spacer(modifier = Modifier.width(4.dp))
-            }
+            HorizontalDivider()
         }
-        HorizontalDivider()
 
         Spacer(modifier = Modifier.height(16.dp))
 

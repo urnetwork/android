@@ -6,6 +6,9 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.bringyour.network.ConflatedSnapshot
+import com.bringyour.network.openLiveReadings
+import com.bringyour.network.ui.connect.ProFeaturesPromptUi
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.ManageDevicesListener
@@ -14,6 +17,10 @@ import com.bringyour.sdk.ManageDevicesSnapshot
 import com.bringyour.sdk.ManageDevicesViewController
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sub
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 
 private const val TAG = "ManageDevicesStore"
 
@@ -32,6 +39,19 @@ data class ManagedDeviceUi(
     val connected: Boolean,
     // of its last sign-in; 0 when unknown
     val lastSeenMillis: Long,
+)
+
+/**
+ * The warning of a hosted proxy that tried to send email over SMTP port 25
+ * (the sdk's ManageDevicesSnapshot.smtpWarning, hosted_smtp_warning.go): the
+ * traffic was blocked and the network warned, not suspended; another try from
+ * a day after the warning until 30 days after it suspends the network. The sdk
+ * decides when it shows. Times in unix milliseconds.
+ */
+data class HostedSmtpWarningUi(
+    val warnMillis: Long,
+    val repeatBanStartMillis: Long,
+    val repeatBanEndMillis: Long,
 )
 
 /**
@@ -65,11 +85,31 @@ data class ManageDevicesUi(
     // the time the sdk keeps it (ManageDevicesSnapshot.connectingThisDevice)
     val connectingThisDevice: Boolean = false,
     // the network's Pro features in use, from the same proxies: a
-    // Sdk.ProFeaturesPrompt constant, empty for none
-    val proFeaturesPrompt: String = "",
+    // Sdk.ProFeaturesPrompt constant, empty for none, and the date it names
+    val proFeaturesPrompt: ProFeaturesPromptUi = ProFeaturesPromptUi(),
+    // a hosted proxy of the network tried to send email over SMTP port 25:
+    // the warning the list shows, from the same proxies; null for none
+    val smtpWarning: HostedSmtpWarningUi? = null,
+    // the controller holds a window of the rows: more of them after and before it
+    val hasMore: Boolean = false,
+    val hasBefore: Boolean = false,
+    val loadingMore: Boolean = false,
+    // a list long enough to be searched, and what it is searched for
+    val showsSearch: Boolean = false,
+    val search: String = "",
+    // a Sdk.ManageDevicesFilter constant
+    val filterId: String = Sdk.ManageDevicesFilterAll,
+    val totalCount: Int = 0,
+    val connectedCount: Int = 0,
+    val matchCount: Int = 0,
+    // the counts are "over n"
+    val countsMore: Boolean = false,
+    // a Sdk.ManageDevicesEmpty constant: why there is no row; empty where there is one
+    val emptyId: String = "",
 ) {
     val signInRequired: Boolean get() = errorId == Sdk.ManageDevicesErrorSignInRequired
     val loadFailed: Boolean get() = errorId == Sdk.ManageDevicesErrorLoadFailed
+    val loadMoreFailed: Boolean get() = errorId == Sdk.ManageDevicesErrorLoadMoreFailed
     val removeFailed: Boolean get() = errorId == Sdk.ManageDevicesErrorRemoveFailed
 }
 
@@ -84,10 +124,11 @@ data class ManageDevicesUi(
  * client token), adding this device again after a removal (it ends the
  * device's client limit hold, or calls the sign-in's retry), and the network's
  * Pro features in use that the list shows, from the proxies it reads. This
- * store only mirrors the controller's snapshots into compose state on the main
- * thread, forwards the screen's intents, holds the confirmation a removal
- * waits for, and says when the network's proxies may have changed. Main
- * thread; the controller's listener posts to it.
+ * store only mirrors the controller's snapshots into compose state, forwards
+ * the screen's intents, holds the confirmation a removal waits for, and says
+ * when the network's proxies may have changed. Main thread; a snapshot, whose
+ * devices are read one field at a time over JNI, is read off it
+ * (openLiveReadings; factury crash/android A12).
  */
 class ManageDevicesStore private constructor(
     private val open: () -> ManageDevicesViewController?,
@@ -101,13 +142,13 @@ class ManageDevicesStore private constructor(
     // the removal waiting for the user's answer
     var confirmation by mutableStateOf<ManagedDeviceUi?>(null)
         private set
-    // a removal just added this device again; the sdk clears it after its time
-    val connecting: Boolean
-        get() = ui.connectingThisDevice
 
-    private val mainHandler = Handler(Looper.getMainLooper())
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
     private var controller: ManageDevicesViewController? = null
     private var listenerSub: Sub? = null
+    private var readings: ConflatedSnapshot<ManageDevicesUi>? = null
+    // the hosted proxy the user removed here, until the list goes without it
+    private var removedProxyId: String? = null
     private var closed = false
 
     /** Opens, subscribes to and starts the controller the first time; a later call reloads. */
@@ -121,16 +162,47 @@ class ManageDevicesStore private constructor(
             .onFailure { Log.i(TAG, "open failed: ${it.message}") }
             .getOrNull() ?: return
         controller = opened
-        listenerSub = opened.addManageDevicesListener(ManageDevicesListener {
-            mainHandler.post { update() }
-        })
-        opened.start()
-        update()
+        // each reading is of the controller's newest snapshot, not of the one
+        // a listener was handed, one at a time: a late one never replaces a
+        // newer one. The screen shows its progress until the first
+        readings = openLiveReadings(
+            scope = scope,
+            readContext = Dispatchers.Default,
+            read = { manageDevicesUiFromSdk(opened.snapshot) },
+            publish = { publish(it) },
+            subscribe = { request ->
+                listenerSub = opened.addManageDevicesListener(ManageDevicesListener { request() })
+            },
+            start = { opened.start() },
+        )
     }
 
     fun refresh() {
         if (closed) return
         controller?.refresh()
+    }
+
+    /** Every edit of the search; the sdk waits until the typing rests. */
+    fun search(text: String) {
+        if (closed) return
+        controller?.setSearch(text)
+    }
+
+    fun filter(filterId: String) {
+        if (closed) return
+        controller?.setFilter(filterId)
+    }
+
+    /** The last rows came into sight, or the person tries again. */
+    fun loadMore() {
+        if (closed) return
+        controller?.loadMore()
+    }
+
+    /** The first rows came into sight. */
+    fun loadBefore() {
+        if (closed) return
+        controller?.loadBefore()
     }
 
     /** A row's Remove: asks first. Never this device, and not while another removal runs. */
@@ -150,8 +222,12 @@ class ManageDevicesStore private constructor(
             Log.w(TAG, "not a client id", e)
             return
         }
+        if (device.proxy) {
+            removedProxyId = device.clientId
+        }
+        // nothing while another removal runs: the sdk refuses it
         current.removeDevice(clientId)
-        update()
+        readings?.request()
     }
 
     fun cancelRemove() {
@@ -165,6 +241,9 @@ class ManageDevicesStore private constructor(
     fun close() {
         if (closed) return
         closed = true
+        readings?.close()
+        readings = null
+        scope.cancel()
         listenerSub?.close()
         listenerSub = null
         controller?.let { runCatching { release(it) } }
@@ -173,25 +252,20 @@ class ManageDevicesStore private constructor(
         proxiesMayHaveChanged()
     }
 
-    /**
-     * Reads the controller's newest snapshot rather than the one a listener
-     * was handed, so a late delivery never replaces a newer one.
-     */
-    private fun update() {
+    /** Shows a reading of the controller's snapshot. */
+    private fun publish(next: ManageDevicesUi) {
         if (closed) return
-        val current = controller ?: return
-        val next = manageDevicesUiFromSdk(current.snapshot)
         // a hosted proxy this list removed: the network's Pro features in use
         // may have gone with it. A failed removal leaves it listed.
-        val removedProxy = ui.removingClientId?.let { removing ->
-            next.removingClientId == null &&
-                ui.devices.any { it.clientId == removing && it.proxy } &&
-                next.devices.none { it.clientId == removing }
+        val removedProxy = removedProxyId?.let { removed ->
+            next.loaded && next.removingClientId == null &&
+                next.devices.none { it.clientId == removed }
         } == true
         if (next != ui) {
             ui = next
         }
         if (removedProxy) {
+            removedProxyId = null
             proxiesMayHaveChanged()
         }
     }
@@ -232,7 +306,7 @@ class ManageDevicesStore private constructor(
     }
 }
 
-/** Copies the gomobile snapshot into the screen's data. */
+/** Copies the gomobile snapshot into the screen's data. Off the main thread: 7 calls over JNI a device. */
 private fun manageDevicesUiFromSdk(snapshot: ManageDevicesSnapshot?): ManageDevicesUi {
     snapshot ?: return ManageDevicesUi()
     val devices = mutableListOf<ManagedDeviceUi>()
@@ -262,6 +336,27 @@ private fun manageDevicesUiFromSdk(snapshot: ManageDevicesSnapshot?): ManageDevi
         errorId = snapshot.errorId.orEmpty(),
         addRetryCount = snapshot.addRetryCount,
         connectingThisDevice = snapshot.connectingThisDevice,
-        proFeaturesPrompt = snapshot.proFeatures?.prompt.orEmpty(),
+        proFeaturesPrompt = ProFeaturesPromptUi(
+            prompt = snapshot.proFeatures?.prompt.orEmpty(),
+            endMillis = snapshot.proFeatures?.hostedProxies?.endTime ?: 0L,
+        ),
+        smtpWarning = snapshot.smtpWarning?.takeIf { it.show }?.let {
+            HostedSmtpWarningUi(
+                warnMillis = it.warnTime,
+                repeatBanStartMillis = it.repeatBanStartTime,
+                repeatBanEndMillis = it.repeatBanEndTime,
+            )
+        },
+        hasMore = snapshot.hasMore,
+        hasBefore = snapshot.hasBefore,
+        loadingMore = snapshot.loadingMore,
+        showsSearch = snapshot.showsSearch,
+        search = snapshot.search.orEmpty(),
+        filterId = snapshot.filterId.orEmpty(),
+        totalCount = snapshot.totalCount.toInt(),
+        connectedCount = snapshot.connectedCount.toInt(),
+        matchCount = snapshot.matchCount.toInt(),
+        countsMore = snapshot.countsMore,
+        emptyId = snapshot.emptyId.orEmpty(),
     )
 }

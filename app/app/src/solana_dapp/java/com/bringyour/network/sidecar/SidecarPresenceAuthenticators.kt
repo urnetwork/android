@@ -1,12 +1,12 @@
 package com.bringyour.network.sidecar
 
 import android.content.Context
+import com.bringyour.sdk.SidecarPresenceKeyHost
 
-/**
- * No platform authenticator on this flavor: its build has no presence signer,
- * and another device approves (§18.5; ANDROID-UI.md's L25 puts the signer on
- * the play flavor alone).
- */
+/** No passkey on this flavor, which holds no Google Play services: its phone signs with a key of its own ([sidecarPresenceKeyHost]). */
 @Suppress("UNUSED_PARAMETER")
 fun sidecarPresenceAuthenticators(context: Context): SidecarPresenceAuthenticatorFactory =
     SidecarPresenceAuthenticatorFactory { null }
+
+/** This flavor's presence key, in the phone's own key store (§16.6, owner decision 1154). */
+internal fun sidecarPresenceKeyHost(context: Context): SidecarPresenceKeyHost? = phonePresenceKeyHost(context)

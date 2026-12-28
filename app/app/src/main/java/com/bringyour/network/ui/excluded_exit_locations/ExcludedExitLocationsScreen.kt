@@ -373,6 +373,10 @@ private fun ExclusionPlace(
     val within = listOf(location.region, location.country)
         .filter { !it.isNullOrEmpty() && it != location.name }
         .joinToString(", ")
+    // read once per place, not as the row draws: calls over JNI
+    val colorKey = remember(location) {
+        location.countryCode.orEmpty().ifEmpty { location.connectLocationId.toString() }
+    }
 
     Row(
         modifier = modifier,
@@ -381,10 +385,7 @@ private fun ExclusionPlace(
         CircleImage(
             size = 40.dp,
             imageResourceId = null,
-            backgroundColor = getLocationColor(
-                if (location.countryCode.isNullOrEmpty()) location.connectLocationId.toString()
-                else location.countryCode
-            ),
+            backgroundColor = getLocationColor(colorKey),
         )
         Spacer(modifier = Modifier.width(16.dp))
         Column {

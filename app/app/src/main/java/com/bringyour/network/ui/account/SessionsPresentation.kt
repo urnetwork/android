@@ -187,7 +187,8 @@ enum class SessionMethod(@get:StringRes val labelRes: Int) {
     Signup(R.string.sessions_kind_signup),
     AuthCode(R.string.sessions_kind_auth_code),
     DeviceAdopt(R.string.sessions_kind_device_adopt),
-    ApiKeyClient(R.string.sessions_kind_api_key_client);
+    ApiKeyClient(R.string.sessions_kind_api_key_client),
+    Terminal(R.string.sessions_kind_terminal);
 
     companion object {
         // legacy, legacy_proxy and any other kind show no method
@@ -205,6 +206,8 @@ enum class SessionMethod(@get:StringRes val labelRes: Int) {
             "auth_code" -> AuthCode
             "device_adopt" -> DeviceAdopt
             "api_key_client" -> ApiKeyClient
+            // one command of ur, for some minutes
+            "terminal" -> Terminal
             else -> null
         }
     }

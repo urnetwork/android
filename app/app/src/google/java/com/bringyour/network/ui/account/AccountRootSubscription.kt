@@ -27,14 +27,15 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
-import com.bringyour.sdk.Sdk
-import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.upgrade.BuyProAction
+import com.bringyour.network.ui.upgrade.BuyProBelow
+import com.bringyour.network.ui.upgrade.BuyProSnapshot
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -57,6 +58,9 @@ fun AccountRootSubscription(
     // server answers, never Free; retryPlan reads the balance again
     shownPlan: ShownPlan = if (currentPlan == Plan.Supporter) ShownPlan.Pro else ShownPlan.Free,
     retryPlan: () -> Unit = {},
+    // the button that sells Pro beside the plan (BuyProOffer.kt); null for none
+    buyPro: BuyProSnapshot? = null,
+    onBuyPro: () -> Unit = {},
 ) {
     // member area
     Box {
@@ -121,21 +125,19 @@ fun AccountRootSubscription(
                     )
                 } else {
 
-                    if (shownPlan.sellsPro && !isProcessingUpgrade) {
-                        Text(
-                            stringResource(id = R.string.change),
-                            modifier = Modifier
-                                .offset(y = (-8).dp)
-                                .clickable {
-                                    navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
-                                },
-                            style = TextStyle(
-                                color = BlueMedium
-                            )
-                        )
+                    // Get Pro, or one more year for someone with Pro: the sdk's button
+                    // (BuyProOffer.kt), there while the plan is still read or its read failed
+                    if (buyPro != null && !isProcessingUpgrade) {
+                        BuyProAction(buyPro = buyPro, onClick = onBuyPro)
                     }
                 }
             }
+
+            BuyProBelow(
+                buyPro = buyPro?.takeIf { !isProcessingUpgrade },
+                withAction = loginMode == LoginMode.Guest,
+                onClick = onBuyPro,
+            )
         }
     }
 }

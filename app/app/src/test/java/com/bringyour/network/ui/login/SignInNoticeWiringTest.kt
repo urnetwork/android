@@ -82,11 +82,12 @@ class SignInNoticeWiringTest {
 
         // the app's own sign-outs go through logout() and leave no notice; the
         // account deletion's through logout(signedOutDevice), which signs out
-        // only the deleted account's device, through logout()
+        // only the deleted account's device, through logout(); a switch of
+        // accounts asks first (ShellWiringTest), and then does the same
         for ((path, call) in listOf(
             "ui/components/AccountSwitcher.kt" to ".logout()",
             "ui/settings/SettingsScreen.kt" to ".logout(signedOutDevice)",
-            "ui/login/SwitchAccountScreen.kt" to ".logout()",
+            "ui/login/SwitchAccountScreen.kt" to ".leaveForAnother {",
         )) {
             val text = source(path)
             assertTrue(path, text.contains(call))
@@ -109,6 +110,11 @@ class SignInNoticeWiringTest {
         val alert = between(host, "signInNotice?.let { notice ->", "\n        }\n")
         assertTrue(alert.contains("SignInNoticeAlert("))
         assertTrue(alert.contains("onDismiss = { signInNotice = null },"))
+
+        // where this phone still has the data of what was deleted, its page says so in the notice's place
+        assertTrue(host.contains("if (deletedNetwork != null && signInNotice == SignInNotice.NetworkDeleted) signInNotice = null"))
+        val page = host.indexOf("DeletedNetworkScreen(deletedNetwork, deletedNetworks::erase, deletedNetworks::dismiss)")
+        assertTrue(page in 0 until host.indexOf(" NavHost(\n"))
 
         for (path in LOGIN_ACTIVITIES) {
             assertTrue(path, moduleFile(path).readText().contains("LoginNavHost("))

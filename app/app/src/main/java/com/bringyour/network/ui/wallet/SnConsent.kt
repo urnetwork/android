@@ -197,17 +197,25 @@ sealed class SnConsentReturn {
 fun snConsentReturn(
     action: BittensorReturnAction,
     bridgeReturns: BittensorBridgeReturns = BittensorBridgeReturns.shared,
+): SnConsentReturn? = coldkeyReturn(action, BittensorWallets.PURPOSE_CONSENT, BittensorProofRoute.CONSENT, bridgeReturns)
+
+/** [snConsentReturn] for a session of [purpose], whose proof goes to [route]: the Top 200 spot's approval is one more. */
+internal fun coldkeyReturn(
+    action: BittensorReturnAction,
+    purpose: String,
+    route: BittensorProofRoute,
+    bridgeReturns: BittensorBridgeReturns,
 ): SnConsentReturn? = when (action) {
     is BittensorReturnAction.Proven ->
-        if (action.route == BittensorProofRoute.CONSENT) SnConsentReturn.Proven(action.proof) else null
+        if (action.route == route) SnConsentReturn.Proven(action.proof) else null
     is BittensorReturnAction.Failed -> when {
-        action.purpose != BittensorWallets.PURPOSE_CONSENT -> null
+        action.purpose != purpose -> null
         action.code == BittensorWallets.ERROR_EXPIRED -> SnConsentReturn.Expired
         // BittensorWallets.ERROR_WALLET, with the page's code
         else -> SnConsentReturn.WalletError(action.bridgeCode, action.walletId)
     }
     BittensorReturnAction.Legacy ->
-        if (bridgeReturns.waitingPurpose == BittensorWallets.PURPOSE_CONSENT) SnConsentReturn.Ignored else null
+        if (bridgeReturns.waitingPurpose == purpose) SnConsentReturn.Ignored else null
 }
 
 /**

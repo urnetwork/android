@@ -11,7 +11,7 @@ import { DEVICE_MEMORY_TARGET_BYTES, DIAGNOSTIC_PROFILE_RATE_BYTES, evaluateMemo
 
 const ready = () => ({ type: "status", state: "ready", pid: 42,
   memoryProfile: "ios-memory-audit-v2",
-  goMemoryProfileRateBytes: 0,
+  goMemoryProfileRateBytes: 0, adaptiveStackStart: false,
   goMemoryLimitBytes: GO_MEMORY_LIMIT_BYTES, trackedMemory: { targetBytes: DEVICE_MEMORY_TARGET_BYTES } });
 
 test("selected iOS profile must be observed, not inferred from 32/32 inputs or echoed request", () => {
@@ -108,33 +108,36 @@ test("v4 is 28/32/32 with the iOS memory policy, bound by name, target and the a
   assert.equal(parseMemoryProfileArgs(["--status", "private.json", "--profile", "ios-memory-audit-v4"]).profile, "ios-memory-audit-v4");
 });
 
-test("v5 is v4 with minimum goroutine stacks, told apart only by name and the runtime's report", () => {
+test("every profile starts goroutines at the minimum stack, so v5 runs exactly as v4 and only its name differs", () => {
   const mib = 1024 * 1024;
   assert.deepEqual(MEMORY_AUDIT_PROFILES["ios-memory-audit-v5"], MEMORY_AUDIT_PROFILES["ios-memory-audit-v4"]);
   assert.equal(memoryAuditIosPolicy("ios-memory-audit-v5"), true);
-  assert.equal(memoryAuditMinimumStackStart("ios-memory-audit-v5"), true);
-  for (const profile of ["ios-memory-audit-v1", "ios-memory-audit-v2", "ios-memory-audit-v3", "ios-memory-audit-v4", "android"]) {
-    assert.equal(memoryAuditMinimumStackStart(profile), false, profile);
+  for (const profile of Object.keys(MEMORY_AUDIT_PROFILES)) {
+    assert.equal(memoryAuditMinimumStackStart(profile), true, profile);
   }
-  const minstack = { ...ready(), memoryProfile: "ios-memory-audit-v5", iosMemoryPolicy: true, adaptiveStackStart: false,
+  assert.equal(memoryAuditMinimumStackStart("private-canary"), false);
+  const minstack = { ...ready(), memoryProfile: "ios-memory-audit-v5", iosMemoryPolicy: true,
     trackedMemory: { targetBytes: 28 * mib } };
   const explicit = evaluateMemoryProfile(minstack, { profile: "ios-memory-audit-v5" });
   assert.equal(explicit.eligible, true);
   assert.equal(explicit.requiredDeviceTargetBytes, 28 * mib);
-  // a v5 capture whose runtime did not report the minimum start is not v5
-  for (const adaptiveStackStart of [undefined, true, "false", 0]) {
-    const result = evaluateMemoryProfile({ ...minstack, adaptiveStackStart }, { profile: "ios-memory-audit-v5" });
-    assert.equal(result.eligible, false);
-    assert.ok(result.reasons.includes("minimum-stack-start-not-reported"));
+  // v4 reports the same minimum start and is eligible as v4
+  const v4 = { ...minstack, memoryProfile: "ios-memory-audit-v4" };
+  assert.equal(evaluateMemoryProfile(v4, { profile: "ios-memory-audit-v4" }).eligible, true);
+  // a capture of any profile whose app did not report the minimum start is not that profile
+  const android = { ...ready(), memoryProfile: "android", goMemoryLimitBytes: 64 * mib,
+    trackedMemory: { targetBytes: 64 * mib } };
+  for (const [profile, status] of [["ios-memory-audit-v5", minstack], ["ios-memory-audit-v4", v4],
+    ["ios-memory-audit-v2", ready()], ["android", android]]) {
+    assert.equal(evaluateMemoryProfile(status, { profile }).eligible, true, profile);
+    for (const adaptiveStackStart of [undefined, true, "false", 0]) {
+      const result = evaluateMemoryProfile({ ...status, adaptiveStackStart }, { profile });
+      assert.equal(result.eligible, false, profile);
+      assert.ok(result.reasons.includes("minimum-stack-start-not-reported"), profile);
+    }
   }
-  // v5 also needs the policy report, and neither v4 nor v2 may claim the minimum start
+  // v5 also needs the policy report
   assert.equal(evaluateMemoryProfile({ ...minstack, iosMemoryPolicy: undefined }, { profile: "ios-memory-audit-v5" }).eligible, false);
-  const v4Claiming = evaluateMemoryProfile({ ...minstack, memoryProfile: "ios-memory-audit-v4" }, { profile: "ios-memory-audit-v4" });
-  assert.equal(v4Claiming.eligible, false);
-  assert.ok(v4Claiming.reasons.includes("minimum-stack-start-unexpected"));
-  assert.equal(evaluateMemoryProfile({ ...ready(), adaptiveStackStart: false }).eligible, false);
-  assert.equal(evaluateMemoryProfile({ ...minstack, memoryProfile: "ios-memory-audit-v4", adaptiveStackStart: undefined },
-    { profile: "ios-memory-audit-v4" }).eligible, true);
   for (const other of ["ios-memory-audit-v2", "ios-memory-audit-v4"]) {
     assert.equal(matchesMemoryProfileProof(memoryProfileRequirements(other), "ios-memory-audit-v5"), false, other);
     assert.equal(matchesMemoryProfileProof(memoryProfileRequirements("ios-memory-audit-v5"), other), false, other);

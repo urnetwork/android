@@ -35,13 +35,14 @@ enum class NavigationLayout { BottomBar, Rail }
  * rail once the window is medium wide and not short, a tablet held upright
  * included, as in the large screen quality guidelines' example; the bottom
  * bar otherwise, and always in tabletop, where a full-height rail would cross
- * the fold.
+ * the fold. [railFits] says that every tab has room in the rail of a short
+ * window, which then takes it too: a phone held sideways has no height to give.
  */
-fun navigationLayoutFor(widthDp: Float, heightDp: Float, tabletop: Boolean): NavigationLayout =
+fun navigationLayoutFor(widthDp: Float, heightDp: Float, tabletop: Boolean, railFits: Boolean = false): NavigationLayout =
     if (
         !tabletop &&
         widthDp >= WindowSizeClass.WIDTH_DP_MEDIUM_LOWER_BOUND &&
-        heightDp >= WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND
+        (railFits || heightDp >= WindowSizeClass.HEIGHT_DP_MEDIUM_LOWER_BOUND)
     ) {
         NavigationLayout.Rail
     } else {

@@ -1,117 +1,125 @@
 package com.bringyour.network.ui.bot.files
 
+import com.bringyour.sdk.FileEditorViewController
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** A device binding can vanish while Android has a main-thread callback queued. */
+/** What Android holds of the sdk's file editor: whose it is, and what was drawn last. The editing is tested in the sdk. */
+@OptIn(ExperimentalCoroutinesApi::class)
 class BotFileScreenModelTest {
-    private class Port : BotFilePort {
+    private class Port(var next: BotFileShown = BotFileShown()) : BotFilePort {
         var live = true
         var closed = false
-        var exports = 0
-        var lastEdit = ""
-        lateinit var send: (BotFileUi) -> Unit
+        var readCount = 0
+        lateinit var changed: () -> Unit
+
+        // no test reaches the sdk
+        override val controller: FileEditorViewController get() = error("the editor was used")
         override fun current() = live
+        override fun listen(changed: () -> Unit) { this.changed = changed }
+        override fun read(held: BotFileShown): BotFileShown { readCount++; return next }
         override fun close() { closed = true }
-        override fun observe(draw: (BotFileUi) -> Unit) { send = draw }
-        override fun show(words: String, agent: String, exact: Boolean) = Unit
-        override fun search(words: String, namesOnly: Boolean) = Unit
-        val choices = mutableListOf<Pair<String, String>>()
-        override fun choose(path: String, draft: String) { choices += path to draft }
-        override fun edit(text: String, cursor: Int) { lastEdit = text }
-        override fun history(forward: Boolean) = Unit
-        override fun find(query: String, advance: Boolean) = Unit
-        override fun save(choice: String) = Unit
-        override fun export(share: Boolean) { exports++ }
-        val handed = mutableListOf<Pair<String, Boolean>>()
-        override fun handOver(path: String, share: Boolean) { handed += path to share }
-        override fun back(discard: Boolean) = Unit
-        override fun checkpoint() = Unit
     }
 
-    @Test
-    fun onlyAFreshExactCardCanOpenAThreadDraft() {
-        val id = "a".repeat(32)
-        val card = BotFileCard("file", "file", "", 0, 0, "", "", "", "", listOf(id))
-        val exact = BotFileUi(
-            version = 4, selection = BotFileSelection(path = "file", agent = "agent"),
-            cards = BotFileCards(listOf(card)),
-        )
-        fun attempt(view: BotFileUi, stale: Boolean = false, switched: Boolean = false): Int {
-            val model = BotFileScreenModel()
-            val port = Port()
-            model.bind(port)
-            var current = true
-            model.openDraft("file", "agent", id) { current }
-            current = !stale
-            if (switched) model.bind(Port())
-            port.send(exact.copy(busy = true, version = 2))
-            port.send(view)
-            port.send(view)
-            return port.choices.size
-        }
-        assertEquals(1, attempt(exact))
-        assertEquals(0, attempt(exact, stale = true))
-        assertEquals(0, attempt(exact, switched = true))
-        assertEquals(0, attempt(exact.copy(selection = BotFileSelection(path = "file", agent = "other"))))
-        assertEquals(0, attempt(exact.copy(cards = BotFileCards(listOf(card, card)))))
-        assertEquals(0, attempt(exact.copy(cards = BotFileCards(listOf(card.copy(drafts = listOf("other")))))))
-        assertEquals(0, attempt(exact.copy(failed = true)))
-    }
+    private fun shown(version: Long, text: String) = BotFileShown(BotFileUi(version = version, closed = false), BotFileText(version, text, 0))
+
+    private fun TestScope.model() = BotFileScreenModel(backgroundScope, StandardTestDispatcher(testScheduler))
 
     @Test
-    fun anOldWindowCannotPublishIntoANewOne() {
-        val model = BotFileScreenModel()
-        val old = Port()
-        val current = Port()
+    fun anEditorThatWasReplacedDrawsNothing() = runTest {
+        val model = model()
+        val old = Port(shown(2, "old"))
+        val current = Port(shown(1, "current"))
         model.bind(old)
+        old.changed()
         model.bind(current)
-        current.send(BotFileUi(version = 1, text = "current"))
-        old.send(BotFileUi(version = 2, text = "old"))
-        assertEquals("current", model.ui.value.text)
         assertTrue(old.closed)
+        current.changed()
+        old.changed()
+        runCurrent()
+        assertEquals("current", model.shown.value.text?.text)
+        assertEquals(0, old.readCount)
     }
 
     @Test
-    fun membershipChangeClearsQueuedGesturesAndText() {
-        val model = BotFileScreenModel()
+    fun aCardsShareReachesOnlyTheBoundDevice() = runTest {
+        val model = model()
         val window = Port()
-        model.bind(window)
-        window.send(BotFileUi(version = 1, text = "earlier"))
+        val reached = mutableListOf<String>()
+        val handing = object : BotFilePort by window {
+            override val controller: FileEditorViewController get() {
+                reached += "editor"
+                error("the editor was used")
+            }
+        }
+        val actions = BotFileModelActions(model) { reached += "to an app" }
+        model.bind(handing)
+        for (share in listOf(true, false)) runCatching { actions.handOver("map.png", share) }
+        // the picker is for another app before the editor is asked, as for the editor's own Share
+        assertEquals(listOf("to an app", "editor", "to an app", "editor"), reached)
         window.live = false
-        model.export(true)
-        assertEquals(0, window.exports)
-        assertTrue(window.closed)
-        assertEquals(BotFileUi(), model.ui.value)
-    }
-
-    @Test
-    fun aCardsShareReachesOnlyTheBoundDevice() {
-        val model = BotFileScreenModel()
-        val window = Port()
-        val card = BotFileCard("map.png", "map.png", "", 0, 0, "", "", "", "Can't be edited here yet", emptyList(), handOver = true)
-        model.bind(window)
-        model.handOver(card, share = true)
-        model.handOver(card, share = false)
-        assertEquals(listOf("map.png" to true, "map.png" to false), window.handed)
-        window.live = false
-        model.handOver(card, share = true)
-        assertEquals(2, window.handed.size)
+        actions.handOver("map.png", share = true)
+        assertEquals(listOf("to an app"), reached.drop(4))
         assertTrue(window.closed)
     }
 
     @Test
-    fun aDelayedSnapshotCannotRewindTheEditor() {
-        val model = BotFileScreenModel()
-        val window = Port()
-        model.bind(window)
-        window.send(BotFileUi(version = 3, text = "later", canExport = false))
-        window.send(BotFileUi(version = 2, text = "earlier", canExport = true))
-        assertEquals("later", model.ui.value.text)
-        assertEquals(false, model.ui.value.canExport)
-        model.edit("local", 5)
-        assertEquals("local", window.lastEdit)
-        assertEquals("later", model.ui.value.text)
+    fun aMemberThatChangedLosesTheTextAndTheGesture() = runTest {
+        val model = model()
+        val port = Port(shown(1, "earlier"))
+        model.bind(port)
+        port.changed()
+        runCurrent()
+        assertEquals("earlier", model.shown.value.text?.text)
+        port.live = false
+        model.act { error("a gesture ran for another member") }
+        assertTrue(port.closed)
+        assertEquals(BotFileShown(), model.shown.value)
+    }
+
+    @Test
+    fun aMemberThatChangedIsSeenBeforeTheNextRead() = runTest {
+        val model = model()
+        val port = Port(shown(1, "earlier"))
+        model.bind(port)
+        port.live = false
+        port.changed()
+        runCurrent()
+        assertEquals(0, port.readCount)
+        assertTrue(port.closed)
+        assertEquals(BotFileShown(), model.shown.value)
+    }
+
+    @Test
+    fun anOlderReadDoesNotRewindTheScreen() = runTest {
+        val model = model()
+        val port = Port(shown(3, "later"))
+        model.bind(port)
+        port.changed()
+        runCurrent()
+        val later = model.shown.value
+        port.next = shown(2, "earlier")
+        port.changed()
+        runCurrent()
+        assertSame(later, model.shown.value)
+        assertFalse(port.closed)
+    }
+
+    @Test
+    fun changesThatComeTogetherAreReadOnce() = runTest {
+        val model = model()
+        val port = Port(shown(1, "text"))
+        model.bind(port)
+        repeat(100) { port.changed() }
+        runCurrent()
+        assertEquals(1, port.readCount)
     }
 }

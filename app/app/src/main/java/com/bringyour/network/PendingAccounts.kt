@@ -22,7 +22,7 @@ data class PendingAccount(
     // this device's client step (auth-client) has not finished
     val clientPending: Boolean,
     val createdAtMillis: Long,
-    // false for another network of a person who has an account (MainApplication.openNetwork)
+    // false for another network of a person who has an account (MainApplication.switchNetwork)
     val newNetwork: Boolean = true,
 )
 
@@ -83,6 +83,13 @@ class PendingAccounts(
      * saved as a created one is, since this device is signed out by then.
      */
     fun opening(byJwt: String): Boolean = save(byJwt, recoveryPhrase = false, newNetwork = false)
+
+    /** Opening the network of [byJwt] failed, and the person was told: only what [opening] saved goes. */
+    fun notOpened(byJwt: String) {
+        synchronized(stateLock) {
+            if (store.read()?.let { it.byJwt == byJwt && !it.newNetwork } == true) store.clear()
+        }
+    }
 
     private fun save(byJwt: String, recoveryPhrase: Boolean, newNetwork: Boolean): Boolean {
         val networkId = networkIdOf(byJwt) ?: return false

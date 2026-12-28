@@ -58,8 +58,8 @@ class RouteLookupTest {
     @Test
     fun aDataClassRouteLooksUpAsNull() {
         val names = routeDescriptors().filter { it.kind != StructureKind.OBJECT }.map { it.serialName }
-        // LicenseDetail, ContractStats, TransportSettings, and the sidecar's CloudSetup
-        assertEquals(4, names.size)
+        // LicenseDetail, ContractStats, TransportSettings, and the sidecar's CalendarSetAgain, WaitingApproval, AlarmedDevice, DeviceApproval, TakeBack, StorageMove, CloudSetup, CloudMachines and NetworkShares
+        assertEquals(12, names.size)
         for (name in names) {
             assertNull(Route.fromString(name))
             assertNull(Route.fromString("$name/{index}"))
@@ -99,11 +99,10 @@ class RouteLookupTest {
         assertTrue("kotlin-reflect is not on the test class path", withoutReflect.size < classPath.size)
 
         val urls = withoutReflect.map { File(it).toURI().toURL() }.toTypedArray()
-        // the JDK's ClassLoader.getPlatformClassLoader(), called through reflection: the JVM unit tests
-        // compile against android.jar, where Kotlin does not resolve it, and run on the JDK, where this is
-        // the same call
-        val platformLoader = ClassLoader::class.java.getMethod("getPlatformClassLoader").invoke(null) as ClassLoader
-        URLClassLoader(urls, platformLoader).use { loader ->
+        // the JDK's platform class loader, by name: android.jar, which the unit
+        // tests compile against, has no ClassLoader.getPlatformClassLoader
+        val platform = ClassLoader::class.java.getMethod("getPlatformClassLoader").invoke(null) as ClassLoader
+        URLClassLoader(urls, platform).use { loader ->
             assertThrows(ClassNotFoundException::class.java) {
                 loader.loadClass("kotlin.reflect.full.KClasses")
             }

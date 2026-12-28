@@ -116,24 +116,33 @@ class ShownPlanTest {
         return source.substring(from, to)
     }
 
-    /** Both failure paths of the balance read reach the plan. */
+    /** Every failure path of the balance read reaches the plan. */
     @Test
     fun everyFailedReadReachesThePlan() {
         val viewModel = source("main/java/com/bringyour/network/ui/shared/viewmodels/SubscriptionBalanceViewModel.kt")
-        val fetch = between(viewModel, "    val fetchSubscriptionBalance: () -> Unit = {", "\n    private val isSupporterWithBalance")
+        val fetch = between(viewModel, "    val fetchSubscriptionBalance: () -> Unit = fetch@{", "\n    private fun expireBalanceRead(")
         // an error, and an answer with no balance
         assertEquals(fetch, 2, Regex("jwtManager\\.balanceFailed\\(\\)").findAll(fetch).count())
+        // and no answer by the read's deadline (BalanceReadGate)
+        assertTrue(fetch, fetch.contains("expireBalanceRead(read)"))
+        val expire = between(viewModel, "    private fun expireBalanceRead(", "\n    private val isSupporterWithBalance")
+        assertEquals(expire, 1, Regex("jwtManager\\.balanceFailed\\(\\)").findAll(expire).count())
         assertTrue(viewModel.contains("val shownPlan: StateFlow<com.bringyour.network.ShownPlan> = jwtManager.plan"))
     }
 
-    /** Every plan card shows the sdk's plan, and sells Pro only on Free. */
+    /**
+     * Every plan card shows the sdk's plan. Connect's and Settings' sell Pro only
+     * on Free; the Account screen's button is the sdk's decision, which a read
+     * that is on its way or failed never hides (BuyProOfferWiringTest).
+     */
     @Test
     fun everyPlanCardShowsTheSdksPlan() {
         // the Account plan, in every flavor
         for (flavor in listOf("google", "ethos_dapp", "solana_dapp", "ungoogle")) {
             val row = source("$flavor/java/com/bringyour/network/ui/account/AccountRootSubscription.kt")
             assertTrue(flavor, row.contains("ShownPlanName("))
-            assertTrue(flavor, row.contains("if (shownPlan.sellsPro && "))
+            assertTrue(flavor, row.contains("if (buyPro != null && "))
+            assertFalse(flavor, row.contains("sellsPro"))
             assertFalse(flavor, row.contains("stringResource(id = R.string.free)"))
             assertFalse(flavor, row.contains("if (currentPlan == Plan.Basic"))
         }

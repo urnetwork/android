@@ -18,18 +18,21 @@ import com.bringyour.network.ForegroundPollingResume
 import com.bringyour.network.ForegroundPollingSession
 import com.bringyour.network.JwtManager
 import com.bringyour.network.ui.account.GuestAccount
-import com.bringyour.network.ui.account.beta.BetaAccess
-import com.bringyour.network.ui.account.beta.SdkBetaSdk
+import com.bringyour.network.ui.shared.models.SectionLoad
 import com.bringyour.network.ui.upgrade.CRYPTO_PAY_SUPPORTED
+import com.bringyour.network.ui.upgrade.OtherPlanSnapshot
 import com.bringyour.network.ui.upgrade.PastDueRenewal
 import com.bringyour.network.ui.upgrade.PaymentFailedSnapshot
+import com.bringyour.network.ui.upgrade.PlanNotes
 import com.bringyour.network.ui.upgrade.StripePurchaseRefusal
 import com.bringyour.network.ui.upgrade.StripePurchaseReport
+import com.bringyour.network.ui.upgrade.SubscriptionStateText
 import com.bringyour.network.ui.upgrade.TrialReminderPlanSnapshot
 import com.bringyour.network.ui.upgrade.TrialReminderSnapshot
 import com.bringyour.network.ui.upgrade.TrialReminders
 import com.bringyour.network.ui.upgrade.TrialStatusSnapshot
 import com.bringyour.network.ui.upgrade.planStore
+import com.bringyour.network.ui.upgrade.solanaPurchaseEventProduct
 import com.bringyour.network.TAG
 import com.bringyour.sdk.AuthCodeCreateArgs
 import com.bringyour.sdk.DeviceLocal
@@ -37,6 +40,7 @@ import com.bringyour.sdk.ExperimentAssignment
 import com.bringyour.sdk.ExperimentAssignmentList
 import com.bringyour.sdk.OnboardingOffer
 import com.bringyour.sdk.OnboardingOfferIssueArgs
+import com.bringyour.sdk.OtherPlanNotice
 import com.bringyour.sdk.PaymentFailedNotice
 import com.bringyour.sdk.WinbackOffer
 import com.bringyour.sdk.PriceTier
@@ -48,6 +52,8 @@ import com.bringyour.sdk.SubscriptionBalanceCallback
 import com.bringyour.sdk.SubscriptionBalanceResult
 import com.bringyour.sdk.SubscriptionStateListener
 import com.bringyour.sdk.SubscriptionStateTracker
+import com.bringyour.sdk.BuyProOffer
+import com.bringyour.network.ui.upgrade.BuyProSnapshot
 import com.bringyour.sdk.TrialReminderPlan
 import com.bringyour.sdk.TrialStatus
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -59,7 +65,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
@@ -74,14 +80,13 @@ private const val PRO_DETAILS_RETRY_MILLIS = 5L * 60L * 1000L
 @HiltViewModel
 class SubscriptionBalanceViewModel @Inject constructor(
     private val deviceManager: DeviceManager,
-    jwtManager: JwtManager,
+    private val jwtManager: JwtManager,
     @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     // the trial reminder's switch and notification (TrialReminders)
     private val trialReminders: TrialReminders,
     // the low-data and Pro-ending alerts (owner D4): this view model hands
     // them the details of a Pro plan (proDetailsRead)
     private val dataPlanAlerts: com.bringyour.network.DataPlanAlerts,
-    private val betaAccess: BetaAccess,
 ): ViewModel(), DefaultLifecycleObserver {
 
     // the store the plan rows describe (planStore): the current subscription's,
@@ -128,8 +133,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
     // ----- the subscription state (owner 2026-11-30)
 
     /*
-     * The payment failed notice and the free trial's status the plan areas
-     * show, and the trial reminder: the sdk's SubscriptionStateTracker, one per
+     * The payment failed notice, the other-plan notice and the free trial's
+     * status the plan areas show, and the trial reminder: the sdk's SubscriptionStateTracker, one per
      * signed-in device. It is made for the device signed in and closed when
      * that device goes (a sign-out, or another device). Every balance the app
      * reads from the device goes to it: this view model's, and the ones
@@ -156,10 +161,99 @@ class SubscriptionBalanceViewModel @Inject constructor(
     /** The payment failed notice (PaymentPastDueNotice), null for none: the sdk's SubscriptionState.PaymentFailed. */
     val paymentFailed: StateFlow<PaymentFailedSnapshot?> = _paymentFailed.asStateFlow()
 
+    private val _otherPlan = MutableStateFlow<OtherPlanSnapshot?>(null)
+
+    /** The other-plan notice (OtherPlanNotice.kt), null for none or once closed: the sdk's SubscriptionState.OtherPlan. */
+    val otherPlan: StateFlow<OtherPlanSnapshot?> = _otherPlan.asStateFlow()
+
     private val _trialStatus = MutableStateFlow<TrialStatusSnapshot?>(null)
 
     /** The free trial's status line (TrialStatusLine), null for none: the sdk's SubscriptionState.Trial. */
     val trialStatus: StateFlow<TrialStatusSnapshot?> = _trialStatus.asStateFlow()
+
+    // counts the tracker's changes, and the tracker itself coming and going
+    private val _stateTrackerRevision = MutableStateFlow(0L)
+
+    /**
+     * The Account screen's button that sells Pro beside the plan
+     * (BuyProOffer.kt), null for none: the sdk's BuyProOffer for the plan the
+     * app shows. Before a device is signed in there is Get Pro alone, which no
+     * read can hide.
+     */
+    val buyPro: StateFlow<BuyProSnapshot?> = combine(jwtManager.plan, _stateTrackerRevision) { plan, _ ->
+        val tracker = stateTracker
+        when {
+            tracker != null -> tracker.getBuyProOffer(plan.sdkPlan)?.let { buyProSnapshot(it) }
+            plan == com.bringyour.network.ShownPlan.Pro -> null
+            else -> GET_PRO
+        }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /**
+     * The line under the button that buys a plan, for the yearly and the
+     * monthly one, null for none: it starts when the time already paid for ends
+     * (the sdk's BuyProPlanNoteFor, which never says it in a Play build).
+     */
+    val planNotes: StateFlow<PlanNotes> = _stateTrackerRevision.map {
+        PlanNotes(
+            yearly = SubscriptionStateText.buyProNote(stateTracker?.getPlanNote(true, true) ?: ""),
+            // a month is bought by card alone
+            monthly = SubscriptionStateText.buyProNote(stateTracker?.getPlanNote(false, true) ?: ""),
+        )
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, PlanNotes())
+
+    /**
+     * A sign out would lose what a guest paid for, so the app asks first
+     * (GuestPaidSignOut), also once the request below was put off.
+     */
+    fun asksBeforeSignOut(): Boolean = stateTracker?.asksBeforeSignOut() ?: false
+
+    /**
+     * Whether Pro can be bought for this network (the sdk's CanBuyPro): not for
+     * a Team, whose own plan takes its place. Null while no device is signed
+     * in, which says nothing. Main thread.
+     */
+    fun canBuyPro(): Boolean? = stateTracker?.canBuyPro()
+
+    /** A payment for Pro was stopped, since the network is a Team: MainNavHost opens the Team's plan from teamPlanSequence. */
+    fun openTeamPlan() {
+        _teamPlanSequence.update { it + 1L }
+    }
+
+    private val _teamPlanSequence = MutableStateFlow(0L)
+    val teamPlanSequence: StateFlow<Long> = _teamPlanSequence.asStateFlow()
+    private var consumedTeamPlanSequence = 0L
+
+    /** True the first time it sees [sequence], which it then marks handled. */
+    fun consumeTeamPlanSequence(sequence: Long): Boolean {
+        if (sequence == 0L || sequence <= consumedTeamPlanSequence) {
+            return false
+        }
+        consumedTeamPlanSequence = sequence
+        return true
+    }
+
+    private val _guestSignInAsked = MutableStateFlow(false)
+
+    /**
+     * A guest that has paid is asked to add a sign-in now (GuestPaidSignInAlert):
+     * the sdk's SubscriptionState.GuestSignIn, right after the payment and again
+     * at every start, until one is added or the user puts it off.
+     */
+    val guestSignInAsked: StateFlow<Boolean> = _guestSignInAsked.asStateFlow()
+
+    /** The user put off adding a sign-in: the sdk asks again at the next start. */
+    fun putOffGuestSignIn() {
+        stateTracker?.putOffGuestSignIn()
+    }
+
+    /**
+     * The email or phone of [user] whose code completes the sign-in, "" for
+     * none: added after the payment, its code never entered. The sdk's
+     * GuestSignInCodeUserAuth.
+     */
+    fun guestSignInCodeUserAuth(user: com.bringyour.sdk.NetworkUser?): String =
+        user?.let { stateTracker?.getGuestSignInCodeUserAuth(it) } ?: ""
 
     /** The Settings switch "Trial reminder", on by default. */
     val trialReminderEnabled: StateFlow<Boolean>
@@ -174,6 +268,18 @@ class SubscriptionBalanceViewModel @Inject constructor(
     /** A screen that shows the plan opened (Account, Settings): the trial's details are read again. */
     fun refreshSubscriptionState() {
         stateTracker?.refresh()
+    }
+
+    /**
+     * The user closed the other-plan notice: the sdk keeps it closed on this
+     * device, and its state comes back without it (subscriptionStateChanged).
+     * Off the main thread, since the sdk writes it to disk.
+     */
+    fun closeOtherPlanNotice() {
+        val tracker = stateTracker ?: return
+        viewModelScope.launch(Dispatchers.IO) {
+            tracker.closeOtherPlanNotice()
+        }
     }
 
     /**
@@ -203,6 +309,7 @@ class SubscriptionBalanceViewModel @Inject constructor(
                 }
             }
         })
+        _stateTrackerRevision.update { it + 1L }
         val answer = _balanceAnswer.value
         if (answer != null && balanceAnswerDevice === device) {
             tracker.updateBalance(answer.result)
@@ -218,8 +325,11 @@ class SubscriptionBalanceViewModel @Inject constructor(
         stateTracker?.close()
         stateTracker = null
         stateTrackerDevice = null
+        _stateTrackerRevision.update { it + 1L }
         _paymentFailed.value = null
+        _otherPlan.value = null
         _trialStatus.value = null
+        _guestSignInAsked.value = false
     }
 
     /** A balance read from [device]: to its tracker, when it is the one signed in. Main thread. */
@@ -233,7 +343,10 @@ class SubscriptionBalanceViewModel @Inject constructor(
     private fun subscriptionStateChanged(tracker: SubscriptionStateTracker) {
         val state = tracker.state
         _paymentFailed.value = state?.paymentFailed?.let { paymentFailedSnapshot(it) }
+        _otherPlan.value = state?.otherPlan?.let { otherPlanSnapshot(it) }
         _trialStatus.value = state?.trial?.let { trialStatusSnapshot(it) }
+        _guestSignInAsked.value = state?.guestSignIn == Sdk.GuestSignInAfterPayment
+        _stateTrackerRevision.update { it + 1L }
         applyTrialReminderPlan()
     }
 
@@ -361,17 +474,19 @@ class SubscriptionBalanceViewModel @Inject constructor(
         args.surface = surface
         args.storefrontCountry = storefrontCountry ?: ""
         api.onboardingOfferIssue(args) { result, err ->
+            val offer = result?.offer
+            val refusalMessage = result?.error?.message
             viewModelScope.launch {
                 issuingOffer = false
                 if (err != null) {
                     CantReachPrompt.shared.report(err)
                     Log.i(TAG, "offer issue error: ${err.message}")
                 } else {
-                    result?.offer?.let { _onboardingOffer.value = it }
+                    offer?.let { _onboardingOffer.value = it }
                     // an older server refuses the out_of_data surface ("Unknown
                     // surface"), an expired or held-out offer is not issued
                     // again: the screen keeps the regular trial
-                    result?.error?.let { Log.i(TAG, "offer issue refused: ${it.message}") }
+                    refusalMessage?.let { Log.i(TAG, "offer issue refused: $it") }
                 }
                 onSettled?.invoke()
             }
@@ -410,7 +525,6 @@ class SubscriptionBalanceViewModel @Inject constructor(
      * them to itself. Main thread.
      */
     private val proDetails = MutableStateFlow<List<com.bringyour.network.ProWindow>?>(null)
-    internal val computeProWindows = proDetails.asStateFlow()
     private val proWindows get() = proDetails.value
     private var proDetailsStores = ""
     private var proDetailsReadMillis = 0L
@@ -444,12 +558,14 @@ class SubscriptionBalanceViewModel @Inject constructor(
         val api = device?.api ?: return
         proDetailsReading = true
         api.subscriptionDetails(com.bringyour.sdk.SubscriptionDetailsCallback { result, err ->
+            // read on the answer's thread: each field is a call over JNI
+            val read = if (err == null && result != null) com.bringyour.network.proWindows(result) else null
             viewModelScope.launch(Dispatchers.Main) {
                 proDetailsReading = false
                 if (device !== deviceManager.device) {
                     return@launch
                 }
-                if (err != null || result == null) {
+                if (read == null) {
                     // the last details stay; ask again a little later
                     Log.i(TAG, "[data plan alerts]details unread: ${err?.message}")
                     proDetailsRetryAtMillis = System.currentTimeMillis() + PRO_DETAILS_RETRY_MILLIS
@@ -457,10 +573,9 @@ class SubscriptionBalanceViewModel @Inject constructor(
                 }
                 proDetailsReadMillis = System.currentTimeMillis()
                 proDetailsStores = storesKey
-                val windows = com.bringyour.network.proWindows(result)
-                proDetails.value = windows
+                proDetails.value = read
                 if (_hasActiveSubscription.value) {
-                    dataPlanAlerts.proDetailsRead(windows)
+                    dataPlanAlerts.proDetailsRead(read)
                 }
             }
         })
@@ -671,8 +786,14 @@ class SubscriptionBalanceViewModel @Inject constructor(
         get() = _isCheckingSolanaTransaction.value || isPollingSubscriptionBalance || isConfirmingPurchase
 
 
+    // true while a balance read is in flight (balanceReadGate)
     private val _isLoading = MutableStateFlow(false)
     val isLoading: StateFlow<Boolean> = _isLoading
+
+    // the balance read in flight and its deadline (BalanceReadGate): a read
+    // whose answer never comes back fails at its deadline, rather than keep
+    // every later read out (monitor alert 213)
+    private val balanceReadGate = BalanceReadGate()
 
     private val _availableBalanceByteCount = MutableStateFlow<Long>(0)
     val availableBalanceByteCount: StateFlow<Long> get() = _availableBalanceByteCount
@@ -691,6 +812,17 @@ class SubscriptionBalanceViewModel @Inject constructor(
 
     private val _errorFetchingSubscriptionBalance = MutableStateFlow(false)
     val errorFetchingSubscriptionBalance: StateFlow<Boolean> = _errorFetchingSubscriptionBalance
+
+    /**
+     * The balance figures' load (balanceFiguresLoad): Loading until the first
+     * balance, Failed once a read failed or ran past its deadline with none
+     * loaded, Loaded from the first balance on. Provided to every usage bar
+     * as LocalBalanceFiguresLoad.
+     */
+    val balanceFiguresLoad: StateFlow<SectionLoad> =
+        combine(_balanceAnswer, _errorFetchingSubscriptionBalance) { answer, failed ->
+            com.bringyour.network.ui.shared.models.balanceFiguresLoad(loaded = answer != null, readFailed = failed)
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, SectionLoad.Loading)
 
     /**
      * The plan the plan cards show (JwtManager.plan, the sdk's decision): Pro or
@@ -714,6 +846,14 @@ class SubscriptionBalanceViewModel @Inject constructor(
     private val _serverGuest = MutableStateFlow(false)
     // a balance (and so the server's `guest`) has loaded at least once
     private val _serverGuestLoaded = MutableStateFlow(false)
+    private val _guestCanPay = MutableStateFlow(false)
+
+    /**
+     * The server takes a guest's payment (`guest_can_pay`): the guest pays
+     * first and adds a sign-in after (guestSignInAsked). False until the server
+     * says so, as an older one never does: there the sign-in comes first.
+     */
+    val guestCanPay: StateFlow<Boolean> = _guestCanPay.asStateFlow()
 
     // re-signs the jwt for the same network (a converted guest's guest_mode clears)
     val refreshJwt: () -> Unit = {
@@ -722,8 +862,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
 
     /**
      * A legacy guest network (GuestAccount): the jwt's guest_mode claim or the
-     * server's `guest`. A guest is never sold a plan; it adds a sign-in method
-     * to this network first.
+     * server's `guest`. While the server refuses its payments (guestCanPay) it
+     * adds a sign-in method to this network before it buys.
      */
     val isGuestNetwork: StateFlow<Boolean> = combine(jwtManager.jwtFlow, _serverGuest) { jwt, serverGuest ->
         GuestAccount.isGuest(guestModeClaim = jwt?.guestMode == true, serverGuest = serverGuest)
@@ -760,6 +900,8 @@ class SubscriptionBalanceViewModel @Inject constructor(
     fun guestSignInRequired() {
         _serverGuest.value = true
         _serverGuestLoaded.value = true
+        // refused as a guest, whatever the last balance said
+        _guestCanPay.value = false
         _guestSignInRequiredSequence.update { it + 1L }
     }
 
@@ -848,176 +990,200 @@ class SubscriptionBalanceViewModel @Inject constructor(
         }
     }
 
-    val fetchSubscriptionBalance: () -> Unit = {
+    val fetchSubscriptionBalance: () -> Unit = fetch@{
 
-        if (!_isLoading.value) {
+        /**
+         * If the device or its api is not up yet, the call below dispatches
+         * nothing and no callback ever arrives. A read begun then would stay in
+         * flight until its deadline, and both poll loops and every refresh with
+         * it, so none begins: the caller polls again shortly.
+         */
+        // the device read from: its answer goes to that device's subscription state alone
+        val device = deviceManager.device
+        val api = device?.api
+        if (api == null) {
+            isRefreshingSubscriptionBalance = false
+            return@fetch
+        }
 
-            _isLoading.value = true
+        // one read in flight: its answer, or its deadline, serves a caller meanwhile
+        val read = balanceReadGate.begin()
+        if (read == 0L) {
+            return@fetch
+        }
+        _isLoading.value = true
 
-            /**
-             * If the device or its api is not up yet, the call below dispatches
-             * nothing and no callback ever arrives to clear `_isLoading`. It would stay
-             * true forever, and because every fetch is guarded on `!_isLoading.value`,
-             * both poll loops -- and every later refresh -- would become silent no-ops
-             * for the life of this view model. The balance and the Pro label would then
-             * be stale until the app was relaunched.
-             *
-             * So bail out cleanly instead of wedging: the caller polls again shortly.
-             */
-            // the device read from: its answer goes to that device's subscription state alone
-            val device = deviceManager.device
-            val api = device?.api
-            if (api == null) {
-                _isLoading.value = false
-                isRefreshingSubscriptionBalance = false
-            } else {
+        // 20 s and then a verdict: a read whose answer never comes back fails
+        // here, and the next poll or Try again starts another. Ended by the
+        // read's answer.
+        val deadline = viewModelScope.launch {
+            delay(BalanceReadGate.DEADLINE_MILLIS)
+            expireBalanceRead(read)
+        }
 
-                // Capture the sign-in at dispatch, before the response can be
-                // held by the UI and replayed across accounts.
-                val betaRead = betaAccess.beginPlanRead()
-                api.subscriptionBalanceForStorefront(storefrontCountry ?: "", SubscriptionBalanceCallback { result, err ->
+        api.subscriptionBalanceForStorefront(storefrontCountry ?: "", SubscriptionBalanceCallback { result, err ->
 
-                    viewModelScope.launch {
-                        if (err != null) {
-                            CantReachPrompt.shared.report(err)
+            deadline.cancel()
+            // a failure its deadline reported already, or a balance
+            // older than the one shown: dropped, here and below
+            if (balanceReadGate.answered(read, err == null && result != null) == BalanceReadGate.Answer.Drop) {
+                return@SubscriptionBalanceCallback
+            }
 
-                            _isLoading.value = false
-                            isRefreshingSubscriptionBalance = false
-                            _errorFetchingSubscriptionBalance.value = true
-                            // the plan stays the server's last answer, or shows the
-                            // failure with a retry: never Free (support inbox 4074)
-                            jwtManager.balanceFailed()
+            // the answer's fields, read here on the callback's thread: each
+            // is a call over JNI, some 30 with the lists (factury
+            // crash/android A12)
+            val answer = if (err == null && result != null) BalanceReading(result) else null
 
-                        } else {
+            viewModelScope.launch {
+                // a late answer leaves a newer read in flight
+                _isLoading.value = balanceReadGate.inFlight
+                if (err != null) {
+                    CantReachPrompt.shared.report(err)
 
-                            if (result == null) {
-                                _isLoading.value = false
-                                isRefreshingSubscriptionBalance = false
-                                jwtManager.balanceFailed()
-                                return@launch
-                            }
+                    isRefreshingSubscriptionBalance = false
+                    _errorFetchingSubscriptionBalance.value = true
+                    // the plan stays the server's last answer, or shows the
+                    // failure with a retry: never Free (support inbox 4074)
+                    jwtManager.balanceFailed()
 
-                            /**
-                             * The server is the source of truth for Pro, and
-                             * `currentSubscription` is non-null exactly when the network is
-                             * Pro. The jwt's `pro` claim is baked in when the token is
-                             * issued, so it goes stale on both an upgrade and a lapse. The
-                             * sdk decides when to refresh the token (below).
-                             *
-                             * The downgrade case used to be unreachable: it lived inside
-                             * `currentSubscription?.plan?.let`, which does not run precisely
-                             * when the user is no longer pro. A lapsed subscriber kept
-                             * showing "Supporter", kept Pro behavior, and kept the upgrade
-                             * CTA hidden until the app was relaunched.
-                             */
-                            val serverIsPro = result.currentSubscription != null
-                            _hasActiveSubscription.value = serverIsPro
-                            _serverGuest.value = result.guest
-                            _serverGuestLoaded.value = true
-                            if (serverIsPro) {
-                                pendingSolanaPurchase?.let { (plan, amountUsd) ->
-                                    pendingSolanaPurchase = null
-                                    // a USDC year: the sdk's product for the coin (pro_yearly_usdc)
-                                    com.bringyour.network.analytics.ClientEvents.purchaseCompleted(
-                                        Sdk.EventStoreSolana,
-                                        Sdk.cryptoPaymentEventProduct(Sdk.CryptoAssetUsdcSolana),
-                                        plan, false, amountUsd, "USD",
-                                    )
-                                }
-                            }
-                            val provideControlMode = deviceManager.provideControlMode
-                            val sync = ProStatusSync.plan(provideControlMode)
-                            if (sync.provideControlMode != provideControlMode) {
-                                deviceManager.provideControlMode = sync.provideControlMode
-                            }
-                            // The sdk decides the refresh (SubscriptionProTracker): one per
-                            // stored jwt. The refresh renews the client token and leaves the
-                            // stored jwt, and its stale claim, as it was, so asking whenever
-                            // the two disagreed refreshed on every poll (support inbox 8211).
-                            // Through JwtManager, so the Pro the screens show follows the
-                            // server's answer (support inbox 8259).
-                            if (jwtManager.balanceLoaded(serverIsPro)) {
-                                deviceManager.device?.refreshToken(0)
-                            }
+                } else {
 
-                            // the store the plan rows describe: a gift's year of Pro,
-                            // unless a store subscription still charging overlaps it
-                            // (planStore), whose manage control then stays
-                            val activeStores = result.subscriptions?.let { subscriptions ->
-                                (0 until subscriptions.len()).mapNotNull { i -> subscriptions.get(i)?.store }
-                            } ?: emptyList()
-                            _currentStore.value = planStore(result.currentSubscription?.store, activeStores)
-                            // a year of Pro that will not renew, ending soon (owner D4)
-                            updateProEnding(device, serverIsPro, activeStores)
-
-                            // the onboarding plan data: absent on an older server
-                            result.priceTier?.let { _priceTier.value = it }
-                            _onboardingOffer.value = result.onboardingOffer
-                            _winbackOffer.value = result.winbackOffer
-                            result.experiments?.let { _experiments.value = ExperimentAssignments(it) }
-                            _balanceAnswer.value = BalanceAnswer(result)
-                            balanceAnswerDevice = device
-                            if (betaRead != null && device === deviceManager.device) {
-                                betaRead(SdkBetaSdk.earlyAccessFromPlan(result, deviceManager.jwtFlow.value?.guestMode == true))
-                            }
-
-                            // every balance read goes to the subscription state of the
-                            // device it was read from (SubscriptionStateTracker.UpdateBalance)
-                            updateStateTrackerBalance(device, result)
-
-                            _availableBalanceByteCount.value = result.balanceByteCount
-                            pendingBalanceByteCount = result.openTransferByteCount
-                            _startBalanceByteCount.value = result.startBalanceByteCount
-                            // the sdk's rule, never below 0
-                            usedBalanceByteCount = Sdk.usedBalanceByteCount(result)
-
-                            // the Home Screen dashboard's balance bar reads this snapshot; the
-                            // widget writer refreshes it on its own slow cadence, the app on every fetch
-                            (appContext.applicationContext as? com.bringyour.network.MainApplication)
-                                ?.widgetSnapshotWriter
-                                ?.publishBalance(
-                                    com.bringyour.network.widgets.WidgetBalanceSnapshot(
-                                        updatedAtMillis = System.currentTimeMillis(),
-                                        startBalanceByteCount = result.startBalanceByteCount,
-                                        balanceByteCount = result.balanceByteCount,
-                                        openTransferByteCount = result.openTransferByteCount,
-                                        isPro = serverIsPro,
-                                    )
-                                )
-                            _errorFetchingSubscriptionBalance.value = false
-                            _isLoading.value = false
-                        }
-
+                    if (answer == null) {
                         isRefreshingSubscriptionBalance = false
-                        if (!_isInitialized.value) {
-                            _isInitialized.value = true
+                        // a failed read, with no error: the figures fail too
+                        _errorFetchingSubscriptionBalance.value = true
+                        jwtManager.balanceFailed()
+                        return@launch
+                    }
+
+                    /**
+                     * The server is the source of truth for Pro, and
+                     * `currentSubscription` is non-null exactly when the network is
+                     * Pro. The jwt's `pro` claim is baked in when the token is
+                     * issued, so it goes stale on both an upgrade and a lapse. The
+                     * sdk decides when to refresh the token (below).
+                     *
+                     * The downgrade case used to be unreachable: it lived inside
+                     * `currentSubscription?.plan?.let`, which does not run precisely
+                     * when the user is no longer pro. A lapsed subscriber kept
+                     * showing "Supporter", kept Pro behavior, and kept the upgrade
+                     * CTA hidden until the app was relaunched.
+                     */
+                    val serverIsPro = answer.isPro
+                    _hasActiveSubscription.value = serverIsPro
+                    _serverGuest.value = answer.guest
+                    _serverGuestLoaded.value = true
+                    _guestCanPay.value = answer.guestCanPay
+                    if (serverIsPro) {
+                        pendingSolanaPurchase?.let { (plan, amountUsd) ->
+                            pendingSolanaPurchase = null
+                            // a USDC year: the flavor's product for it (pro_yearly_usdc);
+                            // none on Play, which records no Solana purchase
+                            solanaPurchaseEventProduct()?.let { product ->
+                                com.bringyour.network.analytics.ClientEvents.purchaseCompleted(
+                                    Sdk.EventStoreSolana,
+                                    product,
+                                    plan, false, amountUsd, "USD",
+                                )
+                            }
                         }
-
+                    }
+                    val provideControlMode = deviceManager.provideControlMode
+                    val sync = ProStatusSync.plan(provideControlMode)
+                    if (sync.provideControlMode != provideControlMode) {
+                        deviceManager.provideControlMode = sync.provideControlMode
+                    }
+                    // The sdk decides the refresh (SubscriptionProTracker): one per
+                    // stored jwt. The refresh renews the client token and leaves the
+                    // stored jwt, and its stale claim, as it was, so asking whenever
+                    // the two disagreed refreshed on every poll (support inbox 8211).
+                    // Through JwtManager, so the Pro the screens show follows the
+                    // server's answer (support inbox 8259).
+                    if (jwtManager.balanceLoaded(serverIsPro)) {
+                        deviceManager.device?.refreshToken(0)
                     }
 
-                    // little data left: the sdk decides and MainApplication shows
-                    // it, after the balance above. Here on the callback's thread,
-                    // as the sdk reads and writes its local state
-                    if (err == null && result != null) {
-                        val application = appContext.applicationContext as? com.bringyour.network.MainApplication
-                        application?.showLowDataWarningForBalance(result)
-                        // and the re-engagement test's arm and "what changed" items
-                        application?.reengage?.planAnswered(result)
-                    }
+                    // the store the plan rows describe: a gift's year of Pro,
+                    // unless a store subscription still charging overlaps it
+                    // (planStore), whose manage control then stays
+                    val activeStores = answer.activeStores
+                    _currentStore.value = planStore(answer.currentStore, activeStores)
+                    // a year of Pro that will not renew, ending soon (owner D4)
+                    updateProEnding(device, serverIsPro, activeStores)
 
-                })
+                    // the onboarding plan data: absent on an older server
+                    answer.priceTier?.let { _priceTier.value = it }
+                    _onboardingOffer.value = answer.onboardingOffer
+                    _winbackOffer.value = answer.winbackOffer
+                    answer.experiments?.let { _experiments.value = it }
+                    _balanceAnswer.value = BalanceAnswer(answer.result)
+                    balanceAnswerDevice = device
+
+                    // every balance read goes to the subscription state of the
+                    // device it was read from (SubscriptionStateTracker.UpdateBalance)
+                    updateStateTrackerBalance(device, answer.result)
+
+                    _availableBalanceByteCount.value = answer.balanceByteCount
+                    pendingBalanceByteCount = answer.openTransferByteCount
+                    _startBalanceByteCount.value = answer.startBalanceByteCount
+                    usedBalanceByteCount = answer.usedBalanceByteCount
+
+                    // the Home Screen dashboard's balance bar reads this snapshot; the
+                    // widget writer refreshes it on its own slow cadence, the app on every fetch
+                    (appContext.applicationContext as? com.bringyour.network.MainApplication)
+                        ?.widgetSnapshotWriter
+                        ?.publishBalance(
+                            com.bringyour.network.widgets.WidgetBalanceSnapshot(
+                                updatedAtMillis = System.currentTimeMillis(),
+                                startBalanceByteCount = answer.startBalanceByteCount,
+                                balanceByteCount = answer.balanceByteCount,
+                                openTransferByteCount = answer.openTransferByteCount,
+                                isPro = serverIsPro,
+                            )
+                        )
+                    _errorFetchingSubscriptionBalance.value = false
+                }
+
+                isRefreshingSubscriptionBalance = false
+                if (!_isInitialized.value) {
+                    _isInitialized.value = true
+                }
 
             }
 
-        }
+            // little data left: the sdk decides and MainApplication shows
+            // it, after the balance above. Here on the callback's thread,
+            // as the sdk reads and writes its local state
+            if (err == null && result != null) {
+                val application = appContext.applicationContext as? com.bringyour.network.MainApplication
+                application?.showLowDataWarningForBalance(result)
+                // and the re-engagement test's arm and "what changed" items
+                application?.reengage?.planAnswered(result)
+            }
+
+        })
 
     }
 
-    /** A read started before a request or leave cannot confirm its outcome. */
-    val refreshAfterBetaChange: () -> Unit = {
-        viewModelScope.launch {
-            isLoading.first { !it }
-            fetchSubscriptionBalance()
+    /**
+     * Read [read]'s deadline passed: when it is still the read in flight it is
+     * given up as failed, as an error answer is, and the next read may begin.
+     * Main thread.
+     */
+    private fun expireBalanceRead(read: Long) {
+        if (!balanceReadGate.expire(read)) {
+            return
+        }
+        Log.i(TAG, "[balance] fetch failed: no answer after ${BalanceReadGate.DEADLINE_MILLIS / 1000}s")
+        _isLoading.value = false
+        isRefreshingSubscriptionBalance = false
+        _errorFetchingSubscriptionBalance.value = true
+        // the plan stays the server's last answer, or shows the failure with a
+        // retry: never Free (support inbox 4074)
+        jwtManager.balanceFailed()
+        if (!_isInitialized.value) {
+            _isInitialized.value = true
         }
     }
 
@@ -1252,6 +1418,37 @@ class SubscriptionBalanceViewModel @Inject constructor(
 }
 
 /**
+ * The fields of a balance answer the view model shows, copied on the answer's
+ * thread. The offers and the price tier stay the sdk's objects: the plan
+ * screens hand them back to it.
+ */
+private class BalanceReading(val result: SubscriptionBalanceResult) {
+    val isPro: Boolean
+    val currentStore: String?
+    val guest = result.guest
+    val guestCanPay = result.guestCanPay
+    val activeStores: List<String> = result.subscriptions?.let { subscriptions ->
+        (0 until subscriptions.len()).mapNotNull { i -> subscriptions.get(i)?.store }
+    } ?: emptyList()
+    val priceTier: PriceTier? = result.priceTier
+    val onboardingOffer = result.onboardingOffer
+    val winbackOffer = result.winbackOffer
+    val experiments: ExperimentAssignments? = result.experiments?.let { ExperimentAssignments(it) }
+    val balanceByteCount = result.balanceByteCount
+    val openTransferByteCount = result.openTransferByteCount
+    val startBalanceByteCount = result.startBalanceByteCount
+
+    // the sdk's rule, never below 0
+    val usedBalanceByteCount = Sdk.usedBalanceByteCount(result)
+
+    init {
+        val currentSubscription = result.currentSubscription
+        isPro = currentSubscription != null
+        currentStore = currentSubscription?.store
+    }
+}
+
+/**
  * One balance answer (SubscriptionBalanceViewModel.balanceAnswer). Deliberately
  * not a data class: each answer is a new value, whatever the generated equals
  * of the result says.
@@ -1286,6 +1483,30 @@ private fun paymentFailedSnapshot(notice: PaymentFailedNotice): PaymentFailedSna
     messageKey = notice.messageKey ?: "",
     retryUrl = notice.retryUrl ?: "",
     cryptoOffered = notice.cryptoOffered,
+)
+
+/** The sdk's other-plan notice as plain values. */
+private fun otherPlanSnapshot(notice: OtherPlanNotice): OtherPlanSnapshot = OtherPlanSnapshot(
+    messageKey = notice.messageKey ?: "",
+    renewalOff = notice.renewalOff,
+    cancelUrl = notice.cancelUrl ?: "",
+    cancelOnUrIo = notice.cancelOnUrIo,
+)
+
+// the button of a network without Pro, before the sdk's tracker is there
+private val GET_PRO = BuyProSnapshot(
+    kind = Sdk.BuyProKindGetPro,
+    labelKey = Sdk.BuyProLabelGetPro,
+    noteKey = "",
+    cryptoOnly = false,
+)
+
+/** The sdk's button that sells Pro as plain values. */
+private fun buyProSnapshot(offer: BuyProOffer): BuyProSnapshot = BuyProSnapshot(
+    kind = offer.kind ?: "",
+    labelKey = offer.labelKey ?: "",
+    noteKey = offer.noteKey ?: "",
+    cryptoOnly = offer.cryptoOnly,
 )
 
 /** The sdk's trial status as plain values. */

@@ -89,7 +89,9 @@ fun UpgradeScreen(
             // row with a "Start free trial" button, so Get Pro offered a
             // different (and wrong) deal than onboarding.
             Column(modifier = Modifier.padding(horizontal = 16.dp)) {
-                UpgradeScreenHeader()
+                // what Pro adds only where Play sells it; the notice in place
+                // of the plans is as built (owner 2026-12-21)
+                UpgradeScreenHeader(showsBenefits = storePaywall == Sdk.StorePaywallSell)
 
                 Spacer(modifier = Modifier.height(32.dp))
 

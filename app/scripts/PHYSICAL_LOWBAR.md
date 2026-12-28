@@ -50,7 +50,41 @@ both commands are refused. The primary memory stream and every gate are
 unchanged. The runner's `scoped-hosted-h1 memsteady-storm` collection
 ([RUN-MAIN](../../../tests/runner/RUN-MAIN.md#connect-storm-collection)) drives
 these commands, together with the existing `connect h1`, `disconnect`,
-`free-memory`, `probe` and underlay control.
+`free-memory`, `probe` and underlay control. The storm launch also admits
+`link-https`: before the storm's first connect, the app fetches its platform
+API's `<apiUrl>/status` and dns.google's JSON resolver over TCP and TLS, over
+IPv4 and IPv6, and its complete status carries `linkHttps`, per target and
+family the address, the resolve, connect, TLS and first-byte times, the status
+code, whether the certificate verified, and the failing step (record only; the
+command always completes).
+
+A connect whose route was ready but whose second-UID egress probe failed, and
+a failed `probe` command, are the app's typed command failure
+(`PhysicalEgressProbeFailure`, stage `egress-probe`, failure
+`egress-probe-failed`, the connect's readiness observation in
+`publicReadiness`), like a readiness timeout: the app publishes its error with
+`cleanupOnly`, admits only `finish`, and the session closes through the exact
+finish, rather than its assertion ending the instrumentation.
+
+The profiled storm (`--storm-peak-profile 1`, optional
+`--storm-peak-threshold-bytes`, 16 to 128 MiB, 40 MiB by default; collector
+options, as `-e stormPeakProfile 1 -e stormPeakThresholdBytes <bytes>`) requires
+the storm launch, a debug build and the diagnostic Go heap profile rate 65536
+the build linked. Its storm sampler captures, on its own thread, at the first
+sample at or above the threshold and at each later new maximum (10 s apart at
+least, five at most, none while one is in flight), after the runner's
+`storm-peak-capture baseline` arms it: the runtime/metrics memory classes, the
+allocator's MemStats fields, `DeviceLocal.memoryUsed()`'s ledger and the sdk's
+brake report first, then `Sdk.writeGoroutineProfile` (debug=1) and
+`Sdk.writeHeapProfile` (forced collection), into `physical-peak-<label>.json`,
+`.heap.pprof` and `.goroutines.txt`, indexed in `physical-peak-index.ndjson`.
+`storm-sampler stop` and `finish` let a capture in flight finish. Every status
+of an iOS policy session carries `memoryBrake`, the sdk's own brake report
+(`DeviceLocal.memoryBrakeJson()`: state, counters and its last 64 transitions
+with their times), and every storm row `brakeState`. The runner's
+`scoped-hosted-h1 memsteady-storm-peak-profile`
+([RUN-MAIN](../../../tests/runner/RUN-MAIN.md#connect-storm-peak-profile)) drives
+it, and `physical_storm_peak_report.mjs` renders the pulled captures.
 
 `ios-memory-audit-v4` ("ios-policy") is a separate debug-only surrogate
 profile for the iOS candidate (owner 2026-12-15): 28-MiB DeviceLocal admission,
@@ -87,9 +121,11 @@ stack start below, all launched wrapped and counterbalanced on both phones and
 underlays, from one build; see
 [RUN-MAIN](../../../tests/runner/RUN-MAIN.md#connect-storm-policy-arms)).
 
-The storm's third arm is v4 with the Go runtime's `adaptivestackstart=0`:
+The storm's third arm was v4 with the Go runtime's `adaptivestackstart=0`:
 new goroutines start at the minimum stack instead of the average a GC measured
-(owner 2026-12-15). The runtime reads it only at its own start, from the
+(owner 2026-12-15). The wrap arm described here is retired (a phone that is not
+rooted refuses `setprop wrap.*`), and every profile now links the setting
+(v5, below). The runtime reads it only at its own start, from the
 environment the process started with. A zygote-forked app process has none of
 its own, and a GODEBUG set before `libgojni` loads is invisible to a Go
 c-shared runtime. The runner therefore starts the debug APK through Android's
@@ -104,22 +140,24 @@ against the wrap it set. Android's minimum goroutine stack is 2 KiB and iOS
 arm64's is 4 KiB, so the surrogate overstates the iOS gain of the minimum
 start.
 
-`ios-memory-audit-v5` ("ios-policy-minstack") is the fallback when the wrap
-property cannot be used: v4 with the setting linked in. Its native sdk links it
-as a runtime default: `build.gradle` passes `MOBILE_RUNTIME_GODEBUG_EXTRA=adaptivestackstart=0`
-to the sdk build only for v5, and the sdk Makefile accepts no other value. Every
-other profile, and every release library, links none. A v5 build is a native
-build of its own, and its library differs from v4's. Build it with
-`-PurnetworkMemoryProfile=ios-memory-audit-v5`. Its statuses report v4's fields
-and `adaptiveStackStart:false`. Every other profile omits that field, and
-`physical_memory_profile.mjs` refuses a v5 capture without it and any other
-capture with it. Every storm row of every profile carries
-`goStackStartingBytes`, the runtime's starting stack size
-(`MemoryStats.stackStartingByteCount`): a v5 session stays at the 2048-byte
-minimum throughout, and the others rise at GCs. In the wrapped storm this
-holds for the `adaptivestackstart=0` arm. The native writer accepts v5, its
-Kotlin teardown threshold is 32 MiB, and its evidence qualifies no other
-profile. The runner's three-arm selector uses the wrapped v4 arm, not v5.
+`ios-memory-audit-v5` ("ios-policy-minstack") was the fallback when the wrap
+property cannot be used: v4 with the setting linked in as a runtime default.
+Since sdk 18434d1d (owner 2026-12-17) the sdk Makefile links
+`adaptivestackstart=0` into every mobile library (Android, the iOS app and the
+iOS extension), so every profile, release builds included, starts each
+goroutine at the minimum stack, and `build.gradle` passes no
+`MOBILE_RUNTIME_GODEBUG_EXTRA` for any profile. v5 therefore runs exactly as
+v4: the same numbers, iOS memory policy and native runtime; only its name
+differs. Build it with `-PurnetworkMemoryProfile=ios-memory-audit-v5`. Every
+status of every profile reports `adaptiveStackStart:false`
+(`MainApplication.MINIMUM_STACK_START`), and `physical_memory_profile.mjs`
+refuses a capture of any profile without it. Every storm row of every profile
+carries `goStackStartingBytes`, the runtime's starting stack size
+(`MemoryStats.stackStartingByteCount`), which stays at the 2048-byte minimum
+throughout every session; only a process wrapped with
+`GODEBUG=adaptivestackstart=1` would rise at GCs. The native writer accepts
+v5, its Kotlin teardown threshold is 32 MiB, and its evidence qualifies no
+other profile.
 
 A public, peer or provider connect fails fast when Android's VPN consent is
 missing. After its consent step (`clickVerifiedVpnConsentIfPresent`), the

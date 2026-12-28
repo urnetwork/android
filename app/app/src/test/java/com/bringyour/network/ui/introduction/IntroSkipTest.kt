@@ -35,5 +35,7 @@ class IntroSkipTest {
         assertEquals(ClientEvents.STEP_OFFER, IntroStepTimer.stepFor(route(IntroRoute.IntroductionOffer)))
         assertEquals(5, IntroStepTimer.indexOf(ClientEvents.STEP_OFFER))
         assertNull(IntroStepTimer.stepFor("com.bringyour.network.ui.Route.Connect"))
+        // the compute balance over the usage step is none of them: that step goes on behind it
+        assertNull(IntroStepTimer.stepFor(route(IntroRoute.IntroductionComputeBalance)))
     }
 }

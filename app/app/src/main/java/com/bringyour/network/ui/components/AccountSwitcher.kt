@@ -63,6 +63,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import com.bringyour.network.ui.account.GuestPaidSignOutAlert
+import com.bringyour.network.ui.account.rememberGuestPaidSignOutGate
 import com.bringyour.network.ui.settings.AppearanceToggle
 import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.ProGold
@@ -96,17 +98,7 @@ fun AccountSwitcher(
 
     var isOverlayVisible by rememberSaveable { mutableStateOf(false) }
     val focusRequester = remember { FocusRequester()}
-    // the sign out waiting on the payout key's warning (the mocks' 3f)
-    var keySignOutPending by remember { mutableStateOf<PayoutKeyOwner?>(null) }
-
-    val signOut: () -> Unit = {
-        application?.logout()
-
-        val intent = Intent(context, LoginActivity::class.java)
-        context.startActivity(intent)
-
-        (context as? Activity)?.finish()
-    }
+    val signOut = rememberSignOut()
 
     Box(
         modifier = Modifier.size(if (isPro) 40.dp else 32.dp),
@@ -181,19 +173,51 @@ fun AccountSwitcher(
                     focusRequester = focusRequester,
                     onSignOut = {
                         isOverlayVisible = false
-                        // warned first while the network's payout key isn't saved
-                        val owner = application?.let { PayoutKeyOwner.active(it.deviceManager) }
-                        if (owner != null && BittensorKeySignOut.needsBackup(context, owner.networkId)) {
-                            keySignOutPending = owner
-                        } else {
-                            signOut()
-                        }
+                        signOut()
                     }
                 )
             }
         }
     }
 
+}
+
+/**
+ * Signs the person out and shows the sign-in screen, warned first while the
+ * network's payout key isn't saved (the mocks' 3f). Where this phone is in
+ * the person's network, it asks what a sign-out takes, and leaves the network
+ * first (ui/account/signout, whose SignOutQuestionHost shows the question).
+ */
+@Composable
+internal fun rememberSignOut(): () -> Unit {
+    val application = LocalContext.current.applicationContext as? MainApplication
+    return rememberAppSignOut(first = application?.let { { it.beginSignOut() } })
+}
+
+/**
+ * Signs the person out of the app alone: what this phone has of their network
+ * stays, and the next sign-in finds it. [first] takes the place of that. A
+ * guest that would lose what they paid for is asked before either.
+ */
+@Composable
+internal fun rememberAppSignOut(first: (() -> Unit)? = null): () -> Unit {
+    val context = LocalContext.current
+    val application = context.applicationContext as? MainApplication
+    // the sign out waiting on the payout key's warning
+    var keySignOutPending by remember { mutableStateOf<PayoutKeyOwner?>(null) }
+    // ...and, before it, on a guest that would lose what they paid for
+    val guestPaidGate = rememberGuestPaidSignOutGate()
+
+    val signOut: () -> Unit = first ?: {
+        application?.logout()
+
+        val intent = Intent(context, LoginActivity::class.java)
+        context.startActivity(intent)
+
+        (context as? Activity)?.finish()
+    }
+
+    GuestPaidSignOutAlert(guestPaidGate)
     keySignOutPending?.let { owner ->
         BittensorKeySignOutDialog(
             onBackUpFirst = {
@@ -206,6 +230,16 @@ fun AccountSwitcher(
             },
             onDismiss = { keySignOutPending = null },
         )
+    }
+    return {
+        guestPaidGate.signOut {
+            val owner = application?.let { PayoutKeyOwner.active(it.deviceManager) }
+            if (owner != null && BittensorKeySignOut.needsBackup(context, owner.networkId)) {
+                keySignOutPending = owner
+            } else {
+                signOut()
+            }
+        }
     }
 }
 
@@ -316,14 +350,7 @@ fun AuthenticatedPopup(
     networkName: String?,
     focusRequester: FocusRequester,
     // the sign out, through the payout key's warning
-    onSignOut: () -> Unit = {
-        application?.logout()
-
-        val intent = Intent(context, LoginActivity::class.java)
-        context?.startActivity(intent)
-
-        (context as? Activity)?.finish()
-    },
+    onSignOut: () -> Unit,
 ) {
 
     AccountSwitcherPopup(onDismiss = { onDismiss() }) {

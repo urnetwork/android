@@ -1,277 +1,212 @@
 package com.bringyour.network.ui.support
 
 import android.content.Context
+import android.os.Bundle
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.core.os.bundleOf
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.bringyour.network.sidecar.SidecarAnswer
-import com.bringyour.network.sidecar.SidecarAnswers
+import com.bringyour.network.BuildConfig
+import com.bringyour.network.DeviceManager
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
-import com.bringyour.network.sidecar.SidecarSubs
-import com.bringyour.network.sidecar.executeOrDrop
-import com.bringyour.network.sidecar.sidecarAnswerOf
-import com.bringyour.sdk.Sidecar
-import com.bringyour.sdk.SidecarDisclosuresListener
-import com.bringyour.sdk.SidecarSupportListener
+import com.bringyour.network.ui.kit.apiPage
+import com.bringyour.network.ui.kit.sidecarPage
+import com.bringyour.sdk.SidecarSupportViewController
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
-import java.time.ZoneId
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
+import java.io.File
 import javax.inject.Inject
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
- * The Support tab (S1 to S3): binds [SupportScreenModel] to the sidecar host,
- * the open Sidecar, the screen's visibility and the photo picker's images.
- *
- * The sdk's support calls block (they read and write the sealed store, and a
- * delete or an erasure waits for the service), so each runs on a worker thread and its
- * answer is posted to the main thread. What the person writes and attaches
- * lives here, in memory, and is never saved or logged.
+ * The Support tab over the sdk's controllers, the conversation's and, while
+ * no Sidecar can start, the form's (SidecarHost.help), with what only the app
+ * has: the field the person types in, and the pictures they pick. The message
+ * being written outlives its controller here and in the saved state, and the
+ * next one of either takes it back, for the same person alone.
  */
 @HiltViewModel
-class SupportViewModel @Inject constructor(
-    @ApplicationContext private val context: Context,
+internal class SupportViewModel @Inject constructor(
+    @ApplicationContext context: Context,
     host: SidecarHost,
-    access: SidecarSdkAccess,
+    private val access: SidecarSdkAccess,
+    devices: DeviceManager,
     private val presence: SupportPresence,
+    saved: SavedStateHandle,
 ) : ViewModel() {
+    val hostState = host.state
+    val help = host.help
+    val settings = SupportImageSettings.default()
 
-    internal val settings = SupportScreenSettings.default()
+    private val images = SupportImageFiles(context.contentResolver, File(context.noBackupFilesDir, IMAGE_DIRECTORY_NAME), settings)
 
-    private val worker: ExecutorService = Executors.newCachedThreadPool { Thread(it, "support") }
+    // the message being written when the last controller closed, or the process did, until the next one has it
+    private var kept by mutableStateOf(saved.get<Bundle>(KEPT_KEY)?.getString(KEPT_KEY).orEmpty())
 
-    private val model = SupportScreenModel<Sidecar>(
-        openController = { sidecar, listener ->
-            SdkSupportController(
-                sidecar = sidecar,
-                worker = worker,
-                languageTag = { context.resources.configuration.locales[0].toLanguageTag() },
-                listener = listener,
-            )
-        },
-        images = SupportImageFiles(context.contentResolver, worker, settings),
-        post = { block -> viewModelScope.launch { block() } },
-        after = { millis, block ->
-            viewModelScope.launch {
-                delay(millis)
-                block()
-            }
-        },
-        zone = { ZoneId.systemDefault() },
-        settings = settings,
-        onRead = presence::read,
+    val support = sidecarPage(host, access, { sidecar, api ->
+        sidecar.openSupportViewController(api).also { opened ->
+            opened.setFileRoot(images.directory.absolutePath)
+            // the sdk reads the app's logs itself, and there is nothing to add
+            opened.setDeviceLogsHost { "" }
+            // before it shows anything, since [sweep] deletes the pictures that no message names
+            if (kept.isNotEmpty()) opened.restore(kept)
+            kept = ""
+        }
+    }, { supportController(it, ::keep) })
+
+    private val wantsForm = host.help.map { it.reasonId.isNotEmpty() }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, host.help.value.reasonId.isNotEmpty())
+
+    // there only while the sdk's host says that no Sidecar can take a message
+    val form = apiPage(
+        devices,
+        open = { api -> api.openSidecarSupportFormViewController(BuildConfig.VERSION_NAME) },
+        adapt = { supportFormController(it, ::keep) },
+        wanted = wantsForm,
     )
 
-    internal val ui: SupportUi get() = model.ui
-    val draft: String get() = model.draft
-    val composerFocus: Int get() = model.composerFocus
-
-    internal val actions: SupportActions = object : SupportActions {
-        override fun retry() = model.retry()
-        override fun editDraft(text: String) = model.editDraft(text)
-        override fun send() = model.send()
-        override fun openFirstNotice() = model.openFirstNotice()
-        override fun readNotice() = model.readNotice()
-        override fun acknowledge() = model.acknowledge()
-        override fun dismissSheet() = model.dismissSheet()
-        override fun openAttach() = model.openAttach()
-        override fun chooseImages(uris: List<String>) = model.chooseImages(uris)
-        override fun setImagesChecked(checked: Boolean) = model.setImagesChecked(checked)
-        override fun removeSelectedImage(index: Int) = model.removeSelectedImage(index)
-        override fun setBundleChecked(checked: Boolean) = model.setBundleChecked(checked)
-        override fun previewBundle() = model.previewBundle()
-        override fun closePreview() = model.closePreview()
-        override fun addSelection() = model.addSelection()
-        override fun removeImages() = model.removeImages()
-        override fun removeBundle() = model.removeBundle()
-        override fun replyTo(entry: String) = model.replyTo(entry)
-        override fun clearReply() = model.clearReply()
-        override fun requestDelete(entry: String) = model.requestDelete(entry)
-        override fun confirmDelete() = model.confirmDelete()
-        override fun requestRecordErase(entry: String) = model.requestRecordErase(entry)
-        override fun confirmRecordErase() = model.confirmRecordErase()
-        override fun dismissRecord(entry: String) = model.dismissRecord(entry)
-        override fun sendAnyway() = model.sendAnyway()
-        override fun dismissConfirm() = model.dismissConfirm()
-        override fun openAgents() = model.openAgents()
-        override fun setAgents(moved: SupportAgentSwitch, on: Boolean) = model.setAgents(moved, on)
-        override fun setAutomatic(on: Boolean) = model.setAutomatic(on)
+    // a controller that never had the message says nothing of it
+    private fun keep(message: String) {
+        if (message.isNotEmpty()) kept = message
+        // the next person sees nothing of it
+        field = TextFieldValue()
+        fieldOwner = null
     }
+
+    // the open conversation whose message the form has: it gives it up once
+    private var emptied: SidecarSupportViewController? = null
+
+    /** Gives the message to the controller the tab writes with now, which takes it for its own person alone. */
+    private suspend fun handOver() {
+        val toForm = wantsForm.value
+        val chat = support.controller
+        val written = form.controller
+        if (!toForm) {
+            emptied = null
+        } else if (chat != null && chat !== emptied) {
+            emptied = chat
+            withContext(Dispatchers.Default) { chat.handOver() }.takeIf(String::isNotEmpty)?.let { kept = it }
+        }
+        val message = kept.ifEmpty { return }
+        withContext(Dispatchers.Default) {
+            if (toForm) written?.restore(message) else chat?.restore(message)
+        }
+        // one that closed meanwhile may not have taken it
+        val taken = if (toForm) written != null && written === form.controller else chat != null && chat === support.controller
+        if (taken && kept == message) kept = ""
+    }
+
+    /** What is in the field. */
+    var field by mutableStateOf(TextFieldValue())
+        private set
+    private var fieldOwner: Any? = null
+    private var fieldVersion = 0L
+
+    /** Puts the snapshot's draft in the field where it is a new one: it was sent, or restored. */
+    fun take(ui: SupportUi) = take(support.controller, ui.draft, ui.draftVersion)
+
+    fun take(ui: SupportFormUi) = take(form.controller, ui.draft, ui.draftVersion)
+
+    private fun take(owner: Any?, draft: String, version: Long) {
+        if (owner == null || owner === fieldOwner && version <= fieldVersion) return
+        fieldOwner = owner
+        fieldVersion = version
+        field = TextFieldValue(draft, TextRange(draft.length))
+    }
+
+    fun type(value: TextFieldValue) = type(value) { support.controller?.setDraft(it) }
+
+    fun typeForm(value: TextFieldValue) = type(value) { form.controller?.setDraft(it) }
+
+    /** Puts what another page wants to say in the field, after what the person wrote there. They read it and send it. */
+    fun ask(text: String, form: Boolean) {
+        val written = field.text.trimEnd()
+        if (text in written) return
+        val all = if (written.isEmpty()) text else "$written\n\n$text"
+        val value = TextFieldValue(all, TextRange(all.length))
+        if (form) typeForm(value) else type(value)
+    }
+
+    private inline fun type(value: TextFieldValue, tell: (String) -> Unit) {
+        val changed = value.text != field.text
+        field = value
+        if (changed) tell(value.text)
+    }
+
+    fun sendForm() {
+        form.controller?.send()
+    }
+
+    /** Pictures are being copied in. */
+    var picking by mutableStateOf(false)
+        private set
+
+    /** One of the pictures picked last couldn't be read. */
+    var pickFailed by mutableStateOf(false)
+        private set
+
+    /** The pictures the person picked, each made again without its name, its place and its maker's marks. */
+    fun pick(uris: List<String>) {
+        val controller = support.controller ?: return
+        if (uris.isEmpty() || picking) return
+        picking = true
+        pickFailed = false
+        viewModelScope.launch {
+            val files = withContext(Dispatchers.IO) { uris.map(images::copy) }
+            picking = false
+            pickFailed = null in files
+            files.filterNotNull().forEach { controller.addFile(it.name, it.absolutePath) }
+        }
+    }
+
+    /** Deletes the copies that no message names. */
+    fun sweep(ui: SupportUi) {
+        if (ui.sending || ui.selectionBusy || picking) return
+        val named = (ui.attached.files + ui.selection.files).map { it.path }.toSet()
+        viewModelScope.launch(Dispatchers.IO) { images.sweep(named) }
+    }
+
+    /** The person's grant of automatic failure reports. */
+    val automatic = sidecarPage(host, access, { sidecar, api -> sidecar.openSupportAutomaticViewController(api) }, ::supportAutomaticController)
+
+    fun setAutomatic(on: Boolean) {
+        automatic.controller?.set(on)
+    }
+
+    fun setShowing(showing: Boolean) = presence.setShowing(showing)
 
     init {
-        viewModelScope.launch { host.state.collect { model.setHost(it) } }
-        viewModelScope.launch { access.sidecar.collect { model.setSidecar(it) } }
-    }
-
-    /** Whether the conversation is on screen, with the app started. */
-    fun setVisible(visible: Boolean) {
-        presence.setShowing(visible)
-        model.setVisible(visible)
-    }
-
-    override fun onCleared() {
-        presence.setShowing(false)
-        model.close()
-        // a message on its way still goes: what is under way ends
-        worker.shutdown()
-        super.onCleared()
-    }
-}
-
-/** What the Support screens let the person do. */
-internal interface SupportActions {
-    fun retry()
-    fun editDraft(text: String)
-    fun send()
-    fun openFirstNotice()
-    fun readNotice()
-    fun acknowledge()
-    fun dismissSheet()
-    fun openAttach()
-    fun chooseImages(uris: List<String>)
-    fun setImagesChecked(checked: Boolean)
-    fun removeSelectedImage(index: Int)
-    fun setBundleChecked(checked: Boolean)
-    fun previewBundle()
-    fun closePreview()
-    fun addSelection()
-    fun removeImages()
-    fun removeBundle()
-    fun replyTo(entry: String)
-    fun clearReply()
-    fun requestDelete(entry: String)
-    fun confirmDelete()
-    fun requestRecordErase(entry: String)
-    fun confirmRecordErase()
-    fun dismissRecord(entry: String)
-    fun sendAnyway()
-    fun dismissConfirm()
-    fun openAgents()
-    fun setAgents(moved: SupportAgentSwitch, on: Boolean)
-    fun setAutomatic(on: Boolean)
-}
-
-/**
- * [SupportController] over the sdk's Support() and disclosures, its calls on
- * [worker]. An exception of the sdk's is the call's refusal, with its message
- * as the sdk wrote it; a listener never throws back across the binding, which
- * would end the process. Nothing of a message, a reply or an error is logged.
- */
-private class SdkSupportController(
-    private val sidecar: Sidecar,
-    private val worker: ExecutorService,
-    private val languageTag: () -> String,
-    listener: SupportControllerListener,
-) : SupportController {
-    private val subs = SidecarSubs()
-
-    override val owner: String = runCatching { sidecar.sidecarId?.idStr }.getOrNull().orEmpty()
-
-    init {
-        worker.executeOrDrop {
-            subs.add {
-                sidecar.support().addListener(
-                    SidecarSupportListener { runCatching { listener.onUpdate() } },
-                )
-            }
-            subs.add {
-                sidecar.addDisclosuresListener(
-                    SidecarDisclosuresListener { runCatching { listener.onDisclosuresChanged() } },
-                )
+        saved.setSavedStateProvider(KEPT_KEY) {
+            bundleOf(KEPT_KEY to (if (wantsForm.value) form.controller?.save() else support.controller?.save()).orEmpty().ifEmpty { kept })
+        }
+        viewModelScope.launch {
+            combine(host.help, snapshotFlow { form.controller }) { help, controller -> help to controller }.collect { (help, controller) ->
+                if (help.reasonId.isNotEmpty()) controller?.setReason(help.reasonId)
+                controller?.setOffline(help.offline)
             }
         }
-    }
-
-    // the sdk answers on a thread of its own
-    override fun wake(answer: (SidecarAnswer) -> Unit) {
-        val asked = runCatching {
-            sidecar.support().wake { result, error ->
-                runCatching { answer(sidecarAnswerOf(result, error)) }
-            }
-        }
-        asked.onFailure { answer(SidecarAnswers.ofError(it.message)) }
-    }
-
-    override fun conversation(answer: (SupportRead<List<SupportItem>>) -> Unit) =
-        read(answer) { SupportJson.conversation(sidecar.support().conversation("")) }
-
-    override fun disclosure(answer: (SupportRead<SupportDisclosure>) -> Unit) =
-        read(answer) {
-            sidecar.setDisclosureLocale(languageTag())
-            SupportJson.disclosure(sidecar.disclosures())
-        }
-
-    override fun openDisclosure(answer: (SidecarAnswer) -> Unit) =
-        act(answer) { sidecar.openDisclosure(SUPPORT_DISCLOSURE_ID) }
-
-    override fun ackDisclosure(answer: (SidecarAnswer) -> Unit) =
-        act(answer) { sidecar.ackDisclosure(SUPPORT_DISCLOSURE_ID) }
-
-    override fun send(message: SupportOutgoing, answer: (SupportSendAnswer) -> Unit) {
-        worker.executeOrDrop {
-            answer(
-                try {
-                    SupportJson.send(sidecar.support().send(SupportJson.sendRequest(message)))
-                } catch (e: Throwable) {
-                    SupportSendAnswer.Failed(e.message.orEmpty())
-                },
-            )
+        viewModelScope.launch {
+            combine(wantsForm, snapshotFlow { Triple(support.controller, form.controller, kept) }) { _, _ -> }.collect { handOver() }
         }
     }
 
-    override fun delete(entry: String, answer: (SidecarAnswer) -> Unit) =
-        act(answer) { sidecar.support().delete(entry) }
+    override fun onCleared() = presence.setShowing(false)
 
-    override fun eraseRecord(entry: String, answer: (SupportRead<SupportErasure>) -> Unit) =
-        read(answer) { SupportJson.erasure(sidecar.support().eraseRecord(entry)) }
-
-    override fun eraseRecordProgress(erasureId: String, answer: (SupportRead<SupportErasure>) -> Unit) =
-        read(answer) { SupportJson.erasure(sidecar.support().eraseRecordProgress(erasureId)) }
-
-    override fun logs(answer: (SupportRead<SupportBundle>) -> Unit) =
-        read(answer) { SupportJson.bundle(sidecar.support().logs("")) }
-
-    override fun agents(answer: (SupportRead<SupportAgentSettings>) -> Unit) =
-        read(answer) { SupportJson.agents(sidecar.support().settings()) }
-
-    override fun setAgents(moved: SupportAgentSwitch, on: Boolean, answer: (SidecarAnswer) -> Unit) =
-        act(answer) { sidecar.support().setSettings(SupportJson.agentsRequest(moved, on)) }
-
-    override fun automatic(answer: (SupportRead<SupportAutomatic>) -> Unit) =
-        read(answer) { SupportJson.automatic(sidecar.support().automaticReports()) }
-
-    override fun setAutomatic(on: Boolean, answer: (SidecarAnswer) -> Unit) =
-        act(answer) { sidecar.support().setAutomaticReports(SupportJson.automaticRequest(on)) }
-
-    override fun close() {
-        worker.executeOrDrop { subs.close() }
-    }
-
-    private fun <T> read(answer: (SupportRead<T>) -> Unit, call: () -> SupportRead<T>) {
-        worker.executeOrDrop {
-            answer(
-                try {
-                    call()
-                } catch (e: Throwable) {
-                    SupportRead.Failed(e.message.orEmpty())
-                },
-            )
-        }
-    }
-
-    private fun act(answer: (SidecarAnswer) -> Unit, call: () -> Unit) {
-        worker.executeOrDrop {
-            answer(
-                try {
-                    call()
-                    SidecarAnswer.Done("")
-                } catch (e: Throwable) {
-                    SidecarAnswers.ofError(e.message)
-                },
-            )
-        }
+    private companion object {
+        const val KEPT_KEY = "support_message"
+        const val IMAGE_DIRECTORY_NAME = "support-files"
     }
 }

@@ -7,17 +7,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.TAG
+import com.bringyour.network.openLiveReadings
 import com.bringyour.sdk.DataLeaderboardViewController
 import com.bringyour.sdk.DeviceLocal
-import com.bringyour.sdk.GetNetworkRankingResult
-import com.bringyour.sdk.LeaderboardEarner
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SetNetworkRankingPublicArgs
 import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,6 +26,30 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import javax.inject.Inject
+
+/** A ranked network as the list draws it, plain values: the sdk row's fields are each a call over JNI. */
+data class LeaderboardEarnerUi(
+    // blank for a network that opted out of the public leaderboard
+    val networkId: String,
+    val networkName: String,
+    val netMiBCount: Float,
+    val isPublic: Boolean,
+    val containsProfanity: Boolean,
+)
+
+/** One reading of the list's controller, made off the main thread (factury crash/android A12). */
+private class LeaderboardListReading(
+    val load: String,
+    val isRefreshing: Boolean,
+    val earners: List<LeaderboardEarnerUi>,
+)
+
+/** The network's own ranking, read on the answer's thread. */
+private class NetworkRankingReading(
+    val isPublic: Boolean,
+    val rank: Int,
+    val netMiBCount: Float,
+)
 
 /**
  * The leaderboard's Data tab: the networks that provided the most data, and
@@ -45,8 +70,8 @@ class LeaderboardViewModel @Inject constructor(
     /**
      * Ordered list of top leaderboard earners
      */
-    private val _leaderboardEntries = MutableStateFlow<List<LeaderboardEarner>>(emptyList())
-    val leaderboardEntries: StateFlow<List<LeaderboardEarner>> = _leaderboardEntries.asStateFlow()
+    private val _leaderboardEntries = MutableStateFlow<List<LeaderboardEarnerUi>>(emptyList())
+    val leaderboardEntries: StateFlow<List<LeaderboardEarnerUi>> = _leaderboardEntries.asStateFlow()
 
     /** The list's load, the controller's: Sdk.DataLeaderboardLoad*. */
     var listLoad by mutableStateOf<String>(Sdk.DataLeaderboardLoadLoading)
@@ -109,6 +134,7 @@ class LeaderboardViewModel @Inject constructor(
     private var listVc: DataLeaderboardViewController? = null
     private var listVcDevice: DeviceLocal? = null
     private var listSub: Sub? = null
+    private var listReadings: ConflatedSnapshot<LeaderboardListReading>? = null
     private var removeDeviceChangeListener: (() -> Unit)? = null
 
     /** Pull to refresh: the list (the controller reads it) and the ranking. */
@@ -134,16 +160,15 @@ class LeaderboardViewModel @Inject constructor(
 
                 val rankingResult = getRanking()
 
-                rankingResult.onSuccess { result ->
-                    // `NetworkRanking` is a pointer in the sdk, so it is null
-                    // whenever the server does not populate it -- a network
-                    // with no ranking yet, or an api that does not serve it.
-                    // The header already renders "-" for rank 0, so leaving the
-                    // defaults in place is the right no-data state.
-                    result.networkRanking?.let { networkRanking ->
-                        isNetworkRankingPublic = networkRanking.leaderboardPublic
-                        networkRank = networkRanking.leaderboardRank.toInt()
-                        netProvidedFormatted = formatDataProvided(networkRanking.netMiBCount)
+                rankingResult.onSuccess { ranking ->
+                    // null whenever the server does not populate it -- a
+                    // network with no ranking yet, or an api that does not
+                    // serve it. The header already renders "-" for rank 0, so
+                    // leaving the defaults in place is the right no-data state.
+                    if (ranking != null) {
+                        isNetworkRankingPublic = ranking.isPublic
+                        networkRank = ranking.rank
+                        netProvidedFormatted = formatDataProvided(ranking.netMiBCount)
                     }
                 }
 
@@ -163,7 +188,7 @@ class LeaderboardViewModel @Inject constructor(
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)
-    private suspend fun getRanking(): Result<GetNetworkRankingResult> {
+    private suspend fun getRanking(): Result<NetworkRankingReading?> {
         return try {
             suspendCancellableCoroutine { continuation ->
                 deviceManager.device?.api?.getNetworkLeaderboardRanking { result, error ->
@@ -180,7 +205,10 @@ class LeaderboardViewModel @Inject constructor(
                         return@getNetworkLeaderboardRanking
                     }
 
-                    continuation.resumeWith(Result.success(Result.success(result)))
+                    val ranking = result.networkRanking?.let {
+                        NetworkRankingReading(it.leaderboardPublic, it.leaderboardRank.toInt(), it.netMiBCount)
+                    }
+                    continuation.resumeWith(Result.success(Result.success(ranking)))
                 } ?: continuation.resumeWith(Result.failure(IllegalStateException("Device or API is null")))
             }
         } catch (e: Exception) {
@@ -288,8 +316,9 @@ class LeaderboardViewModel @Inject constructor(
         val localState = networkSpace?.asyncLocalState
 
         localState?.parseByJwt { jwt, success ->
+            val id = if (success) jwt?.networkId?.toString() ?: "" else ""
             viewModelScope.launch {
-                networkId = if (success) jwt?.networkId?.toString() ?: "" else ""
+                networkId = id
             }
         }
     }
@@ -301,26 +330,26 @@ class LeaderboardViewModel @Inject constructor(
         }
         detachList()
         if (device == null) {
-            readList(null)
+            showList(LeaderboardListReading(Sdk.DataLeaderboardLoadLoading, isRefreshing = false, earners = emptyList()))
             return
         }
         val vc = device.openDataLeaderboardViewController()
         listVc = vc
         listVcDevice = device
-        listSub = vc.addDataLeaderboardListener {
-            // the sdk calls from its own thread; the state is read on main
-            viewModelScope.launch {
-                if (listVc === vc) {
-                    readList(vc)
-                }
-            }
-        }
-        readList(vc)
-        // reads the list unless it is loaded
-        vc.start()
+        listReadings = openLiveReadings(
+            scope = viewModelScope,
+            readContext = Dispatchers.Default,
+            read = { readList(vc) },
+            publish = { showList(it) },
+            subscribe = { request -> listSub = vc.addDataLeaderboardListener { request() } },
+            // reads the list unless it is loaded
+            start = { vc.start() },
+        )
     }
 
     private fun detachList() {
+        listReadings?.close()
+        listReadings = null
         listSub?.close()
         listSub = null
         val vc = listVc
@@ -332,18 +361,34 @@ class LeaderboardViewModel @Inject constructor(
         }
     }
 
-    /** Mirrors the controller's list into Compose; null is signed out. */
-    private fun readList(vc: DataLeaderboardViewController?) {
-        listLoad = vc?.load ?: Sdk.DataLeaderboardLoadLoading
-        isRefreshingList = vc?.isRefreshing ?: false
-        val earners = mutableListOf<LeaderboardEarner>()
-        val list = vc?.earners
+    /** Reads the controller's list, off the main thread. */
+    private fun readList(vc: DataLeaderboardViewController): LeaderboardListReading {
+        val load = vc.load ?: Sdk.DataLeaderboardLoadLoading
+        val isRefreshing = vc.isRefreshing
+        val earners = mutableListOf<LeaderboardEarnerUi>()
+        val list = vc.earners
         if (list != null) {
             for (i in 0 until list.len()) {
-                list.get(i)?.let { earners.add(it) }
+                val earner = list.get(i) ?: continue
+                earners.add(
+                    LeaderboardEarnerUi(
+                        networkId = earner.networkId ?: "",
+                        networkName = earner.networkName ?: "",
+                        netMiBCount = earner.netMiBCount,
+                        isPublic = earner.isPublic,
+                        containsProfanity = earner.containsProfanity,
+                    )
+                )
             }
         }
-        _leaderboardEntries.value = earners
+        return LeaderboardListReading(load, isRefreshing, earners)
+    }
+
+    /** Mirrors a reading of the list into Compose. */
+    private fun showList(reading: LeaderboardListReading) {
+        listLoad = reading.load
+        isRefreshingList = reading.isRefreshing
+        _leaderboardEntries.value = reading.earners
     }
 
     override fun onCleared() {

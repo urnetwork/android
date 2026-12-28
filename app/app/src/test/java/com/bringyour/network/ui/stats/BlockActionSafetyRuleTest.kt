@@ -29,10 +29,12 @@ class BlockActionSafetyRuleTest {
     @Test
     fun theOfferOpensANewRuleWithEveryHostValue() {
         val action = row(safetyRule = true, offersRouteLocal = true)
-        val target = routeLocalEditorTarget(action)!!
+        val target = routeLocalEditorTarget(action, null)!!
         assertEquals(listOf("a.unrecognized.test", "192.0.2.1"), target.candidates)
         assertEquals(setOf("a.unrecognized.test", "192.0.2.1"), target.selected)
         assertNull(target.ruleId)
+        // the sdk's bypass, which carries the allow the offer needs
+        assertEquals("bypass", target.mode)
     }
 
     @Test
@@ -41,8 +43,8 @@ class BlockActionSafetyRuleTest {
         // reason no local rule is offered for, an override, or no host value
         val action = row(safetyRule = true, offersRouteLocal = false)
         assertTrue(action.safetyRule)
-        assertNull(routeLocalEditorTarget(action))
-        assertNull(routeLocalEditorTarget(row(safetyRule = false, offersRouteLocal = false)))
+        assertNull(routeLocalEditorTarget(action, null))
+        assertNull(routeLocalEditorTarget(row(safetyRule = false, offersRouteLocal = false), null))
     }
 
     @Test

@@ -103,11 +103,16 @@ func TestAccountPointsAreTheControllers(t *testing.T) {
 	model := accountPointsRead(t, "viewmodels/AccountPointsViewModel.kt")
 	for _, want := range []string{
 		"val opened = api.openAccountPointsViewController()",
-		"controllerSub = opened.addSnapshotListener { snapshot ->",
+		"read = { readAccountPoints(opened.snapshot) },",
+		"publish = { draw(it) },",
+		"controllerSub = opened.addSnapshotListener { request() }",
 		"controllerFor(api).refresh()",
-		"_totalAccountPoints.value = snapshot.net",
-		"_referralPoints.value = snapshot.linkedAccount",
-		"_pointsLoad.value = accountPointsSectionLoad(snapshot.loadState)",
+		"net = snapshot.net,",
+		"linkedAccount = snapshot.linkedAccount,",
+		"loadState = snapshot.loadState,",
+		"_totalAccountPoints.value = reading.net",
+		"_referralPoints.value = reading.linkedAccount",
+		"_pointsLoad.value = accountPointsSectionLoad(reading.loadState)",
 		"c.getPaymentPoints(Sdk.parseId(id))",
 	} {
 		if !strings.Contains(model, want) {

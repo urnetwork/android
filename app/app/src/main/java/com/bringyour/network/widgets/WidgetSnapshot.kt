@@ -210,6 +210,29 @@ data class WidgetBalanceSnapshot(
 }
 
 /**
+ * The compute balance bar as the widgets draw it, from the sdk's own amounts
+ * and widths (ComputeBarHost). There is none where the app shows no such bar.
+ */
+@Serializable
+data class WidgetComputeSnapshot(
+    val version: Int = 1,
+    /** The bar's widths, in ten thousandths; all 0 for an empty bar. */
+    val usedPoints: Long,
+    val setAsidePoints: Long,
+    val availablePoints: Long,
+    val usedNanoUsd: Long,
+    val setAsideNanoUsd: Long,
+    /** Under 0 for a balance that ran under. */
+    val availableNanoUsd: Long,
+    /** The storage the plan includes, the start of the bar. */
+    val storageShown: Boolean = false,
+    val storageUsedByteCount: Long = 0,
+    val storageIncludedByteCount: Long = 0,
+    val storageUsedPoints: Long = 0,
+    val storageLeftPoints: Long = 0,
+)
+
+/**
  * Folds cumulative packet counters into fixed one-minute buckets, and the
  * client side's bytes into today's hours. Resumed from the persisted
  * snapshot so a tunnel restart does not flatten the chart or the day; the
@@ -350,6 +373,7 @@ object WidgetSnapshotStore {
     private const val DIRECTORY = "widgets"
     private const val TUNNEL_FILE = "tunnel.json"
     private const val BALANCE_FILE = "balance.json"
+    private const val COMPUTE_FILE = "compute.json"
 
     private val json = Json {
         ignoreUnknownKeys = true
@@ -386,16 +410,28 @@ object WidgetSnapshotStore {
     fun loadBalance(context: Context): WidgetBalanceSnapshot? =
         load(context, BALANCE_FILE) { json.decodeFromString<WidgetBalanceSnapshot>(it) }
 
+    fun loadCompute(context: Context): WidgetComputeSnapshot? =
+        load(context, COMPUTE_FILE) { json.decodeFromString<WidgetComputeSnapshot>(it) }
+
     fun save(context: Context, snapshot: WidgetTunnelSnapshot): Boolean =
         save(context, TUNNEL_FILE, json.encodeToString(snapshot))
 
     fun save(context: Context, snapshot: WidgetBalanceSnapshot): Boolean =
         save(context, BALANCE_FILE, json.encodeToString(snapshot))
 
-    /** Removes both snapshots and the slow reading (logout). */
+    /** Null takes the compute balance off the widgets. */
+    fun saveCompute(context: Context, snapshot: WidgetComputeSnapshot?): Boolean {
+        if (snapshot != null) return save(context, COMPUTE_FILE, json.encodeToString(snapshot))
+        val removed = File(directory(context), COMPUTE_FILE).delete()
+        if (removed) changeCount.update { it + 1 }
+        return removed
+    }
+
+    /** Removes the snapshots and the slow reading (logout). */
     fun clear(context: Context) {
         File(directory(context), TUNNEL_FILE).delete()
         File(directory(context), BALANCE_FILE).delete()
+        File(directory(context), COMPUTE_FILE).delete()
         slowInternet = null
         changeCount.update { it + 1 }
     }

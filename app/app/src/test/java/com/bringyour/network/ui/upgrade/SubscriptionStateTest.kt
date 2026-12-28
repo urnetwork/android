@@ -131,9 +131,54 @@ class SubscriptionStateTest {
 
     @Test
     fun theNoticeIsTheFirstChargesOrARenewals() {
-        assertEquals(R.string.payment_failed_trial_notice, SubscriptionStateText.paymentFailedMessage(Sdk.PaymentFailedMessageFirstCharge))
-        assertEquals(R.string.payment_past_due_notice, SubscriptionStateText.paymentFailedMessage(Sdk.PaymentFailedMessageRenewal))
-        assertEquals(R.string.payment_past_due_notice, SubscriptionStateText.paymentFailedMessage(""))
+        fun words(key: String) = SubscriptionStateText.paymentFailedMessage(key, leadsToOtherBilling = true)
+        assertEquals(R.string.payment_failed_trial_notice, words(Sdk.PaymentFailedMessageFirstCharge))
+        assertEquals(R.string.payment_past_due_notice, words(Sdk.PaymentFailedMessageRenewal))
+        assertEquals(R.string.payment_past_due_notice, words(""))
+    }
+
+    @Test
+    fun aStoresBuildSaysOnlyThatThePaymentFailed() {
+        for (key in listOf(Sdk.PaymentFailedMessageFirstCharge, Sdk.PaymentFailedMessageRenewal, "")) {
+            assertEquals(R.string.site_sub_past_due_title, SubscriptionStateText.paymentFailedMessage(key, leadsToOtherBilling = false))
+        }
+    }
+
+    @Test
+    fun theOtherPlansNoticeIsASentencePerStore() {
+        for ((key, resId) in listOf(
+            Sdk.OtherPlanMessageRenewalOff to R.string.other_plan_renewal_off,
+            Sdk.OtherPlanMessageRenewsApple to R.string.other_plan_renews_apple,
+            Sdk.OtherPlanMessageRenewsGoogle to R.string.other_plan_renews_google,
+            Sdk.OtherPlanMessageRenewsCard to R.string.other_plan_renews_card,
+            Sdk.OtherPlanMessageRenewsGamma to R.string.other_plan_renews_gamma,
+            Sdk.OtherPlanCardMessageRenewalOff to R.string.other_plan_card_renewal_off,
+            Sdk.OtherPlanCardMessageRenewsApple to R.string.other_plan_card_renews_apple,
+            Sdk.OtherPlanCardMessageRenewsGoogle to R.string.other_plan_card_renews_google,
+            Sdk.OtherPlanCardMessageRenewsGamma to R.string.other_plan_card_renews_gamma,
+        )) {
+            assertEquals(key, resId, SubscriptionStateText.otherPlanMessage(key))
+        }
+        // nothing rather than another store's words
+        assertNull(SubscriptionStateText.otherPlanMessage("other_plan_from_a_newer_sdk"))
+        assertNull(SubscriptionStateText.otherPlanMessage(""))
+    }
+
+    @Test
+    fun theButtonThatSellsProReadsTheSdksWords() {
+        for ((key, resId) in mapOf(
+            Sdk.BuyProLabelGetPro to R.string.get_pro,
+            Sdk.BuyProLabelRenew to R.string.pro_ending_renew,
+            Sdk.BuyProLabelAddYear to R.string.buy_pro_add_year,
+            Sdk.BuyProLabelChangeToYearly to R.string.buy_pro_change_to_yearly,
+        )) {
+            assertEquals(key, resId, SubscriptionStateText.buyProLabel(key))
+        }
+        assertNull(SubscriptionStateText.buyProLabel("a_label_from_a_newer_sdk"))
+        assertEquals(R.string.buy_pro_new_year_note, SubscriptionStateText.buyProNote(Sdk.BuyProNoteNewYear))
+        assertEquals(R.string.buy_pro_difference_note, SubscriptionStateText.buyProNote(Sdk.BuyProNoteDifference))
+        assertEquals(R.string.buy_pro_new_plan_note, SubscriptionStateText.buyProNote(Sdk.BuyProNoteNewPlan))
+        assertNull(SubscriptionStateText.buyProNote(""))
     }
 
     @Test

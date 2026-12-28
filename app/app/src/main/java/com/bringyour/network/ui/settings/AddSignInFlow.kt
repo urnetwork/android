@@ -186,6 +186,22 @@ class AddSignInFlow<A>(
         )
     }
 
+    /**
+     * Goes on with an email or phone that was added before and whose code was
+     * never entered: sends a new code and asks for it. `onAdded` runs after
+     * authVerify, as for [add].
+     */
+    fun resumeCode(userAuth: String, onAdded: () -> Unit) {
+        if (step != AddSignInStep.ENTER || userAuth.isBlank()) {
+            return
+        }
+        this.userAuth = userAuth.trim()
+        this.onAdded = onAdded
+        step = AddSignInStep.ENTER_CODE
+        changed()
+        send()
+    }
+
     /** Sends a new code; refused while a send is in flight or Resend is waiting. */
     fun resend(): Boolean {
         if (!canResend()) {

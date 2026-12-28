@@ -53,6 +53,7 @@ data class NetworkPeerUi(
 private class NetworkPeersReading(
     val peers: List<NetworkPeerUi>,
     val connectedCount: Int,
+    val listOff: Boolean,
     val provideEnabled: Boolean,
     val providerHasNetworkKey: Boolean,
 )
@@ -93,6 +94,11 @@ class NetworkPeersViewModel @Inject constructor(
     // other devices online" count. Connecting to a peer still requires
     // provide, which is what the filtered list above captures.
     var connectedCount by mutableStateOf(0)
+        private set
+
+    // the network has more devices than the live list carries: neither the count
+    // nor the peers are known here, and Manage devices has them
+    var listOff by mutableStateOf(false)
         private set
 
     var provideEnabled by mutableStateOf(false)
@@ -143,6 +149,7 @@ class NetworkPeersViewModel @Inject constructor(
     private fun setupDevice(device: DeviceLocal?) {
         connectedProvidePeers = listOf()
         connectedCount = 0
+        listOff = false
         provideEnabled = false
         providerHasNetworkKey = false
         deviceName = ""
@@ -198,7 +205,8 @@ class NetworkPeersViewModel @Inject constructor(
         return false
     }
 
-    // this device's editable network name, from its network client record
+    // this device's editable network name, from its network client record,
+    // read on the answer's thread: each field is a call over JNI
     private fun fetchDeviceName(device: DeviceLocal) {
         val clientId = device.clientId?.idStr ?: return
         device.api?.getNetworkClients { result, _ ->
@@ -206,9 +214,10 @@ class NetworkPeersViewModel @Inject constructor(
             for (i in 0 until clients.len()) {
                 val info = clients.get(i) ?: continue
                 if (info.clientId?.idStr == clientId) {
+                    val name = info.deviceName.ifEmpty { info.deviceDescription }
                     viewModelScope.launch {
                         if (viewControllerDevice === device) {
-                            deviceName = info.deviceName.ifEmpty { info.deviceDescription }
+                            deviceName = name
                         }
                     }
                     break
@@ -242,6 +251,7 @@ class NetworkPeersViewModel @Inject constructor(
         return NetworkPeersReading(
             peers = peers,
             connectedCount = vc.connectedCount.toInt(),
+            listOff = vc.listOff,
             provideEnabled = device.provideEnabled,
             providerHasNetworkKey = keysContainNetwork(device.provideSecretKeys),
         )
@@ -251,6 +261,7 @@ class NetworkPeersViewModel @Inject constructor(
     private fun publish(reading: NetworkPeersReading) {
         connectedProvidePeers = reading.peers
         connectedCount = reading.connectedCount
+        listOff = reading.listOff
         provideEnabled = reading.provideEnabled
         providerHasNetworkKey = reading.providerHasNetworkKey
     }
@@ -259,26 +270,22 @@ class NetworkPeersViewModel @Inject constructor(
      * a direct connection to this peer device
      */
     fun connectLocationForPeer(peer: NetworkPeerUi): ConnectLocation? {
-        val vc = peerVc ?: return null
-        // reconstruct the SDK client id (the ConnectLocationId needs the Id object, not its string)
-        val list = vc.peers ?: return null
-        val n = list.len()
-        for (i in 0 until n) {
-            val p = list.get(i) ?: continue
-            val clientId = p.clientId ?: continue
-            if (clientId.idStr == peer.clientId) {
-                val location = ConnectLocation()
-                val locationId = ConnectLocationId()
-                locationId.clientId = clientId
-                location.connectLocationId = locationId
-                location.name = peer.displayName
-                // one of the user's own devices from the peer list — a trusted
-                // same-network peer, so it egresses under Network provide mode
-                location.networkPeer = true
-                return location
-            }
+        // a peer that is still one, by the last reading: the sdk's list is not
+        // walked on the tap (factury crash/android A12)
+        if (peerVc == null || connectedProvidePeers.none { it.clientId == peer.clientId }) {
+            return null
         }
-        return null
+        // the ConnectLocationId needs the sdk's Id object, not its string
+        val clientId = runCatching { Sdk.parseId(peer.clientId) }.getOrNull() ?: return null
+        val location = ConnectLocation()
+        val locationId = ConnectLocationId()
+        locationId.clientId = clientId
+        location.connectLocationId = locationId
+        location.name = peer.displayName
+        // one of the user's own devices from the peer list — a trusted
+        // same-network peer, so it egresses under Network provide mode
+        location.networkPeer = true
+        return location
     }
 
     override fun onCleared() {

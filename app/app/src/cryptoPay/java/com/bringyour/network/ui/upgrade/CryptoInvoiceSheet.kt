@@ -164,8 +164,10 @@ fun CryptoInvoiceSheet(
                 )
             } else if (view.failed) {
                 Spacer(modifier = Modifier.height(16.dp))
+                // a new price was asked for and didn't come: no payment failed
+                // here, and coins sent to the invoice still count
                 Text(
-                    stringResource(id = R.string.payment_not_completed),
+                    stringResource(id = R.string.something_went_wrong),
                     style = MaterialTheme.typography.bodyMedium
                 )
             }

@@ -1,0 +1,40 @@
+# The app's state that keeps a value only while the next one is not equal to
+# it (Compose's mutableStateOf with its default policy, Kotlin's state flows),
+# and holds a value whose sdk binding equals is blind (a list, a type with no
+# exported field, or a value that holds one, unless the type has its Version),
+# allowed because the blind part never changes alone there.
+#
+# The sdk's tools/androidstatescan reads this list; ./build.sh and the nightly
+# (build/all/run.sh) run it, and fail on a holder not listed here and on an
+# entry no holder needs any more. A new holder of such a value takes a policy
+# of its own (referentialEqualityPolicy) or a value of the app's that compares
+# what it shows; list it here only with the reason its blind part never changes
+# alone, for review.
+#
+# Each entry is the key the scan prints, "<path under app/app/src>|<type as
+# written>", on a line of its own, then its reason on the indented lines below.
+
+main/java/com/bringyour/network/ui/blocked_regions/BlockedRegionsViewModel.kt|List<ConnectLocation>
+    the countries of the locations feed: a location carries exclusions only as
+    the connection's location, which the sdk stamps (withExcludedExitLocations),
+    never in a list
+
+main/java/com/bringyour/network/ui/connect/LocationsListViewModel.kt|List<ConnectLocation>
+    the favorites as the local state keeps them, with no exclusions
+    (storedLocation)
+
+main/java/com/bringyour/network/ui/excluded_exit_locations/ExcludedExitLocationsViewModel.kt|List<ConnectLocation>
+    the excluded exit locations as the local state keeps them, with no
+    exclusions (storedLocation)
+
+main/java/com/bringyour/network/ui/excluded_exit_locations/ExcludedExitLocationsViewModel.kt|ExcludedExitLocationSearch
+    the search over the locations feed and the excluded list, whose locations
+    carry no exclusions
+
+main/java/com/bringyour/network/MainApplication.kt|com.bringyour.network.ui.account.SignInClientLimit?
+    each offer carries its own sequence, so two offers are never equal whatever
+    their api
+
+main/java/com/bringyour/network/ReengageInAppOwner.kt|ReengageWelcomeBack?
+    set only while none is held, and back to none when the sheet closes, so
+    never replaced by one equal to it

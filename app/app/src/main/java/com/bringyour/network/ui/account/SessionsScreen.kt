@@ -134,9 +134,14 @@ fun SessionsScreen(
         }
     }
 
+    // this app's own sign out asks a guest that would lose what they paid for,
+    // after its confirmation and in its place
+    val guestPaidGate = rememberGuestPaidSignOutGate()
+    GuestPaidSignOutAlert(guestPaidGate, onStay = viewModel::dismissConfirmation)
+
     SessionsContent(
         ui = viewModel.ui,
-        confirmation = viewModel.confirmation,
+        confirmation = viewModel.confirmation.takeIf { guestPaidGate.pending == null },
         text = rememberSessionsText(),
         onBack = { navController.popBackStack() },
         onRefresh = viewModel::refresh,
@@ -145,7 +150,14 @@ fun SessionsScreen(
         onSignOut = viewModel::requestSignOut,
         onSignOutOthers = viewModel::requestSignOutOthers,
         onDismissConfirmation = viewModel::dismissConfirmation,
-        onConfirm = viewModel::confirm,
+        onConfirm = {
+            val target = viewModel.confirmation
+            if (target is SessionsConfirmation.SignOut && target.row.current) {
+                guestPaidGate.signOut(viewModel::confirm)
+            } else {
+                viewModel.confirm()
+            }
+        },
     )
 }
 

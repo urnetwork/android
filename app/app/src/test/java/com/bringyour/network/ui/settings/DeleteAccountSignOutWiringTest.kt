@@ -41,6 +41,10 @@ class DeleteAccountSignOutWiringTest {
         assertTrue(deleteAccount, ended in (capture + 1) until refused && refused < ask)
         assertTrue(deleteAccount.contains("onSuccess(signedOutDevice, deletedNetworkId)"))
         assertFalse(deleteAccount.contains("teamDelete("))
+        // what this phone keeps of it goes before the sign-out, and only once the server has deleted it (owner decision 1170)
+        val erase = deleteAccount.indexOf("eraseDeletedNetwork(signedOutDevice, deletedNetworkId)")
+        val deleted = deleteAccount.indexOf("if (outcome is DeleteAccountOutcome.Deleted && !deletedNetworkId.isNullOrEmpty()) {")
+        assertTrue(deleteAccount, ask < deleted && deleted < erase && erase < deleteAccount.indexOf("onSuccess(signedOutDevice, deletedNetworkId)"))
     }
 
     private fun deletionSuccess(screen: String): String? {
@@ -63,17 +67,47 @@ class DeleteAccountSignOutWiringTest {
         assertTrue(screen.contains("R.string.delete_account_last_owner, it.networkName, it.networkId"))
     }
 
+    /** A Team that a person left still stands (owner decision 1431): only this sign-in ends, and nothing on the phone is erased. */
     @Test
-    fun teamDeletionHasItsOwnSignedRoleAndExactTuple() {
-        val screen = source("ui/account/team/TeamPeopleScreen.kt")
-        val controller = source("ui/account/team/TeamPeopleViewModel.kt")
-        assertTrue(screen.contains("TeamDeletionDialog(deletion)"))
-        assertTrue(controller.contains("sidecar.team().isOwnerForMemberWithApi(api, networkId, member)"))
-        assertTrue(controller.contains("api.teamDelete(target.networkId, target.networkName, target.memberId)"))
-        assertTrue(controller.contains("application.deletedTeam(device, target.networkId, keyReview)"))
-        assertFalse(controller.contains("networkDelete("))
-        assertFalse(controller.contains(".setApi("))
+    fun leavingATeamEndsTheSignInAndErasesNothing() {
+        val controller = source("ui/account/team/TeamViewModel.kt")
+        val from = controller.indexOf("fun confirmLeaving(")
+        assertTrue(0 <= from)
+        val confirm = controller.substring(from, controller.indexOf("\n    }\n", from))
+        assertTrue(confirm, confirm.indexOf("val device = deviceManager.device") in 0 until confirm.indexOf("leaving?.controller?.confirm("))
+        assertTrue(confirm, confirm.contains("application.leftTeam(device, networkId, leave.networkName)"))
         val application = source("MainApplication.kt")
-        assertTrue(application.contains("if (logout(signedOutDevice)) openSignInScreen()"))
+        val start = application.indexOf("internal fun leftTeam(")
+        assertTrue(0 <= start)
+        val left = application.substring(start, application.indexOf("\n    }\n", start))
+        // what was confirmed under another sign-in ends none made since
+        val same = left.indexOf("if (!signOutApplies(signedOutDevice, device) || deviceManager.jwtFlow.value?.networkId?.idStr != networkId) return")
+        val ended = left.indexOf("if (!logout(signedOutDevice)) return")
+        // the sign-out drops an earlier notice, so this one comes after it
+        val said = left.lastIndexOf("signInNotices.leftTeam(networkName)")
+        assertTrue(left, 0 <= same && same < ended && ended < said && said < left.indexOf("openSignInScreen()"))
+        for (erases in listOf("erase", "forget", "keyReview")) assertFalse(erases, left.contains(erases))
+    }
+
+    // the role, the exact name and the one send are the sdk's (sidecar_team_view_controller_test.go)
+    @Test
+    fun teamDeletionEndsOnlyTheSignInItWasConfirmedIn() {
+        val screen = source("ui/account/team/TeamScreen.kt")
+        val controller = source("ui/account/team/TeamViewModel.kt")
+        assertTrue(screen.contains("onConfirm = { viewModel.confirmDeletion(deletion, it) }"))
+        val confirm = controller.substring(controller.indexOf("fun confirmDeletion("))
+        val same = confirm.indexOf(
+            "devices.device === device && devices.deviceGeneration == generation && devices.jwtFlow.value === signIn",
+        )
+        val ended = confirm.indexOf("application.deletedTeam(device, networkId, keyReview)")
+        assertTrue(confirm, 0 <= same && same < ended)
+        assertFalse(controller.contains("teamDelete("))
+        assertFalse(controller.contains("networkDelete("))
+        val application = source("MainApplication.kt")
+        // the team's data and keys on this phone go first (owner decision 1181)
+        assertTrue(application.contains("eraseDeletedNetwork(signedOutDevice, networkId)\n        if (logout(signedOutDevice)) openSignInScreen()"))
+        assertTrue(application.contains("if (signOutApplies(signedOutDevice, device)) sidecarHost.eraseDeletedNetwork(networkId)"))
+        // and the key of the network's Top 200 spot, for an account's deletion too
+        assertTrue(application.contains("BittensorKeySignOut.forgetSpot(this, networkId)"))
     }
 }

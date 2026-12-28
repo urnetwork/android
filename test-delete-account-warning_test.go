@@ -176,7 +176,7 @@ func TestDeleteAccountWarningIsTheControllers(t *testing.T) {
 	page := deleteWarningBetween(t, "SettingsViewModel.kt", model, "val openSubscriptionCancelPage:", "\n    }\n")
 	for _, want := range []string{
 		"vc.cancelPage(store) { url, errorId ->",
-		"errorId == Sdk.AccountDeletionCancelPageErrorNone",
+		"onPage(PortalPages.cancelPage(url, errorId))",
 	} {
 		if !strings.Contains(page, want) {
 			t.Errorf("the cancel page is not the controller's: %s", want)
@@ -232,8 +232,19 @@ func TestDeleteAccountDialogDrawsTheWarning(t *testing.T) {
 	}
 	dialog := deleteWarningBetween(t, "SettingsScreen.kt", screen, "if (showDeleteAccountDialog) {", "@Preview")
 	words := strings.Join(strings.Fields(dialog), " ")
-	if !strings.Contains(words, "val deleteEnabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking && deleteAccountConnections != DeleteAccountConnections.Checking val ") {
+	if !strings.Contains(words, "val deleteEnabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking && deleteAccountConnections.canDelete val ") {
 		t.Error("the delete button does not wait while the subscriptions and the sign-ins are checked")
+	}
+	// the sdk's own answer, which is no while it reads the sign-ins
+	connections := deleteWarningRead(t, "DeleteAccountConnections.kt")
+	for _, want := range []string{
+		"val canDelete: Boolean = false,",
+		"val Reading = DeleteAccountConnections(Sdk.SidecarAccountSignInsReading)\n",
+		"            snapshot.canDelete,\n",
+	} {
+		if !strings.Contains(connections, want) {
+			t.Errorf("whether the sign-ins let the account be deleted is not the controller's: %s", want)
+		}
 	}
 	asks := strings.Split(words, "onClick = { askForDeletion(")[1:]
 	if len(asks) != 2 || strings.Count(words, "askForDeletion(") != 2 || strings.Count(words, " deleteAccount( ") != 1 {
@@ -255,10 +266,12 @@ func TestDeleteAccountDialogDrawsTheWarning(t *testing.T) {
 		"stringResource(id = subscription.lineRes, date)",
 		"stringResource(id = subscription.effectRes)",
 		"SubscriptionStateText.date(subscription.periodEndTime, locale, TimeZone.getDefault())",
-		"openCancelPage(subscription.store) { url ->",
-		"uriHandler.openUri(url)",
+		"openCancelPage(subscription.store) { page ->",
+		"is PortalPage.Failed -> openFailedLine = page.line",
+		"uriHandler.openUri(page.url)",
 		"R.string.site_sub_cancel",
 		"R.string.subscription_portal_open_failed",
+		"stringResource(id = line)",
 	} {
 		if !strings.Contains(draw, want) {
 			t.Errorf("the warning is not drawn: %s", want)

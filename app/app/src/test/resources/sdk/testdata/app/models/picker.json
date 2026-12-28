@@ -16,6 +16,7 @@
         "provider": "local",
         "kind": "local",
         "label": "local",
+        "tier": "",
         "efforts": [
           "off"
         ],
@@ -42,6 +43,7 @@
       "free": true,
       "own": true,
       "privacy": "on this device",
+      "tier": "",
       "price": "Local · free",
       "tag": {
         "task": "files",
@@ -87,6 +89,7 @@
         "provider": "chutes",
         "kind": "tee",
         "label": "AP",
+        "tier": "light",
         "efforts": [
           "high"
         ],
@@ -115,6 +118,7 @@
       "local": false,
       "free": false,
       "privacy": "In a TEE at chutes · AP",
+      "tier": "light",
       "price": "per token · $0.045 in / $0.3 out per M",
       "disabled": "Unavailable under the current team policy",
       "tag": {

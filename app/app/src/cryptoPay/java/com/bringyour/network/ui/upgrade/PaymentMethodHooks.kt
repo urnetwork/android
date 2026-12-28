@@ -38,8 +38,10 @@ import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.bringyour.network.R
+import com.bringyour.network.ui.account.storage.LocalTakeout
 import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.settings.ManageSubscriptionButton
+import com.bringyour.network.ui.settings.PortalPage
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
@@ -72,6 +74,14 @@ internal const val CRYPTO_PAY_SUPPORTED = true
  */
 internal fun cryptoTermWindowOf(result: com.bringyour.sdk.SubscriptionBalanceResult): com.bringyour.network.CryptoTermWindow? =
     result.cryptoTerm?.let { com.bringyour.network.cryptoTermWindow(it.termEndTime, it.graceEndTime) }
+
+/**
+ * The event product of a Solana Pay year the balance poll sees completed
+ * (SubscriptionBalanceViewModel): the sdk's product for the USDC coin
+ * (pro_yearly_usdc).
+ */
+internal fun solanaPurchaseEventProduct(): String? =
+    Sdk.cryptoPaymentEventProduct(Sdk.CryptoAssetUsdcSolana)
 
 /** The activity's crypto invoice, for the hooks below; provided by [PaymentMethodsScope]. */
 val LocalCryptoPay = staticCompositionLocalOf<CryptoPayViewModel?> { null }
@@ -154,23 +164,18 @@ fun CryptoInvoiceHost(
             CryptoStartRefusal.AddSignInMethod -> subscriptionBalanceViewModel.guestSignInRequired()
             CryptoStartRefusal.AccountNotReady ->
                 planViewModel.setChangePlanError(context.getString(R.string.account_isn_t_ready_for_purchases))
-            // the screen's line alone, never the call's text: busy and sign in
-            // again say what to do, and starting again returns an invoice that opened
+            // a line alone, never the call's text: busy and sign in again say
+            // what to do, any other failure that nothing was charged; starting
+            // again returns an invoice that opened
             is CryptoStartRefusal.CallFailed -> planViewModel.setChangePlanError(
-                context.getString(
-                    when (refusal.errorKind) {
-                        Sdk.ApiErrorKindRetryShortly -> R.string.api_error_busy
-                        Sdk.ApiErrorKindNotSent -> R.string.api_error_sign_in_again
-                        else -> R.string.payment_not_completed
-                    }
-                )
+                context.getString(CheckoutRefusal.startFailedLine(refusal.errorKind))
             )
             is CryptoStartRefusal.Refused -> planViewModel.setChangePlanError(
                 // worded as a refused card checkout is: a line of its own, or the screen's line with the words
                 CheckoutRefusal.refusedMessage(
                     code = refusal.code,
                     words = refusal.words,
-                    screenLine = context.getString(R.string.payment_not_completed),
+                    screenLine = context.getString(CheckoutRefusal.notChargedLine),
                 ) { id -> context.getString(id) }
             )
         }
@@ -251,13 +256,14 @@ fun rememberPlanMethodSlot(
             inProgress = invoice.phase == Sdk.CryptoInvoicePhaseStarting,
             start = {
                 // one invoice at a time: a saved invoice in progress shows instead of a new one
-                val started = cryptoPay.startInvoice(
+                cryptoPay.startInvoice(
                     asset = method,
                     plan = plan,
                     storefrontCountry = subscriptionBalanceViewModel.storefrontCountry ?: "",
-                )
-                if (started && offerActive) {
-                    cryptoPay.eventStore(method)?.let { store -> ClientEvents.offerCtaTapped(CryptoPayment.eventPlan(plan), store) }
+                ) {
+                    if (offerActive) {
+                        cryptoPay.eventStore(method)?.let { store -> ClientEvents.offerCtaTapped(CryptoPayment.eventPlan(plan), store) }
+                    }
                 }
             },
         )
@@ -331,7 +337,7 @@ fun AccountPaymentNotices(
  * manage, so each says so; any other keeps the flavor's manage link.
  */
 @Composable
-fun SubscriptionManageLine(currentStore: String?, stripePortalUrl: String?) {
+fun SubscriptionManageLine(currentStore: String?, openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit) {
     if (isGiftStore(currentStore)) {
         GiftDoesNotRenewLine()
     } else if (isOneTimeCryptoStore(currentStore)) {
@@ -344,7 +350,7 @@ fun SubscriptionManageLine(currentStore: String?, stripePortalUrl: String?) {
             modifier = Modifier.padding(start = 16.dp)
         )
     } else {
-        ManageSubscriptionButton(stripePortalUrl)
+        ManageSubscriptionButton(openStripePortal)
     }
 }
 
@@ -412,6 +418,17 @@ fun rememberPayWithCryptoAction(
         }
     }
 }
+
+/**
+ * The Account button's "Change to yearly" (BuyProOffer.kt): the change of a
+ * monthly card plan ([openChangeToYearly], ChangeToYearlyScreen).
+ */
+@Composable
+fun rememberChangeToYearlyAction(
+    planViewModel: PlanViewModel,
+    openUpgrade: () -> Unit,
+    openChangeToYearly: () -> Unit,
+): () -> Unit = openChangeToYearly
 
 /** A subscription paid once in a coin (the sdk's crypto store family): it never renews. */
 private fun isOneTimeCryptoStore(store: String?): Boolean =
@@ -494,6 +511,17 @@ private fun CryptoTermNotice(graceEndMillis: Long, renew: () -> Unit) {
                 stringResource(id = R.string.crypto_term_renew),
                 color = BlueMedium
             )
+        }
+        LocalTakeout.current?.let { open ->
+            TextButton(
+                onClick = open,
+                contentPadding = PaddingValues(0.dp)
+            ) {
+                Text(
+                    stringResource(id = R.string.takeout_title),
+                    color = BlueMedium
+                )
+            }
         }
     }
 }

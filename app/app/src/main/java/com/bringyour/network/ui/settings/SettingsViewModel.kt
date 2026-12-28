@@ -40,9 +40,6 @@ import com.bringyour.network.ui.shared.models.provideIndicatorDotColorFor
 import com.bringyour.network.ui.shared.models.provideIndicatorRingColorFor
 import com.bringyour.network.ui.shared.models.ProvideNetworkMode
 import com.bringyour.network.ui.shared.models.ProvidePowerMode
-import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.Red
-import com.bringyour.network.ui.theme.Yellow
 import com.bringyour.sdk.AccountDeletionViewController
 import com.bringyour.sdk.AccountPreferencesViewController
 import com.bringyour.sdk.AddAuthArgs
@@ -58,12 +55,12 @@ import com.bringyour.sdk.Sub
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import javax.inject.Inject
+import com.bringyour.sdk.Api
 
 /** The values shown by the existing notification setting. */
 internal data class NotificationPermissionRead(
@@ -164,36 +161,18 @@ class SettingsViewModel @Inject constructor(
     // The sign-ins at other companies that go with the account, which this
     // device ends before it asks for the deletion (DeleteAccountConnections)
     private var accountDeletionConnections: AccountDeletionConnections? = null
-    private var accountDeletionConnectionsCheck: Job? = null
     private val _deleteAccountConnections =
-        MutableStateFlow<DeleteAccountConnections>(DeleteAccountConnections.Checking)
-    val deleteAccountConnections: StateFlow<DeleteAccountConnections> = _deleteAccountConnections
+        MutableStateFlow(DeleteAccountConnections.Reading)
+    internal val deleteAccountConnections: StateFlow<DeleteAccountConnections> = _deleteAccountConnections
 
-    /**
-     * This device's Sidecar for the dialog's calls, or null on one that holds
-     * no sign-in: it runs none, or never joined the network. One of another
-     * sign-in than the app's throws.
-     */
-    private fun deletionSidecar(): Sidecar? {
-        val sidecar = sidecars.sidecar.value ?: return null
-        check(sidecars.teamSignIn(sidecar)?.current == true) { "the Sidecar is of another sign-in" }
-        return sidecar.takeUnless { it.state == SidecarHostState.CORE_STATE_UNENROLLED }
-    }
-
-    private fun openDeletionConnections() {
+    /** The sdk's controller of them, null on a device that holds none: it runs no Sidecar, or never joined the network. */
+    private fun openDeletionConnections(api: Api) {
+        val sidecar = sidecars.sidecar.value?.takeUnless { it.state == SidecarHostState.CORE_STATE_UNENROLLED }
         var opened: AccountDeletionConnections? = null
-        val connections = AccountDeletionConnections(
-            readPlan = { withContext(Dispatchers.IO) { deletionSidecar()?.connections()?.leavePlan() } },
-            leave = { planJson, anyway ->
-                withContext(Dispatchers.IO) {
-                    checkNotNull(deletionSidecar()) { "the Sidecar closed" }.connections().leave(planJson, anyway)
-                }
-            },
-            publish = { shown -> if (accountDeletionConnections === opened) _deleteAccountConnections.value = shown },
-        )
-        opened = connections
-        accountDeletionConnections = connections
-        accountDeletionConnectionsCheck = viewModelScope.launch { connections.check() }
+        opened = AccountDeletionConnections(viewModelScope, sidecar?.openAccountSignInsViewController(api)) { shown ->
+            if (opened == null || accountDeletionConnections === opened) _deleteAccountConnections.value = shown
+        }
+        accountDeletionConnections = opened
     }
 
     /**
@@ -235,7 +214,7 @@ class SettingsViewModel @Inject constructor(
             },
             start = { opened.start() },
         )
-        openDeletionConnections()
+        openDeletionConnections(api)
     }
 
     private fun closeAccountDeletion() {
@@ -248,29 +227,27 @@ class SettingsViewModel @Inject constructor(
         accountDeletionVc = null
         accountDeletionSession = null
         _deleteAccountWarning.value = DeleteAccountWarning()
-        accountDeletionConnectionsCheck?.cancel()
-        accountDeletionConnectionsCheck = null
+        accountDeletionConnections?.close()
         accountDeletionConnections = null
-        _deleteAccountConnections.value = DeleteAccountConnections.Checking
+        _deleteAccountConnections.value = DeleteAccountConnections.Reading
     }
 
     /**
      * The page that cancels the store's subscription, the controller's
-     * CancelPage: `onPage` gets its url on the main thread, or null when none
-     * could be made. A Stripe billing portal link expires minutes after it is
-     * made, so the dialog opens it at once.
+     * CancelPage: `onPage` gets it on the main thread, or the line that says
+     * why there is none (PortalPages.cancelPage: sign in again when the
+     * network credential stops the portal). A Stripe billing portal link
+     * expires minutes after it is made, so the dialog opens it at once.
      */
-    val openSubscriptionCancelPage: (store: String, onPage: (String?) -> Unit) -> Unit = { store, onPage ->
+    val openSubscriptionCancelPage: (store: String, onPage: (PortalPage) -> Unit) -> Unit = { store, onPage ->
         val vc = accountDeletionVc
         if (vc == null || !deletionCurrent()) {
             dismissStaleDeletion()
-            onPage(null)
+            PortalPages.unavailable(onPage)
         } else {
             vc.cancelPage(store) { url, errorId ->
                 viewModelScope.launch {
-                    if (accountDeletionVc === vc && deletionCurrent()) {
-                        onPage(if (errorId == Sdk.AccountDeletionCancelPageErrorNone && !url.isNullOrEmpty()) url else null)
-                    } else dismissStaleDeletion()
+                    if (accountDeletionVc === vc && deletionCurrent()) onPage(PortalPages.cancelPage(url, errorId)) else dismissStaleDeletion()
                 }
             }
         }
@@ -350,6 +327,7 @@ class SettingsViewModel @Inject constructor(
     var isUpdatingDeviceName by mutableStateOf(false)
         private set
 
+    /** Reads this device's record on the answer's thread, each field a call over JNI, and publishes it on the main one. */
     fun fetchDeviceInfo() {
         val device = deviceManager.device ?: return
         val clientId = device.clientId?.idStr ?: return
@@ -359,10 +337,13 @@ class SettingsViewModel @Inject constructor(
             for (i in 0 until n) {
                 val info = clients.get(i) ?: continue
                 if (info.clientId?.idStr == clientId) {
+                    val id = info.deviceId
+                    val name = info.deviceName.ifEmpty { info.deviceDescription }
+                    val spec = info.deviceSpec
                     viewModelScope.launch {
-                        deviceId = info.deviceId
-                        deviceName = info.deviceName.ifEmpty { info.deviceDescription }
-                        deviceSpec = info.deviceSpec
+                        deviceId = id
+                        deviceName = name
+                        deviceSpec = spec
                     }
                     break
                 }
@@ -382,9 +363,10 @@ class SettingsViewModel @Inject constructor(
         args.deviceId = id
         args.deviceName = trimmed
         device.api?.deviceSetName(args) { result, err ->
+            val renamed = err == null && result?.error == null
             viewModelScope.launch {
                 isUpdatingDeviceName = false
-                if (err == null && result?.error == null) {
+                if (renamed) {
                     deviceName = trimmed
                     onResult(true)
                 } else {
@@ -450,12 +432,6 @@ class SettingsViewModel @Inject constructor(
     // the auth code dialog's line when no code came (a string resource), null for none
     private val _authCodeError = MutableStateFlow<Int?>(null)
     val authCodeError: StateFlow<Int?> = _authCodeError
-
-    private val _isFetchingStripePortal = MutableStateFlow(false)
-    val isFetchingStripePortal: StateFlow<Boolean> = _isFetchingStripePortal
-
-    private val _stripePortalUrl = MutableStateFlow<String?>(null)
-    val stripePortalUrl: StateFlow<String?> = _stripePortalUrl
 
 
     private val _isPresentingAuthCodeDialog = MutableStateFlow(false)
@@ -678,16 +654,22 @@ class SettingsViewModel @Inject constructor(
                     teamNetworkName = error?.teamNetworkName,
                 )
                 val deletedNetworkId = result?.deletedNetworkId
-                viewModelScope.launch {
-                    if (accountDeletionSession !== session || !_isDeletingAccount.value) return@launch
-                    if (!deletionCurrent()) {
-                        dismissStaleDeletion()
-                        return@launch
+                ContextCompat.getMainExecutor(context).execute {
+                    // before onSuccess signs out, and where this page is gone by now too
+                    if (outcome is DeleteAccountOutcome.Deleted && !deletedNetworkId.isNullOrEmpty()) {
+                        (context as? MainApplication)?.eraseDeletedNetwork(signedOutDevice, deletedNetworkId)
                     }
-                    _isDeletingAccount.value = false
-                    when (outcome) {
-                        is DeleteAccountOutcome.Deleted -> onSuccess(signedOutDevice, deletedNetworkId)
-                        is DeleteAccountOutcome.Failed -> onFailure(outcome)
+                    viewModelScope.launch {
+                        if (accountDeletionSession !== session || !_isDeletingAccount.value) return@launch
+                        if (!deletionCurrent()) {
+                            dismissStaleDeletion()
+                            return@launch
+                        }
+                        _isDeletingAccount.value = false
+                        when (outcome) {
+                            is DeleteAccountOutcome.Deleted -> onSuccess(signedOutDevice, deletedNetworkId)
+                            is DeleteAccountOutcome.Failed -> onFailure(outcome)
+                        }
                     }
                 }
             }
@@ -718,22 +700,26 @@ class SettingsViewModel @Inject constructor(
         _isAddingAuth.value = true
 
         deviceManager.device?.api?.addAuth(args) { result, err ->
+            val refusal = result?.error
+            val added = err == null && result != null && refusal == null
+            val refusalMessage = refusal?.message
+            val refusalCode = if (err == null) refusal?.code else null
             viewModelScope.launch {
                 _isAddingAuth.value = false
 
-                if (err == null && result != null && result.error == null) {
+                if (added) {
                     onSuccess()
                 } else {
                     val failure = signInMethodFailure(
                         err,
-                        result?.error?.message,
+                        refusalMessage,
                         context.getString(R.string.sign_in_method_add_failed),
                         stringOf = { res -> context.getString(res) },
                     )
                     if (failure.recheck) {
                         onSignInMethodsUnsure?.invoke()
                     }
-                    onError(AddAuthRefusal(failure.text, if (err == null) result?.error?.code else null))
+                    onError(AddAuthRefusal(failure.text, refusalCode))
                 }
             }
         } ?: run {
@@ -757,15 +743,18 @@ class SettingsViewModel @Inject constructor(
         args.authType = authType
 
         deviceManager.device?.api?.removeAuth(args) { result, err ->
+            val refusal = result?.error
+            val removed = err == null && result != null && refusal == null
+            val refusalMessage = refusal?.message
             viewModelScope.launch {
                 _isRemovingAuth.value = false
 
-                if (err == null && result != null && result.error == null) {
+                if (removed) {
                     onSuccess()
                 } else {
                     val failure = signInMethodFailure(
                         err,
-                        result?.error?.message,
+                        refusalMessage,
                         context.getString(R.string.sign_in_method_remove_failed),
                         stringOf = { res -> context.getString(res) },
                     )
@@ -894,8 +883,9 @@ class SettingsViewModel @Inject constructor(
                     return@authCodeCreate
                 }
 
+                val authCode = result.authCode
                 viewModelScope.launch {
-                    _authCode.value = result.authCode
+                    _authCode.value = authCode
                     _isCreatingAuthCode.value = false
                 }
 
@@ -905,39 +895,31 @@ class SettingsViewModel @Inject constructor(
 
     }
 
-    val fetchStripeCustomerPortalUrl: () -> Unit = {
-
-        if (!_isFetchingStripePortal.value) {
-
-            _isFetchingStripePortal.value = true
-
-
-            val args = StripeCreateCustomerPortalArgs()
-            deviceManager.device?.api?.stripeCreateCustomerPortal(args) { result, err ->
-
-                viewModelScope.launch {
-
-                    if (err != null) {
-                        Log.i(TAG, "fetchStripeCustomerPortalUrl err is: ${err.toString()}")
-                        _isFetchingStripePortal.value = false
-                        return@launch
-                    }
-
-                    if (result.error != null) {
-                        Log.i(TAG, "fetchStripeCustomerPortalUrl result err is: ${result.error.message}")
-                        _isFetchingStripePortal.value = false
-                        return@launch
-                    }
-                    
-                    _stripePortalUrl.value = result.url
-                    _isFetchingStripePortal.value = false
-
+    /**
+     * Manage subscription's Stripe billing portal, made on the tap: a portal
+     * link expires minutes after it is made, so the button opens it at once.
+     * `onPage` gets the page on the main thread, or the line that says why
+     * there is none (PortalPages.customerPortal): the call's failure by the
+     * sdk's kind, read from the error this callback was handed (sign in again
+     * for a portal refused before it was sent, busy), never its text. It used
+     * to be fetched once when the device appeared, so a tap opened a link that
+     * may have expired, and did nothing when that fetch had failed.
+     */
+    val openStripePortal: (onPage: (PortalPage) -> Unit) -> Unit = { onPage ->
+        val api = deviceManager.device?.api
+        if (api == null) {
+            PortalPages.unavailable(onPage)
+        } else {
+            api.stripeCreateCustomerPortal(StripeCreateCustomerPortalArgs()) { result, err ->
+                // the kind of the very error this callback was handed
+                val failure = ApiErrorClassifier.sdk.classify(err)
+                val page = PortalPages.customerPortal(result?.url, result?.error != null, failure)
+                if (failure != null) {
+                    Log.i(TAG, "stripe customer portal failed (${failure.kind})")
                 }
-
+                viewModelScope.launch { onPage(page) }
             }
-
         }
-
     }
 
     private fun addProvideEnabledListener(
@@ -1036,9 +1018,6 @@ class SettingsViewModel @Inject constructor(
                 _providePaused.value = device?.providePaused == true
                 _provideMode.value = device?.provideMode ?: Sdk.ProvideModeNone
                 controllerOwner.setDevice(device)
-                if (device != null) {
-                    fetchStripeCustomerPortalUrl()
-                }
             }
         }
     }

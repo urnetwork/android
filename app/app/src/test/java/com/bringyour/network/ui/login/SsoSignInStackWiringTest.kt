@@ -114,18 +114,20 @@ class SsoSignInStackWiringTest {
     }
 
     // ur://oauth/x returns wherever ur://oauth/microsoft does: an add attempt's
-    // to the add sheet, any other to the login, before the catch-all ur:// links
+    // to the add sheet, any other to the login, before the links to the app's
+    // sections and the catch-all ur:// links
     @Test
     fun everyFlavorRoutesTheXReturnAsMicrosofts() {
         for (flavor in FLAVORS) {
             val activity = moduleFile("src/$flavor/java/com/bringyour/network/LoginActivity.kt").readText()
-            val links = between(activity, "intent?.data?.takeIf { firstCreation }?.let { u ->", "navigateToMain()")
+            val links = between(activity, "intent?.data?.takeIf { firstCreation }?.let { u ->", "\n        } else if (app.device != null) {")
             assertTrue(flavor, links.contains("val browserSignIn = browserSignInReturnProvider(u)"))
             val browser = links.indexOf("} else if (browserSignIn != null) {")
             val forward = links.indexOf("forwardBrowserAddSignInReturn(this, browserSignIn, u, MainActivity::class.java)")
             val login = links.indexOf("browserOAuthLogin(browserSignIn, u)")
+            val section = links.indexOf("} else if (SectionLinks.deliver(u.toString())) {")
             val catchAll = links.indexOf("createWithUri(u)")
-            assertTrue(flavor, 0 <= browser && browser < forward && forward < login && login < catchAll)
+            assertTrue(flavor, 0 <= browser && browser < forward && forward < login && login < section && section < catchAll)
             assertTrue(flavor, links.contains("browserSignInReturnRoute("))
             assertTrue(flavor, links.contains("browserSignInStore(this, browserSignIn),"))
 

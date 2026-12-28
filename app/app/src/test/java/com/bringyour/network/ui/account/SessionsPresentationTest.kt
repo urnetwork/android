@@ -173,6 +173,7 @@ class SessionsPresentationTest {
             "auth_code" to R.string.sessions_kind_auth_code,
             "device_adopt" to R.string.sessions_kind_device_adopt,
             "api_key_client" to R.string.sessions_kind_api_key_client,
+            "terminal" to R.string.sessions_kind_terminal,
         )
         for ((kind, labelRes) in expected) {
             assertEquals(kind, labelRes, SessionMethod.fromKind(kind)?.labelRes)

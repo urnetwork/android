@@ -13,6 +13,8 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.Lifecycle
@@ -45,7 +47,8 @@ class MainActivity: AppCompatActivity() {
 
     val activityResultSender = ActivityResultSender(this)
 
-    var subscriptionUpgradeSuccess: Boolean = false
+    // the location or page the last link asked for (takeLink)
+    private var link by mutableStateOf(MainLink())
 
     // whether onCreate's work past the application state has run
     // (createWithApplicationState)
@@ -61,21 +64,18 @@ class MainActivity: AppCompatActivity() {
         val app = application as MainApplication
         // VpnService.prepare is a binder call that can wait seconds on a busy
         // system server: asked off the main thread on the VPN start queue
-        // (VpnStartQueue), its consent intent comes back on the main thread
-        app.vpnStartQueue.submit(work = { VpnService.prepare(this) }) { answer ->
-            // stopped meanwhile: the next start asks again (vpnRequestStart)
-            if (!lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) return@submit
-            answer.onSuccess { intent ->
-                if (intent != null) {
-                    vpnLauncher?.launch(intent)
-                } else {
-//                    onActivityResult(ActivityResult(RESULT_OK, null))
-                    app.startVpnService()
-                }
-            }.onFailure { e ->
-                Log.e(TAG, "VPN prepare failed: ${e.message}", e)
-            }
-        }
+        // (VpnStartQueue), its consent intent comes back on the main thread,
+        // and Android's request is shown once while it is up (askVpnConsent)
+        askVpnConsent(
+            queue = app.vpnStartQueue,
+            prepare = { VpnService.prepare(this) },
+            started = { lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) },
+            wanted = { app.vpnRequestStart },
+            consentLaunch = app.vpnConsentLaunch,
+            launch = { intent -> checkNotNull(vpnLauncher) { "no VPN consent launcher" }.launch(intent) },
+            start = { app.startVpnService() },
+            onFailure = { e -> Log.e(TAG, "VPN prepare failed: ${e.message}", e) },
+        )
     }
 
     fun requestPermissionsThenStartVpnService() {
@@ -91,9 +91,12 @@ class MainActivity: AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
-
         // the appearance setting's theme for the window, from the start
         AppAppearance.apply(this)
+        OpenMainScreens.opened(this) { handedOver ->
+            takeLink(handedOver)
+            confirmUpgrade(handedOver)
+        }
 
         // immutable shadow
         val app = application as MainApplication
@@ -113,6 +116,8 @@ class MainActivity: AppCompatActivity() {
         vpnLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
+            // the request is answered: the next start may show it again
+            app.vpnConsentLaunch.answered()
             if (result.resultCode == RESULT_OK) {
                 app.whenApplicationStateReady(this) {
                     app.startVpnService()
@@ -152,26 +157,12 @@ class MainActivity: AppCompatActivity() {
             return
         }
         createdWithApplicationState = true
+        app.finishMainScreenWhenAnotherSignsIn(this)
 
         val bundleStore = app.device?.networkSpace?.store?.let { BundleStore.fromString(value = it) }
 
         val animateIn = intent.getBooleanExtra("ANIMATE_IN", false)
-        val targetUrl = intent.getStringExtra("TARGET_URL")
-        val defaultLocation = intent.getStringExtra("DEFAULT_LOCATION")
-
-        // the ur.io bridge signed a wallet-connect challenge for the earnings screen
-        // (forwarded by the login activity, which receives the ur:// redirect)
-        intent.getStringExtra(SnWalletConnectExtras.ADDRESS)?.let { address ->
-            val signature = intent.getStringExtra(SnWalletConnectExtras.SIGNATURE) ?: ""
-            val message = intent.getStringExtra(SnWalletConnectExtras.MESSAGE) ?: ""
-            intent.removeExtra(SnWalletConnectExtras.ADDRESS)
-            earningsViewModel.onWalletSigned(address, signature, message)
-        }
-        intent.getStringExtra(SnWalletConnectExtras.ERROR)?.let { error ->
-            intent.removeExtra(SnWalletConnectExtras.ERROR)
-            earningsViewModel.onWalletSignFailed(error)
-        }
-        subscriptionUpgradeSuccess = intent.getBooleanExtra("UPGRADE_SUBSCRIPTION_SUCCESS", false)
+        takeLink(intent)
 
 
         // the theme again, now that the state the setting is read from is ready
@@ -191,8 +182,7 @@ class MainActivity: AppCompatActivity() {
                     subscriptionBalanceViewModel = subscriptionBalanceViewModel,
                     overlayViewModel = overlayViewModel,
                     animateIn = animateIn,
-                    targetLink = targetUrl,
-                    defaultLocation = defaultLocation,
+                    link = link,
                     activityResultSender = activityResultSender,
                     bundleStore = bundleStore,
                     isPro = isPro
@@ -263,9 +253,29 @@ class MainActivity: AppCompatActivity() {
         }
 
         settingsViewModel.checkPermissionStatus(this)
+        confirmUpgrade(intent)
+    }
 
-        if (subscriptionUpgradeSuccess) {
-            subscriptionUpgradeSuccess = false
+    /** What a link hands over in [intent], once: this screen's own, or another's while it is open (OpenMainScreens). */
+    private fun takeLink(intent: Intent) {
+        MainLink.from(intent)?.let { link = it }
+
+        // the ur.io bridge signed a wallet-connect challenge for the earnings screen
+        // (forwarded by the login activity, which receives the ur:// redirect)
+        intent.getStringExtra(SnWalletConnectExtras.ADDRESS)?.let { address ->
+            val signature = intent.getStringExtra(SnWalletConnectExtras.SIGNATURE) ?: ""
+            val message = intent.getStringExtra(SnWalletConnectExtras.MESSAGE) ?: ""
+            intent.removeExtra(SnWalletConnectExtras.ADDRESS)
+            earningsViewModel.onWalletSigned(address, signature, message)
+        }
+        intent.getStringExtra(SnWalletConnectExtras.ERROR)?.let { error ->
+            intent.removeExtra(SnWalletConnectExtras.ERROR)
+            earningsViewModel.onWalletSignFailed(error)
+        }
+    }
+
+    private fun confirmUpgrade(intent: Intent) {
+        if (intent.getBooleanExtra("UPGRADE_SUBSCRIPTION_SUCCESS", false)) {
             intent.removeExtra("UPGRADE_SUBSCRIPTION_SUCCESS")
             // a checkout returned through the login deep link: the overlay follows the
             // server's confirmation (MainNavHost purchaseConfirmedSequence)
@@ -279,6 +289,15 @@ class MainActivity: AppCompatActivity() {
         val app = application as MainApplication
 
         app.vpnRequestStartListener = null
+    }
+
+    override fun onDestroy() {
+        // a finished screen gets no answer to a request it showed: the next
+        // start may show it again (a recreation keeps its launcher's answer)
+        if (isFinishing) {
+            (application as MainApplication).vpnConsentLaunch.answered()
+        }
+        super.onDestroy()
     }
 
     private fun requestNotificationPermissionIfNeeded(shouldRequest: Boolean) {

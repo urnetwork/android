@@ -16,6 +16,7 @@ import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
+import androidx.glance.action.Action
 import androidx.glance.action.actionParametersOf
 import androidx.glance.action.actionStartActivity
 import androidx.glance.action.clickable
@@ -47,6 +48,10 @@ import com.bringyour.network.LoginActivity
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
 import com.bringyour.network.ui.connect.textId
+import com.bringyour.network.ui.components.ComputeBarUi
+import com.bringyour.network.ui.components.computeBarSpoken
+import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.utils.formatByteCountCompact
 import com.bringyour.network.utils.formatByteRate
 import com.bringyour.network.utils.formatPacketRate
@@ -56,7 +61,8 @@ import com.bringyour.network.widgets.render.WidgetColors
 import kotlin.math.roundToInt
 
 /**
- * The Home Screen dashboard: the transfer balance bar, the connected location
+ * The Home Screen dashboard: the transfer balance bar with the compute
+ * balance's under it, the connected location
  * with its provider count (the slow internet pill in its place while the
  * connection is slow), the quick connect button and, at the tall size,
  * the client and provider throughput for the last hour, with the unpaid
@@ -108,19 +114,22 @@ internal fun DashboardContent(entry: WidgetEntry) {
                 // the pill's header is taller than the provider count's: at the
                 // shortest heights the balance's label row gives way, the bar
                 // staying, so nothing clips
-                val balanceLabel = slowInternet == null || dashboardShortKeepsBalanceLabel(
-                    context,
-                    slowInternet,
-                    locationTitle(context, entry),
-                    roomDp = size.height.value - 2 * 14f,
-                )
+                val title = locationTitle(context, entry)
+                val roomDp = size.height.value - 2 * WIDGET_PADDING_DP
                 Column(
                     modifier = GlanceModifier.fillMaxSize(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     DashboardHeader(entry, slowInternet, compact = false)
                     Spacer(GlanceModifier.height(10.dp))
-                    BalanceBar(entry.balance, label = balanceLabel)
+                    if (entry.compute == null) {
+                        val balanceLabel = slowInternet == null || dashboardShortKeepsBalanceLabel(context, slowInternet, title, roomDp)
+                        BalanceBar(entry.balance, label = balanceLabel)
+                    } else {
+                        val labels = dashboardShortLabels(context, slowInternet, title, roomDp)
+                        BalanceBar(entry.balance, label = labels.balance)
+                        ComputeBalanceBar(entry, entry.compute, labels.compute)
+                    }
                 }
             }
             else -> {
@@ -128,12 +137,19 @@ internal fun DashboardContent(entry: WidgetEntry) {
                     DashboardHeader(entry, slowInternet, compact = false)
                     Spacer(GlanceModifier.height(10.dp))
                     BalanceBar(entry.balance)
+                    val pillGrowth = if (slowInternet != null) PILL_HEADER_GROWTH_DP else 0f
+                    val computeLabel = dashboardTallFitsComputeLabel(size.height.value, pillGrowth)
+                    entry.compute?.let { ComputeBalanceBar(entry, it, computeLabel) }
                     Spacer(GlanceModifier.height(10.dp))
                     // the slow internet pill's taller header and the unpaid
                     // data line come out of the charts, so the footer keeps
                     // its place; the line shows where the charts keep their
                     // minimum with it
-                    val headerGrowth = if (slowInternet != null) PILL_HEADER_GROWTH_DP else 0f
+                    val headerGrowth = pillGrowth + when {
+                        entry.compute == null -> 0f
+                        computeLabel -> COMPUTE_GROWTH_DP
+                        else -> COMPUTE_BAR_GROWTH_DP
+                    }
                     val unpaid = entry.tunnel.unpaid?.takeIf {
                         dashboardTallFitsUnpaidLine(size.height.value, headerGrowth)
                     }
@@ -156,8 +172,11 @@ internal fun DashboardContent(entry: WidgetEntry) {
                         Spacer(GlanceModifier.height(UNPAID_LINE_SPACE_DP.dp))
                         UnpaidDataProvidedLine(unpaid)
                     }
-                    Spacer(GlanceModifier.defaultWeight())
-                    Text(footerText(context, entry), style = WidgetTheme.faint, maxLines = 1)
+                    // at the lowest tall heights the footer gives way to the compute balance's bar
+                    if (entry.compute == null || dashboardTallFits(size.height.value, growth)) {
+                        Spacer(GlanceModifier.defaultWeight())
+                        Text(footerText(context, entry), style = WidgetTheme.faint, maxLines = 1)
+                    }
                 }
             }
         }
@@ -177,18 +196,7 @@ internal fun WidgetSurface(
     padding: androidx.compose.ui.unit.Dp = 14.dp,
     content: @Composable () -> Unit,
 ) {
-    val context = LocalContext.current
-    val open = if (entry.isConfigured) {
-        actionStartActivity(
-            ComponentName(context, QuickConnectActivity::class.java),
-            actionParametersOf(
-                QuickConnectActivity.ACTION_PARAMETER to QuickConnectActivity.ACTION_OPEN,
-                QuickConnectActivity.ROUTE_PARAMETER to route,
-            ),
-        )
-    } else {
-        actionStartActivity(ComponentName(context, LoginActivity::class.java))
-    }
+    val open = openApp(LocalContext.current, entry, route)
     Box(
         modifier = GlanceModifier
             .fillMaxSize()
@@ -201,6 +209,20 @@ internal fun WidgetSurface(
         content()
     }
 }
+
+/** Opens the app on the screen [route] names, or on sign-in when there is no account. */
+internal fun openApp(context: Context, entry: WidgetEntry, route: String): Action =
+    if (entry.isConfigured) {
+        actionStartActivity(
+            ComponentName(context, QuickConnectActivity::class.java),
+            actionParametersOf(
+                QuickConnectActivity.ACTION_PARAMETER to QuickConnectActivity.ACTION_OPEN,
+                QuickConnectActivity.ROUTE_PARAMETER to route,
+            ),
+        )
+    } else {
+        actionStartActivity(ComponentName(context, LoginActivity::class.java))
+    }
 
 /**
  * The mark, the location and the quick connect. Under the location, the
@@ -352,6 +374,70 @@ internal fun BalanceBar(balance: WidgetBalanceSnapshot?, label: Boolean = true) 
     }
 }
 
+/** What TalkBack says of the compute balance, and the amount that is written: what is available. */
+internal class ComputeWords(val spoken: String, val amount: String)
+
+internal fun computeWords(context: Context, compute: WidgetComputeSnapshot): ComputeWords {
+    val locale = context.resources.configuration.locales[0]
+    val amount = kitMoney(compute.availableNanoUsd, KitMoney.Balance, locale)
+    val bar = ComputeBarUi(
+        usedNanoUsd = compute.usedNanoUsd,
+        setAsideNanoUsd = compute.setAsideNanoUsd,
+        availableNanoUsd = compute.availableNanoUsd,
+        storageShown = compute.storageShown,
+        storageUsedByteCount = compute.storageUsedByteCount,
+        storageIncludedByteCount = compute.storageIncludedByteCount,
+    )
+    return ComputeWords(spoken = computeBarSpoken(context, locale, bar), amount = amount)
+}
+
+/** The compute balance under the transfer balance. A tap on it opens the app on Compute balance (T7), not on Connect. */
+@Composable
+internal fun ComputeBalanceBar(entry: WidgetEntry, compute: WidgetComputeSnapshot, label: Boolean) {
+    val context = LocalContext.current
+    val words = computeWords(context, compute)
+    Column(
+        modifier = GlanceModifier.fillMaxWidth()
+            .clickable(openApp(context, entry, QuickConnectActivity.ROUTE_COMPUTE_BALANCE))
+            .semantics { contentDescription = words.spoken },
+    ) {
+        Spacer(GlanceModifier.height(COMPUTE_SPACE_DP.dp))
+        if (label) {
+            Row(modifier = GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                Text(context.getString(R.string.account_compute_balance), style = WidgetTheme.caption, maxLines = 1)
+                Spacer(GlanceModifier.defaultWeight())
+                Text(words.amount, style = WidgetTheme.label, maxLines = 1)
+            }
+            Spacer(GlanceModifier.height(4.dp))
+        }
+        ComputeBarImage(compute, widthDp = LocalSize.current.width.value - 2 * WIDGET_PADDING_DP, heightDp = 8f)
+    }
+}
+
+/** The compute balance's bar alone, [widthDp] wide. */
+@Composable
+internal fun ComputeBarImage(compute: WidgetComputeSnapshot, widthDp: Float, heightDp: Float) {
+    val density = widgetBitmapDensity()
+    Image(
+        provider = ImageProvider(
+            BalanceBarRenderer.render(
+                (widthDp * density).roundToInt(),
+                (heightDp * density).roundToInt(),
+                compute,
+                WidgetTheme.computeStorageUsedArgb,
+                WidgetTheme.computeStorageLeftArgb,
+                WidgetTheme.computeUsedArgb,
+                WidgetTheme.computeSetAsideArgb,
+                WidgetTheme.balanceAvailableArgb,
+                density,
+            )
+        ),
+        contentDescription = null,
+        modifier = GlanceModifier.fillMaxWidth().height(heightDp.dp),
+        contentScale = ContentScale.FillBounds,
+    )
+}
+
 @Composable
 private fun ThroughputChart(title: String, entry: WidgetEntry, provider: Boolean, height: androidx.compose.ui.unit.Dp) {
     val context = LocalContext.current
@@ -458,6 +544,19 @@ internal fun dashboardTallFitsUnpaidLine(heightDp: Float, headerGrowthDp: Float)
 internal fun dashboardChartHeightDp(widthDp: Float, heightDp: Float, growthDp: Float): Float =
     ((heightDp - DASHBOARD_TALL_FIXED_DP - growthDp) / 2f)
         .coerceIn(DASHBOARD_CHART_MIN_DP, maxOf(DASHBOARD_CHART_CAP_DP, (widthDp - 2 * WIDGET_PADDING_DP) / 2f))
+
+/** The compute balance under the transfer balance, about: its space, its words' line with the space under it, and its bar. */
+private const val COMPUTE_GROWTH_DP = COMPUTE_SPACE_DP + 19f + 8f
+/** The same without the words. */
+private const val COMPUTE_BAR_GROWTH_DP = COMPUTE_SPACE_DP + 8f
+
+/** Whether the tall layout keeps its footer under charts at their minimum, with [growthDp] of rows that come and go. */
+internal fun dashboardTallFits(heightDp: Float, growthDp: Float): Boolean =
+    DASHBOARD_TALL_FIXED_DP + growthDp + 2 * DASHBOARD_CHART_MIN_DP <= heightDp
+
+/** Whether the tall layout has room for the compute balance's words under [headerGrowthDp] more header; its bar shows anyway. */
+internal fun dashboardTallFitsComputeLabel(heightDp: Float, headerGrowthDp: Float): Boolean =
+    dashboardTallFits(heightDp, headerGrowthDp + COMPUTE_GROWTH_DP)
 
 /** The tall layout's rows other than the charts, with the surface's padding. */
 private const val DASHBOARD_TALL_FIXED_DP = 130f

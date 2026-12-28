@@ -60,6 +60,7 @@ import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.onEscape
 import com.bringyour.network.ui.components.connectArrangementFor
 import com.bringyour.network.ui.components.connectDrawerExpandedHeight
+import com.bringyour.network.ui.device_clock.DeviceClockNotice
 import com.bringyour.network.ui.components.dataInfoShowsFreeRefresh
 import com.bringyour.network.ui.components.mainPaneWidth
 import com.bringyour.network.ui.components.sideBySideSplit
@@ -114,10 +115,7 @@ import com.bringyour.network.PrivateDnsMode
 import com.bringyour.network.privateDnsStrictNoticeHost
 import com.bringyour.network.R
 import com.bringyour.network.ui.theme.floatingEdge
-import com.bringyour.sdk.ConnectGrid
 import com.bringyour.sdk.ConnectLocation
-import com.bringyour.sdk.Id
-import com.bringyour.sdk.ProviderGridPoint
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.navigateToUpgrade
@@ -133,6 +131,7 @@ import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
+import com.bringyour.network.ui.upgrade.OtherPlanNotice
 import com.bringyour.network.ui.upgrade.PaymentPastDueNotice
 import com.bringyour.network.ui.upgrade.rememberUpdatePaymentAction
 import com.bringyour.network.ui.theme.SheetBackground
@@ -187,7 +186,12 @@ fun ConnectScreen(
     val displayState by connectViewModel.displayState.collectAsState()
     val contractStatus by connectViewModel.contractStatus.collectAsState()
     val transportDelay by connectViewModel.transportDelay.collectAsState()
-    val killSwitchNoticeVisible by connectViewModel.killSwitchNoticeVisible.collectAsState()
+    // the sdk's pill stack at the top end, and its toast
+    val pillStack by connectViewModel.pillStack.collectAsState()
+    // the plan, for the pill stack's mode pill (Pro's)
+    LaunchedEffect(isPro) {
+        connectViewModel.setAccountPro(isPro)
+    }
 
     val networkUser by accountViewModel.networkUser.collectAsState()
 
@@ -300,34 +304,25 @@ fun ConnectScreen(
     // For a selected network-peer location, resolve the device name from the live peer list so
     // the drawer shows the same label as the peer list (the location name is a connect-time
     // snapshot that can be a stale client id).
-    val selectedPeerName = connectViewModel.selectedLocation?.connectLocationId?.clientId?.idStr?.let { cid ->
+    val selectedLocation = connectViewModel.selected
+    val selectedPeerName = selectedLocation?.clientId?.let { cid ->
         networkPeersViewModel.connectedProvidePeers.firstOrNull { it.clientId == cid }?.displayName
     }
 
     // the selected location's count from the last locations fetch, not the
     // copy taken when it was selected
-    val selectedLocation = connectViewModel.selectedLocation
     val selectedProviderCount = selectedProviderCount(
-        selectedId = selectedLocation?.connectLocationId?.toString(),
+        selectedId = selectedLocation?.id,
         selectedCount = selectedLocation?.providerCount ?: 0,
-        fetched = sequenceOf(
-            locationsViewModel.connectCountries,
-            locationsViewModel.regions,
-            locationsViewModel.cities,
-            locationsViewModel.devices,
-            locationsViewModel.bestSearchMatches,
-        ).flatMap { it.asSequence() }.map { it.connectLocationId.toString() to it.providerCount },
+        fetched = locationsViewModel.providerCounts,
     )
 
     // the selected location as a favorite, for the star beside it: null when
     // it cannot be one (best available). An exit the connection stays on is
     // kept by its star
-    val selectedCanFavorite = remember(selectedLocation) {
-        selectedLocation != null && Sdk.canFavoriteLocation(selectedLocation)
-    }
-    val selectedFavorite = selectedLocation?.takeIf { selectedCanFavorite }?.let { locationsViewModel.isFavorite(it) }
+    val selectedFavorite = selectedLocation?.takeIf { it.canFavorite }?.let { locationsViewModel.isFavoriteKey(it.id) }
     val toggleSelectedFavorite: () -> Unit = {
-        selectedLocation?.let { locationsViewModel.toggleFavorite(it) }
+        selectedLocation?.location?.let { locationsViewModel.toggleFavorite(it) }
     }
 
     // the connect screen's arrangement for the window (AdaptiveLayout.kt):
@@ -376,7 +371,6 @@ fun ConnectScreen(
                     }
                 },
                 updatedStatus = displayConnectStatus,
-                providerGridPoints = connectViewModel.providerGridPoints,
                 grid = connectViewModel.grid,
                 animatedSuccessPoints = connectViewModel.shuffledSuccessPoints,
                 shuffleSuccessPoints = connectViewModel.shuffleSuccessPoints,
@@ -475,6 +469,10 @@ fun ConnectScreen(
                 pickAnotherLocation = { presentSelectProvider(true) },
                 turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
             )
+            // connected, the window status says the device clock is wrong: how
+            // far, and to set the date and time automatically (sdk
+            // device_clock.go); a tap opens the system date and time settings
+            DeviceClockNotice(connected = displayConnectStatus == ConnectStatus.CONNECTED)
             // the network's client limit holds the device off: what to do
             ClientLimitNotice(navController = navController)
             // the network's proxies use Pro features it does not have
@@ -511,8 +509,9 @@ fun ConnectScreen(
                 belowFoldGap = belowFoldGap,
                 showActions = showActions,
                 locationRowModifier = if (showActions) Modifier else locationRowModifier,
-                selectedLocation = connectViewModel.selectedLocation,
+                selectedLocation = selectedLocation,
                 peerCount = networkPeersViewModel.connectedCount,
+                peerListOff = networkPeersViewModel.listOff,
                 providerDiscoverable = networkPeersViewModel.providerDiscoverable,
                 deviceName = networkPeersViewModel.deviceName,
                 selectedPeerName = selectedPeerName,
@@ -559,7 +558,7 @@ fun ConnectScreen(
                 blockActionsViewModel = blockActionsViewModel,
                 dnsSettingsViewModel = dnsSettingsViewModel,
                 blockerViewModel = blockerViewModel,
-                ipFamilyPoints = connectViewModel.ipFamilyPoints,
+                ipFamilyPoints = connectViewModel.grid.ipFamilyPoints,
                 onReferralClick = {
                     navController.navigate(Route.Referrals)
                 },
@@ -567,12 +566,14 @@ fun ConnectScreen(
                 turnOffPostQuantum = { connectViewModel.setPostQuantumEncryption(false) },
                 refreshBalance = subscriptionBalanceViewModel.fetchSubscriptionBalance,
                 openManageSubscription = openManageSubscription,
-                // a payment that did not go through, under the plan card's plan
+                // a payment that did not go through, and another plan beside a crypto
+                // payment, under the plan card's plan
                 planNotices = {
                     PaymentPastDueNotice(
                         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
                         openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
                     )
+                    OtherPlanNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                 },
             )
         }
@@ -598,10 +599,18 @@ fun ConnectScreen(
                         drawerContent(minSheetHeight, true, belowFoldGap, onFoldMarkerPositioned)
                     },
                     mainContent = {
-                        ConnectMainContent(
-                            graphic = connectGraphic,
-                            status = connectStatusIndicator,
-                        )
+                        // the pill stack's toast at the foot, above the drawer
+                        // and its location row
+                        Box(modifier = Modifier.fillMaxSize()) {
+                            ConnectMainContent(
+                                graphic = connectGraphic,
+                                status = connectStatusIndicator,
+                            )
+                            ConnectPillToast(
+                                stack = pillStack,
+                                modifier = Modifier.align(Alignment.BottomCenter),
+                            )
+                        }
                     }
                 )
             }
@@ -648,17 +657,26 @@ fun ConnectScreen(
                             .padding(top = SlowInternetPillRoom, bottom = 16.dp),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
-                        ConnectGraphicLayout(
-                            minSize = CONNECT_GRAPHIC_MIN_DP.dp,
-                            maxSize = CONNECT_GRAPHIC_PANE_MAX_DP.dp,
-                            topSpacing = 0.dp,
-                            gap = 32.dp,
-                            graphic = connectGraphic,
-                            below = connectStatusIndicator,
+                        // the pill stack's toast at the foot, above the connect buttons
+                        Box(
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .weight(1f),
-                        )
+                        ) {
+                            ConnectGraphicLayout(
+                                minSize = CONNECT_GRAPHIC_MIN_DP.dp,
+                                maxSize = CONNECT_GRAPHIC_PANE_MAX_DP.dp,
+                                topSpacing = 0.dp,
+                                gap = 32.dp,
+                                graphic = connectGraphic,
+                                below = connectStatusIndicator,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                            ConnectPillToast(
+                                stack = pillStack,
+                                modifier = Modifier.align(Alignment.BottomCenter),
+                            )
+                        }
                         Spacer(modifier = Modifier.height(16.dp))
                         Box(modifier = Modifier.widthIn(max = PaneActionsMaxWidth)) {
                             paneActions()
@@ -707,7 +725,7 @@ fun ConnectScreen(
                                     .padding(horizontal = 16.dp, vertical = 8.dp)
                             ) {
                                 OpenProviderListButton(
-                                    selectedLocation = connectViewModel.selectedLocation,
+                                    selectedLocation = selectedLocation,
                                     selectedPeerName = selectedPeerName,
                                     providerCount = selectedProviderCount,
                                     getLocationColor = locationsViewModel.getLocationColor,
@@ -780,12 +798,14 @@ fun ConnectScreen(
                                 totalReferrals = totalReferrals,
                                 dailyByteCount = dailyByteCount,
                                 onReferralClick = { navController.navigate(Route.Referrals) },
-                                // a payment that did not go through, under the plan
+                                // a payment that did not go through, and another plan
+                                // beside a crypto payment, under the plan
                                 planNotices = {
                                     PaymentPastDueNotice(
                                         subscriptionBalanceViewModel = subscriptionBalanceViewModel,
                                         openUpgrade = { navController.navigateToUpgrade(Sdk.PaywallEntryPointPaymentFailed) },
                                     )
+                                    OtherPlanNotice(subscriptionBalanceViewModel = subscriptionBalanceViewModel)
                                 },
                             )
 
@@ -802,33 +822,42 @@ fun ConnectScreen(
                     }
                 },
                 // above (in tabletop, on the raised half): the connect graphic,
-                // its status and the peers online
+                // its status and the peers online, and the pill stack's toast
+                // at the foot, above the location row
                 connectPane = {
-                    ConnectGraphicLayout(
-                        minSize = CONNECT_GRAPHIC_MIN_DP.dp,
-                        maxSize = CONNECT_GRAPHIC_PANE_MAX_DP.dp,
-                        topSpacing = 0.dp,
-                        gap = 24.dp,
-                        graphic = connectGraphic,
-                        below = {
-                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                connectStatusIndicator()
-                                Spacer(modifier = Modifier.height(12.dp))
-                                NetworkPeersStatusLine(
-                                    peerCount = networkPeersViewModel.connectedCount,
-                                    onClick = { presentSelectProvider(true) },
-                                    horizontalArrangement = Arrangement.Center,
+                    Box(modifier = Modifier.fillMaxSize()) {
+                        ConnectGraphicLayout(
+                            minSize = CONNECT_GRAPHIC_MIN_DP.dp,
+                            maxSize = CONNECT_GRAPHIC_PANE_MAX_DP.dp,
+                            topSpacing = 0.dp,
+                            gap = 24.dp,
+                            graphic = connectGraphic,
+                            below = {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    connectStatusIndicator()
+                                    Spacer(modifier = Modifier.height(12.dp))
+                                    NetworkPeersStatusLine(
+                                        peerCount = networkPeersViewModel.connectedCount,
+                                        listOff = networkPeersViewModel.listOff,
+                                        onManageDevices = { navController.navigate(Route.ManageDevices) },
+                                        onClick = { presentSelectProvider(true) },
+                                        horizontalArrangement = Arrangement.Center,
+                                    )
+                                }
+                            },
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .windowInsetsPadding(
+                                    WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
                                 )
-                            }
-                        },
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .windowInsetsPadding(
-                                WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
-                            )
-                            .padding(horizontal = 16.dp)
-                            .padding(top = SlowInternetPillRoom, bottom = 16.dp),
-                    )
+                                .padding(horizontal = 16.dp)
+                                .padding(top = SlowInternetPillRoom, bottom = 16.dp),
+                        )
+                        ConnectPillToast(
+                            stack = pillStack,
+                            modifier = Modifier.align(Alignment.BottomCenter),
+                        )
+                    }
                 },
             )
         }
@@ -852,9 +881,10 @@ fun ConnectScreen(
         } else {
             Dp.Unspecified
         }
-        // the top end's notices, one under the other: the slow internet pill,
-        // then the kill switch notice (owner, 2026-12-07), which takes the
-        // pill's spot when the pill is not up
+        // the top end, one under the other on one end edge: the slow internet
+        // pill (its own rule), then the sdk's pill stack (owner, 2026-12-21:
+        // the mode pill, the kill switch or system stop notice, the
+        // post-quantum pill), which takes the pill's spot when it is not up
         Column(
             modifier = Modifier
                 .align(Alignment.TopEnd)
@@ -866,13 +896,12 @@ fun ConnectScreen(
                 available = displayConnectStatus != ConnectStatus.DISCONNECTED,
                 hidden = referralToastVisible,
                 setPillVisible = connectViewModel.setSlowInternetPillVisible,
-                stackGap = NoticeStackGap,
+                stackGap = PillStackGap,
             )
-            // the sdk's notice, while the connect controls show disconnected
-            // too: a tap's connecting shows before the sdk's status moves
-            KillSwitchNotice(
-                visible = killSwitchNoticeVisible && displayConnectStatus == ConnectStatus.DISCONNECTED,
+            ConnectPillStack(
+                stack = pillStack,
                 hidden = referralToastVisible,
+                toggleMode = connectViewModel.toggleConnectMode,
                 modifier = Modifier.padding(end = 16.dp),
             )
         }
@@ -933,6 +962,14 @@ fun ConnectScreen(
                     lazyListState = dialogListState,
                     refreshLocations = locationsViewModel.refreshLocations,
                     networkPeers = networkPeersViewModel.connectedProvidePeers,
+                    onPeerListOff = if (networkPeersViewModel.listOff) {
+                        {
+                            setLocationPickerOpen(false)
+                            navController.navigate(Route.ManageDevices)
+                        }
+                    } else {
+                        null
+                    },
                     onConnectPeer = { peer ->
                         networkPeersViewModel.connectLocationForPeer(peer)?.let { location ->
                             connectViewModel.connect(location)
@@ -1428,13 +1465,10 @@ private val SheetPullThreshold = 56.dp
 
 /**
  * Room at the top of a connect pane for the slow internet pill above the
- * graphic, or the kill switch notice, which takes the pill's spot when it
+ * graphic, or the pill stack's first pill, which takes the pill's spot when it
  * shows alone.
  */
 private val SlowInternetPillRoom = 48.dp
-
-/** The gap between the slow internet pill and the kill switch notice stacked under it. */
-private val NoticeStackGap = 8.dp
 
 /** The connect buttons at the foot of a connect pane keep to a readable width. */
 private val PaneActionsMaxWidth = 400.dp

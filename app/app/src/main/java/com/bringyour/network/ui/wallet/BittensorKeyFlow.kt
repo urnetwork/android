@@ -29,6 +29,8 @@ data class BittensorKeyCardInfo(
     val offersWallet: Boolean = false,
     val offersFinishSetup: Boolean = false,
     val offersKeyScreen: Boolean = false,
+    // the link to the convert screen
+    val offersConvert: Boolean = false,
     val replacesPayoutWallet: Boolean = false,
     val ownerOnly: Boolean = false,
     val payoutsStartNextEpoch: Boolean = false,
@@ -184,6 +186,7 @@ class SdkBittensorKeyFlow(api: Api?, networkId: String, store: BittensorLocalKey
                 offersWallet = card.offersWallet,
                 offersFinishSetup = card.offersFinishSetup,
                 offersKeyScreen = card.offersKeyScreen,
+                offersConvert = card.offersConvert,
                 replacesPayoutWallet = card.replacesPayoutWallet,
                 ownerOnly = card.ownerOnly,
                 payoutsStartNextEpoch = card.payoutsStartNextEpoch,

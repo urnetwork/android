@@ -112,6 +112,7 @@ class SessionsScreenModelTest {
         },
         post = { posted.addLast(it) },
         clock = { clockMillis },
+        signOutHere = { events.add("sign out here") },
     )
 
     private fun runPosted() {
@@ -540,8 +541,8 @@ class SessionsScreenModelTest {
         val confirmation = model.confirmation as SessionsConfirmation.SignOut
         assertTrue(confirmation.row.current)
         model.confirm()
-        // the sdk signs this app out on success; the app's logout flow follows
-        assertEquals(listOf("a#1:revoke:$current"), events)
+        // Account's Sign out, which asks what would be lost here, and never the bare revocation
+        assertEquals(listOf("sign out here"), events)
     }
 
     @Test

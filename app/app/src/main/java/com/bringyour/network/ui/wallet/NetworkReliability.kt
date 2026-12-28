@@ -18,9 +18,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.mutableDoubleStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,43 +46,18 @@ import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextOnBackground
 import com.bringyour.network.ui.theme.TextPrimary
-import com.bringyour.network.utils.sdkFloat64ListToArray
-import com.bringyour.network.utils.sdkIntListToArray
-import com.bringyour.sdk.CountryMultiplier
-import com.bringyour.sdk.ReliabilityChartRunList
-import com.bringyour.sdk.ReliabilityWindow
-import com.bringyour.sdk.Sdk
 import java.util.Locale
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
 
+/** Draws a reading of the network's reliability window (readNetworkReliability), made off the main thread. */
 @Composable
 fun NetworkReliability(
-    reliabilityWindow: ReliabilityWindow?
+    reliabilityWindow: NetworkReliabilityReading?
 ) {
 
-    val countryMultipliers = remember { mutableStateListOf<CountryMultiplier>() }
-
-    LaunchedEffect(reliabilityWindow) {
-        val countryMultipliersList = reliabilityWindow?.countryMultipliers
-
-        val n = countryMultipliersList?.len() ?: 0
-        val list = mutableListOf<CountryMultiplier>()
-
-        for (i in 0 until n) {
-
-            val cm = countryMultipliersList?.get(i)
-
-            if (cm != null && cm.reliabilityMultiplier > 1.0) {
-                list.add(cm)
-            }
-
-        }
-
-        countryMultipliers.clear()
-        countryMultipliers.addAll(list)
-    }
+    val countryMultipliers = reliabilityWindow?.countryMultipliers ?: emptyList()
 
     Box(
         modifier =
@@ -137,7 +109,7 @@ fun NetworkReliability(
 
 @Composable
 private fun CountryMultipliers(
-    countryMultipliers: List<CountryMultiplier>
+    countryMultipliers: List<NetworkReliabilityCountry>
 ) {
 
     val highlightMultiplierThreshold = 2.0
@@ -208,73 +180,13 @@ private fun CountryMultipliers(
 
 }
 
-/**
- * How the window's buckets draw (sdk ReliabilityChart), as ranges of bucket
- * indexes: the stretches the lines draw, and the excused ones, a network-wide
- * event that counts against no one, drawn as a gap under a band.
- */
-private data class ReliabilityChartRuns(
-    val drawRuns: List<IntRange>,
-    val excusedRuns: List<IntRange>,
-    val showExcusedLegend: Boolean,
-)
-
-private fun reliabilityChartRanges(runs: ReliabilityChartRunList?): List<IntRange> {
-    val n = runs?.len() ?: 0L
-    val ranges = mutableListOf<IntRange>()
-    for (i in 0L until n) {
-        val run = runs?.get(i) ?: continue
-        ranges.add(run.startIndex.toInt() until run.endIndex.toInt())
-    }
-    return ranges
-}
-
 @Composable
-private fun NetworkReliabilityChart(reliabilityWindow: ReliabilityWindow) {
-    val weights = remember { mutableStateListOf<Double>() }
-    val averageWeightLine = remember { mutableStateListOf<Double>() }
-    val mean = remember { mutableDoubleStateOf(0.0) }
-    val clients = remember { mutableStateListOf<Long>() }
-
-    // keyed on the window, whose version changes with its lists; the chart's
-    // own equals cannot see a change of its runs
-    val chartRuns = remember(reliabilityWindow) {
-        val chart = Sdk.reliabilityChartOf(reliabilityWindow)
-        ReliabilityChartRuns(
-            drawRuns = reliabilityChartRanges(chart.drawRuns),
-            excusedRuns = reliabilityChartRanges(chart.excusedRuns),
-            showExcusedLegend = chart.showExcusedLegend,
-        )
-    }
-
-    LaunchedEffect(reliabilityWindow) {
-        mean.doubleValue = reliabilityWindow.meanReliabilityWeight
-        weights.clear()
-        if (reliabilityWindow.reliabilityWeights != null) {
-            // performance is kind of bad rendering all points, so we subsample data
-            val sampledWeights = sdkFloat64ListToArray(reliabilityWindow.reliabilityWeights)
-//                 .filterIndexed { index, _ -> index % 4 == 0 }
-            weights.addAll(sampledWeights)
-        }
-
-        // Create average line with the same mean value for each point
-        val arr = mutableListOf<Double>()
-        for (i in 0 until weights.count()) {
-            arr.add(mean.doubleValue)
-        }
-        averageWeightLine.clear()
-        averageWeightLine.addAll(arr)
-
-        clients.clear()
-        if (reliabilityWindow.clientCounts != null) {
-            val sampledClients = sdkIntListToArray(reliabilityWindow.clientCounts)
-//                 .filterIndexed { index, _ -> index % 4 == 0 }
-            clients.addAll(sampledClients)
-        }
-    }
+private fun NetworkReliabilityChart(reading: NetworkReliabilityReading) {
+    val mean = reading.meanReliabilityWeight
+    val chartRuns = reading.chartRuns
 
     // Skip drawing if data is empty
-    if (weights.isEmpty() || clients.isEmpty()) {
+    if (reading.weights.isEmpty() || reading.clients.isEmpty()) {
         return
     }
 
@@ -286,9 +198,11 @@ private fun NetworkReliabilityChart(reliabilityWindow: ReliabilityWindow) {
     val excusedBandColor = MainBorderBase
     val rightPadding = 50f
 
-    val weightsData = remember(weights) { weights.map { it.toFloat() } }
-    val averageWeightsData = remember(averageWeightLine) { averageWeightLine.map { it.toFloat() } }
-    val clientsData = remember(clients) { clients.map { it.toFloat() } }
+    // each reading is a new value, so a new poll redraws
+    val weightsData = remember(reading) { reading.weights.map { it.toFloat() } }
+    // the average line: the mean at each point
+    val averageWeightsData = remember(reading) { List(reading.weights.size) { mean.toFloat() } }
+    val clientsData = remember(reading) { reading.clients.map { it.toFloat() } }
 
     val maxClientsValue = remember(clientsData) { clientsData.maxOrNull() ?: 1f }
 
@@ -308,7 +222,7 @@ private fun NetworkReliabilityChart(reliabilityWindow: ReliabilityWindow) {
             color = TextMuted
         )
 
-        Text("${String.format(Locale.US, "%,.2f", mean.doubleValue)}", style = HeadingLargeCondensed)
+        Text("${String.format(Locale.US, "%,.2f", mean)}", style = HeadingLargeCondensed)
 
         Box(
             modifier = Modifier

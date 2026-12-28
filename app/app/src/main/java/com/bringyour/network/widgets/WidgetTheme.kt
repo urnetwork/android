@@ -9,6 +9,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.bringyour.network.ui.theme.DarkURColors
+import com.bringyour.network.ui.theme.Green700
 
 /**
  * The app's palette for the widgets: the dark theme's (DarkURColors), like
@@ -41,6 +42,12 @@ object WidgetTheme {
     val balanceUsedArgb: Int = palette.blueMedium.toArgb()
     val balancePendingArgb: Int = palette.red.toArgb()
     val balanceAvailableArgb: Int = palette.textFaint.toArgb()
+
+    /** The compute balance bar's segments, as the app's ComputeBar draws them; what is available has the usage bar's own. */
+    val computeUsedArgb: Int = palette.pink.toArgb()
+    val computeSetAsideArgb: Int = palette.amber.toArgb()
+    val computeStorageUsedArgb: Int = palette.green.toArgb()
+    val computeStorageLeftArgb: Int = Green700.toArgb()
 
     /** The throughput charts: bytes in green, packets in pink, for the client and the provider alike (the app's TransferChart). */
     val byteSeriesArgb: Int = palette.green.toArgb()

@@ -89,6 +89,34 @@ class VpnStartStateWiringTest {
         }
     }
 
+    /**
+     * Every flavor's main screen shows Android's request through the
+     * application's one VpnConsentLaunch, while the app still wants it, and
+     * lets the next start show it once it is answered or can no longer be.
+     */
+    @Test
+    fun everyMainScreenShowsOneRequestAtATime() {
+        val application = normalized(MAIN_APPLICATION)
+        assertTrue(application.contains("internal val vpnConsentLaunch = VpnConsentLaunch()"))
+        for (path in MAIN_ACTIVITIES) {
+            val activity = normalized(path)
+            val prepare = body(activity, "private fun prepareVpnService(")
+            for (part in listOf(
+                "wanted = { app.vpnRequestStart },",
+                "consentLaunch = app.vpnConsentLaunch,",
+                "launch = { intent -> checkNotNull(vpnLauncher) { \"no VPN consent launcher\" }.launch(intent) },",
+                "start = { app.startVpnService() },",
+            )) {
+                assertTrue("$path lacks `$part`", prepare.contains(part))
+            }
+            assertFalse(path, activity.contains("vpnLauncher?.launch("))
+            val launcher = body(activity, "vpnLauncher = registerForActivityResult(")
+            assertTrue(path, launcher.startsWith("{ result -> app.vpnConsentLaunch.answered() if (result.resultCode == RESULT_OK) {"))
+            val destroy = body(activity, "override fun onDestroy(")
+            assertTrue(path, destroy.contains("if (isFinishing) { (application as MainApplication).vpnConsentLaunch.answered() }"))
+        }
+    }
+
     /** A decline clears the connect as a Disconnect and is recorded; the start asks only when allowed. */
     @Test
     fun aDeclineClearsTheConnectAndTheStartAsksOnlyWhenAllowed() {

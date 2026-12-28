@@ -140,6 +140,12 @@ internal fun sdkCantReachOnStall(previousStallReason: String, stallReason: Strin
     Sdk.cantReachOnStall(previousStallReason, stallReason)
 
 /**
+ * The person closed the prompt (sdk cant_reach.go NoteCantReachClosed): failed
+ * calls don't raise it again until URnetwork answers, or a sign-in fails.
+ */
+internal fun sdkNoteCantReachClosed() = Sdk.noteCantReachClosed()
+
+/**
  * Whether an api failure raises the prompt: the app could not reach URnetwork
  * (a network level failure), as opposed to the platform answering with an auth
  * or validation error, and not just once. The sdk decides (`cantReachText`,
@@ -185,6 +191,7 @@ fun isUrnetworkUnreachable(
 class CantReachPrompt(
     private val cantReachText: (String) -> Boolean = ::sdkIsCantReachError,
     private val cantReachOnStall: (String, String) -> Boolean = ::sdkCantReachOnStall,
+    private val noteCantReachClosed: () -> Unit = ::sdkNoteCantReachClosed,
 ) {
     private val visibleState = MutableStateFlow(false)
     val visible: StateFlow<Boolean> = visibleState.asStateFlow()
@@ -249,7 +256,16 @@ class CantReachPrompt(
         }
     }
 
-    /** The user closed it, or a sign-in landed. */
+    /**
+     * The user closed it. The balance is read every minute, so without a
+     * connection the prompt was back over the page within a minute of a Close.
+     */
+    fun close() {
+        noteCantReachClosed()
+        dismiss()
+    }
+
+    /** It is over: a sign-in landed, or the user opened the picker. */
     fun dismiss() {
         synchronized(this) {
             raisedByStallReason = null

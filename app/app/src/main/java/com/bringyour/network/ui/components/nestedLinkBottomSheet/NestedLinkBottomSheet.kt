@@ -17,6 +17,7 @@ import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.BottomSheetScaffoldState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.bringyour.network.MainLink
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.connect.ConnectViewModel
@@ -54,32 +56,36 @@ import kotlin.text.titlecase
 @Composable
 fun NestedLinkBottomSheet(
     scaffoldState: BottomSheetScaffoldState,
-    targetLink: String?,
-    defaultLocation: String?,
+    link: MainLink,
     connectViewModel: ConnectViewModel,
     nestedLinkBottomSheetViewModel: NestedLinkBottomSheetViewModel = hiltViewModel(),
     content: @Composable () -> Unit,
 ) {
+
+    val targetLink = link.targetUrl
+    val defaultLocation = link.defaultLocation
 
     val connectStatus by connectViewModel.connectStatus.collectAsState()
     val fetchLocationsState by remember { nestedLinkBottomSheetViewModel.filterLocationsState }.collectAsState()
     val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
 
-    LaunchedEffect(defaultLocation) {
+    LaunchedEffect(link) {
         if (!defaultLocation.isNullOrEmpty()) {
             nestedLinkBottomSheetViewModel.filterLocations(defaultLocation)
         }
     }
 
-    LaunchedEffect(targetLink) {
+    LaunchedEffect(link) {
         nestedLinkBottomSheetViewModel.setTargetLink(targetLink)
     }
 
-    // if the default locations or taget link changes
-    // reset the prompt complete state
-    LaunchedEffect(defaultLocation, targetLink) {
+    // a new link asks again, also one that came while the app was open
+    LaunchedEffect(link) {
         nestedLinkBottomSheetViewModel.setPromptComplete(false)
+        if (defaultLocation != null && scaffoldState.bottomSheetState.currentValue != SheetValue.Expanded) {
+            scaffoldState.bottomSheetState.expand()
+        }
     }
 
     LaunchedEffect(connectStatus) {

@@ -33,9 +33,9 @@ import kotlinx.coroutines.withContext
  * the call's own text. Closing the dialog leaves the token saved, so the
  * sign-in screens offer it again next time.
  *
- * Another network of the person's (MainApplication.openNetwork) signs in at
- * once: they asked for it on the screen before. The button is there to try
- * again.
+ * Another network of the person's (MainApplication.switchNetwork), whose
+ * sign-in the app stopped in, signs in at once: they asked for it before. The
+ * button is there to try again.
  */
 @Composable
 fun FinishSigningInOffer() {

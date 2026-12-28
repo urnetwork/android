@@ -33,13 +33,10 @@ class VpnTunnelBuilderTest {
         private const val IPV6_PREFIX_LENGTH = 64
 
         private const val OWNER = "com.example.tunnel.owner"
-        private const val DEFAULT_EXCLUDED_APP = "com.example.default.excluded"
-        private const val DEFAULT_EXCLUDED_ABSENT_APP = "com.example.default.absent"
         private const val INCLUDED_APP = "com.example.included"
         private const val EXCLUDED_APP = "com.example.excluded"
         private const val ABSENT_APP = "com.example.absent"
-        private val installedPackageNames = setOf(OWNER, DEFAULT_EXCLUDED_APP, INCLUDED_APP, EXCLUDED_APP)
-        private val defaultExcludedPackageNames = listOf(DEFAULT_EXCLUDED_APP, DEFAULT_EXCLUDED_ABSENT_APP)
+        private val installedPackageNames = setOf(OWNER, INCLUDED_APP, EXCLUDED_APP)
 
         // the minimum, below Q (no setMetered), the last below 33, 33 and the target
         private val apiLevels = listOf(26, 28, 29, 32, 33, 36)
@@ -182,7 +179,6 @@ class VpnTunnelBuilderTest {
                 ipv6PrefixLength = IPV6_PREFIX_LENGTH,
                 routes = routes,
                 packageName = OWNER,
-                defaultExcludedPackageNames = defaultExcludedPackageNames,
             )
             return builder
         }
@@ -225,6 +221,40 @@ class VpnTunnelBuilderTest {
                     assertFalse("${mode.name}, API $apiLevel: local $address is captured", builder.captures(address))
                 }
             }
+        }
+    }
+
+    /**
+     * The network's own devices have private and shared addresses, which the
+     * tunnel leaves out. Their routes take them back in on every API, also
+     * where the older one left out nothing by name, and only them. The
+     * exclusions stay as they were.
+     */
+    @Test
+    fun everyCapturingModeTakesTheNetworksOwnDevicesOnEveryApi() {
+        val own = listOf("100.96.7.0/24", "10.20.30.40/32", "fd00:7:1::/48")
+        for (mode in capturingModes) {
+            for (apiLevel in apiLevels) {
+                val name = "${mode.name}, API $apiLevel"
+                val before = build(mode.configuration, apiLevel)
+                val builder = build(mode.configuration.copy(bridgeRoutes = own), apiLevel)
+                assertEquals(name, before.calls + canonicalTexts(own).map { "addRoute $it" }, builder.calls)
+                for (address in listOf("100.96.7.9", "10.20.30.40", "fd00:7:1::9")) assertTrue("$name: $address", builder.captures(address))
+                for (address in listOf("100.96.8.9", "10.20.30.41", "192.168.1.1", "fd00:8::1")) assertFalse("$name: $address", builder.captures(address))
+            }
+        }
+    }
+
+    @Test
+    fun aRouteThatIsNoneCostsNoTunnelAndAnEscapeTakesNone() {
+        val odd = listOf("", "printer.example", "10.20.30.0/33", "10.20.30.40/32")
+        for (apiLevel in apiLevels) {
+            assertEquals(
+                build(connected(), apiLevel).calls + "addRoute 10.20.30.40/32",
+                build(connected().copy(bridgeRoutes = odd), apiLevel).calls,
+            )
+            val offline = configuration(offline = true, connected = false, killSwitch = false, connectRequested = true)
+            assertEquals(build(offline, apiLevel).calls, build(offline.copy(bridgeRoutes = odd), apiLevel).calls)
         }
     }
 
@@ -389,14 +419,35 @@ class VpnTunnelBuilderTest {
         assertTrue(builder.calls.contains("addAllowedApplication $ABSENT_APP"))
     }
 
-    /** Denylist: the owner first, then the default excluded apps and the user's, absent ones skipped. */
+    /**
+     * Every included app was removed after the installed apps were read: Android takes the empty allowlist as every
+     * app, and the owner stays out of its own tunnel until the next read answers.
+     */
     @Test
-    fun perAppSplitTunnelWithExcludedAppsDisallowsThemWithTheOwnerAndTheDefaults() {
+    fun anAllowlistWithNoAppLeftKeepsTheOwnerOut() {
+        val configuration = configuration(
+            connected = true,
+            killSwitch = false,
+            connectRequested = true,
+            includedAppIds = setOf(ABSENT_APP),
+        )
+        assertEquals(VpnPacketFlowMode.PER_APP_ALLOWLIST, configuration.packetFlowMode)
+        val builder = build(configuration, 33)
+        assertTrue(builder.allowedPackageNames.isEmpty())
+        assertEquals(listOf(OWNER), builder.disallowedPackageNames)
+    }
+
+    /**
+     * Denylist: the owner first, then the plan's bypass apps (the user's and
+     * the sdk's default rules alike), absent ones skipped.
+     */
+    @Test
+    fun perAppSplitTunnelWithExcludedAppsDisallowsThemWithTheOwner() {
         val builder = build(capturingModes.first { it.name == "per-app split tunnel with excluded apps" }.configuration, 33)
-        assertEquals(listOf(OWNER, DEFAULT_EXCLUDED_APP, EXCLUDED_APP), builder.disallowedPackageNames)
+        assertEquals(listOf(OWNER, EXCLUDED_APP), builder.disallowedPackageNames)
         assertTrue(builder.allowedPackageNames.isEmpty())
         assertEquals(
-            listOf(OWNER, DEFAULT_EXCLUDED_APP, DEFAULT_EXCLUDED_ABSENT_APP, EXCLUDED_APP, ABSENT_APP),
+            listOf(OWNER, EXCLUDED_APP, ABSENT_APP),
             builder.calls.filter { it.startsWith("addDisallowedApplication ") }.map { it.substringAfter(' ') },
         )
     }
@@ -430,8 +481,6 @@ class VpnTunnelBuilderTest {
                 "setBlocking false",
                 "setUnderlyingNetworks null",
                 "addDisallowedApplication $OWNER",
-                "addDisallowedApplication $DEFAULT_EXCLUDED_APP",
-                "addDisallowedApplication $DEFAULT_EXCLUDED_ABSENT_APP",
             ) + (if (29 <= apiLevel) listOf("setMetered false") else listOf()) + listOf(
                 "allowFamily IPV4",
                 "allowFamily IPV6",
@@ -447,6 +496,42 @@ class VpnTunnelBuilderTest {
             }
             val ipv6Routes = canonicalTexts(VpnRouteFixtures.captureRoutesIpv6).map { "addRoute $it" }
             assertEquals("API $apiLevel", head + ipv4Routes + ipv6Routes, build(connected(), apiLevel).calls)
+        }
+    }
+
+    /**
+     * The interface held for the user's connect before the device has its
+     * destination (VpnPacketFlowConfiguration.held) is built as the
+     * connection's is, call for call, on every API and with a split: the
+     * packet flow that starts on it once the destination is set
+     * (vpnTunnelStep's START_HELD_FLOW) runs on the interface the connect
+     * would have established. So the app itself (its own API calls) and the
+     * apps the user excluded stay outside it, the local network stays off it,
+     * and every public destination is captured.
+     */
+    @Test
+    fun theHeldInterfaceIsBuiltAsTheConnectionsIs() {
+        for (apiLevel in apiLevels) {
+            for (excludedAppIds in listOf(emptySet<String>(), setOf(EXCLUDED_APP))) {
+                val connecting = configuration(
+                    connected = false,
+                    killSwitch = false,
+                    connectRequested = true,
+                    excludedAppIds = excludedAppIds,
+                )
+                val held = connecting.copy(held = true)
+                assertEquals(VpnPacketFlowMode.DENYLIST, held.packetFlowMode)
+                val builder = build(held, apiLevel)
+                assertEquals("API $apiLevel", build(connecting, apiLevel).calls, builder.calls)
+                assertTrue(builder.disallowedPackageNames.contains(OWNER))
+                assertEquals(excludedAppIds.isNotEmpty(), builder.disallowedPackageNames.contains(EXCLUDED_APP))
+                for (address in localProbesIpv4 + localProbesIpv6) {
+                    assertFalse("API $apiLevel: the held interface captures $address", builder.captures(address))
+                }
+                for (address in publicProbesIpv4 + publicProbesIpv6) {
+                    assertTrue("API $apiLevel: the held interface does not capture $address", builder.captures(address))
+                }
+            }
         }
     }
 

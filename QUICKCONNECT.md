@@ -146,6 +146,17 @@ dialog) or `NEEDS_APP` (logged out / not initialized). Used by:
   `Theme.NoDisplay` trampoline that applies the request and finishes,
   opening the app only for `NEEDS_APP` / `NEEDS_CONSENT`. The Android
   counterpart of the iOS Siri / Shortcuts intents.
+- **Only the app starts the trampoline** (security inbox 122, owner
+  2026-12-17): `QuickConnectActivity` is not exported and declares no
+  intent filter. The launcher starts a static shortcut as the app, and the
+  widgets and notifications hold the app's PendingIntents, so each names it
+  by class. Another app cannot connect, disconnect or toggle through it, and
+  a request it does not know only opens the app. Changelog: automation apps
+  such as Tasker can no longer connect or disconnect URnetwork through its
+  shortcuts. The hotspot proxy's devices links (`urnetwork://hotspot-proxy`),
+  the one link other apps are meant to open, go to
+  `HotspotProxyLinkActivity`, exported and view only.
+  `test-exported-components_test.go` pins what is exported and why.
 - **The widgets' button** — the same trampoline with `QUICK_TOGGLE`
   (section 4).
 - **The notification's Disconnect action** — unchanged.
@@ -237,7 +248,8 @@ peers first (the SDK's row order).
 | path | role |
 | --- | --- |
 | `QuickConnect.kt` | the shared connect/disconnect path and its results |
-| `QuickConnectActivity.kt`, `res/xml/shortcuts.xml` | trampoline + launcher shortcuts |
+| `QuickConnectActivity.kt`, `res/xml/shortcuts.xml` | trampoline (not exported) + launcher shortcuts |
+| `HotspotProxyLinkActivity.kt` | the exported, view-only entry for the hotspot proxy's devices links |
 | `QuickConnectTileService.kt` | the polished tile |
 | `widgets/WidgetSnapshot.kt` | snapshot model, accumulator, file store |
 | `widgets/WidgetSnapshotWriter.kt` | the in-process writer and reload throttle |

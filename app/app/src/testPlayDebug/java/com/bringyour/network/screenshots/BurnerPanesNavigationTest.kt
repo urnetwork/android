@@ -10,12 +10,12 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.network.ui.Route
-import com.bringyour.network.ui.burner.BurnerMailPlace
 import com.bringyour.network.ui.burner.BurnerPane
 import com.bringyour.network.ui.burner.BurnerPanes
 import com.bringyour.network.ui.burner.BurnerRoute
-import com.bringyour.network.ui.burner.burnerPlace
+import com.bringyour.network.ui.burner.mailPlace
 import com.bringyour.network.ui.burner.openFromBurnerHome
+import com.bringyour.network.ui.burner.mail.MailPlace
 import com.bringyour.network.ui.burner.openFromBurnerList
 import com.bringyour.network.ui.burner.rememberBurnerPanes
 import com.bringyour.network.ui.components.LocalWindowLayout
@@ -78,12 +78,12 @@ class BurnerPanesNavigationTest : ScreenshotTest() {
             .dropWhile { it != "BurnerHome" }
     }
 
-    private fun assertPanes(start: List<BurnerPane>, chosen: BurnerRoute?, message: String, list: BurnerMailPlace?) {
+    private fun assertPanes(start: List<BurnerPane>, chosen: BurnerRoute?, message: String, list: MailPlace?) {
         compose.waitForIdle()
         assertEquals(start, panes.start)
         assertEquals(chosen, panes.chosen)
         assertEquals(message, panes.message)
-        assertEquals(list, panes.list?.burnerPlace())
+        assertEquals(list, panes.list?.mailPlace())
         // a pane that stands has the place in the back stack it draws from
         assertNotNull(panes.home)
     }
@@ -112,7 +112,7 @@ class BurnerPanesNavigationTest : ScreenshotTest() {
         // outside Burner there are none
         assertEquals(listOf<BurnerPane>(), panes.start)
         openAll()
-        val sam = BurnerMailPlace.Inbox("sam@net.example")
+        val sam = MailPlace.Inbox("sam@net.example")
         val both = listOf(BurnerPane.HOME, BurnerPane.LIST)
         assertPanes(both, BurnerRoute.Inbox("sam@net.example"), second, sam)
         // what a message opens stands in its place, the list still beside it
@@ -147,7 +147,7 @@ class BurnerPanesNavigationTest : ScreenshotTest() {
     fun twoPanesKeepTheListBesideTheMessageAndTheHomeBesideTheList() {
         show()
         openAll()
-        val sam = BurnerMailPlace.Inbox("sam@net.example")
+        val sam = MailPlace.Inbox("sam@net.example")
         assertPanes(listOf(BurnerPane.LIST), BurnerRoute.Inbox("sam@net.example"), second, sam)
         go { popBackStack<BurnerRoute.Message>(inclusive = true) }
         assertPanes(listOf(BurnerPane.HOME), BurnerRoute.Inbox("sam@net.example"), "", sam)
