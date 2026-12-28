@@ -27,9 +27,9 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.BuildConfig
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.login.launchBittensorBridge
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
@@ -242,7 +242,7 @@ fun BittensorProofSheets(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = KitSpace.l)
                 ) {
                     if (chooserHeader != null) {
                         chooserHeader()
@@ -252,7 +252,7 @@ fun BittensorProofSheets(
                             style = MaterialTheme.typography.bodyLarge
                         )
                     }
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     val loadingWalletId = (s as? BittensorProofStage.Loading)?.request?.walletId
                     BittensorWallets.walletIds.forEach { walletId ->
                         URButton(
@@ -268,10 +268,10 @@ fun BittensorProofSheets(
                                 stringResource(id = subtitleRes),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = TextMuted,
-                                modifier = Modifier.padding(top = 4.dp, start = 4.dp)
+                                modifier = Modifier.padding(top = KitSpace.xs, start = KitSpace.xs)
                             )
                         }
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                     }
                     (s as? BittensorProofStage.Choosing)?.errorRes?.let { errorRes ->
                         Text(
@@ -280,7 +280,7 @@ fun BittensorProofSheets(
                             color = Red
                         )
                     }
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xxl))
                 }
             }
         }
@@ -294,22 +294,22 @@ fun BittensorProofSheets(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = KitSpace.l)
                 ) {
                     Text(displayName(s.walletId), style = MaterialTheme.typography.bodyLarge)
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.bittensor_walletconnect_continue),
                         style = MaterialTheme.typography.bodyMedium
                     )
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xl))
                     URButton(
                         onClick = { flow.dismiss() },
                         style = ButtonStyle.SECONDARY,
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.cancel), style = buttonTextStyle)
                     }
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xxl))
                 }
             }
         }
@@ -327,7 +327,7 @@ fun BittensorProofSheets(
                     modifier = Modifier
                         .fillMaxWidth()
                         .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = KitSpace.l)
                 ) {
                     // no wallet window comes on this path: say so before the steps, and what
                     // works when the wallet has no way to sign a pasted message
@@ -335,35 +335,35 @@ fun BittensorProofSheets(
                         stringResource(id = R.string.bittensor_manual_no_popup),
                         style = MaterialTheme.typography.bodyMedium
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.bittensor_manual_sign_instructions, displayName(s.session.walletId)),
                         style = MaterialTheme.typography.bodyMedium
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.bittensor_manual_phone_route),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     Text(
                         stringResource(id = R.string.bittensor_message_to_sign),
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     SelectionContainer {
                         Text(s.session.message, style = MaterialTheme.typography.bodyMedium)
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     URButton(
                         onClick = { clipboardManager.setText(AnnotatedString(s.session.message)) },
                         style = ButtonStyle.SECONDARY,
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.copy), style = buttonTextStyle)
                     }
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     URTextInput(
                         value = TextFieldValue(s.address, TextRange(s.address.length)),
                         onValueChange = { flow.updateAddress(it.text) },
@@ -375,7 +375,7 @@ fun BittensorProofSheets(
                             imeAction = ImeAction.Next
                         ),
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     URTextInput(
                         value = TextFieldValue(s.signature, TextRange(s.signature.length)),
                         onValueChange = { flow.updateSignature(it.text) },
@@ -390,14 +390,14 @@ fun BittensorProofSheets(
                         isValid = s.errorRes == null,
                         supportingText = s.errorRes?.let { stringResource(id = it) },
                     )
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xl))
                     URButton(
                         onClick = onSubmit,
                         enabled = s.address.isNotBlank() && s.signature.isNotBlank(),
                     ) { buttonTextStyle ->
                         Text(stringResource(id = R.string.continue_txt), style = buttonTextStyle)
                     }
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xxl))
                 }
             }
         }

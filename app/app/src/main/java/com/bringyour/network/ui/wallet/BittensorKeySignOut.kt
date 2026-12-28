@@ -12,12 +12,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
+import com.bringyour.network.ui.kit.KitSpace
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -141,20 +141,20 @@ fun BittensorKeySignOutDialog(
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.bittensor_key_sign_out_message_2),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextPrimary
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             URButton(
                 onClick = onBackUpFirst,
                 modifier = Modifier.testTag(ACCOUNT_LOGOUT_BACK_UP_FIRST_TAG),
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.bittensor_key_back_up_first), style = buttonTextStyle)
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URButton(
                 onClick = onSignOut,
                 style = ButtonStyle.WARNING,
@@ -162,7 +162,7 @@ fun BittensorKeySignOutDialog(
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.sign_out), style = buttonTextStyle)
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URButton(
                 onClick = onDismiss,
                 style = ButtonStyle.SECONDARY,

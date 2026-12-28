@@ -107,8 +107,8 @@ private fun OnboardingCarouselSlidePreview() {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        OnImageText("See all the", style = MaterialTheme.typography.headlineLarge)
-                        OnImageText("world's content", style = MaterialTheme.typography.headlineLarge)
+                        OnImageText("See all the", style = MaterialTheme.typography.headlineSmall)
+                        OnImageText("world's content", style = MaterialTheme.typography.headlineSmall)
                         OnImageText("with URnetwork", style = MaterialTheme.typography.headlineMedium)
                     }
                 }

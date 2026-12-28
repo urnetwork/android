@@ -24,13 +24,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.ShownPlanName
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.viewmodels.Plan
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
@@ -71,16 +72,14 @@ fun AccountRootSubscription(
         Column {
             Text(
                 stringResource(id = R.string.member),
-                style = TextStyle(
-                    color = TextMuted
-                )
+                style = KitType.body.copy(color = TextMuted)
             )
 
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .then(
-                        if (loginMode == LoginMode.Guest) Modifier.heightIn(min = 48.dp)
+                        if (loginMode == LoginMode.Guest) Modifier.heightIn(min = KitSpace.target)
                         else Modifier.height(40.dp)
                     ),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -106,10 +105,10 @@ fun AccountRootSubscription(
                                     .height(24.dp),
                                 color = TextMuted,
                                 trackColor = FaintMark,
-                                strokeWidth = 2.dp
+                                strokeWidth = KitSpace.segment
                             )
 
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(KitSpace.s))
 
                             Text(if (isCheckingSolanaTransaction) stringResource(id = R.string.checking_solana_transactions) else stringResource(id = R.string.processing_payment),
                                 style = MaterialTheme.typography.bodyLarge,
@@ -132,9 +131,7 @@ fun AccountRootSubscription(
                 if (loginMode == LoginMode.Guest) {
                     Text(
                         stringResource(id = R.string.create_account),
-                        style = TextStyle(
-                            color = BlueMedium
-                        ),
+                        style = KitType.body.copy(color = BlueMedium),
                         modifier = Modifier
                             .clickable(role = Role.Button, onClick = createAccount)
                             .sizeIn(minWidth = 48.dp, minHeight = 48.dp)

@@ -21,7 +21,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.LoginClientCompletion
 import com.bringyour.network.LoginRequest
@@ -32,6 +31,7 @@ import com.bringyour.network.ui.account.GuestPaidSignOutAlert
 import com.bringyour.network.ui.account.GuestPaidSignOutGate
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.SubscriptionBalanceCallback
 
@@ -97,7 +97,7 @@ fun SwitchAccountScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(16.dp),
+                .padding(KitSpace.l),
             verticalArrangement = Arrangement.Center
         ) {
             Text(
@@ -111,7 +111,7 @@ fun SwitchAccountScreen(
             )
 
             Spacer(
-                modifier = Modifier.height(16.dp)
+                modifier = Modifier.height(KitSpace.l)
             )
 
             URButton(
@@ -124,7 +124,7 @@ fun SwitchAccountScreen(
             }
 
             Spacer(
-                modifier = Modifier.height(16.dp)
+                modifier = Modifier.height(KitSpace.l)
             )
 
             URButton(

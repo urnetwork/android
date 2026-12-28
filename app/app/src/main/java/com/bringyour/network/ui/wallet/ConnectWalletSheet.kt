@@ -17,12 +17,12 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URLearnMoreText
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
@@ -54,24 +54,24 @@ fun ConnectWalletSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = KitSpace.l)
         ) {
             Text(
                 stringResource(id = R.string.connect_bittensor_wallet),
                 style = MaterialTheme.typography.bodyLarge
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             // plain text, then a "Learn more" link to the protocol site
             URLearnMoreText(
                 text = stringResource(id = R.string.wallet_not_retroactive),
                 linkText = stringResource(id = R.string.learn_more),
                 url = UR_XYZ_URL,
-                fontSize = 14.sp
+                fontSize = KitType.detail.fontSize
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             URTextInput(
                 value = address,
@@ -100,7 +100,7 @@ fun ConnectWalletSheet(
 
             when (validation) {
                 is AddressValidation.LooksNew -> {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.wallet_looks_new_warning),
                         style = MaterialTheme.typography.bodyMedium,
@@ -108,7 +108,7 @@ fun ConnectWalletSheet(
                     )
                 }
                 is AddressValidation.Unavailable -> {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.chain_rpc_unreachable),
                         style = MaterialTheme.typography.bodyMedium,
@@ -118,7 +118,7 @@ fun ConnectWalletSheet(
                 else -> {}
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
 
             URButton(
                 onClick = onContinue,
@@ -127,7 +127,7 @@ fun ConnectWalletSheet(
                 Text(stringResource(id = R.string.connect), style = buttonTextStyle)
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
         }
     }
 }

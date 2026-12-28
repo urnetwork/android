@@ -11,7 +11,6 @@ import android.os.PersistableBundle
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,7 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -48,8 +46,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.components.URButton
@@ -58,11 +54,16 @@ import com.bringyour.network.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.size
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.Yellow
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.kit.kitIconColors
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.theme.Amber
+import com.bringyour.network.ui.theme.PanelBackground
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -105,13 +106,13 @@ fun SeedphraseDisplayScreen(
                 title = {
                     Text(
                         stringResource(id = R.string.secure_your_account),
-                        style = MaterialTheme.typography.titleMedium
+                        style = KitType.title.copy(color = TextPrimary)
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = {
                         showBackConfirmDialog = true
-                    }) {
+                    }, colors = kitIconColors()) {
                         Icon(
                             Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                             contentDescription = stringResource(id = R.string.back)
@@ -130,7 +131,7 @@ fun SeedphraseDisplayScreen(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(innerPadding)
-                .padding(16.dp)
+                .padding(KitSpace.l)
                 .imePadding(),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -140,22 +141,22 @@ fun SeedphraseDisplayScreen(
             ) {
                 Text(
                     stringResource(id = R.string.your_seedphrase),
-                    style = MaterialTheme.typography.headlineLarge,
+                    style = MaterialTheme.typography.headlineSmall,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.seedphrase_only_time),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = KitType.strong),
                     textAlign = TextAlign.Center,
-                    color = Yellow,
+                    color = Amber,
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
 
                 Text(
                     stringResource(id = R.string.write_it_down_and_store_it_somewhere),
@@ -165,7 +166,7 @@ fun SeedphraseDisplayScreen(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 SelectionContainer {
                     val words = seedphrase.split(" ").filter { it.isNotEmpty() }
@@ -173,18 +174,14 @@ fun SeedphraseDisplayScreen(
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .border(
-                                width = 1.dp,
-                                color = TextMuted.copy(alpha = 0.3f),
-                                shape = RoundedCornerShape(8.dp)
-                            )
-                            .padding(12.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                            .background(MainTintedBackgroundBase, KitShape.group)
+                            .padding(KitSpace.m),
+                        verticalArrangement = Arrangement.spacedBy(KitSpace.s)
                     ) {
                         words.withIndex().toList().chunked(2).forEach { rowWords ->
                             Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
                             ) {
                                 rowWords.forEach { (wordIndex, word) ->
                                     SeedWordChip(
@@ -204,7 +201,7 @@ fun SeedphraseDisplayScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
                 URButton(
                     onClick = {
@@ -230,11 +227,11 @@ fun SeedphraseDisplayScreen(
                         contentDescription = null,
                         modifier = Modifier.size(20.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                     Text(stringResource(id = R.string.copy), style = buttonTextStyle)
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
                 URButton(
                     onClick = onConfirmed,
@@ -256,23 +253,23 @@ private fun SeedWordChip(
     Row(
         modifier = modifier
             .background(
-                color = MainTintedBackgroundBase,
-                shape = RoundedCornerShape(6.dp)
+                color = PanelBackground,
+                shape = KitShape.small
             )
-            .padding(vertical = 6.dp, horizontal = 8.dp),
+            .padding(vertical = KitSpace.s, horizontal = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
             "$number.",
-            style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+            style = MaterialTheme.typography.bodySmall.copy(fontFamily = KitType.code.fontFamily),
             color = TextMuted,
             textAlign = TextAlign.End,
             modifier = Modifier.width(24.dp)
         )
-        Spacer(modifier = Modifier.width(4.dp))
+        Spacer(modifier = Modifier.width(KitSpace.xs))
         Text(
             word,
-            style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
+            style = MaterialTheme.typography.bodyLarge.copy(fontFamily = KitType.code.fontFamily),
             color = TextPrimary,
             maxLines = 1
         )

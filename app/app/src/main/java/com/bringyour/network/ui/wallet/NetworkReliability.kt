@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -33,15 +32,15 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.platform.LocalDensity
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ChartKey
 import com.bringyour.network.ui.components.buttonTextStyle
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Pink
@@ -66,9 +65,9 @@ fun NetworkReliability(
             Modifier
                 .background(
                     color = MainTintedBackgroundBase,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = KitShape.group
                 )
-                //  .padding(16.dp)
+                //  .padding(KitSpace.l)
     ) {
 
         if (reliabilityWindow != null) {
@@ -77,11 +76,11 @@ fun NetworkReliability(
                 NetworkReliabilityChart(reliabilityWindow)
 
                 if (countryMultipliers.count() > 0) {
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.m))
 
                     HorizontalDivider()
 
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.m))
 
                     CountryMultipliers(
                         countryMultipliers
@@ -126,7 +125,7 @@ private fun CountryMultipliers(
             color = TextPrimary
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -149,7 +148,7 @@ private fun CountryMultipliers(
 
         for (countryMultiplier in countryMultipliers) {
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -159,7 +158,7 @@ private fun CountryMultipliers(
                 Text(
                     countryMultiplier.country,
                     style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) FontWeight.Bold else FontWeight.Normal,
+                    fontWeight = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) KitType.strong else KitType.body.fontWeight,
                     color = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) Green else TextOnBackground
                 )
 
@@ -168,7 +167,7 @@ private fun CountryMultipliers(
                     Text(
                         String.format(Locale.US, "x%,.2f",countryMultiplier.reliabilityMultiplier),
                         style = MaterialTheme.typography.bodyLarge,
-                        fontWeight = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) FontWeight.Bold else FontWeight.Normal,
+                        fontWeight = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) KitType.strong else KitType.body.fontWeight,
                         color = if (countryMultiplier.reliabilityMultiplier >= highlightMultiplierThreshold) Green else TextOnBackground
                     )
 
@@ -194,12 +193,12 @@ private fun NetworkReliabilityChart(reading: NetworkReliabilityReading) {
 
     val weightsColor = Pink.copy(alpha = 0.6f)
     val clientsColor = Green
-    val gridLineColor = TextMuted.copy(alpha = 0.5f)
+    val gridLineColor = MainBorderBase
     val averageLineColor = TextMuted
     // the band over an excused stretch: the hairline, subtle in both themes
     val excusedBandColor = MainBorderBase
     // the count's labels are at the right of the plot, at the least text size, which grows with the person's
-    val labelTextSize = with(LocalDensity.current) { 11.sp.toPx() }
+    val labelTextSize = with(LocalDensity.current) { KitType.caption.fontSize.toPx() }
 
     // each reading is a new value, so a new poll redraws
     val weightsData = remember(reading) { reading.weights.map { it.toFloat() } }
@@ -225,7 +224,7 @@ private fun NetworkReliabilityChart(reading: NetworkReliabilityReading) {
             color = TextMuted
         )
 
-        Text("${String.format(Locale.US, "%,.2f", mean)}", style = HeadingLargeCondensed)
+        Text("${String.format(Locale.US, "%,.2f", mean)}", style = KitType.figure)
 
         Box(
             modifier = Modifier
@@ -387,7 +386,7 @@ private fun NetworkReliabilityChart(reading: NetworkReliabilityReading) {
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         Row {
 
@@ -396,14 +395,14 @@ private fun NetworkReliabilityChart(reading: NetworkReliabilityReading) {
                 color = weightsColor
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             ChartKey(
                 stringResource(id = R.string.clients),
                 color = clientsColor
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             ChartKey(
                 label = stringResource(id = R.string.average_reliability)
@@ -420,7 +419,7 @@ private fun NetworkReliabilityChart(reading: NetworkReliabilityReading) {
 
         // what the band means, only while the chart has one
         if (chartRuns.showExcusedLegend) {
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             ChartKey(
                 label = stringResource(id = R.string.reliability_network_event_not_counted),

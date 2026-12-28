@@ -16,8 +16,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 
@@ -33,12 +33,12 @@ fun AuthCodeLoadingScreen() {
         ) {
             CircularProgressIndicator(
                 modifier = Modifier
-                    .width(24.dp)
-                    .height(24.dp),
+                    .width(KitSpace.icon)
+                    .height(KitSpace.icon),
                 color = MaterialTheme.colorScheme.secondary,
                 trackColor = TextMuted,
             )
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
             Text(
                 stringResource(id = R.string.auth_code_loading),
                 style = MaterialTheme.typography.bodyLarge

@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Key
@@ -36,12 +35,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.FocusRingOutset
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.InkBlack
 import com.bringyour.network.ui.theme.WhiteFill
 
@@ -93,12 +94,12 @@ fun LoginStack(
     val trailingPills = full.take(FULL_WIDTH_MAX - leadingPills.size)
     Column(modifier = Modifier.fillMaxWidth()) {
         leadingPills.forEachIndexed { index, method ->
-            if (index > 0) Spacer(modifier = Modifier.height(16.dp))
+            if (index > 0) Spacer(modifier = Modifier.height(KitSpace.l))
             LoginPill(method = method, enabled = enabled)
         }
 
         sso.forEachIndexed { index, method ->
-            if (index > 0 || leadingPills.isNotEmpty()) Spacer(modifier = Modifier.height(16.dp))
+            if (index > 0 || leadingPills.isNotEmpty()) Spacer(modifier = Modifier.height(KitSpace.l))
             val off = method.provider in ssoOff
             SsoSignInButton(
                 provider = method.provider,
@@ -110,19 +111,19 @@ fun LoginStack(
         }
 
         trailingPills.forEachIndexed { index, method ->
-            if (index > 0 || leadingPills.isNotEmpty() || sso.isNotEmpty()) Spacer(modifier = Modifier.height(16.dp))
+            if (index > 0 || leadingPills.isNotEmpty() || sso.isNotEmpty()) Spacer(modifier = Modifier.height(KitSpace.l))
             LoginPill(method = method, enabled = enabled)
         }
 
         if (tiles.isNotEmpty()) {
             if (leadingPills.isNotEmpty() || sso.isNotEmpty() || trailingPills.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
             tiles.chunked(TILES_PER_ROW).forEachIndexed { rowIndex, row ->
-                if (rowIndex > 0) Spacer(modifier = Modifier.height(8.dp))
+                if (rowIndex > 0) Spacer(modifier = Modifier.height(KitSpace.s))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
                 ) {
                     row.forEach { method ->
                         LoginTile(
@@ -148,7 +149,7 @@ private fun LoginPill(method: LoginMethod, enabled: Boolean) {
     ) { buttonTextStyle ->
         Row(verticalAlignment = Alignment.CenterVertically) {
             method.icon(18.dp)
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             Text(method.label, style = buttonTextStyle)
         }
     }
@@ -161,8 +162,8 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
         modifier = modifier
             .height(64.dp)
             // the keyboard's ring sits outside the white tile, where it shows
-            .focusRing(shape = RoundedCornerShape(16.dp), outset = FocusRingOutset)
-            .clip(RoundedCornerShape(12.dp))
+            .focusRing(shape = KitShape.ring, outset = FocusRingOutset)
+            .clip(KitShape.group)
             .background(WhiteFill)
             .alpha(if (active || method.processing) 1f else 0.5f)
             .then(if (active) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
@@ -178,13 +179,13 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp)
+            verticalArrangement = Arrangement.spacedBy(KitSpace.s)
         ) {
             Box(modifier = Modifier.size(22.dp), contentAlignment = Alignment.Center) {
                 if (method.processing) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(18.dp),
-                        strokeWidth = 2.dp,
+                        strokeWidth = KitSpace.segment,
                         color = InkBlack
                     )
                 } else {
@@ -193,7 +194,7 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
             }
             Text(
                 method.label,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp),
+                style = MaterialTheme.typography.bodySmall.copy(fontSize = KitType.caption.fontSize),
                 color = InkBlack,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis

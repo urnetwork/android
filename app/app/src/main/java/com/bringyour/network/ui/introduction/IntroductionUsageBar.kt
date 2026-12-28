@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.introduction
 
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.utils.formatByteCountCompact
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -23,13 +24,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.bringyour.network.R
 import com.bringyour.network.ui.IntroRoute
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.UsageBar
-import com.bringyour.network.ui.theme.NeueBitLargeTextStyle
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.theme.TextPrimary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -55,29 +56,29 @@ fun IntroductionUsageBar(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(KitSpace.l),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
 
             Column {
 
 
-                // Spacer(modifier = Modifier.height(32.dp))
+                // Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 Text(
                     stringResource(id = R.string.your_bandwidth),
-                    style = MaterialTheme.typography.headlineLarge
+                    style = MaterialTheme.typography.headlineSmall
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.you_get_free_data_every_day),
-                    style = NeueBitLargeTextStyle,
+                    style = KitType.title.copy(color = TextPrimary),
                     textAlign = TextAlign.Start
                 )
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 UsageBar(
                     usedBytes = usedBytes,
@@ -91,7 +92,7 @@ fun IntroductionUsageBar(
 
                 if (0L < dailyByteCount) {
 
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                     // the free allowance the server grants (pro.yml free.data per
                     // data_period), never a number typed into the app
@@ -104,7 +105,7 @@ fun IntroductionUsageBar(
             }
 
             Column {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 URButton(onClick = {
                     navController.navigate(IntroRoute.IntroductionSettings)

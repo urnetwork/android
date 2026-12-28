@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.login
 
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.connection_region.CantReachPrompt
 import com.bringyour.network.ui.components.tabletForm
@@ -49,14 +51,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.sdk.AuthVerifyArgs
@@ -76,6 +74,7 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.bringyour.network.ui.kit.kitIconColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -112,7 +111,6 @@ fun LoginVerify(
     var welcomeOverlayVisible by remember { mutableStateOf(false) }
     var isContentVisible by remember { mutableStateOf(true) }
     val isEmail = Sdk.classifyUserAuth(userAuth).kind == Sdk.UserAuthKindEmail
-    val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp
     val sendNoticeText = when (val notice = sendNotice.at(resendCooldown, nowMillis)) {
         VerifySendNotice.Sent -> null
         VerifySendNotice.SendFailed -> stringResource(id = R.string.error_sending_verification_code)
@@ -323,7 +321,7 @@ fun LoginVerify(
                 CenterAlignedTopAppBar(
                     title = {},
                     navigationIcon = {
-                        IconButton(onClick = { navController.popBackStack() }) {
+                        IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                             Icon(
                                 Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                                 contentDescription = stringResource(id = R.string.back)
@@ -343,7 +341,7 @@ fun LoginVerify(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding)
-                    .padding(top = 16.dp, start = 16.dp, bottom = 124.dp, end = 16.dp),
+                    .padding(top = KitSpace.l, start = KitSpace.l, bottom = 124.dp, end = KitSpace.l),
                 contentAlignment = Alignment.Center
             ) {
 
@@ -366,18 +364,17 @@ fun LoginVerify(
                                     if (isEmail) R.string.login_verify_header
                                     else R.string.login_verify_check_phone
                                 ),
-                                style = MaterialTheme.typography.headlineLarge,
-                                fontSize = titleSize
+                                style = MaterialTheme.typography.headlineSmall
                             )
 
-                            Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.login_margin_lg)))
+                            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                             Text(
                                 stringResource(id = R.string.login_verify_details),
                                 color = TextMuted
                             )
 
-                            Spacer(modifier = Modifier.height(32.dp))
+                            Spacer(modifier = Modifier.height(KitSpace.xxl))
                         }
 
                         URCodeInput(
@@ -391,10 +388,10 @@ fun LoginVerify(
                             modifier = Modifier.testTag("acceptance.verify.code")
                         )
 
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         URInlineErrorText(verifyError)
 
-                        Spacer(modifier = Modifier.height(32.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                         ResendCode(
                             resendCode = {
@@ -433,14 +430,11 @@ internal fun ResendCode(
                 stringResource(id = R.string.dont_see_it),
                 color = TextMuted
             )
-            Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(KitSpace.xs))
 
             Text(
                 stringResource(id = R.string.resend_verify_code),
-                style = TextStyle(
-                    color = if (resendBtnEnabled) TextPrimary else TextMuted,
-                    fontSize = 16.sp
-                ),
+                style = KitType.body.copy(color = if (resendBtnEnabled) TextPrimary else TextMuted),
                 modifier = Modifier.clickable {
                     if (resendBtnEnabled) {
                         resendCode()
@@ -449,7 +443,7 @@ internal fun ResendCode(
             )
 
             if (resendInProgress) {
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 CircularProgressIndicator(
                     modifier = Modifier.size(16.dp),
                     color = MaterialTheme.colorScheme.secondary,
@@ -458,7 +452,7 @@ internal fun ResendCode(
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         URInlineErrorText(resendError)
     }
 }

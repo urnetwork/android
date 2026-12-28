@@ -2,6 +2,9 @@ package com.bringyour.network.ui.wallet
 
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.relocation.BringIntoViewRequester
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.leaderboard.ProtocolLabel
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.runtime.DisposableEffect
@@ -20,7 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -54,13 +56,9 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.navigation.NavHostController
@@ -80,19 +78,18 @@ import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.gravityCondensedFamily
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.SubtleOverlay
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.utils.Ss58
 import com.bringyour.sdk.Sdk
 import java.time.ZoneId
+import com.bringyour.network.ui.kit.kitIconColors
 
 const val UR_XYZ_URL = "https://ur.xyz"
 
@@ -572,7 +569,7 @@ fun EarningsScreenContent(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(id = R.string.back))
                     }
                 },
@@ -597,20 +594,20 @@ fun EarningsScreenContent(
                     .tabletReadableColumn()
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = KitSpace.l)
             ) {
 
                 // until the payout key's phrase is saved
                 if (keyCard.backupReminder) {
                     BittensorKeyBackupBanner(onOpen = keyActions.openKeyScreen)
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
 
                 // the payout card leads while it needs action: no consent, or
                 // setup cut short
                 if (keyCard.showsKeyPath && consentTile != null) {
                     payoutCard()
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
 
                 PointsHeadline(
@@ -627,10 +624,10 @@ fun EarningsScreenContent(
                     onSetColdkey = onSetColdkey,
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 WalletSection(
                     protocolAvailable = protocolAvailable,
@@ -653,7 +650,7 @@ fun EarningsScreenContent(
 
                 // the first claim tile carries the claim card's disclaimer
                 if (wallet != null) {
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     UnclaimedTile(
                         claimsTotal = claimsTotal,
                         claimsError = claimsError,
@@ -668,7 +665,7 @@ fun EarningsScreenContent(
                 // for every consented network (the claim relay), and the device's own
                 // claim stays as the fallback
                 ledgerTile?.let {
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     SnLedgerTileBlock(
                         tile = it,
                         onClaim = onOpenLedgerClaim,
@@ -685,7 +682,7 @@ fun EarningsScreenContent(
                 // with or without a wallet entry: a network that never connected one is
                 // the one the consent pays. It keeps this place while it needs no action
                 if (!keyCard.showsKeyPath && consentTile != null) {
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     payoutCard()
                 }
 
@@ -693,7 +690,7 @@ fun EarningsScreenContent(
                 val onSignFleetBinding = { navController.navigate(Route.Top200Sign) }
                 when (top200) {
                     is Top200TileState.Claimed -> {
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
                         Top200BoundRow(
                             state = top200,
                             onOpenSpot = onOpenSpot,
@@ -703,7 +700,7 @@ fun EarningsScreenContent(
                         )
                     }
                     is Top200TileState.Projected -> {
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
                         Top200Tile(
                             state = top200,
                             claim = top200Claim,
@@ -716,9 +713,9 @@ fun EarningsScreenContent(
                     Top200TileState.Hidden -> {}
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
-                HorizontalDivider(color = FaintMark)
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
+                HorizontalDivider()
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 // provider statistics follow the provide mode: with providing off
                 // the reliability chart hides and the section says so, the same
@@ -727,7 +724,7 @@ fun EarningsScreenContent(
                 if (throughputViewModel.providerStatsEnabled) {
                     NetworkReliability(reliabilityWindow = reliabilityWindow)
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
 
                 ProviderStatsSection(
@@ -735,9 +732,9 @@ fun EarningsScreenContent(
                     throughputViewModel = throughputViewModel
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
-                HorizontalDivider(color = FaintMark)
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
+                HorizontalDivider()
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 EpochHistory(
                     epochs = epochs,
@@ -748,7 +745,7 @@ fun EarningsScreenContent(
                     formatEpochShare = formatEpochShare
                 )
 
-                Spacer(modifier = Modifier.height(48.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
             }
         }
     }
@@ -773,14 +770,14 @@ private fun PointsHeadline(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-                .padding(16.dp)
+                .background(MainTintedBackgroundBase, KitShape.group)
+                .padding(KitSpace.l)
         ) {
             SectionLoadError(onRetry = onRetry)
             payoutLine?.let {
-                Spacer(modifier = Modifier.height(12.dp))
-                HorizontalDivider(color = FaintMark)
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
+                HorizontalDivider()
+                Spacer(modifier = Modifier.height(KitSpace.m))
                 SnPayoutLineBlock(line = it, onClaim = onClaim, onSetColdkey = onSetColdkey)
             }
         }
@@ -789,28 +786,23 @@ private fun PointsHeadline(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-            .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 12.dp)
+            .background(MainTintedBackgroundBase, KitShape.group)
+            .padding(start = KitSpace.l, top = KitSpace.l, end = KitSpace.l, bottom = KitSpace.m)
     ) {
         Text(
             EarningsFormat.points(totalAccountPoints),
-            style = TextStyle(
-                fontFamily = gravityCondensedFamily,
-                fontWeight = FontWeight(900),
-                fontSize = 56.sp,
-                color = TextPrimary
-            )
+            style = KitType.figure.copy(color = TextPrimary)
         )
         Text(
             stringResource(id = R.string.points_earned),
-            modifier = Modifier.padding(top = 0.dp),
+            modifier = Modifier.padding(top = KitSpace.none),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
-        HorizontalDivider(color = FaintMark)
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
+        HorizontalDivider()
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -822,9 +814,9 @@ private fun PointsHeadline(
         }
 
         if (isSeekerHolder) {
-            Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider(color = FaintMark)
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(KitSpace.m))
             /**
              * The badge and its two lines take whatever width the value leaves;
              * the value itself never wraps. Without the weight the text column
@@ -841,7 +833,7 @@ private fun PointsHeadline(
                     tint = Color.Unspecified,
                     modifier = Modifier.width(36.dp)
                 )
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(KitSpace.m))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         stringResource(id = R.string.seeker_token_verified),
@@ -853,10 +845,10 @@ private fun PointsHeadline(
                         color = TextMuted
                     )
                 }
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(KitSpace.m))
                 Text(
                     "+${EarningsFormat.points(multiplierPoints)}",
-                    style = HeadingLargeCondensed,
+                    style = KitType.figure,
                     maxLines = 1,
                     softWrap = false,
                     textAlign = TextAlign.End
@@ -865,9 +857,9 @@ private fun PointsHeadline(
         }
 
         payoutLine?.let {
-            Spacer(modifier = Modifier.height(12.dp))
-            HorizontalDivider(color = FaintMark)
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(KitSpace.m))
             SnPayoutLineBlock(line = it, onClaim = onClaim, onSetColdkey = onSetColdkey)
         }
     }
@@ -893,13 +885,13 @@ private fun SnPayoutLineBlock(
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
                 Text(
                     stringResource(id = R.string.set_coldkey),
                     modifier = Modifier
                         .testTag(EARNINGS_SET_COLDKEY_TAG)
                         .clickable { onSetColdkey() }
-                        .padding(vertical = 4.dp),
+                        .padding(vertical = KitSpace.xs),
                     style = MaterialTheme.typography.bodyMedium,
                     color = BlueMedium
                 )
@@ -911,7 +903,7 @@ private fun SnPayoutLineBlock(
                     color = TextMuted
                 )
                 line.times?.let { times ->
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     Text(
                         stringResource(
                             id = R.string.sn_payout_schedule_times,
@@ -924,7 +916,7 @@ private fun SnPayoutLineBlock(
                     )
                 }
                 if (line.claimable) {
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.m))
                     URButton(
                         onClick = onClaim,
                         modifier = Modifier.testTag(EARNINGS_SN_PAYOUT_CLAIM_TAG)
@@ -945,7 +937,7 @@ private fun PointsBreakdownColumn(label: String, points: Double) {
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted
         )
-        Text(EarningsFormat.points(points), style = HeadingLargeCondensed)
+        Text(EarningsFormat.points(points), style = KitType.figure)
     }
 }
 
@@ -992,7 +984,7 @@ internal fun WalletSection(
                 modifier = Modifier.size(16.dp),
                 color = TextMuted,
                 trackColor = FaintMark,
-                strokeWidth = 2.dp
+                strokeWidth = KitSpace.segment
             )
         }
         return
@@ -1002,14 +994,14 @@ internal fun WalletSection(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-                .padding(16.dp)
+                .background(MainTintedBackgroundBase, KitShape.group)
+                .padding(KitSpace.l)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .background(SubtleOverlay, RoundedCornerShape(100)),
+                        .background(SubtleOverlay, KitShape.full),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -1019,7 +1011,7 @@ internal fun WalletSection(
                         modifier = Modifier.size(24.dp)
                     )
                 }
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(KitSpace.m))
                 Column {
                     Text(
                         stringResource(id = R.string.bittensor_wallet),
@@ -1032,7 +1024,7 @@ internal fun WalletSection(
                     )
                 }
             }
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
             Text(
                 stringResource(id = R.string.wallet_connected_to_protocol),
                 style = MaterialTheme.typography.bodyMedium,
@@ -1040,12 +1032,12 @@ internal fun WalletSection(
             )
             // a secondary, destructive action: its dialog says what it means first
             if (disconnectable) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.wallet_disconnect),
                     modifier = Modifier
                         .clickable { onDisconnectWallet() }
-                        .padding(vertical = 4.dp)
+                        .padding(vertical = KitSpace.xs)
                         .testTag(EARNINGS_WALLET_DISCONNECT_TAG),
                     style = MaterialTheme.typography.bodyMedium,
                     color = Red
@@ -1059,15 +1051,15 @@ internal fun WalletSection(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-                .padding(16.dp)
+                .background(MainTintedBackgroundBase, KitShape.group)
+                .padding(KitSpace.l)
                 .testTag(EARNINGS_WALLET_LOCAL_KEY_TAG)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(
                     modifier = Modifier
                         .size(40.dp)
-                        .background(SubtleOverlay, RoundedCornerShape(100)),
+                        .background(SubtleOverlay, KitShape.full),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
@@ -1077,7 +1069,7 @@ internal fun WalletSection(
                         modifier = Modifier.size(24.dp)
                     )
                 }
-                Spacer(modifier = Modifier.width(12.dp))
+                Spacer(modifier = Modifier.width(KitSpace.m))
                 Column {
                     Text(
                         stringResource(id = R.string.bittensor_wallet),
@@ -1091,15 +1083,15 @@ internal fun WalletSection(
                             tint = if (localKey.linked) BlueMedium else TextMuted,
                             modifier = Modifier.size(16.dp)
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.s))
                         Text(
                             shortSs58(localKey.address),
-                            style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace)
+                            style = MaterialTheme.typography.bodyLarge.copy(fontFamily = KitType.code.fontFamily)
                         )
                     }
                 }
             }
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
             Text(
                 stringResource(
                     id = if (localKey.linked) R.string.wallet_connected_to_protocol else R.string.bittensor_key_card_not_linked
@@ -1117,13 +1109,13 @@ internal fun WalletSection(
             text = stringResource(id = R.string.wallet_not_retroactive),
             linkText = stringResource(id = R.string.learn_more),
             url = UR_XYZ_URL,
-            fontSize = 14.sp
+            fontSize = KitType.detail.fontSize
         )
 
         // no wallet at all: the earnings can't be paid out (a disconnect just
         // said so in its line below the connect call)
         if (noPayoutWallet && connectState !is WalletConnectState.Disconnected) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.wallet_none_no_payout),
                 style = MaterialTheme.typography.bodyMedium,
@@ -1131,31 +1123,31 @@ internal fun WalletSection(
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         when (connectState) {
             is WalletConnectState.LooksNew -> {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-                        .padding(16.dp)
+                        .background(MainTintedBackgroundBase, KitShape.group)
+                        .padding(KitSpace.l)
                 ) {
                     Text(
                         shortSs58(connectState.address),
                         style = MaterialTheme.typography.bodyLarge
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.wallet_looks_new_warning),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Amber
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     URButton(onClick = onContinueLooksNew) { buttonTextStyle ->
                         Text(stringResource(id = R.string.connect), style = buttonTextStyle)
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     URButton(onClick = onDismissConnectState, style = ButtonStyle.SECONDARY) { buttonTextStyle ->
                         Text(stringResource(id = R.string.cancel), style = buttonTextStyle)
                     }
@@ -1170,13 +1162,13 @@ internal fun WalletSection(
                     Text(stringResource(id = R.string.connect_bittensor_wallet), style = buttonTextStyle)
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 Text(
                     stringResource(id = R.string.enter_address_manually),
                     modifier = Modifier
                         .clickable(enabled = protocolAvailable && !connectState.busy) { onEnterManually() }
-                        .padding(vertical = 4.dp),
+                        .padding(vertical = KitSpace.xs),
                     style = MaterialTheme.typography.bodyMedium,
                     color = if (protocolAvailable) BlueMedium else TextMuted
                 )
@@ -1196,7 +1188,7 @@ internal fun WalletSection(
                     else -> null to TextMuted
                 }
                 if (status != null) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         status,
                         modifier = Modifier.clickable { onDismissConnectState() },
@@ -1225,8 +1217,8 @@ private fun UnclaimedTile(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-            .padding(16.dp)
+            .background(MainTintedBackgroundBase, KitShape.group)
+            .padding(KitSpace.l)
     ) {
         Text(
             stringResource(id = R.string.unclaimed),
@@ -1235,15 +1227,10 @@ private fun UnclaimedTile(
         )
         Text(
             if (claimsTotal.known) formatAlpha(claimsTotal.claimableRao) else "-",
-            style = TextStyle(
-                fontFamily = gravityCondensedFamily,
-                fontWeight = FontWeight(900),
-                fontSize = 40.sp,
-                color = TextPrimary
-            )
+            style = KitType.figure.copy(color = TextPrimary)
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         if (claimsError != null) {
             Text(
@@ -1259,7 +1246,7 @@ private fun UnclaimedTile(
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         URButton(
             onClick = onOpenClaim,
@@ -1269,7 +1256,7 @@ private fun UnclaimedTile(
         }
 
         if (bittensorFundsDisclaimerRes(fundsDisclaimer) != null) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             BittensorFundsDisclaimerText(disclaimer = fundsDisclaimer)
         }
     }

@@ -30,13 +30,12 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.Identicon
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -80,13 +79,13 @@ fun PostQuantumIdentityPanel(
 
     Box(
         modifier = Modifier
-            .padding(horizontal = 16.dp)
+            .padding(horizontal = KitSpace.l)
             .background(
                 MainTintedBackgroundBase,
-                RoundedCornerShape(12.dp)
+                KitShape.group
             )
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(KitSpace.l)
     ) {
         Column(
             horizontalAlignment = Alignment.Start
@@ -98,7 +97,7 @@ fun PostQuantumIdentityPanel(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             // this device's own identity: the large identicon, then the key
             // hash and client id, each tap to copy
@@ -116,16 +115,12 @@ fun PostQuantumIdentityPanel(
                         }
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 // the identity key hash, tap to copy the full hash
                 Text(
                     ownIdentity.displayHash,
-                    style = TextStyle(
-                        fontSize = 13.sp,
-                        fontWeight = FontWeight.Medium,
-                        fontFamily = FontFamily.Monospace
-                    ),
+                    style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                     color = TextPrimary,
                     modifier = Modifier.clickable {
                         clipboardManager.setText(AnnotatedString(ownIdentity.publicKeyHash))
@@ -133,15 +128,12 @@ fun PostQuantumIdentityPanel(
                     }
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
 
                 // the client id, tap to copy
                 Text(
                     ownIdentity.clientId,
-                    style = TextStyle(
-                        fontSize = 11.sp,
-                        fontFamily = FontFamily.Monospace
-                    ),
+                    style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                     color = TextFaint,
                     modifier = Modifier.clickable {
                         clipboardManager.setText(AnnotatedString(ownIdentity.clientId))
@@ -149,7 +141,7 @@ fun PostQuantumIdentityPanel(
                     }
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
             }
 
             // the connected peer identity deck with the peer count: always
@@ -162,7 +154,7 @@ fun PostQuantumIdentityPanel(
                         navigateToProviderIdentities()
                     },
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
             ) {
 
                 val visible = peers.take(MAX_DECK_IDENTICONS)
@@ -200,7 +192,7 @@ fun PostQuantumIdentityPanel(
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             Text(
                 stringResource(id = R.string.post_quantum_identity_explanation),
