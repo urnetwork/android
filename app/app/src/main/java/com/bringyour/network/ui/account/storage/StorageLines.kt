@@ -408,13 +408,7 @@ private fun StorageLineView(line: StorageLine, from: MovePlace? = null, to: Move
         Sdk.SidecarStorageLineToneGood -> TitleLine(text, KitDot.Good)
         Sdk.SidecarStorageLineToneWaiting -> TitleLine(text, KitDot.Waiting)
         Sdk.SidecarStorageLineToneQuiet -> KitText(text, KitType.detail, TextMuted)
-        Sdk.SidecarStorageLineToneCaution -> Row(
-            Modifier.semantics(mergeDescendants = true) {},
-            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
-        ) {
-            Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = KitTone.Caution.text, modifier = Modifier.size(KitSpace.xl))
-            KitText(text, KitType.body, TextPrimary, Modifier.weight(1f))
-        }
+        Sdk.SidecarStorageLineToneCaution -> StorageCaution(text)
         Sdk.SidecarStorageLineToneProgress -> Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
             KitProgressBar(kitProgress(line.byteCount, 0, line.totalByteCount), text)
             KitText(text, KitType.detail, TextMuted)
@@ -422,6 +416,20 @@ private fun StorageLineView(line: StorageLine, from: MovePlace? = null, to: Move
         else -> KitText(text, KitType.body, TextPrimary)
     }
 }
+
+/** A sentence with the warning mark. */
+@Composable
+private fun StorageCaution(text: String, modifier: Modifier = Modifier) = Row(
+    modifier.semantics(mergeDescendants = true) {},
+    horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+) {
+    Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = KitTone.Caution.text, modifier = Modifier.size(KitSpace.xl))
+    KitText(text, KitType.body, TextPrimary, Modifier.weight(1f))
+}
+
+/** Where a copy, an export or what is brought back lacks what couldn't be read where it was kept. */
+@Composable
+internal fun StorageLeftOut(modifier: Modifier = Modifier) = StorageCaution(stringResource(R.string.storage_left_out), modifier)
 
 @Composable
 private fun TitleLine(text: String, dot: KitDot? = null) = Row(

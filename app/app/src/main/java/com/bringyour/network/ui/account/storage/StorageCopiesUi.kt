@@ -5,6 +5,7 @@ import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.network.ui.kit.toPage
+import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarStorageCopiesSnapshot
 import com.bringyour.sdk.SidecarStorageCopiesViewController
 
@@ -39,6 +40,8 @@ internal data class StorageCopiesUi(
     // an Sdk.SidecarStorageNotice*, with the core's words
     val noticeId: String = "",
     val noticeText: String = "",
+    // asked after the yes to a copy, null while nothing is asked
+    val otherHolder: OtherHolder? = null,
 )
 
 /** What is lost where a copy takes the holder's place. [version] is what the person's yes names. */
@@ -57,6 +60,8 @@ internal data class StorageTakeOverQuestion(
     val canConfirm: Boolean = false,
     // as the page's own
     val signOutHintId: String = "",
+    // what neither has, since the holder's own disk didn't give it
+    val leftOutCount: Long = 0,
 )
 
 /** One device and its copy. [groupId] is an Sdk.SidecarStorageCopyGroup*, [stateId] an Sdk.SidecarStorageCopy*. */
@@ -77,6 +82,8 @@ internal data class StorageCopyRow(
     val actionId: String = "",
     // beside taking the holder's place, which goes first
     val canRemove: Boolean = false,
+    // what the holder's own disk didn't give, which the copy lacks
+    val leftOutCount: Long = 0,
 )
 
 internal fun storageCopiesController(controller: SidecarStorageCopiesViewController) =
@@ -98,7 +105,7 @@ internal fun storageCopiesController(controller: SidecarStorageCopiesViewControl
             rows = sdkValues(snapshot.rows.len(), snapshot.rows::get) { row ->
                 StorageCopyRow(
                     row.key, row.groupId, row.deviceName, row.thisDevice, row.stateId, row.doneByteCount, row.totalByteCount,
-                    row.unreadCount, row.currentAtMillis, row.actionId, row.canRemove,
+                    row.unreadCount, row.currentAtMillis, row.actionId, row.canRemove, row.leftOutCount,
                 )
             },
             takeOverId = snapshot.takeOverId,
@@ -109,12 +116,14 @@ internal fun storageCopiesController(controller: SidecarStorageCopiesViewControl
             question = snapshot.takeOverQuestion?.let { asks ->
                 StorageTakeOverQuestion(
                     asks.questionVersion, asks.deviceName, asks.oldName, asks.currentAtMillis, asks.missingKnown, asks.missingCount,
-                    sdkValues(asks.missingNames.len(), asks.missingNames::get) { it }, asks.moreCount, asks.canConfirm, snapshot.signOutHintId,
+                    sdkValues(asks.missingNames.len(), asks.missingNames::get) { it }, asks.moreCount, asks.canConfirm, snapshot.signOutHintId, asks.leftOutCount,
                 )
             },
             actId = snapshot.actId,
             actKey = snapshot.actKey,
-            noticeId = snapshot.noticeId,
+            // its line is said once the dialog is closed
+            noticeId = if (snapshot.noticeId == Sdk.SidecarStorageNoticeOtherHolder && snapshot.otherHolder != null) "" else snapshot.noticeId,
             noticeText = snapshot.noticeText,
+            otherHolder = otherHolder(snapshot.otherHolder),
         )
     }

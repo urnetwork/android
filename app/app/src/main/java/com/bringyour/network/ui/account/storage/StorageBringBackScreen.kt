@@ -159,6 +159,7 @@ private fun KitColumnScope.back(
                     KitRow(stringResource(R.string.burner_all), enabled = !waits, end = KitEnd.Switch(ui.allChosen, actions::chooseAll))
                 }
             }
+            if (0 < ui.leftOutCount) block("left-out") { StorageLeftOut() }
             rows(ui.rows, key = { it.key }) { BackRow(it, waits, busy = waits && ui.actKey == it.key, actions) }
         }
         Sdk.SidecarStorageBringBackDone -> {

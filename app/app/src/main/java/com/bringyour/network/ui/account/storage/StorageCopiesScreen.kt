@@ -64,6 +64,8 @@ internal interface StorageCopiesActions {
     /** Takes the lost device out of the network. The device's unlock comes, and no question of the page's. */
     fun removeLost() = Unit
     fun dismissNotice() = Unit
+    fun cancelHolderLost() = Unit
+    fun confirmHolderLost(key: String) = Unit
 }
 
 /** The devices that keep a whole copy of the network's storage, for the day its holder is lost. */
@@ -107,6 +109,14 @@ internal fun StorageCopiesScreen(onBack: () -> Unit, viewModel: StorageCopiesVie
 
             override fun dismissNotice() {
                 page.controller?.dismissNotice()
+            }
+
+            override fun cancelHolderLost() {
+                page.controller?.cancelHolderLost()
+            }
+
+            override fun confirmHolderLost(key: String) {
+                page.controller?.confirmHolderLost(key)
             }
         }
     }
@@ -172,6 +182,10 @@ internal fun StorageCopiesFrame(ui: StorageCopiesUi?, host: SidecarHostState, ac
         }
     }
     ui?.question?.let { TakeOverSheet(it, busy = ui.actId == Sdk.SidecarStorageCopyActionTakeOver, actions) }
+    ui?.otherHolder?.let {
+        val busy = ui.actId == Sdk.SidecarStorageCopyActionHolderLost
+        OtherHolderQuestion(it, busy, onKeep = actions::cancelHolderLost, onConfirm = actions::confirmHolderLost)
+    }
     val ahead = ui?.rows?.firstOrNull { it.key == deleting && it.actionId == Sdk.SidecarStorageCopyActionDelete }
     // a question whose copy is no longer ahead goes for good: it doesn't come back with the next one
     LaunchedEffect(ahead == null) { if (ahead == null) deleting = null }
@@ -236,6 +250,7 @@ internal fun TakeOverContent(question: StorageTakeOverQuestion) {
             StorageBringingLines(StorageBringing(), stringResource(R.string.storage_copy_take_over_checking))
             return@Column
         }
+        if (0 < question.leftOutCount) StorageLeftOut()
         if (question.missingCount <= 0) return@Column
         KitText(copyCount(R.plurals.storage_copy_take_over_missing, question.missingCount), KitType.body, TextPrimary)
         KitGroup { for (name in question.missingNames) KitRow(pageName(name), titleLines = KIT_WHOLE) }
@@ -304,6 +319,9 @@ private fun CopyRow(row: StorageCopyRow, ui: StorageCopiesUi, actions: StorageCo
             else -> KitEnd.None
         },
     )
+    if (0 < row.leftOutCount) {
+        StorageLeftOut(Modifier.padding(start = KitSpace.edge, end = KitSpace.edge, bottom = KitSpace.m))
+    }
     // what stands under the row, before removing, which is in its menu then
     val act = when (row.actionId) {
         Sdk.SidecarStorageCopyActionTakeOver -> KitAction(stringResource(R.string.storage_copy_take_over), danger = true, enabled = !waits) { actions.askTakeOver(row.key) }
@@ -317,7 +335,7 @@ private fun CopyRow(row: StorageCopyRow, ui: StorageCopiesUi, actions: StorageCo
 private fun copyState(row: StorageCopyRow): String? = when (row.stateId) {
     Sdk.SidecarStorageCopyAsked -> stringResource(R.string.storage_copy_asked, pageName(row.deviceName))
     Sdk.SidecarStorageCopyCopying -> stringResource(R.string.storage_copy_copying, storageSize(row.doneByteCount), storageSize(row.totalByteCount))
-    Sdk.SidecarStorageCopyCurrent -> stringResource(R.string.storage_copy_current, copyMoment(row.currentAtMillis))
+    Sdk.SidecarStorageCopyCurrent, Sdk.SidecarStorageCopyPartial -> stringResource(R.string.storage_copy_current, copyMoment(row.currentAtMillis))
     Sdk.SidecarStorageCopyBehind -> stringResource(R.string.storage_copy_behind, copyMoment(row.currentAtMillis))
     Sdk.SidecarStorageCopyFull -> stringResource(R.string.storage_copy_full, pageName(row.deviceName))
     // no time and no bar: it is neither changed nor deleted

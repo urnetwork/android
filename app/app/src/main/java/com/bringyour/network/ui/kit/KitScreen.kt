@@ -373,10 +373,12 @@ internal fun KitConfirm(
     busy: Boolean = false,
     // more to read before the choice: a command, or the things it touches
     request: String = title + "\n" + body,
+    // what leaving it as it is is called
+    cancel: String = stringResource(R.string.cancel),
     extra: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     FoldSafeBasicAlertDialog(onDismissRequest = onDismiss) {
-        KitConfirmContent(title, body, confirm, onDismiss, busy, request, extra = extra)
+        KitConfirmContent(title, body, confirm, onDismiss, busy, request, cancel, extra)
     }
 }
 

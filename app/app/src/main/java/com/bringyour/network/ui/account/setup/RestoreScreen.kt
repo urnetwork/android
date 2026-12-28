@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.account.storage.OtherHolderQuestion
 import com.bringyour.network.ui.account.storage.storageDay
 import com.bringyour.network.ui.account.storage.storageSize
 import com.bringyour.network.ui.account.team.now
@@ -61,6 +62,8 @@ internal interface RestoreActions {
     fun goOn() = Unit
     fun cancel() = Unit
     fun giveUp() = Unit
+    fun cancelHolderLost() = Unit
+    fun confirmHolderLost(key: String) = Unit
     fun refresh() = Unit
 }
 
@@ -116,6 +119,9 @@ internal fun RestoreFrame(
                 if (ui != null) content(ui, form, actions)
             }
         }
+    }
+    ui?.otherHolder?.let {
+        OtherHolderQuestion(it, busy = ui.actId.isNotEmpty(), onKeep = actions::cancelHolderLost, onConfirm = actions::confirmHolderLost)
     }
 }
 
@@ -308,6 +314,7 @@ internal fun restoreError(id: String): Int? = when (id) {
     // at its end alone, after the wait: the same again is what helps
     Sdk.SidecarStorageRestoreErrorSignedIn -> R.string.storage_restore_signed_in_app
     Sdk.SidecarStorageRestoreErrorKnown -> R.string.storage_restore_known_app
+    Sdk.SidecarStorageRestoreErrorOtherHolder -> R.string.storage_other_holder_kept
     Sdk.SidecarStorageRestoreErrorInUse -> R.string.storage_restore_in_use_app
     Sdk.SidecarStorageRestoreErrorOtherExport -> R.string.storage_restore_other_export
     Sdk.SidecarStorageRestoreErrorFiles -> R.string.storage_restore_files_app

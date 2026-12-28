@@ -19,6 +19,8 @@ internal data class StorageBringBackUi(
     val deviceName: String = "",
     // things in it from a newer app, which stay out
     val unknownCount: Long = 0,
+    // what the store it came from didn't give, which it lacks
+    val leftOutCount: Long = 0,
     val admitsAtMillis: Long = 0,
     val rows: List<StorageBackRow> = emptyList(),
     val chosenByteCount: Long = 0,
@@ -77,6 +79,7 @@ internal fun storageBringBackController(controller: SidecarStorageBringBackViewC
             madeAtMillis = snapshot.madeAtMillis,
             deviceName = snapshot.deviceName,
             unknownCount = snapshot.unknownCount,
+            leftOutCount = snapshot.leftOutCount,
             admitsAtMillis = snapshot.admitsAtMillis,
             rows = sdkValues(snapshot.rows.len(), snapshot.rows::get) { row ->
                 StorageBackRow(row.key, row.kindId, row.name, row.stateId, row.count, row.asName, row.chosen, row.canChoose, row.stayedId)

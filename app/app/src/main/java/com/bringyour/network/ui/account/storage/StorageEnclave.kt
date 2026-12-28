@@ -20,6 +20,7 @@ import com.bringyour.network.ui.account.cloud.cloudName
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitConfirm
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitSpace
@@ -28,6 +29,7 @@ import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.SidecarPage
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.sidecarPage
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
@@ -35,6 +37,7 @@ import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.SidecarStorageEnclaveSnapshot
 import com.bringyour.sdk.SidecarStorageEnclaveViewController
+import com.bringyour.sdk.SidecarStorageOtherHolder
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
@@ -62,6 +65,8 @@ internal data class StorageEnclaveUi(
     val alsoMoveOut: Boolean = false,
     // an Sdk.SidecarStorageEnclaveError* or an Sdk.SidecarCloudError*, "" for none
     val errorId: String = "",
+    // the device that our servers have as the one with the storage and that this one never heard of, null for none
+    val otherHolder: OtherHolder? = null,
 ) {
     /** Unlock has its place: it can be pressed, or is under way. */
     val unlocks: Boolean get() = canUnlock || isUnlocking
@@ -86,6 +91,7 @@ internal fun storageEnclaveController(controller: SidecarStorageEnclaveViewContr
             endsAtMillis = snapshot.endsAtMillis,
             alsoMoveOut = snapshot.alsoMoveOut,
             errorId = snapshot.errorId,
+            otherHolder = otherHolder(snapshot.otherHolder),
         )
     }
 
@@ -93,6 +99,8 @@ internal interface StorageEnclaveActions {
     fun unlock() = Unit
     fun signIn() = Unit
     fun cancelSignIn() = Unit
+    fun cancelHolderLost() = Unit
+    fun confirmHolderLost(key: String) = Unit
 }
 
 internal typealias StorageEnclavePage = SidecarPage<*, SidecarStorageEnclaveViewController, StorageEnclaveUi>
@@ -120,6 +128,14 @@ internal fun rememberEnclaveActions(page: StorageEnclavePage): StorageEnclaveAct
 
         override fun cancelSignIn() {
             page.controller?.cancelSignIn()
+        }
+
+        override fun cancelHolderLost() {
+            page.controller?.cancelHolderLost()
+        }
+
+        override fun confirmHolderLost(key: String) {
+            page.controller?.confirmHolderLost(key)
         }
     }
 }
@@ -154,6 +170,9 @@ internal fun StorageEnclaveLine(
         Sdk.SidecarStorageEnclaveMoveOut -> moveOut
         Sdk.SidecarStorageEnclaveEnded -> stringResource(R.string.enclave_reopen_ended, cloud, storageDay(ui.endsAtMillis))
         else -> return
+    }
+    ui.otherHolder?.let {
+        OtherHolderQuestion(it, busy = ui.isUnlocking, onKeep = actions::cancelHolderLost, onConfirm = actions::confirmHolderLost)
     }
     val error = enclaveError(ui)
     val move = onMove?.let { KitAction(stringResource(R.string.storage_move_title), onClick = it) }
@@ -205,6 +224,8 @@ private fun signInWords(pageId: String): String =
 @Composable
 private fun enclaveError(ui: StorageEnclaveUi): String? = when (ui.errorId) {
     "" -> null
+    // the dialog asks about it while it is open
+    Sdk.SidecarStorageEnclaveErrorOtherHolder -> if (ui.otherHolder == null) stringResource(R.string.storage_other_holder_kept) else null
     Sdk.SidecarStorageEnclaveErrorOlder -> stringResource(R.string.enclave_reopen_error_older)
     Sdk.SidecarStorageEnclaveErrorOther -> stringResource(R.string.enclave_reopen_error_other)
     Sdk.SidecarStorageEnclaveErrorSigner -> stringResource(R.string.enclave_reopen_error_signer)
@@ -212,4 +233,45 @@ private fun enclaveError(ui: StorageEnclaveUi): String? = when (ui.errorId) {
     Sdk.SidecarStorageEnclaveErrorDone, Sdk.SidecarStorageEnclaveErrorLate -> stringResource(R.string.enclave_reopen_error_again)
     Sdk.SidecarCloudErrorEvidence -> stringResource(R.string.enclave_reopen_error_evidence)
     else -> cloudError(ui.errorId, "", ui.cloudId)
+}
+
+/** The device that the one question of three pages is about (sdk, SidecarStorageOtherHolder). */
+@Immutable
+internal data class OtherHolder(
+    // what the yes names: another device is another question
+    val key: String,
+    // "" for none
+    val name: String,
+    val shortId: String,
+    // when it joined the network, 0 where nobody knows
+    val sinceMillis: Long = 0,
+)
+
+internal fun otherHolder(holder: SidecarStorageOtherHolder?): OtherHolder? =
+    holder?.let { OtherHolder(it.key, it.name, it.shortId, it.sinceMillis) }
+
+/**
+ * Whether the person still has a device that this one never heard of, which
+ * has the storage. Keeping it has the focus, and is what back and a tap
+ * outside do.
+ */
+@Composable
+internal fun OtherHolderQuestion(holder: OtherHolder, busy: Boolean, onKeep: () -> Unit, onConfirm: (key: String) -> Unit) {
+    val name = if (holder.name.isEmpty()) stringResource(R.string.storage_other_holder_unnamed, holder.shortId) else pageName(holder.name)
+    val title = stringResource(R.string.storage_other_holder_title, name)
+    val body = if (holder.sinceMillis == 0L) {
+        stringResource(R.string.storage_other_holder_body_undated, name)
+    } else {
+        stringResource(R.string.storage_other_holder_body, name, storageDay(holder.sinceMillis))
+    }
+    val loss = stringResource(R.string.storage_other_holder_loss)
+    KitConfirm(
+        title = title,
+        body = body,
+        confirm = KitAction(stringResource(R.string.storage_other_holder_confirm), danger = true) { onConfirm(holder.key) },
+        onDismiss = onKeep,
+        busy = busy,
+        request = listOf(holder.key, title, body, loss).joinToString("\n"),
+        cancel = stringResource(R.string.storage_other_holder_keep),
+    ) { KitText(loss, KitType.body, TextPrimary) }
 }

@@ -7,6 +7,7 @@ import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,11 +34,13 @@ import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitProgress
 import com.bringyour.network.ui.kit.KitProgressLines
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitStaleLine
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
@@ -321,6 +324,7 @@ private fun StorageList(
                     }
                 }
                 about.forEach { note(it) }
+                apart(ui)
                 if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
                 if (ui.part != null || ui.backup != null || compiler != null) {
                     title(thisDevice, key = "part-title")
@@ -396,6 +400,29 @@ private fun StorageList(
 @Composable
 private fun TakeoutRow(takeout: TakeoutUi?, onOpen: () -> Unit) =
     KitRow(stringResource(R.string.takeout_title), titleLines = KIT_WHOLE, supporting = takeoutLine(takeout), end = KitEnd.Go(), onClick = onOpen)
+
+/** Why this device is apart from its network's storage. A reason that this app doesn't know says nothing. */
+private fun KitColumnScope.apart(ui: StorageUi) {
+    val words = when (ui.apartId) {
+        Sdk.SidecarStorageApartKeeps -> R.string.storage_apart_keeps_own
+        Sdk.SidecarStorageApartOutside -> R.string.storage_apart_outside
+        Sdk.SidecarStorageApartSignedOut -> R.string.storage_apart_signed_out
+        Sdk.SidecarStorageApartFurther -> R.string.storage_apart_further
+        Sdk.SidecarStorageApartSomeLeft -> R.string.storage_apart_some_left
+        else -> return
+    }
+    block("apart") {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
+            KitNote(stringResource(words))
+            if (ui.apartId != Sdk.SidecarStorageApartSomeLeft) return@Column
+            for (name in ui.apartNames) KitNote(pageName(name))
+            if (0 < ui.apartMoreCount) {
+                val count = ui.apartMoreCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+                KitNote(pluralStringResource(R.plurals.storage_copy_take_over_missing_more, count, count))
+            }
+        }
+    }
+}
 
 private fun KitColumnScope.unsent(count: Long, onOpen: () -> Unit) = group("unsent") {
     val shown = count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
@@ -654,6 +681,7 @@ private fun ExportPane(ui: StorageUi, actions: StorageActions, onClose: () -> Un
                     }
                 }
             }
+            if (export != null && !running && !failed && 0 < export.leftOutCount) block("left-out") { StorageLeftOut() }
             if (running) note(open, key = "open")
         }
     }

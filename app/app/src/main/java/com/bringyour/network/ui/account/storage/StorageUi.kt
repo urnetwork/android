@@ -64,6 +64,11 @@ internal data class StorageUi(
     // an Sdk.SidecarStorageNotice*, with the core's words
     val noticeId: String = "",
     val noticeText: String = "",
+    // an Sdk.SidecarStorageApart*, why this device is apart from its network's storage, "" for no reason
+    val apartId: String = "",
+    // of SidecarStorageApartSomeLeft: what wasn't added, and how many more
+    val apartNames: List<String> = emptyList(),
+    val apartMoreCount: Long = 0,
 )
 
 /** Where the network's data lives. [id] is an Sdk.SidecarStorageWhere*. */
@@ -115,6 +120,8 @@ internal data class StorageExport(
     val objectCount: Long = 0,
     val byteCount: Long = 0,
     val errorText: String = "",
+    // what the store's own disk didn't give, which the export lacks
+    val leftOutCount: Long = 0,
 )
 
 internal fun storageController(controller: SidecarStorageViewController) =
@@ -167,6 +174,9 @@ internal fun storageController(controller: SidecarStorageViewController) =
             actId = snapshot.actId,
             noticeId = snapshot.noticeId,
             noticeText = snapshot.noticeText,
+            apartId = snapshot.apartId,
+            apartNames = snapshot.apartNames?.let { names -> sdkValues(names.len(), names::get) { it } }.orEmpty(),
+            apartMoreCount = snapshot.apartMoreCount,
         )
     }
 
@@ -183,5 +193,5 @@ private fun storagePlace(where: SidecarStorageWhere) = StoragePlace(
 private fun storageExport(export: SidecarStorageExport): StorageExport {
     // an export that is over says what it wrote and what was in the folder already, and no longer what it listed
     val byteCount = if (export.stateId == Sdk.SidecarStorageExportDone) export.writtenByteCount + export.keptByteCount else export.byteCount
-    return StorageExport(export.stateId, export.objectCount, byteCount, export.errorText)
+    return StorageExport(export.stateId, export.objectCount, byteCount, export.errorText, export.leftOutCount)
 }
