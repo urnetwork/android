@@ -30,7 +30,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
@@ -77,7 +76,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -85,7 +83,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.network.LoginActivity
@@ -103,6 +100,9 @@ import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.TextDanger
@@ -592,14 +592,14 @@ fun SettingsScreen(
                     style = MaterialTheme.typography.headlineSmall,
                     color = TextPrimary
                 )
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
                 URTextInput(
                     value = editingDeviceName,
                     onValueChange = { editingDeviceName = it },
                     label = null,
                     placeholder = stringResource(id = R.string.device_name_label),
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 URButton(
                     onClick = {
                         settingsViewModel.updateDeviceName(editingDeviceName.text) { success ->
@@ -678,7 +678,7 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(
                     id = R.string.are_you_sure_you_want_to_remove,
@@ -688,10 +688,10 @@ fun SettingsScreen(
                 color = TextPrimary
             )
             if (removeAuthError != null) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 URInlineErrorText(removeAuthError)
             }
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             URButton(
                 onClick = {
                     val method = pendingRemoveMethod ?: return@URButton
@@ -735,7 +735,7 @@ fun SettingsScreen(
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(
                     id = when {
@@ -749,10 +749,10 @@ fun SettingsScreen(
                 color = TextPrimary
             )
             if (seedphraseActionError != null) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 URInlineErrorText(seedphraseActionError)
             }
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             URButton(
                 onClick = {
                     if (isRegenerate) {
@@ -945,7 +945,7 @@ private fun SettingsScreen(
                 .padding(innerPadding)
                 .tabletReadableColumn()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -967,12 +967,12 @@ private fun SettingsScreen(
                     .fillMaxWidth()
                     .background(
                         MediumOverlay,
-                        shape = RoundedCornerShape(12.dp)
+                        shape = KitShape.group
                     )
                     .clickable {
                         clipboardManager.setText(AnnotatedString(clientId))
                     }
-                    .padding(horizontal = 12.dp, vertical = 12.dp),
+                    .padding(horizontal = KitSpace.m, vertical = KitSpace.m),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
 
@@ -991,7 +991,7 @@ private fun SettingsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
 
             /**
@@ -1025,7 +1025,7 @@ private fun SettingsScreen(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             /**
              * Balance codes link
@@ -1036,7 +1036,7 @@ private fun SettingsScreen(
                     .clickable {
                         navController.navigate(Route.BalanceCodes)
                     }
-                    .padding(vertical = 6.dp)
+                    .padding(vertical = KitSpace.s)
                 ,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -1054,7 +1054,7 @@ private fun SettingsScreen(
 
             restorePurchasesRow()
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
             /**
              * Seedphrase
@@ -1064,7 +1064,7 @@ private fun SettingsScreen(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -1097,7 +1097,7 @@ private fun SettingsScreen(
             )
             if (showRecoveryPhraseOffered) {
                 // the first phrase isn't kept: a new one, through Regenerate (owner decision 10)
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.seedphrase_unconfirmed),
                     style = MaterialTheme.typography.bodyMedium,
@@ -1108,7 +1108,7 @@ private fun SettingsScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
             /**
              * Sign-In Methods
@@ -1119,7 +1119,7 @@ private fun SettingsScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 6.dp),
+                        .padding(vertical = KitSpace.s),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -1159,7 +1159,7 @@ private fun SettingsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
             /**
              * General
@@ -1171,7 +1171,7 @@ private fun SettingsScreen(
              */
 
             // the switch's 48 dp touch target fills the rest
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             Row(
                 modifier = Modifier
@@ -1214,15 +1214,15 @@ private fun SettingsScreen(
             AppearanceSettingsRow()
 
             if (sidecarSettings != null) {
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
                 settingsToConfirm?.let {
                     it()
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
                 SidecarSettings(sidecarSettings)
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
             /**
              * Device name and spec
@@ -1233,7 +1233,7 @@ private fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { onEditDeviceName() }
-                    .padding(vertical = 4.dp),
+                    .padding(vertical = KitSpace.xs),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -1248,7 +1248,7 @@ private fun SettingsScreen(
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                     Icon(
                         Icons.Filled.Edit,
                         contentDescription = stringResource(id = R.string.edit_device_name),
@@ -1258,12 +1258,12 @@ private fun SettingsScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 4.dp),
+                    .padding(vertical = KitSpace.xs),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -1271,7 +1271,7 @@ private fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextPrimary
                 )
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(KitSpace.l))
                 // the spec string can be very long; keep it to one ellipsized line
                 Text(
                     deviceSpec.ifEmpty { "—" },
@@ -1284,7 +1284,7 @@ private fun SettingsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             /**
              * Manage devices: the network's devices and hosted proxies, each
@@ -1296,7 +1296,7 @@ private fun SettingsScreen(
                     .clickable {
                         navController.navigate(Route.ManageDevices)
                     }
-                    .padding(vertical = 6.dp)
+                    .padding(vertical = KitSpace.s)
                     .testTag("acceptance.settings_manage_devices"),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -1312,7 +1312,7 @@ private fun SettingsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
             URTextInputLabel(text = stringResource(id = R.string.connections))
 
@@ -1324,7 +1324,7 @@ private fun SettingsScreen(
             )
 
             // the switch's 48 dp touch target fills the rest
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             /**
              * Allow providing on cell networks
@@ -1335,7 +1335,7 @@ private fun SettingsScreen(
             )
 
             // the switch's 48 dp touch target fills the rest
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             /**
              * Providing on battery: keep providing, pause in Battery Saver
@@ -1347,7 +1347,7 @@ private fun SettingsScreen(
             )
 
             // the radio buttons' 48 dp touch targets fill the rest
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             /**
              * Sharing limits: the most this device shares with others, by
@@ -1360,7 +1360,7 @@ private fun SettingsScreen(
             )
 
             // the switch's 48 dp touch target fills the rest
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             /**
              * Kill switch
@@ -1387,10 +1387,10 @@ private fun SettingsScreen(
                             Text(
                                 stringResource(id = R.string.kill_switch_exception),
                                 style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.SemiBold,
+                                fontWeight = FontWeight.Bold,
                                 color = TextPrimary
                             )
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(KitSpace.s))
                             // the tunnel captures every public destination of both
                             // families (the sdk's routes, VpnRoutes.kt), so the only
                             // public-route exception is SMTP on port 25
@@ -1399,7 +1399,7 @@ private fun SettingsScreen(
                                 style = MaterialTheme.typography.bodySmall,
                                 color = BlueLight
                             )
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(KitSpace.s))
                             Text(
                                 stringResource(id = R.string.kill_switch_exception_unrecognized_encrypted),
                                 style = MaterialTheme.typography.bodySmall,
@@ -1434,7 +1434,7 @@ private fun SettingsScreen(
                             .clickable {
                                 onOpenMockLocationGuide()
                             }
-                            .padding(vertical = 6.dp),
+                            .padding(vertical = KitSpace.s),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
@@ -1443,7 +1443,7 @@ private fun SettingsScreen(
                             color = TextPrimary
                         )
 
-                        Spacer(modifier = Modifier.width(4.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.xs))
 
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -1496,7 +1496,7 @@ private fun SettingsScreen(
             }
 
             // the switch's 48 dp touch target fills the rest
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             Row(
                 modifier = Modifier
@@ -1504,7 +1504,7 @@ private fun SettingsScreen(
                     .clickable {
                         navController.navigate(Route.BlockedRegions)
                     }
-                    .padding(vertical = 6.dp)
+                    .padding(vertical = KitSpace.s)
                 ,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
@@ -1520,7 +1520,7 @@ private fun SettingsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             /**
              * Excluded exit locations: places, such as a US state, that
@@ -1532,7 +1532,7 @@ private fun SettingsScreen(
                     .clickable {
                         navController.navigate(Route.ExcludedExitLocations)
                     }
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
@@ -1547,7 +1547,7 @@ private fun SettingsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             /**
              * VLESS: a VLESS server this network space also dials through
@@ -1558,7 +1558,7 @@ private fun SettingsScreen(
                     .clickable {
                         navController.navigate(Route.Vless)
                     }
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
@@ -1573,7 +1573,7 @@ private fun SettingsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             /**
              * Hotspot proxy: devices on this phone's hotspot or USB tethering
@@ -1585,7 +1585,7 @@ private fun SettingsScreen(
                     .clickable {
                         navController.navigate(Route.HotspotProxy)
                     }
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -1618,14 +1618,14 @@ private fun SettingsScreen(
             // strings, so the entry reads the same on every platform. The note
             // follows what the server reports of hosted proxies (cloudProxyEntry).
             if (showCloudProxyEntry) {
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Column(modifier = Modifier.fillMaxWidth()) {
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable { onCloudProxyClick() }
-                            .padding(vertical = 6.dp),
+                            .padding(vertical = KitSpace.s),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1661,7 +1661,7 @@ private fun SettingsScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
             // allow notifications
             URTextInputLabel(text = stringResource(id = R.string.notifications_label))
@@ -1699,7 +1699,7 @@ private fun SettingsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             // a local notification 2 days before a free trial ends
             // (TrialReminders): on unless turned off here; without the
@@ -1723,7 +1723,7 @@ private fun SettingsScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(KitSpace.l))
 
                 URSwitch(
                     checked = trialReminderEnabled,
@@ -1734,7 +1734,7 @@ private fun SettingsScreen(
             }
 
             // the switch's 48 dp touch target fills the rest
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             /**
              * Connection reminders: a notification after 14 and 30 days
@@ -1753,7 +1753,7 @@ private fun SettingsScreen(
                     color = TextPrimary,
                     modifier = Modifier
                         .weight(1f)
-                        .padding(end = 8.dp)
+                        .padding(end = KitSpace.s)
                 )
 
                 URSwitch(
@@ -1770,7 +1770,7 @@ private fun SettingsScreen(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             // Data and plan alerts (DataPlanAlerts, owner D4): a
             // notification when today's free data is nearly used, and when a
@@ -1796,7 +1796,7 @@ private fun SettingsScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.width(16.dp))
+                Spacer(modifier = Modifier.width(KitSpace.l))
 
                 URSwitch(
                     checked = dataPlanAlerts,
@@ -1806,7 +1806,7 @@ private fun SettingsScreen(
                 )
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
             // product updates is an account email preference: a flag on the
             // network account, and for a network with no email login the
@@ -1822,7 +1822,7 @@ private fun SettingsScreen(
             // under the plain tick or the earnings email row, the switch's
             // 48 dp touch target fills the rest; 14 dp stays clear for the
             // touch area of the 20 dp link button below
-            Spacer(modifier = Modifier.height(14.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             // the feedback survey, in the five-tab shell, where the Support tab
             // is the conversation with support (Q-UI-16)
@@ -1831,7 +1831,7 @@ private fun SettingsScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable(onClick = openRateUrnetwork)
-                        .padding(vertical = 6.dp),
+                        .padding(vertical = KitSpace.s),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -1847,14 +1847,14 @@ private fun SettingsScreen(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(18.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
 
             // one row per support contact; the email comes first since Discord is unreachable in some regions
             SupportContact.settingsLinks.forEachIndexed { index, link ->
 
                 if (0 < index) {
-                    Spacer(modifier = Modifier.height(18.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
 
                 Row(
@@ -1878,7 +1878,7 @@ private fun SettingsScreen(
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextPrimary
                         )
-                        Spacer(modifier = Modifier.width(3.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.xs))
                         Text(
                             link.text,
                             style = MaterialTheme.typography.bodyMedium,
@@ -1903,7 +1903,7 @@ private fun SettingsScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             Row(
                 modifier = Modifier
@@ -1923,7 +1923,7 @@ private fun SettingsScreen(
                         contentScale = ContentScale.Fit
                     )
 
-                    Spacer(modifier = Modifier.width(2.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.xs))
 
                     Text(
                         text = buildAnnotatedString {
@@ -1957,7 +1957,7 @@ private fun SettingsScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
 
             /**
@@ -1993,7 +1993,7 @@ private fun SettingsScreen(
                                     color = BlueLight
                                 )
 
-                                Spacer(modifier = Modifier.height(16.dp))
+                                Spacer(modifier = Modifier.height(KitSpace.l))
                                 Row(
                                     modifier = Modifier
                                         .fillMaxWidth()
@@ -2005,12 +2005,7 @@ private fun SettingsScreen(
                                 ) {
                                     Text(
                                         stringResource(id = R.string.become_supporter),
-                                        style = TextStyle(
-                                            fontSize = 12.sp,
-                                            lineHeight = 20.sp,
-                                            fontWeight = FontWeight(700),
-                                            color = BlueLight,
-                                        )
+                                        style = KitType.caption.copy(fontWeight = KitType.strong, color = BlueLight)
                                     )
                                     Icon(imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                         contentDescription = null,
@@ -2027,9 +2022,7 @@ private fun SettingsScreen(
                     // the free plan's plan row offers Pro in the Get Pro words, not "Change" (owner 2026-12-21)
                     Text(
                         stringResource(id = R.string.get_pro),
-                        style = TextStyle(
-                            color = BlueMedium
-                        ),
+                        style = KitType.body.copy(color = BlueMedium),
                         modifier = Modifier.clickable {
                             navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
                         }
@@ -2054,7 +2047,7 @@ private fun SettingsScreen(
 
             // the free plan's info icon makes its row 48 dp tall, 14 dp of it
             // below the text
-            Spacer(modifier = Modifier.height(if (shownPlan.sellsPro) 18.dp else 32.dp))
+            Spacer(modifier = Modifier.height(if (shownPlan.sellsPro) KitSpace.l else KitSpace.xxl))
 
             /**
             * Version
@@ -2067,7 +2060,7 @@ private fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(enabled = !exportingLogs, onClick = onExportLogs)
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -2093,7 +2086,7 @@ private fun SettingsScreen(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable(onClick = onViewLogs)
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
@@ -2115,7 +2108,7 @@ private fun SettingsScreen(
                         .clickable {
                             navController.navigate(Route.Developer)
                         }
-                        .padding(vertical = 6.dp),
+                        .padding(vertical = KitSpace.s),
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Text(
@@ -2130,7 +2123,7 @@ private fun SettingsScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             /**
              * Version. The label and the version are one row, which opens the
@@ -2175,7 +2168,7 @@ private fun SettingsScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             /**
              * Protocol
@@ -2190,7 +2183,7 @@ private fun SettingsScreen(
                 }
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             /**
              * Licenses
@@ -2201,7 +2194,7 @@ private fun SettingsScreen(
                     .clickable {
                         navController.navigate(Route.Licenses)
                     }
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
@@ -2218,7 +2211,7 @@ private fun SettingsScreen(
             // The Seeker/Saga data multiplier is promoted only on the Solana Mobile flavor.
             if (BuildConfig.BRINGYOUR_BUNDLE_STORE == "solana_dapp") {
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
 
             /**
              * Seeker wallet holder
@@ -2269,7 +2262,7 @@ private fun SettingsScreen(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(18.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             Row(
                 modifier = Modifier
@@ -2299,7 +2292,7 @@ private fun SettingsScreen(
             }
             } // end Solana-only seeker multiplier block
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
             Row{
                 URButton(
@@ -2346,7 +2339,7 @@ private fun SettingsScreen(
                 Column(
                     modifier = Modifier
                         .verticalScroll(rememberScrollState())
-                        .padding(16.dp)
+                        .padding(KitSpace.l)
                 ) {
 
 
@@ -2357,7 +2350,7 @@ private fun SettingsScreen(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
 
                     Row {
                         Text(
@@ -2366,7 +2359,7 @@ private fun SettingsScreen(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
 
                     Row {
                         Text(
@@ -2389,7 +2382,7 @@ private fun SettingsScreen(
                     )
 
                     if (keyNeedsBackup) {
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
 
                         Row {
                             Text(
@@ -2409,7 +2402,7 @@ private fun SettingsScreen(
                     DeleteAccountConnectionsList(deleteAccountConnections)
 
                     if (requiresTypedName) {
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.m))
 
                         Row {
                             Text(
@@ -2421,7 +2414,7 @@ private fun SettingsScreen(
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
 
                         URTextInput(
                             value = deleteConfirmText,
@@ -2441,7 +2434,7 @@ private fun SettingsScreen(
                         )
                     }
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
 
                     if (keyNeedsBackup) {
                         URButton(
@@ -2460,7 +2453,7 @@ private fun SettingsScreen(
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                     }
 
                     // waits while the sdk checks the subscriptions and this device its sign-ins
@@ -2518,11 +2511,11 @@ private fun SettingsScreen(
                             )
                         }
 
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                     }
 
                     Row(
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         URButton(
@@ -2565,16 +2558,16 @@ private fun SettingsScreen(
 @Composable
 private fun DeleteAccountTeams(warning: DeleteAccountWarning, openTeam: ((networkId: String) -> Unit)?, enabled: Boolean) {
     warning.teams.forEach { team ->
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
         Text(stringResource(id = team.lineRes, pageName(team.name)), style = MaterialTheme.typography.bodyLarge)
         if (openTeam != null) {
-            URTextButton(onClick = { openTeam(team.networkId) }, enabled = enabled, contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp)) {
+            URTextButton(onClick = { openTeam(team.networkId) }, enabled = enabled, contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.xs)) {
                 Text(stringResource(id = R.string.provider_key_open, pageName(team.name)))
             }
         }
     }
     if (warning.teamsUnread) {
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
         Text(stringResource(id = R.string.delete_account_teams_unread), style = MaterialTheme.typography.bodyLarge)
     }
 }
@@ -2595,7 +2588,7 @@ internal fun DeleteAccountConnectionsList(connections: DeleteAccountConnections)
         else -> R.string.delete_account_connections
     }
     val reading = connections.stateId == Sdk.SidecarAccountSignInsReading
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(KitSpace.m))
     Text(
         stringResource(id = line),
         style = if (reading || connections.canDeleteAnyway) MaterialTheme.typography.bodyMedium else MaterialTheme.typography.bodyLarge,
@@ -2606,7 +2599,7 @@ internal fun DeleteAccountConnectionsList(connections: DeleteAccountConnections)
         }
     )
     connections.signIns.forEach { signIn ->
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             if (signIn.account.isEmpty()) signIn.name
             else stringResource(id = R.string.delete_account_connections_row, signIn.name, signIn.account),
@@ -2615,7 +2608,7 @@ internal fun DeleteAccountConnectionsList(connections: DeleteAccountConnections)
         if (signIn.page.isNotEmpty()) {
             URTextButton(
                 onClick = { runCatching { uriHandler.openUri(signIn.page) } },
-                contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.xs),
             ) {
                 Text(stringResource(id = R.string.delete_account_connections_page, signIn.name))
             }
@@ -2644,7 +2637,7 @@ private fun DeleteAccountSubscriptionWarning(
     var openFailedLine by remember { mutableStateOf<Int?>(null) }
 
     if (warning.checking) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.delete_account_subscriptions_checking),
             style = MaterialTheme.typography.bodyMedium,
@@ -2653,7 +2646,7 @@ private fun DeleteAccountSubscriptionWarning(
         return
     }
     if (warning.checkFailed) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.delete_account_subscriptions_check_failed),
             style = MaterialTheme.typography.bodyMedium,
@@ -2672,12 +2665,12 @@ private fun DeleteAccountSubscriptionWarning(
                 "—"
             }
         }
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
         Text(
             stringResource(id = subscription.lineRes, date),
             style = MaterialTheme.typography.bodyLarge
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             stringResource(id = subscription.effectRes),
             style = MaterialTheme.typography.bodyMedium,
@@ -2698,7 +2691,7 @@ private fun DeleteAccountSubscriptionWarning(
                 }
             },
             enabled = openingStore == null,
-            contentPadding = PaddingValues(horizontal = 0.dp, vertical = 4.dp),
+            contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.xs),
         ) {
             Text(stringResource(id = R.string.site_sub_cancel))
         }

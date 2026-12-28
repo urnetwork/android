@@ -43,6 +43,7 @@ import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.AuthEmailChangeArgs
@@ -209,14 +210,14 @@ fun EmailChangeSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
             Text(
                 stringResource(id = R.string.email_change_title),
                 style = MaterialTheme.typography.headlineSmall
             )
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             when (step) {
                 EmailChangeStep.ENTER_EMAIL -> {
@@ -225,7 +226,7 @@ fun EmailChangeSheet(
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     URTextInput(
                         value = newEmail,
                         onValueChange = {
@@ -242,7 +243,7 @@ fun EmailChangeSheet(
                         enabled = !busy,
                     )
                     URInlineErrorText(error)
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     URButton(
                         onClick = sendCodes,
                         enabled = !busy && !held && newEmail.text.isNotBlank(),
@@ -259,7 +260,7 @@ fun EmailChangeSheet(
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     EmailChangeCodeField(
                         address = currentEmailSent,
                         code = currentCode,
@@ -284,7 +285,7 @@ fun EmailChangeSheet(
                         onSend = confirmCodes,
                     )
                     URInlineErrorText(error)
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     URButton(
                         onClick = confirmCodes,
                         enabled = !busy && !held && codesEntered,
@@ -293,7 +294,7 @@ fun EmailChangeSheet(
                         Text(stringResource(id = R.string.email_change), style = buttonTextStyle)
                     }
                     StillWorkingText(active = busy)
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     URButton(
                         onClick = close,
                         style = ButtonStyle.SECONDARY,
@@ -308,7 +309,7 @@ fun EmailChangeSheet(
                         stringResource(id = R.string.email_change_done, changedEmail),
                         style = MaterialTheme.typography.bodyMedium
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     Text(
                         stringResource(
                             id = if (othersSignedOut) R.string.email_change_others_signed_out else R.string.email_change_others_hint
@@ -316,14 +317,14 @@ fun EmailChangeSheet(
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     URButton(onClick = onDismiss) { buttonTextStyle ->
                         Text(stringResource(id = R.string.done), style = buttonTextStyle)
                     }
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
         }
     }
 }
@@ -352,14 +353,14 @@ private fun EmailChangeCodeField(
                 tint = Green,
                 modifier = Modifier.size(18.dp)
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             Text(
                 code.text,
                 style = MaterialTheme.typography.bodyLarge,
                 color = TextMuted
             )
         }
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xl))
     } else {
         URTextInput(
             value = code,

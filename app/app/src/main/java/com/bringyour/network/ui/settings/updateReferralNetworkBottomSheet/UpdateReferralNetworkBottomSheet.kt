@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.settings.updateReferralNetworkBottomSheet
 
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitAction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LinkOff
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SheetState
@@ -26,10 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
@@ -37,8 +36,9 @@ import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.referral.RoyalWelcomeContent
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
-import com.bringyour.network.ui.theme.ppNeueBitBold
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
 
@@ -165,8 +165,8 @@ fun UpdateReferralNetworkBottomSheet(
         if (showRoyalWelcome) {
             Column(
                 modifier = Modifier
-                    .padding(16.dp)
-                    .padding(bottom = 32.dp)
+                    .padding(KitSpace.l)
+                    .padding(bottom = KitSpace.xxl)
             ) {
                 RoyalWelcomeContent()
             }
@@ -175,16 +175,13 @@ fun UpdateReferralNetworkBottomSheet(
 
         Column(
             modifier = Modifier
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
             Text(
                 stringResource(id = R.string.update_referral_network),
-                style = TextStyle(
-                    fontFamily = ppNeueBitBold,
-                    fontSize = 24.sp
-                )
+                style = KitType.heading
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             Row(
                 verticalAlignment = Alignment.Top
@@ -201,27 +198,22 @@ fun UpdateReferralNetworkBottomSheet(
                     )
                 }
 
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
 
-                Button(
-                    onClick = { updateReferralNetwork() },
-                    enabled = Sdk.referralCodeComplete(viewModel.referralCode.text) && !updating
-                ) {
-                    Text(stringResource(id = R.string.update))
-                }
+                KitButton(
+                    KitAction(stringResource(id = R.string.update), enabled = Sdk.referralCodeComplete(viewModel.referralCode.text) && !updating, onClick = { updateReferralNetwork() }),
+                    KitWeight.Primary,
+                )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             if (referralNetworkName != null) {
                 Text(
                     stringResource(id = R.string.unlink_referral_network),
-                    style = TextStyle(
-                        fontFamily = ppNeueBitBold,
-                        fontSize = 24.sp
-                    )
+                    style = KitType.heading
                 )
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 Row(
                     verticalAlignment = Alignment.Top
@@ -237,16 +229,12 @@ fun UpdateReferralNetworkBottomSheet(
                         )
                     }
 
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
 
-                    Button(
-                        onClick = {
-                            viewModel.setDisplayUnlinkAlert(true)
-                        },
-                        enabled = !updating,
-                    ) {
-                        Text(stringResource(id = R.string.unlink))
-                    }
+                    KitButton(
+                        KitAction(stringResource(id = R.string.unlink), enabled = !updating, onClick = { viewModel.setDisplayUnlinkAlert(true) }),
+                        KitWeight.Secondary,
+                    )
 
                 }
 

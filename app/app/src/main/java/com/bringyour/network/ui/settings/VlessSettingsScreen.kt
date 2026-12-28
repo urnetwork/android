@@ -45,7 +45,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
@@ -63,6 +62,8 @@ import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
@@ -176,7 +177,7 @@ private fun VlessSettingsForm(
             .tabletReadableColumn()
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(PaddingValues(horizontal = 16.dp)),
+            .padding(PaddingValues(horizontal = KitSpace.l)),
     ) {
 
         Text(
@@ -186,7 +187,7 @@ private fun VlessSettingsForm(
         )
 
         // the switch's 48 dp touch target fills the rest, above and below
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         VlessSwitchRow(
             text = stringResource(id = R.string.vless_enabled),
@@ -195,7 +196,7 @@ private fun VlessSettingsForm(
             toggle = { viewModel.update { it.copy(enabled = !it.enabled) } },
         )
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         /**
          * The share link: a pasted link fills the whole form, and the form
@@ -230,7 +231,7 @@ private fun VlessSettingsForm(
             Text(stringResource(id = R.string.vless_paste_link), style = style)
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         URButton(
             onClick = {
@@ -252,11 +253,11 @@ private fun VlessSettingsForm(
         }
 
         if (viewModel.linkErrorId.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
             URInlineErrorText(stringResource(id = vlessErrorResId(viewModel.linkErrorId)))
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xxl))
 
         VlessTextField(
             value = form.name,
@@ -353,7 +354,7 @@ private fun VlessSettingsForm(
             )
 
             // the switch's 48 dp touch target fills the rest
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
         }
 
         if (form.showsRealityKeys) {
@@ -390,7 +391,7 @@ private fun VlessSettingsForm(
             )
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         URButton(
             onClick = {
@@ -414,11 +415,11 @@ private fun VlessSettingsForm(
             saveErrorId = viewModel.saveErrorId,
         )
         if (errorId.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
             URInlineErrorText(stringResource(id = vlessErrorResId(errorId)))
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xl))
     }
 }
 
@@ -498,13 +499,13 @@ private fun VlessPicker(
                     ) {
                         expanded = true
                     }
-                    .padding(bottom = 8.dp),
+                    .padding(bottom = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     vlessOptionText(selected, optionLabelResId),
-                    style = TextStyle(color = if (enabled) TextPrimary else FaintMark),
+                    style = KitType.body.copy(color = if (enabled) TextPrimary else FaintMark),
                 )
                 Icon(
                     Icons.Filled.KeyboardArrowDown,
@@ -539,7 +540,7 @@ private fun VlessPicker(
 
         HorizontalDivider(color = FaintMark, thickness = 1.dp)
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xl))
     }
 }
 
@@ -566,7 +567,7 @@ private fun VlessSwitchRow(
             modifier = Modifier.weight(1f),
         )
         // the switch's touch target adds 6 dp of its own
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         URSwitch(
             checked = checked,
             enabled = enabled,

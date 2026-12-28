@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.kit.KitType
 import android.text.BidiFormatter
 import android.text.TextUtils
 import android.view.View
@@ -47,6 +48,7 @@ import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.SheetBackground
@@ -107,7 +109,7 @@ private fun ReleaseNotesContent(
     val locale = LocalConfiguration.current.locales[0]
     // the intro and the bullets share one line height, so a wrapped bullet
     // and the gap to the next keep the same rhythm
-    val bodyStyle = MaterialTheme.typography.bodyMedium.copy(lineHeight = 20.sp)
+    val bodyStyle = KitType.detail
     // the note runs in its own language's direction: an English note, the
     // fallback, reads left to right in an Arabic window, its bullets at the left
     val noteDirection = remember(note.locale) {
@@ -126,8 +128,8 @@ private fun ReleaseNotesContent(
         modifier = Modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 32.dp)
+            .padding(horizontal = KitSpace.l)
+            .padding(bottom = KitSpace.xxl)
     ) {
         Text(
             stringResource(id = R.string.release_notes),
@@ -135,18 +137,18 @@ private fun ReleaseNotesContent(
             modifier = Modifier.semantics { heading() },
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         CompositionLocalProvider(LocalLayoutDirection provides noteDirection) {
             Column(modifier = Modifier.fillMaxWidth()) {
                 Text(
                     note.title,
-                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold),
                     color = TextPrimary,
                     modifier = Modifier.semantics { heading() },
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
 
                 Text(
                     versionLine,
@@ -155,22 +157,22 @@ private fun ReleaseNotesContent(
                 )
 
                 note.intro?.let { intro ->
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.m))
                     Text(intro, style = bodyStyle, color = TextPrimary)
                 }
 
                 for (section in note.sections) {
-                    Spacer(modifier = Modifier.height(20.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
 
                     section.heading?.let { text ->
                         Text(
                             text,
-                            style = bodyStyle.copy(fontWeight = FontWeight.SemiBold),
+                            style = bodyStyle.copy(fontWeight = FontWeight.Bold),
                             color = TextPrimary,
                             modifier = Modifier.semantics { heading() },
                         )
                         if (section.items.isNotEmpty()) {
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(KitSpace.s))
                         }
                     }
 
@@ -180,7 +182,7 @@ private fun ReleaseNotesContent(
                             modifier = Modifier.semantics {
                                 collectionInfo = CollectionInfo(rowCount = section.items.size, columnCount = 1)
                             },
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(KitSpace.s),
                         ) {
                             section.items.forEachIndexed { index, item ->
                                 ReleaseNoteBullet(
@@ -202,7 +204,7 @@ private fun ReleaseNotesContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xl))
 
         URButton(
             onClick = onClose,
@@ -239,7 +241,7 @@ private fun ReleaseNoteBullet(
                 .background(TextMuted, CircleShape)
         )
 
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
 
         Text(
             text,

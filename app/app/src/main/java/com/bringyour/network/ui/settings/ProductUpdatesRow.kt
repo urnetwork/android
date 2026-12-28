@@ -41,12 +41,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -205,7 +205,7 @@ internal fun ProductUpdatesRow(
                 // wraps beside the switch in any language, never cut short
                 modifier = Modifier
                     .weight(1f)
-                    .padding(end = 8.dp)
+                    .padding(end = KitSpace.s)
             )
 
             URSwitch(
@@ -219,7 +219,7 @@ internal fun ProductUpdatesRow(
         }
 
         if (state.showsEmail) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             URTextInput(
                 value = email,
@@ -255,7 +255,7 @@ internal fun ProductUpdatesRow(
             )
 
             if (state.pendingConfirmation) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.product_updates_email_pending, bidi.unicodeWrap(state.email)),
                     style = MaterialTheme.typography.bodySmall,
@@ -272,7 +272,7 @@ internal fun ProductUpdatesRow(
                     )
                 }
             } else if (state.confirmed) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.product_updates_email_confirmed, bidi.unicodeWrap(state.email)),
                     style = MaterialTheme.typography.bodySmall,
@@ -282,7 +282,7 @@ internal fun ProductUpdatesRow(
             }
 
             productUpdatesErrorTextId(errorCode)?.let { textId ->
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 URInlineErrorText(
                     stringResource(id = textId),
                     modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
@@ -296,7 +296,7 @@ internal fun ProductUpdatesRow(
 @Composable
 private fun ProductUpdatesRowEmailOffPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(KitSpace.l)) {
             ProductUpdatesRow(
                 state = ProductUpdatesRowState(showsEmail = true),
                 errorCode = Sdk.ProductUpdatesEmailErrorInvalid,
@@ -312,7 +312,7 @@ private fun ProductUpdatesRowEmailOffPreview() {
 @Composable
 private fun ProductUpdatesRowEmailPendingPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(KitSpace.l)) {
             ProductUpdatesRow(
                 state = ProductUpdatesRowState(
                     checked = true,
@@ -333,7 +333,7 @@ private fun ProductUpdatesRowEmailPendingPreview() {
 @Composable
 private fun ProductUpdatesRowEmailConfirmedPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(KitSpace.l)) {
             ProductUpdatesRow(
                 state = ProductUpdatesRowState(
                     checked = true,
@@ -354,7 +354,7 @@ private fun ProductUpdatesRowEmailConfirmedPreview() {
 @Composable
 private fun ProductUpdatesRowPlainPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(KitSpace.l)) {
             ProductUpdatesRow(
                 state = ProductUpdatesRowState(checked = true),
                 errorCode = "",

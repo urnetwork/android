@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -44,12 +43,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
@@ -57,6 +52,9 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.indexedLazyListKey
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.TextMuted
@@ -168,14 +166,14 @@ private fun LicensesScreen(
                 .padding(innerPadding)
                 .tabletReadableColumn()
                 .fillMaxSize(),
-            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+            contentPadding = PaddingValues(horizontal = KitSpace.l, vertical = KitSpace.s)
         ) {
             item(key = "intro") {
                 Text(
                     stringResource(id = R.string.licenses_intro),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted,
-                    modifier = Modifier.padding(bottom = 24.dp)
+                    modifier = Modifier.padding(bottom = KitSpace.xl)
                 )
             }
 
@@ -191,7 +189,7 @@ private fun LicensesScreen(
                     HorizontalDivider(color = MainBorderBase)
                 }
                 item(key = "data-spacer") {
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xxl))
                 }
             }
 
@@ -209,7 +207,7 @@ private fun LicensesScreen(
             }
 
             item(key = "bottom-spacer") {
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
             }
         }
     }
@@ -224,7 +222,7 @@ private fun LicenseRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(vertical = 12.dp),
+            .padding(vertical = KitSpace.m),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(
@@ -237,7 +235,7 @@ private fun LicenseRow(
             )
             val subtitle = license.subtitle
             if (subtitle.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
                 Text(
                     subtitle,
                     style = MaterialTheme.typography.bodySmall,
@@ -246,7 +244,7 @@ private fun LicenseRow(
             }
             // a required attribution notice is shown in the list itself
             if (license.notice.isNotBlank()) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     license.notice,
                     style = MaterialTheme.typography.bodySmall,
@@ -254,7 +252,7 @@ private fun LicenseRow(
                 )
             }
         }
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
@@ -295,7 +293,7 @@ private fun LicenseDetailScreen(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .padding(horizontal = KitSpace.l, vertical = KitSpace.s)
         ) {
             SelectionContainer {
                 Column {
@@ -306,7 +304,7 @@ private fun LicenseDetailScreen(
                     )
                     val subtitle = license.subtitle
                     if (subtitle.isNotEmpty()) {
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.xs))
                         Text(
                             subtitle,
                             style = MaterialTheme.typography.bodyMedium,
@@ -315,21 +313,21 @@ private fun LicenseDetailScreen(
                     }
 
                     if (license.notice.isNotBlank()) {
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
                         Text(
                             license.notice,
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                             color = TextPrimary,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(KitShape.group)
                                 .background(MainBorderBase)
-                                .padding(12.dp)
+                                .padding(KitSpace.m)
                         )
                     }
 
                     if (license.copyright.isNotBlank()) {
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
                         Text(
                             license.copyright,
                             style = MaterialTheme.typography.bodySmall,
@@ -340,12 +338,12 @@ private fun LicenseDetailScreen(
             }
 
             if (license.url.isNotBlank()) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 Row(
                     modifier = Modifier
                         .clickable { uriHandler.openUri(license.url) }
-                        .padding(vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        .padding(vertical = KitSpace.s),
+                    horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
@@ -362,31 +360,27 @@ private fun LicenseDetailScreen(
             }
 
             if (license.text.isNotBlank()) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 // license texts are preformatted; scroll wide lines rather than rewrap them
                 SelectionContainer(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(KitShape.group)
                         .background(MainBorderBase)
                 ) {
                     Text(
                         license.text,
-                        style = TextStyle(
-                            fontFamily = FontFamily.Monospace,
-                            fontSize = 11.sp,
-                            lineHeight = 15.sp,
-                        ),
+                        style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                         color = TextPrimary,
                         softWrap = false,
                         modifier = Modifier
                             .horizontalScroll(rememberScrollState())
-                            .padding(12.dp)
+                            .padding(KitSpace.m)
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
         }
     }
 }

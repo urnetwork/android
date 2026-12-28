@@ -3,7 +3,6 @@ package com.bringyour.network.ui.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material3.CircularProgressIndicator
@@ -17,6 +16,8 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.URTextButton
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FaintMark
 
 @Composable
@@ -45,9 +46,9 @@ fun AuthCodeCreateDialog(
                     modifier = Modifier
                         .background(
                             FaintMark,
-                            shape = RoundedCornerShape(12.dp)
+                            shape = KitShape.group
                         )
-                        .padding(horizontal = 8.dp)
+                        .padding(horizontal = KitSpace.s)
                 )
             } else if (errorText != null) {
                 Text(text = errorText)

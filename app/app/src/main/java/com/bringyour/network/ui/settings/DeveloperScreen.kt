@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -38,12 +37,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.BuildConfig
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.wallet.EarningsDebugFlags
 import com.bringyour.network.sidecar.BetaChannel
 import com.bringyour.network.sidecar.SidecarHostDetail
@@ -116,7 +116,7 @@ fun DeveloperScreen(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = KitSpace.l),
         ) {
             DeveloperContent(developerViewModel)
         }
@@ -131,7 +131,7 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
         color = TextMuted,
     )
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     // A diagnostics export is most needed exactly when the connection is
     // broken or the user is signed out -- i.e. exactly when `connected` is
@@ -192,9 +192,9 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(vertical = 8.dp)
-                .background(RedDark, RoundedCornerShape(8.dp))
-                .padding(12.dp),
+                .padding(vertical = KitSpace.s)
+                .background(RedDark, KitShape.small)
+                .padding(KitSpace.m),
         ) {
             Text(
                 stringResource(id = R.string.dev_log_verbosity_warning_title),
@@ -318,7 +318,7 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { developerViewModel.toggleLogSelection(info.name) }
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Text(
@@ -393,7 +393,7 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
         }
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     if (!developerViewModel.connected) {
         Text(
@@ -417,7 +417,7 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
         color = TextMuted,
     )
 
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
 
     val metrics = developerViewModel.metrics
 
@@ -562,7 +562,7 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
         onClick = developerViewModel.resetMetrics,
     )
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     /**
      * Exit readout. A site split across exits shows up as flows spread over
@@ -587,7 +587,7 @@ private fun DeveloperContent(developerViewModel: DeveloperViewModel) {
         onClick = { developerViewModel.refresh() },
     )
 
-    Spacer(modifier = Modifier.height(32.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xxl))
 }
 
 /**
@@ -634,7 +634,7 @@ private fun DeveloperVerbositySetting(
             .clickable(enabled = level != null) {
                 onSelect(nextLogVerbosity(level ?: LOG_VERBOSITY_DEFAULT))
             }
-            .padding(vertical = 10.dp),
+            .padding(vertical = KitSpace.s),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -701,7 +701,7 @@ private fun DeveloperIpFamilySetting(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onSelect(nextIpFamilyPolicy(policy)) }
-            .padding(vertical = 10.dp),
+            .padding(vertical = KitSpace.s),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -770,7 +770,7 @@ private fun DeveloperMetric(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
+            .padding(vertical = KitSpace.s),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -797,7 +797,7 @@ private fun DeveloperAction(
         // running)
         color = if (enabled) BlueMedium else TextMuted,
         modifier = Modifier
-            .padding(vertical = 8.dp)
+            .padding(vertical = KitSpace.s)
             .clickable(enabled = enabled, onClick = onClick),
     )
 }
@@ -807,9 +807,9 @@ private fun DeveloperExitRow(exit: Exit) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp)
-            .background(MainTintedBackgroundBase, RoundedCornerShape(8.dp))
-            .padding(12.dp),
+            .padding(vertical = KitSpace.xs)
+            .background(MainTintedBackgroundBase, KitShape.small)
+            .padding(KitSpace.m),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -890,12 +890,12 @@ private fun SidecarShellSetting(
     on: Boolean,
     setOn: (Boolean) -> Unit,
 ) {
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     URTextInputLabel(text = stringResource(id = R.string.dev_sidecar_debug))
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
+            .padding(vertical = KitSpace.s),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -919,7 +919,7 @@ private fun SidecarHostLine(
     detail: SidecarHostDetail,
 ) {
     val words = sidecarStateWords(state)
-    Column(modifier = Modifier.padding(bottom = 8.dp)) {
+    Column(modifier = Modifier.padding(bottom = KitSpace.s)) {
         Text(stringResource(id = words.lineId), style = MaterialTheme.typography.bodyMedium)
         val message = words.message.ifEmpty { detail.message }
         if (message.isNotEmpty()) {
@@ -999,12 +999,12 @@ private fun EarningsSampleDataSettings() {
     // observe the flags through their version so the switches redraw on toggle
     val version by EarningsDebugFlags.version.collectAsState()
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     URTextInputLabel(text = "Earnings (debug)")
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
+            .padding(vertical = KitSpace.s),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1017,7 +1017,7 @@ private fun EarningsSampleDataSettings() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
+            .padding(vertical = KitSpace.s),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1031,7 +1031,7 @@ private fun EarningsSampleDataSettings() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp),
+            .padding(vertical = KitSpace.s),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

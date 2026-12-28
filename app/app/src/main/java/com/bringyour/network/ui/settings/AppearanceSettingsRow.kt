@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.SegmentLabel
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.AppAppearance
 import com.bringyour.network.ui.theme.Appearance
 import com.bringyour.network.ui.theme.TextMuted
@@ -49,7 +50,7 @@ private val appearanceChoices = listOf(
  */
 @Composable
 fun AppearanceSettingsRow() {
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(KitSpace.m))
 
     Text(
         stringResource(id = R.string.appearance),
@@ -57,11 +58,11 @@ fun AppearanceSettingsRow() {
         color = TextPrimary
     )
 
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
 
     AppearanceToggle(modifier = Modifier.fillMaxWidth())
 
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
 
     Text(
         stringResource(id = R.string.appearance_auto_note),

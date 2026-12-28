@@ -20,10 +20,10 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -101,7 +101,7 @@ internal fun EarningsEmailRow(
     ) {
         // under the product updates switch, spaced as the reminder switches
         // are; the switches' 48 dp touch targets fill the rest
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Row(
             modifier = Modifier
@@ -116,7 +116,7 @@ internal fun EarningsEmailRow(
                 // wraps beside the switch in any language, never cut short
                 modifier = Modifier
                     .weight(1f)
-                    .padding(end = 8.dp)
+                    .padding(end = KitSpace.s)
             )
 
             URSwitch(
@@ -141,7 +141,7 @@ internal fun EarningsEmailRow(
 @Composable
 private fun EarningsEmailRowUnderProductUpdatesPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(KitSpace.l)) {
             // an email login: the plain tick, with the earnings email under it
             ProductUpdatesRow(
                 state = ProductUpdatesRowState(checked = true),
@@ -163,7 +163,7 @@ private fun EarningsEmailRowUnderProductUpdatesPreview() {
 @Composable
 private fun EarningsEmailRowFailedPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(KitSpace.l)) {
             EarningsEmailRow(
                 state = EarningsEmailRowState(shown = true),
                 errorCode = Sdk.EarningsEmailErrorFailed,
@@ -177,7 +177,7 @@ private fun EarningsEmailRowFailedPreview() {
 @Composable
 private fun EarningsEmailRowUpdatingPreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.background(PageBackground).padding(16.dp)) {
+        Column(modifier = Modifier.background(PageBackground).padding(KitSpace.l)) {
             EarningsEmailRow(
                 state = EarningsEmailRowState(shown = true, updating = true),
                 errorCode = "",
