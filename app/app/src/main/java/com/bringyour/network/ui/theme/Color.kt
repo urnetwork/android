@@ -3,7 +3,6 @@ package com.bringyour.network.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
-import com.bringyour.network.utils.lighten
 
 // URNetwork Color Pallets
 //
@@ -84,6 +83,10 @@ private val DarkPage = Color(0xFF101010)
 private val DarkTinted = Color(0xFF1C1C1C)
 private val DarkMuted = Color(0xFF989898)
 private val DarkFaint = Color(0xFF5A5A5A)
+
+// sheets and dialogs, and a panel in a card (mmm/DESIGNSTYLE.md "Surfaces")
+private val DarkSheet = Color(0xFF151515)
+private val DarkPanel = Color(0xFF2A2A2A)
 
 // a muted coral, used for the blocked packet series (maroon reads as
 // near-black against the dark background)
@@ -184,6 +187,12 @@ class URColors(
     val pageBackground: Color,
     // modal sheets and the connect drawer
     val sheetBackground: Color,
+    // a panel (code, a quote, a result) in a card on the page, and in a card
+    // on a sheet or a dialog
+    val panelBackground: Color,
+    val sheetPanelBackground: Color,
+    // over what a sheet covers
+    val scrim: Color,
     // cards, fields and panels on the page
     val tintedBackground: Color,
     // a card on a sheet: the connect drawer's cards. Raised over the page in
@@ -352,7 +361,10 @@ class URColors(
 val DarkURColors = URColors(
     isDark = true,
     pageBackground = DarkPage,
-    sheetBackground = DarkPage.lighten(0.03f),
+    sheetBackground = DarkSheet,
+    panelBackground = DarkPanel,
+    sheetPanelBackground = DarkPanel,
+    scrim = Color.Black.copy(alpha = 0.6f),
     tintedBackground = DarkTinted,
     sheetCardBackground = DarkTinted,
     barBackground = DarkPage,
@@ -364,7 +376,7 @@ val DarkURColors = URColors(
     border = Color(0x1FFFFFFF),
     sunken = Color.Black.copy(alpha = 0.25f),
     codePillBackground = Color(0x59000000),
-    dialogBackground = DarkPage.lighten(0.03f),
+    dialogBackground = DarkSheet,
     dialogOverlay = Color.Transparent,
     dragHandle = Color(0xFFC8C8C8),
     noticeBackground = Color.Black,
@@ -437,6 +449,9 @@ val LightURColors = URColors(
     isDark = false,
     pageBackground = Dim200,
     sheetBackground = Dim100,
+    panelBackground = Dim200,
+    sheetPanelBackground = Dim100,
+    scrim = Color(0x52101010),
     tintedBackground = Dim100,
     sheetCardBackground = Dim200,
     barBackground = Dim100,
@@ -542,6 +557,9 @@ object URTheme {
 
 val PageBackground: Color get() = URTheme.colors.pageBackground
 val SheetBackground: Color get() = URTheme.colors.sheetBackground
+val PanelBackground: Color get() = URTheme.colors.panelBackground
+val SheetPanelBackground: Color get() = URTheme.colors.sheetPanelBackground
+val Scrim: Color get() = URTheme.colors.scrim
 val MainTintedBackgroundBase: Color get() = URTheme.colors.tintedBackground
 val SheetCardBackground: Color get() = URTheme.colors.sheetCardBackground
 val BarBackground: Color get() = URTheme.colors.barBackground

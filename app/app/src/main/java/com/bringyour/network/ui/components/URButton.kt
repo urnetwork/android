@@ -56,7 +56,7 @@ enum class ButtonStyle {
 
 // the light theme's filled blue: a pointer and a press show as its darker
 // fills, and focus as its ring and its layer
-private val FilledRippleConfiguration = RippleConfiguration(
+internal val FilledRippleConfiguration = RippleConfiguration(
     rippleAlpha = RippleAlpha(
         pressedAlpha = 0f,
         focusedAlpha = 0.20f,

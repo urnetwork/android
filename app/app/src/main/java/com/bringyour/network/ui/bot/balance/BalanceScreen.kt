@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -568,7 +567,6 @@ private fun SpendChart(days: List<SpendDayUi>, locale: Locale) {
                 Box(
                     Modifier.fillMaxWidth()
                         .fillMaxHeight(share.coerceIn(0.02f, 1f))
-                        .clip(RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp))
                         .background(if (0 < day.nanoUsd) BlueMedium else MainBorderBase),
                 )
             }

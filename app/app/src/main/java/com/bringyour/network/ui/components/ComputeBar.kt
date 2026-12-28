@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material3.CircularProgressIndicator
@@ -41,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitMoney
+import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
@@ -188,7 +188,7 @@ internal fun ComputeBarParts(ui: ComputeBarUi) {
 /** The bar alone. Widths of 0 leave the track the transfer bar has before its first read. */
 @Composable
 private fun ComputeParts(parts: List<Pair<Long, Color>>) {
-    Row(Modifier.fillMaxWidth().height(12.dp).clip(RoundedCornerShape(6.dp))) {
+    Row(Modifier.fillMaxWidth().height(12.dp).clip(KitShape.full)) {
         val drawn = parts.filter { 0 < it.first }
         if (drawn.isEmpty()) Box(Modifier.weight(1f).fillMaxHeight().background(FaintMark.copy(alpha = 0.3f)))
         drawn.forEach { (points, color) -> Box(Modifier.weight(points.toFloat()).fillMaxHeight().background(color)) }

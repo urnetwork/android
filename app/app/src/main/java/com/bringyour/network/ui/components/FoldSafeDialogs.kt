@@ -421,6 +421,8 @@ fun FoldSafeModalBottomSheet(
     // the handle in the theme's: #C8C8C8 in the dark theme, #A9AEB6 in
     // the light one, not Material's
     dragHandle: @Composable () -> Unit = { BottomSheetDefaults.DragHandle(color = DragHandle) },
+    shape: Shape = BottomSheetDefaults.ExpandedShape,
+    scrimColor: Color = BottomSheetDefaults.ScrimColor,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val placement = rememberFoldPlacement()
@@ -432,7 +434,7 @@ fun FoldSafeModalBottomSheet(
         startOnLeft = LocalLayoutDirection.current == LayoutDirection.Ltr,
         anchorX = placement.anchorX,
     )
-    val edge = Modifier.sheetEdge(sheetState, BottomSheetDefaults.ExpandedShape)
+    val edge = Modifier.sheetEdge(sheetState, shape)
     ModalBottomSheet(
         onDismissRequest = onDismissRequest,
         // the sheet is centered in its window, which spans the app's: from
@@ -447,6 +449,8 @@ fun FoldSafeModalBottomSheet(
         contentColor = contentColor,
         properties = properties,
         dragHandle = dragHandle,
+        shape = shape,
+        scrimColor = scrimColor,
         content = content,
     )
 }

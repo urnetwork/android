@@ -63,13 +63,14 @@ import com.bringyour.network.ui.kit.KitStaleLine
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCardColor
+import com.bringyour.network.ui.kit.kitIconColors
+import com.bringyour.network.ui.kit.kitPanelColor
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.rememberKitAsked
 import com.bringyour.network.ui.settings.connections.SignedDisclosureText
 import com.bringyour.network.ui.settings.disclosures.DisclosureUi
 import com.bringyour.network.ui.settings.disclosures.asked
 import com.bringyour.network.ui.settings.disclosures.disclosureWords
-import com.bringyour.network.ui.theme.MediumOverlay
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -283,7 +284,7 @@ internal fun ColumnScope.SupportDeviceLogsContent(logs: SupportDeviceLogs, actio
             .fillMaxWidth()
             .heightIn(max = 480.dp)
             .clip(KitShape.small)
-            .background(MediumOverlay)
+            .background(kitPanelColor())
             .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
     ) {
         items(logs.partCount) { index ->
@@ -305,7 +306,7 @@ private fun SupportThumbnail(file: SupportFile, settings: SupportImageSettings, 
         ) {
             if (image != null) Image(image, file.name, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         }
-        IconButton(onClick = onRemove) {
+        IconButton(onClick = onRemove, colors = kitIconColors()) {
             Icon(Icons.Filled.Close, stringResource(R.string.remove), Modifier.size(KitSpace.l), tint = TextMuted)
         }
     }
@@ -354,7 +355,7 @@ internal fun ColumnScope.SupportBundleContent(bundle: SupportBundle, actions: Su
                     .fillMaxWidth()
                     .heightIn(max = 480.dp)
                     .clip(KitShape.small)
-                    .background(MediumOverlay)
+                    .background(kitPanelColor())
                     .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
             ) { items(bundle.lines) { line -> Text(line, style = KitType.code, color = TextPrimary) } }
         }

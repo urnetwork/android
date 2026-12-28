@@ -79,10 +79,10 @@ import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.components.sideBySideSplit
 import com.bringyour.network.ui.components.sidePaneWidth
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.DragHandle
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.theme.Scrim
 import com.bringyour.network.ui.theme.SheetBackground
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -188,8 +188,8 @@ private fun KitBar(
         },
         navigationIcon = {
             if (onBack != null) {
-                IconButton(onClick = onBack, modifier = Modifier.focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand)) {
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back), tint = TextPrimary)
+                IconButton(onClick = onBack, colors = kitIconColors(), modifier = Modifier.focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand)) {
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, stringResource(R.string.back))
                 }
             }
         },
@@ -201,8 +201,9 @@ private fun KitBar(
                     onClick = action.onClick,
                     enabled = action.enabled,
                     modifier = Modifier.focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand),
+                    colors = kitIconColors(),
                 ) {
-                    Icon(action.icon, action.label, tint = if (action.enabled) BlueMedium else TextMuted)
+                    Icon(action.icon, action.label)
                 }
             }
             if (overflow.isNotEmpty()) KitMenuButton(overflow, stringResource(R.string.burner_more))
@@ -306,6 +307,8 @@ internal fun KitSheet(
         },
         sheetState = state,
         containerColor = SheetBackground,
+        shape = KitShape.sheet,
+        scrimColor = Scrim,
         dragHandle = { KitSheetHandle() },
     ) {
         KitSheetContent(title, foot, asked, content)
@@ -394,7 +397,7 @@ internal fun KitConfirmContent(
     val cancelFocus = remember { FocusRequester() }
     LaunchedEffect(cancelFocus) { runCatching { cancelFocus.requestFocus() } }
     KitFrame(KitSurface.Sheet) {
-        Column(Modifier.fillMaxWidth().padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
+        Column(Modifier.widthIn(max = KitSpace.dialogWidth).fillMaxWidth().padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
             KitAskedWords(asked, DialogColor, Modifier.weight(1f, fill = false), gap = 0.dp) {
                 KitText(title, KitType.heading, TextPrimary, Modifier.semantics { heading() })
                 KitText(body, KitType.body, TextPrimary, Modifier.padding(vertical = KitSpace.s))

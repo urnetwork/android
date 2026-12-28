@@ -64,6 +64,7 @@ import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.kit.kitIconColors
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -341,18 +342,18 @@ private fun fileProblem(ui: BotFileUi): String? = when (ui.failedId) {
 /** Over the keyboard, under the thumb. */
 @Composable
 private fun HistoryTools(ui: BotFileUi, onMove: (forward: Boolean) -> Unit) {
-    IconButton(onClick = { onMove(false) }, enabled = ui.canUndo) {
-        Icon(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.burner_undo), tint = if (ui.canUndo) TextPrimary else TextMuted)
+    IconButton(onClick = { onMove(false) }, enabled = ui.canUndo, colors = kitIconColors()) {
+        Icon(Icons.AutoMirrored.Filled.Undo, stringResource(R.string.burner_undo))
     }
-    IconButton(onClick = { onMove(true) }, enabled = ui.canRedo) {
-        Icon(Icons.AutoMirrored.Filled.Redo, stringResource(R.string.bot_file_redo), tint = if (ui.canRedo) TextPrimary else TextMuted)
+    IconButton(onClick = { onMove(true) }, enabled = ui.canRedo, colors = kitIconColors()) {
+        Icon(Icons.AutoMirrored.Filled.Redo, stringResource(R.string.bot_file_redo))
     }
 }
 
 @Composable
 private fun FindTool(finding: Boolean, onFind: () -> Unit) {
-    IconButton(onClick = onFind) {
-        Icon(Icons.Filled.Search, stringResource(if (finding) R.string.done else R.string.bot_sessions_search_action), tint = TextPrimary)
+    IconButton(onClick = onFind, colors = kitIconColors()) {
+        Icon(Icons.Filled.Search, stringResource(if (finding) R.string.done else R.string.bot_sessions_search_action))
     }
 }
 

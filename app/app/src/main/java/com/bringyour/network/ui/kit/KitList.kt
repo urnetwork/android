@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -115,7 +116,7 @@ internal class KitColumnScope(private val list: LazyListScope) {
                     .padding(top = if (index == 0) gap else KitSpace.none)
                     .kitSegment(kitPlace(index, items.size), kitCardColor(), MainBorderBase),
             ) {
-                row(item)
+                CompositionLocalProvider(LocalKitInCard provides true) { row(item) }
             }
         }
     }

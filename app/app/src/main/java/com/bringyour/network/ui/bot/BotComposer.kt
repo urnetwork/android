@@ -68,9 +68,9 @@ internal fun BotComposer(
             modifier = modifier
                 .weight(1f)
                 .heightIn(min = KitSpace.target)
-                .clip(KitShape.group)
+                .clip(KitShape.small)
                 .background(MainTintedBackgroundBase)
-                .border(KitSpace.hairline, MainBorderBase, KitShape.group)
+                .border(KitSpace.hairline, MainBorderBase, KitShape.small)
                 .padding(horizontal = KitSpace.l, vertical = KitSpace.m)
                 .semantics { contentDescription = placeholder },
             decorationBox = { field ->

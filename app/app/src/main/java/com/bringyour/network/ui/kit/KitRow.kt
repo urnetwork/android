@@ -382,7 +382,7 @@ internal fun KitGroup(modifier: Modifier = Modifier, content: @Composable () -> 
     var lines by remember { mutableStateOf(emptyList<Int>()) }
     val hairline = MainBorderBase
     Layout(
-        content = content,
+        content = { CompositionLocalProvider(LocalKitInCard provides true, content) },
         modifier = modifier
             .fillMaxWidth()
             .clip(KitShape.group)

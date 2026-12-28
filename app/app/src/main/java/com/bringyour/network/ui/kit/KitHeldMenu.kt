@@ -52,6 +52,7 @@ internal fun KitHeldMenu(actions: List<KitAction>, label: String, modifier: Modi
         DropdownMenu(
             expanded = open && actions.isNotEmpty(),
             onDismissRequest = { open = false },
+            shape = KitShape.small,
             containerColor = MainTintedBackgroundBase,
             border = FloatingEdgeBorder,
         ) {

@@ -2,6 +2,8 @@ package com.bringyour.network.ui.kit
 
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.IconButtonColors
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
@@ -21,7 +23,9 @@ import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.PanelBackground
 import com.bringyour.network.ui.theme.SheetCardBackground
+import com.bringyour.network.ui.theme.SheetPanelBackground
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.gravityCondensedFamily
@@ -68,6 +72,9 @@ internal object KitType {
     /** The one step up in weight: an unread row, a name to check, and what a document marks as bold. */
     val strong = FontWeight.SemiBold
 
+    /** A filled or outlined button's words. */
+    val button = TextStyle(fontFamily = ppNeueMontreal, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 24.sp)
+
     /** Commands, paths and keys, to type or to copy (mmm/DESIGNSTYLE.md "Code": 15 on 24). */
     val code = TextStyle(fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Normal, fontSize = 15.sp, lineHeight = 24.sp)
     /** A command, a path, an address or a program's output: left to right in every language, whatever letters it begins with. */
@@ -90,6 +97,9 @@ internal object KitSpace {
 
     /** From a dialog's edge to its content, by the window's width. */
     fun dialog(windowWidthDp: Int): Dp = if (windowWidthDp < 600) l else xl
+
+    /** The most a dialog is wide. */
+    val dialogWidth = 440.dp
 
     /** The least a control takes, to touch. */
     val target = 48.dp
@@ -123,6 +133,12 @@ internal object KitShape {
 
     /** What sits on a card: chips, a code block, a focused control: 8dp. */
     val small = RoundedCornerShape(8.dp)
+
+    /** A sheet: its free corners are round, and it is square where it meets the screen's edge. */
+    val sheet = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)
+
+    /** The focus ring around a 12dp frame, which lies 4dp outside it. */
+    val ring = RoundedCornerShape(16.dp)
 
     /** Dots, tracks, avatars and the search field. */
     val full = RoundedCornerShape(50)
@@ -184,6 +200,24 @@ internal fun kitCardColor(): Color = when (LocalKitSurface.current) {
     KitSurface.Page -> MainTintedBackgroundBase
     KitSurface.Sheet -> SheetCardBackground
 }
+
+/** Whether this stands in a card, which decides what a panel is filled with. */
+internal val LocalKitInCard = compositionLocalOf { false }
+
+/** The fill of a panel: what is quoted or produced, such as code. Outside a card it reads as a card of its own. */
+@Composable
+internal fun kitPanelColor(): Color = when {
+    !LocalKitInCard.current -> kitCardColor()
+    LocalKitSurface.current == KitSurface.Page -> PanelBackground
+    else -> SheetPanelBackground
+}
+
+/** An icon that is a button of its own is drawn in the secondary color, and at 38% of it while it can't be pressed. */
+@Composable
+internal fun kitIconColors(): IconButtonColors = IconButtonDefaults.iconButtonColors(contentColor = TextMuted)
+
+/** What is disabled is drawn at this much of itself. */
+internal const val KIT_DISABLED = 0.38f
 
 /** What a mark or a chip says by its color, always beside the words that say it too. */
 internal enum class KitTone { Neutral, Info, Good, Caution, Danger }

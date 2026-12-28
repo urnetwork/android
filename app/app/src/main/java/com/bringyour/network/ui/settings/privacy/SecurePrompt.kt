@@ -269,7 +269,7 @@ internal fun ColumnScope.PrivateInputForm(prompt: PrivatePrompt, onSubmit: (Side
                             slot.field = editor
                         }
                     },
-                    modifier = Modifier.fillMaxWidth().heightIn(min = KitSpace.target).border(KitSpace.hairline, TextFaint, KitShape.group)
+                    modifier = Modifier.fillMaxWidth().heightIn(min = KitSpace.target).border(KitSpace.hairline, TextFaint, KitShape.small)
                         .semantics { contentDescription = field.label },
                     update = { it.setTextColor(ink) },
                 )

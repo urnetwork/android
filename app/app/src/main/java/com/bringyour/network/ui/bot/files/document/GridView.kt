@@ -352,7 +352,7 @@ private fun GridBody(
             WideCells(draw, across, list, namesPx, heightPx, top, frozenRows)
             menu?.let { place ->
                 Box(Modifier.offset { place.at }) {
-                    DropdownMenu(true, onDismissRequest = { menu = null }, containerColor = MainTintedBackgroundBase, border = FloatingEdgeBorder) {
+                    DropdownMenu(true, onDismissRequest = { menu = null }, shape = KitShape.small, containerColor = MainTintedBackgroundBase, border = FloatingEdgeBorder) {
                         val items = when {
                             place.row < 0 -> columnActions(grid, state, place.column, actions)
                             place.column < 0 -> rowActions(grid, state, place.row, actions)
@@ -859,7 +859,7 @@ internal fun SheetLine(grid: GridUi, state: GridState, actions: DocumentActions,
                         .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
                     contentAlignment = Alignment.Center,
                 ) { Text(sheet.name, style = KitType.detail, color = if (chosen) TextPrimary else TextMuted, maxLines = 1) }
-                DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = MainTintedBackgroundBase, border = FloatingEdgeBorder) {
+                DropdownMenu(menu, onDismissRequest = { menu = false }, shape = KitShape.small, containerColor = MainTintedBackgroundBase, border = FloatingEdgeBorder) {
                     KitMenuContent(
                         listOf(
                             KitAction(stringResource(R.string.file_doc_sheet_rename)) { renaming = sheet },
