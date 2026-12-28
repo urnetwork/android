@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
@@ -94,6 +95,13 @@ class StorageMoveTest : ScreenshotTest() {
         tap(label)
     }
 
+    /** The end of what a yes waits for, where the page is longer than its place. */
+    private fun readToEnd() {
+        val more = compose.onAllNodes(hasText("More below") and hasClickAction())
+        if (more.fetchSemanticsNodes().isNotEmpty()) more[0].performClick()
+        compose.waitForIdle()
+    }
+
     private fun called() = compose.runOnIdle { calls.joinToString().also { calls.clear() } }
 
     @Test
@@ -172,6 +180,7 @@ class StorageMoveTest : ScreenshotTest() {
     @Test
     fun aPressIsPassedOnWithWhatWasShown() {
         show(StorageMoveSamples.toUs)
+        readToEnd()
         tap("Move and continue")
         assertEquals("press 7 'm' start", called())
         tap("Not now")
@@ -291,6 +300,7 @@ class StorageMoveTest : ScreenshotTest() {
         assertEquals("place c", called())
         set(StorageMoveSamples.toLaptop)
         says("Your settings, mail, sessions and files move to Mara’s laptop (6.0 GB).")
+        readToEnd()
         tap("Move storage")
         assertEquals("press 7 '' start", called())
         // one place is no choice
@@ -356,11 +366,34 @@ class StorageMoveTest : ScreenshotTest() {
         tapInList("Add a second device")
         tapInList("Export a copy")
         assertEquals("devices, export", called())
+        readToEnd()
         tap("Move storage")
         assertEquals("", called())
         compose.onNodeWithText("Your storage has to leave again by", substring = true).assertExists()
         compose.onAllNodes(hasText("Move storage") and hasClickAction()).let { it[it.fetchSemanticsNodes().lastIndex] }.performClick()
         assertEquals("press 7 '' start", called())
+    }
+
+    // on a phone the last caution is below the fold: a yes waits for it, and leaving the page never does
+    @Test
+    fun aYesWaitsForTheEndOfTheCautions() {
+        show(StorageMoveSamples.toEnclave)
+        button("Move storage").assertIsNotEnabled()
+        tap("Not now")
+        assertEquals("back", called())
+        readToEnd()
+        button("Move storage").assertIsEnabled()
+        // what was read is a yes to no other plan
+        set(StorageMoveSamples.toEnclave.copy(planVersion = 8))
+        button("Move storage").assertIsNotEnabled()
+        // repositories that are listed under it are no part of it, and hide none of it
+        set(StorageMoveSamples.toEnclave.copy(stepId = Sdk.SidecarStorageMoveStepReview, planVersion = 9))
+        button("Move storage").assertIsNotEnabled()
+        readToEnd()
+        button("Move storage").assertIsEnabled()
+        // where no place is chosen yet there is nothing to agree to
+        set(StorageMoveSamples.chooseEnclave)
+        compose.onNodeWithText("More below").assertDoesNotExist()
     }
 
     // URnetwork is a place like any other while an enclave has the storage

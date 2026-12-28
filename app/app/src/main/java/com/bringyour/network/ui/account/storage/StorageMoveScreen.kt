@@ -24,6 +24,8 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.setup.waitingTime
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitAskedList
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
 import com.bringyour.network.ui.kit.KitColumnScope
@@ -40,11 +42,15 @@ import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
+import com.bringyour.network.ui.kit.KitWindowState
 import com.bringyour.network.ui.kit.kitCount
+import com.bringyour.network.ui.kit.kitEntries
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.kit.rememberKitAskedHead
+import com.bringyour.network.ui.kit.rememberKitWindowState
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.wallet.BittensorDeviceAuthenticator
@@ -229,8 +235,21 @@ internal fun StorageMoveFrame(
         stringResource(R.string.storage_move_support_text, it.doneByName.ifEmpty { stringResource(R.string.manage_devices_this_device) }, it.supportId)
     }.orEmpty()
     val idle = ui?.actId.isNullOrEmpty()
-    // the enclave's own controller says when it can be unlocked
-    val offered = move?.buttons.orEmpty().map { if (it.unlocksEnclave) it.copy(enabled = enclave?.unlocks == true) else it }
+    val repos = if (ui == null || move == null || move.stepId in stepsWithoutRepos) noRepos else ui.repos
+    // a yes to the move waits until the end of what the page says before it was on screen (decision 1156)
+    val start = move?.buttons?.firstOrNull { it.actionId == Sdk.SidecarStorageActionStart }?.takeIf { clash == null && read.shown.body == KitBody.Content }
+    val asked = if (move == null || start == null) null else rememberKitAskedHead(
+        remember(move.planVersion, move.to?.key, move.lines) { "${move.planVersion}\n${move.to?.key}\n${move.lines}" },
+        remember(repos) { kitEntries(repos).mapTo(HashSet()) { it.key } },
+    )
+    val offered = move?.buttons.orEmpty().map {
+        when {
+            // the enclave's own controller says when it can be unlocked
+            it.unlocksEnclave -> it.copy(enabled = enclave?.unlocks == true)
+            it === start -> it.copy(enabled = it.enabled && asked?.read == true)
+            else -> it
+        }
+    }
     val buttons = if (move == null) emptyList() else shownButtons(offered, links, move.planId, support, onLeave = onBack) { button ->
         if (button.unlocksEnclave) {
             enclaveActions.unlock()
@@ -258,76 +277,84 @@ internal fun StorageMoveFrame(
             else -> moveFoot(move, buttons, idle, busy)
         },
     ) {
-        KitWindowList(
-            window = if (ui == null || move == null || move.stepId in stepsWithoutRepos) noRepos else ui.repos,
-            failed = words.failed,
-            onOlder = actions::older,
-            onNewer = actions::newer,
-            head = {
-                if (notice != null) {
-                    block("notice") {
-                        KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
+        val list = @Composable { state: KitWindowState ->
+            KitWindowList(
+                window = repos,
+                failed = words.failed,
+                onOlder = actions::older,
+                onNewer = actions::newer,
+                state = state,
+                head = {
+                    if (notice != null) {
+                        block("notice") {
+                            KitMessage(notice, action = KitAction(stringResource(R.string.dismiss), onClick = actions::dismissNotice), inCard = true)
+                        }
                     }
-                }
-                read(read.shown, words, onRetry = actions::refresh) {
-                    if (move == null) return@read
-                    if (1 < ui.moves.size) {
-                        title(which, key = "moves-title")
-                        group("moves") {
-                            ui.moves.forEach { choice ->
-                                KitRow(
-                                    title = moveWords(choice.from, choice.to),
-                                    supporting = storageSize(choice.byteCount),
-                                    end = KitEnd.Choice(choice.key == move.key),
-                                    onClick = { actions.choose(choice.key) },
-                                )
+                    read(read.shown, words, onRetry = actions::refresh) {
+                        if (move == null) return@read
+                        if (1 < ui.moves.size) {
+                            title(which, key = "moves-title")
+                            group("moves") {
+                                ui.moves.forEach { choice ->
+                                    KitRow(
+                                        title = moveWords(choice.from, choice.to),
+                                        supporting = storageSize(choice.byteCount),
+                                        end = KitEnd.Choice(choice.key == move.key),
+                                        onClick = { actions.choose(choice.key) },
+                                    )
+                                }
                             }
                         }
-                    }
-                    if (clash != null) {
-                        block("clash") { ClashAbout(clash, move) }
-                        group("choices") {
-                            clash.choiceIds.forEach { id ->
-                                KitRow(
-                                    title = choiceWords(id),
-                                    supporting = choiceMeans(id, clash, move),
-                                    end = KitEnd.Choice(id == choiceId),
-                                    enabled = idle,
-                                    onClick = { choiceId = id },
-                                )
+                        if (clash != null) {
+                            block("clash") { ClashAbout(clash, move) }
+                            group("choices") {
+                                clash.choiceIds.forEach { id ->
+                                    KitRow(
+                                        title = choiceWords(id),
+                                        supporting = choiceMeans(id, clash, move),
+                                        end = KitEnd.Choice(id == choiceId),
+                                        enabled = idle,
+                                        onClick = { choiceId = id },
+                                    )
+                                }
+                            }
+                            return@read
+                        }
+                        storageLines(move.lines, move.from, move.to, barWordId = "storage_move_title")
+                        if (enclave != null && enclave.stateId.isNotEmpty()) {
+                            block("enclave") {
+                                // Unlock is the page's own button
+                                StorageEnclaveLine(enclave, enclaveActions, onMove = null, onMachine = links.cloudMachine, unlocksHere = false)
                             }
                         }
-                        return@read
-                    }
-                    storageLines(move.lines, move.from, move.to, barWordId = "storage_move_title")
-                    if (enclave != null && enclave.stateId.isNotEmpty()) {
-                        block("enclave") {
-                            // Unlock is the page's own button
-                            StorageEnclaveLine(enclave, enclaveActions, onMove = null, onMachine = links.cloudMachine, unlocksHere = false)
+                        buttons.filter { !it.atFoot }.forEach { shown ->
+                            block("button-${shown.button.actionId}") { StorageActButton(shown, idle, busy(shown.button), version = move.planVersion) }
                         }
+                        if (move.hasFacts) block("facts") { KitGroup { KitFacts(moveFacts(move)) } }
+                        if (move.stepId == Sdk.SidecarStorageMoveStepSettings) note(settings)
+                        if (move.stepId in stepsWithPlaces && 1 < move.places.size) {
+                            title(where, key = "places-title")
+                            group("places") { move.places.forEach { place -> PlaceRow(place, chosen = place.key == move.to?.key, idle) { actions.choosePlace(place) } } }
+                        }
+                        if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.left.isNotEmpty()) {
+                            title(leftTitle, key = "left-title")
+                            group("left") { move.left.forEach { LeftRow(it, move) } }
+                        }
+                        if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.turnOn.isNotEmpty()) turnOn(move, links)
+                        if (1 < move.devices.size && move.stepId !in stepsBeforeFiles) {
+                            title(devices, key = "devices-title")
+                            group("devices") { move.devices.forEach { DeviceRow(it) } }
+                        }
+                        if (graceEnds != null) note(graceEnds)
                     }
-                    buttons.filter { !it.atFoot }.forEach { shown ->
-                        block("button-${shown.button.actionId}") { StorageActButton(shown, idle, busy(shown.button), version = move.planVersion) }
-                    }
-                    if (move.hasFacts) block("facts") { KitGroup { KitFacts(moveFacts(move)) } }
-                    if (move.stepId == Sdk.SidecarStorageMoveStepSettings) note(settings)
-                    if (move.stepId in stepsWithPlaces && 1 < move.places.size) {
-                        title(where, key = "places-title")
-                        group("places") { move.places.forEach { place -> PlaceRow(place, chosen = place.key == move.to?.key, idle) { actions.choosePlace(place) } } }
-                    }
-                    if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.left.isNotEmpty()) {
-                        title(leftTitle, key = "left-title")
-                        group("left") { move.left.forEach { LeftRow(it, move) } }
-                    }
-                    if (move.stepId == Sdk.SidecarStorageMoveStepLost && move.turnOn.isNotEmpty()) turnOn(move, links)
-                    if (1 < move.devices.size && move.stepId !in stepsBeforeFiles) {
-                        title(devices, key = "devices-title")
-                        group("devices") { move.devices.forEach { DeviceRow(it) } }
-                    }
-                    if (graceEnds != null) note(graceEnds)
-                }
-            },
-        ) { repo -> RepoRow(repo) }
+                },
+            ) { repo -> RepoRow(repo) }
+        }
+        if (asked == null) {
+            list(rememberKitWindowState())
+        } else {
+            KitAskedList(asked, asks = start?.enabled == true) { scroll -> list(rememberKitWindowState(scroll)) }
+        }
     }
 }
 
