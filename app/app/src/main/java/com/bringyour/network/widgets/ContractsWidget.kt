@@ -152,7 +152,7 @@ private val ratePaint by lazy { Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = 
 private fun layout(peer: WidgetContractPeerSnapshot, style: ContractStackRenderer.Style, compact: Boolean): CardLayout {
     val density = style.density
     idPaint.textSize = 11f * density
-    ratePaint.textSize = 10f * density
+    ratePaint.textSize = 11f * density
     val rate = if (0 < peer.bitRate) formatBitRate(peer.bitRate) else ""
     val headerWidth = idPaint.measureText(peer.id.take(ID_LENGTH)) / density +
         (if (rate.isEmpty()) 0f else 6f + ratePaint.measureText(rate) / density)

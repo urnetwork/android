@@ -60,7 +60,7 @@ private const val PILL_GAP_DP = 6f
 /** Between a direction's arrow and its number. */
 private const val PILL_ARROW_GAP_DP = 1f
 private const val PILL_TEXT_SP = 11f
-private const val PILL_ARROW_SP = 8f
+private const val PILL_ARROW_SP = 11f
 
 /** Between the title and the pill. */
 internal const val PILL_SPACE_DP = 2f
