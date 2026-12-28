@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -59,9 +60,10 @@ internal fun PlanPayMethods(credits: PlanCredits, actions: PlanSheetActions) {
 
 /** A coin's invoice, exactly as it was given: each part copies, and none is rounded. */
 @Composable
-internal fun PlanInvoiceBody(invoice: PlanInvoice, actions: PlanSheetActions) {
+internal fun PlanInvoiceBody(invoice: PlanInvoice, @Suppress("UNUSED_PARAMETER") actions: PlanSheetActions) {
     val copy = rememberKitCopy()
     val copyWords = stringResource(R.string.crypto_invoice_copy)
+    val context = LocalContext.current
     KitNote(invoice.networkWarning)
     // an address that expired takes no more payments
     if (!invoice.expired) InvoiceCode(invoice.qrText)
@@ -79,7 +81,7 @@ internal fun PlanInvoiceBody(invoice: PlanInvoice, actions: PlanSheetActions) {
             )
         }
         if (invoice.walletUri.isNotEmpty() && !invoice.expired) {
-            KitRow(stringResource(R.string.crypto_invoice_open_wallet), end = KitEnd.Go(), onClick = { actions.openPage(invoice.walletUri) })
+            KitRow(stringResource(R.string.crypto_invoice_open_wallet), end = KitEnd.Go(), onClick = { openPayment(context, invoice.walletUri) })
         }
     }
     if (invoice.expired) {
