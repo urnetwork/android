@@ -107,7 +107,7 @@ fun TransferChart(
     val peakLabelPaint = remember(density, peakLabelColor) {
         android.graphics.Paint().apply {
             color = peakLabelColor.toArgb()
-            textSize = with(density) { 9.sp.toPx() }
+            textSize = with(density) { 11.sp.toPx() }
             textAlign = android.graphics.Paint.Align.CENTER
             isAntiAlias = true
         }
@@ -294,7 +294,7 @@ private fun DirectionLabel(
     byteColor: Color,
     packetColor: Color,
 ) {
-    val labelStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Medium)
+    val labelStyle = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium)
     // the triangle is last so it aligns at the trailing edge across the
     // egress and ingress rows
     Row(
@@ -303,13 +303,13 @@ private fun DirectionLabel(
         Text(
             formatByteRate(byteValue),
             style = labelStyle,
-            color = byteColor.copy(alpha = if (0 < byteValue) 1f else 0.4f)
+            color = if (0 < byteValue) byteColor else TextMuted
         )
         Spacer(modifier = Modifier.width(6.dp))
         Text(
             formatPacketRate(packetValue),
             style = labelStyle,
-            color = packetColor.copy(alpha = if (0 < packetValue) 1f else 0.4f)
+            color = if (0 < packetValue) packetColor else TextMuted
         )
         Spacer(modifier = Modifier.width(5.dp))
         // the arrow lights up in brand white when this direction has
@@ -381,7 +381,7 @@ private fun DrawScope.drawTransferChart(
     // label, and a band at the bottom for the sliding peak label, so the peak
     // labels never overlap the stats or leave the component
     val statsBand = 30.dp.toPx()
-    val peakBand = 13.dp.toPx()
+    val peakBand = 16.dp.toPx()
     val plotTop = statsBand + peakBand
     val plotBottom = size.height - peakBand
     val centerY = (plotTop + plotBottom) / 2f
