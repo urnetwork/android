@@ -326,6 +326,19 @@ class TeamRuleEditScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun expandedReviewPending() = drawReview("team-rules-review-pending-expanded", others)
 
+    /** A role that follows a sign-in provider's group says so in its row; one that is taken out follows none. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun compactReviewOfARole() = drawReview(
+        "team-rules-review-role-compact",
+        small.copy(
+            items = listOf(
+                TeamChangeItem(MARK_CHANGED, before = "{ role }", after = "{ follows }", group = "Night shift", followsGroup = "night-crew"),
+                TeamChangeItem(MARK_REMOVED, before = "{ role }", group = "Day shift", followsGroup = "day-crew"),
+            ),
+        ),
+    )
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun compactReviewAddresses() = drawReview(
