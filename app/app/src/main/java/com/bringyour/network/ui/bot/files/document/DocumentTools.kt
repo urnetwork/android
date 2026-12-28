@@ -67,7 +67,7 @@ import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.OnAccent
+import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
@@ -105,7 +105,7 @@ internal fun ToolSwitch(icon: ImageVector, label: String, on: Boolean, enabled: 
             contentColor = TextPrimary,
             disabledContentColor = TextMuted,
             checkedContainerColor = ButtonBlue,
-            checkedContentColor = OnAccent,
+            checkedContentColor = OnHueFill,
         ),
     ) { Icon(icon, label) }
 }

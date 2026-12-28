@@ -123,6 +123,9 @@ val WhiteFill = Color.White
 val OverlayPink = Pink300
 val OverlayYellow = Yellow200
 val OverlayGreen = Green100
+// the compute balance bar's storage that is left, in the app and its widgets:
+// a tone of the used part's green, 3:1 on both themes' pages and cards
+val StorageLeftGreen = Green700
 // the destructive button's coral fill, under dark ink
 val CoralFill = Red400
 // shadows: the dialog's three layers
