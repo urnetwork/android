@@ -1001,7 +1001,7 @@
     <string name="attached_queued">Queued</string>
     <string name="attached_switch_now">Start now instead</string>
     <string name="attached_switch_queue">Queue instead</string>
-    <string name="attached_title">Attached sessions</string>
+    <string name="attached_title">Connected harnesses</string>
     <string name="attached_turn">Goes in after this turn</string>
     <string name="attached_wait">Waiting at the prompt on %1$s</string>
     <string name="attached_withdraw">Withdraw</string>
