@@ -873,7 +873,7 @@
     <string name="attached_queued">در صف</string>
     <string name="attached_switch_now">به‌جای آن اکنون شروع شود</string>
     <string name="attached_switch_queue">به‌جای آن در صف بماند</string>
-    <string name="attached_title">نشست‌های متصل</string>
+    <string name="attached_title">هارنس‌های متصل</string>
     <string name="attached_turn">پس از این نوبت فرستاده می‌شود</string>
     <string name="attached_wait">منتظر پاسخ در %1$s</string>
     <string name="attached_withdraw">پس گرفتن</string>
@@ -6115,7 +6115,6 @@
     <string name="storage_restore_give_up_title">از این بازیابی دست می‌کشید؟</string>
     <string name="storage_restore_giving_up">آنچه بازیابی شده بود برداشته می‌شود</string>
     <string name="storage_restore_in_use_app">این دستگاه از پیش فضای ذخیره‌سازی دارد، یا برنامهٔ دیگری آن را باز کرده است. چیزی تغییر نکرد.</string>
-    <string name="storage_restore_indexer_app">این برون‌بری از یک نمایه‌ساز فضای ذخیره‌سازی است و روی این دستگاه بازیابی نمی‌شود.</string>
     <string name="storage_restore_known_app">این دستگاه از پیش در این برون‌بری هست، پس اینجا بازیابی نمی‌شود.</string>
     <string name="storage_restore_lapsed">مهلت این درخواست تمام شد. برای درخواست دوباره 12 واژهٔ خود را وارد کنید. سه روز از نو آغاز می‌شود.</string>
     <string name="storage_restore_made">این برون‌بری در %1$s ساخته شده است. هرچه تازه‌تر باشد از دست می‌رود.</string>

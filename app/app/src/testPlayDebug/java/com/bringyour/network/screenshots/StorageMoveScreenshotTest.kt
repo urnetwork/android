@@ -8,6 +8,7 @@ import com.bringyour.network.ui.account.storage.MoveDevice
 import com.bringyour.network.ui.account.storage.MoveRepo
 import com.bringyour.network.ui.account.storage.StorageActions
 import com.bringyour.network.ui.account.storage.StorageButton
+import com.bringyour.network.ui.account.storage.StorageEnclaveUi
 import com.bringyour.network.ui.account.storage.StorageFrame
 import com.bringyour.network.ui.account.storage.StorageLinks
 import com.bringyour.network.ui.account.storage.StorageMoveActions
@@ -163,6 +164,47 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
     @Test
     fun cancelTheMove() = question("storage-home-cancel-compact", StorageMoveSamples.copying, StorageMoveSamples.cancel)
 
+    // into an enclave, and out of one (1620)
+    @Test
+    fun chooseWithAnEnclaveAndUs() = draw("storage-enclave-choose-compact", StorageMoveSamples.chooseEnclave)
+
+    @Test
+    fun toAnEnclave() = draw("storage-enclave-offer-compact", StorageMoveSamples.toEnclave)
+
+    @Test
+    fun toAnEnclaveThatEnds() = question("storage-enclave-offer-question-compact", StorageMoveSamples.toEnclave)
+
+    @Test
+    fun waitsForTheUnlock() = capture("storage-enclave-waits-unlock-compact") {
+        Moving(StorageMoveSamples.waitsForEnclave, enclave = StorageEnclaveUi(Sdk.SidecarStorageEnclaveReady, Sdk.SidecarCloudAmazon, "k", canUnlock = true))
+    }
+
+    @Test
+    fun nobodyUnlockedIt() = draw("storage-enclave-not-unlocked-compact", StorageMoveSamples.enclaveNotUnlocked)
+
+    // the enclave that has the storage, on top of Storage
+    @Test
+    fun theEnclaveIsLocked() = locked("storage-enclave-locked-compact")
+
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT)
+    fun theEnclaveIsLockedInArabic() = locked("storage-enclave-locked-rtl")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
+    fun theEnclaveIsLockedInTheLargestText() = locked("storage-enclave-locked-large-compact")
+
+    private fun locked(name: String) = capture(name) {
+        StorageFrame(
+            StorageUi(PageRead(KitShown(KitBody.Content)), where = StoragePlace(Sdk.SidecarStorageWhereCloudEnclave), canMoveToDevice = true),
+            SidecarHostState.Online, object : StorageActions {}, StorageLinks(), onBack = {},
+            enclave = StorageEnclaveUi(
+                Sdk.SidecarStorageEnclaveLocked, Sdk.SidecarCloudAmazon, "k", canUnlock = true, alsoMoveOut = true, endsAtMillis = StorageMoveSamples.AT,
+                errorId = Sdk.SidecarStorageEnclaveErrorLate,
+            ),
+        )
+    }
+
     // what becomes of the files after a plan's end, on top of Storage
     @Test
     fun planEndIn60Days() = end("storage-plan-end-60-compact", StorageMoveSamples.keptFor(60))
@@ -207,10 +249,10 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
         compose.captureWindow(name)
     }
 
-    private val links = StorageMoveLinks(plan = {}, pay = {}, balance = {}, home = {}, takeout = {}, export = {}, support = {}, devices = {})
+    private val links = StorageMoveLinks(plan = {}, pay = {}, balance = {}, home = {}, takeout = {}, export = {}, support = {}, devices = {}, copies = {}, cloudMachine = {})
 
     @Composable
-    private fun Moving(move: Move, rows: List<MoveRepo> = StorageMoveSamples.repos.rows) = StorageMoveFrame(
+    private fun Moving(move: Move, rows: List<MoveRepo> = StorageMoveSamples.repos.rows, enclave: StorageEnclaveUi? = null) = StorageMoveFrame(
         StorageMoveUi(
             read = PageRead(KitShown(KitBody.Content), StorageMoveSamples.AT),
             move = move,
@@ -221,5 +263,6 @@ class StorageMoveScreenshotTest : ScreenshotTest() {
         object : StorageMoveActions {},
         onBack = {},
         links = links,
+        enclave = enclave,
     )
 }

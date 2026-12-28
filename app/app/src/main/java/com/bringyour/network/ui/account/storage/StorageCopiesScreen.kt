@@ -274,6 +274,7 @@ private fun copiesHead(ui: StorageCopiesUi): List<String> {
             0 < ui.awaySinceMillis -> stringResource(R.string.storage_copy_away, holder, copyMoment(ui.awaySinceMillis))
             else -> null
         },
+        if (ui.holderLocked) stringResource(R.string.storage_copy_holder_locked, holder) else null,
         when (ui.takeOverId) {
             // it is there in both: with the first the lost device is still in the network
             Sdk.SidecarStorageTakeOverWaits, Sdk.SidecarStorageTakeOverDone -> stringResource(R.string.storage_copy_took_over, pageName(ui.takeOverName))
@@ -323,6 +324,8 @@ private fun copyState(row: StorageCopyRow): String? = when (row.stateId) {
     Sdk.SidecarStorageCopyAhead -> stringResource(R.string.storage_copy_ahead)
     Sdk.SidecarStorageCopyDamaged -> stringResource(R.string.storage_copy_damaged)
     Sdk.SidecarStorageCopyLeaving -> stringResource(R.string.storage_copy_leaving)
+    // where the storage was before a move that lost its new place
+    Sdk.SidecarStorageCopyLeft -> stringResource(R.string.storage_copy_left)
     else -> null
 }
 

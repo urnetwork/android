@@ -42,10 +42,22 @@ class SetUpScreenshotTest : ScreenshotTest() {
     fun theWarningOnTop() {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BURNER_CONTAINER, TopLevelTabs.open) {
-                Column { ShellWarningLine(Sdk.SidecarShellWarningOnlyDevice) {} }
+                Column { ShellWarningLine(Sdk.SidecarShellWarningOnlyDevice, onCreateCode = {}) }
             }
         }
         compose.captureWindow("shell-warning-compact")
+    }
+
+    /** The last device that can unlock the enclave with the storage. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theWarningOfAnEnclave() {
+        compose.setContent {
+            AppWindow(viewModels, TopLevelScaffoldRoutes.ACCOUNT_CONTAINER, TopLevelTabs.open) {
+                Column { ShellWarningLine(Sdk.SidecarShellWarningOnlyEnclave, onCreateCode = {}) }
+            }
+        }
+        compose.captureWindow("shell-warning-enclave-compact")
     }
 
     @Test

@@ -67,6 +67,7 @@ import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.account.storage.storageLineText
+import com.bringyour.sdk.Sdk
 
 /**
  * The migration bar (ST1): one line above every tab's content while something
@@ -130,21 +131,25 @@ internal fun ShellLine(words: String, act: KitAction?, color: Color = Color.Unsp
 
 /**
  * On top of Burner and Storage, what is lost with this device alone. Where a
- * recovery code would help, the line leads to the page that makes one. It
- * can't be dismissed, and goes once something else could bring the person back.
+ * recovery code or another device would help, the line leads there. It can't
+ * be dismissed, and goes once something else could bring the person back.
  */
 @Composable
-internal fun ShellWarningLine(warningId: String, onCreateCode: () -> Unit) {
-    val code = warningId == "only_device"
-    if (!code && warningId != "only_store") return
+internal fun ShellWarningLine(warningId: String, onCreateCode: () -> Unit, onAddDevice: () -> Unit = {}) {
+    val (words, act) = when (warningId) {
+        Sdk.SidecarShellWarningOnlyDevice -> R.string.only_device_hosted to onCreateCode
+        Sdk.SidecarShellWarningOnlyEnclave -> R.string.only_device_enclave to onAddDevice
+        Sdk.SidecarShellWarningOnlyStore -> R.string.only_device_store to null
+        else -> return
+    }
     KitFrame(KitSurface.Page) {
         Surface(color = kitCardColor(), modifier = Modifier.fillMaxWidth()) {
             KitRow(
-                title = stringResource(if (code) R.string.only_device_hosted else R.string.only_device_store),
+                title = stringResource(words),
                 titleLines = KIT_WHOLE,
                 titleStyle = KitType.detail,
-                end = if (code) KitEnd.Go() else KitEnd.None,
-                onClick = onCreateCode.takeIf { code },
+                end = if (act != null) KitEnd.Go() else KitEnd.None,
+                onClick = act,
             )
         }
     }

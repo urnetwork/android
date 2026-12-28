@@ -873,7 +873,7 @@
     <string name="attached_queued">En file d’attente</string>
     <string name="attached_switch_now">Démarrer maintenant</string>
     <string name="attached_switch_queue">Mettre plutôt en attente</string>
-    <string name="attached_title">Sessions connectées</string>
+    <string name="attached_title">Harness connectés</string>
     <string name="attached_turn">Envoyé après ce tour</string>
     <string name="attached_wait">En attente d’une réponse sur %1$s</string>
     <string name="attached_withdraw">Retirer</string>
@@ -6115,7 +6115,6 @@
     <string name="storage_restore_give_up_title">Abandonner cette restauration ?</string>
     <string name="storage_restore_giving_up">Suppression de ce qui a été restauré</string>
     <string name="storage_restore_in_use_app">Cet appareil contient déjà un stockage, ou un autre programme l’a ouvert. Rien n’a été modifié.</string>
-    <string name="storage_restore_indexer_app">Cette exportation vient d’un indexeur de stockage. Elle ne peut pas être restaurée sur cet appareil.</string>
     <string name="storage_restore_known_app">Cet appareil figure déjà dans cette exportation : elle ne peut donc pas être restaurée ici.</string>
     <string name="storage_restore_lapsed">Cette demande a expiré. Saisissez vos 12 mots pour refaire la demande. Les trois jours repartent de zéro.</string>
     <string name="storage_restore_made">Cette exportation date du %1$s. Tout ce qui est plus récent sera perdu.</string>

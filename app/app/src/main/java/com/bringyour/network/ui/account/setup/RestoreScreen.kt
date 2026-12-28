@@ -303,6 +303,10 @@ internal fun restoreError(id: String): Int? = when (id) {
     Sdk.SidecarStorageRestoreErrorNoWords -> R.string.storage_restore_no_words
     Sdk.SidecarStorageRestoreErrorMembers -> R.string.storage_restore_members_app
     Sdk.SidecarStorageRestoreErrorIndexer -> R.string.storage_restore_indexer_app
+    // before the restore, or at its end
+    Sdk.SidecarStorageRestoreErrorElsewhere -> R.string.storage_restore_elsewhere_app
+    // at its end alone, after the wait: the same again is what helps
+    Sdk.SidecarStorageRestoreErrorSignedIn -> R.string.storage_restore_signed_in_app
     Sdk.SidecarStorageRestoreErrorKnown -> R.string.storage_restore_known_app
     Sdk.SidecarStorageRestoreErrorInUse -> R.string.storage_restore_in_use_app
     Sdk.SidecarStorageRestoreErrorOtherExport -> R.string.storage_restore_other_export

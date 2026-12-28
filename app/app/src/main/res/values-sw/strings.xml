@@ -873,7 +873,7 @@
     <string name="attached_queued">Foleni</string>
     <string name="attached_switch_now">Anza sasa badala yake</string>
     <string name="attached_switch_queue">Weka foleni badala yake</string>
-    <string name="attached_title">Vipindi vilivyounganishwa</string>
+    <string name="attached_title">Harness zilizounganishwa</string>
     <string name="attached_turn">Itatumwa baada ya zamu hii</string>
     <string name="attached_wait">Inasubiri jibu kwenye %1$s</string>
     <string name="attached_withdraw">Ondoa</string>
@@ -6115,7 +6115,6 @@
     <string name="storage_restore_give_up_title">Ungependa kuacha urejeshaji huu?</string>
     <string name="storage_restore_giving_up">Inaondoa kilichorejeshwa</string>
     <string name="storage_restore_in_use_app">Kifaa hiki tayari kina hifadhi, au programu nyingine imeifungua. Hakuna kilichobadilishwa.</string>
-    <string name="storage_restore_indexer_app">Uhamishaji huu umetoka kwenye kiindeksi cha hifadhi. Hauwezi kurejeshwa kwenye kifaa hiki.</string>
     <string name="storage_restore_known_app">Kifaa hiki tayari kimo kwenye uhamishaji huu, kwa hivyo hauwezi kurejeshwa hapa.</string>
     <string name="storage_restore_lapsed">Muda wa ombi hili umekwisha. Weka maneno yako 12 ili kuomba tena. Siku tatu zinaanza upya.</string>
     <string name="storage_restore_made">Uhamishaji huu ulifanywa %1$s. Kila kitu kipya zaidi kitapotea.</string>

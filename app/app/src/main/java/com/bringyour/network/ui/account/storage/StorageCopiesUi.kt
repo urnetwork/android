@@ -20,6 +20,8 @@ internal data class StorageCopiesUi(
     // 0 while the holder is online
     val awaySinceMillis: Long = 0,
     val holderRemoved: Boolean = false,
+    // it is an enclave that may only be locked, with everything on it: no copy takes its place then
+    val holderLocked: Boolean = false,
     val rows: List<StorageCopyRow> = emptyList(),
     // an Sdk.SidecarStorageTakeOver*, and the device that takes the holder's place
     val takeOverId: String = "",
@@ -92,6 +94,7 @@ internal fun storageCopiesController(controller: SidecarStorageCopiesViewControl
             holderKindId = snapshot.holderKindId,
             awaySinceMillis = snapshot.awaySinceMillis,
             holderRemoved = snapshot.holderRemoved,
+            holderLocked = snapshot.holderLocked,
             rows = sdkValues(snapshot.rows.len(), snapshot.rows::get) { row ->
                 StorageCopyRow(
                     row.key, row.groupId, row.deviceName, row.thisDevice, row.stateId, row.doneByteCount, row.totalByteCount,

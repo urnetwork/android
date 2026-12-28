@@ -873,7 +873,7 @@
     <string name="attached_queued">排队中</string>
     <string name="attached_switch_now">改为立即开始</string>
     <string name="attached_switch_queue">改为排队</string>
-    <string name="attached_title">已连接的会话</string>
+    <string name="attached_title">已连接的 harness</string>
     <string name="attached_turn">本轮结束后发送</string>
     <string name="attached_wait">正在等待你在 %1$s 上回应</string>
     <string name="attached_withdraw">撤回</string>
@@ -6126,7 +6126,6 @@
     <string name="storage_restore_give_up_title">要放弃此次恢复吗？</string>
     <string name="storage_restore_giving_up">正在移除已恢复的内容</string>
     <string name="storage_restore_in_use_app">此设备已有存储，或已被另一个程序打开。未作任何更改。</string>
-    <string name="storage_restore_indexer_app">此导出来自存储索引器，无法恢复到此设备上。</string>
     <string name="storage_restore_known_app">此设备已在此导出中，因此无法在这里恢复。</string>
     <string name="storage_restore_lapsed">此请求已过期。请输入你的 12 个词再次请求。三天将重新计算。</string>
     <string name="storage_restore_made">此导出创建于 %1$s。之后的所有内容都会丢失。</string>

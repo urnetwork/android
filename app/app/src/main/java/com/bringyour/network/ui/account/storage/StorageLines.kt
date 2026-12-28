@@ -136,18 +136,28 @@ internal class LineWord(val id: Int, vararg val places: LinePlace, val plural: B
 internal val storageLineWords = mapOf(
     "account_compute_balance" to LineWord(R.string.account_compute_balance),
     "done" to LineWord(R.string.done),
+    "enclave_reopen_unlock" to LineWord(R.string.enclave_reopen_unlock),
     "not_now" to LineWord(R.string.not_now),
     "other_device_signs_out" to LineWord(R.string.other_device_signs_out),
     "other_device_signs_out_unless" to LineWord(R.string.other_device_signs_out_unless),
     "retry" to LineWord(R.string.retry),
+    "storage_copy_title" to LineWord(R.string.storage_copy_title),
     "storage_device_blocked_away" to LineWord(R.string.storage_device_blocked_away, LinePlace.Name),
     "storage_device_blocked_none" to LineWord(R.string.storage_device_blocked_none),
     "storage_device_choose" to LineWord(R.string.storage_device_choose),
     "storage_device_offer_admin" to LineWord(R.string.storage_device_offer_admin, LinePlace.Name),
     "storage_device_offer_enclave" to LineWord(R.string.storage_device_offer_enclave, LinePlace.Name),
+    "storage_device_offer_enclave_add_device" to LineWord(R.string.storage_device_offer_enclave_add_device),
+    "storage_device_offer_enclave_ends" to LineWord(R.string.storage_device_offer_enclave_ends, LinePlace.Name, LinePlace.Date),
+    "storage_device_offer_enclave_ends_title" to LineWord(R.string.storage_device_offer_enclave_ends_title, LinePlace.Date),
+    "storage_device_offer_enclave_keep_on" to LineWord(R.string.storage_device_offer_enclave_keep_on),
+    "storage_device_offer_enclave_locks" to LineWord(R.string.storage_device_offer_enclave_locks, LinePlace.Name),
+    "storage_device_offer_enclave_restart" to LineWord(R.string.storage_device_offer_enclave_restart, LinePlace.Name),
+    "storage_device_offer_enclave_two_devices" to LineWord(R.string.storage_device_offer_enclave_two_devices),
     "storage_device_offer_one_copy" to LineWord(R.string.storage_device_offer_one_copy, LinePlace.Name),
     "storage_device_offer_reach" to LineWord(R.string.storage_device_offer_reach, LinePlace.Name),
     "storage_device_offer_reach_phone" to LineWord(R.string.storage_device_offer_reach_phone, LinePlace.Name),
+    "storage_device_offer_servers" to LineWord(R.string.storage_device_offer_servers),
     "storage_device_offer_size" to LineWord(R.string.storage_device_offer_size, LinePlace.Name, LinePlace.Size),
     "storage_device_row" to LineWord(R.string.storage_device_row),
     "storage_device_wait" to LineWord(R.string.storage_device_wait, LinePlace.Name),
@@ -202,6 +212,9 @@ internal val storageLineWords = mapOf(
     "storage_move_done" to LineWord(R.string.storage_move_done, LinePlace.Size, LinePlace.Place),
     "storage_move_done_by" to LineWord(R.string.storage_move_done_by, LinePlace.Name),
     "storage_move_done_by_phone" to LineWord(R.string.storage_move_done_by_phone, LinePlace.Name),
+    "storage_move_enclave_back" to LineWord(R.string.storage_move_enclave_back),
+    "storage_move_enclave_gone" to LineWord(R.string.storage_move_enclave_gone, LinePlace.Name),
+    "storage_move_enclave_unconfirmed" to LineWord(R.string.storage_move_enclave_unconfirmed, LinePlace.Name),
     "storage_move_freeing" to LineWord(R.string.storage_move_freeing, LinePlace.Name, LinePlace.From),
     "storage_move_freeing_here" to LineWord(R.string.storage_move_freeing_here, LinePlace.Name),
     "storage_move_heard" to LineWord(R.string.storage_move_heard, LinePlace.When),
@@ -246,6 +259,7 @@ internal val storageLineWords = mapOf(
     "storage_move_pause" to LineWord(R.string.storage_move_pause),
     "storage_move_pause_session" to LineWord(R.string.storage_move_pause_session),
     "storage_move_paused" to LineWord(R.string.storage_move_paused),
+    "storage_move_place_lost" to LineWord(R.string.storage_move_place_lost, LinePlace.Name),
     "storage_move_readers" to LineWord(R.string.storage_move_readers, LinePlace.Names),
     "storage_move_readmit" to LineWord(R.string.storage_move_readmit),
     "storage_move_reconnect" to LineWord(R.string.storage_move_reconnect, LinePlace.Names),
@@ -259,6 +273,7 @@ internal val storageLineWords = mapOf(
     "storage_move_stopped_there" to LineWord(R.string.storage_move_stopped_there, LinePlace.Name),
     "storage_move_support" to LineWord(R.string.storage_move_support),
     "storage_move_switch" to LineWord(R.string.storage_move_switch),
+    "storage_move_then_servers" to LineWord(R.string.storage_move_then_servers),
     "storage_move_time_left" to LineWord(R.string.storage_move_time_left, LinePlace.Duration),
     "storage_move_title" to LineWord(R.string.storage_move_title),
     "storage_move_to_urnetwork" to LineWord(R.string.storage_move_to_urnetwork),
@@ -271,6 +286,7 @@ internal val storageLineWords = mapOf(
     "storage_move_wait_approval" to LineWord(R.string.storage_move_wait_approval),
     "storage_move_wait_connection" to LineWord(R.string.storage_move_wait_connection),
     "storage_move_wait_credit" to LineWord(R.string.storage_move_wait_credit, LinePlace.Amount),
+    "storage_move_wait_enclave" to LineWord(R.string.storage_move_wait_enclave, LinePlace.Name),
     "storage_move_wait_first" to LineWord(R.string.storage_move_wait_first),
     "storage_move_wait_payment" to LineWord(R.string.storage_move_wait_payment),
     "storage_move_wait_room" to LineWord(R.string.storage_move_wait_room),
@@ -332,7 +348,7 @@ private fun lineValue(place: LinePlace, line: StorageLine, from: MovePlace?, to:
         LinePlace.Amount -> kitMoney(line.nanoUsd, KitMoney.Balance, locale)
         LinePlace.Button -> storageWord(line.buttonWordId).let { if (it == 0) null else stringResource(it) }
         LinePlace.From -> from?.let { placeName(it) }
-        LinePlace.Place -> to?.let { placeName(it) } ?: stringResource(R.string.storage_hosted)
+        LinePlace.Place -> to?.let { placeName(it) } ?: stringResource(R.string.app_name)
     }
 }
 
@@ -422,6 +438,8 @@ private val sdkActions = setOf(
     Sdk.SidecarStorageActionStart, Sdk.SidecarStorageActionPause, Sdk.SidecarStorageActionResume, Sdk.SidecarStorageActionCancel,
     Sdk.SidecarStorageActionRefresh, Sdk.SidecarStorageActionMobileData, Sdk.SidecarStorageActionPauseSession, Sdk.SidecarStorageActionRemoveDevice,
     Sdk.SidecarStorageActionKeepDevice, Sdk.SidecarStorageActionGoOnWithout,
+    // of the enclave's own controller, which the move's page sends it to
+    Sdk.SidecarStorageActionUnlockEnclave,
 )
 
 /** The pages that a storage's buttons open, null where the page they stand on has no way there. */
@@ -438,8 +456,12 @@ internal class StorageMoveLinks(
     val export: (() -> Unit)? = null,
     // Support, with this text for the person to read and send
     val support: ((String) -> Unit)? = null,
-    // the person's other devices, where one is removed
+    // the person's other devices, where one is removed or another one is let in
     val devices: (() -> Unit)? = null,
+    // the devices that keep a full copy
+    val copies: (() -> Unit)? = null,
+    // a machine in the person's own cloud, by its key
+    val cloudMachine: ((key: String) -> Unit)? = null,
 )
 
 /**
@@ -462,6 +484,8 @@ private fun buttonAct(
     Sdk.SidecarStorageActionOpenHome -> links.home
     Sdk.SidecarStorageActionOpenTakeout -> links.takeout
     Sdk.SidecarStorageActionOpenExport -> links.export
+    Sdk.SidecarStorageActionOpenDevices -> links.devices
+    Sdk.SidecarStorageActionOpenCopies -> links.copies
     Sdk.SidecarStorageActionOpenSupport -> links.support?.let { support -> { support(supportText) } }
     Sdk.SidecarStorageActionLeave -> onLeave
     else -> null

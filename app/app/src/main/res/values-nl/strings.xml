@@ -873,7 +873,7 @@
     <string name="attached_queued">In de wachtrij</string>
     <string name="attached_switch_now">Toch nu starten</string>
     <string name="attached_switch_queue">Toch in de wachtrij</string>
-    <string name="attached_title">Gekoppelde sessies</string>
+    <string name="attached_title">Gekoppelde harnesses</string>
     <string name="attached_turn">Wordt na deze beurt verzonden</string>
     <string name="attached_wait">Wacht op antwoord op %1$s</string>
     <string name="attached_withdraw">Intrekken</string>
@@ -6115,7 +6115,6 @@
     <string name="storage_restore_give_up_title">Dit herstel opgeven?</string>
     <string name="storage_restore_giving_up">Wat hersteld was, wordt verwijderd</string>
     <string name="storage_restore_in_use_app">Dit apparaat heeft al opslag, of een ander programma heeft die open. Er is niets veranderd.</string>
-    <string name="storage_restore_indexer_app">Deze export komt van een opslagindexer. Hij kan niet op dit apparaat worden hersteld.</string>
     <string name="storage_restore_known_app">Dit apparaat staat al in deze export, dus die kan hier niet worden hersteld.</string>
     <string name="storage_restore_lapsed">Dit verzoek is verlopen. Voer je 12 woorden in om het opnieuw te vragen. De drie dagen beginnen opnieuw.</string>
     <string name="storage_restore_made">Deze export is van %1$s. Alles wat nieuwer is, gaat verloren.</string>

@@ -1562,7 +1562,7 @@ private fun MainNavHostContent(
                             ShellBarLine(shell.bar) { screenId ->
                                 navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
-                            if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp)
+                            if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp) { navController.navigate(Route.OtherDevices) { launchSingleTop = true } }
                             planSheets {
                             val computeBarPlace = computeBar?.let { bar ->
                                 ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
@@ -3351,6 +3351,7 @@ fun MainNavContent(
                                 pair = { navController.navigate(Route.StoragePairing) },
                                 chooseIndexer = burnerStoreAction(),
                                 cloudMachines = { navController.navigate(Route.CloudMachines()) },
+                                cloudMachine = { key -> navController.navigate(Route.CloudMachines(key)) },
                                 moveToHosted = { navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) },
                                 moveHome = { navController.navigate(Route.StorageMove(MOVE_HOME)) },
                                 moveToDevice = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
@@ -3503,7 +3504,7 @@ fun MainNavContent(
                             links = CloudLinks(
                                 approvals = { navController.navigate(Route.PendingApprovals) },
                                 machines = { key -> navController.navigate(Route.CloudMachines(key)) },
-                                moveStorage = { navController.navigate(Route.StorageMove()) },
+                                moveStorage = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
                             ),
                         )
                     } else {
@@ -3522,7 +3523,7 @@ fun MainNavContent(
                             openKey = entry.toRoute<Route.CloudMachines>().key,
                             links = CloudMachineLinks(
                                 setup = { key, kindId -> navController.navigate(Route.CloudSetup(CloudEntry.of(kindId).name, key)) },
-                                moveStorage = { navController.navigate(Route.StorageMove()) },
+                                moveStorage = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
                             ),
                             onBack = { navController.popBackStack() },
                         )
@@ -3880,6 +3881,8 @@ private fun NavController.storageLinks(
     },
     support = { text -> if (shows()) openSupport(text) },
     devices = { if (shows()) navigate(Route.OtherDevices) },
+    copies = { if (shows()) navigate(Route.StorageCopies) },
+    cloudMachine = { key -> if (shows()) navigate(Route.CloudMachines(key)) },
 )
 
 private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: Boolean) {

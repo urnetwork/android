@@ -10,6 +10,7 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.account.keys.openProviderKey
+import com.bringyour.network.ui.account.storage.MOVE_TO_DEVICE
 import com.bringyour.network.ui.bot.BotHomeScreen
 import com.bringyour.network.ui.bot.BotRunDestinations
 import com.bringyour.network.ui.bot.BotRunViewModel
@@ -103,6 +104,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
     attachedRuns = { navigate(it) },
     plan = { navigate(it) },
     cloudMachine = { key -> navigate(Route.CloudMachines(key)) },
+    moveStorage = { navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
     mail = { messageId -> navigate(BurnerRoute.Message(messageId)) },
     build = { path -> navigate(BotProgramsPage.GoAppBuild(path)) },
     settingsToConfirm = { navigate(Route.SettingsToConfirm) },
