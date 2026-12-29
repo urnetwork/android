@@ -2960,7 +2960,11 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        PrivacyScreen(onErase = { navController.navigate(it) }, onBack = { navController.popBackStack() })
+                        PrivacyScreen(
+                            onErase = { navController.navigate(it) },
+                            openConnectedServices = { navController.navigate(Route.ConnectedServices) },
+                            onBack = { navController.popBackStack() },
+                        )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
