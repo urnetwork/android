@@ -50,10 +50,11 @@ class LostKeysTest : ScreenshotTest() {
 
     @Test
     fun startingNewIsOfferedWhereSomebodyCanLetTheDeviceIn() {
+        ui = lost.copy(offersStartNew = true)
         show()
         // nobody has answered yet
         compose.onNodeWithText("Start new").assertIsNotEnabled()
-        set(lost.copy(offline = true))
+        set(lost.copy(offersStartNew = true, offline = true))
         compose.onNodeWithText("No connection.").assertExists()
         compose.onNodeWithText("Start new").assertIsNotEnabled()
         set(lost.copy(admitterId = Sdk.SidecarLostKeysAdmitterNobody))

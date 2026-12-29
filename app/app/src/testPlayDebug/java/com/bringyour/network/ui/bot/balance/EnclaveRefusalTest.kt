@@ -19,7 +19,6 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
-import java.lang.reflect.Proxy
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
@@ -35,10 +34,7 @@ class EnclaveRefusalTest {
     @get:Rule val compose = createComposeRule()
     private val application = ApplicationProvider.getApplicationContext<Application>()
     private val asked = mutableListOf<String>()
-    private val actions = Proxy.newProxyInstance(javaClass.classLoader, arrayOf(PlanSheetActions::class.java)) { _, method, values ->
-        asked += (listOf(method.name) + values.orEmpty()).joinToString(" ")
-        null
-    } as PlanSheetActions
+    private val actions = actionsStandIn(PlanSheetActions::class.java) { name, values -> asked += (listOf(name) + values).joinToString(" ") }
 
     private val terms = EnclaveTerms(
         "mail-indexer", true, "cpu-1", "cathedral", "Cathedral", "", "", "auto", 6_000_000, true, 4_320_000_000, false, mailReaders = Sdk.SidecarMailReadersCathedral,

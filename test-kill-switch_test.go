@@ -443,7 +443,7 @@ func TestKillSwitchNoticeStacksUnderTheSlowInternetPill(t *testing.T) {
 	killSwitchContainsAll(t, "ConnectPillStack's call", stackCall,
 		"stack = pillStack,",
 		"hidden = referralToastVisible,",
-		"modifier = Modifier.padding(end = 16.dp),",
+		"modifier = Modifier.padding(end = KitSpace.l),",
 	)
 	killSwitchContainsNone(t, "ConnectPillStack's call", stackCall, "displayConnectStatus", "connectStatus")
 	if strings.Count(screen, "ConnectPillStack(") != 1 || strings.Count(screen, "SlowInternetPill(") != 1 {
@@ -461,7 +461,7 @@ func TestKillSwitchNoticeStacksUnderTheSlowInternetPill(t *testing.T) {
 	killSwitchContainsAll(t, "SlowInternetPill", pillFun,
 		"stackGap: Dp = 0.dp,",
 		".statusBarsPadding()",
-		".padding(top = 12.dp, end = 16.dp),",
+		".padding(top = KitSpace.m, end = KitSpace.l),",
 	)
 	visibility := strings.Index(pillFun, "AnimatedVisibility(")
 	gap := strings.Index(pillFun, ".padding(bottom = stackGap)")
@@ -497,7 +497,7 @@ func TestKillSwitchNoticeIsTheSquarePillBox(t *testing.T) {
 		".background(NoticeBackground)",
 		".border(1.dp, SlowInternetPillOutline)",
 		".heightIn(min = 30.dp)",
-		".padding(horizontal = 10.dp, vertical = 4.dp),",
+		".padding(horizontal = KitSpace.s, vertical = KitSpace.xs),",
 		"style = SlowInternetLabelStyle,",
 		"color = Amber,",
 		"maxLines = 1,",
@@ -514,7 +514,7 @@ func TestKillSwitchNoticeIsTheSquarePillBox(t *testing.T) {
 	pill := killSwitchKotlin(t, "ui/connect/SlowInternetIndicator.kt")
 	killSwitchContainsAll(t, "SlowInternetIndicator", pill,
 		"internal val SlowInternetPillOutline: Color get() = Amber.copy(alpha = 0.35f)",
-		"internal val SlowInternetLabelStyle = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.SemiBold)",
+		"internal val SlowInternetLabelStyle = KitType.detail.copy(fontWeight = KitType.strong)",
 		".border(1.dp, SlowInternetPillOutline)",
 	)
 }

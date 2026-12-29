@@ -29,7 +29,8 @@ class ComputeBalanceWiringTest {
         assertTrue(worker.contains("access.memberEnrollment(sidecar)"))
         assertTrue(worker.contains("loadComputeBalance("))
         assertTrue(worker.contains("enrollment.verifiedForRead()"))
-        assertTrue(worker.contains("read = { sidecar.compute().balance() }"))
+        // with the person's sign-in, for a network that keeps its own log
+        assertTrue(worker.contains("sidecar.compute().apply { setApi(signIn.api()) }.balance()"))
         assertTrue(viewModel.contains("result?.takeIf { it.enrollment.current }?.amounts"))
         assertTrue(viewModel.contains("model.finishRead(request, amounts)"))
     }

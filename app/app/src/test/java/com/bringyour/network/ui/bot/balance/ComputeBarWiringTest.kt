@@ -49,8 +49,10 @@ class ComputeBarWiringTest {
         // each T7 of the main screens has Storage to open, and the introduction's has none
         assertEquals(
             2,
-            Regex(Regex.escape("BalanceScreen(onBack = { navController.popBackStack() }, openStorage = { navController.navigate(Route.Storage) })"))
-                .findAll(nav).count(),
+            Regex(
+                """BalanceScreen\(\s*onBack = \{ navController\.popBackStack\(\) \},\s*openStorage = \{ navController\.navigate\(Route\.Storage\) \},""" +
+                    """\s*storageLinks = navController\.storageLinks\(\),?\s*\)""",
+            ).findAll(nav).count(),
         )
 
         val introduction = nav.substringAfter("composable<IntroRoute.IntroductionUsageBar>").substringBefore("composable<IntroRoute.IntroductionSettings>")
@@ -113,8 +115,9 @@ class ComputeBarWiringTest {
         ).map { tapped.indexOf(it) }
         assertTrue("$steps", steps.all { 0 <= it } && steps == steps.sorted())
         // every way there is one of these, each behind the shell: the bar, the bar in the introduction, the widget, Storage's move,
+        // a plan sheet's way to pay as you go (its host is off while the shell is closed),
         // Account's row (its page, which the rows of an open shell alone have) and Burner's page, a page of the open shell
-        assertEquals(3, Regex(Regex.escape("navigate(Route.ComputeBalance)")).findAll(nav).count())
+        assertEquals(4, Regex(Regex.escape("navigate(Route.ComputeBalance)")).findAll(nav).count())
         assertEquals(setOf("ui/MainNavHost.kt", "ui/burner/BurnerNavGraph.kt"), files("navigate(Route.ComputeBalance)"))
         // the run, and "Add credit" at a call in another device's session, each a Bot page
         assertEquals(setOf("ui/bot/run/BotRunNavigation.kt", "ui/bot/sessions/BotSessionsNavigation.kt"), files("navigate(Route.BotBalance)"))
