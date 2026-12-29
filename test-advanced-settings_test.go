@@ -482,6 +482,7 @@ func TestAdvancedValuesAreTheSdks(t *testing.T) {
 		"fun requestNewAddress()":                                      "controller?.requestNewAddress()",
 		"fun setCarrier(carrierId: String, carrierName: String)":       "controller?.setCarrier(carrierId, carrierName)",
 		"fun setFixedIpBackup(location: ConnectLocation?)":             "controller?.setFixedIpBackup(location)",
+		"fun setUseNearbyLocations(useNearbyLocations: Boolean)":       "controller?.setUseNearbyLocations(useNearbyLocations)",
 		"fun setPostQuantumEncryption(postQuantumEncryption: Boolean)": "controller?.setPostQuantumEncryption(postQuantumEncryption)",
 		"fun resetToDefaults()":                                        "controller?.resetToDefaults()",
 		"fun reloadCarriers()":                                         "controller?.reloadCarriers()",
@@ -523,6 +524,41 @@ func TestAdvancedValuesAreTheSdks(t *testing.T) {
 	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
 	if strings.Contains(ui, "localState") || strings.Contains(ui, "LocalState") {
 		t.Error("the Advanced screens reach the sdk's local state directly")
+	}
+}
+
+// Nearby locations is a switch of the editor in every mode, before post quantum
+// encryption: the sdk's value, on by default, and the sdk's action. The app
+// keeps no value or default of its own.
+func TestAdvancedNearbyLocationsIsTheEditorsSwitch(t *testing.T) {
+	sheet := advancedFunction(t, advancedKotlin(t, "ui/connect/AdvancedSettings.kt"), "fun AdvancedSettingsSheet(")
+	advancedContainsInOrder(t, "the editor", sheet,
+		"R.string.advanced_fixed_ip_backup",
+		"AdvancedSection {",
+		"AdvancedSwitchRow(",
+		"title = stringResource(id = R.string.use_nearby_locations),",
+		"note = stringResource(id = R.string.use_nearby_locations_note),",
+		"checked = snapshot.useNearbyLocations,",
+		"toggle = { viewModel.setUseNearbyLocations(!snapshot.useNearbyLocations) },",
+		"if (snapshot.postQuantumEncryptionAvailable) {",
+	)
+	reading := advancedKotlin(t, "ui/connect/AdvancedSettingsReading.kt")
+	if !strings.Contains(reading, "useNearbyLocations = snapshot.useNearbyLocations,") {
+		t.Error("the panel's reading lost nearby locations")
+	}
+	english := advancedRead(t, "app/app/src/main/res/values/strings.xml")
+	for _, line := range []string{
+		`<string name="use_nearby_locations">Use nearby locations</string>`,
+		`<string name="use_nearby_locations_note">If no provider is available in the place you chose, connect through one in the same region or country.</string>`,
+	} {
+		if !strings.Contains(english, line) {
+			t.Errorf("the English texts lost %s", line)
+		}
+	}
+	for _, name := range []string{"ConnectViewModel.kt", "ConnectActions.kt", "ConnectScreen.kt"} {
+		if advancedHasName(advancedKotlin(t, "ui/connect/"+name), "useNearbyLocations") {
+			t.Errorf("%s keeps nearby locations of its own", name)
+		}
 	}
 }
 
@@ -1165,7 +1201,7 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 	allowed := map[string]bool{
 		"snapshot": true, "setCarriersWanted": true,
 		"stepMinProviders": true, "stepMaxProviders": true, "setResidentialOnly": true, "setUniqueIp": true, "requestNewAddress": true,
-		"setCarrier": true, "setFixedIpBackup": true, "setPostQuantumEncryption": true,
+		"setCarrier": true, "setFixedIpBackup": true, "setUseNearbyLocations": true, "setPostQuantumEncryption": true,
 		"resetToDefaults": true, "reloadCarriers": true,
 		"testConnectedProviders": true, "stopTest": true, "removeSlowProviders": true, "removeProvider": true,
 	}

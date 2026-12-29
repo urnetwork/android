@@ -1923,6 +1923,8 @@
     <string name="usdc_solana_network_only">USDCはSolanaネットワークでのみ送金してください。他のネットワークで送金したUSDCは届きません。</string>
     <string name="use_extender_settings">エクステンダー設定を使う</string>
     <string name="use_most_stable_provider">最も安定したプロバイダーを使用します</string>
+    <string name="use_nearby_locations">近くの場所を使用</string>
+    <string name="use_nearby_locations_note">選択した場所に利用できるプロバイダーがない場合は、同じ地域または同じ国のプロバイダーを経由して接続します。</string>
     <string name="use_on_tv_console_router">テレビ・ゲーム機・ルーターで使う</string>
     <string name="use_on_tv_console_router_note">ブラウザで ur.io を開きます。WireGuard、OpenVPN、SOCKS には Pro が必要です。HTTPS には不要です。</string>
     <string name="used_data_key">使用済み</string>

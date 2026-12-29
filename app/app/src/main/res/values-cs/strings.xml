@@ -1923,6 +1923,8 @@
     <string name="usdc_solana_network_only">USDC posílejte pouze v síti Solana. USDC odeslané v jiné síti nedorazí.</string>
     <string name="use_extender_settings">Použít nastavení extenderu</string>
     <string name="use_most_stable_provider">Používá nejstabilnějšího poskytovatele</string>
+    <string name="use_nearby_locations">Používat místa v okolí</string>
+    <string name="use_nearby_locations_note">Pokud na zvoleném místě není dostupný žádný poskytovatel, připojit se přes jiného ve stejném regionu nebo zemi.</string>
     <string name="use_on_tv_console_router">Použít na televizi, konzoli nebo routeru</string>
     <string name="use_on_tv_console_router_note">Otevře ur.io v prohlížeči. WireGuard, OpenVPN a SOCKS vyžadují Pro, HTTPS ne.</string>
     <string name="used_data_key">Použité</string>

@@ -348,6 +348,16 @@ fun AdvancedSettingsSheet(
                             ?: stringResource(id = R.string.advanced_fixed_ip_backup_note)
                     )
                 }
+                // nearby locations in every mode (owner, 2026-12-29): its
+                // switch alone, with no title
+                AdvancedSection {
+                    AdvancedSwitchRow(
+                        title = stringResource(id = R.string.use_nearby_locations),
+                        note = stringResource(id = R.string.use_nearby_locations_note),
+                        checked = snapshot.useNearbyLocations,
+                        toggle = { viewModel.setUseNearbyLocations(!snapshot.useNearbyLocations) },
+                    )
+                }
                 if (snapshot.postQuantumEncryptionAvailable) {
                     // its switch alone, with no title
                     AdvancedSection {

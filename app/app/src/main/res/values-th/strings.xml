@@ -1923,6 +1923,8 @@
     <string name="usdc_solana_network_only">ส่ง USDC บนเครือข่าย Solana เท่านั้น USDC ที่ส่งบนเครือข่ายอื่นจะไม่เข้าบัญชี</string>
     <string name="use_extender_settings">ใช้การตั้งค่าตัวขยาย</string>
     <string name="use_most_stable_provider">ใช้ผู้ให้บริการที่เสถียรที่สุด</string>
+    <string name="use_nearby_locations">ใช้ตำแหน่งใกล้เคียง</string>
+    <string name="use_nearby_locations_note">หากไม่มีผู้ให้บริการที่พร้อมใช้งานในสถานที่ที่คุณเลือก ให้เชื่อมต่อผ่านผู้ให้บริการในภูมิภาคหรือประเทศเดียวกัน</string>
     <string name="use_on_tv_console_router">ใช้บนทีวี คอนโซล หรือเราเตอร์</string>
     <string name="use_on_tv_console_router_note">เปิด ur.io ในเบราว์เซอร์ของคุณ WireGuard, OpenVPN และ SOCKS ต้องใช้ Pro ส่วน HTTPS ไม่ต้อง</string>
     <string name="used_data_key">ใช้แล้ว</string>

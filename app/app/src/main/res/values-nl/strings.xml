@@ -1923,6 +1923,8 @@
     <string name="usdc_solana_network_only">Stuur USDC alleen via het Solana-netwerk. USDC die via een ander netwerk wordt verstuurd, komt niet aan.</string>
     <string name="use_extender_settings">Extender-instellingen gebruiken</string>
     <string name="use_most_stable_provider">Gebruikt de stabielste provider</string>
+    <string name="use_nearby_locations">Locaties in de buurt gebruiken</string>
+    <string name="use_nearby_locations_note">Als er geen provider beschikbaar is op de plek die je hebt gekozen, verbinden via een provider in dezelfde regio of hetzelfde land.</string>
     <string name="use_on_tv_console_router">Gebruiken op een tv, console of router</string>
     <string name="use_on_tv_console_router_note">Opent ur.io in je browser. Voor WireGuard, OpenVPN en SOCKS heb je Pro nodig, voor HTTPS niet.</string>
     <string name="used_data_key">Gebruikt</string>

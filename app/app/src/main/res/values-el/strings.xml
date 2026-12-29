@@ -1923,6 +1923,8 @@
     <string name="usdc_solana_network_only">Στείλτε USDC μόνο στο δίκτυο Solana. Τα USDC που στέλνονται σε άλλο δίκτυο δεν θα φτάσουν.</string>
     <string name="use_extender_settings">Χρήση ρυθμίσεων επεκτατή</string>
     <string name="use_most_stable_provider">Χρησιμοποιεί τον πιο σταθερό πάροχο</string>
+    <string name="use_nearby_locations">Χρήση κοντινών τοποθεσιών</string>
+    <string name="use_nearby_locations_note">Αν δεν υπάρχει διαθέσιμος πάροχος στο μέρος που επιλέξατε, η σύνδεση γίνεται μέσω ενός στην ίδια περιοχή ή χώρα.</string>
     <string name="use_on_tv_console_router">Χρήση σε τηλεόραση, κονσόλα ή δρομολογητή</string>
     <string name="use_on_tv_console_router_note">Ανοίγει το ur.io στο πρόγραμμα περιήγησης. Τα WireGuard, OpenVPN και SOCKS απαιτούν Pro· το HTTPS όχι.</string>
     <string name="used_data_key">Χρησιμοποιημένα</string>

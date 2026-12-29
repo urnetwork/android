@@ -240,6 +240,10 @@ class AdvancedSettingsViewModel @Inject constructor(
         controller?.setFixedIpBackup(location)
     }
 
+    fun setUseNearbyLocations(useNearbyLocations: Boolean) {
+        controller?.setUseNearbyLocations(useNearbyLocations)
+    }
+
     fun setPostQuantumEncryption(postQuantumEncryption: Boolean) {
         controller?.setPostQuantumEncryption(postQuantumEncryption)
     }

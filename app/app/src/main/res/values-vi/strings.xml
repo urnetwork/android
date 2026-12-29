@@ -1923,6 +1923,8 @@
     <string name="usdc_solana_network_only">Chỉ gửi USDC trên mạng Solana. USDC gửi trên mạng khác sẽ không đến nơi.</string>
     <string name="use_extender_settings">Dùng cài đặt bộ mở rộng</string>
     <string name="use_most_stable_provider">Sử dụng nhà cung cấp ổn định nhất</string>
+    <string name="use_nearby_locations">Dùng vị trí lân cận</string>
+    <string name="use_nearby_locations_note">Nếu không có nhà cung cấp nào khả dụng ở nơi bạn chọn, kết nối qua nhà cung cấp trong cùng khu vực hoặc quốc gia.</string>
     <string name="use_on_tv_console_router">Dùng trên TV, máy chơi game hoặc router</string>
     <string name="use_on_tv_console_router_note">Mở ur.io trong trình duyệt của bạn. WireGuard, OpenVPN và SOCKS cần gói Pro; HTTPS thì không.</string>
     <string name="used_data_key">Đã dùng</string>

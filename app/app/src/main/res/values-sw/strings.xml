@@ -1923,6 +1923,8 @@
     <string name="usdc_solana_network_only">Tuma USDC kwenye mtandao wa Solana pekee. USDC zilizotumwa kwenye mtandao mwingine hazitafika.</string>
     <string name="use_extender_settings">Tumia mipangilio ya kipanuzi</string>
     <string name="use_most_stable_provider">Hutumia mtoa huduma thabiti zaidi</string>
+    <string name="use_nearby_locations">Tumia maeneo ya karibu</string>
+    <string name="use_nearby_locations_note">Ikiwa hakuna mtoa huduma anayepatikana mahali ulipochagua, unganisha kupitia mwingine katika mkoa uleule au nchi ileile.</string>
     <string name="use_on_tv_console_router">Tumia kwenye TV, konsoli au ruta</string>
     <string name="use_on_tv_console_router_note">Hufungua ur.io kwenye kivinjari chako. WireGuard, OpenVPN na SOCKS zinahitaji Pro; HTTPS haihitaji.</string>
     <string name="used_data_key">Imetumika</string>
