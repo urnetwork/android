@@ -16,6 +16,8 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.burner.deletions.RemovedDeletionsUi
+import com.bringyour.network.ui.burner.deletions.HiddenTextsUi
+import com.bringyour.network.ui.burner.deletions.hiddenTextsRow
 import com.bringyour.network.ui.burner.deletions.removedDeletionsRow
 import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
@@ -81,6 +83,10 @@ internal interface OtherDevicesActions {
 
     /** What a removed device had deleted, for the person to delete or keep. */
     fun openDeletions() = Unit
+
+    /** What a removed device erased of the conversations, for the person to erase for good or bring back. */
+    fun openHiddenTexts() = Unit
+    fun refreshHiddenTexts() = Unit
 }
 
 /**
@@ -97,6 +103,7 @@ internal fun OtherDevicesScreen(
     openMove: () -> Unit,
     openConnectedServices: () -> Unit,
     openDeletions: () -> Unit,
+    openHiddenTexts: () -> Unit,
     onBack: () -> Unit,
     alarm: String = "",
     alarmDevice: String = "",
@@ -122,11 +129,13 @@ internal fun OtherDevicesScreen(
     val toMove by rememberUpdatedState(openMove)
     val toServices by rememberUpdatedState(openConnectedServices)
     val toDeletions by rememberUpdatedState(openDeletions)
+    val toHiddenTexts by rememberUpdatedState(openHiddenTexts)
     val actions = remember(viewModel) {
         object : OtherDevicesActions {
             override fun refresh() {
                 page.controller?.refresh()
                 viewModel.waiting.controller?.refresh()
+                viewModel.hidden.controller?.refresh()
             }
 
             override fun openWaiting(device: WaitingDevice) {
@@ -189,6 +198,12 @@ internal fun OtherDevicesScreen(
 
             override fun openDeletions() = toDeletions()
 
+            override fun openHiddenTexts() = toHiddenTexts()
+
+            override fun refreshHiddenTexts() {
+                viewModel.hidden.controller?.refresh()
+            }
+
             override fun keep(keepId: String) {
                 page.controller?.setKeep(keepId)
             }
@@ -199,7 +214,7 @@ internal fun OtherDevicesScreen(
             }
         }
     }
-    OtherDevicesFrame(page.shown(), host, actions, onBack, waiting ?: WaitingDevicesUi(), viewModel.deletions.shown())
+    OtherDevicesFrame(page.shown(), host, actions, onBack, waiting ?: WaitingDevicesUi(), viewModel.deletions.shown(), viewModel.hidden.shown())
 }
 
 /** The page in its frame, drawn from state alone. */
@@ -211,12 +226,13 @@ internal fun OtherDevicesFrame(
     onBack: () -> Unit,
     waiting: WaitingDevicesUi = WaitingDevicesUi(),
     deletions: RemovedDeletionsUi? = null,
+    hidden: HiddenTextsUi? = null,
 ) {
     val revocation = ui?.revocation
     KitPanes(
         detail = if (revocation == null) null else ({ RevocationPane(revocation, actions) }),
         onCloseDetail = actions::back,
-        list = { OtherDeviceList(ui, waiting, deletions, host, actions, onBack) },
+        list = { OtherDeviceList(ui, waiting, deletions, hidden, host, actions, onBack) },
     )
 }
 
@@ -225,6 +241,7 @@ private fun OtherDeviceList(
     ui: OtherDevicesUi?,
     waiting: WaitingDevicesUi,
     deletions: RemovedDeletionsUi?,
+    hidden: HiddenTextsUi?,
     host: SidecarHostState,
     actions: OtherDevicesActions,
     onBack: () -> Unit,
@@ -278,6 +295,7 @@ private fun OtherDeviceList(
                     }
                 }
                 removedDeletionsRow(deletions, tellsFailed = true, onOpen = actions::openDeletions)
+                hiddenTextsRow(hidden, onRetry = actions::refreshHiddenTexts, onOpen = actions::openHiddenTexts)
                 if (waiting.isShown) {
                     title(waitingTitle, key = "waiting-title")
                     rows(waiting.rows, key = { "waiting:" + it.key }) { device -> WaitingRow(device, waiting, actions) }
