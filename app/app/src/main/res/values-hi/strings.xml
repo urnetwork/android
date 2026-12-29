@@ -111,12 +111,7 @@
     <string name="agent_access_cant">आपके लिए यह शेल कमांड नहीं चला सकता, वेब पेज नहीं खोल सकता, मेल या कैलेंडर नहीं पढ़ सकता, दूसरे सत्र इस्तेमाल नहीं कर सकता, और टीम के बाकी लोग क्या पढ़ सकते हैं यह नहीं बदल सकता। इसका जवाब पहले %1$s पढ़ते हैं और तय करते हैं कि वह आपको मिले या नहीं।</string>
     <string name="agent_access_cant_yours">इस व्यक्ति के लिए यह शेल कमांड नहीं चला सकता, वेब पेज नहीं खोल सकता, आपकी मेल या कैलेंडर नहीं पढ़ सकता, आपके दूसरे सत्र इस्तेमाल नहीं कर सकता, और टीम के बाकी लोग क्या पढ़ सकते हैं यह नहीं बदल सकता। यह जिन फ़ाइलों पर काम करता है उन्हें पढ़ और बदल सकता है, वे भी जिन्हें बाद में आप या आपके सत्र चलाते हैं। इसका जवाब पहले आप पढ़ते हैं और तय करते हैं कि वह इस व्यक्ति को मिले या नहीं।</string>
     <string name="agent_access_copy_asked">उनके कामों पर URnetwork का हार्नेस काम करता है, %1$s में आपके सत्र की एक कॉपी पर। आपका सत्र और आपकी फ़ाइलें जैसी हैं वैसी ही रहती हैं।</string>
-    <string name="agent_access_copy_files">कॉपी की गई फ़ाइलें: %1$d</string>
-    <string name="agent_access_copy_folder">%1$s में git जिन फ़ाइलों को ट्रैक करता है, वे भी कॉपी होती हैं।</string>
-    <string name="agent_access_copy_left_out">आकार, संख्या या किसी गोपनीय जानकारी के कारण छोड़ी गई फ़ाइलें: %1$d</string>
-    <string name="agent_access_copy_no_folder">कोई फ़ाइल कॉपी नहीं होती: यह डिवाइस सत्र का कोई फ़ोल्डर नहीं जानता।</string>
     <string name="agent_access_copy_theirs">आप जो माँगते हैं उस पर URnetwork का हार्नेस काम करता है, इस सत्र की एक कॉपी पर। कॉपी बनने के बाद %1$s ने %2$s में क्या किया, यह उसे नहीं पता।</string>
-    <string name="agent_access_copy_yours">टीम के साथी जो माँगते हैं उस पर URnetwork का हार्नेस काम करता है, एक कॉपी पर जो आपके यह सत्र दिखाने पर बनती है: अब तक की बातचीत, जिसका हिस्सा वह जवाब में दे सकता है। वह %1$s का इस्तेमाल नहीं करता, और आपका सत्र और आपकी फ़ाइलें जैसी हैं वैसी ही रहती हैं।</string>
     <string name="agent_access_empty">अभी तक कोई सत्र शेयर नहीं कर रहा</string>
     <string name="agent_access_empty_line">अपना कोई सत्र शेयर करने के लिए उसे खोलें और “यह सत्र टीम को दिखाएँ” चालू करें।</string>
     <string name="agent_access_end_done">%1$s अब यह सत्र इस्तेमाल नहीं कर सकते</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">सुझाव अपनाएँ</string>
     <string name="bot_thr_refused">यह नहीं हो सका। इसे फिर से पढ़ें।</string>
     <string name="bot_thr_reply">जवाब दें</string>
-    <string name="bot_thr_reports">इस समस्या की रिपोर्ट करने वाले रन · %1$d</string>
     <string name="bot_thr_restore">बहाल करें</string>
     <string name="bot_thr_review">समीक्षा करें</string>
     <string name="bot_thr_review_search">इस समीक्षा में खोजें</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">इस नेटवर्क की सेटिंग और फ़ाइलें आपके अपने डिवाइस पर हैं। इसलिए आप यहाँ एन्क्लेव किराये पर नहीं ले सकते।</string>
     <string name="compute_launch_no_sellers">अभी कोई विक्रेता यह मशीन नहीं दे रहा है।</string>
     <string name="compute_launch_price">कीमत</string>
-    <string name="compute_launch_read_first">पहले ऊपर का टेक्स्ट पढ़ें।</string>
     <string name="compute_launch_reserve">इस महीने के लिए रिज़र्व करें</string>
     <string name="compute_launch_seller">पहले विक्रेता चुनें।</string>
     <string name="compute_launch_sellers">विक्रेता</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">अभी तक कुछ खर्च नहीं हुआ।</string>
     <string name="compute_other_off">%1$s का नवीनीकरण नहीं होगा। उसके भुगतान किए गए दिन %2$s में जोड़े जाते हैं।</string>
     <string name="compute_other_renews">%1$s अब भी %2$s को नवीनीकृत होगा</string>
-    <string name="compute_pay_added">भुगतान हो गया। %1$s का क्रेडिट जुड़ गया।</string>
     <string name="compute_pay_adding">भुगतान हो गया। इसे जुड़ने में कुछ मिनट लग सकते हैं।</string>
     <string name="compute_pay_again">फिर से भुगतान करें</string>
     <string name="compute_pay_again_from">आप %1$s से दोबारा भुगतान कर सकते हैं।</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">कंप्यूट निलंबित है: क्रेडिट जुड़ने तक रिमोट मॉडल अस्वीकार होते हैं और एन्क्लेव रुके रहते हैं।</string>
     <string name="compute_storage_first">यह पहले इस्तेमाल होता है। आपका बैलेंस सिर्फ़ इससे ऊपर रखी गई चीज़ों के लिए भुगतान करता है।</string>
     <string name="compute_storage_included">शामिल स्टोरेज</string>
-    <string name="compute_storage_move_files">ये फ़ाइलें सिर्फ़ पढ़ी जा सकती हैं। इन्हें स्थानीय स्टोरेज आइलैंड पर ले जाने के लिए अपने कंप्यूटर पर %1$s चलाएँ।</string>
     <string name="compute_storage_reserve">स्टोरेज को बनाए रखने के लिए आरक्षित</string>
     <string name="compute_storage_used_of">%2$s में से %1$s</string>
     <string name="compute_takes_over_app_store">%2$s तक के %1$s के दिन इस प्लान में जुड़ जाएँगे। खरीदने के बाद App Store में उसका नवीनीकरण बंद करें।</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">आपका साइन-इन, सभी टीमों की सदस्यता और आपका निजी नेटवर्क, अगर है, हट जाएँगे। टीमें बनी रहेंगी।</string>
     <string name="delete_account_last_owner">खाता मिटाने से पहले %1$s (%2$s) खोलें और किसी दूसरे सदस्य को मालिक बनाएँ।</string>
-    <string name="delete_account_save_first">जो रखना चाहते हैं, उसे पहले सहेज लें। निर्यात की गई प्रति एन्क्रिप्टेड रहती है, और खाता मिट जाने के बाद उसे कुछ भी नहीं खोल सकता।</string>
     <string name="delete_account_storage_either">अगर आपके निजी नेटवर्क में मेल, सहेजे गए लॉगिन, बॉट सत्र या फ़ाइलें हैं, तो आप उन्हें हमेशा के लिए खो देंगे: जो URnetwork रखता है और जो इस डिवाइस पर है वह मिटा दिया जाता है, और जो आपके दूसरे डिवाइस पर है उसे ऐप अब नहीं खोल पाएगा।</string>
     <string name="delete_account_storage_hosted">URnetwork पर आपकी मेल, सहेजे गए लॉगिन, बॉट सत्र और फ़ाइलें हमेशा के लिए मिटा दी जाती हैं। कोई उन्हें वापस नहीं ला सकता।</string>
     <string name="delete_account_storage_own_devices">आपकी मेल, सहेजे गए लॉगिन, बॉट सत्र और फ़ाइलें आपके अपने डिवाइस पर हैं, और URnetwork के पास कोई प्रति नहीं है। खाता मिटाने से वे इस डिवाइस से हमेशा के लिए मिट जाती हैं। आपके दूसरे डिवाइस पर वे तब तक रहती हैं जब तक आप उन्हें वहाँ नहीं मिटाते, पर ऐप उन्हें अब नहीं खोल पाएगा।</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">यह नहीं हो पाया। फिर से कोशिश करें।</string>
     <string name="lost_keys_start">नए सिरे से शुरू करें</string>
     <string name="lost_keys_start_back">जब तक कोई दूसरा डिवाइस इसे मंज़ूरी नहीं देता, आप अपने रिकवरी कोड से पुराने डिवाइस पर लौट सकते हैं। उसके बाद, इसने यहाँ जो रखा था, वह खो जाएगा। पुराना डिवाइस आपकी सूची में तब तक रहेगा जब तक आप उसकी अनुमति वापस नहीं लेते।</string>
-    <string name="lost_keys_start_back_pass">जब तक कोई दूसरा डिवाइस इसे मंज़ूरी नहीं देता, आप अपने पुराने पासफ़्रेज़ से पुराने डिवाइस पर लौट सकते हैं। उसके बाद, इसने यहाँ जो रखा था, वह खो जाएगा। पुराना डिवाइस आपकी सूची में तब तक रहेगा जब तक आप उसकी अनुमति वापस नहीं लेते।</string>
     <string name="lost_keys_start_body">इसने इस नेटवर्क के लिए जो रखा था, वह खो जाएगा। अगर यह आपका अकेला डिवाइस है, तो वह सब भी खो जाएगा जो सिर्फ़ यही खोल सकता था। पुराना डिवाइस आपकी सूची में तब तक रहेगा जब तक आप उसकी अनुमति वापस नहीं लेते।</string>
     <string name="lost_keys_start_changed">इस डिवाइस को कौन मंज़ूरी दे सकता है, यह बदल गया है। ऊपर देखें, फिर से कोशिश करें।</string>
     <string name="lost_keys_start_failed">कुछ नहीं बदला। फिर से कोशिश करें।</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">आपकी टीम TEE या आपके डिवाइस पर चलने वाले मॉडल की अनुमति देती है</string>
     <string name="models_team_unsupported_harness">आपकी टीम %1$s की अनुमति नहीं देती</string>
     <string name="models_tee_only">केवल TEE</string>
-    <string name="models_tee_only_active">सिर्फ़ TEE चालू है</string>
-    <string name="models_tee_only_scope">सिर्फ़ आपके डिवाइस और सत्यापित हार्डवेयर पर मौजूद मॉडल ही URnetwork के ज़रिए आपका काम पढ़ते हैं। आपके प्लान का इस्तेमाल नहीं होता और आपके कोडिंग टूल को कोई काम नहीं भेजा जाता। उन्हें ur से आपकी फ़ाइलें और ईमेल तभी मिलते हैं जब वे ur के ज़रिए मॉडल को कॉल करते हैं। आपके एजेंट सहायता टीम को लिखने से पहले आपसे पूछते हैं।</string>
     <string name="models_title">मॉडल</string>
     <string name="models_unread">मॉडल पढ़े नहीं जा सके।</string>
     <string name="models_unreadable">ये सेटिंग पढ़ी नहीं जा सकीं, इसलिए किसी मॉडल की अनुमति नहीं है।</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">शुल्क से पहले रिमाइंडर</string>
     <string name="offer_timeline_today">आज</string>
     <string name="offer_timeline_trial_starts">मुफ़्त ट्रायल शुरू</string>
-    <string name="old_passphrase">पुराना पासफ़्रेज़</string>
     <string name="old_versions_check_dates">%1$s से %2$s तक</string>
     <string name="old_versions_check_title">इसके पुराने संस्करण मिटाएँ</string>
     <string name="old_versions_checking">जाँच हो रही है कि इससे क्या मिटेगा। अभी कुछ नहीं मिटा है।</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">आपके ब्राउज़र में ur.io खोलता है।</string>
     <string name="or">या</string>
     <string name="other_device_admin_approval">दूसरे व्यवस्थापक की मंज़ूरी ज़रूरी है। तब तक डिवाइस रुका रहेगा और उसे कुछ नया नहीं मिलेगा।</string>
-    <string name="other_device_compromise">शायद किसी ने इसका इस्तेमाल किया है</string>
     <string name="other_device_compromise_effect">जब यह आख़िरी बार आपके पास था, उसके बाद इसने जो किया वह अब नहीं गिना जाएगा।</string>
     <string name="other_device_confirm">%1$s की पहुँच हटाएँ?</string>
     <string name="other_device_confirm_body">इसे पूर्ववत नहीं किया जा सकता। डिवाइस फिर इस्तेमाल करने के लिए उसे नए सिरे से जोड़ना होगा।</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">यह डिवाइस आखिरी बार आपके पास कब था?</string>
     <string name="other_device_live">सक्रिय</string>
     <string name="other_device_lose">इस डिवाइस के साथ खो सकता है</string>
-    <string name="other_device_lost">यह खो गया है</string>
     <string name="other_device_lost_effect">डिवाइस को कुछ नया नहीं मिलेगा और वह आपकी ओर से कोई काम नहीं कर सकेगा। पहले से डाउनलोड किया गया डेटा उसके पास रहेगा।</string>
     <string name="other_device_moving">आपका स्टोरेज अब भी %1$s से ले जाया जा रहा है। जो अभी नहीं पहुँचा है, वह सिर्फ़ वहीं है, इसलिए इस डिवाइस को अभी हटाया नहीं जा सकता।</string>
     <string name="other_device_no_key_here">मौजूदगी की पुष्टि चाहिए और इस डिवाइस में उसकी कुंजी नहीं है। दूसरा डिवाइस इस्तेमाल करें।</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">इंतज़ार करते रहें</string>
     <string name="storage_move_no_room">गंतव्य पर पर्याप्त जगह नहीं है</string>
     <string name="storage_move_none">ले जाने को कुछ नहीं</string>
-    <string name="storage_move_not_on_phone">यह फ़ोन अभी अपना स्टोरेज नहीं ले जा सकता। वह इसी फ़ोन पर रहेगा।</string>
     <string name="storage_move_now">%1$s ले जाया जा रहा है</string>
     <string name="storage_move_offer_action">ले जाएँ और जारी रखें</string>
     <string name="storage_move_offer_cost">इससे ज़्यादा का भुगतान आपके क्रेडिट से होता है: करीब %1$s प्रति माह।</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">इस डिवाइस ने %1$s से जो सहेजा है, वह भी यहीं रहेगा। दोनों स्टोरेज आपस में नहीं मिलाए जाते। यह डिवाइस कौन-सा इस्तेमाल करे, यह आप चुनते हैं।</string>
     <string name="take_back_title">पुराने डिवाइस पर लौटें</string>
     <string name="take_back_unchecked">इसे ऑनलाइन जाँचना होगा। इंटरनेट से जुड़ें, फिर दोबारा कोशिश करें।</string>
-    <string name="take_back_wrong_pass">यह वह पासफ़्रेज़ नहीं है जो पुराने डिवाइस का था।</string>
     <string name="takeout_about">आपकी फ़ाइलें, रिपॉज़िटरी, मेल, सत्र और प्रोग्राम ऐसी फ़ाइलों में कॉपी करता है जो आम प्रोग्राम से खुलती हैं। यहाँ कुछ बदला या मिटाया नहीं जाता।</string>
     <string name="takeout_before_delete">पहले सब कुछ बाहर निकालें</string>
     <string name="takeout_before_delete_personal">अगर आपका निजी नेटवर्क है, तो पहले उस पर जाएँ और वहाँ से सब कुछ बाहर निकालें: यहाँ बनी कॉपी में उसका कुछ नहीं होता।</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">निजी नेटवर्क अपग्रेड करने पर Pro के बचे हुए दिनों का क्रेडिट मिलता है।</string>
     <string name="team_create_features">लोग और डिवाइस जोड़ें, हर भूमिका को अलग पता सीमा दें और अपना साइन-इन और डोमेन इस्तेमाल करें। हर सीट से टीम की सीमाएँ लगभग एक Pro प्लान जितनी बढ़ती हैं।</string>
     <string name="team_create_seats">Google Play की सदस्यता में तीन सीटें शामिल हैं। अतिरिक्त सीटें ur.io पर मिलती हैं।</string>
-    <string name="team_create_storage">Community प्लान में हर डिवाइस, Team के होस्टेड स्टोरेज में अपना डेटा स्थानांतरित होने तक, अपने स्टोरेज का इस्तेमाल करता है।</string>
     <string name="team_custom_domain">कस्टम डोमेन</string>
     <string name="team_delete_action">टीम मिटाएँ</string>
     <string name="team_delete_effect">%1$s मिटाने पर उसका डेटा हट जाएगा और सभी सदस्यों की पहुँच खत्म हो जाएगी। सबके अपने खाते बने रहेंगे।</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">नीति में समूह और टैग</string>
     <string name="team_roles_range">पता सीमा</string>
     <string name="team_roles_range_none">सेट अप नहीं है</string>
-    <string name="team_roles_rules">भूमिकाएँ और एक्सेस के नियम</string>
     <string name="team_roles_search">भूमिकाएँ, समूह और टैग खोजें</string>
     <string name="team_roles_upgrade">टीम की नीति में ऐसे नियम हैं जिन्हें ऐप का यह वर्शन नहीं पढ़ सकता। ऐप अपडेट करें।</string>
     <string name="team_rule_added">जोड़ा गया</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">हर व्यक्ति नए डिवाइस की पुष्टि अपने किसी डिवाइस पर करेगा, तभी वह उनके निजी प्रोजेक्ट पढ़ पाएगा।</string>
     <string name="team_wait_empty">इस साइन-इन के लिए किसी डिवाइस का प्रवेश अनुरोध सत्यापित नहीं हुआ।</string>
     <string name="team_wait_gone">यह डिवाइस अब इंतज़ार में नहीं है।</string>
-    <string name="team_wait_leave">अभी किसी डिवाइस को अस्वीकार नहीं किया जा सकता। अगर आप इसे नहीं पहचानते, तो इसे रहने दें। किसी के मंज़ूर करने तक इसे पहुँच नहीं मिलेगी।</string>
     <string name="team_wait_matches">नंबर वही है। मंज़ूर करें</string>
     <string name="team_wait_no_match">नंबर अलग है</string>
     <string name="team_wait_no_match_warning">इसे मंज़ूर न करें। हो सकता है कोई और अंदर आने की कोशिश कर रहा हो।</string>

@@ -111,12 +111,7 @@
     <string name="agent_access_cant">あなたのためには、シェルコマンドの実行、ウェブページを開くこと、メールやカレンダーの読み取り、ほかのセッションの使用、チームのほかの人が読める内容の変更はできません。回答はまず %1$s さんが読み、あなたに渡すかどうかを決めます。</string>
     <string name="agent_access_cant_yours">相手のためには、シェルコマンドの実行、ウェブページを開くこと、あなたのメールやカレンダーの読み取り、あなたのほかのセッションの使用、チームのほかの人が読める内容の変更はできません。作業対象のファイルは読み取りと変更ができ、後であなたやあなたのセッションが実行するファイルも含まれます。回答はまずあなたが読み、相手に渡すかどうかを決めます。</string>
     <string name="agent_access_copy_asked">チームメイトのタスクは、%1$s のあなたのセッションのコピー上で URnetwork のハーネスが処理します。あなたのセッションとファイルはそのまま残ります。</string>
-    <string name="agent_access_copy_files">コピーしたファイル: %1$d</string>
-    <string name="agent_access_copy_folder">%1$s で git が追跡しているファイルもコピーされます。</string>
-    <string name="agent_access_copy_left_out">サイズ、数、または含まれる機密情報のために除外したファイル: %1$d</string>
-    <string name="agent_access_copy_no_folder">ファイルはコピーされません。このデバイスはセッションのフォルダを把握していません。</string>
     <string name="agent_access_copy_theirs">あなたの依頼は、このセッションのコピー上で URnetwork のハーネスが処理します。コピー後に %1$s が %2$s で行ったことは反映されません。</string>
-    <string name="agent_access_copy_yours">チームメイトの依頼は、このセッションを見せたときに作られるコピー上で URnetwork のハーネスが処理します。コピーはそれまでの会話で、回答に引用されることがあります。%1$s は使わず、あなたのセッションとファイルはそのまま残ります。</string>
     <string name="agent_access_empty">セッションを共有している人はまだいません</string>
     <string name="agent_access_empty_line">自分のセッションを共有するには、セッションを開いて「このセッションをチームに表示」をオンにします。</string>
     <string name="agent_access_end_done">%1$s さんはこのセッションを使用できなくなりました</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">推奨を使用</string>
     <string name="bot_thr_refused">実行できませんでした。もう一度確認してください。</string>
     <string name="bot_thr_reply">返信</string>
-    <string name="bot_thr_reports">この問題を報告した実行数 · %1$d</string>
     <string name="bot_thr_restore">復元</string>
     <string name="bot_thr_review">確認</string>
     <string name="bot_thr_review_search">この確認画面を検索</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">このネットワークの設定とファイルは、あなた自身のデバイスにあります。そのため、ここではエンクレーブを借りられません。</string>
     <string name="compute_launch_no_sellers">現在このマシンを提供している販売者はいません。</string>
     <string name="compute_launch_price">価格</string>
-    <string name="compute_launch_read_first">先に上の文章をお読みください。</string>
     <string name="compute_launch_reserve">今月分を確保</string>
     <string name="compute_launch_seller">先に販売者を選んでください。</string>
     <string name="compute_launch_sellers">販売者</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">まだ使用はありません。</string>
     <string name="compute_other_off">%1$s は更新されません。支払い済みの日数は %2$s に加算されます。</string>
     <string name="compute_other_renews">%1$s は %2$s に引き続き更新されます</string>
-    <string name="compute_pay_added">支払い済みです。クレジットを %1$s 追加しました。</string>
     <string name="compute_pay_adding">支払い済みです。反映まで数分かかることがあります。</string>
     <string name="compute_pay_again">もう一度支払う</string>
     <string name="compute_pay_again_from">%1$s からもう一度支払えます。</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">コンピュートは停止中です。クレジットが追加されるまで、リモートモデルは拒否され、エンクレーブは停止します。</string>
     <string name="compute_storage_first">これが先に使われます。残高からは、これを超えて保存した分だけが支払われます。</string>
     <string name="compute_storage_included">付属ストレージ</string>
-    <string name="compute_storage_move_files">これらのファイルは読み取り専用です。独立したローカルストレージに移動するには、パソコンで %1$s を実行してください。</string>
     <string name="compute_storage_reserve">ストレージの保持のために確保</string>
     <string name="compute_storage_used_of">%2$s 中 %1$s</string>
     <string name="compute_takes_over_app_store">%1$s の %2$s までの日数がこのプランに加算されます。購入後、App Store で更新を停止してください。</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s（%2$s）</string>
     <string name="delete_account_effect">サインインできなくなり、すべてのチームから退会し、個人ネットワークがあれば削除されます。チームは残ります。</string>
     <string name="delete_account_last_owner">アカウントを削除する前に %1$s（%2$s）を開き、他のメンバーをオーナーにしてください。</string>
-    <string name="delete_account_save_first">残しておきたいものを先に保存してください。エクスポートしたコピーは暗号化されたままで、アカウントを削除した後は何を使っても開けません。</string>
     <string name="delete_account_storage_either">個人ネットワークにメール、保存したログイン情報、ボットのセッション、ファイルがある場合は、完全に失われます。URnetwork が保存しているものとこのデバイスにあるものは削除され、他のデバイスにあるものはアプリで開けなくなります。</string>
     <string name="delete_account_storage_hosted">URnetwork 上のメール、保存したログイン情報、ボットのセッション、ファイルは完全に削除されます。誰にも元に戻せません。</string>
     <string name="delete_account_storage_own_devices">メール、保存したログイン情報、ボットのセッション、ファイルはあなた自身のデバイスにあり、URnetwork にコピーはありません。アカウントを削除すると、このデバイスからは完全に消去されます。他のデバイスでは、そこで消去するまで残りますが、アプリでは開けなくなります。</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">うまくいきませんでした。もう一度お試しください。</string>
     <string name="lost_keys_start">新しく始める</string>
     <string name="lost_keys_start_back">別のデバイスがこのデバイスを承認するまでは、復元コードで古いデバイスに戻せます。その後は、ここに保存していた内容は失われます。古いデバイスは、取り消すまでリストに残ります。</string>
-    <string name="lost_keys_start_back_pass">別のデバイスがこのデバイスを承認するまでは、以前のパスフレーズで古いデバイスに戻せます。その後は、ここに保存していた内容は失われます。古いデバイスは、取り消すまでリストに残ります。</string>
     <string name="lost_keys_start_body">このネットワークのために保存していた内容は失われます。これが唯一のデバイスの場合、このデバイスでしか開けなかったものもすべて失われます。古いデバイスは、取り消すまでリストに残ります。</string>
     <string name="lost_keys_start_changed">このデバイスを承認できる相手が変わりました。上を確認してから、もう一度お試しください。</string>
     <string name="lost_keys_start_failed">何も変更されていません。もう一度お試しください。</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">チームでは TEE またはお使いのデバイスで動作するモデルを許可しています</string>
     <string name="models_team_unsupported_harness">チームは %1$s を許可していません</string>
     <string name="models_tee_only">TEE のみ</string>
-    <string name="models_tee_only_active">「TEE のみ」がオンです</string>
-    <string name="models_tee_only_scope">URnetwork 経由で作業内容を読めるのは、お使いのデバイスと検証済みハードウェア上のモデルだけです。個人のプランは使われず、お使いの開発ツールにタスクが送られることもありません。開発ツールが ur 経由でファイルやメールを取得できるのは、モデルの呼び出しが ur を経由する場合だけです。エージェントはサポートに連絡する前に許可を求めます。</string>
     <string name="models_title">モデル</string>
     <string name="models_unread">モデルを読み取れませんでした。</string>
     <string name="models_unreadable">この設定を読み取れないため、どのモデルも許可されていません。</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">請求前のリマインダー</string>
     <string name="offer_timeline_today">今日</string>
     <string name="offer_timeline_trial_starts">無料トライアル開始</string>
-    <string name="old_passphrase">以前のパスフレーズ</string>
     <string name="old_versions_check_dates">%1$s から %2$s まで</string>
     <string name="old_versions_check_title">古いバージョンを削除</string>
     <string name="old_versions_checking">削除される内容を確認しています。まだ何も削除されていません。</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">ブラウザで ur.io を開きます。</string>
     <string name="or">または</string>
     <string name="other_device_admin_approval">他の管理者の承認が必要です。それまではデバイスが一時停止され、新しいデータは届きません。</string>
-    <string name="other_device_compromise">誰かが使用した可能性がある</string>
     <string name="other_device_compromise_effect">最後に手元にあった時より後にそのデバイスが行ったことは無効になります。</string>
     <string name="other_device_confirm">%1$sのアクセス権を取り消しますか？</string>
     <string name="other_device_confirm_body">この操作は取り消せません。もう一度使用するには、デバイスを追加し直す必要があります。</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">このデバイスが最後に手元にあったのはいつですか？</string>
     <string name="other_device_live">有効</string>
     <string name="other_device_lose">このデバイスとともに失われる可能性があります</string>
-    <string name="other_device_lost">紛失した</string>
     <string name="other_device_lost_effect">このデバイスは新しいデータを受信できず、あなたに代わって操作することもできなくなります。ダウンロード済みのデータは残ります。</string>
     <string name="other_device_moving">ストレージはまだ %1$s から移動中です。まだ届いていないものはそこにしかないため、このデバイスは今は削除できません。</string>
     <string name="other_device_no_key_here">本人の立ち会いの確認が必要ですが、このデバイスにはそのキーがありません。別のデバイスを使用してください。</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">待ち続ける</string>
     <string name="storage_move_no_room">移動先に十分な空きがありません</string>
     <string name="storage_move_none">移動するものはありません</string>
-    <string name="storage_move_not_on_phone">このスマートフォンのストレージはまだ移動できません。このスマートフォンに残ります。</string>
     <string name="storage_move_now">%1$s を移動中</string>
     <string name="storage_move_offer_action">移動して続ける</string>
     <string name="storage_move_offer_cost">それを超える分はクレジットから支払われます（月額 約 %1$s）。</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">%1$s 以降にこのデバイスが保存した内容もここに残ります。2 つのストレージは統合されません。このデバイスがどちらを使用するかは、あなたが選びます。</string>
     <string name="take_back_title">古いデバイスに戻す</string>
     <string name="take_back_unchecked">オンラインで確認する必要があります。接続してから、もう一度お試しください。</string>
-    <string name="take_back_wrong_pass">古いデバイスのパスフレーズと一致しません。</string>
     <string name="takeout_about">ファイル、リポジトリ、メール、セッション、プログラムを、一般的なプログラムで開けるファイルにコピーします。ここにあるものは変更も削除もされません。</string>
     <string name="takeout_before_delete">先にすべて取り出す</string>
     <string name="takeout_before_delete_personal">個人ネットワークがある場合は、先にそちらに切り替えてすべて取り出してください。ここで作成したコピーには、個人ネットワークのものは何も含まれません。</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">個人ネットワークをアップグレードすると、Pro の未使用日数分がクレジットとなります。</string>
     <string name="team_create_features">メンバーや端末を追加し、ロールごとにアドレス範囲を割り当て、独自のサインインとドメインを利用できます。1席追加するごとに、チームの上限が Pro プラン約1件分増えます。</string>
     <string name="team_create_seats">Google Play のサブスクリプションには3席含まれます。追加の席は ur.io で購入できます。</string>
-    <string name="team_create_storage">Community では、Team のホスト型ストレージへの移行が完了するまで、各端末は自身のストレージを使い続けます。</string>
     <string name="team_custom_domain">カスタムドメイン</string>
     <string name="team_delete_action">チームを削除</string>
     <string name="team_delete_effect">%1$s を削除するとデータが消え、全員がアクセスできなくなります。各メンバーのアカウントは残ります。</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">ポリシー内のグループとタグ</string>
     <string name="team_roles_range">アドレス範囲</string>
     <string name="team_roles_range_none">未設定</string>
-    <string name="team_roles_rules">ロールとアクセスルール</string>
     <string name="team_roles_search">ロール、グループ、タグを検索</string>
     <string name="team_roles_upgrade">チームのポリシーに、このバージョンのアプリでは読めないルールがあります。アプリを更新してください。</string>
     <string name="team_rule_added">追加済み</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">新しいデバイスが個人のプロジェクトを読むには、本人が自分の別のデバイスで確認する必要があります。</string>
     <string name="team_wait_empty">このサインインで確認できた端末の参加申請はありません。</string>
     <string name="team_wait_gone">このデバイスはもう待機していません。</string>
-    <string name="team_wait_leave">デバイスはまだ拒否できません。知らないデバイスなら、そのままにしてください。誰かが承認するまでアクセスできません。</string>
     <string name="team_wait_matches">一致しています。承認</string>
     <string name="team_wait_no_match">一致しません</string>
     <string name="team_wait_no_match_warning">承認しないでください。ほかの誰かが入ろうとしている可能性があります。</string>

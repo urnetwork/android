@@ -111,12 +111,7 @@
     <string name="agent_access_cant">Для вас этот сеанс не может выполнять команды в командной строке, открывать веб-страницы, читать почту или календари, использовать другие сеансы и менять то, что могут читать другие в команде. %1$s сначала читает ответ и решает, получите ли вы его.</string>
     <string name="agent_access_cant_yours">Для этого человека сеанс не может выполнять команды в командной строке, открывать веб-страницы, читать вашу почту или календарь, использовать другие ваши сеансы и менять то, что могут читать другие в команде. Он может читать и менять файлы, с которыми работает, в том числе те, которые позже запустите вы или ваши сеансы. Вы сначала читаете ответ и решаете, получит ли его этот человек.</string>
     <string name="agent_access_copy_asked">Их задачи выполняет оболочка URnetwork на копии вашего сеанса в %1$s. Ваш сеанс и ваши файлы остаются как есть.</string>
-    <string name="agent_access_copy_files">Скопировано файлов: %1$d</string>
-    <string name="agent_access_copy_folder">Файлы, которые git отслеживает в %1$s, тоже копируются.</string>
-    <string name="agent_access_copy_left_out">Файлы, пропущенные из-за размера, количества или секрета в них: %1$d</string>
-    <string name="agent_access_copy_no_folder">Файлы не копируются: это устройство не знает папки сеанса.</string>
     <string name="agent_access_copy_theirs">То, о чём вы просите, выполняет оболочка URnetwork на копии этого сеанса. Она не знает, что %1$s делает в %2$s после создания копии.</string>
-    <string name="agent_access_copy_yours">То, о чём просят коллеги, выполняет оболочка URnetwork на копии, которая создаётся, когда вы показываете этот сеанс: это разговор до этого момента, который она может цитировать в ответе. Она не использует %1$s, а ваш сеанс и ваши файлы остаются как есть.</string>
     <string name="agent_access_empty">Пока никто не делится сеансом</string>
     <string name="agent_access_empty_line">Чтобы поделиться своим сеансом, откройте его и включите «Показывать этот сеанс команде».</string>
     <string name="agent_access_end_done">%1$s больше не может пользоваться этим сеансом</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">Применить рекомендацию</string>
     <string name="bot_thr_refused">Это не удалось сделать. Прочитайте ещё раз.</string>
     <string name="bot_thr_reply">Ответить</string>
-    <string name="bot_thr_reports">Запуски, сообщившие об этой проблеме · %1$d</string>
     <string name="bot_thr_restore">Восстановить</string>
     <string name="bot_thr_review">Проверить</string>
     <string name="bot_thr_review_search">Поиск в этом обзоре</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">Настройки и файлы этой сети находятся на ваших собственных устройствах. Поэтому арендовать анклав здесь нельзя.</string>
     <string name="compute_launch_no_sellers">Сейчас ни один продавец не предлагает эту машину.</string>
     <string name="compute_launch_price">Цена</string>
-    <string name="compute_launch_read_first">Сначала прочитайте текст выше.</string>
     <string name="compute_launch_reserve">Зарезервировать этот месяц</string>
     <string name="compute_launch_seller">Сначала выберите продавца.</string>
     <string name="compute_launch_sellers">Продавец</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">Пока ничего не потрачено.</string>
     <string name="compute_other_off">%1$s не будет продлён. Его оплаченные дни добавятся к %2$s.</string>
     <string name="compute_other_renews">%1$s по-прежнему будет продлён %2$s</string>
-    <string name="compute_pay_added">Оплачено. Баланс пополнен на %1$s.</string>
     <string name="compute_pay_adding">Оплачено. Зачисление может занять несколько минут.</string>
     <string name="compute_pay_again">Оплатить ещё раз</string>
     <string name="compute_pay_again_from">Оплатить ещё раз можно с %1$s.</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">Вычисления приостановлены: удалённые модели отклоняются, а анклавы остановлены до пополнения баланса.</string>
     <string name="compute_storage_first">Это расходуется в первую очередь. С баланса оплачивается только то, что хранится сверх этого.</string>
     <string name="compute_storage_included">Включённое хранилище</string>
-    <string name="compute_storage_move_files">Эти файлы доступны только для чтения. Чтобы перенести их на локальные острова хранения, выполните команду %1$s на компьютере.</string>
     <string name="compute_storage_reserve">Зарезервировано на хранение данных</string>
     <string name="compute_storage_used_of">%1$s из %2$s</string>
     <string name="compute_takes_over_app_store">Дни %1$s до %2$s добавятся к этому тарифу. После покупки отключите его продление в App Store.</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Вы потеряете вход в аккаунт, членство во всех командах и личную сеть, если она есть. Команды останутся.</string>
     <string name="delete_account_last_owner">Откройте %1$s (%2$s) и назначьте другого владельца перед удалением аккаунта.</string>
-    <string name="delete_account_save_first">Сначала сохраните то, что хотите оставить. Экспортированная копия остаётся зашифрованной, и после удаления аккаунта её ничем не открыть.</string>
     <string name="delete_account_storage_either">Если в вашей личной сети есть почта, сохранённые логины, сеансы бота или файлы, вы потеряете их навсегда: то, что хранит URnetwork, и то, что есть на этом устройстве, удаляется, а то, что есть на других ваших устройствах, приложение больше не сможет открыть.</string>
     <string name="delete_account_storage_hosted">Ваша почта, сохранённые логины, сеансы бота и файлы в URnetwork удаляются навсегда. Вернуть их не сможет никто.</string>
     <string name="delete_account_storage_own_devices">Ваша почта, сохранённые логины, сеансы бота и файлы находятся на ваших собственных устройствах, и у URnetwork нет их копии. Удаление аккаунта навсегда стирает их с этого устройства. На других ваших устройствах они останутся, пока вы не сотрёте их там, но приложение больше не сможет их открыть.</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">Не получилось. Попробуйте ещё раз.</string>
     <string name="lost_keys_start">Начать заново</string>
     <string name="lost_keys_start_back">Вы можете вернуться к старому устройству с помощью кода восстановления, пока другое устройство не одобрит это. После этого всё, что оно хранило здесь, будет потеряно. Старое устройство останется в списке, пока вы его не отзовёте.</string>
-    <string name="lost_keys_start_back_pass">Вы можете вернуться к старому устройству с помощью старой парольной фразы, пока другое устройство не одобрит это. После этого всё, что оно хранило здесь, будет потеряно. Старое устройство останется в списке, пока вы его не отзовёте.</string>
     <string name="lost_keys_start_body">То, что оно хранило для этой сети, будет потеряно. Если это ваше единственное устройство, будет потеряно и всё, что могло открыть только оно. Старое устройство останется в списке, пока вы его не отзовёте.</string>
     <string name="lost_keys_start_changed">Список тех, кто может одобрить это устройство, изменился. Посмотрите выше и попробуйте снова.</string>
     <string name="lost_keys_start_failed">Ничего не изменилось. Попробуйте ещё раз.</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">Ваша команда разрешает модели в TEE или на вашем устройстве</string>
     <string name="models_team_unsupported_harness">Ваша команда не разрешает использовать %1$s</string>
     <string name="models_tee_only">Только TEE</string>
-    <string name="models_tee_only_active">Включён режим «Только TEE»</string>
-    <string name="models_tee_only_scope">Через URnetwork вашу работу читают только модели на ваших устройствах и проверенном оборудовании. Ваши подписки не используются. Ваши инструменты разработки не получают задач и получают файлы и почту через ur, только если вызывают модели через ur. Агенты спрашивают разрешение перед обращением в поддержку.</string>
     <string name="models_title">Модели</string>
     <string name="models_unread">Не удалось прочитать модели.</string>
     <string name="models_unreadable">Эти настройки не читаются, поэтому ни одна модель не разрешена.</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">Напоминание перед списанием</string>
     <string name="offer_timeline_today">Сегодня</string>
     <string name="offer_timeline_trial_starts">Начало бесплатного периода</string>
-    <string name="old_passphrase">Старая парольная фраза</string>
     <string name="old_versions_check_dates">С %1$s по %2$s</string>
     <string name="old_versions_check_title">Удалить старые версии:</string>
     <string name="old_versions_checking">Проверяем, что будет удалено. Пока ничего не удалено.</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">Открывает ur.io в браузере.</string>
     <string name="or">или</string>
     <string name="other_device_admin_approval">Требуется одобрение другого администратора. До этого устройство будет приостановлено и не будет получать новые данные.</string>
-    <string name="other_device_compromise">Возможно, им кто-то пользовался</string>
     <string name="other_device_compromise_effect">То, что оно сделало с тех пор, как в последний раз было у вас, больше не учитывается.</string>
     <string name="other_device_confirm">Отозвать доступ устройства %1$s?</string>
     <string name="other_device_confirm_body">Это нельзя отменить. Чтобы снова использовать устройство, его придётся добавить заново.</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">Когда это устройство в последний раз было у вас?</string>
     <string name="other_device_live">Активно</string>
     <string name="other_device_lose">Может быть потеряно вместе с этим устройством</string>
-    <string name="other_device_lost">Устройство потеряно</string>
     <string name="other_device_lost_effect">Устройство перестанет получать новые данные и действовать от вашего имени. Скачанные ранее данные на нём останутся.</string>
     <string name="other_device_moving">Ваше хранилище ещё переносится с устройства %1$s. То, что ещё не перенесено, есть только там, поэтому сейчас удалить устройство нельзя.</string>
     <string name="other_device_no_key_here">Нужно подтвердить присутствие, а на этом устройстве нет ключа для этого. Используйте другое.</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">Ждать дальше</string>
     <string name="storage_move_no_room">В месте назначения не хватает места</string>
     <string name="storage_move_none">Переносить нечего</string>
-    <string name="storage_move_not_on_phone">Этот телефон пока не может перенести своё хранилище. Оно остаётся на этом телефоне.</string>
     <string name="storage_move_now">Перенос %1$s</string>
     <string name="storage_move_offer_action">Перенести и продолжить</string>
     <string name="storage_move_offer_cost">То, что сверх этого, оплачивается с вашего баланса: примерно %1$s в месяц.</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">То, что это устройство сохранило с %1$s, тоже останется здесь. Два хранилища не объединяются. Вы выбираете, какое из них использует это устройство.</string>
     <string name="take_back_title">Вернуться к старому устройству</string>
     <string name="take_back_unchecked">Это нужно проверить через интернет. Подключитесь и попробуйте снова.</string>
-    <string name="take_back_wrong_pass">Это не та парольная фраза, которая была у старого устройства.</string>
     <string name="takeout_about">Копирует ваши файлы, репозитории, почту, сеансы и программы в файлы, которые открываются обычными программами. Здесь ничего не меняется и не удаляется.</string>
     <string name="takeout_before_delete">Сначала забрать всё</string>
     <string name="takeout_before_delete_personal">Если у вас есть личная сеть, сначала переключитесь на неё и заберите всё там: в копии, сделанной здесь, из неё ничего нет.</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">При обновлении личной сети стоимость неиспользованных дней Pro зачисляется в счёт оплаты.</string>
     <string name="team_create_features">Добавляйте людей и устройства, задавайте диапазоны адресов для каждой роли и используйте собственную систему входа и домен. Каждое место увеличивает лимиты команды примерно на объём одного тарифа Pro.</string>
     <string name="team_create_seats">Подписка в Google Play включает три места. Дополнительные места продаются на ur.io.</string>
-    <string name="team_create_storage">На тарифе Community каждое устройство использует своё хранилище до завершения переноса в размещённое на сервере хранилище Team.</string>
     <string name="team_custom_domain">Свой домен</string>
     <string name="team_delete_action">Удалить команду</string>
     <string name="team_delete_effect">Удаление команды %1$s сотрёт её данные и закроет доступ всем участникам. Личные аккаунты останутся.</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">Группы и метки в политике</string>
     <string name="team_roles_range">Диапазон адресов</string>
     <string name="team_roles_range_none">Не настроен</string>
-    <string name="team_roles_rules">Роли и правила доступа</string>
     <string name="team_roles_search">Поиск ролей, групп и меток</string>
     <string name="team_roles_upgrade">В политике команды есть правила, которые эта версия приложения не может прочитать. Обновите приложение.</string>
     <string name="team_rule_added">Добавлено</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">Каждый подтверждает новое устройство на одном из своих, прежде чем оно сможет читать личные проекты.</string>
     <string name="team_wait_empty">Для этого входа не подтверждено ни одной заявки на допуск устройства.</string>
     <string name="team_wait_gone">Это устройство больше не ожидает.</string>
-    <string name="team_wait_leave">Отклонить устройство пока нельзя. Если вы его не знаете, оставьте его. Без одобрения доступа у него не будет.</string>
     <string name="team_wait_matches">Совпадает. Одобрить</string>
     <string name="team_wait_no_match">Не совпадает</string>
     <string name="team_wait_no_match_warning">Не одобряйте его. Возможно, войти пытается кто-то другой.</string>

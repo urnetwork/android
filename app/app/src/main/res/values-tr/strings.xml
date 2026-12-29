@@ -111,12 +111,7 @@
     <string name="agent_access_cant">Sizin için kabuk komutları çalıştıramaz, web sayfaları açamaz, e-posta veya takvim okuyamaz, başka oturumları kullanamaz ve ekiptekilerin okuyabildiklerini değiştiremez. Yanıtı önce %1$s okur ve size verilip verilmeyeceğine karar verir.</string>
     <string name="agent_access_cant_yours">Bu kişi için kabuk komutları çalıştıramaz, web sayfaları açamaz, e-postanızı veya takviminizi okuyamaz, diğer oturumlarınızı kullanamaz ve ekiptekilerin okuyabildiklerini değiştiremez. Üzerinde çalıştığı dosyaları okuyup değiştirebilir; buna sizin veya oturumlarınızın daha sonra çalıştıracağı dosyalar da dahildir. Yanıtı önce siz okur ve kişinin alıp almayacağına karar verirsiniz.</string>
     <string name="agent_access_copy_asked">Görevleri üzerinde URnetwork’ün harness’i çalışır, %1$s içindeki oturumunuzun bir kopyasında. Oturumunuz ve dosyalarınız olduğu gibi kalır.</string>
-    <string name="agent_access_copy_files">Kopyalanan dosyalar: %1$d</string>
-    <string name="agent_access_copy_folder">git’in %1$s içinde izlediği dosyalar da kopyalanır.</string>
-    <string name="agent_access_copy_left_out">Boyutu, sayısı veya içindeki bir sır nedeniyle dışarıda bırakılan dosyalar: %1$d</string>
-    <string name="agent_access_copy_no_folder">Hiçbir dosya kopyalanmaz: bu cihaz oturumun bir klasörünü bilmiyor.</string>
     <string name="agent_access_copy_theirs">İstediğiniz şey üzerinde URnetwork’ün harness’i çalışır, bu oturumun bir kopyasında. Kopya oluşturulduktan sonra %1$s kişisinin %2$s içinde ne yaptığını bilmez.</string>
-    <string name="agent_access_copy_yours">Ekip arkadaşlarının istediği şeyler üzerinde URnetwork’ün harness’i çalışır, bu oturumu gösterdiğinizde oluşturulan bir kopyada: yanıtında alıntılayabileceği, o ana kadarki konuşma. %1$s kullanmaz; oturumunuz ve dosyalarınız olduğu gibi kalır.</string>
     <string name="agent_access_empty">Henüz kimse oturum paylaşmıyor</string>
     <string name="agent_access_empty_line">Kendi oturumlarınızdan birini paylaşmak için onu açın ve “Bu oturumu ekibe göster” seçeneğini etkinleştirin.</string>
     <string name="agent_access_end_done">%1$s artık bu oturumu kullanamaz</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">Öneriyi kullan</string>
     <string name="bot_thr_refused">Bu yapılamadı. Yeniden okuyun.</string>
     <string name="bot_thr_reply">Yanıtla</string>
-    <string name="bot_thr_reports">Bu sorunu bildiren çalıştırmalar · %1$d</string>
     <string name="bot_thr_restore">Geri yükle</string>
     <string name="bot_thr_review">İncele</string>
     <string name="bot_thr_review_search">Bu incelemede ara</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">Bu ağın ayarları ve dosyaları kendi cihazlarınızda. Bu yüzden burada enklav kiralayamazsınız.</string>
     <string name="compute_launch_no_sellers">Şu anda bu makineyi sunan satıcı yok.</string>
     <string name="compute_launch_price">Fiyat</string>
-    <string name="compute_launch_read_first">Önce yukarıdaki metni okuyun.</string>
     <string name="compute_launch_reserve">Bu ayı ayır</string>
     <string name="compute_launch_seller">Önce bir satıcı seçin.</string>
     <string name="compute_launch_sellers">Satıcı</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">Henüz harcama yok.</string>
     <string name="compute_other_off">%1$s yenilenmeyecek. Ödenmiş günleri %2$s planına eklenir.</string>
     <string name="compute_other_renews">%1$s hâlâ %2$s tarihinde yenilenecek</string>
-    <string name="compute_pay_added">Ödendi. %1$s kredi eklendi.</string>
     <string name="compute_pay_adding">Ödendi. Eklenmesi birkaç dakika sürebilir.</string>
     <string name="compute_pay_again">Yeniden öde</string>
     <string name="compute_pay_again_from">%1$s itibarıyla yeniden ödeyebilirsiniz.</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">Hesaplama askıya alındı: kredi eklenene kadar uzak modeller reddedilir ve enklavlar durdurulur.</string>
     <string name="compute_storage_first">Önce bu kullanılır. Bakiyeniz yalnızca bunun üzerinde depolananlar için harcanır.</string>
     <string name="compute_storage_included">Dahil olan depolama</string>
-    <string name="compute_storage_move_files">Bu dosyalar salt okunurdur. Dosyaları yerel depolama adalarına taşımak için bilgisayarınızda %1$s komutunu çalıştırın.</string>
     <string name="compute_storage_reserve">Depolamanın saklanması için ayrıldı</string>
     <string name="compute_storage_used_of">%1$s / %2$s</string>
     <string name="compute_takes_over_app_store">%1$s planının %2$s tarihine kadar olan günleri bu plana eklenecek. Satın aldıktan sonra App Store’da yenilemesini sonlandırın.</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Oturum açma hakkınızı, tüm ekip üyeliklerinizi ve varsa kişisel ağınızı kaybedersiniz. Ekipler kalır.</string>
     <string name="delete_account_last_owner">Hesabınızı silmeden önce %1$s (%2$s) ekibini açıp başka bir üyeyi Sahip yapın.</string>
-    <string name="delete_account_save_first">Önce saklamak istediklerinizi kaydedin. Dışa aktarılan kopya şifreli kalır ve hesap silindikten sonra onu hiçbir şey açamaz.</string>
     <string name="delete_account_storage_either">Kişisel ağınızda e-posta, kayıtlı oturum açma bilgisi, bot oturumu veya dosya varsa bunları kalıcı olarak kaybedersiniz: URnetwork’ün sakladıkları ve bu cihazdakiler silinir, diğer cihazlarınızdakileri de uygulama artık açamaz.</string>
     <string name="delete_account_storage_hosted">URnetwork’teki e-postalarınız, kayıtlı oturum açma bilgileriniz, bot oturumlarınız ve dosyalarınız kalıcı olarak silinir. Bunları kimse geri getiremez.</string>
     <string name="delete_account_storage_own_devices">E-postalarınız, kayıtlı oturum açma bilgileriniz, bot oturumlarınız ve dosyalarınız kendi cihazlarınızda ve URnetwork’te kopyası yok. Hesabı silmek bunları bu cihazdan kalıcı olarak siler. Diğer cihazlarınızda siz silene kadar kalırlar, ancak uygulama artık bunları açamaz.</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">Olmadı. Tekrar deneyin.</string>
     <string name="lost_keys_start">Yeniden başla</string>
     <string name="lost_keys_start_back">Başka bir cihaz bu cihazı onaylayana kadar kurtarma kodunuzla eski cihaza dönebilirsiniz. Bundan sonra burada sakladıkları kaybolur. Eski cihaz, siz iznini kaldırana kadar listenizde kalır.</string>
-    <string name="lost_keys_start_back_pass">Başka bir cihaz bu cihazı onaylayana kadar eski parolanızla eski cihaza dönebilirsiniz. Bundan sonra burada sakladıkları kaybolur. Eski cihaz, siz iznini kaldırana kadar listenizde kalır.</string>
     <string name="lost_keys_start_body">Bu ağ için sakladıkları kaybolur. Bu tek cihazınızsa yalnızca onun açabildiği her şey de kaybolur. Eski cihaz, siz iznini kaldırana kadar listenizde kalır.</string>
     <string name="lost_keys_start_changed">Bu cihazı kimin onaylayabileceği değişti. Yukarıya bakın, sonra tekrar deneyin.</string>
     <string name="lost_keys_start_failed">Hiçbir şey değişmedi. Tekrar deneyin.</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">Ekibiniz TEE içinde veya cihazınızda çalışan modellere izin veriyor</string>
     <string name="models_team_unsupported_harness">Ekibiniz %1$s kullanımına izin vermiyor</string>
     <string name="models_tee_only">Yalnızca TEE</string>
-    <string name="models_tee_only_active">Yalnızca TEE açık</string>
-    <string name="models_tee_only_scope">Yalnızca cihazlarınızdaki ve doğrulanmış donanımdaki modeller çalışmanızı URnetwork üzerinden okur. Abonelikleriniz kullanılmaz. Kodlama araçlarınıza görev gönderilmez. Dosyalarınızı ve e-postalarınızı ur üzerinden yalnızca modelleri ur üzerinden çağırdıklarında alırlar. Ajanlarınız desteğe yazmadan önce izin ister.</string>
     <string name="models_title">Modeller</string>
     <string name="models_unread">Modeller okunamadı.</string>
     <string name="models_unreadable">Bu ayarlar okunamadı, bu yüzden hiçbir modele izin verilmiyor.</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">Ücret alınmadan önce hatırlatma</string>
     <string name="offer_timeline_today">Bugün</string>
     <string name="offer_timeline_trial_starts">Ücretsiz deneme başlar</string>
-    <string name="old_passphrase">Eski parola</string>
     <string name="old_versions_check_dates">%1$s ile %2$s arası</string>
     <string name="old_versions_check_title">Şunun eski sürümlerini sil</string>
     <string name="old_versions_checking">Bunun neleri sileceği kontrol ediliyor. Henüz hiçbir şey silinmedi.</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">ur.io\'yu tarayıcınızda açar.</string>
     <string name="or">veya</string>
     <string name="other_device_admin_approval">Başka bir yöneticinin onayı gerekir. O zamana kadar cihaz duraklatılır ve yeni veri almaz.</string>
-    <string name="other_device_compromise">Birisi cihazı kullanmış olabilir</string>
     <string name="other_device_compromise_effect">En son sizde olduğu andan beri yaptıkları artık sayılmaz.</string>
     <string name="other_device_confirm">%1$s erişimi iptal edilsin mi?</string>
     <string name="other_device_confirm_body">Bu geri alınamaz. Cihazı yeniden kullanmak için baştan eklenmesi gerekir.</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">Bu cihaz en son ne zaman elinizdeydi?</string>
     <string name="other_device_live">Etkin</string>
     <string name="other_device_lose">Bu cihazla birlikte kaybolabilir</string>
-    <string name="other_device_lost">Cihazımı kaybettim</string>
     <string name="other_device_lost_effect">Cihaz yeni veri alamaz ve adınıza işlem yapamaz. Önceden indirdiği veriler cihazda kalır.</string>
     <string name="other_device_moving">Depolamanız hâlâ %1$s cihazından taşınıyor. Henüz ulaşmamış olanlar yalnızca orada, bu yüzden cihaz şimdi kaldırılamaz.</string>
     <string name="other_device_no_key_here">Fiziksel varlığınız doğrulanmalı, ancak bu cihazda bunun için bir anahtar yok. Başka bir cihaz kullanın.</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">Beklemeye devam et</string>
     <string name="storage_move_no_room">Hedefte yeterli yer yok</string>
     <string name="storage_move_none">Taşınacak bir şey yok</string>
-    <string name="storage_move_not_on_phone">Bu telefon depolamasını henüz taşıyamıyor. Depolama bu telefonda kalır.</string>
     <string name="storage_move_now">%1$s taşınıyor</string>
     <string name="storage_move_offer_action">Taşı ve devam et</string>
     <string name="storage_move_offer_cost">Bunun üzerindeki kısım kredinizden ödenir: ayda yaklaşık %1$s.</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">Bu cihazın %1$s tarihinden beri depoladıkları da burada kalır. İki depolama alanı birleştirilmez. Bu cihazın hangisini kullanacağını siz seçersiniz.</string>
     <string name="take_back_title">Eski cihaza dön</string>
     <string name="take_back_unchecked">Bunun çevrimiçi olarak denetlenmesi gerekir. İnternete bağlanın, sonra tekrar deneyin.</string>
-    <string name="take_back_wrong_pass">Bu, eski cihazın parolası değil.</string>
     <string name="takeout_about">Dosyalarınızı, depolarınızı, e-postalarınızı, oturumlarınızı ve programlarınızı sıradan programlarla açılan dosyalara kopyalar. Burada hiçbir şey değişmez veya silinmez.</string>
     <string name="takeout_before_delete">Önce her şeyi dışarı kopyala</string>
     <string name="takeout_before_delete_personal">Kişisel ağınız varsa önce ona geçin ve her şeyi orada dışarı kopyalayın: burada yapılan kopyada ondan hiçbir şey olmaz.</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">Kişisel ağ yükseltildiğinde kullanılmayan Pro günleri alacak olarak hesaba geçirilir.</string>
     <string name="team_create_features">Kişi ve cihaz ekleyin, her role kendi adres aralığını verin, kendi oturum açma sisteminizi ve alan adınızı kullanın. Her koltuk takımın sınırlarını yaklaşık bir Pro planının sağladığı kadar artırır.</string>
     <string name="team_create_seats">Google Play aboneliği üç koltuk içerir. Ek koltuklar ur.io üzerinden satılır.</string>
-    <string name="team_create_storage">Community planında her cihaz, Team’in barındırılan depolamasına taşınması tamamlanana kadar kendi depolamasını kullanır.</string>
     <string name="team_custom_domain">Özel alan adı</string>
     <string name="team_delete_action">Ekibi sil</string>
     <string name="team_delete_effect">%1$s silindiğinde verileri kaldırılır ve tüm üyelerin erişimi sona erer. Herkes kendi hesabını korur.</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">İlkedeki gruplar ve etiketler</string>
     <string name="team_roles_range">Adres aralığı</string>
     <string name="team_roles_range_none">Ayarlanmadı</string>
-    <string name="team_roles_rules">Roller ve erişim kuralları</string>
     <string name="team_roles_search">Rol, grup ve etiket ara</string>
     <string name="team_roles_upgrade">Ekibin ilkesinde uygulamanın bu sürümünün okuyamadığı kurallar var. Uygulamayı güncelleyin.</string>
     <string name="team_rule_added">Eklendi</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">Yeni cihaz kişisel projeleri okuyabilmeden önce herkes onu kendi cihazlarından birinde onaylar.</string>
     <string name="team_wait_empty">Bu oturum için doğrulanmış bir cihaz katılma isteği bulunamadı.</string>
     <string name="team_wait_gone">Bu cihaz artık beklemiyor.</string>
-    <string name="team_wait_leave">Bir cihazı henüz reddedemezsiniz. Bunu tanımıyorsanız olduğu gibi bırakın. Biri onaylayana kadar erişemez.</string>
     <string name="team_wait_matches">Aynı. Onayla</string>
     <string name="team_wait_no_match">Aynı değil</string>
     <string name="team_wait_no_match_warning">Onaylamayın. Başka biri girmeye çalışıyor olabilir.</string>

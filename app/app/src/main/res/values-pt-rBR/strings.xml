@@ -111,12 +111,7 @@
     <string name="agent_access_cant">Para você, a sessão não pode executar comandos de shell, abrir páginas da web, ler e-mails ou calendários, usar outras sessões nem alterar o que outras pessoas da equipe podem ler. %1$s lê a resposta primeiro e decide se você a recebe.</string>
     <string name="agent_access_cant_yours">Para essa pessoa, a sessão não pode executar comandos de shell, abrir páginas da web, ler seu e-mail ou calendário, usar suas outras sessões nem alterar o que outras pessoas da equipe podem ler. Ela pode ler e alterar os arquivos com que trabalha, inclusive os que você ou suas sessões executarem depois. Você lê a resposta primeiro e decide se essa pessoa a recebe.</string>
     <string name="agent_access_copy_asked">As tarefas deles são feitas pelo harness do URnetwork, em uma cópia da sua sessão em %1$s. Sua sessão e seus arquivos ficam como estão.</string>
-    <string name="agent_access_copy_files">Arquivos copiados: %1$d</string>
-    <string name="agent_access_copy_folder">Os arquivos que o git acompanha em %1$s também são copiados.</string>
-    <string name="agent_access_copy_left_out">Arquivos deixados de fora por causa do tamanho, da quantidade ou de um segredo neles: %1$d</string>
-    <string name="agent_access_copy_no_folder">Nenhum arquivo é copiado: este dispositivo não conhece nenhuma pasta da sessão.</string>
     <string name="agent_access_copy_theirs">O que você pede é feito pelo harness do URnetwork, em uma cópia desta sessão. Ele não sabe o que %1$s fez em %2$s depois que a cópia foi feita.</string>
-    <string name="agent_access_copy_yours">O que os colegas pedem é feito pelo harness do URnetwork, em uma cópia criada quando você mostra esta sessão: a conversa até esse momento, que ele pode citar em uma resposta. Ele não usa %1$s, e sua sessão e seus arquivos ficam como estão.</string>
     <string name="agent_access_empty">Ninguém compartilha uma sessão ainda</string>
     <string name="agent_access_empty_line">Para compartilhar uma das suas, abra-a e ative “Mostrar esta sessão à equipe”.</string>
     <string name="agent_access_end_done">%1$s não pode mais usar esta sessão</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">Usar recomendação</string>
     <string name="bot_thr_refused">Não foi possível fazer isto. Leia de novo.</string>
     <string name="bot_thr_reply">Responder</string>
-    <string name="bot_thr_reports">Execuções que informaram o problema · %1$d</string>
     <string name="bot_thr_restore">Restaurar</string>
     <string name="bot_thr_review">Revisar</string>
     <string name="bot_thr_review_search">Buscar nesta revisão</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">As configurações e os arquivos desta rede estão nos seus próprios dispositivos. Por isso, você não pode alugar um enclave aqui.</string>
     <string name="compute_launch_no_sellers">Nenhum vendedor oferece esta máquina no momento.</string>
     <string name="compute_launch_price">Preço</string>
-    <string name="compute_launch_read_first">Leia primeiro o texto acima.</string>
     <string name="compute_launch_reserve">Reservar este mês</string>
     <string name="compute_launch_seller">Escolha primeiro um vendedor.</string>
     <string name="compute_launch_sellers">Vendedor</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">Nada foi gasto ainda.</string>
     <string name="compute_other_off">%1$s não será renovado. Seus dias pagos são adicionados ao %2$s.</string>
     <string name="compute_other_renews">%1$s ainda será renovado em %2$s</string>
-    <string name="compute_pay_added">Pago. %1$s de crédito foram adicionados.</string>
     <string name="compute_pay_adding">Pago. Pode levar alguns minutos para ser adicionado.</string>
     <string name="compute_pay_again">Pagar de novo</string>
     <string name="compute_pay_again_from">Você pode pagar de novo a partir de %1$s.</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">A computação está suspensa: os modelos remotos são recusados e os enclaves ficam parados até que seja adicionado crédito.</string>
     <string name="compute_storage_first">Isto é usado primeiro. Seu saldo paga só o que estiver armazenado acima disso.</string>
     <string name="compute_storage_included">Armazenamento incluído</string>
-    <string name="compute_storage_move_files">Esses arquivos são somente leitura. Para movê-los para ilhas de armazenamento locais, execute %1$s no computador.</string>
     <string name="compute_storage_reserve">Reservado para retenção do armazenamento</string>
     <string name="compute_storage_used_of">%1$s de %2$s</string>
     <string name="compute_takes_over_app_store">Os dias de %1$s até %2$s são adicionados a este plano. Depois de comprar, encerre a renovação na App Store.</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Você perderá o acesso à conta, a participação em todas as equipes e sua rede pessoal, se houver. As equipes permanecerão.</string>
     <string name="delete_account_last_owner">Abra %1$s (%2$s) e torne outro membro proprietário antes de excluir sua conta.</string>
-    <string name="delete_account_save_first">Salve primeiro o que você quer manter. Uma cópia exportada continua criptografada, e nada pode abri-la depois que a conta for excluída.</string>
     <string name="delete_account_storage_either">Se a sua rede pessoal tiver e-mails, logins salvos, sessões de bot ou arquivos, você os perde para sempre: o que a URnetwork armazena e o que está neste dispositivo é excluído, e o aplicativo não poderá mais abrir o que está nos seus outros dispositivos.</string>
     <string name="delete_account_storage_hosted">Seus e-mails, logins salvos, sessões de bot e arquivos na URnetwork são excluídos para sempre. Ninguém pode recuperá-los.</string>
     <string name="delete_account_storage_own_devices">Seus e-mails, logins salvos, sessões de bot e arquivos estão nos seus próprios dispositivos, e a URnetwork não tem nenhuma cópia. Excluir a conta os apaga deste dispositivo para sempre. Nos seus outros dispositivos eles ficam até você apagá-los lá, mas o aplicativo não poderá mais abri-los.</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">Não funcionou. Tente novamente.</string>
     <string name="lost_keys_start">Começar do zero</string>
     <string name="lost_keys_start_back">Você pode voltar ao dispositivo antigo com seu código de recuperação até que outro dispositivo aprove este. Depois disso, o que ele guardava aqui se perde. O dispositivo antigo fica na sua lista até você revogá-lo.</string>
-    <string name="lost_keys_start_back_pass">Você pode voltar ao dispositivo antigo com sua frase secreta antiga até que outro dispositivo aprove este. Depois disso, o que ele guardava aqui se perde. O dispositivo antigo fica na sua lista até você revogá-lo.</string>
     <string name="lost_keys_start_body">O que ele guardava para esta rede se perde. Se este é seu único dispositivo, também se perde tudo o que só ele podia abrir. O dispositivo antigo fica na sua lista até você revogá-lo.</string>
     <string name="lost_keys_start_changed">Mudou quem pode aprovar este dispositivo. Confira acima e tente novamente.</string>
     <string name="lost_keys_start_failed">Nada foi alterado. Tente novamente.</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">Sua equipe permite modelos em um TEE ou no seu dispositivo</string>
     <string name="models_team_unsupported_harness">Sua equipe não permite %1$s</string>
     <string name="models_tee_only">Somente TEE</string>
-    <string name="models_tee_only_active">O modo Somente TEE está ativado</string>
-    <string name="models_tee_only_scope">Só os modelos nos seus dispositivos e em hardware verificado leem seu trabalho pela URnetwork. Suas assinaturas não são usadas. Suas ferramentas de programação não recebem tarefas e só recebem arquivos e e-mails pelo ur se chamarem os modelos pelo ur. Seus agentes pedem permissão antes de escrever ao suporte.</string>
     <string name="models_title">Modelos</string>
     <string name="models_unread">Não foi possível ler os modelos.</string>
     <string name="models_unreadable">Não foi possível ler estas configurações, então nenhum modelo é permitido.</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">Lembrete antes da cobrança</string>
     <string name="offer_timeline_today">Hoje</string>
     <string name="offer_timeline_trial_starts">Começa o teste grátis</string>
-    <string name="old_passphrase">Frase secreta antiga</string>
     <string name="old_versions_check_dates">De %1$s a %2$s</string>
     <string name="old_versions_check_title">Excluir versões antigas de</string>
     <string name="old_versions_checking">Verificando o que isto exclui. Nada foi excluído ainda.</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">Abre o ur.io no seu navegador.</string>
     <string name="or">ou</string>
     <string name="other_device_admin_approval">Outro administrador precisa aprovar. Até lá, o dispositivo ficaria em pausa e não receberia novos dados.</string>
-    <string name="other_device_compromise">Alguém pode ter usado o dispositivo</string>
     <string name="other_device_compromise_effect">O que ele fez desde a última vez que você o teve não conta mais.</string>
     <string name="other_device_confirm">Revogar o acesso de %1$s?</string>
     <string name="other_device_confirm_body">Isso não pode ser desfeito. Para usar o dispositivo novamente, será preciso adicioná-lo de novo.</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">Quando foi a última vez que você esteve com este dispositivo?</string>
     <string name="other_device_live">Ativo</string>
     <string name="other_device_lose">Pode ser perdido com este dispositivo</string>
-    <string name="other_device_lost">Perdi o dispositivo</string>
     <string name="other_device_lost_effect">O dispositivo não receberá novos dados nem poderá agir em seu nome. Os dados já baixados serão mantidos.</string>
     <string name="other_device_moving">Seu armazenamento ainda está sendo movido de %1$s. O que ainda não chegou só existe lá, por isso o dispositivo não pode ser removido agora.</string>
     <string name="other_device_no_key_here">É preciso verificar sua presença, e este dispositivo não tem uma chave para isso. Use outro.</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">Continuar aguardando</string>
     <string name="storage_move_no_room">Não há espaço suficiente no destino</string>
     <string name="storage_move_none">Nada para mover</string>
-    <string name="storage_move_not_on_phone">Este celular ainda não consegue mover o armazenamento dele. Ele fica neste celular.</string>
     <string name="storage_move_now">Movendo %1$s</string>
     <string name="storage_move_offer_action">Mover e continuar</string>
     <string name="storage_move_offer_cost">O que passar disso é pago com seu crédito: cerca de %1$s por mês.</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">O que este dispositivo armazenou desde %1$s também fica aqui. Os dois armazenamentos não são reunidos. Você escolhe qual este dispositivo usa.</string>
     <string name="take_back_title">Voltar ao dispositivo antigo</string>
     <string name="take_back_unchecked">Isso precisa ser verificado on-line. Conecte-se e tente novamente.</string>
-    <string name="take_back_wrong_pass">Essa não é a frase secreta que o dispositivo antigo tinha.</string>
     <string name="takeout_about">Copia seus arquivos, repositórios, e-mails, sessões e programas para arquivos que abrem com programas comuns. Nada aqui é alterado nem excluído.</string>
     <string name="takeout_before_delete">Primeiro, levar tudo</string>
     <string name="takeout_before_delete_personal">Se você tem uma rede pessoal, mude primeiro para ela e leve tudo de lá: uma cópia feita aqui não tem nada dela.</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">Os dias não utilizados do Pro viram crédito quando uma rede pessoal muda de plano.</string>
     <string name="team_create_features">Adicione pessoas e dispositivos, atribua a cada função uma faixa de endereços e use seu próprio login e domínio. Cada vaga aumenta os limites da equipe em cerca do equivalente a um plano Pro.</string>
     <string name="team_create_seats">A assinatura do Google Play inclui três vagas. Vagas adicionais são vendidas em ur.io.</string>
-    <string name="team_create_storage">No plano Community, cada dispositivo continua usando seu próprio armazenamento até concluir a migração para o armazenamento hospedado do Team.</string>
     <string name="team_custom_domain">Domínio personalizado</string>
     <string name="team_delete_action">Excluir equipe</string>
     <string name="team_delete_effect">Excluir %1$s remove seus dados e encerra o acesso de todos os membros. Cada um conserva a própria conta.</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">Grupos e etiquetas na política</string>
     <string name="team_roles_range">Intervalo de endereços</string>
     <string name="team_roles_range_none">Não configurado</string>
-    <string name="team_roles_rules">Funções e regras de acesso</string>
     <string name="team_roles_search">Buscar funções, grupos e etiquetas</string>
     <string name="team_roles_upgrade">A política da equipe tem regras que esta versão do aplicativo não consegue ler. Atualize o aplicativo.</string>
     <string name="team_rule_added">Adicionada</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">Cada pessoa confirma o novo dispositivo em um dos seus antes que ele possa ler os projetos pessoais.</string>
     <string name="team_wait_empty">Nenhum pedido de admissão de dispositivo foi verificado para este login.</string>
     <string name="team_wait_gone">Este dispositivo não está mais aguardando.</string>
-    <string name="team_wait_leave">Ainda não é possível recusar um dispositivo. Se você não conhece este, deixe-o aqui. Ele não tem acesso até alguém aprovar.</string>
     <string name="team_wait_matches">É igual. Aprovar</string>
     <string name="team_wait_no_match">Não é igual</string>
     <string name="team_wait_no_match_warning">Não aprove. Pode ser outra pessoa tentando entrar.</string>

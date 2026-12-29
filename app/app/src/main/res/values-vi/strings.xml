@@ -111,12 +111,7 @@
     <string name="agent_access_cant">Khi làm việc cho bạn, phiên không thể chạy lệnh shell, mở trang web, đọc thư hay lịch, dùng các phiên khác hoặc thay đổi những gì người khác trong nhóm có thể đọc. %1$s đọc câu trả lời trước và quyết định bạn có nhận được hay không.</string>
     <string name="agent_access_cant_yours">Khi làm việc cho người này, phiên không thể chạy lệnh shell, mở trang web, đọc thư hay lịch của bạn, dùng các phiên khác của bạn hoặc thay đổi những gì người khác trong nhóm có thể đọc. Phiên có thể đọc và thay đổi các tệp mà nó làm việc cùng, kể cả những tệp mà bạn hoặc các phiên của bạn chạy sau này. Bạn đọc câu trả lời trước và quyết định người này có nhận được hay không.</string>
     <string name="agent_access_copy_asked">Harness của URnetwork thực hiện tác vụ của họ, trên một bản sao phiên của bạn trong %1$s. Phiên và tệp của bạn vẫn giữ nguyên.</string>
-    <string name="agent_access_copy_files">Tệp đã sao chép: %1$d</string>
-    <string name="agent_access_copy_folder">Các tệp mà git theo dõi trong %1$s cũng được sao chép.</string>
-    <string name="agent_access_copy_left_out">Tệp bị bỏ qua do kích thước, số lượng hoặc chứa thông tin bí mật: %1$d</string>
-    <string name="agent_access_copy_no_folder">Không có tệp nào được sao chép: thiết bị này không biết thư mục nào của phiên.</string>
     <string name="agent_access_copy_theirs">Harness của URnetwork thực hiện điều bạn yêu cầu, trên một bản sao của phiên này. Nó không biết %1$s đã làm gì trong %2$s sau khi tạo bản sao.</string>
-    <string name="agent_access_copy_yours">Harness của URnetwork thực hiện điều đồng đội yêu cầu, trên một bản sao được tạo khi bạn cho xem phiên này: cuộc trò chuyện tính đến lúc đó, mà nó có thể trích dẫn trong câu trả lời. Nó không dùng %1$s, còn phiên và tệp của bạn vẫn giữ nguyên.</string>
     <string name="agent_access_empty">Chưa ai chia sẻ phiên nào</string>
     <string name="agent_access_empty_line">Để chia sẻ một phiên của bạn, hãy mở phiên đó và bật “Hiển thị phiên này cho nhóm”.</string>
     <string name="agent_access_end_done">%1$s không thể dùng phiên này nữa</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">Dùng đề xuất</string>
     <string name="bot_thr_refused">Không thực hiện được. Hãy đọc lại.</string>
     <string name="bot_thr_reply">Trả lời</string>
-    <string name="bot_thr_reports">Lượt chạy báo lỗi này · %1$d</string>
     <string name="bot_thr_restore">Khôi phục</string>
     <string name="bot_thr_review">Xem lại</string>
     <string name="bot_thr_review_search">Tìm trong bản xem trước này</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">Cài đặt và tệp của mạng này nằm trên thiết bị của chính bạn. Vì vậy bạn không thể thuê vùng bảo mật ở đây.</string>
     <string name="compute_launch_no_sellers">Hiện không có người bán nào cung cấp máy này.</string>
     <string name="compute_launch_price">Giá</string>
-    <string name="compute_launch_read_first">Hãy đọc nội dung ở trên trước.</string>
     <string name="compute_launch_reserve">Dành trước tháng này</string>
     <string name="compute_launch_seller">Hãy chọn người bán trước.</string>
     <string name="compute_launch_sellers">Người bán</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">Chưa chi tiêu gì.</string>
     <string name="compute_other_off">%1$s sẽ không gia hạn. Số ngày đã trả tiền được cộng vào %2$s.</string>
     <string name="compute_other_renews">%1$s vẫn gia hạn vào %2$s</string>
-    <string name="compute_pay_added">Đã thanh toán. Đã nạp %1$s tín dụng.</string>
     <string name="compute_pay_adding">Đã thanh toán. Có thể mất vài phút để cộng vào.</string>
     <string name="compute_pay_again">Thanh toán lại</string>
     <string name="compute_pay_again_from">Bạn có thể thanh toán lại từ %1$s.</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">Điện toán đang bị tạm ngưng: các mô hình từ xa bị từ chối và vùng bảo mật bị dừng cho đến khi nạp thêm tín dụng.</string>
     <string name="compute_storage_first">Phần này được dùng trước. Số dư của bạn chỉ trả cho phần lưu trữ vượt quá mức này.</string>
     <string name="compute_storage_included">Dung lượng lưu trữ đi kèm</string>
-    <string name="compute_storage_move_files">Các tệp này ở chế độ chỉ đọc. Để chuyển chúng sang vùng lưu trữ cục bộ, hãy chạy lệnh %1$s trên máy tính.</string>
     <string name="compute_storage_reserve">Dành trước cho việc lưu giữ dữ liệu</string>
     <string name="compute_storage_used_of">%1$s trên %2$s</string>
     <string name="compute_takes_over_app_store">Số ngày của %1$s đến %2$s được cộng vào gói này. Sau khi mua, hãy dừng gia hạn gói đó trong App Store.</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Bạn sẽ mất quyền đăng nhập, tư cách thành viên trong mọi nhóm và mạng cá nhân nếu có. Các nhóm vẫn tồn tại.</string>
     <string name="delete_account_last_owner">Mở %1$s (%2$s) và chỉ định thành viên khác làm chủ sở hữu trước khi xóa tài khoản.</string>
-    <string name="delete_account_save_first">Hãy lưu trước những gì bạn muốn giữ. Bản sao đã xuất vẫn được mã hóa, và không gì mở được nó sau khi tài khoản bị xóa.</string>
     <string name="delete_account_storage_either">Nếu mạng cá nhân của bạn có thư, thông tin đăng nhập đã lưu, phiên bot hoặc tệp, bạn sẽ mất vĩnh viễn: những gì URnetwork lưu trữ và những gì trên thiết bị này bị xóa, và ứng dụng không mở được những gì trên các thiết bị khác của bạn nữa.</string>
     <string name="delete_account_storage_hosted">Thư, thông tin đăng nhập đã lưu, phiên bot và tệp của bạn trên URnetwork sẽ bị xóa vĩnh viễn. Không ai có thể khôi phục.</string>
     <string name="delete_account_storage_own_devices">Thư, thông tin đăng nhập đã lưu, phiên bot và tệp của bạn nằm trên thiết bị của chính bạn, và URnetwork không có bản sao. Xóa tài khoản sẽ xóa vĩnh viễn chúng khỏi thiết bị này. Trên các thiết bị khác của bạn, chúng vẫn còn cho đến khi bạn xóa ở đó, nhưng ứng dụng sẽ không mở được chúng nữa.</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">Không thành công. Hãy thử lại.</string>
     <string name="lost_keys_start">Bắt đầu lại từ đầu</string>
     <string name="lost_keys_start_back">Bạn có thể quay lại thiết bị cũ bằng mã khôi phục cho đến khi một thiết bị khác phê duyệt thiết bị này. Sau đó, những gì thiết bị đã lưu ở đây sẽ mất. Thiết bị cũ vẫn nằm trong danh sách của bạn cho đến khi bạn thu hồi.</string>
-    <string name="lost_keys_start_back_pass">Bạn có thể quay lại thiết bị cũ bằng cụm mật khẩu cũ cho đến khi một thiết bị khác phê duyệt thiết bị này. Sau đó, những gì thiết bị đã lưu ở đây sẽ mất. Thiết bị cũ vẫn nằm trong danh sách của bạn cho đến khi bạn thu hồi.</string>
     <string name="lost_keys_start_body">Những gì thiết bị đã lưu cho mạng này sẽ mất. Nếu đây là thiết bị duy nhất của bạn, mọi thứ chỉ thiết bị này mở được cũng sẽ mất. Thiết bị cũ vẫn nằm trong danh sách của bạn cho đến khi bạn thu hồi.</string>
     <string name="lost_keys_start_changed">Người có thể phê duyệt thiết bị này đã thay đổi. Hãy xem ở trên rồi thử lại.</string>
     <string name="lost_keys_start_failed">Không có gì thay đổi. Hãy thử lại.</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">Nhóm của bạn cho phép các mô hình trong TEE hoặc trên thiết bị của bạn</string>
     <string name="models_team_unsupported_harness">Nhóm của bạn không cho phép dùng %1$s</string>
     <string name="models_tee_only">Chỉ TEE</string>
-    <string name="models_tee_only_active">Chế độ Chỉ TEE đang bật</string>
-    <string name="models_tee_only_scope">Chỉ các mô hình trên thiết bị của bạn và trong phần cứng đã xác minh mới đọc công việc qua URnetwork. Hệ thống không dùng các gói đăng ký của bạn hay gửi tác vụ cho công cụ lập trình của bạn. Các công cụ này chỉ nhận tệp và thư qua ur khi gọi mô hình qua ur. Các tác nhân sẽ xin phép trước khi viết cho bộ phận hỗ trợ.</string>
     <string name="models_title">Mô hình</string>
     <string name="models_unread">Không đọc được các mô hình.</string>
     <string name="models_unreadable">Không đọc được các cài đặt này nên không mô hình nào được phép.</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">Nhắc trước khi tính phí</string>
     <string name="offer_timeline_today">Hôm nay</string>
     <string name="offer_timeline_trial_starts">Bắt đầu dùng thử miễn phí</string>
-    <string name="old_passphrase">Cụm mật khẩu cũ</string>
     <string name="old_versions_check_dates">Từ %1$s đến %2$s</string>
     <string name="old_versions_check_title">Xóa phiên bản cũ của</string>
     <string name="old_versions_checking">Đang kiểm tra việc này sẽ xóa những gì. Chưa có gì bị xóa.</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">Mở ur.io trong trình duyệt của bạn.</string>
     <string name="or">hoặc</string>
     <string name="other_device_admin_approval">Cần một quản trị viên khác phê duyệt. Cho đến lúc đó, thiết bị sẽ bị tạm dừng và không nhận dữ liệu mới.</string>
-    <string name="other_device_compromise">Có thể ai đó đã dùng thiết bị</string>
     <string name="other_device_compromise_effect">Những gì thiết bị đã làm kể từ lần cuối bạn giữ nó không còn được tính.</string>
     <string name="other_device_confirm">Thu hồi quyền truy cập của %1$s?</string>
     <string name="other_device_confirm_body">Không thể hoàn tác. Để dùng lại thiết bị, bạn phải thêm lại từ đầu.</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">Lần cuối bạn giữ thiết bị này là khi nào?</string>
     <string name="other_device_live">Đang hoạt động</string>
     <string name="other_device_lose">Có thể bị mất cùng thiết bị này</string>
-    <string name="other_device_lost">Tôi đã làm mất thiết bị</string>
     <string name="other_device_lost_effect">Thiết bị sẽ không nhận dữ liệu mới và không thể hành động thay bạn. Dữ liệu đã tải xuống vẫn còn trên thiết bị.</string>
     <string name="other_device_moving">Bộ nhớ lưu trữ của bạn vẫn đang được chuyển từ %1$s. Những gì chưa đến nơi chỉ có ở đó, nên hiện không thể gỡ thiết bị này.</string>
     <string name="other_device_no_key_here">Cần xác minh sự hiện diện, nhưng thiết bị này không có khóa cho việc đó. Hãy dùng thiết bị khác.</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">Tiếp tục chờ</string>
     <string name="storage_move_no_room">Nơi đến không đủ chỗ</string>
     <string name="storage_move_none">Không có gì để chuyển</string>
-    <string name="storage_move_not_on_phone">Điện thoại này chưa thể chuyển bộ nhớ của nó. Bộ nhớ vẫn ở trên điện thoại này.</string>
     <string name="storage_move_now">Đang chuyển %1$s</string>
     <string name="storage_move_offer_action">Chuyển và tiếp tục</string>
     <string name="storage_move_offer_cost">Phần vượt quá được trả bằng tín dụng của bạn: khoảng %1$s mỗi tháng.</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">Những gì thiết bị này đã lưu từ %1$s cũng vẫn ở đây. Hai bộ nhớ không được gộp lại. Bạn chọn bộ nhớ mà thiết bị này dùng.</string>
     <string name="take_back_title">Quay lại thiết bị cũ</string>
     <string name="take_back_unchecked">Việc này phải được kiểm tra trực tuyến. Hãy kết nối mạng rồi thử lại.</string>
-    <string name="take_back_wrong_pass">Đó không phải là cụm mật khẩu của thiết bị cũ.</string>
     <string name="takeout_about">Sao chép tệp, kho, thư, phiên và chương trình của bạn thành các tệp mở được bằng chương trình thông thường. Không có gì ở đây bị thay đổi hoặc xóa.</string>
     <string name="takeout_before_delete">Sao chép mọi thứ ra ngoài trước</string>
     <string name="takeout_before_delete_personal">Nếu bạn có mạng cá nhân, hãy chuyển sang mạng đó trước và sao chép mọi thứ ra ngoài ở đó: bản sao tạo ở đây không có gì từ mạng đó.</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">Khi nâng cấp mạng cá nhân, những ngày Pro chưa dùng sẽ được tính thành tín dụng.</string>
     <string name="team_create_features">Thêm người và thiết bị, đặt dải địa chỉ riêng cho từng vai trò và dùng hệ thống đăng nhập cùng tên miền của bạn. Mỗi chỗ tăng hạn mức của nhóm thêm khoảng một gói Pro.</string>
     <string name="team_create_seats">Gói đăng ký qua Google Play bao gồm ba chỗ. Có thể mua thêm chỗ trên ur.io.</string>
-    <string name="team_create_storage">Với gói Community, mỗi thiết bị vẫn dùng bộ nhớ riêng cho đến khi chuyển xong sang bộ lưu trữ được lưu trữ trên máy chủ của Team.</string>
     <string name="team_custom_domain">Tên miền tùy chỉnh</string>
     <string name="team_delete_action">Xóa nhóm</string>
     <string name="team_delete_effect">Xóa %1$s sẽ xóa dữ liệu nhóm và chấm dứt quyền truy cập của mọi thành viên. Mỗi người vẫn giữ tài khoản riêng.</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">Nhóm người dùng và thẻ trong chính sách</string>
     <string name="team_roles_range">Dải địa chỉ</string>
     <string name="team_roles_range_none">Chưa thiết lập</string>
-    <string name="team_roles_rules">Vai trò và quy tắc truy cập</string>
     <string name="team_roles_search">Tìm vai trò, nhóm người dùng và thẻ</string>
     <string name="team_roles_upgrade">Chính sách của nhóm có quy tắc mà phiên bản ứng dụng này không đọc được. Hãy cập nhật ứng dụng.</string>
     <string name="team_rule_added">Đã thêm</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">Mỗi người xác nhận thiết bị mới trên một thiết bị của mình trước khi nó đọc được dự án cá nhân.</string>
     <string name="team_wait_empty">Không có yêu cầu tiếp nhận thiết bị nào được xác minh cho phiên đăng nhập này.</string>
     <string name="team_wait_gone">Thiết bị này không còn chờ nữa.</string>
-    <string name="team_wait_leave">Chưa thể từ chối thiết bị. Nếu bạn không nhận ra thiết bị này, cứ để đó. Thiết bị không có quyền truy cập cho đến khi có người phê duyệt.</string>
     <string name="team_wait_matches">Khớp. Phê duyệt</string>
     <string name="team_wait_no_match">Không khớp</string>
     <string name="team_wait_no_match_warning">Đừng phê duyệt. Có thể người khác đang cố vào.</string>

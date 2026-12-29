@@ -111,12 +111,7 @@
     <string name="agent_access_cant">لا يمكنها من أجلك تشغيل أوامر shell، أو فتح صفحات الويب، أو قراءة البريد أو التقويمات، أو استخدام جلسات أخرى، أو تغيير ما يمكن للآخرين في الفريق قراءته. يقرأ %1$s إجابتها أولًا ويقرر ما إذا كانت ستصل إليك.</string>
     <string name="agent_access_cant_yours">لا يمكنها من أجل هذا الشخص تشغيل أوامر shell، أو فتح صفحات الويب، أو قراءة بريدك أو تقويمك، أو استخدام جلساتك الأخرى، أو تغيير ما يمكن للآخرين في الفريق قراءته. يمكنها قراءة الملفات التي تعمل عليها وتغييرها، ومنها ملفات تشغّلها أنت أو جلساتك لاحقًا. تقرأ إجابتها أولًا وتقرر ما إذا كانت ستصل إليه.</string>
     <string name="agent_access_copy_asked">تعمل على مهامهم أداة التشغيل الخاصة بـ URnetwork، على نسخة من جلستك في %1$s. تبقى جلستك وملفاتك كما هي.</string>
-    <string name="agent_access_copy_files">الملفات المنسوخة: %1$d</string>
-    <string name="agent_access_copy_folder">تُنسخ أيضًا الملفات التي يتتبعها git في %1$s.</string>
-    <string name="agent_access_copy_left_out">الملفات المستبعدة بسبب حجمها أو عددها أو سر بداخلها: %1$d</string>
-    <string name="agent_access_copy_no_folder">لا تُنسخ أي ملفات: لا يعرف هذا الجهاز أي مجلد للجلسة.</string>
     <string name="agent_access_copy_theirs">تعمل على ما تطلبه أداة التشغيل الخاصة بـ URnetwork، على نسخة من هذه الجلسة. وهي لا تعرف ما فعله %1$s في %2$s بعد إنشاء النسخة.</string>
-    <string name="agent_access_copy_yours">تعمل على ما يطلبه زملاؤك أداة التشغيل الخاصة بـ URnetwork، على نسخة تُنشأ عندما تعرض هذه الجلسة: المحادثة حتى تلك اللحظة، ويمكنها الاقتباس منها في إجابة. وهي لا تستخدم %1$s، وتبقى جلستك وملفاتك كما هي.</string>
     <string name="agent_access_empty">لا أحد يشارك جلسة بعد</string>
     <string name="agent_access_empty_line">لمشاركة إحدى جلساتك، افتحها وشغّل «إظهار هذه الجلسة للفريق».</string>
     <string name="agent_access_end_done">لم يعد بإمكان %1$s استخدام هذه الجلسة</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">استخدام التوصية</string>
     <string name="bot_thr_refused">تعذّر تنفيذ ذلك. اقرأه مرة أخرى.</string>
     <string name="bot_thr_reply">رد</string>
-    <string name="bot_thr_reports">عمليات التشغيل التي أبلغت عن هذه المشكلة: %1$d</string>
     <string name="bot_thr_restore">استعادة</string>
     <string name="bot_thr_review">مراجعة</string>
     <string name="bot_thr_review_search">ابحث في هذه المراجعة</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">إعدادات هذه الشبكة وملفاتها موجودة على أجهزتك أنت. لذلك لا يمكنك استئجار بيئة معزولة هنا.</string>
     <string name="compute_launch_no_sellers">لا يوجد بائع يعرض هذا الجهاز الآن.</string>
     <string name="compute_launch_price">السعر</string>
-    <string name="compute_launch_read_first">اقرأ النص أعلاه أولًا.</string>
     <string name="compute_launch_reserve">حجز هذا الشهر</string>
     <string name="compute_launch_seller">اختر بائعًا أولًا.</string>
     <string name="compute_launch_sellers">البائع</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">لم يُنفق شيء بعد.</string>
     <string name="compute_other_off">لن يتجدد %1$s. تُضاف أيامه المدفوعة إلى %2$s.</string>
     <string name="compute_other_renews">لا يزال %1$s يتجدد في %2$s</string>
-    <string name="compute_pay_added">تم الدفع. أُضيف رصيد بقيمة %1$s.</string>
     <string name="compute_pay_adding">تم الدفع. قد تستغرق الإضافة بضع دقائق.</string>
     <string name="compute_pay_again">ادفع مرة أخرى</string>
     <string name="compute_pay_again_from">يمكنك الدفع مرة أخرى بدءًا من %1$s.</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">الحوسبة معلّقة: تُرفض النماذج البعيدة وتتوقف البيئات المعزولة حتى يُضاف رصيد.</string>
     <string name="compute_storage_first">يُستخدم هذا أولًا. لا يدفع رصيدك إلا مقابل ما يُخزَّن فوقه.</string>
     <string name="compute_storage_included">التخزين المضمّن</string>
-    <string name="compute_storage_move_files">هذه الملفات للقراءة فقط. لنقلها إلى مساحات تخزين محلية معزولة، شغّل %1$s على جهاز الكمبيوتر.</string>
     <string name="compute_storage_reserve">محجوز للاحتفاظ بالملفات المخزّنة</string>
     <string name="compute_storage_used_of">%1$s من %2$s</string>
     <string name="compute_takes_over_app_store">تُضاف أيام %1$s حتى %2$s إلى هذه الخطة. بعد الشراء، أوقف تجديده في App Store.</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">ستفقد تسجيل الدخول وعضويتك في كل الفرق وشبكتك الشخصية إن وجدت. ستبقى الفرق.</string>
     <string name="delete_account_last_owner">افتح %1$s (%2$s) وعيّن عضوًا آخر مالكًا قبل حذف حسابك.</string>
-    <string name="delete_account_save_first">احفظ أولًا ما تريد الاحتفاظ به. تبقى النسخة المُصدَّرة مشفّرة، ولا يمكن لأي شيء فتحها بعد حذف الحساب.</string>
     <string name="delete_account_storage_either">إذا كان في شبكتك الشخصية بريد أو بيانات تسجيل دخول محفوظة أو جلسات بوت أو ملفات، فستفقدها نهائيًا: يُحذف ما تخزّنه URnetwork وما هو على هذا الجهاز، ولن يستطيع التطبيق فتح ما هو على أجهزتك الأخرى.</string>
     <string name="delete_account_storage_hosted">يُحذف بريدك وبيانات تسجيل دخولك المحفوظة وجلسات البوت وملفاتك على URnetwork نهائيًا. ولا يمكن لأحد استعادتها.</string>
     <string name="delete_account_storage_own_devices">بريدك وبيانات تسجيل دخولك المحفوظة وجلسات البوت وملفاتك موجودة على أجهزتك أنت، ولا توجد نسخة منها لدى URnetwork. حذف الحساب يمحوها من هذا الجهاز نهائيًا. وتبقى على أجهزتك الأخرى حتى تمحوها هناك، لكن التطبيق لن يستطيع فتحها بعد ذلك.</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">لم ينجح ذلك. حاول مرة أخرى.</string>
     <string name="lost_keys_start">البدء من جديد</string>
     <string name="lost_keys_start_back">يمكنك العودة إلى الجهاز القديم برمز الاسترداد إلى أن يوافق جهاز آخر على هذا الجهاز. وبعد ذلك يُفقد ما احتفظ به هنا. ويبقى الجهاز القديم في قائمتك إلى أن تلغي إذنه.</string>
-    <string name="lost_keys_start_back_pass">يمكنك العودة إلى الجهاز القديم بعبارة المرور القديمة إلى أن يوافق جهاز آخر على هذا الجهاز. وبعد ذلك يُفقد ما احتفظ به هنا. ويبقى الجهاز القديم في قائمتك إلى أن تلغي إذنه.</string>
     <string name="lost_keys_start_body">سيُفقد ما احتفظ به لهذه الشبكة. وإذا كان هذا جهازك الوحيد، فسيُفقد أيضًا كل ما لا يفتحه سواه. ويبقى الجهاز القديم في قائمتك إلى أن تلغي إذنه.</string>
     <string name="lost_keys_start_changed">تغيّر من يمكنه الموافقة على هذا الجهاز. راجع ما ورد أعلاه، ثم حاول مرة أخرى.</string>
     <string name="lost_keys_start_failed">لم يتغير شيء. حاول مرة أخرى.</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">يسمح فريقك بالنماذج التي تعمل في بيئة تنفيذ موثوقة (TEE) أو على جهازك</string>
     <string name="models_team_unsupported_harness">فريقك لا يسمح باستخدام %1$s</string>
     <string name="models_tee_only">TEE فقط</string>
-    <string name="models_tee_only_active">وضع TEE فقط مفعّل</string>
-    <string name="models_tee_only_scope">لا يطّلع على عملك عبر URnetwork إلا النماذج على أجهزتك وفي عتاد تم التحقق منه. لا تُستخدم اشتراكاتك ولا تُرسل مهام إلى أدوات البرمجة الخاصة بك. ولا تحصل هذه الأدوات على ملفاتك وبريدك عبر ur إلا إذا مرّت طلبات النماذج عبر ur. ويطلب وكلاؤك إذنك قبل مراسلة الدعم.</string>
     <string name="models_title">النماذج</string>
     <string name="models_unread">تعذّرت قراءة النماذج.</string>
     <string name="models_unreadable">تعذّرت قراءة هذه الإعدادات، لذا لا يُسمح بأي نموذج.</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">تذكير قبل الخصم</string>
     <string name="offer_timeline_today">اليوم</string>
     <string name="offer_timeline_trial_starts">تبدأ التجربة المجانية</string>
-    <string name="old_passphrase">عبارة المرور القديمة</string>
     <string name="old_versions_check_dates">من %1$s إلى %2$s</string>
     <string name="old_versions_check_title">حذف الإصدارات القديمة من</string>
     <string name="old_versions_checking">يجري التحقق مما سيُحذف. لم يُحذف شيء بعد.</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">يفتح ur.io في متصفحك.</string>
     <string name="or">أو</string>
     <string name="other_device_admin_approval">يلزم موافقة مشرف آخر. وحتى ذلك الحين سيُوقف الجهاز مؤقتًا ولن يتلقى شيئًا جديدًا.</string>
-    <string name="other_device_compromise">ربما استخدمه شخص ما</string>
     <string name="other_device_compromise_effect">ما فعله منذ آخر مرة كان معك لم يعد يُحتسب.</string>
     <string name="other_device_confirm">هل تريد إبطال وصول %1$s؟</string>
     <string name="other_device_confirm_body">لا يمكن التراجع عن ذلك. لاستخدام الجهاز مجددًا، يجب إضافته من جديد.</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">متى كان هذا الجهاز بحوزتك آخر مرة؟</string>
     <string name="other_device_live">نشط</string>
     <string name="other_device_lose">قد يُفقد مع هذا الجهاز</string>
-    <string name="other_device_lost">فقدت الجهاز</string>
     <string name="other_device_lost_effect">لن يتلقى الجهاز أي شيء جديد ولن يتمكن من التصرف نيابة عنك. وسيحتفظ بما نزّله سابقًا.</string>
     <string name="other_device_moving">لا يزال تخزينك يُنقل من %1$s. ما لم يصل بعد موجود هناك فقط، لذا لا يمكن إزالة الجهاز الآن.</string>
     <string name="other_device_no_key_here">يلزم إثبات الحضور، ولا يملك هذا الجهاز مفتاحًا لذلك. استخدم جهازًا آخر.</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">مواصلة الانتظار</string>
     <string name="storage_move_no_room">لا يوجد مكان كافٍ في الوجهة</string>
     <string name="storage_move_none">لا شيء لنقله</string>
-    <string name="storage_move_not_on_phone">لا يمكن لهذا الهاتف نقل تخزينه بعد. سيبقى على هذا الهاتف.</string>
     <string name="storage_move_now">نقل %1$s</string>
     <string name="storage_move_offer_action">النقل والمتابعة</string>
     <string name="storage_move_offer_cost">ما يزيد على ذلك يُدفع من رصيدك: نحو %1$s شهريًا.</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">يبقى هنا أيضًا ما خزّنه هذا الجهاز منذ %1$s. ولا تُدمج مساحتا التخزين معًا. أنت تختار أيهما يستخدم هذا الجهاز.</string>
     <string name="take_back_title">العودة إلى الجهاز القديم</string>
     <string name="take_back_unchecked">يجب التحقق من هذا عبر الإنترنت. اتصل بالإنترنت، ثم حاول مرة أخرى.</string>
-    <string name="take_back_wrong_pass">هذه ليست عبارة المرور التي كانت للجهاز القديم.</string>
     <string name="takeout_about">ينسخ ملفاتك ومستودعاتك وبريدك وجلساتك وبرامجك إلى ملفات تُفتح بالبرامج العادية. لا يتغيّر شيء هنا ولا يُحذف.</string>
     <string name="takeout_before_delete">أخذ كل شيء أولًا</string>
     <string name="takeout_before_delete_personal">إذا كانت لديك شبكة شخصية، فانتقل إليها أولًا وخذ كل شيء من هناك: النسخة التي تُنشأ هنا لا تحتوي على شيء منها.</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">تُحتسب قيمة الأيام غير المستخدمة في Pro كرصيد عند ترقية شبكة شخصية.</string>
     <string name="team_create_features">أضف أشخاصًا وأجهزة، وخصّص نطاق عناوين لكل دور، واستخدم تسجيل الدخول والنطاق الخاصين بك. يزيد كل مقعد حدود الفريق بما يقارب خطة Pro واحدة.</string>
     <string name="team_create_seats">يتضمن اشتراك Google Play ثلاثة مقاعد. تتوفر مقاعد إضافية على ur.io.</string>
-    <string name="team_create_storage">في خطة Community، يستمر كل جهاز في استخدام مساحة تخزينه إلى أن يكتمل نقله إلى مساحة تخزين Team المستضافة.</string>
     <string name="team_custom_domain">نطاق مخصّص</string>
     <string name="team_delete_action">حذف الفريق</string>
     <string name="team_delete_effect">يؤدي حذف %1$s إلى إزالة بياناته وإنهاء وصول جميع الأعضاء. يحتفظ الجميع بحساباتهم.</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">المجموعات والوسوم في السياسة</string>
     <string name="team_roles_range">نطاق العناوين</string>
     <string name="team_roles_range_none">غير مُعدّ</string>
-    <string name="team_roles_rules">الأدوار وقواعد الوصول</string>
     <string name="team_roles_search">البحث في الأدوار والمجموعات والوسوم</string>
     <string name="team_roles_upgrade">في سياسة الفريق قواعد لا يستطيع هذا الإصدار من التطبيق قراءتها. حدّث التطبيق.</string>
     <string name="team_rule_added">مضافة</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">يؤكد كل شخص الجهاز الجديد على أحد أجهزته قبل أن يتمكن من قراءة مشاريعه الشخصية.</string>
     <string name="team_wait_empty">لم يُتحقَّق من أي طلب لانضمام جهاز لهذا الدخول.</string>
     <string name="team_wait_gone">لم يعد هذا الجهاز في الانتظار.</string>
-    <string name="team_wait_leave">لا يمكنك رفض جهاز بعد. إذا كنت لا تعرف هذا الجهاز، فاتركه. لن يحصل على وصول حتى يوافق عليه أحد.</string>
     <string name="team_wait_matches">الرقم مطابق. موافقة</string>
     <string name="team_wait_no_match">الرقم غير مطابق</string>
     <string name="team_wait_no_match_warning">لا توافق عليه. ربما يحاول شخص آخر الدخول.</string>

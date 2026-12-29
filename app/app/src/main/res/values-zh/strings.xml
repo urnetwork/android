@@ -111,12 +111,7 @@
     <string name="agent_access_cant">为你工作时，它不能运行命令行命令、打开网页、读取邮件或日历、使用其他会话，也不能更改团队中其他人可以读取的内容。%1$s 会先阅读回答，再决定是否给你。</string>
     <string name="agent_access_cant_yours">为对方工作时，它不能运行命令行命令、打开网页、读取你的邮件或日历、使用你的其他会话，也不能更改团队中其他人可以读取的内容。它可以读取和更改它所处理的文件，包括你或你的会话以后会运行的文件。你会先阅读回答，再决定是否给对方。</string>
     <string name="agent_access_copy_asked">他们的任务由 URnetwork 的 harness 在你 %1$s 会话的副本上处理。你的会话和文件保持原样。</string>
-    <string name="agent_access_copy_files">已复制的文件：%1$d</string>
-    <string name="agent_access_copy_folder">git 在 %1$s 中跟踪的文件也会复制。</string>
-    <string name="agent_access_copy_left_out">因大小、数量或包含机密而未复制的文件：%1$d</string>
-    <string name="agent_access_copy_no_folder">不会复制文件：此设备不知道该会话的文件夹。</string>
     <string name="agent_access_copy_theirs">你的请求由 URnetwork 的 harness 在此会话的副本上处理。它不知道副本创建后 %1$s 在 %2$s 中做了什么。</string>
-    <string name="agent_access_copy_yours">队友的请求由 URnetwork 的 harness 在你展示此会话时创建的副本上处理：即到那时为止的对话，它可以在回答中引用。它不使用 %1$s，你的会话和文件保持原样。</string>
     <string name="agent_access_empty">还没有人共享会话</string>
     <string name="agent_access_empty_line">要共享你的会话，请打开它并开启“向团队显示此会话”。</string>
     <string name="agent_access_end_done">%1$s 不能再使用此会话</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">采用建议</string>
     <string name="bot_thr_refused">无法完成此操作。请重新查看。</string>
     <string name="bot_thr_reply">回复</string>
-    <string name="bot_thr_reports">报告此问题的运行次数 · %1$d</string>
     <string name="bot_thr_restore">恢复</string>
     <string name="bot_thr_review">检查</string>
     <string name="bot_thr_review_search">搜索此预览</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">此网络的设置和文件在你自己的设备上。因此你无法在这里租用飞地。</string>
     <string name="compute_launch_no_sellers">目前没有卖家提供这种机器。</string>
     <string name="compute_launch_price">价格</string>
-    <string name="compute_launch_read_first">请先阅读上面的内容。</string>
     <string name="compute_launch_reserve">预留本月</string>
     <string name="compute_launch_seller">请先选择卖家。</string>
     <string name="compute_launch_sellers">卖家</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">尚无花费。</string>
     <string name="compute_other_off">%1$s 不会续订。已付费的天数会加到 %2$s 中。</string>
     <string name="compute_other_renews">%1$s 仍会在 %2$s 续订</string>
-    <string name="compute_pay_added">已付款。已充值 %1$s。</string>
     <string name="compute_pay_adding">已付款。到账可能需要几分钟。</string>
     <string name="compute_pay_again">再次付款</string>
     <string name="compute_pay_again_from">%1$s 起可以再次付款。</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">计算已暂停：在充值之前，远程模型会被拒绝，飞地也会停止。</string>
     <string name="compute_storage_first">会优先使用这部分。只有超出部分的存储才从余额中扣费。</string>
     <string name="compute_storage_included">套餐内存储</string>
-    <string name="compute_storage_move_files">这些文件是只读的。若要将其移至本地存储孤岛，请在电脑上运行 %1$s。</string>
     <string name="compute_storage_reserve">为保留存储数据而预留</string>
     <string name="compute_storage_used_of">%1$s / %2$s</string>
     <string name="compute_takes_over_app_store">%1$s 截至 %2$s 的剩余天数会加到此套餐中。购买后，请在 App Store 中停止其续订。</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s（%2$s）</string>
     <string name="delete_account_effect">你将无法登录，并失去所有团队成员资格和个人网络（如有）。各团队将保留。</string>
     <string name="delete_account_last_owner">删除账户前，请打开 %1$s（%2$s）并将其他成员设为所有者。</string>
-    <string name="delete_account_save_first">请先保存你想保留的内容。导出的副本仍是加密的，账户删除后任何方式都无法打开它。</string>
     <string name="delete_account_storage_either">如果你的个人网络中有邮件、已保存的登录信息、Bot 会话或文件，你将永久失去它们：URnetwork 存储的内容和此设备上的内容会被删除，你其他设备上的内容应用也无法再打开。</string>
     <string name="delete_account_storage_hosted">你在 URnetwork 上的邮件、已保存的登录信息、Bot 会话和文件将被永久删除。任何人都无法恢复。</string>
     <string name="delete_account_storage_own_devices">你的邮件、已保存的登录信息、Bot 会话和文件都在你自己的设备上，URnetwork 没有副本。删除账户会将它们从此设备上永久清除。你的其他设备上的内容会保留，直到你在那里清除，但应用将无法再打开它们。</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">未能成功。请重试。</string>
     <string name="lost_keys_start">重新开始</string>
     <string name="lost_keys_start_back">在另一台设备批准此设备之前，你可以用恢复码回到旧设备。之后，它在这里保存的内容将会丢失。旧设备会留在列表中，直到你将其撤销。</string>
-    <string name="lost_keys_start_back_pass">在另一台设备批准此设备之前，你可以用旧密码短语回到旧设备。之后，它在这里保存的内容将会丢失。旧设备会留在列表中，直到你将其撤销。</string>
     <string name="lost_keys_start_body">它为该网络保存的内容将会丢失。如果这是你唯一的设备，只有它才能打开的所有内容也会丢失。旧设备会留在列表中，直到你将其撤销。</string>
     <string name="lost_keys_start_changed">可以批准此设备的一方已变更。请查看上方内容，然后重试。</string>
     <string name="lost_keys_start_failed">没有任何更改。请重试。</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">团队允许使用在 TEE 或你的设备上运行的模型</string>
     <string name="models_team_unsupported_harness">你的团队不允许使用 %1$s</string>
     <string name="models_tee_only">仅限 TEE</string>
-    <string name="models_tee_only_active">“仅限 TEE”已开启</string>
-    <string name="models_tee_only_scope">只有你的设备和已验证硬件上的模型能通过 URnetwork 读取你的工作内容。系统不会使用你的订阅，也不会向你自己的编程工具发送任务。只有通过 ur 调用模型时，这些工具才能通过 ur 获取你的文件和邮件。智能体在联系支持团队之前会先征求你的同意。</string>
     <string name="models_title">模型</string>
     <string name="models_unread">无法读取模型。</string>
     <string name="models_unreadable">无法读取这些设置，因此不允许任何模型。</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">扣费前提醒</string>
     <string name="offer_timeline_today">今天</string>
     <string name="offer_timeline_trial_starts">免费试用开始</string>
-    <string name="old_passphrase">旧密码短语</string>
     <string name="old_versions_check_dates">从 %1$s 到 %2$s</string>
     <string name="old_versions_check_title">删除以下项目的旧版本</string>
     <string name="old_versions_checking">正在检查这会删除什么。尚未删除任何内容。</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">在浏览器中打开 ur.io。</string>
     <string name="or">或</string>
     <string name="other_device_admin_approval">需要其他管理员批准。在此之前，设备将暂停，无法接收新数据。</string>
-    <string name="other_device_compromise">可能有人用过这台设备</string>
     <string name="other_device_compromise_effect">自你上次持有它以来，它所做的操作不再算数。</string>
     <string name="other_device_confirm">撤销 %1$s 的访问权限？</string>
     <string name="other_device_confirm_body">此操作无法撤销。要再次使用该设备，必须重新添加。</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">你最后一次持有这台设备是什么时候？</string>
     <string name="other_device_live">活跃</string>
     <string name="other_device_lose">可能会随此设备一起丢失</string>
-    <string name="other_device_lost">设备已丢失</string>
     <string name="other_device_lost_effect">设备将无法接收新数据，也无法代你操作。已下载的数据仍会保留。</string>
     <string name="other_device_moving">你的存储仍在从 %1$s 移出。尚未到达的内容只在那里，因此现在无法移除该设备。</string>
     <string name="other_device_no_key_here">需要验证本人在场，但此设备没有相应的密钥。请使用其他设备。</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">继续等待</string>
     <string name="storage_move_no_room">目标处空间不足</string>
     <string name="storage_move_none">没有需要移动的内容</string>
-    <string name="storage_move_not_on_phone">此手机暂时无法移动其存储。存储会留在此手机上。</string>
     <string name="storage_move_now">正在移动 %1$s</string>
     <string name="storage_move_offer_action">移动并继续</string>
     <string name="storage_move_offer_cost">超出的部分从你的余额支付：每月约 %1$s。</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">此设备自 %1$s 以来存储的内容也会留在这里。两个存储不会合并。由你选择此设备使用哪一个。</string>
     <string name="take_back_title">回到旧设备</string>
     <string name="take_back_unchecked">此操作需要在线检查。请先连接网络，然后重试。</string>
-    <string name="take_back_wrong_pass">这不是旧设备的密码短语。</string>
     <string name="takeout_about">将你的文件、仓库、邮件、会话和程序复制成可用普通程序打开的文件。这里不会更改或删除任何内容。</string>
     <string name="takeout_before_delete">先取出全部内容</string>
     <string name="takeout_before_delete_personal">如果你有个人网络，请先切换到该网络，并在那里取出全部内容：在这里制作的副本不含其中的任何内容。</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">升级个人网络时，未使用的 Pro 天数会折算为抵扣额度。</string>
     <string name="team_create_features">添加人员和设备，为每种角色分配独立地址范围，并使用自己的登录系统和域名。每个席位为团队增加的额度约相当于一个 Pro 套餐。</string>
     <string name="team_create_seats">Google Play 订阅包含三个席位。可在 ur.io 购买额外席位。</string>
-    <string name="team_create_storage">使用 Community 套餐时，每台设备都会继续使用自己的存储空间，直到迁移到 Team 托管存储完成。</string>
     <string name="team_custom_domain">自定义域名</string>
     <string name="team_delete_action">删除团队</string>
     <string name="team_delete_effect">删除 %1$s 会移除团队数据和所有成员的访问权限。每个人的账户都会保留。</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">策略中的群组和标签</string>
     <string name="team_roles_range">地址范围</string>
     <string name="team_roles_range_none">未设置</string>
-    <string name="team_roles_rules">角色和访问规则</string>
     <string name="team_roles_search">搜索角色、群组和标签</string>
     <string name="team_roles_upgrade">团队的策略中有此版本应用无法读取的规则。请更新应用。</string>
     <string name="team_rule_added">已添加</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">每个人都要在自己的一台设备上确认新设备，之后它才能读取其个人项目。</string>
     <string name="team_wait_empty">未能验证任何属于此次登录的设备加入请求。</string>
     <string name="team_wait_gone">此设备已不在等待中。</string>
-    <string name="team_wait_leave">目前还不能拒绝设备。如果不认识这台设备，留着即可。获得批准前，它没有访问权限。</string>
     <string name="team_wait_matches">一致，批准</string>
     <string name="team_wait_no_match">不一致</string>
     <string name="team_wait_no_match_warning">不要批准。可能有其他人正试图进入。</string>

@@ -111,12 +111,7 @@
     <string name="agent_access_cant">Kwako hakiwezi kuendesha amri za shell, kufungua kurasa za wavuti, kusoma barua pepe au kalenda, kutumia vipindi vingine, wala kubadilisha kile ambacho wengine kwenye timu wanaweza kusoma. %1$s husoma jibu lake kwanza na kuamua kama utalipata.</string>
     <string name="agent_access_cant_yours">Kwake hakiwezi kuendesha amri za shell, kufungua kurasa za wavuti, kusoma barua pepe au kalenda yako, kutumia vipindi vyako vingine, wala kubadilisha kile ambacho wengine kwenye timu wanaweza kusoma. Kinaweza kusoma na kubadilisha faili kinazofanyia kazi, pamoja na zile ambazo wewe au vipindi vyako mtaendesha baadaye. Unasoma jibu lake kwanza na kuamua kama atalipata.</string>
     <string name="agent_access_copy_asked">Kazi zao hufanywa na harness ya URnetwork, kwenye nakala ya kipindi chako katika %1$s. Kipindi chako na faili zako hubaki kama zilivyo.</string>
-    <string name="agent_access_copy_files">Faili zilizonakiliwa: %1$d</string>
-    <string name="agent_access_copy_folder">Faili ambazo git hufuatilia katika %1$s hunakiliwa pia.</string>
-    <string name="agent_access_copy_left_out">Faili zilizoachwa kwa sababu ya ukubwa, idadi, au siri iliyomo: %1$d</string>
-    <string name="agent_access_copy_no_folder">Hakuna faili zinazonakiliwa: kifaa hiki hakijui folda yoyote ya kipindi hiki.</string>
     <string name="agent_access_copy_theirs">Unachoomba hufanywa na harness ya URnetwork, kwenye nakala ya kipindi hiki. Haijui %1$s alifanya nini katika %2$s baada ya nakala kutengenezwa.</string>
-    <string name="agent_access_copy_yours">Wanachoomba wenzako wa timu hufanywa na harness ya URnetwork, kwenye nakala inayotengenezwa unapoonyesha kipindi hiki: mazungumzo hadi wakati huo, ambayo inaweza kuyanukuu katika jibu. Haitumii %1$s, na kipindi chako na faili zako hubaki kama zilivyo.</string>
     <string name="agent_access_empty">Bado hakuna anayeshiriki kipindi</string>
     <string name="agent_access_empty_line">Ili kushiriki kimojawapo cha vyako, kifungue na uwashe “Onyesha kipindi hiki kwa timu”.</string>
     <string name="agent_access_end_done">%1$s hawezi tena kutumia kipindi hiki</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">Tumia pendekezo</string>
     <string name="bot_thr_refused">Hili halikuweza kufanyika. Lisome tena.</string>
     <string name="bot_thr_reply">Jibu</string>
-    <string name="bot_thr_reports">Uendeshaji ulioripoti tatizo hili · %1$d</string>
     <string name="bot_thr_restore">Rejesha</string>
     <string name="bot_thr_review">Kagua</string>
     <string name="bot_thr_review_search">Tafuta katika mapitio haya</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">Mipangilio na faili za mtandao huu ziko kwenye vifaa vyako mwenyewe. Kwa hiyo huwezi kukodi enclave hapa.</string>
     <string name="compute_launch_no_sellers">Hakuna muuzaji anayetoa mashine hii kwa sasa.</string>
     <string name="compute_launch_price">Bei</string>
-    <string name="compute_launch_read_first">Soma kwanza maandishi yaliyo hapo juu.</string>
     <string name="compute_launch_reserve">Tenga fedha za mwezi huu</string>
     <string name="compute_launch_seller">Chagua muuzaji kwanza.</string>
     <string name="compute_launch_sellers">Muuzaji</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">Hakuna kilichotumika bado.</string>
     <string name="compute_other_off">%1$s haitajisasisha. Siku zake zilizolipiwa zinaongezwa kwenye %2$s.</string>
     <string name="compute_other_renews">%1$s bado itajisasisha tarehe %2$s</string>
-    <string name="compute_pay_added">Imelipwa. Salio la %1$s limeongezwa.</string>
     <string name="compute_pay_adding">Imelipwa. Kuiongeza kunaweza kuchukua dakika chache.</string>
     <string name="compute_pay_again">Lipa tena</string>
     <string name="compute_pay_again_from">Unaweza kulipa tena kuanzia %1$s.</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">Kompyuta imesimamishwa: modeli za mbali zinakataliwa na enclave zimesimamishwa hadi salio liongezwe.</string>
     <string name="compute_storage_first">Hii hutumika kwanza. Salio lako hulipia tu kinachohifadhiwa zaidi ya hapo.</string>
     <string name="compute_storage_included">Hifadhi iliyojumuishwa</string>
-    <string name="compute_storage_move_files">Faili hizi ni za kusoma tu. Ili kuzihamishia kwenye visiwa vya hifadhi vya ndani, endesha amri ya %1$s kwenye kompyuta yako.</string>
     <string name="compute_storage_reserve">Imetengwa kwa utunzaji wa hifadhi</string>
     <string name="compute_storage_used_of">%1$s kati ya %2$s</string>
     <string name="compute_takes_over_app_store">Siku za %1$s hadi %2$s zinaongezwa kwenye mpango huu. Baada ya kununua, sitisha usasishaji wake katika App Store.</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Utapoteza uwezo wa kuingia, uanachama katika kila timu na mtandao wako binafsi ikiwa unao. Timu zitabaki.</string>
     <string name="delete_account_last_owner">Fungua %1$s (%2$s) na umfanye mwanachama mwingine kuwa mmiliki kabla ya kufuta akaunti yako.</string>
-    <string name="delete_account_save_first">Hifadhi kwanza unachotaka kubaki nacho. Nakala iliyohamishwa nje hubaki imesimbwa, na hakuna kinachoweza kuifungua akaunti ikishafutwa.</string>
     <string name="delete_account_storage_either">Ikiwa mtandao wako binafsi una barua pepe, maelezo ya kuingia yaliyohifadhiwa, vipindi vya Bot au faili, utazipoteza kabisa: kile URnetwork inachohifadhi na kilicho kwenye kifaa hiki kinafutwa, na programu haitaweza tena kufungua kilicho kwenye vifaa vyako vingine.</string>
     <string name="delete_account_storage_hosted">Barua pepe zako, maelezo ya kuingia yaliyohifadhiwa, vipindi vya Bot na faili zako kwenye URnetwork hufutwa kabisa. Hakuna anayeweza kuzirudisha.</string>
     <string name="delete_account_storage_own_devices">Barua pepe zako, maelezo ya kuingia yaliyohifadhiwa, vipindi vya Bot na faili zako ziko kwenye vifaa vyako mwenyewe, na URnetwork haina nakala. Kufuta akaunti kunazifuta kabisa kwenye kifaa hiki. Kwenye vifaa vyako vingine zinabaki hadi uzifute huko, lakini programu haitaweza kuzifungua tena.</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">Haikufanikiwa. Jaribu tena.</string>
     <string name="lost_keys_start">Anza upya</string>
     <string name="lost_keys_start_back">Unaweza kurudi kwenye kifaa cha zamani kwa msimbo wako wa urejeshaji hadi kifaa kingine kiidhinishe hiki. Baada ya hapo, kilichohifadhi hapa kinapotea. Kifaa cha zamani kinabaki kwenye orodha yako hadi ukibatilishe.</string>
-    <string name="lost_keys_start_back_pass">Unaweza kurudi kwenye kifaa cha zamani kwa kaulisiri yako ya zamani hadi kifaa kingine kiidhinishe hiki. Baada ya hapo, kilichohifadhi hapa kinapotea. Kifaa cha zamani kinabaki kwenye orodha yako hadi ukibatilishe.</string>
     <string name="lost_keys_start_body">Kilichohifadhi kwa ajili ya mtandao huu kinapotea. Ikiwa hiki ndicho kifaa chako pekee, kila kitu ambacho hicho tu kingeweza kufungua kinapotea pia. Kifaa cha zamani kinabaki kwenye orodha yako hadi ukibatilishe.</string>
     <string name="lost_keys_start_changed">Anayeweza kuidhinisha kifaa hiki amebadilika. Angalia hapo juu, kisha ujaribu tena.</string>
     <string name="lost_keys_start_failed">Hakuna kilichobadilika. Jaribu tena.</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">Timu yako inaruhusu modeli kwenye TEE au kwenye kifaa chako</string>
     <string name="models_team_unsupported_harness">Timu yako hairuhusu %1$s</string>
     <string name="models_tee_only">TEE pekee</string>
-    <string name="models_tee_only_active">TEE pekee imewashwa</string>
-    <string name="models_tee_only_scope">Ni modeli zilizo kwenye vifaa vyako na maunzi yaliyothibitishwa pekee zinazosoma kazi yako kupitia URnetwork. Usajili wako hautumiki. Zana zako za kuandika programu hazipokei kazi na hupata faili na barua zako kupitia ur ikiwa tu zinatuma maombi kwa modeli kupitia ur. Mawakala wako hukuomba ruhusa kabla ya kuandikia usaidizi.</string>
     <string name="models_title">Modeli</string>
     <string name="models_unread">Modeli hazikuweza kusomwa.</string>
     <string name="models_unreadable">Mipangilio hii haikuweza kusomwa, kwa hiyo hakuna modeli inayoruhusiwa.</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">Kikumbusho kabla ya malipo</string>
     <string name="offer_timeline_today">Leo</string>
     <string name="offer_timeline_trial_starts">Jaribio la bila malipo linaanza</string>
-    <string name="old_passphrase">Kaulisiri ya zamani</string>
     <string name="old_versions_check_dates">Kuanzia %1$s hadi %2$s</string>
     <string name="old_versions_check_title">Futa matoleo ya zamani ya</string>
     <string name="old_versions_checking">Inakagua kitakachofutwa na hili. Bado hakuna kilichofutwa.</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">Hufungua ur.io kwenye kivinjari chako.</string>
     <string name="or">au</string>
     <string name="other_device_admin_approval">Msimamizi mwingine lazima aidhinishe. Hadi hapo kifaa kitasitishwa na hakitapokea data mpya.</string>
-    <string name="other_device_compromise">Huenda mtu amekitumia</string>
     <string name="other_device_compromise_effect">Yale ambayo kimefanya tangu ulipokuwa nacho mara ya mwisho hayahesabiki tena.</string>
     <string name="other_device_confirm">Ubatilishe ufikiaji wa %1$s?</string>
     <string name="other_device_confirm_body">Hili haliwezi kutenduliwa. Ili kutumia kifaa tena, lazima kiongezwe upya.</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">Ulikuwa na kifaa hiki kwa mara ya mwisho lini?</string>
     <string name="other_device_live">Kinatumika</string>
     <string name="other_device_lose">Huenda ikapotea pamoja na kifaa hiki</string>
-    <string name="other_device_lost">Kimepotea</string>
     <string name="other_device_lost_effect">Kifaa hakitapokea data mpya wala kutenda kwa niaba yako. Kitabaki na data iliyopakuliwa tayari.</string>
     <string name="other_device_moving">Hifadhi yako bado inahamishwa kutoka %1$s. Ambacho bado hakijafika kipo huko pekee, kwa hiyo kifaa hicho hakiwezi kuondolewa sasa.</string>
     <string name="other_device_no_key_here">Uwepo wako lazima uthibitishwe, na kifaa hiki hakina ufunguo wake. Tumia kifaa kingine.</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">Endelea kusubiri</string>
     <string name="storage_move_no_room">Hakuna nafasi ya kutosha inakoelekea</string>
     <string name="storage_move_none">Hakuna cha kuhamisha</string>
-    <string name="storage_move_not_on_phone">Simu hii bado haiwezi kuhamisha hifadhi yake. Inabaki kwenye simu hii.</string>
     <string name="storage_move_now">Inahamisha %1$s</string>
     <string name="storage_move_offer_action">Hamisha na uendelee</string>
     <string name="storage_move_offer_cost">Kinachozidi hapo hulipwa kutoka kwa salio lako: takriban %1$s kwa mwezi.</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">Kilichohifadhiwa na kifaa hiki tangu %1$s pia kinabaki hapa. Hifadhi hizo mbili haziunganishwi. Wewe unachagua ipi kifaa hiki kinatumia.</string>
     <string name="take_back_title">Rudi kwenye kifaa cha zamani</string>
     <string name="take_back_unchecked">Hili lazima likaguliwe mtandaoni. Unganisha, kisha ujaribu tena.</string>
-    <string name="take_back_wrong_pass">Hiyo si kaulisiri ambayo kifaa cha zamani kilikuwa nayo.</string>
     <string name="takeout_about">Hunakili faili, hazina, barua pepe, vipindi na programu zako katika faili zinazofunguka kwa programu za kawaida. Hakuna kinachobadilishwa au kufutwa hapa.</string>
     <string name="takeout_before_delete">Kwanza chukua kila kitu</string>
     <string name="takeout_before_delete_personal">Ikiwa una mtandao binafsi, badili kwenda huo kwanza na uchukue kila kitu humo: nakala inayotengenezwa hapa haina chochote kutoka humo.</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">Siku za Pro ambazo hazijatumika huwekwa kama salio mtandao binafsi unapoboreshwa.</string>
     <string name="team_create_features">Ongeza watu na vifaa, lipe kila jukumu masafa yake ya anwani na utumie njia yako ya kuingia na kikoa chako. Kila nafasi huongeza viwango vya juu vya timu kwa kiasi kinachokaribia cha mpango mmoja wa Pro.</string>
     <string name="team_create_seats">Usajili wa Google Play unajumuisha nafasi tatu. Nafasi za ziada zinauzwa kwenye ur.io.</string>
-    <string name="team_create_storage">Kwa mpango wa Community, kila kifaa kinaendelea kutumia hifadhi yake hadi uhamisho wake kwenda kwenye hifadhi inayopangishwa ya Team ukamilike.</string>
     <string name="team_custom_domain">Kikoa maalum</string>
     <string name="team_delete_action">Futa timu</string>
     <string name="team_delete_effect">Kufuta %1$s huondoa data yake na ufikiaji wa wanachama wote. Kila mtu atabaki na akaunti yake.</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">Vikundi na lebo katika sera</string>
     <string name="team_roles_range">Masafa ya anwani</string>
     <string name="team_roles_range_none">Haijawekwa</string>
-    <string name="team_roles_rules">Majukumu na kanuni za ufikiaji</string>
     <string name="team_roles_search">Tafuta majukumu, vikundi na lebo</string>
     <string name="team_roles_upgrade">Sera ya timu ina kanuni ambazo toleo hili la programu haliwezi kuzisoma. Sasisha programu.</string>
     <string name="team_rule_added">Imeongezwa</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">Kila mtu huthibitisha kifaa kipya kwenye kimoja cha vyake kabla hakijasoma miradi yake binafsi.</string>
     <string name="team_wait_empty">Hakuna ombi la kujiunga la kifaa lililothibitishwa kwa kikao hiki.</string>
     <string name="team_wait_gone">Kifaa hiki hakisubiri tena.</string>
-    <string name="team_wait_leave">Bado huwezi kukataa kifaa. Ikiwa hukitambui hiki, kiache. Hakitapata ufikiaji hadi mtu akiidhinishe.</string>
     <string name="team_wait_matches">Inalingana. Idhinisha</string>
     <string name="team_wait_no_match">Hailingani</string>
     <string name="team_wait_no_match_warning">Usikiidhinishe. Huenda mtu mwingine anajaribu kuingia.</string>

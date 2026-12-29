@@ -111,12 +111,7 @@
     <string name="agent_access_cant">Για εσάς δεν μπορεί να εκτελεί εντολές shell, να ανοίγει ιστοσελίδες, να διαβάζει μηνύματα ή ημερολόγια, να χρησιμοποιεί άλλες συνεδρίες ή να αλλάζει τι μπορούν να διαβάζουν οι άλλοι στην ομάδα. Ο χρήστης %1$s διαβάζει πρώτος την απάντησή της και αποφασίζει αν θα τη λάβετε.</string>
     <string name="agent_access_cant_yours">Για το άτομο αυτό δεν μπορεί να εκτελεί εντολές shell, να ανοίγει ιστοσελίδες, να διαβάζει τα μηνύματα ή το ημερολόγιό σας, να χρησιμοποιεί τις άλλες συνεδρίες σας ή να αλλάζει τι μπορούν να διαβάζουν οι άλλοι στην ομάδα. Μπορεί να διαβάζει και να αλλάζει τα αρχεία με τα οποία δουλεύει, ακόμα και όσα θα εκτελέσετε αργότερα εσείς ή οι συνεδρίες σας. Διαβάζετε πρώτοι την απάντησή της και αποφασίζετε αν θα τη λάβει.</string>
     <string name="agent_access_copy_asked">Τις εργασίες τους τις κάνει το harness του URnetwork, σε αντίγραφο της συνεδρίας σας στο %1$s. Η συνεδρία και τα αρχεία σας μένουν όπως είναι.</string>
-    <string name="agent_access_copy_files">Αντιγραμμένα αρχεία: %1$d</string>
-    <string name="agent_access_copy_folder">Αντιγράφονται επίσης τα αρχεία που παρακολουθεί το git στον φάκελο %1$s.</string>
-    <string name="agent_access_copy_left_out">Αρχεία που παραλείφθηκαν λόγω μεγέθους, πλήθους ή μυστικού μέσα τους: %1$d</string>
-    <string name="agent_access_copy_no_folder">Δεν αντιγράφονται αρχεία: αυτή η συσκευή δεν γνωρίζει φάκελο της συνεδρίας.</string>
     <string name="agent_access_copy_theirs">Ό,τι ζητάτε το κάνει το harness του URnetwork, σε αντίγραφο αυτής της συνεδρίας. Δεν γνωρίζει τι έκανε ο χρήστης %1$s στο %2$s αφού έγινε το αντίγραφο.</string>
-    <string name="agent_access_copy_yours">Ό,τι ζητούν οι συνεργάτες το κάνει το harness του URnetwork, σε αντίγραφο που δημιουργείται όταν δείχνετε αυτή τη συνεδρία: τη συνομιλία ως εκείνη τη στιγμή, από την οποία μπορεί να παραθέσει σε μια απάντηση. Δεν χρησιμοποιεί το %1$s, και η συνεδρία και τα αρχεία σας μένουν όπως είναι.</string>
     <string name="agent_access_empty">Κανείς δεν μοιράζεται ακόμα συνεδρία</string>
     <string name="agent_access_empty_line">Για να μοιραστείτε μία δική σας, ανοίξτε την και ενεργοποιήστε το «Εμφάνιση αυτής της συνεδρίας στην ομάδα».</string>
     <string name="agent_access_end_done">Ο χρήστης %1$s δεν μπορεί πια να χρησιμοποιεί αυτή τη συνεδρία</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">Χρήση σύστασης</string>
     <string name="bot_thr_refused">Αυτό δεν μπόρεσε να γίνει. Διαβάστε το ξανά.</string>
     <string name="bot_thr_reply">Απάντηση</string>
-    <string name="bot_thr_reports">Εκτελέσεις που ανέφεραν το πρόβλημα · %1$d</string>
     <string name="bot_thr_restore">Επαναφορά</string>
     <string name="bot_thr_review">Έλεγχος</string>
     <string name="bot_thr_review_search">Αναζήτηση σε αυτή την προεπισκόπηση</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">Οι ρυθμίσεις και τα αρχεία αυτού του δικτύου βρίσκονται στις δικές σας συσκευές. Γι’ αυτό δεν μπορείτε να νοικιάσετε θύλακα εδώ.</string>
     <string name="compute_launch_no_sellers">Κανένας πωλητής δεν προσφέρει αυτό το μηχάνημα τώρα.</string>
     <string name="compute_launch_price">Τιμή</string>
-    <string name="compute_launch_read_first">Διαβάστε πρώτα το παραπάνω κείμενο.</string>
     <string name="compute_launch_reserve">Δέσμευση για αυτόν τον μήνα</string>
     <string name="compute_launch_seller">Επιλέξτε πρώτα έναν πωλητή.</string>
     <string name="compute_launch_sellers">Πωλητής</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">Δεν έχει δαπανηθεί τίποτα ακόμα.</string>
     <string name="compute_other_off">Το %1$s δεν θα ανανεωθεί. Οι πληρωμένες ημέρες του προστίθενται στο %2$s.</string>
     <string name="compute_other_renews">Το %1$s ανανεώνεται ακόμα στις %2$s</string>
-    <string name="compute_pay_added">Πληρώθηκε. Προστέθηκε πίστωση %1$s.</string>
     <string name="compute_pay_adding">Πληρώθηκε. Η προσθήκη μπορεί να διαρκέσει λίγα λεπτά.</string>
     <string name="compute_pay_again">Πληρωμή ξανά</string>
     <string name="compute_pay_again_from">Μπορείτε να πληρώσετε ξανά από %1$s.</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">Η υπολογιστική ισχύς έχει ανασταλεί: τα απομακρυσμένα μοντέλα απορρίπτονται και οι θύλακες σταματούν μέχρι να προστεθεί πίστωση.</string>
     <string name="compute_storage_first">Αυτό χρησιμοποιείται πρώτο. Το υπόλοιπό σας πληρώνει μόνο για ό,τι αποθηκεύεται πέρα από αυτό.</string>
     <string name="compute_storage_included">Περιλαμβανόμενη αποθήκευση</string>
-    <string name="compute_storage_move_files">Τα αρχεία είναι μόνο για ανάγνωση. Για να τα μεταφέρετε σε τοπικές νησίδες αποθήκευσης, εκτελέστε την εντολή %1$s στον υπολογιστή σας.</string>
     <string name="compute_storage_reserve">Δεσμευμένο για διατήρηση αποθήκευσης</string>
     <string name="compute_storage_used_of">%1$s από %2$s</string>
     <string name="compute_takes_over_app_store">Οι ημέρες του %1$s έως %2$s προστίθενται σε αυτό το πρόγραμμα. Μετά την αγορά, τερματίστε την ανανέωσή του στο App Store.</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Θα χάσετε τη σύνδεσή σας, τη συμμετοχή σας σε όλες τις ομάδες και το προσωπικό σας δίκτυο, αν έχετε. Οι ομάδες θα παραμείνουν.</string>
     <string name="delete_account_last_owner">Ανοίξτε το %1$s (%2$s) και ορίστε άλλο μέλος ως ιδιοκτήτη πριν διαγράψετε τον λογαριασμό σας.</string>
-    <string name="delete_account_save_first">Αποθηκεύστε πρώτα ό,τι θέλετε να κρατήσετε. Ένα εξαγόμενο αντίγραφο μένει κρυπτογραφημένο και τίποτα δεν μπορεί να το ανοίξει αφού διαγραφεί ο λογαριασμός.</string>
     <string name="delete_account_storage_either">Αν το προσωπικό σας δίκτυο έχει μηνύματα, αποθηκευμένα στοιχεία σύνδεσης, συνεδρίες bot ή αρχεία, τα χάνετε οριστικά: ό,τι αποθηκεύει το URnetwork και ό,τι βρίσκεται σε αυτή τη συσκευή διαγράφεται, και ό,τι βρίσκεται στις άλλες συσκευές σας δεν θα μπορεί πια να το ανοίξει η εφαρμογή.</string>
     <string name="delete_account_storage_hosted">Τα μηνύματα, τα αποθηκευμένα στοιχεία σύνδεσης, οι συνεδρίες bot και τα αρχεία σας στο URnetwork διαγράφονται οριστικά. Κανείς δεν μπορεί να τα επαναφέρει.</string>
     <string name="delete_account_storage_own_devices">Τα μηνύματα, τα αποθηκευμένα στοιχεία σύνδεσης, οι συνεδρίες bot και τα αρχεία σας βρίσκονται στις δικές σας συσκευές και το URnetwork δεν έχει αντίγραφο. Η διαγραφή του λογαριασμού τα σβήνει οριστικά από αυτή τη συσκευή. Στις άλλες συσκευές σας μένουν μέχρι να τα σβήσετε εκεί, αλλά η εφαρμογή δεν θα μπορεί πια να τα ανοίξει.</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">Αυτό δεν πέτυχε. Δοκιμάστε ξανά.</string>
     <string name="lost_keys_start">Νέα αρχή</string>
     <string name="lost_keys_start_back">Μπορείτε να επιστρέψετε στην παλιά συσκευή με τον κωδικό ανάκτησης, μέχρι να εγκρίνει αυτήν εδώ μια άλλη συσκευή. Μετά από αυτό, όσα κρατούσε εδώ χάνονται. Η παλιά συσκευή μένει στη λίστα σας μέχρι να την ανακαλέσετε.</string>
-    <string name="lost_keys_start_back_pass">Μπορείτε να επιστρέψετε στην παλιά συσκευή με την παλιά φράση πρόσβασης, μέχρι να εγκρίνει αυτήν εδώ μια άλλη συσκευή. Μετά από αυτό, όσα κρατούσε εδώ χάνονται. Η παλιά συσκευή μένει στη λίστα σας μέχρι να την ανακαλέσετε.</string>
     <string name="lost_keys_start_body">Όσα κρατούσε για αυτό το δίκτυο χάνονται. Αν αυτή είναι η μοναδική σας συσκευή, χάνονται και όσα μόνο αυτή μπορούσε να ανοίξει. Η παλιά συσκευή μένει στη λίστα σας μέχρι να την ανακαλέσετε.</string>
     <string name="lost_keys_start_changed">Άλλαξε το ποιος μπορεί να εγκρίνει αυτή τη συσκευή. Ελέγξτε παραπάνω και δοκιμάστε ξανά.</string>
     <string name="lost_keys_start_failed">Δεν άλλαξε τίποτα. Δοκιμάστε ξανά.</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">Η ομάδα σας επιτρέπει μοντέλα σε TEE ή στη συσκευή σας</string>
     <string name="models_team_unsupported_harness">Η ομάδα σας δεν επιτρέπει το %1$s</string>
     <string name="models_tee_only">Μόνο TEE</string>
-    <string name="models_tee_only_active">Η επιλογή «Μόνο TEE» είναι ενεργή</string>
-    <string name="models_tee_only_scope">Μόνο μοντέλα στις συσκευές σας και σε επαληθευμένο υλικό διαβάζουν την εργασία σας μέσω URnetwork. Οι συνδρομές σας δεν χρησιμοποιούνται. Τα εργαλεία προγραμματισμού σας δεν λαμβάνουν εργασίες και παίρνουν αρχεία και email μέσω ur μόνο όταν καλούν μοντέλα μέσω ur. Οι πράκτορές σας σάς ρωτούν πριν γράψουν στην υποστήριξη.</string>
     <string name="models_title">Μοντέλα</string>
     <string name="models_unread">Δεν ήταν δυνατή η ανάγνωση των μοντέλων.</string>
     <string name="models_unreadable">Αυτές οι ρυθμίσεις δεν διαβάζονται, οπότε δεν επιτρέπεται κανένα μοντέλο.</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">Υπενθύμιση πριν τη χρέωση</string>
     <string name="offer_timeline_today">Σήμερα</string>
     <string name="offer_timeline_trial_starts">Ξεκινά η δωρεάν δοκιμή</string>
-    <string name="old_passphrase">Παλιά φράση πρόσβασης</string>
     <string name="old_versions_check_dates">Από %1$s έως %2$s</string>
     <string name="old_versions_check_title">Διαγραφή παλιών εκδόσεων από</string>
     <string name="old_versions_checking">Ελέγχεται τι θα διαγραφεί. Δεν έχει διαγραφεί τίποτα ακόμα.</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">Ανοίγει το ur.io στο πρόγραμμα περιήγησης.</string>
     <string name="or">ή</string>
     <string name="other_device_admin_approval">Απαιτείται έγκριση άλλου διαχειριστή. Μέχρι τότε η συσκευή θα ήταν σε παύση και δεν θα λάμβανε τίποτα νέο.</string>
-    <string name="other_device_compromise">Ίσως τη χρησιμοποίησε κάποιος</string>
     <string name="other_device_compromise_effect">Ό,τι έκανε από τότε που την είχατε τελευταία φορά δεν μετράει πλέον.</string>
     <string name="other_device_confirm">Ανάκληση πρόσβασης για %1$s;</string>
     <string name="other_device_confirm_body">Δεν αναιρείται. Για να χρησιμοποιήσετε ξανά τη συσκευή, πρέπει να την προσθέσετε από την αρχή.</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">Πότε είχατε τελευταία φορά αυτή τη συσκευή;</string>
     <string name="other_device_live">Ενεργή</string>
     <string name="other_device_lose">Μπορεί να χαθεί μαζί με αυτή τη συσκευή</string>
-    <string name="other_device_lost">Χάθηκε</string>
     <string name="other_device_lost_effect">Η συσκευή δεν θα λαμβάνει νέα δεδομένα και δεν θα μπορεί να ενεργεί εκ μέρους σας. Διατηρεί όσα έχει ήδη κατεβάσει.</string>
     <string name="other_device_moving">Ο αποθηκευτικός σας χώρος μετακινείται ακόμη από τη συσκευή %1$s. Ό,τι δεν έχει φτάσει ακόμη βρίσκεται μόνο εκεί, οπότε η συσκευή δεν μπορεί να αφαιρεθεί τώρα.</string>
     <string name="other_device_no_key_here">Απαιτείται έλεγχος παρουσίας και αυτή η συσκευή δεν έχει κλειδί. Χρησιμοποιήστε άλλη.</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">Συνέχιση αναμονής</string>
     <string name="storage_move_no_room">Δεν υπάρχει αρκετός χώρος στον προορισμό</string>
     <string name="storage_move_none">Δεν υπάρχει κάτι για μετακίνηση</string>
-    <string name="storage_move_not_on_phone">Αυτό το τηλέφωνο δεν μπορεί ακόμη να μετακινήσει τον χώρο του. Μένει σε αυτό το τηλέφωνο.</string>
     <string name="storage_move_now">Μετακίνηση %1$s</string>
     <string name="storage_move_offer_action">Μετακίνηση και συνέχεια</string>
     <string name="storage_move_offer_cost">Ό,τι ξεπερνά αυτό το όριο πληρώνεται από το υπόλοιπό σας: περίπου %1$s τον μήνα.</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">Όσα έχει αποθηκεύσει αυτή η συσκευή από %1$s μένουν κι αυτά εδώ. Οι δύο χώροι αποθήκευσης δεν ενώνονται. Εσείς επιλέγετε ποιον χρησιμοποιεί αυτή η συσκευή.</string>
     <string name="take_back_title">Επιστροφή στην παλιά συσκευή</string>
     <string name="take_back_unchecked">Αυτό πρέπει να ελεγχθεί στο διαδίκτυο. Συνδεθείτε και δοκιμάστε ξανά.</string>
-    <string name="take_back_wrong_pass">Αυτή δεν είναι η φράση πρόσβασης που είχε η παλιά συσκευή.</string>
     <string name="takeout_about">Αντιγράφει τα αρχεία, τα αποθετήρια, την αλληλογραφία, τις συνεδρίες και τα προγράμματά σας σε αρχεία που ανοίγουν με συνηθισμένα προγράμματα. Τίποτα εδώ δεν αλλάζει ούτε διαγράφεται.</string>
     <string name="takeout_before_delete">Πρώτα λήψη όλων</string>
     <string name="takeout_before_delete_personal">Αν έχετε προσωπικό δίκτυο, μεταβείτε πρώτα σε αυτό και κάντε εκεί λήψη όλων: ένα αντίγραφο που δημιουργείται εδώ δεν έχει τίποτα από αυτό.</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">Κατά την αναβάθμιση προσωπικού δικτύου, οι αχρησιμοποίητες ημέρες Pro πιστώνονται.</string>
     <string name="team_create_features">Προσθέστε άτομα και συσκευές, δώστε σε κάθε ρόλο δικό του εύρος διευθύνσεων και χρησιμοποιήστε δική σας σύνδεση και τομέα. Κάθε θέση αυξάνει τα όρια της ομάδας περίπου κατά τα όρια ενός προγράμματος Pro.</string>
     <string name="team_create_seats">Η συνδρομή Google Play περιλαμβάνει τρεις θέσεις. Πρόσθετες θέσεις πωλούνται στο ur.io.</string>
-    <string name="team_create_storage">Στο πρόγραμμα Community κάθε συσκευή συνεχίζει να χρησιμοποιεί τον δικό της χώρο αποθήκευσης μέχρι να ολοκληρωθεί η μεταφορά της στον φιλοξενούμενο χώρο του Team.</string>
     <string name="team_custom_domain">Προσαρμοσμένος τομέας</string>
     <string name="team_delete_action">Διαγραφή ομάδας</string>
     <string name="team_delete_effect">Η διαγραφή της ομάδας %1$s αφαιρεί τα δεδομένα της και την πρόσβαση όλων των μελών. Καθένας διατηρεί τον λογαριασμό του.</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">Ομάδες χρηστών και ετικέτες στην πολιτική</string>
     <string name="team_roles_range">Εύρος διευθύνσεων</string>
     <string name="team_roles_range_none">Δεν έχει ρυθμιστεί</string>
-    <string name="team_roles_rules">Ρόλοι και κανόνες πρόσβασης</string>
     <string name="team_roles_search">Αναζήτηση ρόλων, ομάδων χρηστών και ετικετών</string>
     <string name="team_roles_upgrade">Η πολιτική της ομάδας έχει κανόνες που αυτή η έκδοση της εφαρμογής δεν μπορεί να διαβάσει. Ενημερώστε την εφαρμογή.</string>
     <string name="team_rule_added">Προστέθηκε</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">Κάθε άτομο επιβεβαιώνει τη νέα συσκευή σε μια δική του, πριν μπορέσει να διαβάσει τα προσωπικά του έργα.</string>
     <string name="team_wait_empty">Δεν επαληθεύτηκε καμία αίτηση εισόδου συσκευής για αυτή τη σύνδεση.</string>
     <string name="team_wait_gone">Αυτή η συσκευή δεν περιμένει πια.</string>
-    <string name="team_wait_leave">Δεν μπορείτε ακόμη να απορρίψετε μια συσκευή. Αν δεν γνωρίζετε αυτήν, αφήστε την. Δεν έχει πρόσβαση μέχρι να την εγκρίνει κάποιος.</string>
     <string name="team_wait_matches">Ταιριάζει. Έγκριση</string>
     <string name="team_wait_no_match">Δεν ταιριάζει</string>
     <string name="team_wait_no_match_warning">Μην την εγκρίνετε. Ίσως προσπαθεί να μπει κάποιος άλλος.</string>

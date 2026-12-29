@@ -111,12 +111,7 @@
     <string name="agent_access_cant">Voor jou kan de sessie geen shellopdrachten uitvoeren, webpagina’s openen, mail of agenda’s lezen, andere sessies gebruiken of wijzigen wat anderen in het team kunnen lezen. %1$s leest het antwoord eerst en beslist of jij het krijgt.</string>
     <string name="agent_access_cant_yours">Voor de ander kan de sessie geen shellopdrachten uitvoeren, webpagina’s openen, je mail of agenda lezen, je andere sessies gebruiken of wijzigen wat anderen in het team kunnen lezen. De sessie kan wel de bestanden lezen en wijzigen waarmee die werkt, ook bestanden die jij of je sessies later uitvoeren. Jij leest het antwoord eerst en beslist of de ander het krijgt.</string>
     <string name="agent_access_copy_asked">Aan hun taken wordt gewerkt door de harness van URnetwork, op een kopie van je sessie in %1$s. Je sessie en je bestanden blijven zoals ze zijn.</string>
-    <string name="agent_access_copy_files">Gekopieerde bestanden: %1$d</string>
-    <string name="agent_access_copy_folder">De bestanden die git in %1$s bijhoudt, worden ook gekopieerd.</string>
-    <string name="agent_access_copy_left_out">Bestanden weggelaten vanwege hun grootte, hun aantal of een geheim erin: %1$d</string>
-    <string name="agent_access_copy_no_folder">Er worden geen bestanden gekopieerd: dit apparaat kent geen map van de sessie.</string>
     <string name="agent_access_copy_theirs">Aan wat je vraagt wordt gewerkt door de harness van URnetwork, op een kopie van deze sessie. Die weet niet wat %1$s in %2$s heeft gedaan nadat de kopie werd gemaakt.</string>
-    <string name="agent_access_copy_yours">Aan wat teamgenoten vragen wordt gewerkt door de harness van URnetwork, op een kopie die wordt gemaakt wanneer je deze sessie toont: het gesprek tot nu toe, waaruit die in een antwoord kan citeren. %1$s wordt niet gebruikt, en je sessie en je bestanden blijven zoals ze zijn.</string>
     <string name="agent_access_empty">Nog niemand deelt een sessie</string>
     <string name="agent_access_empty_line">Wil je er zelf een delen? Open de sessie en schakel “Deze sessie aan het team tonen” in.</string>
     <string name="agent_access_end_done">%1$s kan deze sessie niet meer gebruiken</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">Aanbeveling gebruiken</string>
     <string name="bot_thr_refused">Dit lukte niet. Lees het opnieuw.</string>
     <string name="bot_thr_reply">Beantwoorden</string>
-    <string name="bot_thr_reports">Uitvoeringen die dit probleem meldden · %1$d</string>
     <string name="bot_thr_restore">Herstellen</string>
     <string name="bot_thr_review">Controleren</string>
     <string name="bot_thr_review_search">Zoeken in dit overzicht</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">De instellingen en bestanden van dit netwerk staan op je eigen apparaten. Daarom kun je hier geen enclave huren.</string>
     <string name="compute_launch_no_sellers">Geen verkoper biedt deze machine nu aan.</string>
     <string name="compute_launch_price">Prijs</string>
-    <string name="compute_launch_read_first">Lees eerst de tekst hierboven.</string>
     <string name="compute_launch_reserve">Deze maand reserveren</string>
     <string name="compute_launch_seller">Kies eerst een verkoper.</string>
     <string name="compute_launch_sellers">Verkoper</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">Nog niets uitgegeven.</string>
     <string name="compute_other_off">%1$s wordt niet verlengd. De betaalde dagen komen bij %2$s.</string>
     <string name="compute_other_renews">%1$s wordt nog verlengd op %2$s</string>
-    <string name="compute_pay_added">Betaald. Er is %1$s tegoed toegevoegd.</string>
     <string name="compute_pay_adding">Betaald. Toevoegen kan een paar minuten duren.</string>
     <string name="compute_pay_again">Opnieuw betalen</string>
     <string name="compute_pay_again_from">Je kunt vanaf %1$s opnieuw betalen.</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">Compute is opgeschort: externe modellen worden geweigerd en enclaves gestopt tot er tegoed bijkomt.</string>
     <string name="compute_storage_first">Dit wordt eerst gebruikt. Uit je tegoed wordt alleen betaald wat daarboven is opgeslagen.</string>
     <string name="compute_storage_included">Inbegrepen opslag</string>
-    <string name="compute_storage_move_files">Deze bestanden zijn alleen-lezen. Voer %1$s uit op je computer om ze naar lokale opslageilanden te verplaatsen.</string>
     <string name="compute_storage_reserve">Gereserveerd voor bewaren van opslag</string>
     <string name="compute_storage_used_of">%1$s van %2$s</string>
     <string name="compute_takes_over_app_store">De dagen van %1$s tot %2$s komen bij dit abonnement. Beëindig na je aankoop de verlenging in de App Store.</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Je verliest je toegang, je lidmaatschap van alle teams en je persoonlijke netwerk als je dat hebt. De teams blijven bestaan.</string>
     <string name="delete_account_last_owner">Open %1$s (%2$s) en maak een ander lid eigenaar voordat je je account verwijdert.</string>
-    <string name="delete_account_save_first">Bewaar eerst wat je wilt houden. Een geëxporteerde kopie blijft versleuteld, en niets kan die openen als het account weg is.</string>
     <string name="delete_account_storage_either">Als je persoonlijke netwerk mail, opgeslagen inloggegevens, botsessies of bestanden heeft, ben je die definitief kwijt: wat URnetwork bewaart en wat op dit apparaat staat wordt verwijderd, en wat op je andere apparaten staat kan de app niet meer openen.</string>
     <string name="delete_account_storage_hosted">Je mail, opgeslagen inloggegevens, botsessies en bestanden bij URnetwork worden definitief verwijderd. Niemand kan ze terughalen.</string>
     <string name="delete_account_storage_own_devices">Je mail, opgeslagen inloggegevens, botsessies en bestanden staan op je eigen apparaten, en URnetwork heeft geen kopie. Als je het account verwijdert, worden ze definitief van dit apparaat gewist. Op je andere apparaten blijven ze staan tot je ze daar wist, maar de app kan ze niet meer openen.</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">Dat is niet gelukt. Probeer het opnieuw.</string>
     <string name="lost_keys_start">Opnieuw beginnen</string>
     <string name="lost_keys_start_back">Je kunt met je herstelcode terug naar het oude apparaat tot een ander apparaat dit apparaat toelaat. Daarna is verloren wat het hier bewaarde. Het oude apparaat blijft in je lijst staan tot je het intrekt.</string>
-    <string name="lost_keys_start_back_pass">Je kunt met je oude wachtwoordzin terug naar het oude apparaat tot een ander apparaat dit apparaat toelaat. Daarna is verloren wat het hier bewaarde. Het oude apparaat blijft in je lijst staan tot je het intrekt.</string>
     <string name="lost_keys_start_body">Wat het voor dit netwerk bewaarde, is verloren. Als dit je enige apparaat is, geldt dat ook voor alles wat alleen dit apparaat kon openen. Het oude apparaat blijft in je lijst staan tot je het intrekt.</string>
     <string name="lost_keys_start_changed">Wie dit apparaat kan toelaten, is veranderd. Kijk hierboven en probeer het opnieuw.</string>
     <string name="lost_keys_start_failed">Er is niets veranderd. Probeer het opnieuw.</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">Je team staat modellen in een TEE of op je apparaat toe</string>
     <string name="models_team_unsupported_harness">Je team staat %1$s niet toe</string>
     <string name="models_tee_only">Alleen TEE</string>
-    <string name="models_tee_only_active">Alleen TEE is ingeschakeld</string>
-    <string name="models_tee_only_scope">Alleen modellen op je apparaten en in geverifieerde hardware lezen je werk via URnetwork. Je abonnementen worden niet gebruikt. Je programmeertools krijgen geen taken en ontvangen je bestanden en e-mail via ur alleen als ze modellen via ur aanroepen. Je agents vragen toestemming voordat ze de ondersteuning schrijven.</string>
     <string name="models_title">Modellen</string>
     <string name="models_unread">De modellen konden niet worden gelezen.</string>
     <string name="models_unreadable">Deze instellingen zijn niet leesbaar, dus geen enkel model is toegestaan.</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">Herinnering vóór de afschrijving</string>
     <string name="offer_timeline_today">Vandaag</string>
     <string name="offer_timeline_trial_starts">Gratis proefperiode begint</string>
-    <string name="old_passphrase">Oude wachtwoordzin</string>
     <string name="old_versions_check_dates">Van %1$s tot %2$s</string>
     <string name="old_versions_check_title">Oude versies verwijderen van</string>
     <string name="old_versions_checking">Er wordt gecontroleerd wat hiermee wordt verwijderd. Er is nog niets verwijderd.</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">Opent ur.io in je browser.</string>
     <string name="or">of</string>
     <string name="other_device_admin_approval">Een andere beheerder moet dit goedkeuren. Tot die tijd zou het apparaat worden gepauzeerd en niets nieuws ontvangen.</string>
-    <string name="other_device_compromise">Misschien heeft iemand het gebruikt</string>
     <string name="other_device_compromise_effect">Wat het heeft gedaan sinds je het voor het laatst had, telt niet meer.</string>
     <string name="other_device_confirm">Toegang van %1$s intrekken?</string>
     <string name="other_device_confirm_body">Dit kan niet ongedaan worden gemaakt. Om het apparaat weer te gebruiken, moet je het opnieuw toevoegen.</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">Wanneer had je dit apparaat voor het laatst?</string>
     <string name="other_device_live">Actief</string>
     <string name="other_device_lose">Gaat mogelijk verloren met dit apparaat</string>
-    <string name="other_device_lost">Ik ben het kwijt</string>
     <string name="other_device_lost_effect">Het apparaat ontvangt niets nieuws meer en kan niet meer namens je handelen. Eerder gedownloade gegevens blijven erop staan.</string>
     <string name="other_device_moving">Je opslag wordt nog verplaatst vanaf %1$s. Wat nog niet is aangekomen, staat alleen daar. Daarom kan het apparaat nu niet worden verwijderd.</string>
     <string name="other_device_no_key_here">Je aanwezigheid moet worden bevestigd, maar dit apparaat heeft daar geen sleutel voor. Gebruik een ander apparaat.</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">Blijven wachten</string>
     <string name="storage_move_no_room">Er is niet genoeg ruimte op de bestemming</string>
     <string name="storage_move_none">Niets te verplaatsen</string>
-    <string name="storage_move_not_on_phone">Deze telefoon kan zijn opslag nog niet verplaatsen. Die blijft op deze telefoon.</string>
     <string name="storage_move_now">%1$s verplaatsen</string>
     <string name="storage_move_offer_action">Verplaatsen en doorgaan</string>
     <string name="storage_move_offer_cost">Wat daarboven komt, wordt van je tegoed betaald: ongeveer %1$s per maand.</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">Wat dit apparaat sinds %1$s heeft opgeslagen, blijft hier ook. De twee opslagen worden niet samengevoegd. Jij kiest welke dit apparaat gebruikt.</string>
     <string name="take_back_title">Terug naar het oude apparaat</string>
     <string name="take_back_unchecked">Dit moet online worden gecontroleerd. Maak verbinding en probeer het opnieuw.</string>
-    <string name="take_back_wrong_pass">Dat is niet de wachtwoordzin die het oude apparaat had.</string>
     <string name="takeout_about">Kopieert je bestanden, repository’s, mail, sessies en programma’s naar bestanden die met gewone programma’s opengaan. Hier wordt niets gewijzigd of verwijderd.</string>
     <string name="takeout_before_delete">Eerst alles meenemen</string>
     <string name="takeout_before_delete_personal">Als je een persoonlijk netwerk hebt, ga daar dan eerst heen en neem daar alles mee: in een kopie van hier zit er niets van.</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">Ongebruikte Pro-dagen worden verrekend bij het upgraden van een persoonlijk netwerk.</string>
     <string name="team_create_features">Voeg mensen en apparaten toe, geef elke rol een eigen adresbereik en gebruik je eigen aanmelding en domein. Elke plaats verhoogt de teamlimieten met ongeveer de limieten van één Pro-abonnement.</string>
     <string name="team_create_seats">Het Google Play-abonnement bevat drie plaatsen. Extra plaatsen koop je op ur.io.</string>
-    <string name="team_create_storage">Bij Community gebruikt elk apparaat zijn eigen opslag tot de overstap naar de gehoste Team-opslag voor dat apparaat is voltooid.</string>
     <string name="team_custom_domain">Aangepast domein</string>
     <string name="team_delete_action">Team verwijderen</string>
     <string name="team_delete_effect">Als je %1$s verwijdert, verdwijnen alle teamgegevens en verliezen alle leden hun toegang. Iedereen houdt het eigen account.</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">Groepen en tags in het beleid</string>
     <string name="team_roles_range">Adresbereik</string>
     <string name="team_roles_range_none">Niet ingesteld</string>
-    <string name="team_roles_rules">Rollen en toegangsregels</string>
     <string name="team_roles_search">Rollen, groepen en tags zoeken</string>
     <string name="team_roles_upgrade">Het beleid van het team heeft regels die deze versie van de app niet kan lezen. Werk de app bij.</string>
     <string name="team_rule_added">Toegevoegd</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">Iedereen bevestigt het nieuwe apparaat op een eigen apparaat voordat het persoonlijke projecten kan lezen.</string>
     <string name="team_wait_empty">Voor deze aanmelding zijn geen toelatingsverzoeken van apparaten geverifieerd.</string>
     <string name="team_wait_gone">Dit apparaat wacht niet meer.</string>
-    <string name="team_wait_leave">Je kunt een apparaat nog niet weigeren. Ken je dit niet? Laat het staan. Het krijgt geen toegang tot iemand het goedkeurt.</string>
     <string name="team_wait_matches">Het klopt. Goedkeuren</string>
     <string name="team_wait_no_match">Het klopt niet</string>
     <string name="team_wait_no_match_warning">Keur het niet goed. Misschien probeert iemand anders binnen te komen.</string>

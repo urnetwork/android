@@ -111,12 +111,7 @@
     <string name="agent_access_cant">เมื่อทำงานให้คุณ เซสชันนี้ไม่สามารถเรียกใช้คำสั่งเชลล์ เปิดหน้าเว็บ อ่านอีเมลหรือปฏิทิน ใช้เซสชันอื่น หรือเปลี่ยนสิ่งที่คนอื่นในทีมอ่านได้ %1$s จะอ่านคำตอบก่อนและตัดสินใจว่าคุณจะได้รับหรือไม่</string>
     <string name="agent_access_cant_yours">เมื่อทำงานให้บุคคลนี้ เซสชันไม่สามารถเรียกใช้คำสั่งเชลล์ เปิดหน้าเว็บ อ่านอีเมลหรือปฏิทินของคุณ ใช้เซสชันอื่นของคุณ หรือเปลี่ยนสิ่งที่คนอื่นในทีมอ่านได้ แต่อ่านและแก้ไขไฟล์ที่ใช้ทำงานได้ รวมถึงไฟล์ที่คุณหรือเซสชันของคุณเรียกใช้ภายหลัง คุณจะอ่านคำตอบก่อนและตัดสินใจว่าบุคคลนี้จะได้รับหรือไม่</string>
     <string name="agent_access_copy_asked">harness ของ URnetwork เป็นผู้ทำงานของพวกเขา บนสำเนาเซสชันของคุณใน %1$s เซสชันและไฟล์ของคุณยังคงเหมือนเดิม</string>
-    <string name="agent_access_copy_files">ไฟล์ที่คัดลอก: %1$d</string>
-    <string name="agent_access_copy_folder">ไฟล์ที่ git ติดตามใน %1$s จะถูกคัดลอกด้วย</string>
-    <string name="agent_access_copy_left_out">ไฟล์ที่เว้นไว้เพราะขนาด จำนวน หรือมีข้อมูลลับอยู่ในไฟล์: %1$d</string>
-    <string name="agent_access_copy_no_folder">ไม่มีการคัดลอกไฟล์: อุปกรณ์นี้ไม่รู้จักโฟลเดอร์ของเซสชัน</string>
     <string name="agent_access_copy_theirs">harness ของ URnetwork เป็นผู้ทำสิ่งที่คุณขอ บนสำเนาของเซสชันนี้ โดยไม่รู้ว่า %1$s ทำอะไรใน %2$s หลังจากสร้างสำเนาแล้ว</string>
-    <string name="agent_access_copy_yours">harness ของ URnetwork เป็นผู้ทำสิ่งที่เพื่อนร่วมทีมขอ บนสำเนาที่สร้างขึ้นเมื่อคุณแสดงเซสชันนี้ ซึ่งก็คือบทสนทนาจนถึงตอนนั้นที่อาจยกมาอ้างในคำตอบได้ โดยไม่ใช้ %1$s และเซสชันกับไฟล์ของคุณยังคงเหมือนเดิม</string>
     <string name="agent_access_empty">ยังไม่มีใครแชร์เซสชัน</string>
     <string name="agent_access_empty_line">หากต้องการแชร์เซสชันของคุณ ให้เปิดเซสชันนั้นแล้วเปิด “แสดงเซสชันนี้ให้ทีมเห็น”</string>
     <string name="agent_access_end_done">%1$s ใช้เซสชันนี้ไม่ได้อีกแล้ว</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">ใช้คำแนะนำ</string>
     <string name="bot_thr_refused">ทำไม่สำเร็จ โปรดอ่านอีกครั้ง</string>
     <string name="bot_thr_reply">ตอบกลับ</string>
-    <string name="bot_thr_reports">การทำงานที่รายงานปัญหานี้ · %1$d</string>
     <string name="bot_thr_restore">กู้คืน</string>
     <string name="bot_thr_review">ตรวจสอบ</string>
     <string name="bot_thr_review_search">ค้นหาในการตรวจทานนี้</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">การตั้งค่าและไฟล์ของเครือข่ายนี้อยู่ในอุปกรณ์ของคุณเอง คุณจึงเช่าเอนเคลฟที่นี่ไม่ได้</string>
     <string name="compute_launch_no_sellers">ตอนนี้ไม่มีผู้ขายรายใดเสนอเครื่องนี้</string>
     <string name="compute_launch_price">ราคา</string>
-    <string name="compute_launch_read_first">อ่านข้อความด้านบนก่อน</string>
     <string name="compute_launch_reserve">สำรองเดือนนี้</string>
     <string name="compute_launch_seller">เลือกผู้ขายก่อน</string>
     <string name="compute_launch_sellers">ผู้ขาย</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">ยังไม่มีการใช้จ่าย</string>
     <string name="compute_other_off">%1$s จะไม่ต่ออายุ วันที่ชำระแล้วจะเพิ่มเข้าใน %2$s</string>
     <string name="compute_other_renews">%1$s ยังคงต่ออายุในวันที่ %2$s</string>
-    <string name="compute_pay_added">ชำระแล้ว เพิ่มเครดิต %1$s แล้ว</string>
     <string name="compute_pay_adding">ชำระแล้ว การเพิ่มอาจใช้เวลาไม่กี่นาที</string>
     <string name="compute_pay_again">ชำระอีกครั้ง</string>
     <string name="compute_pay_again_from">คุณชำระอีกครั้งได้ตั้งแต่ %1$s</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">การประมวลผลถูกระงับ: ระบบปฏิเสธโมเดลระยะไกลและหยุดเอนเคลฟจนกว่าจะเพิ่มเครดิต</string>
     <string name="compute_storage_first">ส่วนนี้จะถูกใช้ก่อน ยอดคงเหลือของคุณจ่ายเฉพาะส่วนที่จัดเก็บเกินจากนี้</string>
     <string name="compute_storage_included">พื้นที่จัดเก็บที่รวมอยู่</string>
-    <string name="compute_storage_move_files">ไฟล์เหล่านี้อ่านได้อย่างเดียว หากต้องการย้ายไปยังพื้นที่เก็บข้อมูลแยกในเครื่อง ให้เรียกใช้คำสั่ง %1$s บนคอมพิวเตอร์</string>
     <string name="compute_storage_reserve">กันไว้สำหรับการเก็บรักษาข้อมูล</string>
     <string name="compute_storage_used_of">%1$s จาก %2$s</string>
     <string name="compute_takes_over_app_store">วันที่เหลือของ %1$s ถึง %2$s จะเพิ่มเข้าในแพ็กเกจนี้ หลังซื้อแล้ว โปรดยกเลิกการต่ออายุใน App Store</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">คุณจะสูญเสียสิทธิ์เข้าสู่ระบบ สมาชิกภาพในทุกทีม และเครือข่ายส่วนตัวหากมี ทีมจะยังคงอยู่</string>
     <string name="delete_account_last_owner">เปิด %1$s (%2$s) แล้วตั้งสมาชิกคนอื่นเป็นเจ้าของก่อนลบบัญชี</string>
-    <string name="delete_account_save_first">บันทึกสิ่งที่คุณต้องการเก็บไว้ก่อน สำเนาที่ส่งออกจะยังเข้ารหัสอยู่ และไม่มีสิ่งใดเปิดได้เมื่อบัญชีถูกลบแล้ว</string>
     <string name="delete_account_storage_either">หากเครือข่ายส่วนตัวของคุณมีอีเมล ข้อมูลเข้าสู่ระบบที่บันทึกไว้ เซสชันบอต หรือไฟล์ คุณจะเสียข้อมูลเหล่านั้นถาวร สิ่งที่ URnetwork เก็บไว้และสิ่งที่อยู่ในอุปกรณ์นี้จะถูกลบ และแอปจะเปิดสิ่งที่อยู่ในอุปกรณ์อื่นของคุณไม่ได้อีก</string>
     <string name="delete_account_storage_hosted">อีเมล ข้อมูลเข้าสู่ระบบที่บันทึกไว้ เซสชันบอต และไฟล์ของคุณบน URnetwork จะถูกลบถาวร ไม่มีใครกู้คืนได้</string>
     <string name="delete_account_storage_own_devices">อีเมล ข้อมูลเข้าสู่ระบบที่บันทึกไว้ เซสชันบอต และไฟล์ของคุณอยู่ในอุปกรณ์ของคุณเอง และ URnetwork ไม่มีสำเนา การลบบัญชีจะลบข้อมูลเหล่านี้ออกจากอุปกรณ์นี้ถาวร ในอุปกรณ์อื่นของคุณข้อมูลจะยังอยู่จนกว่าคุณจะลบที่นั่น แต่แอปจะเปิดไม่ได้อีก</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">ไม่สำเร็จ ลองอีกครั้ง</string>
     <string name="lost_keys_start">เริ่มใหม่</string>
     <string name="lost_keys_start_back">คุณกลับไปใช้อุปกรณ์เดิมได้ด้วยรหัสกู้คืนจนกว่าอุปกรณ์อื่นจะอนุมัติเครื่องนี้ หลังจากนั้นสิ่งที่เก็บไว้ที่นี่จะหายไป อุปกรณ์เดิมจะอยู่ในรายการของคุณจนกว่าคุณจะเพิกถอน</string>
-    <string name="lost_keys_start_back_pass">คุณกลับไปใช้อุปกรณ์เดิมได้ด้วยวลีรหัสผ่านเดิมจนกว่าอุปกรณ์อื่นจะอนุมัติเครื่องนี้ หลังจากนั้นสิ่งที่เก็บไว้ที่นี่จะหายไป อุปกรณ์เดิมจะอยู่ในรายการของคุณจนกว่าคุณจะเพิกถอน</string>
     <string name="lost_keys_start_body">สิ่งที่เก็บไว้สำหรับเครือข่ายนี้จะหายไป หากนี่เป็นอุปกรณ์เดียวของคุณ ทุกสิ่งที่อุปกรณ์นี้เท่านั้นเปิดได้จะหายไปด้วย อุปกรณ์เดิมจะอยู่ในรายการของคุณจนกว่าคุณจะเพิกถอน</string>
     <string name="lost_keys_start_changed">ผู้ที่อนุมัติอุปกรณ์นี้ได้เปลี่ยนไปแล้ว ตรวจสอบด้านบน แล้วลองอีกครั้ง</string>
     <string name="lost_keys_start_failed">ไม่มีอะไรเปลี่ยนแปลง ลองอีกครั้ง</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">ทีมของคุณอนุญาตโมเดลใน TEE หรือบนอุปกรณ์ของคุณ</string>
     <string name="models_team_unsupported_harness">ทีมของคุณไม่อนุญาตให้ใช้ %1$s</string>
     <string name="models_tee_only">เฉพาะ TEE</string>
-    <string name="models_tee_only_active">เปิดใช้เฉพาะ TEE อยู่</string>
-    <string name="models_tee_only_scope">เฉพาะโมเดลบนอุปกรณ์ของคุณและฮาร์ดแวร์ที่ผ่านการตรวจสอบเท่านั้นที่อ่านงานผ่าน URnetwork ระบบจะไม่ใช้แพ็กเกจของคุณหรือส่งงานไปยังเครื่องมือเขียนโค้ดของคุณ เครื่องมือจะได้รับไฟล์และอีเมลผ่าน ur เฉพาะเมื่อเรียกโมเดลผ่าน ur เท่านั้น เอเจนต์จะขออนุญาตก่อนเขียนถึงฝ่ายสนับสนุน</string>
     <string name="models_title">โมเดล</string>
     <string name="models_unread">อ่านรายการโมเดลไม่ได้</string>
     <string name="models_unreadable">อ่านการตั้งค่านี้ไม่ได้ จึงไม่อนุญาตโมเดลใดเลย</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">แจ้งเตือนก่อนเรียกเก็บเงิน</string>
     <string name="offer_timeline_today">วันนี้</string>
     <string name="offer_timeline_trial_starts">เริ่มทดลองใช้ฟรี</string>
-    <string name="old_passphrase">วลีรหัสผ่านเดิม</string>
     <string name="old_versions_check_dates">ตั้งแต่ %1$s ถึง %2$s</string>
     <string name="old_versions_check_title">ลบเวอร์ชันเก่าของ</string>
     <string name="old_versions_checking">กำลังตรวจดูว่าการดำเนินการนี้จะลบอะไรบ้าง ยังไม่มีอะไรถูกลบ</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">เปิด ur.io ในเบราว์เซอร์ของคุณ</string>
     <string name="or">หรือ</string>
     <string name="other_device_admin_approval">ต้องได้รับการอนุมัติจากผู้ดูแลระบบอีกคน ระหว่างนั้นอุปกรณ์จะหยุดชั่วคราวและไม่ได้รับข้อมูลใหม่</string>
-    <string name="other_device_compromise">อาจมีคนใช้อุปกรณ์นี้</string>
     <string name="other_device_compromise_effect">สิ่งที่อุปกรณ์ทำหลังจากครั้งล่าสุดที่อยู่กับคุณจะไม่นับอีกต่อไป</string>
     <string name="other_device_confirm">เพิกถอนสิทธิ์ของ %1$s ไหม</string>
     <string name="other_device_confirm_body">การดำเนินการนี้ย้อนกลับไม่ได้ หากจะใช้อุปกรณ์อีก ต้องเพิ่มใหม่</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">คุณมีอุปกรณ์นี้อยู่กับตัวครั้งสุดท้ายเมื่อใด</string>
     <string name="other_device_live">ใช้งานอยู่</string>
     <string name="other_device_lose">อาจสูญหายไปพร้อมกับอุปกรณ์นี้</string>
-    <string name="other_device_lost">อุปกรณ์สูญหาย</string>
     <string name="other_device_lost_effect">อุปกรณ์จะไม่ได้รับข้อมูลใหม่และจะดำเนินการแทนคุณไม่ได้ ข้อมูลที่ดาวน์โหลดแล้วจะยังอยู่ในอุปกรณ์</string>
     <string name="other_device_moving">พื้นที่จัดเก็บของคุณยังย้ายออกจาก %1$s ไม่เสร็จ สิ่งที่ยังมาไม่ถึงมีอยู่ที่นั่นเท่านั้น จึงยังนำอุปกรณ์นี้ออกไม่ได้ในตอนนี้</string>
     <string name="other_device_no_key_here">ต้องยืนยันตัวบุคคล แต่อุปกรณ์นี้ไม่มีคีย์สำหรับการยืนยัน โปรดใช้อุปกรณ์อื่น</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">รอต่อไป</string>
     <string name="storage_move_no_room">ปลายทางมีพื้นที่ไม่พอ</string>
     <string name="storage_move_none">ไม่มีอะไรให้ย้าย</string>
-    <string name="storage_move_not_on_phone">โทรศัพท์เครื่องนี้ยังย้ายพื้นที่จัดเก็บของตัวเองไม่ได้ ข้อมูลจะอยู่บนโทรศัพท์เครื่องนี้ต่อไป</string>
     <string name="storage_move_now">กำลังย้าย %1$s</string>
     <string name="storage_move_offer_action">ย้ายและดำเนินการต่อ</string>
     <string name="storage_move_offer_cost">ส่วนที่เกินจากนั้นจ่ายจากเครดิตของคุณ ประมาณ %1$s ต่อเดือน</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">สิ่งที่อุปกรณ์นี้จัดเก็บไว้ตั้งแต่ %1$s จะยังอยู่ที่นี่เช่นกัน พื้นที่จัดเก็บทั้งสองจะไม่ถูกรวมกัน คุณเป็นผู้เลือกว่าอุปกรณ์นี้จะใช้พื้นที่ใด</string>
     <string name="take_back_title">กลับไปใช้อุปกรณ์เดิม</string>
     <string name="take_back_unchecked">ต้องตรวจสอบเรื่องนี้ทางออนไลน์ เชื่อมต่ออินเทอร์เน็ต แล้วลองอีกครั้ง</string>
-    <string name="take_back_wrong_pass">นี่ไม่ใช่วลีรหัสผ่านของอุปกรณ์เดิม</string>
     <string name="takeout_about">คัดลอกไฟล์ ที่เก็บ อีเมล เซสชัน และโปรแกรมของคุณเป็นไฟล์ที่เปิดได้ด้วยโปรแกรมทั่วไป ไม่มีอะไรที่นี่ถูกเปลี่ยนหรือลบ</string>
     <string name="takeout_before_delete">คัดลอกทุกอย่างออกมาก่อน</string>
     <string name="takeout_before_delete_personal">หากคุณมีเครือข่ายส่วนตัว ให้สลับไปที่เครือข่ายนั้นก่อนแล้วคัดลอกทุกอย่างออกมาที่นั่น สำเนาที่ทำที่นี่ไม่มีอะไรจากเครือข่ายนั้นเลย</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">เมื่ออัปเกรดเครือข่ายส่วนบุคคล ระบบจะคืนมูลค่าของวัน Pro ที่ยังไม่ได้ใช้เป็นเครดิต</string>
     <string name="team_create_features">เพิ่มผู้คนและอุปกรณ์ กำหนดช่วงที่อยู่ให้แต่ละบทบาท และใช้ระบบลงชื่อเข้าใช้และโดเมนของคุณเอง แต่ละที่นั่งเพิ่มขีดจำกัดของทีมใกล้เคียงกับแพ็กเกจ Pro หนึ่งแพ็กเกจ</string>
     <string name="team_create_seats">การสมัครผ่าน Google Play รวมสามที่นั่ง ซื้อที่นั่งเพิ่มได้ที่ ur.io</string>
-    <string name="team_create_storage">ในแพ็กเกจ Community อุปกรณ์แต่ละเครื่องจะใช้พื้นที่จัดเก็บของตัวเองต่อไปจนกว่าจะย้ายไปยังพื้นที่จัดเก็บที่โฮสต์ของ Team เสร็จสิ้น</string>
     <string name="team_custom_domain">โดเมนที่กำหนดเอง</string>
     <string name="team_delete_action">ลบทีม</string>
     <string name="team_delete_effect">การลบ %1$s จะลบข้อมูลและยุติสิทธิ์เข้าถึงของสมาชิกทุกคน ทุกคนยังมีบัญชีของตนเอง</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">กลุ่มและแท็กในนโยบาย</string>
     <string name="team_roles_range">ช่วงที่อยู่</string>
     <string name="team_roles_range_none">ยังไม่ได้ตั้งค่า</string>
-    <string name="team_roles_rules">บทบาทและกฎการเข้าถึง</string>
     <string name="team_roles_search">ค้นหาบทบาท กลุ่ม และแท็ก</string>
     <string name="team_roles_upgrade">นโยบายของทีมมีกฎที่แอปเวอร์ชันนี้อ่านไม่ได้ โปรดอัปเดตแอป</string>
     <string name="team_rule_added">เพิ่มแล้ว</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">แต่ละคนต้องยืนยันอุปกรณ์ใหม่บนอุปกรณ์ของตนก่อน จึงจะอ่านโปรเจกต์ส่วนตัวได้</string>
     <string name="team_wait_empty">ไม่พบคำขอเข้าร่วมของอุปกรณ์ที่ยืนยันได้สำหรับการลงชื่อเข้าใช้นี้</string>
     <string name="team_wait_gone">อุปกรณ์นี้ไม่ได้รออยู่แล้ว</string>
-    <string name="team_wait_leave">ยังปฏิเสธอุปกรณ์ไม่ได้ หากไม่รู้จักเครื่องนี้ ให้ปล่อยไว้ จะเข้าถึงไม่ได้จนกว่าจะมีคนอนุมัติ</string>
     <string name="team_wait_matches">ตรงกัน อนุมัติ</string>
     <string name="team_wait_no_match">ไม่ตรงกัน</string>
     <string name="team_wait_no_match_warning">อย่าอนุมัติ อาจมีคนอื่นกำลังพยายามเข้ามา</string>

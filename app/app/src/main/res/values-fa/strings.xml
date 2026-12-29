@@ -111,12 +111,7 @@
     <string name="agent_access_cant">برای شما نمی‌تواند فرمان شل اجرا کند، صفحهٔ وب باز کند، ایمیل یا تقویم بخواند، از نشست‌های دیگر استفاده کند یا آنچه را دیگران در تیم می‌توانند بخوانند تغییر دهد. %1$s پاسخ آن را اول می‌خواند و تصمیم می‌گیرد به شما برسد یا نه.</string>
     <string name="agent_access_cant_yours">برای این شخص نمی‌تواند فرمان شل اجرا کند، صفحهٔ وب باز کند، ایمیل یا تقویم شما را بخواند، از نشست‌های دیگر شما استفاده کند یا آنچه را دیگران در تیم می‌توانند بخوانند تغییر دهد. می‌تواند فایل‌هایی را که با آن‌ها کار می‌کند بخواند و تغییر دهد، حتی آن‌هایی را که شما یا نشست‌هایتان بعداً اجرا می‌کنید. شما پاسخ آن را اول می‌خوانید و تصمیم می‌گیرید به این شخص برسد یا نه.</string>
     <string name="agent_access_copy_asked">هارنس URnetwork روی کارهای آن‌ها کار می‌کند، روی نسخه‌ای از نشست شما در %1$s. نشست و فایل‌های شما همان‌طور که هستند می‌مانند.</string>
-    <string name="agent_access_copy_files">فایل‌های کپی‌شده: %1$d</string>
-    <string name="agent_access_copy_folder">فایل‌هایی که git در %1$s ردیابی می‌کند نیز کپی می‌شوند.</string>
-    <string name="agent_access_copy_left_out">فایل‌هایی که به دلیل اندازه، تعداد یا رمزی در آن‌ها کنار گذاشته شدند: %1$d</string>
-    <string name="agent_access_copy_no_folder">هیچ فایلی کپی نمی‌شود: این دستگاه پوشه‌ای برای این نشست نمی‌شناسد.</string>
     <string name="agent_access_copy_theirs">هارنس URnetwork روی آنچه می‌خواهید کار می‌کند، روی نسخه‌ای از این نشست. نمی‌داند %1$s پس از ساخته شدن نسخه در %2$s چه کرده است.</string>
-    <string name="agent_access_copy_yours">هارنس URnetwork روی آنچه هم‌تیمی‌ها می‌خواهند کار می‌کند، روی نسخه‌ای که هنگام نشان دادن این نشست ساخته می‌شود: گفتگو تا آن لحظه، که می‌تواند در پاسخ از آن نقل کند. از %1$s استفاده نمی‌کند، و نشست و فایل‌های شما همان‌طور که هستند می‌مانند.</string>
     <string name="agent_access_empty">هنوز کسی نشستی را هم‌رسانی نکرده است</string>
     <string name="agent_access_empty_line">برای هم‌رسانی یکی از نشست‌های خود، آن را باز کنید و «نشان دادن این نشست به تیم» را روشن کنید.</string>
     <string name="agent_access_end_done">%1$s دیگر نمی‌تواند از این نشست استفاده کند</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">استفاده از پیشنهاد</string>
     <string name="bot_thr_refused">این کار انجام نشد. دوباره بخوانید.</string>
     <string name="bot_thr_reply">پاسخ</string>
-    <string name="bot_thr_reports">اجراهای گزارش‌دهندهٔ این مشکل: %1$d</string>
     <string name="bot_thr_restore">بازیابی</string>
     <string name="bot_thr_review">بررسی</string>
     <string name="bot_thr_review_search">جستجو در این مرور</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">تنظیمات و فایل‌های این شبکه روی دستگاه‌های خودتان است. به همین دلیل نمی‌توانید اینجا محفظهٔ امن اجاره کنید.</string>
     <string name="compute_launch_no_sellers">اکنون هیچ فروشنده‌ای این ماشین را ارائه نمی‌کند.</string>
     <string name="compute_launch_price">قیمت</string>
-    <string name="compute_launch_read_first">ابتدا متن بالا را بخوانید.</string>
     <string name="compute_launch_reserve">رزرو این ماه</string>
     <string name="compute_launch_seller">ابتدا یک فروشنده انتخاب کنید.</string>
     <string name="compute_launch_sellers">فروشنده</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">هنوز چیزی خرج نشده است.</string>
     <string name="compute_other_off">%1$s تمدید نمی‌شود. روزهای پرداخت‌شده آن به %2$s اضافه می‌شود.</string>
     <string name="compute_other_renews">%1$s هنوز در %2$s تمدید می‌شود</string>
-    <string name="compute_pay_added">پرداخت شد. %1$s اعتبار اضافه شد.</string>
     <string name="compute_pay_adding">پرداخت شد. افزودن آن ممکن است چند دقیقه طول بکشد.</string>
     <string name="compute_pay_again">پرداخت دوباره</string>
     <string name="compute_pay_again_from">از %1$s می‌توانید دوباره پرداخت کنید.</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">محاسبات معلق است: مدل‌های راه‌دور رد می‌شوند و انکلیوها تا افزودن اعتبار متوقف می‌مانند.</string>
     <string name="compute_storage_first">نخست این مصرف می‌شود. موجودی شما فقط هزینهٔ آنچه را بیش از آن ذخیره شده می‌پردازد.</string>
     <string name="compute_storage_included">فضای ذخیره‌سازی موجود در طرح</string>
-    <string name="compute_storage_move_files">این فایل‌ها فقط خواندنی هستند. برای انتقال آن‌ها به فضاهای ذخیره‌سازی محلی مجزا، دستور %1$s را در رایانه اجرا کنید.</string>
     <string name="compute_storage_reserve">رزروشده برای نگهداری فضای ذخیره‌سازی</string>
     <string name="compute_storage_used_of">%1$s از %2$s</string>
     <string name="compute_takes_over_app_store">روزهای %1$s تا %2$s به این طرح اضافه می‌شود. پس از خرید، تمدید آن را در App Store پایان دهید.</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">دسترسی به حساب، عضویت در همهٔ تیم‌ها و شبکهٔ شخصی خود را در صورت وجود از دست می‌دهید. تیم‌ها باقی می‌مانند.</string>
     <string name="delete_account_last_owner">پیش از حذف حساب، %1$s (%2$s) را باز کنید و عضو دیگری را مالک کنید.</string>
-    <string name="delete_account_save_first">اول آنچه را می‌خواهید نگه دارید ذخیره کنید. نسخهٔ برون‌بری‌شده رمزگذاری‌شده می‌ماند و پس از حذف حساب هیچ‌چیز نمی‌تواند آن را باز کند.</string>
     <string name="delete_account_storage_either">اگر شبکهٔ شخصی شما ایمیل، اطلاعات ورود ذخیره‌شده، نشست Bot یا فایل دارد، آن‌ها را برای همیشه از دست می‌دهید: آنچه URnetwork ذخیره کرده و آنچه روی این دستگاه است حذف می‌شود و برنامه دیگر نمی‌تواند آنچه را روی دستگاه‌های دیگرتان است باز کند.</string>
     <string name="delete_account_storage_hosted">ایمیل، اطلاعات ورود ذخیره‌شده، نشست‌های Bot و فایل‌های شما در URnetwork برای همیشه حذف می‌شوند. هیچ‌کس نمی‌تواند آن‌ها را برگرداند.</string>
     <string name="delete_account_storage_own_devices">ایمیل، اطلاعات ورود ذخیره‌شده، نشست‌های Bot و فایل‌های شما روی دستگاه‌های خودتان است و URnetwork نسخه‌ای از آن‌ها ندارد. حذف حساب آن‌ها را برای همیشه از این دستگاه پاک می‌کند. روی دستگاه‌های دیگرتان می‌مانند تا آنجا پاکشان کنید، اما برنامه دیگر نمی‌تواند بازشان کند.</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">نشد. دوباره تلاش کنید.</string>
     <string name="lost_keys_start">شروع از نو</string>
     <string name="lost_keys_start_back">تا زمانی که دستگاه دیگری این دستگاه را تأیید کند، می‌توانید با کد بازیابی به دستگاه قدیمی برگردید. پس از آن، آنچه اینجا نگه داشته بود از دست می‌رود. دستگاه قدیمی تا زمانی که مجوزش را لغو کنید در فهرست شما می‌ماند.</string>
-    <string name="lost_keys_start_back_pass">تا زمانی که دستگاه دیگری این دستگاه را تأیید کند، می‌توانید با عبارت عبور قدیمی به دستگاه قدیمی برگردید. پس از آن، آنچه اینجا نگه داشته بود از دست می‌رود. دستگاه قدیمی تا زمانی که مجوزش را لغو کنید در فهرست شما می‌ماند.</string>
     <string name="lost_keys_start_body">آنچه برای این شبکه نگه داشته بود از دست می‌رود. اگر این تنها دستگاه شماست، هر چیزی هم که فقط این دستگاه می‌توانست باز کند از دست می‌رود. دستگاه قدیمی تا زمانی که مجوزش را لغو کنید در فهرست شما می‌ماند.</string>
     <string name="lost_keys_start_changed">کسی که می‌تواند این دستگاه را تأیید کند تغییر کرده است. بالا را بررسی کنید و دوباره تلاش کنید.</string>
     <string name="lost_keys_start_failed">چیزی تغییر نکرد. دوباره تلاش کنید.</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">تیم شما مدل‌ها را در محیط اجرای مورد اعتماد (TEE) یا در دستگاه شما مجاز می‌داند</string>
     <string name="models_team_unsupported_harness">تیم شما اجازهٔ استفاده از %1$s را نمی‌دهد</string>
     <string name="models_tee_only">فقط TEE</string>
-    <string name="models_tee_only_active">گزینهٔ «فقط TEE» روشن است</string>
-    <string name="models_tee_only_scope">فقط مدل‌های روی دستگاه‌های شما و سخت‌افزار تأییدشده می‌توانند کارتان را از طریق URnetwork بخوانند. از اشتراک‌هایتان استفاده نمی‌شود و کاری به ابزارهای برنامه‌نویسی شما ارسال نمی‌شود. این ابزارها فقط وقتی فایل‌ها و ایمیل‌هایتان را از طریق ur دریافت می‌کنند که درخواست‌های مدل را از طریق ur بفرستند. عامل‌هایتان پیش از نوشتن به پشتیبانی اجازه می‌گیرند.</string>
     <string name="models_title">مدل‌ها</string>
     <string name="models_unread">مدل‌ها خوانده نشد.</string>
     <string name="models_unreadable">این تنظیمات خوانده نشد، بنابراین هیچ مدلی مجاز نیست.</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">یادآوری پیش از کسر هزینه</string>
     <string name="offer_timeline_today">امروز</string>
     <string name="offer_timeline_trial_starts">دورهٔ آزمایشی رایگان آغاز می‌شود</string>
-    <string name="old_passphrase">عبارت عبور قدیمی</string>
     <string name="old_versions_check_dates">از %1$s تا %2$s</string>
     <string name="old_versions_check_title">حذف نسخه‌های قدیمی</string>
     <string name="old_versions_checking">در حال بررسی اینکه چه چیزی حذف می‌شود. هنوز چیزی حذف نشده است.</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">سایت ur.io را در مرورگر شما باز می‌کند.</string>
     <string name="or">یا</string>
     <string name="other_device_admin_approval">تأیید مدیر دیگری لازم است. تا آن زمان دستگاه متوقف می‌شود و چیز تازه‌ای دریافت نمی‌کند.</string>
-    <string name="other_device_compromise">شاید کسی از آن استفاده کرده باشد</string>
     <string name="other_device_compromise_effect">کارهایی که از آخرین باری که همراهتان بود انجام داده دیگر به حساب نمی‌آید.</string>
     <string name="other_device_confirm">دسترسی %1$s لغو شود؟</string>
     <string name="other_device_confirm_body">این کار بازگشت‌پذیر نیست. برای استفاده دوباره، دستگاه باید از نو افزوده شود.</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">آخرین بار چه زمانی این دستگاه در اختیار شما بود؟</string>
     <string name="other_device_live">فعال</string>
     <string name="other_device_lose">ممکن است همراه این دستگاه از دست برود</string>
-    <string name="other_device_lost">دستگاه گم شده است</string>
     <string name="other_device_lost_effect">دستگاه دیگر دادهٔ تازه‌ای دریافت نمی‌کند و نمی‌تواند از طرف شما کاری انجام دهد. آنچه قبلاً دریافت کرده است باقی می‌ماند.</string>
     <string name="other_device_moving">فضای ذخیره‌سازی شما هنوز در حال انتقال از %1$s است. آنچه هنوز نرسیده فقط آنجاست، پس این دستگاه را اکنون نمی‌توان حذف کرد.</string>
     <string name="other_device_no_key_here">تأیید حضور لازم است و این دستگاه کلیدی برای آن ندارد. از دستگاه دیگری استفاده کنید.</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">همچنان منتظر ماندن</string>
     <string name="storage_move_no_room">در مقصد جای کافی نیست</string>
     <string name="storage_move_none">چیزی برای انتقال نیست</string>
-    <string name="storage_move_not_on_phone">این گوشی هنوز نمی‌تواند فضای ذخیره‌سازی‌اش را منتقل کند. این فضا روی همین گوشی می‌ماند.</string>
     <string name="storage_move_now">انتقال %1$s</string>
     <string name="storage_move_offer_action">انتقال و ادامه</string>
     <string name="storage_move_offer_cost">هزینهٔ بیش از آن از اعتبار شما پرداخت می‌شود: حدود %1$s در ماه.</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">آنچه این دستگاه از %1$s ذخیره کرده است نیز اینجا می‌ماند. این دو فضای ذخیره‌سازی با هم ادغام نمی‌شوند. شما انتخاب می‌کنید این دستگاه از کدام استفاده کند.</string>
     <string name="take_back_title">بازگشت به دستگاه قدیمی</string>
     <string name="take_back_unchecked">این باید به‌صورت آنلاین بررسی شود. به اینترنت وصل شوید و دوباره تلاش کنید.</string>
-    <string name="take_back_wrong_pass">این عبارت عبوری نیست که دستگاه قدیمی داشت.</string>
     <string name="takeout_about">فایل‌ها، مخزن‌ها، ایمیل‌ها، نشست‌ها و برنامه‌های شما را در فایل‌هایی کپی می‌کند که با برنامه‌های معمولی باز می‌شوند. اینجا چیزی تغییر نمی‌کند یا حذف نمی‌شود.</string>
     <string name="takeout_before_delete">اول برداشتن همه چیز</string>
     <string name="takeout_before_delete_personal">اگر شبکهٔ شخصی دارید، اول به آن بروید و همه چیز را آنجا بردارید: کپی‌ای که اینجا ساخته شود چیزی از آن ندارد.</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">هنگام ارتقای شبکهٔ شخصی، روزهای استفاده‌نشدهٔ Pro به‌صورت اعتبار محاسبه می‌شوند.</string>
     <string name="team_create_features">افراد و دستگاه‌ها را اضافه کنید، به هر نقش بازهٔ نشانی خودش را بدهید و از روش ورود و دامنهٔ خود استفاده کنید. هر جایگاه سقف‌های تیم را تقریباً به اندازهٔ یک طرح Pro افزایش می‌دهد.</string>
     <string name="team_create_seats">اشتراک Google Play شامل سه جایگاه است. جایگاه‌های بیشتر در ur.io فروخته می‌شوند.</string>
-    <string name="team_create_storage">در طرح Community هر دستگاه تا پایان انتقال به فضای ذخیره‌سازی میزبانی‌شدهٔ Team از فضای خودش استفاده می‌کند.</string>
     <string name="team_custom_domain">دامنهٔ سفارشی</string>
     <string name="team_delete_action">حذف تیم</string>
     <string name="team_delete_effect">حذف %1$s داده‌های تیم و دسترسی همهٔ اعضا را از بین می‌برد. حساب هر نفر باقی می‌ماند.</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">گروه‌ها و برچسب‌های سیاست</string>
     <string name="team_roles_range">بازهٔ نشانی‌ها</string>
     <string name="team_roles_range_none">تنظیم نشده</string>
-    <string name="team_roles_rules">نقش‌ها و قواعد دسترسی</string>
     <string name="team_roles_search">جستجوی نقش‌ها، گروه‌ها و برچسب‌ها</string>
     <string name="team_roles_upgrade">سیاست تیم قانون‌هایی دارد که این نسخهٔ برنامه نمی‌تواند بخواند. برنامه را به‌روز کنید.</string>
     <string name="team_rule_added">افزوده شده</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">هر فرد دستگاه تازه را در یکی از دستگاه‌های خود تأیید می‌کند تا بتواند پروژه‌های شخصی او را بخواند.</string>
     <string name="team_wait_empty">هیچ درخواست ورود دستگاهی برای این نشست تأیید نشد.</string>
     <string name="team_wait_gone">این دستگاه دیگر در انتظار نیست.</string>
-    <string name="team_wait_leave">هنوز نمی‌توانید دستگاهی را رد کنید. اگر این را نمی‌شناسید، رهایش کنید. تا کسی تأییدش نکند دسترسی ندارد.</string>
     <string name="team_wait_matches">یکی است. تأیید</string>
     <string name="team_wait_no_match">یکی نیست</string>
     <string name="team_wait_no_match_warning">آن را تأیید نکنید. شاید کس دیگری می‌خواهد وارد شود.</string>

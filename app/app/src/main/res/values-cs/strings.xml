@@ -111,12 +111,7 @@
     <string name="agent_access_cant">Pro vás nemůže spouštět příkazy shellu, otevírat webové stránky, číst poštu ani kalendáře, používat jiné relace ani měnit, co můžou číst ostatní v týmu. %1$s si její odpověď přečte jako první a rozhodne, jestli ji dostanete.</string>
     <string name="agent_access_cant_yours">Pro tuto osobu nemůže spouštět příkazy shellu, otevírat webové stránky, číst vaši poštu ani kalendář, používat vaše jiné relace ani měnit, co můžou číst ostatní v týmu. Může číst a měnit soubory, se kterými pracuje, i ty, které později spustíte vy nebo vaše relace. Její odpověď si přečtete jako první a rozhodnete, jestli ji osoba dostane.</string>
     <string name="agent_access_copy_asked">Na jejich úkolech pracuje harness URnetwork, na kopii vaší relace v %1$s. Vaše relace a vaše soubory zůstanou, jak jsou.</string>
-    <string name="agent_access_copy_files">Zkopírované soubory: %1$d</string>
-    <string name="agent_access_copy_folder">Zkopírují se také soubory, které git sleduje v %1$s.</string>
-    <string name="agent_access_copy_left_out">Soubory vynechané kvůli velikosti, počtu nebo tajnému údaji v nich: %1$d</string>
-    <string name="agent_access_copy_no_folder">Žádné soubory se nekopírují: toto zařízení nezná žádnou složku relace.</string>
     <string name="agent_access_copy_theirs">Na tom, o co požádáte, pracuje harness URnetwork, na kopii této relace. Neví, co %1$s v %2$s dělal(a) po vytvoření kopie.</string>
-    <string name="agent_access_copy_yours">Na tom, o co požádají kolegové, pracuje harness URnetwork, na kopii, která vznikne, když tuto relaci zpřístupníte: dosavadní konverzace, kterou může v odpovědi citovat. Nepoužívá %1$s a vaše relace a vaše soubory zůstanou, jak jsou.</string>
     <string name="agent_access_empty">Zatím nikdo žádnou relaci nesdílí</string>
     <string name="agent_access_empty_line">Chcete-li sdílet některou svou, otevřete ji a zapněte „Ukázat tuto relaci týmu“.</string>
     <string name="agent_access_end_done">%1$s už tuto relaci nemůže používat</string>
@@ -1636,7 +1631,6 @@
     <string name="bot_thr_recommended">Použít doporučení</string>
     <string name="bot_thr_refused">Tohle se nepodařilo. Přečtěte si to znovu.</string>
     <string name="bot_thr_reply">Odpovědět</string>
-    <string name="bot_thr_reports">Počet běhů hlásících tento problém · %1$d</string>
     <string name="bot_thr_restore">Obnovit</string>
     <string name="bot_thr_review">Zkontrolovat</string>
     <string name="bot_thr_review_search">Hledat v tomto přehledu</string>
@@ -2843,7 +2837,6 @@
     <string name="compute_launch_no_room">Nastavení a soubory této sítě jsou na vašich vlastních zařízeních. Enklávu si tu proto pronajmout nemůžete.</string>
     <string name="compute_launch_no_sellers">Tento stroj teď žádný prodejce nenabízí.</string>
     <string name="compute_launch_price">Cena</string>
-    <string name="compute_launch_read_first">Nejdřív si přečtěte text výše.</string>
     <string name="compute_launch_reserve">Rezervovat tento měsíc</string>
     <string name="compute_launch_seller">Nejdřív vyberte prodejce.</string>
     <string name="compute_launch_sellers">Prodejce</string>
@@ -2865,7 +2858,6 @@
     <string name="compute_no_charges">Zatím nic neutraceno.</string>
     <string name="compute_other_off">%1$s se neobnoví. Jeho zaplacené dny se přičtou k tarifu %2$s.</string>
     <string name="compute_other_renews">%1$s se stále obnoví %2$s</string>
-    <string name="compute_pay_added">Zaplaceno. Přidán kredit %1$s.</string>
     <string name="compute_pay_adding">Zaplaceno. Přidání může trvat několik minut.</string>
     <string name="compute_pay_again">Zaplatit znovu</string>
     <string name="compute_pay_again_from">Znovu zaplatit můžete od %1$s.</string>
@@ -2994,7 +2986,6 @@
     <string name="compute_state_suspended">Výpočty jsou pozastaveny: vzdálené modely se odmítají a enklávy stojí, dokud nepřidáte kredit.</string>
     <string name="compute_storage_first">Toto se čerpá jako první. Z vašeho zůstatku se platí jen to, co je uloženo nad tento rámec.</string>
     <string name="compute_storage_included">Zahrnuté úložiště</string>
-    <string name="compute_storage_move_files">Tyto soubory jsou jen pro čtení. Na místní ostrovy úložiště je přesunete příkazem %1$s v počítači.</string>
     <string name="compute_storage_reserve">Rezervováno na uchování úložiště</string>
     <string name="compute_storage_used_of">%1$s z %2$s</string>
     <string name="compute_takes_over_app_store">Dny tarifu %1$s do %2$s se přičtou k tomuto tarifu. Po nákupu ukončete jeho obnovování v App Storu.</string>
@@ -3240,7 +3231,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Přijdete o přihlášení, členství ve všech týmech a případnou osobní síť. Týmy zůstanou zachovány.</string>
     <string name="delete_account_last_owner">Otevřete %1$s (%2$s) a před smazáním účtu určete jako vlastníka dalšího člena.</string>
-    <string name="delete_account_save_first">Nejdřív si uložte, co si chcete nechat. Exportovaná kopie zůstává zašifrovaná a po smazání účtu ji už nic neotevře.</string>
     <string name="delete_account_storage_either">Pokud je ve vaší osobní síti pošta, uložené přihlašovací údaje, relace bota nebo soubory, nadobro o ně přijdete: co ukládá URnetwork a co je na tomto zařízení, se smaže, a co je na vašich ostatních zařízeních, už aplikace neotevře.</string>
     <string name="delete_account_storage_hosted">Vaše pošta, uložené přihlašovací údaje, relace bota a soubory na URnetwork se nadobro smažou. Nikdo je nedokáže obnovit.</string>
     <string name="delete_account_storage_own_devices">Vaše pošta, uložené přihlašovací údaje, relace bota a soubory jsou na vašich vlastních zařízeních a URnetwork nemá žádnou kopii. Smazání účtu je z tohoto zařízení nadobro vymaže. Na ostatních zařízeních zůstanou, dokud je tam nevymažete, ale aplikace už je neotevře.</string>
@@ -4378,7 +4368,6 @@
     <string name="lost_keys_open_failed">Nepovedlo se to. Zkuste to znovu.</string>
     <string name="lost_keys_start">Začít znovu</string>
     <string name="lost_keys_start_back">Ke starému zařízení se můžete vrátit pomocí kódu pro obnovu, dokud toto zařízení nebude schváleno z jiného zařízení. Potom je ztraceno vše, co si zde uložilo. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
-    <string name="lost_keys_start_back_pass">Ke starému zařízení se můžete vrátit pomocí starého hesla, dokud toto zařízení nebude schváleno z jiného zařízení. Potom je ztraceno vše, co si zde uložilo. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
     <string name="lost_keys_start_body">Co si pro tuto síť uložilo, je ztraceno. Pokud je to vaše jediné zařízení, je ztraceno i vše, co mohlo otevřít jen ono. Staré zařízení zůstane v seznamu, dokud ho neodvoláte.</string>
     <string name="lost_keys_start_changed">Změnilo se, kdo může toto zařízení schválit. Podívejte se výše a zkuste to znovu.</string>
     <string name="lost_keys_start_failed">Nic se nezměnilo. Zkuste to znovu.</string>
@@ -4548,8 +4537,6 @@
     <string name="models_team_tee_floor">Váš tým povoluje modely v TEE nebo na vašem zařízení</string>
     <string name="models_team_unsupported_harness">Váš tým nepovoluje %1$s</string>
     <string name="models_tee_only">Jen TEE</string>
-    <string name="models_tee_only_active">Je zapnutý režim Pouze TEE</string>
-    <string name="models_tee_only_scope">Přes URnetwork mají k vaší práci přístup jen modely na vašich zařízeních a v ověřeném hardwaru. Vaše předplatná se nepoužijí. Vaše programovací nástroje nedostávají úkoly a přes ur získají soubory a poštu jen tehdy, když přes ur volají modely. Agenti se vás před kontaktováním podpory zeptají.</string>
     <string name="models_title">Modely</string>
     <string name="models_unread">Modely se nepodařilo načíst.</string>
     <string name="models_unreadable">Tato nastavení nejdou přečíst, takže není povolen žádný model.</string>
@@ -4972,7 +4959,6 @@
     <string name="offer_timeline_reminder">Připomínka před platbou</string>
     <string name="offer_timeline_today">Dnes</string>
     <string name="offer_timeline_trial_starts">Začíná zkušební období zdarma</string>
-    <string name="old_passphrase">Staré heslo</string>
     <string name="old_versions_check_dates">Od %1$s do %2$s</string>
     <string name="old_versions_check_title">Smazat staré verze</string>
     <string name="old_versions_checking">Zjišťuje se, co se smaže. Zatím se nic nesmazalo.</string>
@@ -5050,7 +5036,6 @@
     <string name="opens_ur_io_in_browser">Otevře ur.io v prohlížeči.</string>
     <string name="or">nebo</string>
     <string name="other_device_admin_approval">Je nutný souhlas dalšího správce. Do té doby by zařízení bylo pozastaveno a nic nového by nedostávalo.</string>
-    <string name="other_device_compromise">Možná ho někdo použil</string>
     <string name="other_device_compromise_effect">Co udělalo od chvíle, kdy jste ho měli naposledy, už se nepočítá.</string>
     <string name="other_device_confirm">Odebrat přístup zařízení %1$s?</string>
     <string name="other_device_confirm_body">Tuto akci nelze vrátit. Chcete-li zařízení znovu používat, musíte ho přidat znovu.</string>
@@ -5086,7 +5071,6 @@
     <string name="other_device_last_held">Kdy jste toto zařízení měli naposledy?</string>
     <string name="other_device_live">Aktivní</string>
     <string name="other_device_lose">Může být s tímto zařízením ztraceno</string>
-    <string name="other_device_lost">Zařízení je ztracené</string>
     <string name="other_device_lost_effect">Zařízení již nic nového neobdrží a nemůže jednat vaším jménem. Již stažená data mu zůstanou.</string>
     <string name="other_device_moving">Vaše úložiště se ze zařízení %1$s ještě přesouvá. Co ještě nedorazilo, je jen tam, proto zařízení teď nejde odebrat.</string>
     <string name="other_device_no_key_here">Je třeba ověřit přítomnost, ale toto zařízení k tomu nemá klíč. Použijte jiné.</string>
@@ -7140,7 +7124,6 @@
     <string name="storage_move_lost_wait">Čekat dál</string>
     <string name="storage_move_no_room">V cíli není dost místa</string>
     <string name="storage_move_none">Není co přesouvat</string>
-    <string name="storage_move_not_on_phone">Tento telefon zatím nemůže své úložiště přesunout. Zůstává v tomto telefonu.</string>
     <string name="storage_move_now">Přesouvá se %1$s</string>
     <string name="storage_move_offer_action">Přesunout a pokračovat</string>
     <string name="storage_move_offer_cost">Co je nad to, se platí z vašeho kreditu: asi %1$s měsíčně.</string>
@@ -7487,7 +7470,6 @@
     <string name="take_back_stays">To, co toto zařízení uložilo od %1$s, zde zůstane také. Obě úložiště se nespojí. Vy vyberete, které toto zařízení používá.</string>
     <string name="take_back_title">Vrátit se ke starému zařízení</string>
     <string name="take_back_unchecked">To je třeba ověřit online. Připojte se a zkuste to znovu.</string>
-    <string name="take_back_wrong_pass">Tohle heslo staré zařízení nemělo.</string>
     <string name="takeout_about">Zkopíruje vaše soubory, repozitáře, poštu, relace a programy do souborů, které jde otevřít v běžných programech. Nic se tu nezmění ani nesmaže.</string>
     <string name="takeout_before_delete">Nejdřív si vzít všechno</string>
     <string name="takeout_before_delete_personal">Pokud máte osobní síť, nejdřív na ni přepněte a vezměte si všechno tam: v kopii vytvořené tady z ní nic není.</string>
@@ -7704,7 +7686,6 @@
     <string name="team_create_credit">Při upgradu osobní sítě se nevyužité dny tarifu Pro započtou jako kredit.</string>
     <string name="team_create_features">Přidejte lidi a zařízení, přidělte každé roli vlastní rozsah adres a použijte vlastní přihlašování a doménu. Každé místo navýší limity týmu přibližně o limity jednoho tarifu Pro.</string>
     <string name="team_create_seats">Předplatné Google Play zahrnuje tři místa. Další místa se kupují na ur.io.</string>
-    <string name="team_create_storage">V tarifu Community každé zařízení používá vlastní úložiště až do dokončení přesunu do hostovaného úložiště Team.</string>
     <string name="team_custom_domain">Vlastní doména</string>
     <string name="team_delete_action">Smazat tým</string>
     <string name="team_delete_effect">Smazání týmu %1$s odstraní jeho data a ukončí přístup všech členů. Osobní účty zůstanou zachovány.</string>
@@ -8063,7 +8044,6 @@
     <string name="team_roles_policy_groups">Skupiny a štítky v zásadách</string>
     <string name="team_roles_range">Rozsah adres</string>
     <string name="team_roles_range_none">Nenastaveno</string>
-    <string name="team_roles_rules">Role a pravidla přístupu</string>
     <string name="team_roles_search">Hledat role, skupiny a štítky</string>
     <string name="team_roles_upgrade">V zásadách týmu jsou pravidla, která tato verze aplikace neumí přečíst. Aktualizujte aplikaci.</string>
     <string name="team_rule_added">Přidáno</string>
@@ -8320,7 +8300,6 @@
     <string name="team_wait_confirm_own">Každý potvrdí nové zařízení na některém ze svých, než bude moci číst jeho osobní projekty.</string>
     <string name="team_wait_empty">Pro toto přihlášení nebylo ověřeno žádné přijetí zařízení.</string>
     <string name="team_wait_gone">Toto zařízení už nečeká.</string>
-    <string name="team_wait_leave">Zařízení zatím nejde odmítnout. Pokud ho neznáte, nechte ho být. Bez schválení nezíská přístup.</string>
     <string name="team_wait_matches">Souhlasí. Schválit</string>
     <string name="team_wait_no_match">Nesouhlasí</string>
     <string name="team_wait_no_match_warning">Neschvalujte ho. Možná se dovnitř snaží dostat někdo jiný.</string>

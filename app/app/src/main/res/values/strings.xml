@@ -111,12 +111,7 @@
     <string name="agent_access_cant">For you it can\'t run shell commands, open web pages, read mail or calendars, use other sessions, or change what others in the team can read. %1$s reads its answer first and decides whether you get it.</string>
     <string name="agent_access_cant_yours">For them it can\'t run shell commands, open web pages, read your mail or calendar, use your other sessions, or change what others in the team can read. It can read and change the files it works with, also ones that you or your sessions run later. You read its answer first and decide whether they get it.</string>
     <string name="agent_access_copy_asked">Their tasks are worked on by URnetwork\'s harness, on a copy of your session in %1$s. Your session and your files stay as they are.</string>
-    <string name="agent_access_copy_files">Copied files: %1$d</string>
-    <string name="agent_access_copy_folder">The files that git tracks in %1$s are copied too.</string>
-    <string name="agent_access_copy_left_out">Files left out because of their size, their number, or a secret in them: %1$d</string>
-    <string name="agent_access_copy_no_folder">No files are copied: this device knows no folder of the session.</string>
     <string name="agent_access_copy_theirs">What you ask for is worked on by URnetwork\'s harness, on a copy of this session. It doesn\'t know what %1$s did in %2$s after the copy was made.</string>
-    <string name="agent_access_copy_yours">What teammates ask for is worked on by URnetwork\'s harness, on a copy that is made when you show this session: the conversation so far, which it can quote in an answer. It doesn\'t use %1$s, and your session and your files stay as they are.</string>
     <string name="agent_access_empty">Nobody shares a session yet</string>
     <string name="agent_access_empty_line">To share one of yours, open it and turn on “Show this session to the team”.</string>
     <string name="agent_access_end_done">%1$s can\'t use this session any more</string>
@@ -1639,7 +1634,6 @@
     <string name="bot_thr_recommended">Use recommendation</string>
     <string name="bot_thr_refused">This couldn’t be done. Read it again.</string>
     <string name="bot_thr_reply">Reply</string>
-    <string name="bot_thr_reports">Runs reporting this problem · %1$d</string>
     <string name="bot_thr_restore">Restore</string>
     <string name="bot_thr_review">Review</string>
     <string name="bot_thr_review_search">Search this review</string>
@@ -2849,7 +2843,6 @@
     <string name="compute_launch_no_room">This network’s settings and files are on your own devices. So you can’t rent an enclave here.</string>
     <string name="compute_launch_no_sellers">No seller offers this machine right now.</string>
     <string name="compute_launch_price">Price</string>
-    <string name="compute_launch_read_first">Read the text above first.</string>
     <string name="compute_launch_reserve">Reserve this month</string>
     <string name="compute_launch_seller">Choose a seller first.</string>
     <string name="compute_launch_sellers">Seller</string>
@@ -2871,7 +2864,6 @@
     <string name="compute_no_charges">Nothing spent yet.</string>
     <string name="compute_other_off">%1$s won’t renew. Its paid days are added to %2$s.</string>
     <string name="compute_other_renews">%1$s still renews on %2$s</string>
-    <string name="compute_pay_added">Paid. %1$s of credit was added.</string>
     <string name="compute_pay_adding">Paid. Adding it can take a few minutes.</string>
     <string name="compute_pay_again">Pay again</string>
     <string name="compute_pay_again_from">You can pay again from %1$s.</string>
@@ -3000,7 +2992,6 @@
     <string name="compute_state_suspended">Compute is suspended: remote models are refused and enclaves stopped until credit is added.</string>
     <string name="compute_storage_first">This is used first. Your balance pays only for what’s stored above it.</string>
     <string name="compute_storage_included">Included storage</string>
-    <string name="compute_storage_move_files">These files are read-only. To move them to local storage islands, run %1$s on your computer.</string>
     <string name="compute_storage_reserve">Reserved for storage retention</string>
     <string name="compute_storage_used_of">%1$s of %2$s</string>
     <string name="compute_takes_over_app_store">%1$s’s days until %2$s are added to this plan. After you buy, end its renewal in the App Store.</string>
@@ -3248,7 +3239,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">You’ll lose your sign-in, your membership in every Team and your personal network if you have one. The Teams will remain.</string>
     <string name="delete_account_last_owner">Open %1$s (%2$s) and make another member an Owner before deleting your account.</string>
-    <string name="delete_account_save_first">Save what you want to keep first. An exported copy stays encrypted, and nothing can open it once the account is gone.</string>
     <string name="delete_account_storage_either">If your personal network has mail, saved logins, bot sessions or files, you lose them for good: what URnetwork stores and what is on this device is deleted, and the app can’t open what is on your other devices any more.</string>
     <string name="delete_account_storage_hosted">Your mail, saved logins, bot sessions and files on URnetwork are deleted for good. Nobody can bring them back.</string>
     <string name="delete_account_storage_own_devices">Your mail, saved logins, bot sessions and files are on your own devices, and URnetwork has no copy. Deleting the account erases them on this device for good. Your other devices keep theirs until you erase them there, but the app can’t open them any more.</string>
@@ -4390,7 +4380,6 @@
     <string name="lost_keys_open_failed">That didn’t work. Try again.</string>
     <string name="lost_keys_start">Start new</string>
     <string name="lost_keys_start_back">You can go back to the old device with your recovery code until another device lets this one in. After that, what it kept here is gone. The old device stays in your list until you revoke it.</string>
-    <string name="lost_keys_start_back_pass">You can go back to the old device with your old passphrase until another device lets this one in. After that, what it kept here is gone. The old device stays in your list until you revoke it.</string>
     <string name="lost_keys_start_body">What it kept for this network is lost. If this is your only device, so is everything only it could open. The old device stays in your list until you revoke it.</string>
     <string name="lost_keys_start_changed">Who can let this device in has changed. Check above, then try again.</string>
     <string name="lost_keys_start_failed">Nothing was changed. Try again.</string>
@@ -4561,8 +4550,6 @@
     <string name="models_team_tee_floor">Your team allows models in a TEE or on your device</string>
     <string name="models_team_unsupported_harness">Your team doesn’t allow %1$s</string>
     <string name="models_tee_only">TEE only</string>
-    <string name="models_tee_only_active">TEE only is on</string>
-    <string name="models_tee_only_scope">Only models on your devices and in verified hardware read your work through URnetwork. Your plans aren’t used, no task goes to your own harnesses, your harnesses get your files and mail through ur only when their model calls go through ur, and your agents ask before they write to support.</string>
     <string name="models_title">Models</string>
     <string name="models_unread">The models couldn’t be read.</string>
     <string name="models_unreadable">These settings couldn’t be read, so no model is allowed.</string>
@@ -4985,7 +4972,6 @@
     <string name="offer_timeline_reminder">Reminder before the charge</string>
     <string name="offer_timeline_today">Today</string>
     <string name="offer_timeline_trial_starts">Free trial starts</string>
-    <string name="old_passphrase">Old passphrase</string>
     <string name="old_versions_check_dates">From %1$s to %2$s</string>
     <string name="old_versions_check_title">Delete old versions of</string>
     <string name="old_versions_checking">Checking what this deletes. Nothing is deleted yet.</string>
@@ -5063,7 +5049,6 @@
     <string name="opens_ur_io_in_browser">Opens ur.io in your browser.</string>
     <string name="or">or</string>
     <string name="other_device_admin_approval">Another admin must approve. Until then the device would be paused and receive nothing new.</string>
-    <string name="other_device_compromise">Someone may have used it</string>
     <string name="other_device_compromise_effect">What it did since you last had it no longer counts.</string>
     <string name="other_device_confirm">Revoke %1$s?</string>
     <string name="other_device_confirm_body">This can’t be undone. To use the device again, it has to be added anew.</string>
@@ -5099,7 +5084,6 @@
     <string name="other_device_last_held">When did you last have this device?</string>
     <string name="other_device_live">Active</string>
     <string name="other_device_lose">May be lost with this device</string>
-    <string name="other_device_lost">It’s lost</string>
     <string name="other_device_lost_effect">The device will receive nothing new and cannot act for you. It keeps what it already downloaded.</string>
     <string name="other_device_moving">Your storage is still moving from %1$s. What hasn’t arrived yet is only there, so it can’t be removed now.</string>
     <string name="other_device_no_key_here">This needs a presence check, and this device has no key for it. Use another device.</string>
@@ -7164,7 +7148,6 @@
     <string name="storage_move_lost_wait">Keep waiting</string>
     <string name="storage_move_no_room">There isn’t enough room where it goes</string>
     <string name="storage_move_none">Nothing to move</string>
-    <string name="storage_move_not_on_phone">This phone can’t move its storage yet. It stays on this phone.</string>
     <string name="storage_move_now">Moving %1$s</string>
     <string name="storage_move_offer_action">Move and continue</string>
     <string name="storage_move_offer_cost">What’s above that is paid from your credit: about %1$s a month.</string>
@@ -7513,7 +7496,6 @@
     <string name="take_back_stays">What this device has stored since %1$s stays here too. The two storages aren’t put together. You choose which one this device uses.</string>
     <string name="take_back_title">Go back to the old device</string>
     <string name="take_back_unchecked">This has to be checked online. Connect, then try again.</string>
-    <string name="take_back_wrong_pass">That isn’t the passphrase the old device had.</string>
     <string name="takeout_about">Copies your files, repositories, mail, sessions and programs into files that open with ordinary programs. Nothing here is changed or deleted.</string>
     <string name="takeout_before_delete">Take everything out first</string>
     <string name="takeout_before_delete_personal">If you have a personal network, switch to it first and take everything out there: a copy made here has nothing from it.</string>
@@ -7730,7 +7712,6 @@
     <string name="team_create_credit">Unused days on Pro are credited when a personal network upgrades.</string>
     <string name="team_create_features">Add people and devices, give each role its own address range, and use your own sign-in and domain. Each seat increases the team’s limits by about one Pro plan.</string>
     <string name="team_create_seats">The Google Play subscription includes three seats. Additional seats are sold on ur.io.</string>
-    <string name="team_create_storage">On Community, each device keeps using its own storage until its move to hosted Team storage finishes.</string>
     <string name="team_custom_domain">Custom domain</string>
     <string name="team_delete_action">Delete Team</string>
     <string name="team_delete_effect">Deleting %1$s removes its data and ends access for every member. Everyone keeps their own account.</string>
@@ -8089,7 +8070,6 @@
     <string name="team_roles_policy_groups">Groups and tags in the policy</string>
     <string name="team_roles_range">Address range</string>
     <string name="team_roles_range_none">Not set up</string>
-    <string name="team_roles_rules">Roles and access rules</string>
     <string name="team_roles_search">Search roles, groups and tags</string>
     <string name="team_roles_upgrade">The team’s policy has rules that this version of the app can’t read. Update the app.</string>
     <string name="team_rule_added">Added</string>
@@ -8346,7 +8326,6 @@
     <string name="team_wait_confirm_own">Each person confirms the new device on one of their own before it can read their personal projects.</string>
     <string name="team_wait_empty">No device admissions were verified for this sign-in.</string>
     <string name="team_wait_gone">This device is no longer waiting.</string>
-    <string name="team_wait_leave">You can’t refuse a device yet. If you don’t know this one, leave it. It gets no access until someone approves it.</string>
     <string name="team_wait_matches">It matches. Approve</string>
     <string name="team_wait_no_match">It doesn’t match</string>
     <string name="team_wait_no_match_warning">Don’t approve it. Somebody else may be trying to get in.</string>
