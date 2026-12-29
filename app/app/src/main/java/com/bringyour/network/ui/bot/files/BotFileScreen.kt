@@ -74,6 +74,9 @@ import kotlinx.coroutines.awaitCancellation
 internal interface BotFileActions {
     fun search(words: String, namesOnly: Boolean) = Unit
 
+    /** Looks in the repositories too whose names this phone put away. */
+    fun searchMore() = Unit
+
     /** Names answer at each letter; the rest is looked in once the typing rests. */
     fun type(words: String) = Unit
     fun choose(key: String, draftId: String) = Unit
@@ -93,6 +96,7 @@ internal interface BotFileActions {
 /** What the editor does for its pages. */
 internal class BotFileModelActions(private val model: BotFileScreenModel, private val toAnApp: () -> Unit = {}) : BotFileActions {
     override fun search(words: String, namesOnly: Boolean) = model.act { search(words, namesOnly) }
+    override fun searchMore() = model.act { searchMore() }
     override fun type(words: String) = model.act { type(words) }
     override fun choose(key: String, draftId: String) = model.act { choose(key, draftId) }
     override fun edit(revision: Long, edit: BotFileEdit, cursor: Int) =
