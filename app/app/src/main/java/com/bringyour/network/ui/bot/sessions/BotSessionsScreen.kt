@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.sessions
 
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,9 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.burner.deletions.HiddenTextsUi
+import com.bringyour.network.ui.burner.deletions.HiddenTextsViewModel
+import com.bringyour.network.ui.burner.deletions.hiddenTextsRow
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.bot.harnesses.harnessDeniedWords
 import com.bringyour.network.ui.bot.run.withReason
@@ -84,6 +88,8 @@ internal fun BotSessionsPage(
     onJoin: (BotRemoteSessionRoute) -> Unit,
     onErase: (RecordEraseRoute) -> Unit,
     onBack: () -> Unit,
+    onHiddenTexts: () -> Unit = {},
+    hidden: HiddenTextsViewModel = hiltViewModel(),
 ) {
     val ui = viewModel.sidecar.shown()
     val host by viewModel.host.collectAsStateWithLifecycle()
@@ -118,6 +124,8 @@ internal fun BotSessionsPage(
         onFile = { file -> leaveTo { run.file(file.path, file.agentId) } },
         onJoin = { row -> onJoin(BotRemoteSessionRoute(row.harnessId, row.harnessAgentId, row.key, row.holderName, row.label)) },
         onErase = { row -> onErase(RecordEraseRoute(row.key)) },
+        hidden = hidden.texts.shown(),
+        onHiddenTexts = onHiddenTexts,
     )
     BotSessionSheets(ui, onModel, actions, onJoin) { agentId -> leaveTo { run.select(agentId) } }
 }
@@ -192,6 +200,8 @@ internal fun BotSessionsFrame(
     onFile: (BotSessionFile) -> Unit,
     onJoin: (BotSessionItem) -> Unit = {},
     onErase: (BotSessionItem) -> Unit = {},
+    hidden: HiddenTextsUi? = null,
+    onHiddenTexts: () -> Unit = {},
 ) {
     val words = KitReadWords(
         empty = stringResource(R.string.bot_sessions_empty),
@@ -233,6 +243,7 @@ internal fun BotSessionsFrame(
             onFollowing = actions::setAtNewest,
             groupTitle = { groups[it].orEmpty() },
             head = {
+                hiddenTextsRow(hidden, onOpen = onHiddenTexts)
                 if (ui != null && shown.body == KitBody.Content) {
                     if (0 < ui.sessionCount) {
                         block("search") { KitSearch(query, onQuery, searchLabel, onSearch = actions::search) }

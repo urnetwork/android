@@ -91,6 +91,10 @@ sealed interface BurnerRoute {
     @Serializable
     data object RemovedDeletions : BurnerRoute
 
+    // what devices that were removed erased of the conversations, for the person to erase for good or bring back
+    @Serializable
+    data object HiddenTexts : BurnerRoute
+
     // B10 and B11
     @Serializable
     data object Indexer : BurnerRoute

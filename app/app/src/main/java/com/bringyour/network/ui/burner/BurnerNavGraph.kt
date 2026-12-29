@@ -19,6 +19,7 @@ import com.bringyour.network.ui.burner.category.NewCategoryScreen
 import com.bringyour.network.ui.burner.compose.BurnerOutboxScreen
 import com.bringyour.network.ui.burner.compose.ComposePlace
 import com.bringyour.network.ui.burner.compose.ComposeScreen
+import com.bringyour.network.ui.burner.deletions.HiddenTextsScreen
 import com.bringyour.network.ui.burner.deletions.RemovedDeletionsScreen
 import com.bringyour.network.ui.burner.forwarding.ForwardingScreen
 import com.bringyour.network.ui.burner.group.GroupScreen
@@ -135,6 +136,9 @@ internal fun NavGraphBuilder.burnerScreens(navController: NavController) {
     }
     burnerScreen<BurnerRoute.RemovedDeletions> {
         RemovedDeletionsScreen(hiltViewModel(), navController.backFrom<BurnerRoute.RemovedDeletions>())
+    }
+    burnerScreen<BurnerRoute.HiddenTexts> {
+        HiddenTextsScreen(hiltViewModel(), navController.backFrom<BurnerRoute.HiddenTexts>())
     }
     burnerScreen<BurnerRoute.Indexer> {
         val onPair = rememberPair()

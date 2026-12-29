@@ -109,6 +109,8 @@ internal interface BotThreadLinks {
     val files: BotThreadFiles? get() = null
     // the page that asks before it erases a message of the record
     val erase: ((RecordEraseRoute) -> Unit)? get() = null
+    // the sheet of a message that a removed device erased, by its entries' ids
+    val reviewHidden: ((String) -> Unit)? get() = null
 }
 
 /** These links, and the way to a call's card for as long as [rows] have it. */
@@ -183,6 +185,10 @@ private fun RowContent(row: BotThreadRow, text: String, links: BotThreadLinks, d
         KitNote(
             if (row.gone == Sdk.SidecarThreadGoneHidden) stringResource(R.string.thread_gone_hidden, pageName(row.goneDevice)) else goneWords(row.gone),
         )
+        val review = links.reviewHidden
+        if (review != null && row.gone == Sdk.SidecarThreadGoneHidden && row.entryIds.isNotEmpty()) {
+            KitButton(KitAction(stringResource(R.string.thread_gone_hidden_review)) { review(row.entryIds) }, KitWeight.Text)
+        }
         return
     }
     when (val part = row.part) {
