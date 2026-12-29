@@ -67,7 +67,6 @@ import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.account.storage.storageLineText
-import com.bringyour.sdk.Sdk
 
 /**
  * The migration bar (ST1): one line above every tab's content while something
@@ -137,9 +136,9 @@ internal fun ShellLine(words: String, act: KitAction?, color: Color = Color.Unsp
 @Composable
 internal fun ShellWarningLine(warningId: String, onCreateCode: () -> Unit, onAddDevice: () -> Unit = {}) {
     val (words, act) = when (warningId) {
-        Sdk.SidecarShellWarningOnlyDevice -> R.string.only_device_hosted to onCreateCode
-        Sdk.SidecarShellWarningOnlyEnclave -> R.string.only_device_enclave to onAddDevice
-        Sdk.SidecarShellWarningOnlyStore -> R.string.only_device_store to null
+        "only_device" -> R.string.only_device_hosted to onCreateCode
+        "only_enclave" -> R.string.only_device_enclave to onAddDevice
+        "only_store" -> R.string.only_device_store to null
         else -> return
     }
     KitFrame(KitSurface.Page) {
