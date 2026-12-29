@@ -11,6 +11,12 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditNetworkRenamed -> R.string.team_audit_network_renamed
     Sdk.SidecarTeamAuditNetworkNameReturned -> R.string.team_audit_network_name_returned
     Sdk.SidecarTeamAuditNetworkAliasChanged -> R.string.team_audit_network_alias_changed
+    Sdk.SidecarTeamAuditNameClaimed -> R.string.team_audit_name_claimed
+    Sdk.SidecarTeamAuditNameClaimWithdrawn -> R.string.team_audit_name_claim_withdrawn
+    Sdk.SidecarTeamAuditNameClaimObjected -> R.string.team_audit_name_claim_objected
+    Sdk.SidecarTeamAuditNameMoved -> R.string.team_audit_name_moved
+    Sdk.SidecarTeamAuditNameCaseAnswered -> R.string.team_audit_name_case_answered
+    Sdk.SidecarTeamAuditNameCaseAppealed -> R.string.team_audit_name_case_appealed
     Sdk.SidecarTeamAuditPersonInvited -> R.string.team_audit_person_invited
     Sdk.SidecarTeamAuditInviteRevoked -> R.string.team_audit_invite_revoked
     Sdk.SidecarTeamAuditDeviceRefused -> R.string.team_audit_device_refused
@@ -31,6 +37,7 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditDeviceAccessEnded -> R.string.team_audit_device_access_ended
     Sdk.SidecarTeamAuditDeviceOwnerChanged -> R.string.team_audit_device_owner_changed
     Sdk.SidecarTeamAuditPreapprovalAdded -> R.string.team_audit_preapproval_added
+    Sdk.SidecarTeamAuditPreapprovalRemoved -> R.string.team_audit_preapproval_removed
     Sdk.SidecarTeamAuditChangeProposed -> R.string.team_audit_change_proposed
     Sdk.SidecarTeamAuditChangeSigned -> R.string.team_audit_change_signed
     Sdk.SidecarTeamAuditChangeDue -> R.string.team_audit_change_due
@@ -70,6 +77,9 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditMailRecordsAsked -> R.string.team_audit_mail_records_asked
     Sdk.SidecarTeamAuditProjectNotRestored -> R.string.team_audit_project_not_restored
     Sdk.SidecarTeamAuditProjectPartlyRestored -> R.string.team_audit_project_partly_restored
+    Sdk.SidecarTeamAuditCheckoutOpened -> R.string.team_audit_checkout_opened
+    Sdk.SidecarTeamAuditSeatsAdded -> R.string.team_audit_seats_added
+    Sdk.SidecarTeamAuditSeatsRemoved -> R.string.team_audit_seats_removed
     Sdk.SidecarTeamAuditProviderSecretChanged -> R.string.team_audit_provider_secret_changed
     Sdk.SidecarTeamAuditProviderRemoved -> R.string.team_audit_provider_removed
     Sdk.SidecarTeamAuditProviderKeyMade -> R.string.team_audit_provider_key_made
@@ -78,8 +88,10 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditSignInNotRequired -> R.string.team_audit_sign_in_not_required
     Sdk.SidecarTeamAuditSignInRepaired -> R.string.team_audit_sign_in_repaired
     Sdk.SidecarTeamAuditPersonLetBackIn -> R.string.team_audit_person_let_back_in
+    Sdk.SidecarTeamAuditSignInDeadlineLifted -> R.string.team_audit_sign_in_deadline_lifted
     Sdk.SidecarTeamAuditRestrictionAdded -> R.string.team_audit_restriction_added
     Sdk.SidecarTeamAuditRestrictionLifted -> R.string.team_audit_restriction_lifted
+    Sdk.SidecarTeamAuditIndexerRestarted -> R.string.team_audit_indexer_restarted
     Sdk.SidecarTeamAuditAccessSuspended -> R.string.team_audit_access_suspended
     else -> null
 }
