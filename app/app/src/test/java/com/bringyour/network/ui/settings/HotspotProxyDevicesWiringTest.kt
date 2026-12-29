@@ -340,7 +340,10 @@ class HotspotProxyDevicesWiringTest {
         val navHost = normalized(NAV_HOST)
         assertInOrder("MainNavHost", navHost,
             "val widgetRoute = askedInFront(widgetApp?.widgetRoute ?: kotlinx.coroutines.flow.MutableStateFlow<String?>(null))",
-            "LaunchedEffect(widgetRoute) { val route = widgetRoute ?: return@LaunchedEffect widgetApp?.widgetRoute?.value = null",
+            "LaunchedEffect(widgetRoute, shell.settled) { val route = widgetRoute ?: return@LaunchedEffect",
+            // only a tap for the compute balance waits, until it is known whether the shell is open
+            "if (toComputeBalance && !shell.settled) return@LaunchedEffect",
+            "widgetApp?.widgetRoute?.value = null",
             "if (route == com.bringyour.network.QuickConnectActivity.ROUTE_HOTSPOT_PROXY) { " +
                 "selectTopLevelRoute(TopLevelScaffoldRoutes.ACCOUNT_CONTAINER) " +
                 "navController.popBackStack(Route.Account, inclusive = false) " +

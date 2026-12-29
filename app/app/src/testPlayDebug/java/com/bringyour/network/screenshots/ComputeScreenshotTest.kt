@@ -401,9 +401,11 @@ class ComputeScreenshotTest : ScreenshotTest() {
         val asked = PaygoAskUi(kind = Sdk.SidecarComputePaygoOn, revision = "r1", thresholdText = "5", billAtText = "50", capText = "100")
         val shown = mutableStateOf(paygo.copy(ask = asked))
         val restoring = StateRestorationTester(compose)
+        // one for the page's life, as its view model is
+        val actions = Paygo(said)
         restoring.setContent {
             AccountPageWindow(viewModels, Route.ComputeBalance) {
-                PaygoPage(shown.value, Paygo(said), SidecarHostState.Online, onBack = {})
+                PaygoPage(shown.value, actions, SidecarHostState.Online, onBack = {})
             }
         }
         compose.onNodeWithText("100").performTextReplacement("20")
@@ -515,9 +517,13 @@ class ComputeScreenshotTest : ScreenshotTest() {
         thresholdNanoUsd = 500 * CENT, billAtNanoUsd = 2_000 * CENT, capNanoUsd = 5_000 * CENT, canTurnOn = true, canTurnOff = true, canOpenBilling = true,
     )
 
-    private fun showPaygo(ui: State<PaygoPageUi>, said: MutableList<String>) = compose.setContent {
-        AccountPageWindow(viewModels, Route.ComputeBalance) {
-            PaygoPage(ui.value, Paygo(said), SidecarHostState.Online, onBack = {})
+    private fun showPaygo(ui: State<PaygoPageUi>, said: MutableList<String>) {
+        // one for the page's life, as its view model is
+        val actions = Paygo(said)
+        compose.setContent {
+            AccountPageWindow(viewModels, Route.ComputeBalance) {
+                PaygoPage(ui.value, actions, SidecarHostState.Online, onBack = {})
+            }
         }
     }
 

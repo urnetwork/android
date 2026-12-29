@@ -127,7 +127,8 @@ private fun rememberKitAskedPage(request: String, after: Int, rowCount: () -> In
         animateScrollToItem(end)
         // a last block higher than its place has only its beginning in view then
         val block = layoutInfo.visibleItemsInfo.firstOrNull { it.index == end }
-        val rest = if (block == null) 0 else block.offset + block.size - layoutInfo.viewportEndOffset
+        // above the list's bottom padding: flush with the view's edge, what marks the end of the head isn't laid out
+        val rest = if (block == null) 0 else block.offset + block.size - (layoutInfo.viewportEndOffset - layoutInfo.afterContentPadding)
         if (0 < rest) animateScrollBy(rest.toFloat())
     },
 )

@@ -3,24 +3,26 @@ package com.bringyour.network.ui.account.storage
 import android.app.Application
 import android.net.Uri
 import android.provider.Settings
+import android.view.View
+import android.view.ViewGroup
+import android.widget.EditText
 import androidx.annotation.StringRes
-import androidx.compose.runtime.Composable
 import androidx.compose.foundation.layout.Column
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
-import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
@@ -28,6 +30,7 @@ import com.bringyour.network.ui.account.setup.TypedCode
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitSaid
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
@@ -58,15 +61,27 @@ class StoragePagesFixtureTest {
 
     private fun words(@StringRes id: Int, vararg values: Any) = application.getString(id, *values)
 
-    private fun draw(page: @Composable () -> Unit) = compose.setContent { URNetworkTheme { page() } }
+    private lateinit var view: View
+
+    private fun draw(page: @Composable () -> Unit) = compose.setContent {
+        view = LocalView.current
+        URNetworkTheme { page() }
+    }
+
+    private fun View.field(): EditText? = when (this) {
+        is EditText -> this
+        is ViewGroup -> (0 until childCount).firstNotNullOfOrNull { getChildAt(it).field() }
+        else -> null
+    }
 
     private fun button(@StringRes id: Int, vararg values: Any) = compose.onNode(hasText(words(id, *values)) and hasClickAction())
 
     private fun noButton(@StringRes id: Int) = button(id).assertDoesNotExist()
 
-    private fun has(text: String) = assertNotEquals(text, 0, compose.onAllNodesWithText(text, substring = true).fetchSemanticsNodes().size)
+    // a bar's words are what a screen reader is told of it, and no text of their own
+    private fun has(text: String) = assertNotEquals(text, 0, compose.onAllNodes(kitSaid(text)).fetchSemanticsNodes().size)
 
-    private fun hasNot(text: String) = compose.onAllNodesWithText(text, substring = true).assertCountEquals(0)
+    private fun hasNot(text: String) = compose.onAllNodes(kitSaid(text)).assertCountEquals(0)
 
     private fun change(act: () -> Unit) {
         compose.runOnIdle(act)
@@ -262,7 +277,8 @@ class StoragePagesFixtureTest {
 
         change { ui = StorageBringBackUi(content, Sdk.SidecarStorageBringBackWords, AT, "nas", canOpen = true, canGiveUp = true) }
         button(R.string.continue_txt).assertIsNotEnabled()
-        compose.onNode(hasSetTextAction()).performTextInput("twelve words")
+        // the words go into a field of the system's own, which the test's text actions don't reach
+        compose.runOnIdle { view.rootView.field()!!.setText("twelve words") }
         button(R.string.continue_txt).performClick()
         assertAsked("open")
         change { wrong = true }

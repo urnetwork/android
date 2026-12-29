@@ -37,7 +37,6 @@ import com.bringyour.network.ui.upgrade.SubscriptionStateText
 import com.bringyour.network.ui.upgrade.WhereDataCodesAreSold
 import com.bringyour.network.ui.upgrade.buyDataLinkAllowed
 import com.bringyour.sdk.Sdk
-import java.lang.reflect.Proxy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -65,12 +64,7 @@ class StoreBuildTest {
     private fun words(id: Int, vararg with: Any) = application.getString(id, *with)
 
     /** Actions that only note their names. */
-    private inline fun <reified T : Any> noted(): T = T::class.java.cast(
-        Proxy.newProxyInstance(T::class.java.classLoader, arrayOf(T::class.java)) { _, method, _ ->
-            called += method.name
-            null
-        },
-    )!!
+    private inline fun <reified T : Any> noted(): T = actionsStandIn(T::class.java) { name, _ -> called += name }
 
     private fun start() = compose.setContent { URNetworkTheme { key(step) { page() } } }
 

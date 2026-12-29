@@ -441,7 +441,7 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
         compose.setContent { Window { ui.value?.let { TeamWaitingChangeFrame(it, open.key, host, actions, onBack = {}) } } }
         compose.waitForIdle()
         assertEquals(listOf(open.key), asked)
-        ui.value = toSign.copy(waiting = listOf(open.copy(signedCount = 2, neededCount = 4)), sign = signing.copy(id = 8, completes = false))
+        ui.value = toSign.copy(waiting = listOf(open.copy(signedCount = 2, neededCount = 4)), sign = signing.copy(id = 8, completes = false, missingAfter = 1))
         compose.waitForIdle()
         assertEquals(listOf(open.key, open.key), asked)
         compose.onNodeWithText("Signatures still missing after yours: 1").assertExists()
@@ -605,7 +605,7 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
                 changed += 1
             }
         }
-        val change = mutableStateOf(toAdmin.copy(stateId = Sdk.SidecarTeamStepEdit, toRoleId = ""))
+        val change = mutableStateOf(toAdmin.copy(stateId = Sdk.SidecarTeamStepEdit, toRoleId = "", canConfirm = false))
         val read = mutableStateOf(true)
         compose.setContent {
             Window {
@@ -836,7 +836,7 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
         compose.onNodeWithText("Somebody else may have their old code.").assertExists()
         compose.onNodeWithText(told, substring = true).assertExists()
         // nobody's code is nobody's to sign
-        change.value = codeChange.copy(subject = null)
+        change.value = codeChange.copy(subject = null, reasonId = Sdk.SidecarTeamChangeNotShown)
         compose.onNode(hasText("Sign") and hasClickAction()).assertDoesNotExist()
     }
 
@@ -859,7 +859,7 @@ class TeamAccessScreenshotTest : ScreenshotTest() {
         compose.onNode(hasText("Sign") and hasClickAction()).assertExists()
         for ((reason, words) in mapOf(
             Sdk.SidecarTeamErrorAddressUnconfirmed to R.string.team_address_unconfirmed,
-            Sdk.SidecarTeamChangeNoAnswer to R.string.connections_check,
+            Sdk.SidecarTeamChangeNoAnswer to R.string.team_sign_no_answer,
             Sdk.SidecarTeamChangeNotShown to R.string.team_change_not_shown,
             Sdk.SidecarTeamChangeSigned to R.string.team_change_signed,
         )) {
