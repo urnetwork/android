@@ -41,6 +41,32 @@ import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.sdk.ContractStatus
 import androidx.compose.ui.graphics.ColorFilter
 
+/**
+ * Whether the status line tells of the providers, and not one of this app's
+ * own notices: the provider details open from it, and the sdk's Optimize line
+ * under it (OptimizeLineHost) belongs to it.
+ */
+internal fun connectStatusTellsOfProviders(
+    displayState: ConnectDisplayState,
+    contractStatus: ContractStatus?,
+    currentPlan: Plan,
+    displayReconnectTunnel: Boolean,
+    processing: Boolean,
+    dataLimitReached: Boolean,
+    postQuantumUnavailable: Boolean,
+): Boolean {
+    val providerStatus = displayState == ConnectDisplayState.CONNECTED ||
+            displayState == ConnectDisplayState.CONNECTING ||
+            displayState == ConnectDisplayState.FINDING_PROVIDERS ||
+            displayState == ConnectDisplayState.DEGRADED
+    return providerStatus &&
+            !postQuantumUnavailable &&
+            !displayReconnectTunnel &&
+            !processing &&
+            !dataLimitReached &&
+            !(contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter)
+}
+
 @Composable
 fun ConnectStatusIndicator(
     networkName: String?,
@@ -152,17 +178,16 @@ fun ConnectStatusIndicator(
     // the provider status is the affordance: tapping it opens the per-provider
     // locations detail, while connecting, finding providers or degraded as
     // well as once connected. Any other status text is not interactive.
-    val providerStatus = displayState == ConnectDisplayState.CONNECTED ||
-            displayState == ConnectDisplayState.CONNECTING ||
-            displayState == ConnectDisplayState.FINDING_PROVIDERS ||
-            displayState == ConnectDisplayState.DEGRADED
     val showProviderLocations = onShowProviderLocations?.takeIf {
-        providerStatus &&
-                postQuantumUnavailable == null &&
-                !displayReconnectTunnel &&
-                !processing &&
-                !dataLimitReached &&
-                !(contractStatus?.insufficientBalance == true && currentPlan != Plan.Supporter)
+        connectStatusTellsOfProviders(
+            displayState = displayState,
+            contractStatus = contractStatus,
+            currentPlan = currentPlan,
+            displayReconnectTunnel = displayReconnectTunnel,
+            processing = processing,
+            dataLimitReached = dataLimitReached,
+            postQuantumUnavailable = postQuantumUnavailable != null,
+        )
     }
 
     AnimatedVisibility(

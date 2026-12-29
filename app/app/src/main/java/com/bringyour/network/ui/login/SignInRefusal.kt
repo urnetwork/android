@@ -72,7 +72,8 @@ internal fun signInFailureKindLineRes(kind: String): Int? = when (kind) {
 }
 
 /**
- * The verify step's line for a failed verify, by the sdk's kind
+ * The line for a failed verify, on the verify step and for a sign-in added to
+ * the account (AddAuthMethodSheet), by the sdk's kind
  * (Sdk.verifyRefusalKindForError, owner 2026-12-08): the session limit's line,
  * the refused code's translated line ([codeRefused]), and for a code that was
  * not checked why (monitor alert 202, the lines ur.io's verify screen uses):

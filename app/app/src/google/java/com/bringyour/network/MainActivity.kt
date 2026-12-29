@@ -111,6 +111,7 @@ class MainActivity: AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
 
         super.onCreate(savedInstanceState)
+        OpenMainScreens.opened(this)
 
         // the appearance setting's theme for the window, from the start
         AppAppearance.apply(this)
@@ -134,7 +135,7 @@ class MainActivity: AppCompatActivity() {
             ActivityResultContracts.StartActivityForResult()
         ) { result ->
             // the request is answered: the next start may show it again
-            app.vpnConsentLaunch.answered()
+            val unseen = app.vpnConsentLaunch.answered()
             if (result.resultCode == RESULT_OK) {
                 app.whenApplicationStateReady(this) {
                     app.startVpnService()
@@ -143,7 +144,7 @@ class MainActivity: AppCompatActivity() {
                 // declined: the connect it was asked for is cleared, and the
                 // app's own starts do not ask again (vpnPermissionDeclined)
                 app.whenApplicationStateReady(this) {
-                    app.vpnPermissionDeclined()
+                    app.vpnPermissionDeclined(byAndroid = unseen)
                 }
             }
         }
@@ -174,6 +175,7 @@ class MainActivity: AppCompatActivity() {
             return
         }
         createdWithApplicationState = true
+        app.finishMainScreenWhenAnotherSignsIn(this)
 
         val bundleStore = app.device?.networkSpace?.store?.let { BundleStore.fromString(value = it) }
 

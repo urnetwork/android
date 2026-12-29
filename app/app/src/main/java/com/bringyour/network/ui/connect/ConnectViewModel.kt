@@ -17,6 +17,7 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.bringyour.network.ConflatedReadCache
 import com.bringyour.network.ConflatedSnapshot
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.ForegroundDeviceControllerOwner
@@ -187,6 +188,14 @@ internal constructor(
     // the presented controller's grid readings, off the main thread
     private var gridReadings: ConflatedSnapshot<ConnectGridUi>? = null
 
+    // the presented controller's readings of its selected location and of its
+    // no post-quantum exits notice, each read where the sdk reports it. Two
+    // close reports read side by side and could get to the main thread in the
+    // other order, and the older location stayed on screen: the newest reading
+    // is the one kept and shown
+    private var selectedReadings: ConflatedReadCache<SelectedLocationUi?>? = null
+    private var postQuantumReadings: ConflatedReadCache<String?>? = null
+
     // the controller whose reading `grid` is; the failure monitor waits for it
     private var gridController: ConnectController? = null
 
@@ -238,18 +247,16 @@ internal constructor(
         setAllowDirect(!allow)
     }
 
-    // the SDK's default (on) until the device or the saved profile answers
-    var postQuantumEncryption by mutableStateOf(Sdk.DefaultPostQuantumEncryption)
-        private set
-
-    val setPostQuantumEncryption: (Boolean) -> Unit = {
-        this.postQuantumEncryption = it
-        updatePerformanceProfile()
-    }
-
-    val togglePostQuantumEncryption: () -> Unit = {
-        val enabled = this.postQuantumEncryption
-        setPostQuantumEncryption(!enabled)
+    /**
+     * The no-post-quantum-exits notice's Turn off post-quantum: the Advanced
+     * editor's switch (LocalState.SetPostQuantumEncryption), whose change the
+     * advanced provider settings' listener hears and builds the profile with.
+     */
+    val turnOffPostQuantum: () -> Unit = {
+        deviceManager.asyncLocalState?.localState?.let { localState ->
+            runCatching { localState.setPostQuantumEncryption(false) }
+                .onFailure { Log.i(TAG, "turn off post-quantum failed: ${it.message}") }
+        }
     }
 
     val setFixedIpSize: (Boolean) -> Unit = {
@@ -437,22 +444,16 @@ internal constructor(
 
     /**
      * Sets and saves the profile of the drawer's options with the advanced
-     * provider settings, which the sdk builds (LocalState.BuildPerformanceProfile):
-     * always a profile, even for Auto, so the orthogonal settings (allow
-     * direct, post quantum encryption) persist and apply in every mode; Web and
+     * provider settings, post quantum encryption among them, which the sdk
+     * builds (DeviceManager.saveConnectOptions): always a profile, even for
+     * Auto, so the orthogonal settings (allow direct, post quantum encryption)
+     * persist and apply in every mode; Web and
      * Streaming keep the fewest to the most providers, and every mode Fixed IP
      * applies in (Sdk.canUseFixedIp, Auto too) keeps one exit with it. Built
      * again when the advanced provider settings change.
      */
     val updatePerformanceProfile: () -> Unit = {
-        deviceManager.asyncLocalState?.localState?.let { localState ->
-            deviceManager.performanceProfile = localState.buildPerformanceProfile(
-                selectedWindowType.sdkWindowType,
-                fixedIpSize,
-                allowDirect,
-                postQuantumEncryption,
-            )
-        }
+        deviceManager.saveConnectOptions(selectedWindowType.sdkWindowType, fixedIpSize, allowDirect)
     }
 
     // the profile again when the advanced provider settings change
@@ -675,33 +676,32 @@ internal constructor(
         addListener { vc -> vc.addSnapshotListener { viewModelScope.launch { updateConnectionStatus() } } }
     }
 
-    private fun updateSelectedLocation() {
-        connectVc?.let { vc ->
-            val location = vc.selectedLocation
-            viewModelScope.launch {
-                // read as the controller was, on the listener's thread
-                if (connectVc === vc) {
-                    selected = location
-                }
-            }
-        }
+    /**
+     * Readings of the presented controller `vc` made where they are requested,
+     * and shown on the main thread while it is presented. [read] takes only the
+     * controller's own state lock, never the device's.
+     */
+    private fun <T : Any> readingsOf(
+        vc: ConnectController,
+        read: () -> T?,
+        show: (T?) -> Unit,
+    ): ConflatedReadCache<T?> {
+        lateinit var readings: ConflatedReadCache<T?>
+        readings = ConflatedReadCache(
+            initial = null,
+            executor = { it.run() },
+            read = read,
+            changed = { viewModelScope.launch { if (connectVc === vc) show(readings.get()) } },
+        )
+        return readings
     }
 
     val addSelectedLocationListener = {
-        addListener { vc -> vc.addSelectedLocationListener { updateSelectedLocation() } }
-    }
-
-    // the controller's getter takes only its own state lock, never the
-    // device's: read where the listener reports, applied on the main thread
-    private fun updatePostQuantumUnavailable() {
-        connectVc?.let {
-            val locationName = it.postQuantumUnavailableLocationName
-            viewModelScope.launch { postQuantumUnavailableLocationName = locationName }
-        }
+        addListener { vc -> vc.addSelectedLocationListener { selectedReadings?.request() } }
     }
 
     private val addPostQuantumUnavailableListener = {
-        addListener { vc -> vc.addPostQuantumUnavailableListener { updatePostQuantumUnavailable() } }
+        addListener { vc -> vc.addPostQuantumUnavailableListener { postQuantumReadings?.request() } }
     }
 
     /**
@@ -881,8 +881,6 @@ internal constructor(
         selectedWindowType =
             WindowType.fromRawValueOrDefault(performanceProfile?.windowType.orEmpty())
         allowDirect = performanceProfile?.allowDirect ?: false
-        postQuantumEncryption =
-            performanceProfile?.postQuantumEncryption ?: Sdk.DefaultPostQuantumEncryption
         fixedIpSize = isFixedIpProfile(performanceProfile)
         followAdvancedProviderSettings()
     }
@@ -923,6 +921,10 @@ internal constructor(
             read = { vc.grid },
             publish = { publishGrid(vc, it) },
         )
+        selectedReadings = readingsOf(vc, { vc.selectedLocation }) { selected = it }
+        postQuantumReadings = readingsOf(vc, { vc.postQuantumUnavailableLocationName }) {
+            postQuantumUnavailableLocationName = it
+        }
         addTunnelListener()
         addSelectedLocationListener()
         addGridListener()
@@ -965,6 +967,8 @@ internal constructor(
             gridReadings?.close()
             gridReadings = null
             gridController = null
+            selectedReadings = null
+            postQuantumReadings = null
             // the notice is the closing controller's; its pills stay as they
             // were until the next controller's reading
             postQuantumUnavailableLocationName = null
@@ -979,10 +983,10 @@ internal constructor(
     }
 
     fun update() {
-        updateSelectedLocation()
+        selectedReadings?.request()
         gridReadings?.request()
         updateConnectionStatus()
-        updatePostQuantumUnavailable()
+        postQuantumReadings?.request()
     }
 
     override fun onCleared() {

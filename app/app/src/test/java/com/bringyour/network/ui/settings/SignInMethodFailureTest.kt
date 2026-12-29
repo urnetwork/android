@@ -119,9 +119,19 @@ class SignInMethodFailureTest {
         assertTrue(source("ui/settings/SettingsScreen.kt").contains(
             "settingsViewModel.setOnSignInMethodsUnsure { accountViewModel.refreshNetworkUser() }"
         ))
+    }
 
-        val verify = between(source("ui/settings/AddAuthMethodSheet.kt"), "api.authVerify(args) { result, err ->", "else -> null")
-        assertTrue(verify.contains("err != null -> signInMethodFailure("))
+    // The code of an email or phone added to the account has the lines of the
+    // sign-in's verify step (verifyFailureMessage, by the sdk's kind): a refused
+    // code, too many tries, no answer or a busy server. The sheet showed one
+    // generic line for a code that was not checked, and the server's English for
+    // a refused one.
+    @Test
+    fun theAddedSignInsCodeIsWordedAsTheVerifyStep() {
+        val verify = between(source("ui/settings/AddAuthMethodSheet.kt"), "api.authVerify(args) { result, err ->", "nowMillis = ")
+        assertTrue(verify.contains("Sdk.verifyRefusalKindForError("))
+        assertTrue(verify.contains("verifyFailureMessage(context, refusalKind, verifyErrMsg, verifyCodeErrMsg)"))
+        assertFalse(verify.contains("signInMethodFailure("))
         assertFalse(verify.contains("err.message"))
     }
 }

@@ -345,27 +345,44 @@ class DeviceManager @Inject constructor(
             }
         }
 
-    var performanceProfile: PerformanceProfile?
+    val performanceProfile: PerformanceProfile?
         get() = device?.performanceProfile ?: asyncLocalState?.localState?.performanceProfile
-        set(it) = synchronized(deviceLock) {
-            val localState = asyncLocalState?.localState
-            val liveDevice = writableDeviceLocked()
-            val plan = performanceProfileWritePlan(
-                stored = localState?.let { state ->
-                    performanceProfileSnapshot(state.performanceProfile)
-                },
-                live = liveDevice?.let { currentDevice ->
-                    performanceProfileSnapshot(currentDevice.performanceProfile)
-                },
-                target = performanceProfileSnapshot(it),
-            )
-            if (plan.persist) {
-                localState?.performanceProfile = it
-            }
-            if (plan.applyLive) {
-                liveDevice?.performanceProfile = it
+
+    /**
+     * Saves the connect drawer's options with the advanced provider settings,
+     * a profile the sdk builds and saves in one step
+     * (LocalState.SaveConnectOptionsPerformanceProfile), and has the device
+     * apply what is saved. Always both: the sdk leaves its saved record, and
+     * its device, as they are when nothing changed.
+     */
+    fun saveConnectOptions(windowType: String, fixedIp: Boolean, allowDirect: Boolean) = synchronized(deviceLock) {
+        val localState = asyncLocalState?.localState ?: return@synchronized
+        saveConnectOptionsLocked(localState, writableDeviceLocked(), windowType, fixedIp, allowDirect)
+    }
+
+    // The device shares the local state and saves what is set on it, so it
+    // applies the saved profile and is not given the built one: a change of the
+    // advanced provider settings made meanwhile is never saved over. A device
+    // without auto save has no store to load from and takes the built one.
+    private fun saveConnectOptionsLocked(
+        localState: LocalState,
+        device: DeviceLocal?,
+        windowType: String,
+        fixedIp: Boolean,
+        allowDirect: Boolean,
+    ) {
+        val saved = runCatching {
+            localState.saveConnectOptionsPerformanceProfile(windowType, fixedIp, allowDirect)
+        }.onFailure {
+            Log.e(TAG, "could not save the connect options", it)
+        }.getOrNull() ?: return
+        if (device != null) {
+            runCatching { device.loadPerformanceProfile() }.onFailure {
+                Log.w(TAG, "the device applies the connect options as built", it)
+                device.performanceProfile = saved
             }
         }
+    }
 
     /**
      * The effective dns resolver settings: the live device's, else the
@@ -568,23 +585,6 @@ class DeviceManager @Inject constructor(
         } catch (e: Exception) {
             Log.w(TAG, "split tunnel rules migration failed", e)
         }
-        val routeLocal = localState.routeLocal
-        val connectLocation = localState.connectLocation
-        val defaultLocation = localState.defaultLocation // when user selects location, disconnects, restarts app, we want to persist the location
-        val canShowRatingDialog = localState.canShowRatingDialog
-        val canPromptIntroFunnel = localState.canPromptIntroFunnel
-        val provideControlMode = ProvideControlMode.fromString(localState.provideControlMode) ?: ProvideControlMode.NEVER
-        val provideNetworkMode = ProvideNetworkMode.fromString(localState.provideNetworkMode) ?: ProvideNetworkMode.WIFI
-        val provideMode = when (provideControlMode) {
-            ProvideControlMode.ALWAYS -> Sdk.ProvideModePublic
-            // the private provider: always on, but only for same-network peers
-            ProvideControlMode.NETWORK -> Sdk.ProvideModeNetwork
-            else -> localState.provideMode
-        }
-        val vpnInterfaceWhileOffline = localState.vpnInterfaceWhileOffline
-        val canRefer = localState.canRefer
-        val allowForeground = localState.allowForeground
-        val performanceProfile = localState.performanceProfile
 
         val provideSecretKeys = localState.provideSecretKeys
         val keyMaterial = try {
@@ -639,6 +639,27 @@ class DeviceManager @Inject constructor(
                     configureLocked(newDevice) {
                         val subs = DeviceSubs()
                         try {
+                            // the saved settings the device starts with, read under
+                            // the lock their setters save under and before the
+                            // device saves any: a change made while the device was
+                            // being created is in them
+                            val routeLocal = localState.routeLocal
+                            val connectLocation = localState.connectLocation
+                            val defaultLocation = localState.defaultLocation // when user selects location, disconnects, restarts app, we want to persist the location
+                            val canShowRatingDialog = localState.canShowRatingDialog
+                            val canPromptIntroFunnel = localState.canPromptIntroFunnel
+                            val provideControlMode = ProvideControlMode.fromString(localState.provideControlMode) ?: ProvideControlMode.NEVER
+                            val provideNetworkMode = ProvideNetworkMode.fromString(localState.provideNetworkMode) ?: ProvideNetworkMode.WIFI
+                            val provideMode = when (provideControlMode) {
+                                ProvideControlMode.ALWAYS -> Sdk.ProvideModePublic
+                                // the private provider: always on, but only for same-network peers
+                                ProvideControlMode.NETWORK -> Sdk.ProvideModeNetwork
+                                else -> localState.provideMode
+                            }
+                            val vpnInterfaceWhileOffline = localState.vpnInterfaceWhileOffline
+                            val canRefer = localState.canRefer
+                            val allowForeground = localState.allowForeground
+
                             // The sdk persists a device-side preference change (split
                             // rules, app rules, dns resolver settings, blocker, ...)
                             // only while auto save is enabled; it defaults off and its
@@ -704,11 +725,21 @@ class DeviceManager @Inject constructor(
                             newDevice.allowForeground = allowForeground
                             newDevice.provideNetworkMode = ProvideNetworkMode.toString(provideNetworkMode)
                             newDevice.canPromptIntroFunnel = canPromptIntroFunnel
-                            newDevice.performanceProfile = performanceProfile
+                            // the saved options with the advanced provider settings,
+                            // which are their own record; read under the lock, as the
+                            // rules and the resolver settings below are
+                            localState.performanceProfile?.let { saved ->
+                                saveConnectOptionsLocked(
+                                    localState,
+                                    newDevice,
+                                    saved.windowType,
+                                    Sdk.isFixedIpPerformanceProfile(saved),
+                                    saved.allowDirect,
+                                )
+                            }
                             newDevice.blockerEnabled = localState.blockerEnabled
-                            // read under the lock, not with the other snapshots above:
-                            // an edit made without a device (applyDnsResolverSettings)
-                            // can land while the device is
+                            // read under the lock too: an edit made without a device
+                            // (applyDnsResolverSettings) can land while the device is
                             // being created, and a stale snapshot applied here would
                             // be persisted by the device over that edit. Re-applying
                             // through the setters also dedupes by override id and
@@ -803,7 +834,9 @@ class DeviceManager @Inject constructor(
     }
 
     // the device's changes, saved to the local state: each subscription goes
-    // to [localStateChangeSubs], closed with the device
+    // to [localStateChangeSubs], closed with the device. The performance
+    // profile is not one of them: it is saved before the device has it
+    // ([saveConnectOptions])
     private fun addLocalStateChangeSubscriptionsLocked(
         localState: LocalState,
         device: DeviceLocal,
@@ -844,11 +877,6 @@ class DeviceManager @Inject constructor(
                 runCatching {
                     localState.provideControlMode = provideControlMode
                 }
-            }
-        })
-        localStateChangeSubs.add(device.addPerformanceProfileChangeListener { performanceProfile ->
-            runCatching {
-                localState.performanceProfile = performanceProfile
             }
         })
         localStateChangeSubs.add(device.addRouteLocalChangeListener { routeLocal ->

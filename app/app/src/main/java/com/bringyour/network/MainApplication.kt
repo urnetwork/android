@@ -1,7 +1,6 @@
 package com.bringyour.network
 
 import android.annotation.SuppressLint
-import android.app.Activity
 import android.app.ActivityManager
 import android.app.Application
 import android.content.Intent
@@ -31,6 +30,7 @@ import com.bringyour.network.analytics.WHITELIST_PROBE_LOG_TAG
 import com.bringyour.network.analytics.WhitelistProbeStep
 import java.net.HttpURLConnection
 import java.net.URL
+import androidx.activity.ComponentActivity
 import androidx.core.content.ContextCompat
 import androidx.annotation.RequiresApi
 import androidx.lifecycle.DefaultLifecycleObserver
@@ -50,6 +50,7 @@ import com.bringyour.network.ui.login.toVerifySendError
 import com.bringyour.network.ui.shared.models.ProvideNetworkMode
 import com.bringyour.network.ui.shared.viewmodels.pendingSolanaPaymentStore
 import com.bringyour.network.ui.wallet.BittensorBridgeReturns
+import com.bringyour.sdk.CrashReportStore
 import com.bringyour.sdk.DeviceLocal
 import com.bringyour.sdk.LocalState
 import com.bringyour.sdk.LoginViewController
@@ -65,6 +66,7 @@ import kotlin.concurrent.thread
 import kotlin.coroutines.resume
 import kotlin.math.min
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import com.bringyour.network.ui.connect.AccountSignInNotices
@@ -640,13 +642,31 @@ class MainApplication : Application(), Configuration.Provider {
         get() = systemAlwaysOnState.active
     private var alwaysOnConnectRequestedDevice: DeviceLocal? = null
 
+    // set while a main screen is started: a start that waited for one goes on there
     var vpnRequestStartListener: (() -> Unit)? = null
+        set(value) {
+            field = value
+            if (value != null) {
+                vpnStartWaitNotice.over()
+            }
+        }
 
     // FIXME remove these bools and just query the device directly
 //    private var provideEnabled: Boolean = false
 //    private var connectEnabled: Boolean = false
 
     private val mainHandler by lazy(LazyThreadSafetyMode.NONE) { Handler(mainLooper) }
+
+    // the crashes of earlier runs that the user has not answered about,
+    // opened on the startup thread (prepareSdkStartup)
+    @Volatile
+    private var crashReportStore: CrashReportStore? = null
+
+    /** The question after a crash, which the main screen draws. Main thread. */
+    val crashReportPrompt = CrashReportPrompt<NetworkSpace>(
+        post = { work -> mainHandler.post(work) },
+        openControls = { networkSpace, changed -> openCrashReportControls(crashReportStore, networkSpace, changed) },
+    )
 
     /**
      * The VPN start path's binder calls, off the main thread, one at a time in
@@ -692,6 +712,61 @@ class MainApplication : Application(), Configuration.Provider {
     // the user's answer to Android's VPN connection request: after a decline,
     // the app's own starts do not ask again (vpnPermissionDeclined)
     private val vpnConsentRequests = VpnConsentRequests()
+
+    /** Android declined the VPN connection request itself: the main screen says so. */
+    val vpnBlockedByAndroid: kotlinx.coroutines.flow.StateFlow<Boolean> = vpnConsentRequests.blockedByAndroid
+
+    /** The user closed that notice. */
+    fun vpnBlockedNoticeClosed() = vpnConsentRequests.blockedNoticeClosed()
+
+    // the user's VPN waits for them to open the app: one notification says so
+    // (checkVpnStartWait), shown and withdrawn in order on the system-call queue
+    private val vpnStartWaitNotice = VpnStartWaitNotice(
+        show = {
+            Log.i(TAG, "the VPN start waits for the app to be opened")
+            systemCallQueue.submit({ VpnStartWaitNotification.show(this) }) {}
+        },
+        withdraw = { systemCallQueue.submit({ VpnStartWaitNotification.withdraw(this) }) {} },
+    )
+
+    // Android restricts the app in the background: said once, while not
+    // connected (BackgroundRestrictedNotice); this device's, not an account's
+    private val backgroundRestrictedPrefs by lazy {
+        getSharedPreferences("background_restricted", MODE_PRIVATE)
+    }
+    private val backgroundRestrictedNotice = BackgroundRestrictedNotice(
+        wasTold = { backgroundRestrictedPrefs.getBoolean("told", false) },
+        setTold = { told -> backgroundRestrictedPrefs.edit().putBoolean("told", told).apply() },
+    )
+
+    /** The main screen says that Android restricts the app in the background. */
+    val backgroundRestricted: kotlinx.coroutines.flow.StateFlow<Boolean> = backgroundRestrictedNotice.showing
+
+    /** That notice is on the screen. */
+    fun backgroundRestrictedNoticeShown() = backgroundRestrictedNotice.shown()
+
+    /** The user closed that notice, or opened the settings from it. */
+    fun backgroundRestrictedNoticeClosed() = backgroundRestrictedNotice.closed()
+
+    /**
+     * Asks Android whether it restricts the app in the background, on the
+     * system-call queue (a binder call), with the connection as it is then.
+     * Android before 9 has no such setting; no answer changes nothing.
+     */
+    fun checkBackgroundRestricted() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) return
+        systemCallQueue.submit({
+            // the file is read here first, off the main thread
+            backgroundRestrictedPrefs.contains("told")
+            val restricted = checkNotNull(getSystemService(ActivityManager::class.java)).isBackgroundRestricted
+            val connected = QuickConnect.status(this) == com.bringyour.network.ui.connect.QuickConnectStatus.CONNECTED
+            restricted to connected
+        }) { answer ->
+            answer.onSuccess { (restricted, connected) ->
+                backgroundRestrictedNotice.check(restricted = restricted, connected = connected)
+            }
+        }
+    }
 
     // Android's VPN connection request while it is up: a main screen shows
     // one at a time (askVpnConsent), whichever start asked for it
@@ -1473,6 +1548,9 @@ class MainApplication : Application(), Configuration.Provider {
             File(logRootDir(filesDir), APP_LOG_PROCESS_NAME)
         }
         super.onCreate()
+        // before any screen: the system can make a payment sheet again as the
+        // process starts, ahead of the application state
+        registerActivityLifecycleCallbacks(PaymentScreens(deviceManager.jwtFlow.map(::signedInPerson)))
 
         if (!isCredentialStorageUnlocked()) {
             enterDirectBootMode("application-create")
@@ -1749,7 +1827,7 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * The sdk's own startup, on the startup thread (applicationStartup): the
      * memory profile rate, the log directory (gomobile's load), the earlier
-     * processes' exit reasons, the process memory limit and DNS preset catalog,
+     * processes' crashes and exit reasons, the process memory limit and DNS preset catalog,
      * the network country, the network space manager and the bundled space.
      * It reads and writes nothing the main thread reads before
      * initializeApplicationState: the provider's fields are volatile and the
@@ -1788,6 +1866,12 @@ class MainApplication : Application(), Configuration.Provider {
             Log.i(TAG, "migrated $migratedLogCount pre-upgrade log files into $processLogDir")
         }
 
+        // The crashes an earlier run left there, for the question on the main
+        // screen (CrashReports.kt): before the logs are pointed at the
+        // directory, which empties a large crash file.
+        val crashReports = openCrashReportStore(applicationContext, processLogDir)
+        crashReportStore = crashReports
+
         // gomobile binds Go's `error` return as a checked java exception, and
         // kotlin does not enforce checked exceptions -- so an unguarded call
         // compiles and then propagates out of Application.onCreate as an
@@ -1816,6 +1900,7 @@ class MainApplication : Application(), Configuration.Provider {
         // glog is pointed at its directory, so "send feedback with logs" carries
         // the lines (see ProcessExitDiagnostics).
         logProcessExitReasons(applicationContext, activityManager, diagnosticLog)
+        crashReports?.addNativeCrashes(applicationContext, activityManager)
 
         // Publish the applied limit so DeviceLocal uses the full allowance
         // without exceeding the memory-class clamp on smaller devices.
@@ -2273,6 +2358,8 @@ class MainApplication : Application(), Configuration.Provider {
         // in-app re-engagement keeps its state in the same space, and sends
         // its events on the same queue
         reengage.networkSpaceChanged(networkSpace, clientEventQueue)
+        // the crash question sends on this space's api
+        crashReportPrompt.networkSpaceChanged(networkSpace)
 
         loginVc = Sdk.newLoginViewController(api)
 
@@ -3522,15 +3609,27 @@ class MainApplication : Application(), Configuration.Provider {
      * For the main screen [activity], where it is created and each time it
      * starts: with no signed-in device it starts the sign-in screen and
      * finishes, and the caller returns at once (true)
-     * (SignInScreen.leaveSignedOutMainScreen). Main thread.
+     * (SignInScreen.leaveSignedOutMainScreen). The same when the person it was
+     * made for signed out and another signed in, whose own main screen starts
+     * instead (MainScreens). Main thread.
      */
-    fun leaveMainScreenIfSignedOut(activity: Activity): Boolean {
+    fun leaveMainScreenIfSignedOut(activity: ComponentActivity): Boolean {
         return SignInScreen.leaveSignedOutMainScreen(
             activity,
             signedIn = device != null,
             signInIntent = { Intent(activity, LoginActivity::class.java) },
             refused = ::signInScreenRefused,
+        ) || MainScreens.leaveAnotherPersons(
+            activity,
+            person = signedInPerson(deviceManager.jwtFlow.value),
+            mainScreen = { Intent(activity, MainActivity::class.java) },
+            refused = ActivityStart.logRefusal("the main screen's start for another account"),
         )
+    }
+
+    /** For a main screen just created, which another person's sign-in ends (MainScreens). Main thread. */
+    fun finishMainScreenWhenAnotherSignsIn(activity: ComponentActivity) {
+        MainScreens.finishWhenAnotherSignsIn(activity, deviceManager.jwtFlow.map(::signedInPerson))
     }
 
     /** The system's refusal of a start of the sign-in screen, logged: nothing retries it. */
@@ -3913,6 +4012,11 @@ class MainApplication : Application(), Configuration.Provider {
         val connectEnabled = connectCommands.connectRequested(
             com.bringyour.network.ui.connect.SdkConnectDevice(device),
         )
+        // disconnected: the VPN no longer waits for the user, also while
+        // provide or the kill switch still wants it
+        if (!connectEnabled) {
+            vpnStartWaitNotice.over()
+        }
         // the user's connect before the device has its destination: the
         // service runs for it, so the tunnel holds their traffic from the tap
         val connectCapture = connectCaptureRequested(device)
@@ -4019,6 +4123,9 @@ class MainApplication : Application(), Configuration.Provider {
                     }
                     vpnRequestStart = true
                     vpnRequestStartListener?.invoke()
+                    // no main screen to show the request: the start waits for
+                    // one, unless what asked for it opens the app now (the tile)
+                    mainHandler.postDelayed({ checkVpnStartWait() }, VPN_START_WAIT_CHECK_DELAY_MILLIS)
                 }
                 VpnServiceLaunchDecision.START_FOREGROUND -> {
                     // Every live VPN is an FGS on API 26+. POST_NOTIFICATIONS
@@ -4069,14 +4176,18 @@ class MainApplication : Application(), Configuration.Provider {
      * the next connect the user requests does (VpnConsentRequests). Before,
      * the decline was ignored: the connect stayed requested with no VPN, and
      * vpnRequestStart stayed set, so the screen's next start asked again
-     * (device checks vpn-consent).
+     * (device checks vpn-consent). [byAndroid]: Android declined it before the
+     * user could see it, and the main screen tells them (vpnBlockedByAndroid).
      */
-    fun vpnPermissionDeclined() {
+    fun vpnPermissionDeclined(byAndroid: Boolean) {
         if (android.os.Looper.myLooper() != mainLooper) {
-            mainHandler.post { vpnPermissionDeclined() }
+            mainHandler.post { vpnPermissionDeclined(byAndroid) }
             return
         }
-        vpnConsentRequests.declined()
+        if (byAndroid) {
+            Log.i(TAG, "Android declined the VPN connection request without showing it: another Always-on VPN or a device policy")
+        }
+        vpnConsentRequests.declined(byAndroid)
         vpnRequestStart = false
         cancelVpnStartRetry()
         val current = device ?: return
@@ -4217,6 +4328,10 @@ class MainApplication : Application(), Configuration.Provider {
                     foregroundActivityAvailable = retryListener != null,
                 )
             ) {
+                // checked a little later: the retry does not wait after a long
+                // run, and Android may be starting an Always-on service again,
+                // or the main screen is being recreated
+                mainHandler.postDelayed({ checkVpnStartWait() }, VPN_START_WAIT_CHECK_DELAY_MILLIS)
                 return@Runnable
             }
             Log.i(TAG, "Retrying VPN foreground service after failure delayMillis=$delayMillis")
@@ -4229,6 +4344,32 @@ class MainApplication : Application(), Configuration.Provider {
         }
         vpnStartRetryRunnable = retry
         mainHandler.postDelayed(retry, delayMillis)
+    }
+
+    /**
+     * A start did not happen, or its retry found no main screen: tells the
+     * user when their VPN now waits for them to open the app
+     * (vpnStartWaitsForTheApp). In a process Android started for the service,
+     * whose promotion it then refused, nothing has restored the device yet: the
+     * check runs once the startup has. Main thread.
+     */
+    private fun checkVpnStartWait() {
+        whenApplicationStateReady(null) {
+            // signed out: no one's VPN waits
+            val current = device ?: return@whenApplicationStateReady
+            vpnStartWaitNotice.check(
+                VpnStartWaitFacts(
+                    retryRequested = vpnRequestStart,
+                    connectRequested = connectCommands.connectRequested(
+                        com.bringyour.network.ui.connect.SdkConnectDevice(current),
+                    ),
+                    systemAlwaysOn = systemAlwaysOnVpn,
+                    serviceActive = serviceActive,
+                    startPending = vpnStartPending,
+                    mainScreenStarted = vpnRequestStartListener != null,
+                )
+            )
+        }
     }
 
     private fun cancelVpnStartRetry() {
@@ -4315,6 +4456,7 @@ class MainApplication : Application(), Configuration.Provider {
         cancelVpnStartAdoptionWatchdog()
         cancelVpnStartRetry()
         vpnStartPending = false
+        vpnStartWaitNotice.over()
     }
 
     /**
@@ -4340,6 +4482,7 @@ class MainApplication : Application(), Configuration.Provider {
         } else {
             cancelVpnStartRetry()
         }
+        checkVpnStartWait()
     }
 
     /**
@@ -5147,6 +5290,7 @@ class MainApplication : Application(), Configuration.Provider {
         vpnStartPreparePending = false
         vpnRequestStart = false
         vpnStartPending = false
+        vpnStartWaitNotice.over()
 
         if (serviceActive && systemAlwaysOnVpn) {
             val activeService = service?.get()

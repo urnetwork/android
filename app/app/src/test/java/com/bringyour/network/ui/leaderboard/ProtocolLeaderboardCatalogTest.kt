@@ -1,8 +1,10 @@
 package com.bringyour.network.ui.leaderboard
 
 import com.bringyour.network.R
+import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.wallet.top200ProjectedText
 import java.io.File
+import java.time.ZoneOffset
 import java.util.Locale
 import javax.xml.parsers.DocumentBuilderFactory
 import org.junit.Assert.assertEquals
@@ -66,6 +68,8 @@ class ProtocolLeaderboardCatalogTest {
         override fun share(fraction: Double) = numbers.share(fraction)
 
         override fun relativeTime(timeMillis: Long) = "3 hours ago"
+
+        override fun date(timeMillis: Long) = protocolDateText(timeMillis, ZoneOffset.UTC, Locale.US)
     }
 
     private fun fleet() = ProtocolFleet(
@@ -149,6 +153,24 @@ class ProtocolLeaderboardCatalogTest {
         assertEquals(
             "#202, UID 81, 41.2, Not measurable",
             protocolRowSpoken(row(position = 202, fleets = listOf(fleet()), measurable = false, trend = 0), text),
+        )
+    }
+
+    @Test
+    fun theStartOfAClaimedSpotReadsInEnglish() {
+        assertEquals(
+            "Your spot starts with epoch 13, around Jan 1, 2027.",
+            protocolSpotStartText(ProtocolSpotStart(Sdk.SnTopStartsTextDated, epoch = 13, startMillis = 1_798_828_800_000), text),
+        )
+        // the year is part of the date: a binding signed for a wrong epoch can
+        // start centuries from now
+        assertEquals(
+            "Your spot starts with epoch 27135, around Oct 21, 2546.",
+            protocolSpotStartText(ProtocolSpotStart(Sdk.SnTopStartsTextDated, epoch = 27_135, startMillis = 18_202_214_400_000), text),
+        )
+        assertEquals(
+            "Your spot starts with epoch 13.",
+            protocolSpotStartText(ProtocolSpotStart(Sdk.SnTopStartsTextUndated, epoch = 13, startMillis = null), text),
         )
     }
 

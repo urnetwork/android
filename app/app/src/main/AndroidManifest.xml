@@ -63,7 +63,7 @@
     <!-- the one location permission we do declare, and only the optional Fused
          Location Provider mirror uses it (MOCKLOCATION.md 3.2): the AOSP test
          providers that carry the feature need no runtime grant, and nothing
-         here wants real fixes. This file merges into all four flavors, so
+         here wants real fixes. This file merges into every flavor, so
          src/github removes it again - that build compiles src/ungoogle, whose
          supportsFusedMockLocation() is a hardcoded false. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -168,7 +168,9 @@
                 <data android:scheme="http" />
                 <data android:scheme="https" />
                 <data android:host="ur.io" />
-                <data android:pathPrefix="/c" />
+                <!-- the page itself, not what else begins with /c: the app has no screen for
+                     /checkout, /cli or /changelog -->
+                <data android:path="/c" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />

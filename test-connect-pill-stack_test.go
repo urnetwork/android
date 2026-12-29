@@ -281,7 +281,7 @@ func TestPillStackToggleGoesThroughTheDrawer(t *testing.T) {
 		"val windowType = pillStackVc?.toggleMode().orEmpty()",
 		"WindowType.entries.firstOrNull { it.sdkWindowType == windowType }?.let { setSelectedWindowType(it) }",
 	)
-	if n := strings.Count(model, "deviceManager.performanceProfile ="); n != 1 {
+	if n := strings.Count(model, "deviceManager.saveConnectOptions("); n != 1 {
 		t.Errorf("the view model writes the profile in %d places, want the drawer's one", n)
 	}
 	screen := pillStackKotlin(t, "ui/connect/ConnectScreen.kt")

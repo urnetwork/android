@@ -49,8 +49,8 @@ class ActivityStartWiringTest {
 
         private const val NETWORK = "src/main/java/com/bringyour/network/"
 
-        // the sign-in screen of every flavor (play, github, solana_dapp, ethos_dapp)
-        private val LOGIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // the sign-in screen of every flavor (play, github, solana_dapp)
+        private val LOGIN_ACTIVITIES = listOf("google", "ungoogle", "solana_dapp")
             .map { "src/$it/java/com/bringyour/network/LoginActivity.kt" }
     }
 
@@ -103,6 +103,17 @@ class ActivityStartWiringTest {
             // start hand off; the welcome's start keeps its transition
             assertEquals(path, 3, login.split("ActivityStart.handOff(this@LoginActivity, intent, ::mainScreenRefused)").size - 1)
             assertEquals(path, 1, login.split("ActivityStart.start(this@LoginActivity, intent, ::mainScreenRefused)").size - 1)
+        }
+    }
+
+    @Test
+    fun everyFlavorsLinkShowsTheOpenMainScreen() {
+        for (path in LOGIN_ACTIVITIES) {
+            val start = between(source(path), "    private fun setLinksAndStartMain(", "\n    }\n")
+            val shown = start.indexOf("if (targetUrl == null && defaultLocation == null && OpenMainScreens.show(this)) {\n            return\n")
+            assertTrue("$path starts a second main screen: $start", 0 <= shown && shown < start.indexOf("Intent("))
+            val main = between(source(path.replace("LoginActivity", "MainActivity")), "    override fun onCreate(", "\n    }\n")
+            assertTrue(path, main.contains("super.onCreate(savedInstanceState)\n        OpenMainScreens.opened(this)\n"))
         }
     }
 

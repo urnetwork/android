@@ -144,6 +144,9 @@ internal fun protocolRowOf(row: SnTopRow): ProtocolRow {
         fleets = (0L until (fleets?.len() ?: 0L)).mapNotNull { i ->
             fleets?.get(i)?.let(::protocolFleetOf)
         },
+        start = row.startsText.orEmpty().ifEmpty { null }?.let { textId ->
+            ProtocolSpotStart(textId = textId, epoch = row.boundFromEpoch, startMillis = millisOf(row.boundFromTime))
+        },
     )
 }
 

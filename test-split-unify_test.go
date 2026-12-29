@@ -117,14 +117,22 @@ func TestSplitUnifyPackageChangeOfAPlannedAppRebuildsTheTunnel(t *testing.T) {
 	service := splitUnifyKotlin(t, "MainService.kt")
 	receiver := splitUnifySection(t, service, "private val packageChangeReceiver = object", "\n    }\n")
 	// any app the plan names, not only the pinned ones
-	if !strings.Contains(receiver, "!sets.namesPackage(changedPackage)") {
+	if !strings.Contains(receiver, "!tunnelApps.namesPackage(changedPackage)") {
 		t.Error("the package receiver does not ask whether the plan names the changed package")
 	}
-	// the interface is established again, so the builder resolves the uids again
-	if !strings.Contains(receiver, "reconcilePfd()") {
+	// the installed apps are read again, and the answer rebuilds the pinned-app
+	// lookup and the interface, so the builder resolves the uids again
+	if !strings.Contains(receiver, "tunnelApps.refresh()") {
+		t.Error("a change of a planned package does not read the installed apps again")
+	}
+	if !strings.Contains(service, "onRead = ::applyTunnelApps,") {
+		t.Error("nothing follows the read of the installed apps")
+	}
+	follow := splitUnifySection(t, service, "private fun applyTunnelApps() {", "\n    }\n")
+	if !strings.Contains(follow, "reconcilePfd()") {
 		t.Error("a change of a planned package does not reconcile the tunnel")
 	}
-	if !strings.Contains(receiver, "applyPinnedAppLookup(force = true)") {
+	if !strings.Contains(follow, "applyPinnedAppLookup()") {
 		t.Error("a change of a pinned package does not rebuild the pinned-app lookup")
 	}
 	split := splitUnifyKotlin(t, "TunnelAppSplit.kt")
@@ -148,8 +156,9 @@ func TestSplitUnifyTheTunnelAppliesTheSdksPlan(t *testing.T) {
 			t.Errorf("MainService does not drive the sdk's enforcement (%s)", call)
 		}
 	}
-	tunnelAppSplit := splitUnifySection(t, service, "private fun tunnelAppSplit():", "\n\n")
-	if !strings.Contains(tunnelAppSplit, "tunnelAppSplitForPlan(") {
+	read := splitUnifySection(t, service, "private fun readTunnelApps(", "\n\n")
+	tunnelApps := splitUnifySection(t, splitUnifyKotlin(t, "TunnelApps.kt"), "internal fun tunnelAppsOf(", "\n}\n")
+	if !strings.Contains(read, "tunnelAppsOf(") || !strings.Contains(tunnelApps, "tunnelAppSplitForPlan(") {
 		t.Error("the tunnel's app sets are not the sdk's plan")
 	}
 	// the derivation that moved into the sdk
@@ -159,7 +168,7 @@ func TestSplitUnifyTheTunnelAppliesTheSdksPlan(t *testing.T) {
 		}
 	}
 	lookup := splitUnifySection(t, service, "private fun applyPinnedAppLookup(", "\n    }\n")
-	if !strings.Contains(lookup, "splitTunnelAppSets?.pinnedAppIds") {
+	if !strings.Contains(lookup, "tunnelApps.apps?.pinnedByUid") || !strings.Contains(tunnelApps, "in sets.pinnedAppIds") {
 		t.Error("the pinned-app lookup does not answer for the plan's pinned apps")
 	}
 	builder := splitUnifyKotlin(t, "VpnTunnelBuilder.kt")

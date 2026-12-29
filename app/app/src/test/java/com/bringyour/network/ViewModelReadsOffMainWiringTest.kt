@@ -182,7 +182,11 @@ class ViewModelReadsOffMainWiringTest {
         assertTrue(reading, reading.contains("scope = viewModelScope, readContext = Dispatchers.Default,"))
         assertOnlyIn("device.extenderStatus", viewModel, reading)
         assertTrue(reading, reading.contains("device.alwaysUseExtenders"))
-        assertTrue(open, open.contains("subs.add(device.addExtenderStatusChangeListener { snapshot.request() })"))
+        // a report hands its status to the reading, which asks the device for
+        // another one only when none was reported: the opening one
+        assertTrue(open, open.contains("subs.add(device.addExtenderStatusChangeListener { status -> reportedStatus.set(status) snapshot.request() })"))
+        assertTrue(reading, reading.contains("val status = reportedStatus.getAndSet(null) ?: device.extenderStatus"))
+        assertTrue(reading, reading.contains("extenderPanelUi(status)"))
         assertFalse(viewModel, viewModel.contains("update(device)"))
     }
 
@@ -207,6 +211,20 @@ class ViewModelReadsOffMainWiringTest {
         for (gomobile in listOf("AdvancedSettingsSnapshot", "advancedSummaryChips(", "advancedCarriers(", "advancedSpeedRows(", ".idStr")) {
             assertFalse(gomobile, screen.contains(gomobile))
         }
+    }
+
+    @Test
+    fun theOptimizeLineIsReadOffTheMainThread() {
+        val viewModel = normalized("connect/OptimizeViewModel.kt")
+        val open = body(viewModel, "private fun openController(")
+        assertTrue(open, open.contains("readings = openLiveReadings( scope = viewModelScope, readContext = Dispatchers.Default, read = { readOptimizeLine(vc) }, publish = { reading -> if (controller === vc && reading != null) { line = reading } },"))
+        assertTrue(open, open.contains("subscribe = { request -> controllerSub = vc.addListener { request() } },"))
+        assertTrue(body(viewModel, "private fun closeController(").contains("readings?.close()"))
+        // the snapshot is read in the reading only
+        assertFalse(viewModel, viewModel.contains("vc.snapshot"))
+        val reading = normalized("connect/OptimizeLineReading.kt")
+        assertEquals(1, reading.split("vc.snapshot").size - 1)
+        assertFalse(normalized("connect/OptimizeLine.kt").contains("OptimizeSnapshot"))
     }
 
     @Test

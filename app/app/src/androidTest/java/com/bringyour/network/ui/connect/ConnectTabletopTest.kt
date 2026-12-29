@@ -212,12 +212,14 @@ private class ConnectViewModels(context: Context) : ViewModelStoreOwner {
     val plan = keep(flavorPlanViewModel(context, networkSpaceManagerProvider))
     val account = keep(AccountViewModel(deviceManager, networkSpaceManagerProvider))
     val throughput = keep(ThroughputViewModel(deviceManager, ProvidePauseState(context)))
-    val blockActions = keep(BlockActionsViewModel(deviceManager))
+    val blockActions = keep(BlockActionsViewModel(context, deviceManager))
     val dnsSettings = keep(DnsSettingsViewModel(deviceManager))
     val blocker = keep(BlockerViewModel(deviceManager))
     val networkPeers = keep(NetworkPeersViewModel(deviceManager))
     // the drawer's extender panel asks hiltViewModel() for its own (ConnectStatsSections)
     val extenderStatus = keep(ExtenderStatusViewModel(deviceManager))
+    // and the screen for its Optimize line
+    val optimize = keep(OptimizeViewModel(deviceManager))
 
     private fun <T : ViewModel> keep(viewModel: T): T {
         val factory = object : ViewModelProvider.Factory {

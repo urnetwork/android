@@ -702,6 +702,16 @@ fun EarningsScreenContent(
                             modifier = Modifier.bringIntoViewRequester(top200BringIntoView),
                         )
                     }
+                    is Top200TileState.Starts -> {
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Top200StartsRow(
+                            state = top200,
+                            onOpenSpot = onOpenSpot,
+                            onSignFleetBinding = onSignFleetBinding,
+                            onSeeBoard = onSeeProtocolBoard,
+                            modifier = Modifier.bringIntoViewRequester(top200BringIntoView),
+                        )
+                    }
                     is Top200TileState.Projected -> {
                         Spacer(modifier = Modifier.height(16.dp))
                         Top200Tile(

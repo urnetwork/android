@@ -91,13 +91,14 @@ internal data class VpnTunnelRouteLists(
 )
 
 /**
- * Configures the packet flow's builder for one configuration. ESCAPE (offline,
- * or up purely for provide with no live exit) keeps the tunnel established but
- * adds no routes, no DNS and no IPv6 address, so Android points nothing at it:
- * every app (the tunnel owner included) keeps its native network and DNS, and
- * there is no dependence on an installed allow-listed package. Every other
- * mode captures both families and installs the tunnel's DNS. The calls, their
- * order and their values are the ones updatePfd made on the builder itself.
+ * Configures the packet flow's builder for one configuration. ESCAPE (up
+ * purely for provide, offline or with no live exit) keeps the tunnel
+ * established but adds no routes, no DNS and no IPv6 address, so Android
+ * points nothing at it: every app (the tunnel owner included) keeps its native
+ * network and DNS, and there is no dependence on an installed allow-listed
+ * package. Every other mode captures both families and installs the tunnel's
+ * DNS. The calls, their order and their values are the ones updatePfd made on
+ * the builder itself.
  */
 internal fun configureVpnTunnel(
     builder: VpnTunnelBuilder,
@@ -129,15 +130,21 @@ internal fun configureVpnTunnel(
         }
         VpnPacketFlowMode.PER_APP_ALLOWLIST -> {
             // per-app inclusions take precedence: allowlist mode, only the
-            // included apps use the tunnel. tunnelAppSplit sanitizes the VPN
+            // included apps use the tunnel. tunnelAppsOf sanitizes the VPN
             // owner before this mode decision, so a stale self-only rule
             // cannot create an empty Android UID set.
+            var allowsAnApp = false
             for (includedPackageName in configuration.includedAppIds) {
                 try {
                     builder.addAllowedApplication(includedPackageName)
+                    allowsAnApp = true
                 } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
                 }
             }
+            // every included app was removed since the installed apps were
+            // read: the empty set puts every app in the tunnel until the next
+            // read, and the tunnel owner must stay out of its own tunnel
+            if (!allowsAnApp) builder.addDisallowedApplication(packageName)
         }
         VpnPacketFlowMode.DENYLIST -> {
             // denylist mode: everything not the tunnel owner uses the tunnel,

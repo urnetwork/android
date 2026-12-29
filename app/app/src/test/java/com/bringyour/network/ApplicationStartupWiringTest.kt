@@ -163,7 +163,7 @@ class ApplicationStartupWiringTest {
         assertTrue(main, main.startsWith("if (Looper.myLooper() == mainLooper) {\n            return applicationStartup.isReady\n"))
         // the screens a process can start at, and the device's own entries,
         // continue once the state is ready
-        for (flavor in listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")) {
+        for (flavor in listOf("google", "ungoogle", "solana_dapp")) {
             val activity = source("$flavor/java/com/bringyour/network/MainActivity.kt")
             val create = functionIn(activity, "    override fun onCreate(savedInstanceState: Bundle?) {")
             for (wait in waits) {

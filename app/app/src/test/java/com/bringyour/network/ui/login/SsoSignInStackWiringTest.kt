@@ -10,11 +10,12 @@ import org.junit.Test
 /**
  * The single sign-on stack on every flavor's sign-in screen and in Add a
  * sign-in method (owner, 2026-12-06): Google, Apple, Microsoft and X, in that
- * order, as the sdk's stack holds them without an api call
- * (rememberSsoSignInStack), on one button look
- * (SsoSignInButton). Microsoft was a tile apart from Google and Apple, and
- * shown while the api could not complete it. X returns through ur://oauth/x
- * wherever ur://oauth/microsoft returns. Read from the sources: the screens and
+ * order, as the sdk's stack holds them, on one button look (SsoSignInButton).
+ * Microsoft was a tile apart from Google and Apple, and shown while the api
+ * could not complete it. A provider the server switched off is greyed in its
+ * place on the sign-in screen (rememberSsoSignInStack), and a tap on it starts
+ * no sign-in; the sheet asks nothing (rememberSsoDefaultStack). X returns
+ * through ur://oauth/x wherever ur://oauth/microsoft returns. Read from the sources: the screens and
  * activities need the sdk and a device, which these JVM tests do not have.
  */
 class SsoSignInStackWiringTest {
@@ -30,8 +31,8 @@ class SsoSignInStackWiringTest {
             return file!!
         }
 
-        // play, github, solana_dapp and ethos_dapp
-        private val FLAVORS = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+        // play, github and solana_dapp
+        private val FLAVORS = listOf("google", "ungoogle", "solana_dapp")
 
         // the text between two markers, failing when either is missing
         private fun between(source: String, start: String, end: String): String {
@@ -99,9 +100,29 @@ class SsoSignInStackWiringTest {
     }
 
     @Test
+    fun aTapOnAProviderThatIsOffStartsNoSignIn() {
+        for (flavor in FLAVORS) {
+            val initial = moduleFile("src/$flavor/java/com/bringyour/network/ui/login/LoginInitial.kt").readText()
+            assertTrue(flavor, initial.contains("ssoOff = ssoStack.off,"))
+            assertTrue(flavor, initial.contains("onSsoOff = onSsoOff"))
+            // where the screen shows its other sign-in errors
+            val off = between(initial, "onSsoOff = { provider ->", "}")
+            assertTrue(flavor, off.contains("setLoginError(context.getString(R.string.sign_in_method_off, context.getString(provider.nameRes)))"))
+        }
+        val stack = moduleFile("src/main/java/com/bringyour/network/ui/login/LoginStack.kt").readText()
+        assertTrue(stack.contains("val off = method.provider in ssoOff"))
+        assertTrue(stack.contains("onClick = if (off) ({ onSsoOff(method.provider) }) else method.onClick,"))
+
+        // greyed and still pressed: only `enabled` takes the press away
+        val button = moduleFile("src/main/java/com/bringyour/network/ui/login/SsoSignInButton.kt").readText()
+        assertTrue(button.contains(".alpha(if (processing || enabled && !off) 1f else SsoButtonMetrics.DISABLED_ALPHA)"))
+        assertEquals(1, count(button, "!off"))
+    }
+
+    @Test
     fun theAddSheetOffersTheGatedStackAndAddsX() {
         val sheet = moduleFile("src/main/java/com/bringyour/network/ui/settings/AddAuthMethodSheet.kt").readText()
-        assertTrue(sheet.contains("val ssoStack = rememberSsoSignInStack(showSsoOptions)"))
+        assertTrue(sheet.contains("val ssoStack = rememberSsoDefaultStack(showSsoOptions)"))
         assertTrue(sheet.contains("val methods = remember(ssoStack) { addAuthMethods(ssoStack) }"))
         assertTrue(sheet.contains("onClick = { launchBrowserAdd(BrowserSignInProvider.X) },"))
         assertTrue(sheet.contains("hintRes = R.string.sign_in_with_x_to_add_it,"))

@@ -103,8 +103,7 @@ fun IntroductionSettings(
                     ProvideControlModePicker(
                         provideControlMode,
                         setProvideControlMode,
-                        provideIndicatorColor,
-                        showDescriptions = true
+                        provideIndicatorColor
                     )
 
                 }

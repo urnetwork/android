@@ -42,7 +42,7 @@ import (
 
 const lightThemeSourceRoot = "app/app/src/main/java/com/bringyour/network"
 
-var lightThemeSourceSets = []string{"main", "google", "ungoogle", "solana_dapp", "ethos_dapp", "stripeSheet", "cryptoPay", "webPay", "debug"}
+var lightThemeSourceSets = []string{"main", "google", "ungoogle", "solana_dapp", "stripeSheet", "cryptoPay", "webPay", "debug"}
 
 func lightThemeRoot(t *testing.T) string {
 	t.Helper()
@@ -913,7 +913,11 @@ func TestLightThemeAppearanceSetting(t *testing.T) {
 // General in Settings.
 func TestLightThemeAppearanceRow(t *testing.T) {
 	row := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/settings/AppearanceSettingsRow.kt"))
-	choices := []string{"Appearance.Dark to R.string.appearance_dark,", "Appearance.Light to R.string.appearance_light,", "Appearance.Auto to R.string.appearance_auto,"}
+	choices := []string{
+		"AppearanceChoice(Appearance.Dark, R.string.appearance_dark, Icons.Outlined.DarkMode),",
+		"AppearanceChoice(Appearance.Light, R.string.appearance_light, Icons.Outlined.LightMode),",
+		"AppearanceChoice(Appearance.Auto, R.string.appearance_auto, Icons.Outlined.Contrast),",
+	}
 	last := -1
 	for _, choice := range choices {
 		at := strings.Index(row, choice)
@@ -933,8 +937,8 @@ func TestLightThemeAppearanceRow(t *testing.T) {
 		"SingleChoiceSegmentedButtonRow(",
 		"SegmentedButton(",
 		"SegmentedButtonDefaults.itemShape(",
-		"selected = selected == appearance,",
-		"AppAppearance.set(context, appearance)",
+		"selected = selected == choice.appearance,",
+		"AppAppearance.set(context, choice.appearance)",
 		"val selected = AppAppearance.appearance",
 	} {
 		if !strings.Contains(row, line) {
@@ -977,7 +981,7 @@ func TestLightThemeAppearanceRow(t *testing.T) {
 // Every activity applies the setting as it is created and again right before
 // it sets its content, once the state it is read from is ready.
 func TestLightThemeActivitiesApplyTheAppearance(t *testing.T) {
-	for _, flavor := range []string{"google", "ungoogle", "solana_dapp", "ethos_dapp"} {
+	for _, flavor := range []string{"google", "ungoogle", "solana_dapp"} {
 		for _, activity := range []string{"MainActivity", "LoginActivity"} {
 			rel := filepath.Join("app/app/src", flavor, "java/com/bringyour/network", activity+".kt")
 			code := lightThemeKotlin(t, rel)
@@ -1043,7 +1047,7 @@ func TestLightThemeAppearanceIsDarkByDefault(t *testing.T) {
 // appearance strings and the menu rows' theme surface.
 func TestLightThemeAppearanceInTheProfileMenu(t *testing.T) {
 	row := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/settings/AppearanceSettingsRow.kt"))
-	toggleAt := strings.Index(row, "fun AppearanceToggle(modifier: Modifier = Modifier) {")
+	toggleAt := strings.Index(row, "fun AppearanceToggle(")
 	if toggleAt < 0 {
 		t.Fatal("AppearanceSettingsRow.kt has no AppearanceToggle")
 	}
@@ -1051,10 +1055,14 @@ func TestLightThemeAppearanceInTheProfileMenu(t *testing.T) {
 	for _, line := range []string{
 		"val selected = AppAppearance.appearance",
 		"SingleChoiceSegmentedButtonRow(modifier = modifier) {",
-		"appearanceChoices.forEachIndexed { index, (appearance, label) ->",
-		"AppAppearance.set(context, appearance)",
-		"selected = selected == appearance,",
-		"Text(stringResource(id = label))",
+		"appearanceChoices.forEachIndexed { index, choice ->",
+		"AppAppearance.set(context, choice.appearance)",
+		"selected = selected == choice.appearance,",
+		"iconsOnly: Boolean = false,",
+		"val label = stringResource(id = choice.labelId)",
+		// an icon alone is read out by its label
+		"contentDescription = label,",
+		"SegmentLabel(label)",
 	} {
 		if !strings.Contains(toggle, line) {
 			t.Errorf("AppearanceToggle lost %q", line)
@@ -1067,7 +1075,7 @@ func TestLightThemeAppearanceInTheProfileMenu(t *testing.T) {
 	}
 	popupRow := menu[popupAt:]
 	popupRow = popupRow[:strings.Index(popupRow, "\n}\n")+1]
-	for _, line := range []string{"AppearanceToggle(", ".background(MainBorderBase)", `.testTag("acceptance.account.appearance")`} {
+	for _, line := range []string{"AppearanceToggle(", "iconsOnly = true", ".background(MainBorderBase)", `.testTag("acceptance.account.appearance")`} {
 		if !strings.Contains(popupRow, line) {
 			t.Errorf("the profile menu's appearance row lost %q", line)
 		}
@@ -1442,7 +1450,11 @@ func TestLightThemeReviewComponents(t *testing.T) {
 		"hoveredAlpha = 0f,",
 		"drawRect(HoverLighten)",
 	)
-	expect("ui/theme/Theme.kt", "LocalIndication provides HoverLightenIndication,")
+	// one provider holds the content in both themes, and the light theme's
+	// indication is the app's
+	expect("ui/theme/Theme.kt",
+		"LocalIndication provides\n                if (colors.isDark) LocalIndication.current else HoverLightenIndication,",
+	)
 	// every menu takes the floating hairline
 	for _, rel := range lightThemeAppFiles(t) {
 		code := lightThemeCode(lightThemeRead(t, rel), true)
@@ -1840,7 +1852,7 @@ func TestDarkThemeReviewComponents(t *testing.T) {
 		"pressedAlpha = 0.06f,",
 		"focusedAlpha = 0.05f,",
 		"hoveredAlpha = 0.05f,",
-		"LocalRippleConfiguration provides URDarkRippleConfiguration,",
+		"LocalRippleConfiguration provides\n                if (colors.isDark) URDarkRippleConfiguration else URRippleConfiguration,",
 	)
 	expect("ui/components/URButton.kt",
 		"val rippleConfiguration = if (style == ButtonStyle.PRIMARY) {",

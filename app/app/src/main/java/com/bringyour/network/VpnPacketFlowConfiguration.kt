@@ -36,6 +36,11 @@ internal data class VpnPacketFlowConfiguration(
     // has its destination the flow starts on this same interface
     // (vpnTunnelStep), with no second establish.
     val held: Boolean = false,
+    // The uids of the included and excluded apps. Android resolves the names
+    // to uids when the interface is established: an app removed and installed
+    // again has the same name and a new uid, which that interface doesn't
+    // know, so it is another configuration.
+    val appUids: Map<String, Int> = emptyMap(),
 )
 
 /**
@@ -94,7 +99,8 @@ internal enum class VpnTunnelStep {
  * the configuration applied) to [desired]. Pure, so it is unit-testable
  * without an Android runtime. A held interface was established with the
  * configuration the connect wants, so when the device gets its destination
- * and nothing else changed, the flow starts on it. That saves a second
+ * and nothing else changed but the network going away or coming back
+ * ([vpnPacketFlowNeedsRebuild]), the flow starts on it. That saves a second
  * establish on the path from the user's Connect to their traffic flowing.
  */
 internal fun vpnTunnelStep(
@@ -104,7 +110,8 @@ internal fun vpnTunnelStep(
     desired: VpnPacketFlowConfiguration,
 ): VpnTunnelStep = when {
     heldTunnelUp && applied != null && applied.held && !desired.held &&
-        applied.copy(held = false) == desired -> VpnTunnelStep.START_HELD_FLOW
+        applied.packetFlowMode == desired.packetFlowMode &&
+        applied.copy(held = false, offline = desired.offline) == desired -> VpnTunnelStep.START_HELD_FLOW
     vpnPacketFlowNeedsRebuild(packetFlowActive || heldTunnelUp, applied, desired) -> VpnTunnelStep.ESTABLISH
     else -> VpnTunnelStep.NONE
 }
@@ -125,10 +132,10 @@ internal enum class VpnIpv6Policy {
  * Which routing policy to apply when building the VPN packet flow.
  *
  * ESCAPE keeps the tunnel technically up (so provide stays armed) but lets no
- * real app see it: used when the device is offline or when there is no live
- * provider exit yet (connected == false). Failing closed on !connected stops
- * other apps being captured into a tunnel that has no working egress, which
- * blackholes their DNS and connectivity.
+ * real app see it: used when the tunnel is up only to provide, with no connect
+ * requested and the kill switch off, while the device is offline or has no
+ * live provider exit. Other apps are then not captured into a tunnel that has
+ * no working egress, which would blackhole their DNS and connectivity.
  */
 internal enum class VpnPacketFlowMode {
     ESCAPE,
@@ -139,6 +146,12 @@ internal enum class VpnPacketFlowMode {
 /**
  * Decides the routing mode from the tunnel config. Pure, so it is
  * unit-testable without an Android runtime.
+ *
+ * A requested connect and the kill switch capture with or without a network
+ * (connect CODESTYLE, "Tunnel edge cases": with no usable network the session
+ * is kept and traffic is held). [offline] changes only a tunnel that nobody
+ * asked to capture: it follows Android's network callbacks, which the capture
+ * must not depend on.
  */
 internal fun vpnPacketFlowMode(
     offline: Boolean,
@@ -147,13 +160,12 @@ internal fun vpnPacketFlowMode(
     connectRequested: Boolean,
     includedAppIds: Set<String>,
 ): VpnPacketFlowMode = when {
-    offline -> VpnPacketFlowMode.ESCAPE
     // Escape only when the tunnel is up purely for provide (no kill switch,
-    // no connect intent, no live exit). In every other not-connected case the
-    // user asked for capture (kill switch) or for their traffic to be held
+    // no connect intent, and no network or no live exit). In every other case
+    // the user asked for capture (kill switch) or for their traffic to be held
     // (connect, from the tap: connectTunnelIntent): those must not escape, or
     // they leak to the ISP in the clear.
-    !connected && !killSwitch && !connectRequested -> VpnPacketFlowMode.ESCAPE
+    !killSwitch && !connectRequested && (offline || !connected) -> VpnPacketFlowMode.ESCAPE
     includedAppIds.isNotEmpty() -> VpnPacketFlowMode.PER_APP_ALLOWLIST
     else -> VpnPacketFlowMode.DENYLIST
 }
@@ -168,12 +180,20 @@ internal val VpnPacketFlowConfiguration.packetFlowMode: VpnPacketFlowMode
         includedAppIds = includedAppIds,
     )
 
+/**
+ * Whether [desired] needs a new interface. The network going away or coming
+ * back is no reason for one by itself: the builder reads
+ * [VpnPacketFlowConfiguration.offline] only through the mode, so a tunnel that
+ * captures before and after stays the interface it is.
+ */
 internal fun vpnPacketFlowNeedsRebuild(
     packetFlowActive: Boolean,
     applied: VpnPacketFlowConfiguration?,
     desired: VpnPacketFlowConfiguration,
 ): Boolean {
-    return !packetFlowActive || applied != desired
+    if (!packetFlowActive || applied == null) return true
+    return applied.packetFlowMode != desired.packetFlowMode ||
+        applied.copy(offline = desired.offline) != desired
 }
 
 /**

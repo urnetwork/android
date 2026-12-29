@@ -27,7 +27,7 @@ import (
 // No Gradle runs here (owner rule: no app suites).
 // Run: GOWORK=off go test -count=1 test-auth-link-confirm_test.go
 
-var authLinkFlavors = []string{"google", "ungoogle", "ethos_dapp", "solana_dapp"}
+var authLinkFlavors = []string{"google", "ungoogle", "solana_dapp"}
 
 func authLinkRead(t *testing.T, rel string) string {
 	t.Helper()

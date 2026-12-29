@@ -70,7 +70,7 @@ import com.bringyour.network.ui.theme.TextMuted
  * - D1: a build sold through Google Play never links out to buy. It shows
  *   Redeem a data code and "Don't have a code? Data codes can be purchased at
  *   ur.io..." with no link. Every other build (the GitHub APK and F-Droid, the
- *   Solana dApp Store, the Ethos dApp store) gets Buy data.
+ *   Solana dApp Store) gets Buy data.
  */
 
 /**
@@ -92,11 +92,10 @@ private const val DEFAULT_LINK_HOST = "ur.io"
  *
  * - android_direct: the github flavor, the GitHub APK and F-Droid
  * - solana_dapp: the Solana dApp Store
- * - ethos_dapp: the Ethos dApp store
  *
  * play (Google Play) is the one store build, and links nowhere.
  */
-private val BUY_DATA_LINK_DISTRIBUTIONS = setOf("android_direct", "solana_dapp", "ethos_dapp")
+private val BUY_DATA_LINK_DISTRIBUTIONS = setOf("android_direct", "solana_dapp")
 
 /** Whether a build of [distribution] shows Buy data (D1). */
 fun buyDataLinkAllowed(distribution: String?): Boolean =
