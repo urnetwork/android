@@ -142,6 +142,7 @@ private fun DetailsStep(add: CalendarAddUi, secret: CalendarSecret, actions: Cal
     var address by remember(add.formId) { mutableStateOf(TextFieldValue(add.address)) }
     var username by remember(add.formId) { mutableStateOf(TextFieldValue(add.username)) }
     val looking = stringResource(R.string.calendar_add_checking)
+    val overTitle = stringResource(R.string.calendar_add_over_title)
     val told = (add.hasSecret || !secret.isBlank) && (ics || address.text.isNotBlank() && username.text.isNotBlank())
     KitScreen(
         title = addTitle(add),
@@ -187,6 +188,25 @@ private fun DetailsStep(add: CalendarAddUi, secret: CalendarSecret, actions: Cal
                     )
                 }
                 KitNote(stringResource(if (ics) R.string.calendar_add_address_note else R.string.calendar_add_password_note))
+            }
+            if (add.canChooseConnection) {
+                title(overTitle)
+                group("over") {
+                    KitRow(
+                        title = stringResource(R.string.calendar_add_over_network),
+                        supporting = stringResource(R.string.calendar_add_over_network_note),
+                        end = KitEnd.Choice(!add.ownConnection),
+                        enabled = !add.checking,
+                        onClick = { actions.setOwnConnection(false) },
+                    )
+                    KitRow(
+                        title = stringResource(R.string.calendar_add_over_device),
+                        supporting = stringResource(R.string.calendar_add_over_device_note),
+                        end = KitEnd.Choice(add.ownConnection),
+                        enabled = !add.checking,
+                        onClick = { actions.setOwnConnection(true) },
+                    )
+                }
             }
             checking(add, looking)
         }
@@ -261,6 +281,7 @@ private fun ReviewStep(add: CalendarAddUi, saving: Boolean, actions: CalendarsAc
     val hosts = if (add.hosts.isEmpty()) null else {
         stringResource(R.string.calendar_add_hosts, ListFormatter.getInstance(locale).format(add.hosts.map(::pageAddress)))
     }
+    val over = calendarOver(add)?.let { stringResource(it) }
     KitScreen(
         title = addTitle(add),
         onBack = onBack,
@@ -309,6 +330,7 @@ private fun ReviewStep(add: CalendarAddUi, saving: Boolean, actions: CalendarsAc
                 }
             }
             if (reach != null) note(reach)
+            if (over != null) note(over, key = "over")
             if (hosts != null) note(hosts)
         }
     }

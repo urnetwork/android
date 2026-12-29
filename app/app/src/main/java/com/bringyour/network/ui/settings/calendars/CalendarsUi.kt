@@ -53,6 +53,8 @@ internal data class CalendarUi(
     val isDefault: Boolean = false,
     // an Sdk.SidecarCalendar* state, "" while it is reached
     val stateId: String = "",
+    // each device reaches it over its own connection, not through the network
+    val ownConnection: Boolean = false,
 )
 
 /** An event. Its words are other people's: plain text, whatever is in it. The days are as "2026-12-26". */
@@ -116,6 +118,11 @@ internal data class CalendarAddUi(
     val canBeDefault: Boolean = false,
     val isDefault: Boolean = false,
     val canSave: Boolean = false,
+    // the network or the device's own connection is the person's to choose
+    val canChooseConnection: Boolean = false,
+    val ownConnection: Boolean = false,
+    // an Sdk.SidecarCalendarOver*, how the check reached the server
+    val overId: String = "",
 ) {
     val isAccount: Boolean get() = formId == Sdk.SidecarCalendarFormGoogle || formId == Sdk.SidecarCalendarFormMicrosoft
 
@@ -140,7 +147,7 @@ internal class CalendarsController(private val controller: SidecarCalendarsViewC
 private fun calendarsUi(snapshot: SidecarCalendarsSnapshot) = CalendarsUi(
     read = snapshot.read.toPage(),
     calendars = snapshot.calendars.let { rows ->
-        sdkValues(rows.len(), rows::get) { CalendarUi(it.key, it.label, it.calendar, it.host, it.formId, it.writable, it.isDefault, it.stateId) }
+        sdkValues(rows.len(), rows::get) { CalendarUi(it.key, it.label, it.calendar, it.host, it.formId, it.writable, it.isDefault, it.stateId, it.ownConnection) }
     },
     canAdd = snapshot.canAdd,
     add = snapshot.add?.let(::calendarAddUi),
@@ -199,4 +206,7 @@ private fun calendarAddUi(add: SidecarCalendarAdd) = CalendarAddUi(
     canBeDefault = add.canBeDefault,
     isDefault = add.isDefault,
     canSave = add.canSave,
+    canChooseConnection = add.canChooseConnection,
+    ownConnection = add.ownConnection,
+    overId = add.overId,
 )
