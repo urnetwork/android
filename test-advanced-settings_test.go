@@ -233,6 +233,8 @@ func TestAdvancedRowChips(t *testing.T) {
 		"stringResource(id = R.string.advanced)",
 		"FlowRow(",
 		"chipTexts.forEach { text -> AdvancedChip(text) }",
+		"if (viewModel.snapshot?.exitFilterStatus == Sdk.ExitFilterStatusNoLocationSupply) {",
+		"AdvancedStatus(stringResource(id = R.string.advanced_no_location_supply))",
 		"Icons.AutoMirrored.Filled.KeyboardArrowRight",
 		"if (editorOpen) {",
 		"AdvancedSettingsSheet(",
@@ -248,6 +250,7 @@ func TestAdvancedRowChips(t *testing.T) {
 		"Sdk.AdvancedSummaryKindCarrier -> stringResource(id = R.string.advanced_chip_carrier, chip.carrierName)",
 		"pluralStringResource(id = R.plurals.advanced_chip_excluded_locations, count = chip.count, chip.count)",
 		"Sdk.AdvancedSummaryKindFixedIpBackup -> stringResource(id = R.string.advanced_fixed_ip_backup)",
+		"Sdk.AdvancedSummaryKindNearbyLocationsOff -> stringResource(id = R.string.advanced_chip_nearby_locations_off)",
 		"Sdk.AdvancedSummaryKindPostQuantumOff -> stringResource(id = R.string.advanced_chip_post_quantum_off)",
 		"else -> null",
 	} {
@@ -540,6 +543,8 @@ func TestAdvancedNearbyLocationsIsTheEditorsSwitch(t *testing.T) {
 		"note = stringResource(id = R.string.use_nearby_locations_note),",
 		"checked = snapshot.useNearbyLocations,",
 		"toggle = { viewModel.setUseNearbyLocations(!snapshot.useNearbyLocations) },",
+		"if (snapshot.exitFilterStatus == Sdk.ExitFilterStatusNoLocationSupply) {",
+		"AdvancedStatus(stringResource(id = R.string.advanced_no_location_supply))",
 		"if (snapshot.postQuantumEncryptionAvailable) {",
 	)
 	reading := advancedKotlin(t, "ui/connect/AdvancedSettingsReading.kt")
@@ -549,6 +554,8 @@ func TestAdvancedNearbyLocationsIsTheEditorsSwitch(t *testing.T) {
 	english := advancedRead(t, "app/app/src/main/res/values/strings.xml")
 	for _, line := range []string{
 		`<string name="use_nearby_locations">Use nearby locations</string>`,
+		`<string name="advanced_chip_nearby_locations_off">Nearby locations off</string>`,
+		`<string name="advanced_no_location_supply">No provider is available here right now.</string>`,
 		`<string name="use_nearby_locations_note">If no provider is available in the place you chose, connect through one in the same region or country.</string>`,
 	} {
 		if !strings.Contains(english, line) {

@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Οποιαδήποτε</string>
     <string name="advanced_carrier_note">Απαιτούνται πρώτα δεδομένα εταιρείας κινητής για κάθε πάροχο.</string>
     <string name="advanced_chip_carrier">Εταιρεία κινητής: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Κοντινές τοποθεσίες ανενεργές</string>
     <string name="advanced_chip_post_quantum_off">Μετακβαντική ανενεργή</string>
     <string name="advanced_chip_providers">%1$d–%2$d πάροχοι</string>
     <string name="advanced_chip_residential_only">Μόνο οικιακές</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Λειτουργεί όσο είστε συνδεδεμένοι σε μια τοποθεσία.</string>
     <string name="advanced_new_address_rate_limited">Μπορείτε να παίρνετε νέα διεύθυνση μία φορά το λεπτό και έως 60 φορές την ημέρα. Δοκιμάστε ξανά αργότερα.</string>
     <string name="advanced_new_address_unconfirmed">Δεν μπορέσαμε να επιβεβαιώσουμε ότι η διεύθυνση άλλαξε.</string>
+    <string name="advanced_no_location_supply">Δεν υπάρχει διαθέσιμος πάροχος εδώ αυτή τη στιγμή.</string>
     <string name="advanced_no_residential_supply">Δεν υπάρχουν διαθέσιμες οικιακές έξοδοι εδώ αυτή τη στιγμή.</string>
     <string name="advanced_no_unique_supply">Δεν υπάρχει διαθέσιμη μοναδική έξοδος εδώ αυτή τη στιγμή.</string>
     <string name="advanced_providers_note">Οι λειτουργίες Ιστός και Ροή χρησιμοποιούν και τα δύο. Η λειτουργία Αυτόματο χρησιμοποιεί μόνο το μέγιστο.</string>

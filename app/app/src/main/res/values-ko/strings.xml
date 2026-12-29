@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">전체</string>
     <string name="advanced_carrier_note">먼저 각 제공자의 통신사 정보가 필요합니다.</string>
     <string name="advanced_chip_carrier">통신사: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">가까운 위치 꺼짐</string>
     <string name="advanced_chip_post_quantum_off">포스트 양자 꺼짐</string>
     <string name="advanced_chip_providers">제공자 %1$d~%2$d개</string>
     <string name="advanced_chip_residential_only">주거용만</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">위치에 연결되어 있을 때 사용할 수 있습니다.</string>
     <string name="advanced_new_address_rate_limited">새 주소는 1분에 한 번, 하루 최대 60번까지 받을 수 있습니다. 나중에 다시 시도하세요.</string>
     <string name="advanced_new_address_unconfirmed">주소가 변경되었는지 확인하지 못했습니다.</string>
+    <string name="advanced_no_location_supply">지금은 이곳에서 사용할 수 있는 제공자가 없습니다.</string>
     <string name="advanced_no_residential_supply">지금은 이곳에서 사용할 수 있는 주거용 출구가 없습니다.</string>
     <string name="advanced_no_unique_supply">지금은 이곳에서 사용할 수 있는 고유 출구가 없습니다.</string>
     <string name="advanced_providers_note">\'웹\'과 \'스트리밍\'은 둘 다 사용하고, \'자동\'은 최대 수만 사용합니다.</string>

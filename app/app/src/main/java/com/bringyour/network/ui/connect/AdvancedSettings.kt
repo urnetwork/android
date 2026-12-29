@@ -110,7 +110,8 @@ private const val ADVANCED_DISABLED_ALPHA = 0.38f
  * The connect drawer's Advanced row, under the provider controls
  * (ConnectOptions): "Advanced", a chip for each advanced provider setting that
  * differs from its default (the sdk's summary, in the editor's order) and a
- * chevron. A tap opens the editor (design, Drawer.dc.html).
+ * chevron. Under them, with nearby locations off, that the chosen place has no
+ * provider right now. A tap opens the editor (design, Drawer.dc.html).
  */
 @Composable
 fun AdvancedSettingsRow(
@@ -153,6 +154,10 @@ fun AdvancedSettingsRow(
                     chipTexts.forEach { text -> AdvancedChip(text) }
                 }
             }
+            if (viewModel.snapshot?.exitFilterStatus == Sdk.ExitFilterStatusNoLocationSupply) {
+                Spacer(modifier = Modifier.height(6.dp))
+                AdvancedStatus(stringResource(id = R.string.advanced_no_location_supply))
+            }
         }
         Spacer(modifier = Modifier.width(12.dp))
         Icon(
@@ -192,6 +197,7 @@ private fun advancedChipText(chip: AdvancedSummaryChip): String? = when (chip.ki
     Sdk.AdvancedSummaryKindExcludedLocations ->
         pluralStringResource(id = R.plurals.advanced_chip_excluded_locations, count = chip.count, chip.count)
     Sdk.AdvancedSummaryKindFixedIpBackup -> stringResource(id = R.string.advanced_fixed_ip_backup)
+    Sdk.AdvancedSummaryKindNearbyLocationsOff -> stringResource(id = R.string.advanced_chip_nearby_locations_off)
     Sdk.AdvancedSummaryKindPostQuantumOff -> stringResource(id = R.string.advanced_chip_post_quantum_off)
     else -> null
 }
@@ -357,6 +363,10 @@ fun AdvancedSettingsSheet(
                         checked = snapshot.useNearbyLocations,
                         toggle = { viewModel.setUseNearbyLocations(!snapshot.useNearbyLocations) },
                     )
+                    if (snapshot.exitFilterStatus == Sdk.ExitFilterStatusNoLocationSupply) {
+                        // off, and the chosen place has no provider
+                        AdvancedStatus(stringResource(id = R.string.advanced_no_location_supply))
+                    }
                 }
                 if (snapshot.postQuantumEncryptionAvailable) {
                     // its switch alone, with no title

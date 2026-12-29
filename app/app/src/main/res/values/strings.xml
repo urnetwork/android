@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Any</string>
     <string name="advanced_carrier_note">Needs carrier data on each provider first.</string>
     <string name="advanced_chip_carrier">Carrier: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Nearby locations off</string>
     <string name="advanced_chip_post_quantum_off">Post-quantum off</string>
     <string name="advanced_chip_providers">%1$d–%2$d providers</string>
     <string name="advanced_chip_residential_only">Residential only</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Works while you\'re connected to a location.</string>
     <string name="advanced_new_address_rate_limited">You can get a new address once a minute and up to 60 times a day. Try again later.</string>
     <string name="advanced_new_address_unconfirmed">We couldn\'t confirm that the address changed.</string>
+    <string name="advanced_no_location_supply">No provider is available here right now.</string>
     <string name="advanced_no_residential_supply">No residential exits are available here right now.</string>
     <string name="advanced_no_unique_supply">No unique exit is available here right now.</string>
     <string name="advanced_providers_note">Web and Streaming use both. Auto uses only the most.</string>

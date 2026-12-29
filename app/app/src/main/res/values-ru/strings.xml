@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Любой</string>
     <string name="advanced_carrier_note">Сначала нужны данные об операторе каждого провайдера.</string>
     <string name="advanced_chip_carrier">Оператор: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Места поблизости выключены</string>
     <string name="advanced_chip_post_quantum_off">Постквантовое выключено</string>
     <string name="advanced_chip_providers">Провайдеры: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Только резидентные</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Работает, пока вы подключены к локации.</string>
     <string name="advanced_new_address_rate_limited">Новый адрес можно получать раз в минуту и до 60 раз в день. Повторите позже.</string>
     <string name="advanced_new_address_unconfirmed">Не удалось подтвердить, что адрес изменился.</string>
+    <string name="advanced_no_location_supply">Сейчас здесь нет доступных провайдеров.</string>
     <string name="advanced_no_residential_supply">Сейчас здесь нет доступных резидентных выходов.</string>
     <string name="advanced_no_unique_supply">Сейчас здесь нет свободного уникального выхода.</string>
     <string name="advanced_providers_note">Режимы «Веб» и «Стриминг» используют оба значения, «Авто» — только максимум.</string>

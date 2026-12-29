@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Beliebig</string>
     <string name="advanced_carrier_note">Erfordert zuerst Netzbetreiberdaten zu jedem Anbieter.</string>
     <string name="advanced_chip_carrier">Netzbetreiber: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Standorte in der Nähe aus</string>
     <string name="advanced_chip_post_quantum_off">Post-Quanten aus</string>
     <string name="advanced_chip_providers">%1$d–%2$d Anbieter</string>
     <string name="advanced_chip_residential_only">Nur Privatanschlüsse</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Funktioniert, solange du mit einem Standort verbunden bist.</string>
     <string name="advanced_new_address_rate_limited">Du kannst einmal pro Minute und bis zu 60-mal am Tag eine neue Adresse bekommen. Versuche es später erneut.</string>
     <string name="advanced_new_address_unconfirmed">Wir konnten nicht bestätigen, dass die Adresse gewechselt wurde.</string>
+    <string name="advanced_no_location_supply">Hier ist gerade kein Anbieter verfügbar.</string>
     <string name="advanced_no_residential_supply">Hier sind gerade keine Exits an Privatanschlüssen verfügbar.</string>
     <string name="advanced_no_unique_supply">Hier ist gerade kein eindeutiger Exit verfügbar.</string>
     <string name="advanced_providers_note">„Web“ und „Streaming“ nutzen beide Werte. „Automatisch“ nutzt nur die Höchstzahl.</string>

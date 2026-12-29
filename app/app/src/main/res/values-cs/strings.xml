@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Libovolný</string>
     <string name="advanced_carrier_note">Vyžaduje nejprve údaje o operátorovi u každého poskytovatele.</string>
     <string name="advanced_chip_carrier">Operátor: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Místa v okolí vypnuta</string>
     <string name="advanced_chip_post_quantum_off">Postkvantové vypnuto</string>
     <string name="advanced_chip_providers">Poskytovatelé: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Pouze rezidenční</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Funguje, když jste připojeni k lokalitě.</string>
     <string name="advanced_new_address_rate_limited">Novou adresu můžete získat jednou za minutu a nejvýše 60krát denně. Zkuste to později.</string>
     <string name="advanced_new_address_unconfirmed">Nepodařilo se potvrdit, že se adresa změnila.</string>
+    <string name="advanced_no_location_supply">Momentálně tu není k dispozici žádný poskytovatel.</string>
     <string name="advanced_no_residential_supply">Momentálně tu nejsou k dispozici žádné rezidenční výstupy.</string>
     <string name="advanced_no_unique_supply">Momentálně tu není k dispozici žádný unikátní výstup.</string>
     <string name="advanced_providers_note">Režimy Web a Streamování používají obě hodnoty. Režim Auto používá jen maximum.</string>

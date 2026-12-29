@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Cualquiera</string>
     <string name="advanced_carrier_note">Primero necesita los datos de operador de cada proveedor.</string>
     <string name="advanced_chip_carrier">Operador: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Ubicaciones cercanas desactivadas</string>
     <string name="advanced_chip_post_quantum_off">Poscuántico desactivado</string>
     <string name="advanced_chip_providers">%1$d–%2$d proveedores</string>
     <string name="advanced_chip_residential_only">Solo residenciales</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Funciona mientras estás conectado a una ubicación.</string>
     <string name="advanced_new_address_rate_limited">Puedes obtener una dirección nueva una vez por minuto y hasta 60 veces al día. Vuelve a intentarlo más tarde.</string>
     <string name="advanced_new_address_unconfirmed">No pudimos confirmar que la dirección haya cambiado.</string>
+    <string name="advanced_no_location_supply">Ahora no hay ningún proveedor disponible aquí.</string>
     <string name="advanced_no_residential_supply">Ahora no hay salidas residenciales disponibles aquí.</string>
     <string name="advanced_no_unique_supply">Ahora no hay ninguna salida única disponible aquí.</string>
     <string name="advanced_providers_note">Web y Streaming usan ambos. Automático usa solo el máximo.</string>

@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Yoyote</string>
     <string name="advanced_carrier_note">Inahitaji kwanza data ya kampuni ya simu ya kila mtoa huduma.</string>
     <string name="advanced_chip_carrier">Kampuni ya simu: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Maeneo ya karibu yamezimwa</string>
     <string name="advanced_chip_post_quantum_off">Baada ya kwantamu imezimwa</string>
     <string name="advanced_chip_providers">Watoa huduma %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Makazi pekee</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Hufanya kazi ukiwa umeunganishwa kwenye eneo.</string>
     <string name="advanced_new_address_rate_limited">Unaweza kupata anwani mpya mara moja kwa dakika na hadi mara 60 kwa siku. Jaribu tena baadaye.</string>
     <string name="advanced_new_address_unconfirmed">Hatukuweza kuthibitisha kwamba anwani ilibadilika.</string>
+    <string name="advanced_no_location_supply">Hakuna mtoa huduma anayepatikana hapa kwa sasa.</string>
     <string name="advanced_no_residential_supply">Hakuna njia za kutoka za makazi zinazopatikana hapa kwa sasa.</string>
     <string name="advanced_no_unique_supply">Hakuna njia ya kipekee ya kutoka inayopatikana hapa kwa sasa.</string>
     <string name="advanced_providers_note">\"Wavuti\" na \"Utiririshaji\" hutumia zote mbili. \"Moja kwa moja\" hutumia idadi ya juu pekee.</string>

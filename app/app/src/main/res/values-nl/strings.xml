@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Alle</string>
     <string name="advanced_carrier_note">Vereist eerst operatorgegevens van elke provider.</string>
     <string name="advanced_chip_carrier">Operator: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Locaties in de buurt uit</string>
     <string name="advanced_chip_post_quantum_off">Post-quantum uit</string>
     <string name="advanced_chip_providers">%1$d–%2$d providers</string>
     <string name="advanced_chip_residential_only">Alleen residentieel</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Werkt zolang je met een locatie verbonden bent.</string>
     <string name="advanced_new_address_rate_limited">Je kunt één keer per minuut en tot 60 keer per dag een nieuw adres krijgen. Probeer het later opnieuw.</string>
     <string name="advanced_new_address_unconfirmed">We konden niet bevestigen dat het adres is gewijzigd.</string>
+    <string name="advanced_no_location_supply">Er is hier nu geen provider beschikbaar.</string>
     <string name="advanced_no_residential_supply">Er zijn hier nu geen residentiële exits beschikbaar.</string>
     <string name="advanced_no_unique_supply">Er is hier nu geen unieke exit beschikbaar.</string>
     <string name="advanced_providers_note">Web en Streamen gebruiken beide. Auto gebruikt alleen het maximum.</string>

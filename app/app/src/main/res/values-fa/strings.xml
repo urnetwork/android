@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">هر کدام</string>
     <string name="advanced_carrier_note">ابتدا به داده‌های اپراتور هر ارائه‌دهنده نیاز دارد.</string>
     <string name="advanced_chip_carrier">اپراتور: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">مکان‌های نزدیک خاموش</string>
     <string name="advanced_chip_post_quantum_off">پساکوانتومی خاموش</string>
     <string name="advanced_chip_providers">%1$d–%2$d ارائه‌دهنده</string>
     <string name="advanced_chip_residential_only">فقط خانگی</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">وقتی به یک مکان وصل هستید کار می‌کند.</string>
     <string name="advanced_new_address_rate_limited">می‌توانید هر دقیقه یک بار و حداکثر ۶۰ بار در روز آدرس جدید بگیرید. بعداً دوباره امتحان کنید.</string>
     <string name="advanced_new_address_unconfirmed">نتوانستیم تأیید کنیم که آدرس تغییر کرده است.</string>
+    <string name="advanced_no_location_supply">در حال حاضر هیچ ارائه‌دهنده‌ای اینجا در دسترس نیست.</string>
     <string name="advanced_no_residential_supply">در حال حاضر هیچ خروجی خانگی‌ای اینجا در دسترس نیست.</string>
     <string name="advanced_no_unique_supply">در حال حاضر هیچ خروجی منحصربه‌فردی اینجا در دسترس نیست.</string>
     <string name="advanced_providers_note">«وب» و «استریم» از هر دو استفاده می‌کنند. «خودکار» فقط از حداکثر استفاده می‌کند.</string>

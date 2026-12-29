@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">أي مشغّل</string>
     <string name="advanced_carrier_note">يحتاج أولًا إلى بيانات المشغّل لكل مزود.</string>
     <string name="advanced_chip_carrier">المشغّل: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">المواقع القريبة متوقفة</string>
     <string name="advanced_chip_post_quantum_off">ما بعد الكمومي متوقف</string>
     <string name="advanced_chip_providers">المزوّدون: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">سكنية فقط</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">يعمل أثناء اتصالك بموقع.</string>
     <string name="advanced_new_address_rate_limited">يمكنك الحصول على عنوان جديد مرة في الدقيقة وحتى 60 مرة في اليوم. حاول مرة أخرى لاحقًا.</string>
     <string name="advanced_new_address_unconfirmed">تعذّر علينا تأكيد تغيّر العنوان.</string>
+    <string name="advanced_no_location_supply">لا يتوفر أي مزود هنا حاليًا.</string>
     <string name="advanced_no_residential_supply">لا تتوفر مخارج سكنية هنا حاليًا.</string>
     <string name="advanced_no_unique_supply">لا يتوفر مخرج فريد هنا حاليًا.</string>
     <string name="advanced_providers_note">يستخدم «الويب» و«البث» كلا الحدّين. ويستخدم «تلقائي» الحد الأقصى فقط.</string>

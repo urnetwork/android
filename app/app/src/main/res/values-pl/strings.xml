@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Dowolny</string>
     <string name="advanced_carrier_note">Najpierw wymaga danych o operatorze każdego dostawcy.</string>
     <string name="advanced_chip_carrier">Operator: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Pobliskie lokalizacje wyłączone</string>
     <string name="advanced_chip_post_quantum_off">Postkwantowe wyłączone</string>
     <string name="advanced_chip_providers">Dostawcy: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Tylko domowe</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Działa, gdy masz połączenie z lokalizacją.</string>
     <string name="advanced_new_address_rate_limited">Nowy adres można otrzymać raz na minutę i maksymalnie 60 razy dziennie. Spróbuj ponownie później.</string>
     <string name="advanced_new_address_unconfirmed">Nie udało się potwierdzić, że adres się zmienił.</string>
+    <string name="advanced_no_location_supply">W tej chwili nie ma tu dostępnego dostawcy.</string>
     <string name="advanced_no_residential_supply">W tej chwili nie ma tu dostępnych wyjść domowych.</string>
     <string name="advanced_no_unique_supply">W tej chwili nie ma tu dostępnego unikalnego wyjścia.</string>
     <string name="advanced_providers_note">Tryby WWW i Streaming używają obu wartości. Tryb Automatycznie używa tylko maksimum.</string>
