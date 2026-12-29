@@ -632,7 +632,8 @@ private fun BridgeFilters(ui: BridgeUi, sections: Map<String, String>, actions: 
 private fun KitColumnScope.names(device: BridgeDeviceUi, title: String, none: String, actions: BridgeActions) {
     when (device.publishNameId) {
         Sdk.SidecarBridgePublishNameCan -> group("names") { KitRow(title, end = KitEnd.Go(), onClick = { actions.openNames(device.key) }) }
-        Sdk.SidecarBridgePublishNameEnclave -> group("names") { KitRow(title, supporting = none, enabled = false) }
+        // the row that opens them, which can't be used: a screen reader hears that too
+        Sdk.SidecarBridgePublishNameEnclave -> group("names") { KitRow(title, supporting = none, enabled = false, onClick = { actions.openNames(device.key) }) }
     }
 }
 

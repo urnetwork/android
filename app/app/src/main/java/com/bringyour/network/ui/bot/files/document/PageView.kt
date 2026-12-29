@@ -226,6 +226,8 @@ private fun PageRowView(
         Sdk.FileRowHeading -> Modifier.padding(top = KitSpace.m, bottom = KitSpace.xs)
         // as high as its box, which a finger has to find
         Sdk.FileRowCheck -> Modifier.heightIn(min = KitSpace.target)
+        // a line under it reaches up for a finger, and its last cells are no lower for that
+        Sdk.FileRowTable -> Modifier.padding(vertical = KitSpace.m)
         else -> Modifier.padding(vertical = KitSpace.xs)
     }
     Row(
