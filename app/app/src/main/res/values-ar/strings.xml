@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">لم يتم الحفظ. تبقى تغييراتك هنا.</string>
     <string name="bot_file_save_now">الحفظ الآن</string>
     <string name="bot_file_save_offline">لم يتم الحفظ: يتعذّر الوصول إلى ذلك الجهاز. تبقى تغييراتك هنا.</string>
+    <string name="bot_file_search_more">البحث في المزيد</string>
     <string name="bot_file_take">استخدام نسختهم</string>
     <string name="bot_file_take_line">ستُحذف تغييراتك.</string>
     <string name="bot_file_theirs">نسختهم</string>
@@ -9036,6 +9037,14 @@
         <item quantity="few">%1$d ملفات أخرى من البريد المحذوف</item>
         <item quantity="many">%1$d ملفًا آخر من البريد المحذوف</item>
         <item quantity="other">%1$d ملف آخر من البريد المحذوف</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="zero">%1$d مستودعات لم يُبحث فيها على هذا الجهاز</item>
+        <item quantity="one">مستودع واحد لم يُبحث فيه على هذا الجهاز</item>
+        <item quantity="two">مستودعان لم يُبحث فيهما على هذا الجهاز</item>
+        <item quantity="few">%1$d مستودعات لم يُبحث فيها على هذا الجهاز</item>
+        <item quantity="many">%1$d مستودعًا لم يُبحث فيها على هذا الجهاز</item>
+        <item quantity="other">%1$d مستودع لم يُبحث فيها على هذا الجهاز</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="zero">لا وكلاء</item>

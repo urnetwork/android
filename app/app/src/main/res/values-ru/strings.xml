@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">Не сохранено. Ваши изменения остаются здесь.</string>
     <string name="bot_file_save_now">Сохранить сейчас</string>
     <string name="bot_file_save_offline">Не сохранено: это устройство недоступно. Ваши изменения остаются здесь.</string>
+    <string name="bot_file_search_more">Искать дальше</string>
     <string name="bot_file_take">Взять другую версию</string>
     <string name="bot_file_take_line">Ваши изменения будут удалены.</string>
     <string name="bot_file_theirs">Другая версия</string>
@@ -9012,6 +9013,12 @@
         <item quantity="few">Ещё %1$d из удалённых писем</item>
         <item quantity="many">Ещё %1$d из удалённых писем</item>
         <item quantity="other">Ещё %1$d из удалённых писем</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">На этом устройстве не выполнялся поиск в %1$d репозитории</item>
+        <item quantity="few">На этом устройстве не выполнялся поиск в %1$d репозиториях</item>
+        <item quantity="many">На этом устройстве не выполнялся поиск в %1$d репозиториях</item>
+        <item quantity="other">На этом устройстве не выполнялся поиск в %1$d репозитория</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d агент</item>

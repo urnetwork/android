@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">저장되지 않았습니다. 변경 사항은 여기에 그대로 있습니다.</string>
     <string name="bot_file_save_now">지금 저장</string>
     <string name="bot_file_save_offline">저장되지 않음: 해당 기기에 연결할 수 없습니다. 변경 사항은 여기에 그대로 있습니다.</string>
+    <string name="bot_file_search_more">더 검색</string>
     <string name="bot_file_take">다른 버전 사용</string>
     <string name="bot_file_take_line">내 변경 사항이 삭제됩니다.</string>
     <string name="bot_file_theirs">다른 버전</string>
@@ -8976,6 +8977,9 @@
     </plurals>
     <plurals name="bot_file_deleted_mail">
         <item quantity="other">삭제한 이메일에서 %1$d개 더</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="other">이 기기에서 리포지토리 %1$d개를 검색하지 않았습니다</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">에이전트 %1$d개</item>

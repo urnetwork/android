@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">Niet opgeslagen. Je wijzigingen blijven hier bewaard.</string>
     <string name="bot_file_save_now">Nu opslaan</string>
     <string name="bot_file_save_offline">Niet opgeslagen: dat apparaat is niet bereikbaar. Je wijzigingen blijven hier bewaard.</string>
+    <string name="bot_file_search_more">Meer doorzoeken</string>
     <string name="bot_file_take">Andere versie gebruiken</string>
     <string name="bot_file_take_line">Je wijzigingen worden verwijderd.</string>
     <string name="bot_file_theirs">Van hen</string>
@@ -8988,6 +8989,10 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="one">Nog %1$d uit verwijderde e-mail</item>
         <item quantity="other">Nog %1$d uit verwijderde e-mail</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">%1$d repo niet doorzocht op dit apparaat</item>
+        <item quantity="other">%1$d repo’s niet doorzocht op dit apparaat</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>

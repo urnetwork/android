@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">保存されていません。変更はここに残っています。</string>
     <string name="bot_file_save_now">今すぐ保存</string>
     <string name="bot_file_save_offline">保存されていません。そのデバイスに接続できません。変更はここに残っています。</string>
+    <string name="bot_file_search_more">残りも検索</string>
     <string name="bot_file_take">相手の版を使用</string>
     <string name="bot_file_take_line">自分の変更は削除されます。</string>
     <string name="bot_file_theirs">相手の版</string>
@@ -8976,6 +8977,9 @@
     </plurals>
     <plurals name="bot_file_deleted_mail">
         <item quantity="other">削除したメールからさらに%1$d件</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="other">このデバイスでは %1$d 個のリポジトリが検索されていません</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">エージェント %1$d 個</item>

@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">Kaydedilmedi. Değişiklikleriniz burada duruyor.</string>
     <string name="bot_file_save_now">Şimdi kaydet</string>
     <string name="bot_file_save_offline">Kaydedilmedi: o cihaza ulaşılamıyor. Değişiklikleriniz burada duruyor.</string>
+    <string name="bot_file_search_more">Daha fazlasında ara</string>
     <string name="bot_file_take">Diğer sürümü kullan</string>
     <string name="bot_file_take_line">Değişiklikleriniz silinir.</string>
     <string name="bot_file_theirs">Diğer sürüm</string>
@@ -8988,6 +8989,10 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="one">Silinen e-postalardan %1$d tane daha</item>
         <item quantity="other">Silinen e-postalardan %1$d tane daha</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">Bu cihazda %1$d depoda arama yapılmadı</item>
+        <item quantity="other">Bu cihazda %1$d depoda arama yapılmadı</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d ajan</item>

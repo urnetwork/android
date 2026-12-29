@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">सेव नहीं हुआ। आपके बदलाव यहाँ रखे गए हैं।</string>
     <string name="bot_file_save_now">अभी सेव करें</string>
     <string name="bot_file_save_offline">सेव नहीं हुआ: उस डिवाइस तक पहुँचा नहीं जा सकता। आपके बदलाव यहाँ रखे गए हैं।</string>
+    <string name="bot_file_search_more">और जगह खोजें</string>
     <string name="bot_file_take">दूसरा संस्करण अपनाएँ</string>
     <string name="bot_file_take_line">आपके बदलाव मिटा दिए जाएँगे।</string>
     <string name="bot_file_theirs">दूसरा संस्करण</string>
@@ -8988,6 +8989,10 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="one">हटाए गए ईमेल से %1$d और</item>
         <item quantity="other">हटाए गए ईमेल से %1$d और</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">इस डिवाइस पर %1$d रिपो में खोज नहीं हुई</item>
+        <item quantity="other">इस डिवाइस पर %1$d रिपो में खोज नहीं हुई</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d एजेंट</item>

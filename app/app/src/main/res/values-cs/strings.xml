@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">Neuloženo. Vaše změny zůstávají zde.</string>
     <string name="bot_file_save_now">Uložit nyní</string>
     <string name="bot_file_save_offline">Neuloženo: k tomuto zařízení se nelze připojit. Vaše změny zůstávají zde.</string>
+    <string name="bot_file_search_more">Hledat ve zbytku</string>
     <string name="bot_file_take">Použít druhou verzi</string>
     <string name="bot_file_take_line">Vaše změny se smažou.</string>
     <string name="bot_file_theirs">Druhá verze</string>
@@ -9012,6 +9013,12 @@
         <item quantity="few">%1$d další ze smazané pošty</item>
         <item quantity="many">%1$d dalšího ze smazané pošty</item>
         <item quantity="other">%1$d dalších ze smazané pošty</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">%1$d repozitář na tomto zařízení neprohledán</item>
+        <item quantity="few">%1$d repozitáře na tomto zařízení neprohledány</item>
+        <item quantity="many">%1$d repozitáře na tomto zařízení neprohledáno</item>
+        <item quantity="other">%1$d repozitářů na tomto zařízení neprohledáno</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>
