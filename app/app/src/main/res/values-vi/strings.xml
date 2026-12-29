@@ -1235,7 +1235,7 @@
     <string name="plan_account_name">Tài khoản: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Thanh toán hằng tháng · hủy bất cứ lúc nào</string>
     <string name="plan_billed_yearly_price_for_country">Thanh toán mỗi năm một lần · giá cho %1$s</string>
-    <string name="plan_change_bank_confirm">Ngân hàng của bạn muốn xác nhận khoản thanh toán này. Hãy hoàn tất trong trình duyệt, rồi quay lại đây.</string>
+    <string name="plan_change_bank_confirm">Hãy hoàn tất khoản thanh toán này trong trình duyệt, rồi quay lại đây.</string>
     <string name="plan_change_credit">Chúng tôi đã trừ %1$s cho những ngày chưa dùng trong tháng của bạn.</string>
     <string name="plan_change_pay">Thanh toán %1$s</string>
     <string name="plan_change_to_pay_today">Số tiền trả hôm nay: %1$s</string>
@@ -1245,7 +1245,6 @@
     <string name="plan_price_per_year">%1$s/năm</string>
     <string name="plan_skip_trial_pay_now">Bỏ qua dùng thử và thanh toán ngay</string>
     <string name="plan_terms_first_year_billed_today">%1$s được tính phí hôm nay cho năm đầu tiên, sau đó %2$s/năm. Hủy bất cứ lúc nào.</string>
-    <string name="plan_terms_first_year_price">%1$s cho năm đầu tiên, sau đó %2$s/năm. Hủy bất cứ lúc nào.</string>
     <string name="plan_terms_yearly_billed_today">%1$s được tính phí hôm nay, sau đó mỗi năm. Hủy bất cứ lúc nào.</string>
     <string name="please_try_again">Vui lòng thử lại.</string>
     <string name="please_wait">Vui lòng đợi vài phút rồi thử lại.</string>
@@ -1887,6 +1886,12 @@
     <string name="trial_needs_card_body">Đây không phải là thẻ nên chúng tôi không bắt đầu dùng thử miễn phí. Bạn chưa bị tính phí. Bạn có muốn đăng ký ngay bây giờ không?</string>
     <string name="trial_needs_card_title">Dùng thử miễn phí cần có thẻ</string>
     <string name="trial_question_not_now_notice">Bạn chưa bị tính phí. Bạn đang dùng gói miễn phí.</string>
+    <string name="trial_refused_pay_charge">Nếu bạn thanh toán bây giờ, %1$s sẽ được tính hôm nay, sau đó hằng năm.</string>
+    <string name="trial_refused_pay_now">Thanh toán %1$s ngay</string>
+    <string name="trial_refused_pay_time">Bạn có thể bắt đầu lại bản dùng thử miễn phí sau %1$s.</string>
+    <string name="trial_refused_pay_title">Thanh toán %1$s hôm nay mà không dùng thử miễn phí?</string>
+    <string name="trial_refused_try_after">Bản dùng thử miễn phí đã được bắt đầu quá nhiều lần trong 24 giờ qua. Bạn có thể bắt đầu lại sau %1$s. Bạn chưa bị tính phí và vẫn còn lượt dùng thử miễn phí.</string>
+    <string name="trial_refused_wait">Chờ dùng thử miễn phí</string>
     <string name="trial_reminder_body">UR Pro sẽ được gia hạn vào ngày đó. Bạn có thể hủy bất cứ lúc nào trước thời điểm đó.</string>
     <string name="trial_reminder_body_monthly">Sau đó, UR Pro sẽ được gia hạn với giá %1$s mỗi tháng. Bạn có thể hủy bất cứ lúc nào trước thời điểm đó.</string>
     <string name="trial_reminder_body_yearly">Sau đó, UR Pro sẽ được gia hạn với giá %1$s mỗi năm. Bạn có thể hủy bất cứ lúc nào trước thời điểm đó.</string>

@@ -1235,7 +1235,7 @@
     <string name="plan_account_name">खाता: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">मासिक बिल · कभी भी रद्द करें</string>
     <string name="plan_billed_yearly_price_for_country">साल में एक बार बिल · %1$s के लिए कीमत</string>
-    <string name="plan_change_bank_confirm">आपका बैंक इस भुगतान की पुष्टि करना चाहता है। इसे ब्राउज़र में पूरा करें, फिर यहाँ वापस आएँ।</string>
+    <string name="plan_change_bank_confirm">इस भुगतान को ब्राउज़र में पूरा करें, फिर यहाँ वापस आएँ।</string>
     <string name="plan_change_credit">हमने आपके महीने के बचे हुए दिनों के लिए %1$s घटा दिए हैं।</string>
     <string name="plan_change_pay">%1$s का भुगतान करें</string>
     <string name="plan_change_to_pay_today">आज देय राशि: %1$s</string>
@@ -1245,7 +1245,6 @@
     <string name="plan_price_per_year">%1$s/साल</string>
     <string name="plan_skip_trial_pay_now">ट्रायल छोड़ें और अभी भुगतान करें</string>
     <string name="plan_terms_first_year_billed_today">पहले साल के लिए आज %1$s का बिल, फिर %2$s/साल। कभी भी रद्द करें।</string>
-    <string name="plan_terms_first_year_price">पहले साल के लिए %1$s, फिर %2$s/साल। कभी भी रद्द करें।</string>
     <string name="plan_terms_yearly_billed_today">आज %1$s का बिल, फिर हर साल। कभी भी रद्द करें।</string>
     <string name="please_try_again">कृपया पुनः प्रयास करें।</string>
     <string name="please_wait">कृपया कुछ मिनट प्रतीक्षा करें और पुनः प्रयास करें।</string>
@@ -1887,6 +1886,12 @@
     <string name="trial_needs_card_body">यह कार्ड नहीं है, इसलिए हमने मुफ़्त ट्रायल शुरू नहीं किया। कोई शुल्क नहीं लिया गया। क्या आप अभी सदस्यता लेना चाहते हैं?</string>
     <string name="trial_needs_card_title">मुफ़्त ट्रायल के लिए कार्ड ज़रूरी है</string>
     <string name="trial_question_not_now_notice">कोई शुल्क नहीं लिया गया। आप मुफ़्त प्लान पर हैं।</string>
+    <string name="trial_refused_pay_charge">अगर आप अभी भुगतान करते हैं, तो आज %1$s का शुल्क लिया जाएगा और फिर हर साल।</string>
+    <string name="trial_refused_pay_now">अभी %1$s का भुगतान करें</string>
+    <string name="trial_refused_pay_time">आप %1$s के बाद मुफ़्त ट्रायल फिर से शुरू कर सकते हैं।</string>
+    <string name="trial_refused_pay_title">मुफ़्त ट्रायल के बिना आज %1$s का भुगतान करें?</string>
+    <string name="trial_refused_try_after">पिछले 24 घंटों में मुफ़्त ट्रायल बहुत ज़्यादा बार शुरू किया गया। आप इसे %1$s के बाद फिर से शुरू कर सकते हैं। कोई शुल्क नहीं लिया गया, और आपका मुफ़्त ट्रायल अब भी बाकी है।</string>
+    <string name="trial_refused_wait">मुफ़्त ट्रायल का इंतज़ार करें</string>
     <string name="trial_reminder_body">तब UR Pro नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>
     <string name="trial_reminder_body_monthly">उसके बाद UR Pro हर महीने %1$s पर नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>
     <string name="trial_reminder_body_yearly">उसके बाद UR Pro हर साल %1$s पर नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>

@@ -1235,7 +1235,7 @@
     <string name="plan_account_name">Account: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Maandelijks gefactureerd · altijd opzegbaar</string>
     <string name="plan_billed_yearly_price_for_country">Eenmaal per jaar gefactureerd · prijs voor %1$s</string>
-    <string name="plan_change_bank_confirm">Je bank wil deze betaling bevestigen. Rond het af in de browser en kom daarna hier terug.</string>
+    <string name="plan_change_bank_confirm">Rond deze betaling af in de browser en kom daarna hier terug.</string>
     <string name="plan_change_credit">We hebben %1$s afgetrokken voor de ongebruikte dagen van je maand.</string>
     <string name="plan_change_pay">%1$s betalen</string>
     <string name="plan_change_to_pay_today">Vandaag te betalen: %1$s</string>
@@ -1245,7 +1245,6 @@
     <string name="plan_price_per_year">%1$s/jaar</string>
     <string name="plan_skip_trial_pay_now">Proefperiode overslaan en nu betalen</string>
     <string name="plan_terms_first_year_billed_today">%1$s wordt vandaag in rekening gebracht voor je eerste jaar, daarna %2$s/jaar. Altijd opzegbaar.</string>
-    <string name="plan_terms_first_year_price">%1$s voor je eerste jaar, daarna %2$s/jaar. Altijd opzegbaar.</string>
     <string name="plan_terms_yearly_billed_today">%1$s wordt vandaag in rekening gebracht, daarna elk jaar. Altijd opzegbaar.</string>
     <string name="please_try_again">Probeer het alstublieft opnieuw.</string>
     <string name="please_wait">Wacht alstublieft een paar minuten en probeer het opnieuw.</string>
@@ -1887,6 +1886,12 @@
     <string name="trial_needs_card_body">Dit is geen kaart, dus we hebben geen gratis proefperiode gestart. Er is niets in rekening gebracht. Wil je nu een abonnement nemen?</string>
     <string name="trial_needs_card_title">Voor de gratis proefperiode is een kaart nodig</string>
     <string name="trial_question_not_now_notice">Er is niets in rekening gebracht. Je hebt het gratis abonnement.</string>
+    <string name="trial_refused_pay_charge">Als je nu betaalt, wordt %1$s vandaag in rekening gebracht en daarna elk jaar.</string>
+    <string name="trial_refused_pay_now">Nu %1$s betalen</string>
+    <string name="trial_refused_pay_time">Je kunt de gratis proefperiode na %1$s opnieuw starten.</string>
+    <string name="trial_refused_pay_title">Vandaag %1$s betalen, zonder de gratis proefperiode?</string>
+    <string name="trial_refused_try_after">De gratis proefperiode is in de afgelopen 24 uur te vaak gestart. Je kunt hem na %1$s opnieuw starten. Er is niets in rekening gebracht en je hebt je gratis proefperiode nog.</string>
+    <string name="trial_refused_wait">Wachten op de gratis proefperiode</string>
     <string name="trial_reminder_body">UR Pro wordt dan verlengd. Tot dan kun je altijd opzeggen.</string>
     <string name="trial_reminder_body_monthly">Daarna wordt UR Pro verlengd voor %1$s per maand. Tot dan kun je altijd opzeggen.</string>
     <string name="trial_reminder_body_yearly">Daarna wordt UR Pro verlengd voor %1$s per jaar. Tot dan kun je altijd opzeggen.</string>

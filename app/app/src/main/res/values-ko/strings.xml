@@ -1235,7 +1235,7 @@
     <string name="plan_account_name">계정: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">매월 청구 · 언제든 취소 가능</string>
     <string name="plan_billed_yearly_price_for_country">연 1회 청구 · %1$s 가격</string>
-    <string name="plan_change_bank_confirm">은행에서 이 결제를 확인하려고 합니다. 브라우저에서 완료한 후 여기로 돌아오세요.</string>
+    <string name="plan_change_bank_confirm">브라우저에서 이 결제를 완료한 후 여기로 돌아오세요.</string>
     <string name="plan_change_credit">이번 달의 사용하지 않은 일수에 대해 %1$s을(를) 뺐습니다.</string>
     <string name="plan_change_pay">%1$s 결제</string>
     <string name="plan_change_to_pay_today">오늘 결제할 금액: %1$s</string>
@@ -1245,7 +1245,6 @@
     <string name="plan_price_per_year">%1$s/년</string>
     <string name="plan_skip_trial_pay_now">체험을 건너뛰고 지금 결제</string>
     <string name="plan_terms_first_year_billed_today">첫해 요금 %1$s 오늘 청구, 이후 %2$s/년. 언제든지 취소할 수 있습니다.</string>
-    <string name="plan_terms_first_year_price">첫해 %1$s, 이후 %2$s/년. 언제든지 취소할 수 있습니다.</string>
     <string name="plan_terms_yearly_billed_today">오늘 %1$s 청구, 이후 매년 청구. 언제든지 취소할 수 있습니다.</string>
     <string name="please_try_again">다시 시도해 주세요.</string>
     <string name="please_wait">잠시 후 다시 시도해 주세요.</string>
@@ -1887,6 +1886,12 @@
     <string name="trial_needs_card_body">카드가 아니므로 무료 체험을 시작하지 않았습니다. 청구된 금액은 없습니다. 지금 구독하시겠습니까?</string>
     <string name="trial_needs_card_title">무료 체험에는 카드가 필요합니다</string>
     <string name="trial_question_not_now_notice">청구된 금액은 없습니다. 현재 무료 요금제를 사용 중입니다.</string>
+    <string name="trial_refused_pay_charge">지금 결제하면 오늘 %1$s가 청구되고, 이후 매년 청구됩니다.</string>
+    <string name="trial_refused_pay_now">지금 %1$s 결제</string>
+    <string name="trial_refused_pay_time">%1$s 이후에 무료 체험을 다시 시작할 수 있습니다.</string>
+    <string name="trial_refused_pay_title">무료 체험 없이 오늘 %1$s를 결제할까요?</string>
+    <string name="trial_refused_try_after">지난 24시간 동안 무료 체험을 너무 여러 번 시작했습니다. %1$s 이후에 다시 시작할 수 있습니다. 청구된 금액은 없으며, 무료 체험은 그대로 남아 있습니다.</string>
+    <string name="trial_refused_wait">무료 체험 기다리기</string>
     <string name="trial_reminder_body">그때 UR Pro가 갱신됩니다. 그 전에 언제든지 취소할 수 있습니다.</string>
     <string name="trial_reminder_body_monthly">이후 UR Pro는 월 %1$s에 갱신됩니다. 그 전에 언제든지 취소할 수 있습니다.</string>
     <string name="trial_reminder_body_yearly">이후 UR Pro는 연 %1$s에 갱신됩니다. 그 전에 언제든지 취소할 수 있습니다.</string>

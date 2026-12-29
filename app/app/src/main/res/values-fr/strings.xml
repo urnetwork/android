@@ -1235,7 +1235,7 @@
     <string name="plan_account_name">Compte : %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Facturé chaque mois · annulable à tout moment</string>
     <string name="plan_billed_yearly_price_for_country">Facturé une fois par an · tarif pour %1$s</string>
-    <string name="plan_change_bank_confirm">Votre banque souhaite confirmer ce paiement. Terminez dans le navigateur, puis revenez ici.</string>
+    <string name="plan_change_bank_confirm">Terminez ce paiement dans le navigateur, puis revenez ici.</string>
     <string name="plan_change_credit">Nous avons déduit %1$s pour les jours non utilisés de votre mois.</string>
     <string name="plan_change_pay">Payer %1$s</string>
     <string name="plan_change_to_pay_today">À payer aujourd’hui : %1$s</string>
@@ -1245,7 +1245,6 @@
     <string name="plan_price_per_year">%1$s/an</string>
     <string name="plan_skip_trial_pay_now">Passer l’essai et payer maintenant</string>
     <string name="plan_terms_first_year_billed_today">%1$s facturés aujourd’hui pour la première année, puis %2$s/an. Annulable à tout moment.</string>
-    <string name="plan_terms_first_year_price">%1$s la première année, puis %2$s/an. Annulable à tout moment.</string>
     <string name="plan_terms_yearly_billed_today">%1$s facturés aujourd’hui, puis chaque année. Annulable à tout moment.</string>
     <string name="please_try_again">Veuillez réessayer.</string>
     <string name="please_wait">Veuillez patienter quelques minutes et réessayer.</string>
@@ -1887,6 +1886,12 @@
     <string name="trial_needs_card_body">Ce n’est pas une carte, nous n’avons donc pas commencé d’essai gratuit. Rien n’a été débité. Voulez-vous vous abonner maintenant ?</string>
     <string name="trial_needs_card_title">L’essai gratuit nécessite une carte</string>
     <string name="trial_question_not_now_notice">Rien n’a été débité. Vous avez l’offre gratuite.</string>
+    <string name="trial_refused_pay_charge">Si vous payez maintenant, %1$s seront débités aujourd’hui, puis chaque année.</string>
+    <string name="trial_refused_pay_now">Payer %1$s maintenant</string>
+    <string name="trial_refused_pay_time">Vous pourrez relancer l’essai gratuit après le %1$s.</string>
+    <string name="trial_refused_pay_title">Payer %1$s aujourd’hui, sans l’essai gratuit ?</string>
+    <string name="trial_refused_try_after">L’essai gratuit a été lancé trop de fois au cours des dernières 24 heures. Vous pourrez le relancer après le %1$s. Rien n’a été débité et vous avez toujours votre essai gratuit.</string>
+    <string name="trial_refused_wait">Attendre l’essai gratuit</string>
     <string name="trial_reminder_body">UR Pro sera alors renouvelé. Vous pouvez annuler à tout moment d’ici là.</string>
     <string name="trial_reminder_body_monthly">UR Pro sera ensuite renouvelé à %1$s par mois. Vous pouvez annuler à tout moment d’ici là.</string>
     <string name="trial_reminder_body_yearly">UR Pro sera ensuite renouvelé à %1$s par an. Vous pouvez annuler à tout moment d’ici là.</string>

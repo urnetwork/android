@@ -1235,7 +1235,7 @@
     <string name="plan_account_name">账户：%1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">按月扣费 · 可随时取消</string>
     <string name="plan_billed_yearly_price_for_country">每年扣费一次 · %1$s 价格</string>
-    <string name="plan_change_bank_confirm">您的银行需要确认这笔付款。请在浏览器中完成确认，然后返回此处。</string>
+    <string name="plan_change_bank_confirm">请在浏览器中完成这笔付款，然后返回此处。</string>
     <string name="plan_change_credit">我们已扣减 %1$s，抵扣您当月未使用的天数。</string>
     <string name="plan_change_pay">支付 %1$s</string>
     <string name="plan_change_to_pay_today">今日应付：%1$s</string>
@@ -1245,7 +1245,6 @@
     <string name="plan_price_per_year">%1$s/年</string>
     <string name="plan_skip_trial_pay_now">跳过试用，立即付款</string>
     <string name="plan_terms_first_year_billed_today">今天收取首年费用 %1$s，之后 %2$s/年。可随时取消。</string>
-    <string name="plan_terms_first_year_price">首年 %1$s，之后 %2$s/年。可随时取消。</string>
     <string name="plan_terms_yearly_billed_today">今天收取 %1$s，之后每年收取。可随时取消。</string>
     <string name="please_try_again">请再试一次。</string>
     <string name="please_wait">请稍等片刻，然后重试。</string>
@@ -1887,6 +1886,12 @@
     <string name="trial_needs_card_body">这不是银行卡，因此我们没有开始免费试用。未产生任何扣款。您想现在订阅吗？</string>
     <string name="trial_needs_card_title">免费试用需要银行卡</string>
     <string name="trial_question_not_now_notice">未产生任何扣款。您正在使用免费方案。</string>
+    <string name="trial_refused_pay_charge">如果现在支付，今天收取 %1$s，之后每年收取。</string>
+    <string name="trial_refused_pay_now">立即支付 %1$s</string>
+    <string name="trial_refused_pay_time">%1$s 之后可以再次启动免费试用。</string>
+    <string name="trial_refused_pay_title">今天支付 %1$s，不使用免费试用？</string>
+    <string name="trial_refused_try_after">过去 24 小时内启动免费试用的次数过多。%1$s 之后可以再次启动。未产生任何扣款，您的免费试用仍然保留。</string>
+    <string name="trial_refused_wait">等待免费试用</string>
     <string name="trial_reminder_body">届时 UR Pro 将续订。在此之前，您可以随时取消。</string>
     <string name="trial_reminder_body_monthly">届时 UR Pro 将以每月 %1$s 的价格续订。在此之前，您可以随时取消。</string>
     <string name="trial_reminder_body_yearly">届时 UR Pro 将以每年 %1$s 的价格续订。在此之前，您可以随时取消。</string>

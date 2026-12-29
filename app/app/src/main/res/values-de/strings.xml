@@ -1235,7 +1235,7 @@
     <string name="plan_account_name">Konto: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Monatlich abgerechnet · jederzeit kündbar</string>
     <string name="plan_billed_yearly_price_for_country">Einmal jährlich abgerechnet · Preis für %1$s</string>
-    <string name="plan_change_bank_confirm">Deine Bank möchte diese Zahlung bestätigen. Schließe das im Browser ab und komm dann hierher zurück.</string>
+    <string name="plan_change_bank_confirm">Schließe diese Zahlung im Browser ab und komm dann hierher zurück.</string>
     <string name="plan_change_credit">Wir haben %1$s für die ungenutzten Tage deines Monats abgezogen.</string>
     <string name="plan_change_pay">%1$s bezahlen</string>
     <string name="plan_change_to_pay_today">Heute zu zahlen: %1$s</string>
@@ -1245,7 +1245,6 @@
     <string name="plan_price_per_year">%1$s/Jahr</string>
     <string name="plan_skip_trial_pay_now">Testphase überspringen und jetzt bezahlen</string>
     <string name="plan_terms_first_year_billed_today">%1$s werden heute für dein erstes Jahr abgerechnet, danach %2$s/Jahr. Jederzeit kündbar.</string>
-    <string name="plan_terms_first_year_price">%1$s im ersten Jahr, danach %2$s/Jahr. Jederzeit kündbar.</string>
     <string name="plan_terms_yearly_billed_today">%1$s wird heute abgerechnet, danach jedes Jahr. Jederzeit kündbar.</string>
     <string name="please_try_again">Bitte versuche es erneut.</string>
     <string name="please_wait">Bitte warte ein paar Minuten und versuche es erneut.</string>
@@ -1887,6 +1886,12 @@
     <string name="trial_needs_card_body">Das ist keine Karte, daher haben wir keine kostenlose Testphase gestartet. Es wurde nichts berechnet. Möchtest du jetzt ein Abo abschließen?</string>
     <string name="trial_needs_card_title">Für die kostenlose Testphase ist eine Karte nötig</string>
     <string name="trial_question_not_now_notice">Es wurde nichts berechnet. Du nutzt den kostenlosen Plan.</string>
+    <string name="trial_refused_pay_charge">Wenn du jetzt bezahlst, werden %1$s heute abgebucht, danach jedes Jahr.</string>
+    <string name="trial_refused_pay_now">%1$s jetzt bezahlen</string>
+    <string name="trial_refused_pay_time">Du kannst die kostenlose Testphase ab %1$s wieder starten.</string>
+    <string name="trial_refused_pay_title">Heute %1$s bezahlen, ohne die kostenlose Testphase?</string>
+    <string name="trial_refused_try_after">Die kostenlose Testphase wurde in den letzten 24 Stunden zu oft gestartet. Du kannst sie ab %1$s wieder starten. Es wurde nichts berechnet, und du hast deine kostenlose Testphase noch.</string>
+    <string name="trial_refused_wait">Auf die kostenlose Testphase warten</string>
     <string name="trial_reminder_body">Dann verlängert sich UR Pro. Bis dahin kannst du jederzeit kündigen.</string>
     <string name="trial_reminder_body_monthly">Danach verlängert sich UR Pro für %1$s pro Monat. Bis dahin kannst du jederzeit kündigen.</string>
     <string name="trial_reminder_body_yearly">Danach verlängert sich UR Pro für %1$s pro Jahr. Bis dahin kannst du jederzeit kündigen.</string>
