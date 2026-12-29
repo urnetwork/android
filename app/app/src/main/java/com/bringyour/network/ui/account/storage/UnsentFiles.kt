@@ -49,7 +49,7 @@ internal class UnsentFiles(private val root: File, private val resolver: Content
     }
 
     private fun nameOf(folder: Uri): String =
-        checkNotNull(resolver.query(folder, arrayOf(Document.COLUMN_DISPLAY_NAME), null, null, null)).use {
+        checkNotNull(resolver.query(folder, arrayOf(Document.COLUMN_DISPLAY_NAME), null, null)).use {
             check(it.moveToFirst())
             it.getString(it.getColumnIndexOrThrow(Document.COLUMN_DISPLAY_NAME))
         }
