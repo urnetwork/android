@@ -65,6 +65,7 @@ class StorageMoveTest : ScreenshotTest() {
                     ),
                     enclave = enclave,
                     enclaveActions = object : StorageEnclaveActions {
+                        override fun refresh() { calls += "read" }
                         override fun unlock() { calls += "unlock" }
                         override fun signIn() { calls += "sign in" }
                     },
@@ -225,6 +226,8 @@ class StorageMoveTest : ScreenshotTest() {
         val locked = StorageEnclaveUi(Sdk.SidecarStorageEnclaveLocked, Sdk.SidecarCloudAmazon, machineKey = "a", canUnlock = true)
         show(StorageMoveSamples.waitsForEnclave)
         button("Unlock").assertIsNotEnabled()
+        // the enclave is read at once: its last reading can be from before it started again
+        assertEquals("read", called())
         compose.runOnIdle { enclave = locked }
         says("The computer in AWS that holds your storage has restarted and is locked.")
         tap("Unlock")
