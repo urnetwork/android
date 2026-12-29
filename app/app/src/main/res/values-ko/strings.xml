@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">마감 없음</string>
     <string name="bot_deadline_notify">첫 단계가 완료되면 알림</string>
     <string name="bot_deadline_overdue">%1$s 초과</string>
+    <string name="bot_deadline_parent">시작한 에이전트</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">첫 단계 완료</string>
     <string name="bot_deadline_reviewed">검토함</string>
     <string name="bot_deadline_skeleton">기본 구조 작동 중</string>
+    <string name="bot_deadline_spec">시작할 때 설정됨</string>
     <string name="bot_deadline_stop">지금 중지</string>
     <string name="bot_deadline_storage">저장 공간 %1$s / %2$s</string>
     <string name="bot_deadline_tried">시도 후 폐기</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">이 버전에서는 여기에 저장된 내용을 읽을 수 없습니다. URnetwork를 업데이트하세요.</string>
     <string name="git_refused_device">SSH 키는 내 기기의 앱에서만 변경할 수 있습니다.</string>
     <string name="git_refused_host_changed">%1$s에서 내가 확인한 키와 다른 키를 보여 줍니다. 이전 키를 제거하기 전에 호스트를 운영하는 사람에게 물어보세요.</string>
+    <string name="git_refused_host_known">이 호스트의 키는 URnetwork에 포함되어 있어 확인하거나 삭제할 것이 없습니다.</string>
     <string name="git_refused_host_unknown">먼저 이 호스트의 키를 확인하세요.</string>
     <string name="git_refused_key_not_private">SSH 개인 키가 아닙니다.</string>
     <string name="git_refused_key_passphrase">이 키에는 암호 문구가 필요합니다.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">팀에서 URnetwork 외부의 Git 호스트를 껐습니다.</string>
     <string name="git_refused_own_connection">이 기기의 자체 연결로만 이 호스트에 연결할 수 있습니다. 허용하려면 호스트를 다시 추가하세요.</string>
     <string name="git_refused_own_off">팀에서 Git을 팀 자체 출구로 보내는데, 이 출구에서는 이 호스트에 연결할 수 없습니다.</string>
+    <string name="git_refused_own_unneeded">URnetwork은 이 기기의 자체 연결 없이도 이 호스트에 연결할 수 있습니다.</string>
     <string name="git_refused_policy_unread">이 기기가 아직 네트워크 설정을 읽지 않았습니다. 잠시 후 다시 시도하세요.</string>
     <string name="git_refused_unavailable">이 기기에서는 URnetwork 외부의 Git 호스트를 사용할 수 없습니다.</string>
     <string name="git_refused_unreachable">호스트에 연결할 수 없습니다.</string>

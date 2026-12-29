@@ -164,7 +164,7 @@
     <string name="agent_access_works_for_them">اکنون برای این شخص کار می‌کند</string>
     <string name="agent_prefs_add">افزودن پوشه</string>
     <string name="agent_prefs_busy">وقتی نشستی مشغول است</string>
-    <string name="agent_prefs_busy_help">در حالت خودکار فقط کار مستقل در پوشه‌ای دیگر یا کار فقط‌خواندنی نشست تازه می‌گیرد. بقیه در صف می‌مانند. حداکثر دو نشست اضافه در هر دستگاه.</string>
+    <string name="agent_prefs_busy_help">در حالت خودکار فقط کار مستقل در پوشه‌ای دیگر یا کار فقط‌خواندنی نشست تازه می‌گیرد. بقیه در صف می‌مانند. حداکثر 2 نشست اضافه در هر دستگاه.</string>
     <string name="agent_prefs_byte_count">%1$d / %2$d بایت</string>
     <string name="agent_prefs_changed">آخرین تغییر</string>
     <string name="agent_prefs_day">انتخاب روز</string>
@@ -232,7 +232,7 @@
     <string name="amp_preference">ترجیح</string>
     <string name="amp_projected">%1$s، پیش‌بینی‌شده</string>
     <string name="amp_repair">مشکل و نحوهٔ رفع آن</string>
-    <string name="amp_retries">اگر بررسی ناموفق باشد عامل با توجه به خطا تا سه بار دیگر تلاش می‌کند.</string>
+    <string name="amp_retries">اگر بررسی ناموفق باشد عامل با توجه به خطا تا 3 بار دیگر تلاش می‌کند.</string>
     <string name="amp_retry_model">تلاش دوباره با مدل دیگر</string>
     <string name="amp_search">جستجو در حافظه</string>
     <string name="amp_text_invalid">بیش از حد طولانی یا خالی است.</string>
@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">بدون مهلت</string>
     <string name="bot_deadline_notify">وقتی مرحلهٔ اول آماده شد خبرم کن</string>
     <string name="bot_deadline_overdue">تأخیر %1$s</string>
+    <string name="bot_deadline_parent">عاملی که آن را شروع کرد</string>
     <string name="bot_deadline_processor">پردازنده %1$d%%</string>
     <string name="bot_deadline_ready">مرحلهٔ اول آماده است</string>
     <string name="bot_deadline_reviewed">بررسی شد</string>
     <string name="bot_deadline_skeleton">ساختار پایه کار می‌کند</string>
+    <string name="bot_deadline_spec">در شروع تعیین شد</string>
     <string name="bot_deadline_stop">توقف فوری</string>
     <string name="bot_deadline_storage">فضای ذخیره‌سازی %1$s / %2$s</string>
     <string name="bot_deadline_tried">امتحان شد و کنار گذاشته شد</string>
@@ -1898,7 +1900,7 @@
     <string name="burner_cleanup_block">مسدود کردن</string>
     <string name="burner_cleanup_both">لغو اشتراک و مسدود کردن</string>
     <string name="burner_cleanup_bulk">ایمیل انبوه</string>
-    <string name="burner_cleanup_capacity">%1$s از پنج هزار مسدود شده‌اند</string>
+    <string name="burner_cleanup_capacity">%1$s از 5,000 مسدود شده‌اند</string>
     <string name="burner_cleanup_cleaned">%1$s فرستنده مسدود شد</string>
     <string name="burner_cleanup_contacts">افراد مخاطبین من کنار گذاشته شوند</string>
     <string name="burner_cleanup_contacts_line">نشانی‌های ایمیل مخاطبین شما فقط در همین تلفن خوانده می‌شوند و از آن خارج نمی‌شوند.</string>
@@ -1926,7 +1928,7 @@
     <string name="burner_cleanup_sent">درخواست لغو اشتراک ارسال شد</string>
     <string name="burner_cleanup_signed">فرستنده دستورالعمل لغو اشتراک را امضا کرده است</string>
     <string name="burner_cleanup_spam">بررسی فرستنده‌ها</string>
-    <string name="burner_cleanup_stats">%1$s ایمیل در شصت روز، %2$s مورد باز شده</string>
+    <string name="burner_cleanup_stats">%1$s ایمیل در 60 روز، %2$s مورد باز شده</string>
     <string name="burner_cleanup_subscribe">اشتراک دوباره</string>
     <string name="burner_cleanup_summary">%1$s مسدود، %2$s نگه داشته، %3$s بعداً</string>
     <string name="burner_cleanup_timeout">تأییدی از فهرست نرسید</string>
@@ -2116,7 +2118,7 @@
     <string name="burner_indexer_stopped">متوقف‌شده</string>
     <string name="burner_indexer_stopped_balance">متوقف‌شده: موجودی تمام شد</string>
     <string name="burner_indexer_stopping">در حال توقف…</string>
-    <string name="burner_indexer_unfunded">موجودی برای سی روز آینده کافی نیست.</string>
+    <string name="burner_indexer_unfunded">موجودی برای 30 روز آینده کافی نیست.</string>
     <string name="burner_indexer_unknown">بررسی وجود نمایه‌ساز ممکن نشد</string>
     <string name="burner_indexer_unreachable">نمایه‌ساز در دسترس نیست</string>
     <string name="burner_indexer_why">نمایه‌ساز وقتی دستگاه‌هایتان خاموش‌اند ایمیل شما را دریافت و جستجو می‌کند.</string>
@@ -2280,7 +2282,7 @@
     <string name="burner_records_guided_done">مقدار TXT کپی شد. برای اعمال تغییر، رکورد را نزد میزبان DNS خود به‌روزرسانی کنید.</string>
     <string name="burner_records_guided_quarantine">از نظارت به قرنطینه بروید؟ پیام‌هایی که بررسی DMARC را پشت سر نگذارند ممکن است به هرزنامه بروند.</string>
     <string name="burner_records_guided_reject">از قرنطینه به رد پیام بروید؟ سرورهای دریافت‌کننده ممکن است پیام‌هایی را که بررسی DMARC را پشت سر نگذارند رد کنند.</string>
-    <string name="burner_records_history">تغییرات سی روز گذشته</string>
+    <string name="burner_records_history">تغییرات 30 روز گذشته</string>
     <string name="burner_records_history_bogus">اعتبارسنجی DNSSEC ناموفق بود</string>
     <string name="burner_records_history_pending">در انتظار انتشار تغییرات DNS</string>
     <string name="burner_records_history_unreachable">دسترسی به DNS ممکن نبود</string>
@@ -2321,7 +2323,7 @@
     <string name="burner_records_unfinished">روشن کردن ایمیل در %1$s شروع شد، اما تمام نشد.</string>
     <string name="burner_records_unfinished_elsewhere">ایمیل را دوباره در همان دستگاه یا در دستگاه مالک یا یک مدیر روشن کنید.</string>
     <string name="burner_records_unfinished_unnamed">روشن کردن ایمیل در دستگاه دیگری شروع شد، اما تمام نشد.</string>
-    <string name="burner_records_unsigned">%1$s ایمیل بدون امضا از %2$s در سی روز گذشته</string>
+    <string name="burner_records_unsigned">%1$s ایمیل بدون امضا از %2$s در 30 روز گذشته</string>
     <string name="burner_records_wait">نمایش رکورد در همه‌جا ممکن است یک ساعت طول بکشد.</string>
     <string name="burner_records_wrong">مقدار غیرمنتظره</string>
     <string name="burner_remove_outbox">برداشتن از صندوق خروجی</string>
@@ -2330,7 +2332,7 @@
     <string name="burner_reply_as_category">از %1$s فرستاده شد. نشانی خودتان نشان داده نمی‌شود.</string>
     <string name="burner_reply_category_ended">نشانی این دسته پایان یافته است، پس نمی‌توانید از آن پاسخ دهید.</string>
     <string name="burner_reply_category_paused">این دسته متوقف شده است. برای پاسخ دادن آن را از سر بگیرید.</string>
-    <string name="burner_rotate_address_line">نشانی قبلی تا سی روز دیگر دریافت می‌کند. ایمیل‌های موجود می‌مانند.</string>
+    <string name="burner_rotate_address_line">نشانی قبلی تا 30 روز دیگر دریافت می‌کند. ایمیل‌های موجود می‌مانند.</string>
     <string name="burner_rotate_another">گذرواژه‌ای دیگر</string>
     <string name="burner_rotate_password_line">گذرواژهٔ قبلی با تاریخ امروز در یادداشت‌های %1$s ثبت می‌شود.</string>
     <string name="burner_rotate_password_note">گذرواژهٔ قبلی، جایگزین‌شده در %1$s:</string>
@@ -2771,8 +2773,8 @@
     <string name="compute_breakdown_empty">چیزی برای نمایش نیست.</string>
     <string name="compute_buy_sign_in">برای خرید، دوباره وارد حساب خود شوید. هیچ عاملی روی این دستگاه نمی‌تواند به جای شما خرید کند.</string>
     <string name="compute_by_agent">بر اساس عامل</string>
-    <string name="compute_by_agent_month">برای عامل‌ها فقط سی روز گذشته نشان داده می‌شود.</string>
-    <string name="compute_by_agent_week">برای عامل‌ها فقط هفت روز گذشته نشان داده می‌شود.</string>
+    <string name="compute_by_agent_month">برای عامل‌ها فقط 30 روز گذشته نشان داده می‌شود.</string>
+    <string name="compute_by_agent_week">برای عامل‌ها فقط 7 روز گذشته نشان داده می‌شود.</string>
     <string name="compute_by_model">بر اساس مدل</string>
     <string name="compute_change_at_renewal">شروع هنگام تمدید</string>
     <string name="compute_change_ends">%1$s در %2$s پایان می‌یابد.</string>
@@ -2966,7 +2968,7 @@
     <string name="compute_request_send">ارسال درخواست</string>
     <string name="compute_request_sent">برای مالکان و مدیران صورت‌حساب شبکهٔ شما ارسال شد.</string>
     <string name="compute_reserve_failed">تغییر ذخیره نشد. دوباره امتحان کنید.</string>
-    <string name="compute_reserve_needs">برای سی روز آینده %1$s دیگر لازم است.</string>
+    <string name="compute_reserve_needs">برای 30 روز آینده %1$s دیگر لازم است.</string>
     <string name="compute_reserved">کنار گذاشته‌شده</string>
     <string name="compute_sales_closed">اعتبار در حال حاضر فروخته نمی‌شود.</string>
     <string name="compute_search_accept">پذیرفتن شرایط</string>
@@ -3020,7 +3022,7 @@
     <string name="compute_tier_plans">مشاهدهٔ طرح‌ها</string>
     <string name="compute_tier_prorated">ماهانه %1$s بیشتر، به نسبت مدت</string>
     <string name="compute_tier_renews">تمدید در %1$s</string>
-    <string name="compute_tier_reserve">رزرو این ماه، %1$s برای سی روز</string>
+    <string name="compute_tier_reserve">رزرو این ماه، %1$s برای 30 روز</string>
     <string name="compute_tier_reserved">رزرو تا %1$s: %2$s</string>
     <string name="compute_tier_retention">فایل‌های ذخیره‌شده ممکن است تا ۳۰ روز پس از حذف یا تمام شدن موجودی شما بمانند. هزینهٔ آن از حالا کنار گذاشته می‌شود و هرچه کمتر ذخیره کنید برمی‌گردد.</string>
     <string name="compute_tier_return">تنها این محفظهٔ امن از مبلغ رزروشده استفاده می‌کند. اگر زودتر متوقف شود، باقیمانده به شما برمی‌گردد.</string>
@@ -3032,8 +3034,8 @@
     <string name="compute_used_since">مصرف از %1$s</string>
     <string name="compute_window_all">از ابتدا</string>
     <string name="compute_window_days">%1$s – %2$s، روزهای UTC</string>
-    <string name="compute_window_month">سی روز گذشته</string>
-    <string name="compute_window_week">هفت روز گذشته</string>
+    <string name="compute_window_month">30 روز گذشته</string>
+    <string name="compute_window_week">7 روز گذشته</string>
     <string name="conn_degraded">اتصال مختل شده — در حال اتصال مجدد</string>
     <string name="conn_failed">اتصال برقرار نشد</string>
     <string name="conn_finding_providers">در حال یافتن ارائه‌دهندگان…</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">این نسخه نمی‌تواند آنچه را اینجا ذخیره شده بخواند. URnetwork را به‌روزرسانی کنید.</string>
     <string name="git_refused_device">کلیدهای SSH را فقط در برنامه روی یکی از دستگاه‌های خودتان می‌توان تغییر داد.</string>
     <string name="git_refused_host_changed">%1$s کلیدی غیر از کلید تأییدشدهٔ شما نشان می‌دهد. پیش از حذف کلید قدیمی، از گردانندهٔ آن بپرسید.</string>
+    <string name="git_refused_host_known">کلید این میزبان همراه URnetwork است، پس چیزی برای تأیید یا حذف نیست.</string>
     <string name="git_refused_host_unknown">ابتدا کلید این میزبان را تأیید کنید.</string>
     <string name="git_refused_key_not_private">این کلید خصوصی SSH نیست.</string>
     <string name="git_refused_key_passphrase">این کلید به عبارت عبورش نیاز دارد.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">تیم شما میزبان‌های Git بیرون از URnetwork را خاموش کرده است.</string>
     <string name="git_refused_own_connection">فقط اتصال خود این دستگاه به این میزبان می‌رسد. برای مجاز کردن آن، میزبان را دوباره اضافه کنید.</string>
     <string name="git_refused_own_off">تیم شما Git را از خروجی خودش می‌فرستد و آن خروجی به این میزبان نمی‌رسد.</string>
+    <string name="git_refused_own_unneeded">URnetwork بدون اتصال خود این دستگاه هم به این میزبان می‌رسد.</string>
     <string name="git_refused_policy_unread">این دستگاه هنوز تنظیمات شبکه را نخوانده است. کمی بعد دوباره امتحان کنید.</string>
     <string name="git_refused_unavailable">در این دستگاه نمی‌توان از میزبان‌های Git بیرون از URnetwork استفاده کرد.</string>
     <string name="git_refused_unreachable">میزبان در دسترس نیست.</string>
@@ -4481,7 +4485,7 @@
     <string name="models_allow_none">هیچ مدلی</string>
     <string name="models_any_seller">هر فروشنده تأییدشده</string>
     <string name="models_cache_longer">حفظ طولانی‌تر حافظه پنهان در صورت صرفه‌جویی</string>
-    <string name="models_cache_share">خوانده‌شده از حافظهٔ نهان در سی روز گذشته</string>
+    <string name="models_cache_share">خوانده‌شده از حافظهٔ نهان در 30 روز گذشته</string>
     <string name="models_change_failed">تغییر ذخیره نشد. دوباره امتحان کنید.</string>
     <string name="models_changed">این مدل تغییر کرده است. بررسی کنید و دوباره انتخاب کنید.</string>
     <string name="models_default">پیش‌فرض</string>
@@ -4751,7 +4755,7 @@
     <string name="name_reason_x_new">حساب X شما کمتر از 90 روز عمر دارد.</string>
     <string name="name_reason_x_parody">X حساب شما را به‌عنوان نقیضه نشان‌گذاری کرده است.</string>
     <string name="name_reason_x_renamed">حساب X شما اکنون نام کاربری دیگری دارد.</string>
-    <string name="name_reason_x_unread">X سه روز پاسخ نداد، پس چیزی جابه‌جا نشد.</string>
+    <string name="name_reason_x_unread">X 3 روز پاسخ نداد، پس چیزی جابه‌جا نشد.</string>
     <string name="name_report">گزارش این نام</string>
     <string name="name_report_email">نشانی ایمیل شما، برای آگاهی از تصمیم (اختیاری)</string>
     <string name="name_report_hate">نفرت‌پراکنی یا تهدید</string>
@@ -5136,7 +5140,7 @@
     <string name="overrun_agent">عامل</string>
     <string name="overrun_answered">قبلاً پاسخ داده شده</string>
     <string name="overrun_asked">دربارهٔ ادامهٔ استفاده از %1$s از مدیران شبکه پرسیده شد.</string>
-    <string name="overrun_calls_none">در سی روز گذشته هیچ فراخوانی از بودجه نگذشت.</string>
+    <string name="overrun_calls_none">در 30 روز گذشته هیچ فراخوانی از بودجه نگذشت.</string>
     <string name="overrun_calls_unread">فراخوانی‌ها خوانده نشدند.</string>
     <string name="overrun_ceiling">سقف دستگاه</string>
     <string name="overrun_changed">ارائه‌دهنده تغییر کرده یا انتخاب تأیید نشد. دوباره بررسی کنید.</string>
@@ -5169,7 +5173,7 @@
     <string name="overrun_title">ارائه‌دهندگان مدل</string>
     <string name="overrun_title_admin">هزینهٔ %1$s از بودجه گذشت</string>
     <string name="overrun_title_member">هزینهٔ %1$s از بودجهٔ شما گذشت</string>
-    <string name="overrun_total">سی روز گذشته، %1$d بار عبور از بودجه، جمع مبلغ اضافه %2$s</string>
+    <string name="overrun_total">30 روز گذشته، %1$d بار عبور از بودجه، جمع مبلغ اضافه %2$s</string>
     <string name="overrun_unread">ارائه‌دهندگان خوانده نشدند.</string>
     <string name="paid_in_usdc_on_solana">پرداخت با USDC روی Solana.</string>
     <string name="participate">مشارکت</string>
@@ -5208,7 +5212,7 @@
     <string name="picker_cant">از عهده‌اش برنمی‌آید</string>
     <string name="picker_chat">گفتگو</string>
     <string name="picker_chat_example">پاسخ به پرسشی کوتاه</string>
-    <string name="picker_explanation">N× کار انجام‌شده در برابر هزینه و زمان را با عملکرد مستقل Opus 5.5 مقایسه می‌کند. برآوردها از نتایج منتشرشده و قیمت‌های نسخه استفاده می‌کنند. هشت کار هر کدام سه بار سنجیده می‌شوند. هزینهٔ کمتر می‌تواند امتیاز را بالا ببرد و کندی آن را کاهش می‌دهد. مدل‌های محلی داده‌ها را روی این دستگاه نگه می‌دارند و هزینهٔ توکن ندارند. فقط برق محاسبه می‌شود.</string>
+    <string name="picker_explanation">N× کار انجام‌شده در برابر هزینه و زمان را با عملکرد مستقل Opus 5.5 مقایسه می‌کند. برآوردها از نتایج منتشرشده و قیمت‌های نسخه استفاده می‌کنند. 8 کار، هر کدام 3 بار، سنجیده می‌شوند. هزینهٔ کمتر می‌تواند امتیاز را بالا ببرد و کندی آن را کاهش می‌دهد. مدل‌های محلی داده‌ها را روی این دستگاه نگه می‌دارند و هزینهٔ توکن ندارند. فقط برق محاسبه می‌شود.</string>
     <string name="picker_files">فایل‌ها و داده‌ها</string>
     <string name="picker_files_example">پردازش فایل‌ها و داده‌های حجیم</string>
     <string name="picker_free">محلی · رایگان</string>
@@ -5234,7 +5238,7 @@
     <string name="picker_research">پژوهش</string>
     <string name="picker_research_example">گردآوری شواهد و نوشتن گزارش</string>
     <string name="picker_reset">بازنشانی به پیشنهادها</string>
-    <string name="picker_rounds">سنجش %1$s، هشت کار، هر کدام سه دور</string>
+    <string name="picker_rounds">سنجش %1$s، 8 کار، هر کدام 3 دور</string>
     <string name="picker_sources">منابع</string>
     <string name="picker_strong">هارنس قوی</string>
     <string name="picker_use_for">استفاده برای %1$s</string>

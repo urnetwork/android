@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">期限なし</string>
     <string name="bot_deadline_notify">初回作業が完了したら知らせる</string>
     <string name="bot_deadline_overdue">%1$s 超過</string>
+    <string name="bot_deadline_parent">開始したエージェント</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">初回作業が完了</string>
     <string name="bot_deadline_reviewed">確認済み</string>
     <string name="bot_deadline_skeleton">基本構成が動作中</string>
+    <string name="bot_deadline_spec">開始時に設定</string>
     <string name="bot_deadline_stop">今すぐ停止</string>
     <string name="bot_deadline_storage">ストレージ %1$s / %2$s</string>
     <string name="bot_deadline_tried">試行後に破棄</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">このバージョンでは、ここに保存されている内容を読み取れません。URnetwork を更新してください。</string>
     <string name="git_refused_device">SSH 鍵を変更できるのは、あなた自身のデバイス上のアプリだけです。</string>
     <string name="git_refused_host_changed">%1$s が、あなたが確認した鍵とは別の鍵を示しています。古い鍵を削除する前に、ホストの管理者に確認してください。</string>
+    <string name="git_refused_host_known">このホストの鍵は URnetwork に付属しているため、確認も削除も必要ありません。</string>
     <string name="git_refused_host_unknown">先にこのホストの鍵を確認してください。</string>
     <string name="git_refused_key_not_private">これは SSH の秘密鍵ではありません。</string>
     <string name="git_refused_key_passphrase">この鍵にはパスフレーズが必要です。</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">チームが URnetwork 外の Git ホストをオフにしています。</string>
     <string name="git_refused_own_connection">このホストに到達できるのは、このデバイス自体の接続だけです。許可するには、ホストをもう一度追加してください。</string>
     <string name="git_refused_own_off">チームは Git をチーム自身の出口から送信しますが、その出口からはこのホストに到達できません。</string>
+    <string name="git_refused_own_unneeded">URnetwork は、このデバイス自体の接続を使わなくてもこのホストに到達できます。</string>
     <string name="git_refused_policy_unread">このデバイスはまだネットワークの設定を読み込んでいません。しばらくしてからもう一度お試しください。</string>
     <string name="git_refused_unavailable">このデバイスでは URnetwork 外の Git ホストを使えません。</string>
     <string name="git_refused_unreachable">ホストに接続できません。</string>

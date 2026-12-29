@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">Bez terminu</string>
     <string name="bot_deadline_notify">Powiadom mnie o ukończeniu pierwszego etapu</string>
     <string name="bot_deadline_overdue">Opóźnienie %1$s</string>
+    <string name="bot_deadline_parent">Agent, który go uruchomił</string>
     <string name="bot_deadline_processor">Procesor %1$d%%</string>
     <string name="bot_deadline_ready">Pierwszy etap gotowy</string>
     <string name="bot_deadline_reviewed">Sprawdzono</string>
     <string name="bot_deadline_skeleton">Szkielet działa</string>
+    <string name="bot_deadline_spec">Ustalono na początku</string>
     <string name="bot_deadline_stop">Zatrzymaj teraz</string>
     <string name="bot_deadline_storage">Miejsce na dysku %1$s / %2$s</string>
     <string name="bot_deadline_tried">Wypróbowano, odrzucono</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">Ta wersja nie może odczytać tego, co jest tu zapisane. Zaktualizuj URnetwork.</string>
     <string name="git_refused_device">Klucze SSH można zmieniać tylko w aplikacji na jednym z Twoich własnych urządzeń.</string>
     <string name="git_refused_host_changed">Serwer %1$s pokazuje inny klucz niż ten potwierdzony przez Ciebie. Zapytaj osobę, która go prowadzi, zanim usuniesz stary.</string>
+    <string name="git_refused_host_known">Klucz tego serwera jest częścią URnetwork, więc nie ma czego potwierdzać ani usuwać.</string>
     <string name="git_refused_host_unknown">Najpierw potwierdź klucz tego serwera.</string>
     <string name="git_refused_key_not_private">To nie jest prywatny klucz SSH.</string>
     <string name="git_refused_key_passphrase">Ten klucz wymaga swojego hasła.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">Twój zespół wyłączył serwery Git poza URnetwork.</string>
     <string name="git_refused_own_connection">Tylko własne połączenie tego urządzenia dociera do tego serwera. Dodaj serwer ponownie, aby na to zezwolić.</string>
     <string name="git_refused_own_off">Twój zespół kieruje Git przez własne wyjście, które nie dociera do tego serwera.</string>
+    <string name="git_refused_own_unneeded">URnetwork dociera do tego serwera bez własnego połączenia tego urządzenia.</string>
     <string name="git_refused_policy_unread">To urządzenie nie odczytało jeszcze ustawień sieci. Spróbuj ponownie za chwilę.</string>
     <string name="git_refused_unavailable">Serwerów Git poza URnetwork nie można używać na tym urządzeniu.</string>
     <string name="git_refused_unreachable">Serwer jest nieosiągalny.</string>

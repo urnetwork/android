@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">Без срока</string>
     <string name="bot_deadline_notify">Сообщить о готовности первого этапа</string>
     <string name="bot_deadline_overdue">Просрочено на %1$s</string>
+    <string name="bot_deadline_parent">Агент, который его запустил</string>
     <string name="bot_deadline_processor">ЦП %1$d%%</string>
     <string name="bot_deadline_ready">Первый этап готов</string>
     <string name="bot_deadline_reviewed">Проверено</string>
     <string name="bot_deadline_skeleton">Основа работает</string>
+    <string name="bot_deadline_spec">Задан при запуске</string>
     <string name="bot_deadline_stop">Остановить сейчас</string>
     <string name="bot_deadline_storage">Хранилище %1$s / %2$s</string>
     <string name="bot_deadline_tried">Испробовано, отклонено</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">Эта версия не может прочитать то, что здесь хранится. Обновите URnetwork.</string>
     <string name="git_refused_device">Ключи SSH можно менять только в приложении на одном из ваших собственных устройств.</string>
     <string name="git_refused_host_changed">Сервер %1$s показывает не тот ключ, который вы подтвердили. Спросите того, кто им управляет, прежде чем удалять старый.</string>
+    <string name="git_refused_host_known">Ключ этого сервера входит в URnetwork, поэтому подтверждать или удалять нечего.</string>
     <string name="git_refused_host_unknown">Сначала подтвердите ключ этого сервера.</string>
     <string name="git_refused_key_not_private">Это не закрытый ключ SSH.</string>
     <string name="git_refused_key_passphrase">Для этого ключа нужна его парольная фраза.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">Ваша команда отключила серверы Git вне URnetwork.</string>
     <string name="git_refused_own_connection">До этого сервера доходит только собственное подключение этого устройства. Добавьте сервер снова, чтобы разрешить его.</string>
     <string name="git_refused_own_off">Ваша команда направляет Git через собственный выход, а он не может связаться с этим сервером.</string>
+    <string name="git_refused_own_unneeded">URnetwork связывается с этим сервером и без собственного подключения этого устройства.</string>
     <string name="git_refused_policy_unread">Это устройство ещё не прочитало настройки сети. Попробуйте ещё раз чуть позже.</string>
     <string name="git_refused_unavailable">Серверы Git вне URnetwork нельзя использовать на этом устройстве.</string>
     <string name="git_refused_unreachable">Сервер недоступен.</string>

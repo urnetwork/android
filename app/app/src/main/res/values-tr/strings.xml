@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">Son tarih yok</string>
     <string name="bot_deadline_notify">İlk aşama hazır olduğunda bildir</string>
     <string name="bot_deadline_overdue">%1$s gecikti</string>
+    <string name="bot_deadline_parent">Bunu başlatan ajan</string>
     <string name="bot_deadline_processor">İşlemci %%%1$d</string>
     <string name="bot_deadline_ready">İlk aşama hazır</string>
     <string name="bot_deadline_reviewed">İncelendi</string>
     <string name="bot_deadline_skeleton">Temel yapı çalışıyor</string>
+    <string name="bot_deadline_spec">Başlangıçta belirlendi</string>
     <string name="bot_deadline_stop">Şimdi durdur</string>
     <string name="bot_deadline_storage">Depolama %1$s / %2$s</string>
     <string name="bot_deadline_tried">Denendi, saklanmadı</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">Bu sürüm burada saklananı okuyamıyor. URnetwork’ü güncelleyin.</string>
     <string name="git_refused_device">SSH anahtarları yalnızca kendi cihazlarınızdan birindeki uygulamada değiştirilebilir.</string>
     <string name="git_refused_host_changed">%1$s, onayladığınızdan başka bir anahtar gösteriyor. Eskisini kaldırmadan önce sunucuyu yöneten kişiye sorun.</string>
+    <string name="git_refused_host_known">Bu sunucunun anahtarı URnetwork ile gelir, bu yüzden onaylanacak veya kaldırılacak bir şey yok.</string>
     <string name="git_refused_host_unknown">Önce bu sunucunun anahtarını onaylayın.</string>
     <string name="git_refused_key_not_private">Bu, özel bir SSH anahtarı değil.</string>
     <string name="git_refused_key_passphrase">Bu anahtar için parolası gerekiyor.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">Ekibiniz URnetwork dışındaki Git sunucularını kapattı.</string>
     <string name="git_refused_own_connection">Bu sunucuya yalnızca bu cihazın kendi bağlantısı ulaşıyor. Buna izin vermek için sunucuyu yeniden ekleyin.</string>
     <string name="git_refused_own_off">Ekibiniz Git’i kendi çıkışından gönderiyor ve bu çıkış bu sunucuya ulaşamıyor.</string>
+    <string name="git_refused_own_unneeded">URnetwork bu sunucuya bu cihazın kendi bağlantısı olmadan da ulaşıyor.</string>
     <string name="git_refused_policy_unread">Bu cihaz ağın ayarlarını henüz okumadı. Birazdan tekrar deneyin.</string>
     <string name="git_refused_unavailable">URnetwork dışındaki Git sunucuları bu cihazda kullanılamaz.</string>
     <string name="git_refused_unreachable">Sunucuya ulaşılamıyor.</string>

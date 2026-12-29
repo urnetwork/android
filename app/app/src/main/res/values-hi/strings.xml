@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">कोई समय सीमा नहीं</string>
     <string name="bot_deadline_notify">पहला चरण तैयार होने पर मुझे बताएँ</string>
     <string name="bot_deadline_overdue">%1$s की देरी</string>
+    <string name="bot_deadline_parent">जिस एजेंट ने इसे शुरू किया</string>
     <string name="bot_deadline_processor">सीपीयू %1$d%%</string>
     <string name="bot_deadline_ready">पहला चरण तैयार है</string>
     <string name="bot_deadline_reviewed">समीक्षा की गई</string>
     <string name="bot_deadline_skeleton">मूल ढाँचा काम कर रहा है</string>
+    <string name="bot_deadline_spec">शुरुआत में तय किया गया</string>
     <string name="bot_deadline_stop">अभी रोकें</string>
     <string name="bot_deadline_storage">स्टोरेज %1$s / %2$s</string>
     <string name="bot_deadline_tried">आज़माया, रखा नहीं</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">यहाँ जो सेव है, उसे यह संस्करण नहीं पढ़ सकता। URnetwork अपडेट करें।</string>
     <string name="git_refused_device">SSH कुंजियाँ सिर्फ़ आपके अपने किसी डिवाइस के ऐप में बदली जा सकती हैं।</string>
     <string name="git_refused_host_changed">%1$s आपकी पुष्टि की हुई कुंजी से अलग कुंजी दिखा रहा है। पुरानी कुंजी हटाने से पहले इसे चलाने वाले से पूछें।</string>
+    <string name="git_refused_host_known">इस होस्ट की कुंजी URnetwork के साथ आती है, इसलिए पुष्टि करने या हटाने के लिए कुछ नहीं है।</string>
     <string name="git_refused_host_unknown">पहले इस होस्ट की कुंजी की पुष्टि करें।</string>
     <string name="git_refused_key_not_private">यह निजी SSH कुंजी नहीं है।</string>
     <string name="git_refused_key_passphrase">इस कुंजी के लिए इसका पासफ़्रेज़ चाहिए।</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">आपकी टीम ने URnetwork के बाहर के Git होस्ट बंद कर दिए हैं।</string>
     <string name="git_refused_own_connection">इस होस्ट तक सिर्फ़ इस डिवाइस का अपना कनेक्शन पहुँचता है। इसकी अनुमति देने के लिए होस्ट को फिर से जोड़ें।</string>
     <string name="git_refused_own_off">आपकी टीम Git को अपने एग्ज़िट से भेजती है, जो इस होस्ट तक नहीं पहुँच सकता।</string>
+    <string name="git_refused_own_unneeded">URnetwork इस डिवाइस के अपने कनेक्शन के बिना भी इस होस्ट तक पहुँचता है।</string>
     <string name="git_refused_policy_unread">इस डिवाइस ने अभी नेटवर्क की सेटिंग नहीं पढ़ी हैं। थोड़ी देर में फिर से कोशिश करें।</string>
     <string name="git_refused_unavailable">इस डिवाइस पर URnetwork के बाहर के Git होस्ट इस्तेमाल नहीं किए जा सकते।</string>
     <string name="git_refused_unreachable">होस्ट तक पहुँचा नहीं जा सकता।</string>

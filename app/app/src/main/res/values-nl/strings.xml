@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">Geen deadline</string>
     <string name="bot_deadline_notify">Meld wanneer de eerste ronde klaar is</string>
     <string name="bot_deadline_overdue">%1$s te laat</string>
+    <string name="bot_deadline_parent">De agent die hem startte</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">Eerste ronde klaar</string>
     <string name="bot_deadline_reviewed">Beoordeeld</string>
     <string name="bot_deadline_skeleton">Basis werkt</string>
+    <string name="bot_deadline_spec">Ingesteld bij de start</string>
     <string name="bot_deadline_stop">Nu stoppen</string>
     <string name="bot_deadline_storage">Opslag %1$s / %2$s</string>
     <string name="bot_deadline_tried">Geprobeerd, niet behouden</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">Deze versie kan niet lezen wat hier is opgeslagen. Werk URnetwork bij.</string>
     <string name="git_refused_device">SSH-sleutels kun je alleen wijzigen in de app op een van je eigen apparaten.</string>
     <string name="git_refused_host_changed">%1$s toont een andere sleutel dan die je hebt bevestigd. Vraag het aan wie de server beheert voordat je de oude verwijdert.</string>
+    <string name="git_refused_host_known">De sleutel van deze server zit al in URnetwork, dus er valt niets te bevestigen of te verwijderen.</string>
     <string name="git_refused_host_unknown">Bevestig eerst de sleutel van deze server.</string>
     <string name="git_refused_key_not_private">Dat is geen SSH-privésleutel.</string>
     <string name="git_refused_key_passphrase">Deze sleutel heeft zijn wachtwoordzin nodig.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">Je team heeft Git-servers buiten URnetwork uitgeschakeld.</string>
     <string name="git_refused_own_connection">Alleen de eigen verbinding van dit apparaat bereikt deze server. Voeg de server opnieuw toe om die toe te staan.</string>
     <string name="git_refused_own_off">Je team stuurt Git via zijn eigen uitgang, die deze server niet kan bereiken.</string>
+    <string name="git_refused_own_unneeded">URnetwork bereikt deze server zonder de eigen verbinding van dit apparaat.</string>
     <string name="git_refused_policy_unread">Dit apparaat heeft de instellingen van het netwerk nog niet gelezen. Probeer het zo opnieuw.</string>
     <string name="git_refused_unavailable">Git-servers buiten URnetwork kun je op dit apparaat niet gebruiken.</string>
     <string name="git_refused_unreachable">De server is niet bereikbaar.</string>

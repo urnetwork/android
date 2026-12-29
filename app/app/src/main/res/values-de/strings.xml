@@ -232,7 +232,7 @@
     <string name="amp_preference">Präferenz</string>
     <string name="amp_projected">%1$s, geschätzt</string>
     <string name="amp_repair">Fehler und Lösung</string>
-    <string name="amp_retries">Schlägt eine Prüfung fehl, versucht es der Agent mit dem Fehlerhinweis bis zu dreimal erneut.</string>
+    <string name="amp_retries">Schlägt eine Prüfung fehl, versucht es der Agent mit dem Fehlerhinweis bis zu 3-mal erneut.</string>
     <string name="amp_retry_model">Mit anderem Modell erneut versuchen</string>
     <string name="amp_search">Gedächtnis durchsuchen</string>
     <string name="amp_text_invalid">Zu lang oder leer.</string>
@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">Keine Frist</string>
     <string name="bot_deadline_notify">Benachrichtigen, wenn der erste Durchlauf fertig ist</string>
     <string name="bot_deadline_overdue">%1$s überfällig</string>
+    <string name="bot_deadline_parent">Der Agent, der ihn gestartet hat</string>
     <string name="bot_deadline_processor">CPU %1$d %%</string>
     <string name="bot_deadline_ready">Erster Durchlauf fertig</string>
     <string name="bot_deadline_reviewed">Geprüft</string>
     <string name="bot_deadline_skeleton">Grundgerüst funktioniert</string>
+    <string name="bot_deadline_spec">Beim Start festgelegt</string>
     <string name="bot_deadline_stop">Jetzt stoppen</string>
     <string name="bot_deadline_storage">Speicherplatz %1$s / %2$s</string>
     <string name="bot_deadline_tried">Versucht, nicht übernommen</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">Diese Version kann nicht lesen, was hier gespeichert ist. Aktualisiere URnetwork.</string>
     <string name="git_refused_device">SSH-Schlüssel lassen sich nur in der App auf einem deiner eigenen Geräte ändern.</string>
     <string name="git_refused_host_changed">%1$s zeigt einen anderen Schlüssel als den, den du bestätigt hast. Frag beim Betreiber nach, bevor du den alten entfernst.</string>
+    <string name="git_refused_host_known">Der Schlüssel dieses Servers kommt mit URnetwork. Es gibt nichts zu bestätigen oder zu entfernen.</string>
     <string name="git_refused_host_unknown">Bestätige zuerst den Schlüssel dieses Servers.</string>
     <string name="git_refused_key_not_private">Das ist kein privater SSH-Schlüssel.</string>
     <string name="git_refused_key_passphrase">Dieser Schlüssel braucht seine Passphrase.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">Dein Team hat Git-Server außerhalb von URnetwork abgeschaltet.</string>
     <string name="git_refused_own_connection">Nur die eigene Verbindung dieses Geräts erreicht diesen Server. Füge den Server erneut hinzu, um das zu erlauben.</string>
     <string name="git_refused_own_off">Dein Team leitet Git über seinen eigenen Ausgang, der diesen Server nicht erreicht.</string>
+    <string name="git_refused_own_unneeded">URnetwork erreicht diesen Server auch ohne die eigene Verbindung dieses Geräts.</string>
     <string name="git_refused_policy_unread">Dieses Gerät hat die Einstellungen des Netzwerks noch nicht gelesen. Versuche es gleich noch einmal.</string>
     <string name="git_refused_unavailable">Git-Server außerhalb von URnetwork lassen sich auf diesem Gerät nicht verwenden.</string>
     <string name="git_refused_unreachable">Der Server ist nicht erreichbar.</string>

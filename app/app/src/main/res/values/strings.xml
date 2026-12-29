@@ -1310,10 +1310,12 @@
     <string name="bot_deadline_none">No deadline</string>
     <string name="bot_deadline_notify">Tell me when the first pass is ready</string>
     <string name="bot_deadline_overdue">Overdue %1$s</string>
+    <string name="bot_deadline_parent">The agent that started it</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">First pass ready</string>
     <string name="bot_deadline_reviewed">Reviewed</string>
     <string name="bot_deadline_skeleton">Skeleton working</string>
+    <string name="bot_deadline_spec">Set at the start</string>
     <string name="bot_deadline_stop">Stop now</string>
     <string name="bot_deadline_storage">Storage %1$s / %2$s</string>
     <string name="bot_deadline_tried">Tried, not kept</string>
@@ -3902,6 +3904,7 @@
     <string name="git_refused_cant_read">This version can’t read what is stored here. Update URnetwork.</string>
     <string name="git_refused_device">SSH keys can be changed only in the app on one of your own devices.</string>
     <string name="git_refused_host_changed">%1$s shows another key than the one you confirmed. Ask who runs it before you remove the old one.</string>
+    <string name="git_refused_host_known">This host’s key comes with URnetwork, so there is nothing to confirm or remove.</string>
     <string name="git_refused_host_unknown">Confirm this host’s key first.</string>
     <string name="git_refused_key_not_private">That isn’t a private SSH key.</string>
     <string name="git_refused_key_passphrase">This key needs its passphrase.</string>
@@ -3917,6 +3920,7 @@
     <string name="git_refused_off">Your team has turned off git hosts outside URnetwork.</string>
     <string name="git_refused_own_connection">Only this device’s own connection reaches this host. Add the host again to allow it.</string>
     <string name="git_refused_own_off">Your team sends git through its own exit, which can’t reach this host.</string>
+    <string name="git_refused_own_unneeded">URnetwork reaches this host without this device’s own connection.</string>
     <string name="git_refused_policy_unread">This device hasn’t read the network’s settings yet. Try again in a moment.</string>
     <string name="git_refused_unavailable">Git hosts outside URnetwork can’t be used on this device.</string>
     <string name="git_refused_unreachable">The host can’t be reached.</string>

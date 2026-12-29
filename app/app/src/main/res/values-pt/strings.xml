@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">Sem prazo</string>
     <string name="bot_deadline_notify">Avisar quando a primeira etapa estiver pronta</string>
     <string name="bot_deadline_overdue">Atraso de %1$s</string>
+    <string name="bot_deadline_parent">O agente que o iniciou</string>
     <string name="bot_deadline_processor">CPU a %1$d%%</string>
     <string name="bot_deadline_ready">Primeira etapa pronta</string>
     <string name="bot_deadline_reviewed">Revisto</string>
     <string name="bot_deadline_skeleton">A estrutura básica funciona</string>
+    <string name="bot_deadline_spec">Definido no início</string>
     <string name="bot_deadline_stop">Parar agora</string>
     <string name="bot_deadline_storage">Armazenamento %1$s / %2$s</string>
     <string name="bot_deadline_tried">Testado e descartado</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">Esta versão não consegue ler o que está guardado aqui. Atualize o URnetwork.</string>
     <string name="git_refused_device">As chaves SSH só podem ser alteradas na app, num dos seus próprios dispositivos.</string>
     <string name="git_refused_host_changed">%1$s mostra uma chave diferente da que confirmou. Pergunte a quem o gere antes de remover a antiga.</string>
+    <string name="git_refused_host_known">A chave deste servidor vem com o URnetwork, por isso não há nada a confirmar nem a remover.</string>
     <string name="git_refused_host_unknown">Confirme primeiro a chave deste servidor.</string>
     <string name="git_refused_key_not_private">Isso não é uma chave SSH privada.</string>
     <string name="git_refused_key_passphrase">Esta chave precisa da respetiva frase-passe.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">A sua equipa desativou os servidores Git fora do URnetwork.</string>
     <string name="git_refused_own_connection">Só a ligação própria deste dispositivo chega a este servidor. Adicione o servidor de novo para a permitir.</string>
     <string name="git_refused_own_off">A sua equipa envia o Git pela própria saída, que não chega a este servidor.</string>
+    <string name="git_refused_own_unneeded">O URnetwork chega a este servidor sem a ligação própria deste dispositivo.</string>
     <string name="git_refused_policy_unread">Este dispositivo ainda não leu as definições da rede. Tente novamente daqui a pouco.</string>
     <string name="git_refused_unavailable">Os servidores Git fora do URnetwork não podem ser usados neste dispositivo.</string>
     <string name="git_refused_unreachable">Não é possível chegar ao servidor.</string>

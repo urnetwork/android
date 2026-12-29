@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">Χωρίς προθεσμία</string>
     <string name="bot_deadline_notify">Ειδοποίηση όταν το πρώτο πέρασμα είναι έτοιμο</string>
     <string name="bot_deadline_overdue">Καθυστέρηση %1$s</string>
+    <string name="bot_deadline_parent">Ο πράκτορας που την ξεκίνησε</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">Το πρώτο πέρασμα είναι έτοιμο</string>
     <string name="bot_deadline_reviewed">Ελέγχθηκε</string>
     <string name="bot_deadline_skeleton">Ο σκελετός λειτουργεί</string>
+    <string name="bot_deadline_spec">Ορίστηκε κατά την έναρξη</string>
     <string name="bot_deadline_stop">Διακοπή τώρα</string>
     <string name="bot_deadline_storage">Αποθηκευτικός χώρος %1$s / %2$s</string>
     <string name="bot_deadline_tried">Δοκιμάστηκε, δεν κρατήθηκε</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">Αυτή η έκδοση δεν μπορεί να διαβάσει ό,τι είναι αποθηκευμένο εδώ. Ενημερώστε το URnetwork.</string>
     <string name="git_refused_device">Τα κλειδιά SSH αλλάζουν μόνο στην εφαρμογή, σε μία από τις δικές σας συσκευές.</string>
     <string name="git_refused_host_changed">Ο διακομιστής %1$s δείχνει άλλο κλειδί από αυτό που επιβεβαιώσατε. Ρωτήστε όποιον τον διαχειρίζεται πριν αφαιρέσετε το παλιό.</string>
+    <string name="git_refused_host_known">Το κλειδί αυτού του διακομιστή περιλαμβάνεται στο URnetwork, οπότε δεν χρειάζεται επιβεβαίωση ούτε κατάργηση.</string>
     <string name="git_refused_host_unknown">Επιβεβαιώστε πρώτα το κλειδί αυτού του διακομιστή.</string>
     <string name="git_refused_key_not_private">Αυτό δεν είναι ιδιωτικό κλειδί SSH.</string>
     <string name="git_refused_key_passphrase">Αυτό το κλειδί χρειάζεται τη φράση πρόσβασής του.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">Η ομάδα σας έχει απενεργοποιήσει τους διακομιστές Git εκτός του URnetwork.</string>
     <string name="git_refused_own_connection">Μόνο η σύνδεση αυτής της ίδιας της συσκευής φτάνει σε αυτόν τον διακομιστή. Προσθέστε ξανά τον διακομιστή για να την επιτρέψετε.</string>
     <string name="git_refused_own_off">Η ομάδα σας στέλνει το Git μέσω της δικής της εξόδου, που δεν φτάνει σε αυτόν τον διακομιστή.</string>
+    <string name="git_refused_own_unneeded">Το URnetwork φτάνει σε αυτόν τον διακομιστή χωρίς τη σύνδεση αυτής της ίδιας της συσκευής.</string>
     <string name="git_refused_policy_unread">Αυτή η συσκευή δεν έχει διαβάσει ακόμη τις ρυθμίσεις του δικτύου. Δοκιμάστε ξανά σε λίγο.</string>
     <string name="git_refused_unavailable">Οι διακομιστές Git εκτός του URnetwork δεν μπορούν να χρησιμοποιηθούν σε αυτή τη συσκευή.</string>
     <string name="git_refused_unreachable">Ο διακομιστής δεν είναι προσβάσιμος.</string>

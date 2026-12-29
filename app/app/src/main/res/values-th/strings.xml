@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">ไม่มีกำหนดส่ง</string>
     <string name="bot_deadline_notify">แจ้งเมื่อรอบแรกพร้อม</string>
     <string name="bot_deadline_overdue">เกินกำหนด %1$s</string>
+    <string name="bot_deadline_parent">เอเจนต์ที่เริ่มงานนี้</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">รอบแรกพร้อมแล้ว</string>
     <string name="bot_deadline_reviewed">ตรวจสอบแล้ว</string>
     <string name="bot_deadline_skeleton">โครงสร้างพื้นฐานทำงานได้</string>
+    <string name="bot_deadline_spec">กำหนดไว้ตอนเริ่ม</string>
     <string name="bot_deadline_stop">หยุดเดี๋ยวนี้</string>
     <string name="bot_deadline_storage">พื้นที่เก็บข้อมูล %1$s / %2$s</string>
     <string name="bot_deadline_tried">ลองแล้วแต่ไม่เก็บไว้</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">เวอร์ชันนี้อ่านข้อมูลที่เก็บไว้ที่นี่ไม่ได้ อัปเดต URnetwork</string>
     <string name="git_refused_device">เปลี่ยนคีย์ SSH ได้เฉพาะในแอปบนอุปกรณ์ของคุณเองเท่านั้น</string>
     <string name="git_refused_host_changed">%1$s แสดงคีย์อื่นที่ไม่ใช่คีย์ที่คุณยืนยันไว้ ถามผู้ดูแลโฮสต์ก่อนนำคีย์เก่าออก</string>
+    <string name="git_refused_host_known">คีย์ของโฮสต์นี้มาพร้อมกับ URnetwork จึงไม่มีอะไรต้องยืนยันหรือลบ</string>
     <string name="git_refused_host_unknown">ยืนยันคีย์ของโฮสต์นี้ก่อน</string>
     <string name="git_refused_key_not_private">นั่นไม่ใช่คีย์ SSH ส่วนตัว</string>
     <string name="git_refused_key_passphrase">คีย์นี้ต้องใช้วลีรหัสผ่านของคีย์</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">ทีมของคุณปิดการใช้โฮสต์ Git ภายนอก URnetwork</string>
     <string name="git_refused_own_connection">มีเพียงการเชื่อมต่อของอุปกรณ์นี้เองที่เข้าถึงโฮสต์นี้ได้ เพิ่มโฮสต์อีกครั้งเพื่ออนุญาต</string>
     <string name="git_refused_own_off">ทีมของคุณส่ง Git ผ่านทางออกของทีมเอง ซึ่งเข้าถึงโฮสต์นี้ไม่ได้</string>
+    <string name="git_refused_own_unneeded">URnetwork เข้าถึงโฮสต์นี้ได้โดยไม่ต้องใช้การเชื่อมต่อของอุปกรณ์นี้เอง</string>
     <string name="git_refused_policy_unread">อุปกรณ์นี้ยังไม่ได้อ่านการตั้งค่าของเครือข่าย ลองอีกครั้งในอีกสักครู่</string>
     <string name="git_refused_unavailable">ใช้โฮสต์ Git ภายนอก URnetwork บนอุปกรณ์นี้ไม่ได้</string>
     <string name="git_refused_unreachable">ติดต่อโฮสต์ไม่ได้</string>

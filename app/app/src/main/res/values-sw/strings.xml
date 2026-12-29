@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">Hakuna kikomo cha muda</string>
     <string name="bot_deadline_notify">Nijulishe awamu ya kwanza ikiwa tayari</string>
     <string name="bot_deadline_overdue">Imechelewa kwa %1$s</string>
+    <string name="bot_deadline_parent">Wakala aliyeianzisha</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">Awamu ya kwanza iko tayari</string>
     <string name="bot_deadline_reviewed">Imekaguliwa</string>
     <string name="bot_deadline_skeleton">Muundo msingi unafanya kazi</string>
+    <string name="bot_deadline_spec">Iliwekwa mwanzoni</string>
     <string name="bot_deadline_stop">Simamisha sasa</string>
     <string name="bot_deadline_storage">Hifadhi %1$s / %2$s</string>
     <string name="bot_deadline_tried">Imejaribiwa, haikuhifadhiwa</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">Toleo hili haliwezi kusoma kilichohifadhiwa hapa. Sasisha URnetwork.</string>
     <string name="git_refused_device">Funguo za SSH zinaweza kubadilishwa tu kwenye programu katika mojawapo ya vifaa vyako mwenyewe.</string>
     <string name="git_refused_host_changed">%1$s inaonyesha ufunguo tofauti na ule uliouthibitisha. Muulize anayeiendesha kabla ya kuondoa wa zamani.</string>
+    <string name="git_refused_host_known">Ufunguo wa seva hii huja pamoja na URnetwork, kwa hiyo hakuna cha kuthibitisha wala kuondoa.</string>
     <string name="git_refused_host_unknown">Kwanza thibitisha ufunguo wa seva hii.</string>
     <string name="git_refused_key_not_private">Huo si ufunguo wa faragha wa SSH.</string>
     <string name="git_refused_key_passphrase">Ufunguo huu unahitaji kaulisiri yake.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">Timu yako imezima seva za Git zilizo nje ya URnetwork.</string>
     <string name="git_refused_own_connection">Ni muunganisho wa kifaa hiki chenyewe pekee unaofikia seva hii. Ongeza seva tena ili kuuruhusu.</string>
     <string name="git_refused_own_off">Timu yako hupitisha Git kwenye njia yake yenyewe ya kutoka, ambayo haiwezi kufikia seva hii.</string>
+    <string name="git_refused_own_unneeded">URnetwork hufikia seva hii bila muunganisho wa kifaa hiki chenyewe.</string>
     <string name="git_refused_policy_unread">Kifaa hiki bado hakijasoma mipangilio ya mtandao. Jaribu tena baada ya muda mfupi.</string>
     <string name="git_refused_unavailable">Seva za Git zilizo nje ya URnetwork haziwezi kutumika kwenye kifaa hiki.</string>
     <string name="git_refused_unreachable">Seva haifikiki.</string>

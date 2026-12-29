@@ -232,7 +232,7 @@
     <string name="amp_preference">Předvolba</string>
     <string name="amp_projected">%1$s, odhad</string>
     <string name="amp_repair">Co se pokazilo a jak se to opravilo</string>
-    <string name="amp_retries">Po neúspěšné kontrole agent využije zjištěnou chybu a zkusí to znovu až třikrát.</string>
+    <string name="amp_retries">Po neúspěšné kontrole agent využije zjištěnou chybu a zkusí to znovu až 3krát.</string>
     <string name="amp_retry_model">Zkusit jiný model</string>
     <string name="amp_search">Hledat v paměti</string>
     <string name="amp_text_invalid">Příliš dlouhé nebo prázdné.</string>
@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">Bez termínu</string>
     <string name="bot_deadline_notify">Upozornit na dokončení prvního průchodu</string>
     <string name="bot_deadline_overdue">Zpoždění %1$s</string>
+    <string name="bot_deadline_parent">Agent, který ho spustil</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">První průchod je připraven</string>
     <string name="bot_deadline_reviewed">Zkontrolováno</string>
     <string name="bot_deadline_skeleton">Základ funguje</string>
+    <string name="bot_deadline_spec">Určeno při spuštění</string>
     <string name="bot_deadline_stop">Zastavit nyní</string>
     <string name="bot_deadline_storage">Úložiště %1$s / %2$s</string>
     <string name="bot_deadline_tried">Vyzkoušeno, neponecháno</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">Tato verze neumí přečíst, co je tu uložené. Aktualizujte URnetwork.</string>
     <string name="git_refused_device">Klíče SSH lze měnit jen v aplikaci na některém z vašich vlastních zařízení.</string>
     <string name="git_refused_host_changed">Server %1$s ukazuje jiný klíč než ten, který jste potvrdili. Než starý odeberete, zeptejte se toho, kdo server provozuje.</string>
+    <string name="git_refused_host_known">Klíč tohoto serveru je součástí URnetwork, takže není co potvrzovat ani odebírat.</string>
     <string name="git_refused_host_unknown">Nejdřív potvrďte klíč tohoto serveru.</string>
     <string name="git_refused_key_not_private">Toto není soukromý klíč SSH.</string>
     <string name="git_refused_key_passphrase">Tento klíč potřebuje svou přístupovou frázi.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">Váš tým vypnul servery Git mimo URnetwork.</string>
     <string name="git_refused_own_connection">K tomuto serveru se dostane jen vlastní připojení tohoto zařízení. Chcete-li ho povolit, přidejte server znovu.</string>
     <string name="git_refused_own_off">Váš tým posílá Git přes vlastní výstup, který se k tomuto serveru nedostane.</string>
+    <string name="git_refused_own_unneeded">URnetwork se k tomuto serveru dostane i bez vlastního připojení tohoto zařízení.</string>
     <string name="git_refused_policy_unread">Toto zařízení ještě nenačetlo nastavení sítě. Zkuste to znovu za chvíli.</string>
     <string name="git_refused_unavailable">Servery Git mimo URnetwork nelze na tomto zařízení používat.</string>
     <string name="git_refused_unreachable">Server není dostupný.</string>

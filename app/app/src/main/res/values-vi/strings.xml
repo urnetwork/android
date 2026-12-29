@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">Không có hạn</string>
     <string name="bot_deadline_notify">Báo khi lượt đầu sẵn sàng</string>
     <string name="bot_deadline_overdue">Quá hạn %1$s</string>
+    <string name="bot_deadline_parent">Tác nhân đã bắt đầu</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">Lượt đầu đã sẵn sàng</string>
     <string name="bot_deadline_reviewed">Đã xem</string>
     <string name="bot_deadline_skeleton">Phần cơ bản hoạt động</string>
+    <string name="bot_deadline_spec">Đặt khi bắt đầu</string>
     <string name="bot_deadline_stop">Dừng ngay</string>
     <string name="bot_deadline_storage">Bộ nhớ lưu trữ %1$s / %2$s</string>
     <string name="bot_deadline_tried">Đã thử, không giữ</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">Phiên bản này không đọc được nội dung lưu ở đây. Hãy cập nhật URnetwork.</string>
     <string name="git_refused_device">Chỉ có thể thay đổi khóa SSH trong ứng dụng trên một thiết bị của chính bạn.</string>
     <string name="git_refused_host_changed">%1$s đưa ra khóa khác với khóa bạn đã xác nhận. Hãy hỏi người vận hành máy chủ trước khi xóa khóa cũ.</string>
+    <string name="git_refused_host_known">Khóa của máy chủ này có sẵn trong URnetwork, nên không có gì cần xác nhận hay xóa.</string>
     <string name="git_refused_host_unknown">Trước tiên hãy xác nhận khóa của máy chủ này.</string>
     <string name="git_refused_key_not_private">Đó không phải là khóa SSH riêng tư.</string>
     <string name="git_refused_key_passphrase">Khóa này cần cụm mật khẩu của nó.</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">Nhóm của bạn đã tắt các máy chủ Git bên ngoài URnetwork.</string>
     <string name="git_refused_own_connection">Chỉ kết nối của chính thiết bị này mới đến được máy chủ này. Hãy thêm lại máy chủ để cho phép.</string>
     <string name="git_refused_own_off">Nhóm của bạn gửi Git qua điểm thoát riêng của nhóm, và điểm thoát đó không đến được máy chủ này.</string>
+    <string name="git_refused_own_unneeded">URnetwork đến được máy chủ này mà không cần kết nối của chính thiết bị này.</string>
     <string name="git_refused_policy_unread">Thiết bị này chưa đọc cài đặt của mạng. Hãy thử lại sau giây lát.</string>
     <string name="git_refused_unavailable">Không thể dùng máy chủ Git bên ngoài URnetwork trên thiết bị này.</string>
     <string name="git_refused_unreachable">Không thể kết nối với máy chủ.</string>

@@ -1307,10 +1307,12 @@
     <string name="bot_deadline_none">无截止时间</string>
     <string name="bot_deadline_notify">第一轮就绪时通知我</string>
     <string name="bot_deadline_overdue">已超时 %1$s</string>
+    <string name="bot_deadline_parent">启动它的智能体</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">第一轮已就绪</string>
     <string name="bot_deadline_reviewed">已查看</string>
     <string name="bot_deadline_skeleton">基础框架运行正常</string>
+    <string name="bot_deadline_spec">启动时设定</string>
     <string name="bot_deadline_stop">立即停止</string>
     <string name="bot_deadline_storage">存储空间 %1$s / %2$s</string>
     <string name="bot_deadline_tried">已尝试，未保留</string>
@@ -3891,6 +3893,7 @@
     <string name="git_refused_cant_read">此版本无法读取这里存储的内容。请更新 URnetwork。</string>
     <string name="git_refused_device">只能在你自己设备上的应用中更改 SSH 密钥。</string>
     <string name="git_refused_host_changed">%1$s 出示的密钥与你确认过的不同。移除旧密钥前，请先询问主机的管理者。</string>
+    <string name="git_refused_host_known">此主机的密钥随 URnetwork 提供，因此无需确认或移除。</string>
     <string name="git_refused_host_unknown">请先确认此主机的密钥。</string>
     <string name="git_refused_key_not_private">这不是 SSH 私钥。</string>
     <string name="git_refused_key_passphrase">此密钥需要密码短语。</string>
@@ -3906,6 +3909,7 @@
     <string name="git_refused_off">你的团队已关闭 URnetwork 以外的 Git 主机。</string>
     <string name="git_refused_own_connection">只有此设备自己的连接能访问此主机。如需允许，请重新添加该主机。</string>
     <string name="git_refused_own_off">你的团队通过自己的出口发送 Git 流量，而该出口无法访问此主机。</string>
+    <string name="git_refused_own_unneeded">URnetwork 无需此设备自己的连接即可访问此主机。</string>
     <string name="git_refused_policy_unread">此设备尚未读取网络的设置。请稍后再试。</string>
     <string name="git_refused_unavailable">此设备无法使用 URnetwork 以外的 Git 主机。</string>
     <string name="git_refused_unreachable">无法连接到主机。</string>
