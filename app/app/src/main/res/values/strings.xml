@@ -6722,8 +6722,10 @@
     <string name="skill_library_delete_title">Delete the skill library?</string>
     <string name="skill_library_error_agent">An agent started this app, so it can’t change this. Close the app and open it yourself, then try again.</string>
     <string name="skill_library_failed_download">Couldn’t download</string>
+    <string name="skill_library_from">From SkillHub, not read by URnetwork</string>
     <string name="skill_library_line_unknown">New sessions can use guides from SkillHub, which agents open when their work needs one. This device searches them, and nobody at URnetwork read them.</string>
     <string name="skill_library_not_here">Not on this device</string>
+    <string name="skill_library_owned">Yours</string>
     <string name="skill_library_title">Skill library</string>
     <string name="skill_library_waiting">Waiting for Wi-Fi</string>
     <string name="skills_an_hour">%1$s an hour</string>
@@ -6769,6 +6771,7 @@
     <string name="skills_mine">Your imports</string>
     <string name="skills_model_price">%1$s in, %2$s out per million tokens</string>
     <string name="skills_none">No featured skills in this release</string>
+    <string name="skills_none_found">No featured skill matches “%1$s”.</string>
     <string name="skills_open">Open the import</string>
     <string name="skills_own">Your skills</string>
     <string name="skills_own_failed">Your skills couldn’t be read.</string>
