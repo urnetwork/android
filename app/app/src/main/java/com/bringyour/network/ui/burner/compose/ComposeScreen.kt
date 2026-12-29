@@ -71,6 +71,7 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.of
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 import com.bringyour.network.ui.kit.shown
@@ -217,6 +218,9 @@ internal interface ComposeActions {
     fun checkAgain() = Unit
     fun setSendWhenApproved(on: Boolean) = Unit
     fun send() = Unit
+
+    /** Sends once more a message that was refused because it was sent before. */
+    fun sendAnyway() = Unit
     fun edit() = Unit
     fun discard() = Unit
     fun retryOutcomes() = Unit
@@ -338,6 +342,10 @@ private class ComposePageActions(private val viewModel: ComposeViewModel, privat
 
     override fun send() {
         controller?.send()
+    }
+
+    override fun sendAnyway() {
+        controller?.sendAnyway()
     }
 
     override fun edit() {
@@ -615,11 +623,11 @@ private fun SendLines(ui: ComposeUi, actions: ComposeActions) {
         ui.waiting -> SendWords(stringResource(R.string.burner_waiting), KitTone.Caution, stringResource(R.string.burner_waiting_line))
         ui.again -> {
             // that this try sent nothing is sure here
-            if (ui.refused) SendWords(stringResource(R.string.burner_not_sent), KitTone.Danger, stringResource(sendRefusal(ui.errorId)))
+            if (ui.refused) RefusedWords(ui, actions)
             SendWords(stringResource(R.string.burner_send_again_twice), KitTone.Caution)
         }
         ui.maybeSent -> SendWords(stringResource(R.string.burner_maybe_sent), KitTone.Caution)
-        ui.refused -> SendWords(stringResource(R.string.burner_not_sent), KitTone.Danger, stringResource(sendRefusal(ui.errorId)))
+        ui.refused -> RefusedWords(ui, actions)
     }
     for (recipient in ui.to.entered + ui.cc.entered + ui.bcc.entered) {
         if (recipient.bad) SendWords(stringResource(R.string.burner_bad_address, pageAddress(recipient.address)), KitTone.Danger)
@@ -641,6 +649,17 @@ private fun SendLines(ui: ComposeUi, actions: ComposeActions) {
             }
             KitButton(KitAction(stringResource(R.string.try_again), onClick = actions::checkAgain), KitWeight.Text)
         }
+    }
+}
+
+/** Why the last Send was refused. A message that was sent before can be sent all the same. */
+@Composable
+private fun RefusedWords(ui: ComposeUi, actions: ComposeActions) {
+    if (ui.sentBeforeMillis == 0L) {
+        SendWords(stringResource(R.string.burner_not_sent), KitTone.Danger, stringResource(sendRefusal(ui.errorId)))
+    } else {
+        SendWords(stringResource(R.string.mail_sent_before, pageDate(ui.sentBeforeMillis, time = true)), KitTone.Danger)
+        KitButton(KitAction(stringResource(R.string.mail_send_again_anyway), onClick = actions::sendAnyway), KitWeight.Text)
     }
 }
 
