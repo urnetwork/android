@@ -79,7 +79,33 @@ internal data class ProgramPageUi(
     // a skill's import, which has a room of its own to run in, "" for every other program
     val importName: String = "",
     val partial: Boolean = false,
+    // why it doesn't run and what it can go on with, null where its newest text was checked
+    val notChecked: ProgramNotCheckedUi? = null,
 )
+
+/** A newest text that a device wrote which was removed since (SidecarProgramNotChecked). [texts] is empty where the person can't choose here. */
+@Immutable
+internal data class ProgramNotCheckedUi(
+    // "" where none is known
+    val deviceName: String = "",
+    val texts: List<ProgramTextUi> = emptyList(),
+)
+
+/** One text the person can keep. Its name, description and plans are untrusted. */
+@Immutable
+internal data class ProgramTextUi(
+    val version: String,
+    val deviceName: String = "",
+    val savedAtMillis: Long = 0,
+    // the removed device's: kept, it is trusted again before it runs
+    val notChecked: Boolean = false,
+    val name: String = "",
+    val description: String = "",
+    val plans: List<ProgramTextPlanUi> = emptyList(),
+)
+
+@Immutable
+internal data class ProgramTextPlanUi(val agent: String, val model: String)
 
 /** An agent of the program or one its runs launched; its words are untrusted. */
 @Immutable
@@ -110,6 +136,9 @@ internal data class ProgramTimes(
     val skippedAtMillis: Long = 0,
     // the last run ended with its app
     val interrupted: Boolean = false,
+    // the device that set it up and was removed since, which turned it off; "" for none
+    val offDeviceId: String = "",
+    val offDeviceName: String = "",
 )
 
 @Immutable
@@ -122,6 +151,9 @@ internal data class ProgramLink(
     val audienceId: String,
     val audienceNowId: String,
     val warningId: String = "",
+    // the device that changed it and was removed since, which shut it; "" for none
+    val offDeviceId: String = "",
+    val offDeviceName: String = "",
 )
 
 @Immutable
@@ -311,10 +343,11 @@ private fun SidecarProgramPage.toUi() = ProgramPageUi(
             failedId = it.failed, failedAtMillis = it.failedAtMillis,
             skippedId = it.skipped, skippedAtMillis = it.skippedAtMillis,
             interrupted = it.interrupted,
+            offDeviceId = it.offDeviceId, offDeviceName = it.offDeviceName,
         )
     },
     links = sdkValues(links.len(), links::get) {
-        ProgramLink(it.key, it.host, it.history, it.createdAtMillis, it.audience, it.audienceNow, it.warning)
+        ProgramLink(it.key, it.host, it.history, it.createdAtMillis, it.audience, it.audienceNow, it.warning, it.offDeviceId, it.offDeviceName)
     },
     problems = sdkValues(problems.len(), problems::get) { ProgramProblemUi(it.key, it.title, it.reason, it.runCount) },
     models = models?.let {
@@ -337,6 +370,19 @@ private fun SidecarProgramPage.toUi() = ProgramPageUi(
     canSetDrafts = canSetDrafts,
     importName = importName,
     partial = partial,
+    notChecked = notChecked?.let { off ->
+        val texts = off.texts
+        ProgramNotCheckedUi(
+            off.deviceName,
+            sdkValues(texts.len(), texts::get) { text ->
+                val plans = text.plans
+                ProgramTextUi(
+                    text.version, text.deviceName, text.savedAtMillis, text.notChecked, text.name, text.description,
+                    sdkValues(plans.len(), plans::get) { ProgramTextPlanUi(it.agent, it.model) },
+                )
+            },
+        )
+    },
 )
 
 private fun SidecarProgramRefine.toUi() = ProgramRefineTerms(on, model, label, disclosure, terms, cost, approval)

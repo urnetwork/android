@@ -158,6 +158,7 @@ internal fun ProgramPage(programId: String, routes: ProgramsRoutes, onBack: () -
             override fun favorite(on: Boolean) { controller?.setFavorite(on) }
             override fun stop() { controller?.stopProgram() }
             override fun unschedule(key: String) { controller?.unschedule(key) }
+            override fun keepText(version: String) { controller?.keepText(version) }
             override fun revoke(key: String) { controller?.revoke(key) }
             override fun narrow(key: String) { controller?.narrow(key) }
             override fun parallelAttempts(version: String, on: Boolean) { controller?.setParallelAttempts(version, on) }

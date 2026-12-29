@@ -64,6 +64,8 @@ internal data class ProgramItem(
     // an Sdk.SidecarProgramAct* value: the one being made, and the one that failed
     val makingId: String = "",
     val failedId: String = "",
+    // off until the person keeps a text: a removed device wrote its newest
+    val notChecked: Boolean = false,
 ) : KitRowValue
 
 @Immutable
@@ -130,6 +132,7 @@ internal fun SidecarProgramRow.toItem() = ProgramItem(
     canStop = canStop,
     makingId = making,
     failedId = failed,
+    notChecked = notChecked,
 )
 
 internal fun SidecarProgramPlace.toUi() = ProgramPlaceUi(kind, name)
