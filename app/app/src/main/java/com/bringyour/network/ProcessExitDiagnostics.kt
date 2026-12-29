@@ -136,23 +136,25 @@ fun logProcessExitReasons(
     activityManager: ActivityManager?,
     diagnosticLog: AppDiagnosticLog,
 ) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || activityManager == null) {
-        return
-    }
     runCatching {
         logProcessExitReasonsSinceLastStart(context, activityManager, diagnosticLog)
     }
 }
 
+/**
+ * The exit records the system keeps of the app's processes, or none before
+ * Android 11. Can throw: the system answers it.
+ */
+fun processExitRecords(context: Context, activityManager: ActivityManager?): List<ProcessExitRecord> {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || activityManager == null) {
+        return emptyList()
+    }
+    return readProcessExitRecords(context, activityManager)
+}
+
 @RequiresApi(Build.VERSION_CODES.R)
-private fun logProcessExitReasonsSinceLastStart(
-    context: Context,
-    activityManager: ActivityManager,
-    diagnosticLog: AppDiagnosticLog,
-) {
-    val prefs = context.getSharedPreferences(PROCESS_EXIT_PREFS_NAME, Context.MODE_PRIVATE)
-    val loggedThroughMillis = prefs.getLong(PROCESS_EXIT_LOGGED_THROUGH_KEY, 0L)
-    val records = activityManager
+private fun readProcessExitRecords(context: Context, activityManager: ActivityManager): List<ProcessExitRecord> =
+    activityManager
         .getHistoricalProcessExitReasons(context.packageName, 0, PROCESS_EXIT_RECORD_COUNT)
         .map { exitInfo ->
             ProcessExitRecord(
@@ -166,6 +168,18 @@ private fun logProcessExitReasonsSinceLastStart(
                 description = exitInfo.description,
             )
         }
+
+private fun logProcessExitReasonsSinceLastStart(
+    context: Context,
+    activityManager: ActivityManager?,
+    diagnosticLog: AppDiagnosticLog,
+) {
+    val records = processExitRecords(context, activityManager)
+    if (records.isEmpty()) {
+        return
+    }
+    val prefs = context.getSharedPreferences(PROCESS_EXIT_PREFS_NAME, Context.MODE_PRIVATE)
+    val loggedThroughMillis = prefs.getLong(PROCESS_EXIT_LOGGED_THROUGH_KEY, 0L)
     val (lines, watermark) = processExitLogLines(records, loggedThroughMillis)
     for (line in lines) {
         diagnosticLog.info(PROCESS_EXIT_LOG_TAG, line)

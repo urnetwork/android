@@ -226,7 +226,7 @@ class SnLedgerWiringTest {
         // process's holder's, a Hilt singleton on the process's own scope, which the earnings view
         // model of each flavor's activity hands its flow: an activity that ends and comes back
         // keeps the claim (SnLedgerClaimTest: an activity that ends during a claim)
-        for (flavor in listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")) {
+        for (flavor in listOf("google", "ungoogle", "solana_dapp")) {
             val activity = File("src/$flavor/java/com/bringyour/network/MainActivity.kt").readText()
             assertTrue(flavor, activity.contains("private val earningsViewModel: EarningsViewModel by viewModels()"))
         }

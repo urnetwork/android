@@ -193,7 +193,7 @@ class PaymentPastDueNoticeWiringTest {
             .filter { it.isDirectory }
             .map { it.name }
             .filter { !it.startsWith("test") && it != "androidTest" && it != "acceptanceShared" }
-        assertTrue(appSourceSets.containsAll(listOf("main", "google", "cryptoPay", "ungoogle", "solana_dapp", "ethos_dapp")))
+        assertTrue(appSourceSets.containsAll(listOf("main", "google", "cryptoPay", "ungoogle", "solana_dapp")))
         val readers = appSourceSets.flatMap { sourceFiles(it) }
             .filter { Regex("""\b(updatePaymentUrl|getUpdatePaymentUrl)\b""").containsMatchIn(code(it)) }
             .map { it.path }

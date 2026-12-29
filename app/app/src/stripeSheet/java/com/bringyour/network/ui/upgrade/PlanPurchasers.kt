@@ -41,7 +41,7 @@ import java.text.DateFormat
 import java.util.Date
 
 /**
- * The inline Stripe PaymentSheet (the dapp flavors, which ship Google
+ * The inline Stripe PaymentSheet (the solana_dapp flavor, which ships Google
  * services): the server prepares the customer and the intent
  * (StripeSheetRequest), the sheet confirms it in the app -- a SetupIntent for
  * the yearly plan (card saved, 14-day trial, the welcome coupon when the offer

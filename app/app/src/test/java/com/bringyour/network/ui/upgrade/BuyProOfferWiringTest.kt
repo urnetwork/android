@@ -16,7 +16,7 @@ import org.junit.Test
 class BuyProOfferWiringTest {
 
     private val network = "java/com/bringyour/network"
-    private val flavors = listOf("google", "ungoogle", "solana_dapp", "ethos_dapp")
+    private val flavors = listOf("google", "ungoogle", "solana_dapp")
 
     // a source without its comments (which may name what they explain)
     private fun code(path: String): String =

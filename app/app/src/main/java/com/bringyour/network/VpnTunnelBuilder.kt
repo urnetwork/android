@@ -91,13 +91,14 @@ internal data class VpnTunnelRouteLists(
 )
 
 /**
- * Configures the packet flow's builder for one configuration. ESCAPE (offline,
- * or up purely for provide with no live exit) keeps the tunnel established but
- * adds no routes, no DNS and no IPv6 address, so Android points nothing at it:
- * every app (the tunnel owner included) keeps its native network and DNS, and
- * there is no dependence on an installed allow-listed package. Every other
- * mode captures both families and installs the tunnel's DNS. The calls, their
- * order and their values are the ones updatePfd made on the builder itself.
+ * Configures the packet flow's builder for one configuration. ESCAPE (up
+ * purely for provide, offline or with no live exit) keeps the tunnel
+ * established but adds no routes, no DNS and no IPv6 address, so Android
+ * points nothing at it: every app (the tunnel owner included) keeps its native
+ * network and DNS, and there is no dependence on an installed allow-listed
+ * package. Every other mode captures both families and installs the tunnel's
+ * DNS. The calls, their order and their values are the ones updatePfd made on
+ * the builder itself.
  */
 internal fun configureVpnTunnel(
     builder: VpnTunnelBuilder,

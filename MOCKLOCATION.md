@@ -135,10 +135,10 @@ F-Droid flavor is not.**
 
 | flavor | source set | `play-services-location` | `ACCESS_COARSE_LOCATION` |
 |---|---|---|---|
-| `play`, `solana_dapp`, `ethos_dapp` | `src/google`, `src/solana_dapp`, `src/ethos_dapp` | yes (21.3.0) | **declared**, inherited from `src/main` |
+| `play`, `solana_dapp` | `src/google`, `src/solana_dapp` | yes (21.3.0) | **declared**, inherited from `src/main` |
 | `github` (F-Droid) | `src/ungoogle` | no | **removed** in `src/github/AndroidManifest.xml` |
 
-`src/main` merges into all four flavors, so the declaration lives there and the F-Droid
+`src/main` merges into every flavor, so the declaration lives there and the F-Droid
 manifest strips it out again at its own (higher) merge priority. `src/ungoogle`'s
 `supportsFusedMockLocation()` is a hardcoded `false` and no GMS dependency is added for
 that flavor, so the F-Droid build could never use the grant and must not ask for it.
@@ -155,8 +155,8 @@ defend because it is not a location *access* at all:
   nothing else and gates nothing else (§3.2).
 - **The app never reads device location.** There is no `requestLocationUpdates`, no
   `getLastKnownLocation`, no `getCurrentLocation`, no `getLastLocation` and no location
-  listener anywhere in the app — verified by grep across `src/main` and all four flavor
-  source sets; the only occurrences of those names are prose in comments citing this
+  listener anywhere in the app — verified by grep across `src/main` and every flavor's
+  source set; the only occurrences of those names are prose in comments citing this
   report. Nor could there be: while `gps`/`network`/`fused` are mocked the real providers
   are stopped and unreadable even by us (§7.1).
 - The prompt comes from **one explicit user action** — the optional fourth step of the
@@ -933,8 +933,8 @@ new manifest permission beyond `ACCESS_MOCK_LOCATION`, no new FGS type, no new r
 prompt, and the only user-visible prerequisite is the Developer-options selection.
 
 **One qualification, for the GMS flavors only.** The optional FLP mirror (§3.2) is
-annotated as wanting a runtime location permission, so `play`, `solana_dapp` and
-`ethos_dapp` declare `ACCESS_COARSE_LOCATION` and offer a single optional prompt from the
+annotated as wanting a runtime location permission, so `play` and
+`solana_dapp` declare `ACCESS_COARSE_LOCATION` and offer a single optional prompt from the
 setup guide (§1.4). None of this section's reasoning changes: it is still not
 `ACCESS_FINE_LOCATION`, still not `ACCESS_BACKGROUND_LOCATION`, still no `location`
 foreground-service type, and there is still no while-in-use restriction to work around,

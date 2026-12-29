@@ -18,18 +18,6 @@ dependencyResolutionManagement {
 //            dirs "${System.env.HOME}/bringyour/bringyour/client/build/android"
 //        }
 
-        // Make JitPack available but restricted to specific groups to avoid interfering with other builds.
-        exclusiveContent {
-            forRepository {
-                maven {
-                    url = uri("https://jitpack.io")
-                }
-            }
-            filter {
-                includeGroup("com.github.EthereumPhone")
-            }
-        }
-
     }
 }
 rootProject.name = "URnetwork"

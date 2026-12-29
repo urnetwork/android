@@ -61,12 +61,12 @@ class ProFeaturesNoticeTest {
     fun englishReadsAsOnTheOtherApps() {
         val english = strings(moduleFile("src/main/res/values"))
         assertEquals("Hosted proxies", english["hosted_proxies"])
-        assertEquals("Hosted proxies are part of Pro.", english["hosted_proxies_pro_required"])
+        assertEquals("Get hosted proxies with UR Pro.", english["hosted_proxies_pro_required"])
         assertEquals(
-            "Hosted proxies are part of Pro. Upgrade to use them again.",
+            "Use hosted proxies again with UR Pro: HTTPS, SOCKS, WireGuard and OpenVPN.",
             english["hosted_proxies_pro_required_message"],
         )
-        assertEquals("Hosted proxies are moving to Pro. Yours works until %1\$s.", english["hosted_proxies_grace"])
+        assertEquals("Your hosted proxies work until %1\$s. Keep them with UR Pro.", english["hosted_proxies_grace"])
         assertEquals(
             "SOCKS, WireGuard and OpenVPN are part of Pro, so they no longer work on your proxies. HTTP and HTTPS are moving to Pro too: they work until %1\$s. Upgrade to keep using all of them. WireGuard can take up to 30 minutes to reconnect, and OpenVPN devices need to connect again.",
             english["pro_features_stopped_grace_message"],
@@ -74,10 +74,10 @@ class ProFeaturesNoticeTest {
     }
 
     // Google Play restricts pointing at a way to pay outside it: no build of the
-    // Android app names the Embed plan
+    // Android app names the Embed plan or asks about special proxy needs
     @Test
-    fun noBuildNamesTheEmbedPlan() {
-        assertFalse(strings(moduleFile("src/main/res/values")).containsKey("embed_plan_many_proxies"))
+    fun noBuildAsksAboutProxyNeeds() {
+        assertFalse(strings(moduleFile("src/main/res/values")).containsKey("special_proxy_needs"))
         for (source in moduleFile("src").walkTopDown()) {
             if (!source.isFile || source.extension != "kt" || source.path.contains("/test/")) continue
             assertFalse(source.path, source.readText().contains("ur.io/embed"))

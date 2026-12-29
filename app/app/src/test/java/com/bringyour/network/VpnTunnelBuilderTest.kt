@@ -141,6 +141,27 @@ class VpnTunnelBuilderTest {
                 VpnPacketFlowMode.DENYLIST,
             ),
             Mode(
+                "connect requested with no network",
+                configuration(offline = true, connected = false, killSwitch = false, connectRequested = true),
+                VpnPacketFlowMode.DENYLIST,
+            ),
+            Mode(
+                "kill switch on with no network",
+                configuration(offline = true, connected = false, killSwitch = true, connectRequested = false),
+                VpnPacketFlowMode.DENYLIST,
+            ),
+            Mode(
+                "per-app split tunnel with included apps and no network",
+                configuration(
+                    offline = true,
+                    connected = false,
+                    killSwitch = false,
+                    connectRequested = true,
+                    includedAppIds = setOf(INCLUDED_APP, ABSENT_APP),
+                ),
+                VpnPacketFlowMode.PER_APP_ALLOWLIST,
+            ),
+            Mode(
                 "connected on the sdk's tunnel addresses",
                 // the sdk draws a random 10.x and a ULA in fd00:7572:6e65::/48
                 configuration(
@@ -162,8 +183,8 @@ class VpnTunnelBuilderTest {
                 VpnPacketFlowMode.ESCAPE,
             ),
             Mode(
-                "offline",
-                configuration(offline = true, connected = false, killSwitch = true, connectRequested = true),
+                "provide only with no network",
+                configuration(offline = true, connected = false, killSwitch = false, connectRequested = false),
                 VpnPacketFlowMode.ESCAPE,
             ),
         )
@@ -257,7 +278,7 @@ class VpnTunnelBuilderTest {
     }
 
     /**
-     * Provide only and offline keep the tunnel up with the IPv4 address alone:
+     * Provide only, with a network or without, keeps the tunnel up with the IPv4 address alone:
      * no route, no excluded route, no DNS and no IPv6 address, both families
      * allowed, so every app keeps its native network for every destination.
      */

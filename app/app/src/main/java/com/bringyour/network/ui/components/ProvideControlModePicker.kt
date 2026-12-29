@@ -2,7 +2,6 @@ package com.bringyour.network.ui.components
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,27 +10,30 @@ import com.bringyour.network.ui.theme.TextPrimary
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 
+/**
+ * The provide mode with its status dot, and its options in a list of radio
+ * buttons, one short line under each saying what it does (onboarding and
+ * Settings). Four options side by side had room for no label but the
+ * shortest: "Automatisch" broke in two on every phone.
+ */
 @Composable
 fun ProvideControlModePicker(
     provideControlMode: ProvideControlMode,
@@ -39,10 +41,6 @@ fun ProvideControlModePicker(
     provideIndicatorColor: Color,
     // outer ring = public provide tier (apple parity); null = no ring
     provideIndicatorRingColor: Color? = null,
-    // one short line under each option saying what it does (onboarding), in a
-    // list of radio buttons; without them (Settings) the options are one
-    // segmented row, as on Apple (android#452)
-    showDescriptions: Boolean = false,
 ) {
     Column(
         modifier = Modifier
@@ -65,46 +63,26 @@ fun ProvideControlModePicker(
             HelpButton(HelpTopic.Provide)
         }
 
-        if (!showDescriptions) {
-            Spacer(modifier = Modifier.height(8.dp))
-
-            val modes = ProvideControlMode.entries
-            SingleChoiceSegmentedButtonRow(
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                modes.forEachIndexed { index, mode ->
-                    SegmentedButton(
-                        shape = SegmentedButtonDefaults.itemShape(
-                            index = index,
-                            count = modes.size
-                        ),
-                        onClick = { setProvideControlMode(mode) },
-                        selected = mode == provideControlMode,
-                        // no check mark, as Apple's segmented control has none:
-                        // four labels share the row, and a long one (pl, ru,
-                        // vi) wraps to a second line rather than cut
-                        icon = {},
-                        label = {
-                            Text(
-                                stringResource(id = ProvideControlMode.toStringResourceId(mode)),
-                                maxLines = 2,
-                                overflow = TextOverflow.Ellipsis,
-                                textAlign = TextAlign.Center
-                            )
-                        }
-                    )
-                }
-            }
-        } else {
+        Column(modifier = Modifier.selectableGroup()) {
             ProvideControlMode.entries.forEach { mode ->
                 val descriptionId = ProvideControlMode.toDescriptionResourceId(mode)
+                val selected = mode == provideControlMode
                 Row(
-                    horizontalArrangement = Arrangement.Center,
+                    // the whole row picks, and reads as one radio button
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .selectable(
+                            selected = selected,
+                            role = Role.RadioButton,
+                            onClick = { setProvideControlMode(mode) },
+                        ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(
-                        selected = (mode == provideControlMode),
-                        onClick = { setProvideControlMode(mode) }
+                        selected = selected,
+                        onClick = null,
+                        // the 48 dp a radio button with a tap of its own has
+                        modifier = Modifier.minimumInteractiveComponentSize()
                     )
                     Column(
                         modifier = Modifier

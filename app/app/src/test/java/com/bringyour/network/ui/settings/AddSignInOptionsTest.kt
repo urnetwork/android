@@ -46,10 +46,10 @@ import org.junit.Test
  * wallet and email only, and the github build (no Play services) neither
  * Apple nor Google, on its login or in the sheet; it now signs in with both
  * through the browser, and every build with Microsoft and X through the sdk's
- * browser flow. A provider shows when the sdk's stack holds it, and the sheet
- * opens without an api call (2026-12-07). Adding must never sign in: an Apple or Google return started by the
- * sheet is not taken by the login, and a Bittensor proof signed to add is
- * never a sign-in proof. Stores, clocks and tokens are injected.
+ * browser flow. A provider shows when the sdk's stack holds it. Adding must
+ * never sign in: an Apple or Google return started by the sheet is not taken
+ * by the login, and a Bittensor proof signed to add is never a sign-in proof.
+ * Stores, clocks and tokens are injected.
  */
 class AddSignInOptionsTest {
 

@@ -183,8 +183,8 @@ func advancedContainsInOrder(t *testing.T, what string, source string, lines ...
 	}
 }
 
-// The row is the last of the drawer's provider controls, after the post
-// quantum switch, in both of the drawer's arrangements.
+// The row is the last of the drawer's provider controls, after strong
+// anonymization, in both of the drawer's arrangements.
 func TestAdvancedRowIsUnderTheDrawersControls(t *testing.T) {
 	actions := advancedKotlin(t, "ui/connect/ConnectActions.kt")
 	options := advancedFunction(t, actions, "internal fun ConnectOptions(")
@@ -193,8 +193,6 @@ func TestAdvancedRowIsUnderTheDrawersControls(t *testing.T) {
 		"SingleChoiceSegmentedButtonRow(",
 		"R.string.fixed_ip",
 		"R.string.strong_anonymization",
-		"R.string.post_quantum_encryption",
-		"checked = postQuantumEncryption,",
 		"advanced()",
 	)
 	screen := advancedKotlin(t, "ui/connect/ConnectScreen.kt")
@@ -250,6 +248,7 @@ func TestAdvancedRowChips(t *testing.T) {
 		"Sdk.AdvancedSummaryKindCarrier -> stringResource(id = R.string.advanced_chip_carrier, chip.carrierName)",
 		"pluralStringResource(id = R.plurals.advanced_chip_excluded_locations, count = chip.count, chip.count)",
 		"Sdk.AdvancedSummaryKindFixedIpBackup -> stringResource(id = R.string.advanced_fixed_ip_backup)",
+		"Sdk.AdvancedSummaryKindPostQuantumOff -> stringResource(id = R.string.advanced_chip_post_quantum_off)",
 		"else -> null",
 	} {
 		if !strings.Contains(chip, line) {
@@ -476,18 +475,20 @@ func TestAdvancedFixedIpBackup(t *testing.T) {
 func TestAdvancedValuesAreTheSdks(t *testing.T) {
 	model := advancedKotlin(t, "ui/connect/AdvancedSettingsViewModel.kt")
 	actions := map[string]string{
-		"fun stepMinProviders(step: Int)":                        "controller?.stepMinProviders(step.toLong())",
-		"fun stepMaxProviders(step: Int)":                        "controller?.stepMaxProviders(step.toLong())",
-		"fun setResidentialOnly(residentialOnly: Boolean)":       "controller?.setResidentialOnly(residentialOnly)",
-		"fun setUniqueIp(uniqueIp: Boolean)":                     "controller?.setUniqueIp(uniqueIp)",
-		"fun setCarrier(carrierId: String, carrierName: String)": "controller?.setCarrier(carrierId, carrierName)",
-		"fun setFixedIpBackup(location: ConnectLocation?)":       "controller?.setFixedIpBackup(location)",
-		"fun resetToDefaults()":                                  "controller?.resetToDefaults()",
-		"fun reloadCarriers()":                                   "controller?.reloadCarriers()",
-		"fun testConnectedProviders()":                           "controller?.testConnectedProviders()",
-		"fun stopTest()":                                         "controller?.stopTest()",
-		"fun removeSlowProviders()":                              "controller?.removeSlowProviders()",
-		"fun removeProvider(clientId: String)":                   "controller?.removeProvider(clientId)",
+		"fun stepMinProviders(step: Int)":                              "controller?.stepMinProviders(step.toLong())",
+		"fun stepMaxProviders(step: Int)":                              "controller?.stepMaxProviders(step.toLong())",
+		"fun setResidentialOnly(residentialOnly: Boolean)":             "controller?.setResidentialOnly(residentialOnly)",
+		"fun setUniqueIp(uniqueIp: Boolean)":                           "controller?.setUniqueIp(uniqueIp)",
+		"fun requestNewAddress()":                                      "controller?.requestNewAddress()",
+		"fun setCarrier(carrierId: String, carrierName: String)":       "controller?.setCarrier(carrierId, carrierName)",
+		"fun setFixedIpBackup(location: ConnectLocation?)":             "controller?.setFixedIpBackup(location)",
+		"fun setPostQuantumEncryption(postQuantumEncryption: Boolean)": "controller?.setPostQuantumEncryption(postQuantumEncryption)",
+		"fun resetToDefaults()":                                        "controller?.resetToDefaults()",
+		"fun reloadCarriers()":                                         "controller?.reloadCarriers()",
+		"fun testConnectedProviders()":                                 "controller?.testConnectedProviders()",
+		"fun stopTest()":                                               "controller?.stopTest()",
+		"fun removeSlowProviders()":                                    "controller?.removeSlowProviders()",
+		"fun removeProvider(clientId: String)":                         "controller?.removeProvider(clientId)",
 	}
 	for declaration, call := range actions {
 		body := advancedFunction(t, model, declaration)
@@ -525,6 +526,56 @@ func TestAdvancedValuesAreTheSdks(t *testing.T) {
 	}
 }
 
+// Post quantum encryption is the editor's last row, a switch alone in its card
+// wherever the panel has it, and no longer one of the drawer's. The notice's
+// Turn off post-quantum writes the same setting, and the page keeps no state of
+// it: the change reaches the profile through the advanced settings' listener.
+func TestAdvancedPostQuantumIsTheEditorsSwitch(t *testing.T) {
+	sheet := advancedFunction(t, advancedKotlin(t, "ui/connect/AdvancedSettings.kt"), "fun AdvancedSettingsSheet(")
+	advancedContainsInOrder(t, "the editor", sheet,
+		"R.string.advanced_fixed_ip_backup",
+		"if (snapshot.postQuantumEncryptionAvailable) {",
+		"AdvancedSection {",
+		"title = stringResource(id = R.string.post_quantum_encryption),",
+		"checked = snapshot.postQuantumEncryption,",
+		"toggle = { viewModel.setPostQuantumEncryption(!snapshot.postQuantumEncryption) },",
+		"viewModel.resetToDefaults()",
+	)
+	reading := advancedKotlin(t, "ui/connect/AdvancedSettingsReading.kt")
+	for _, line := range []string{
+		"postQuantumEncryption = snapshot.postQuantumEncryption,",
+		"postQuantumEncryptionAvailable = snapshot.postQuantumEncryptionAvailable,",
+	} {
+		if !strings.Contains(reading, line) {
+			t.Errorf("the panel's reading lost %q", line)
+		}
+	}
+
+	actions := advancedKotlin(t, "ui/connect/ConnectActions.kt")
+	if strings.Contains(actions, "R.string.post_quantum_encryption") || advancedHasName(actions, "togglePostQuantumEncryption") {
+		t.Error("the drawer still draws the post quantum switch")
+	}
+	model := advancedKotlin(t, "ui/connect/ConnectViewModel.kt")
+	for _, gone := range []string{"togglePostQuantumEncryption", "postQuantumEncryption"} {
+		if advancedHasName(model, gone) {
+			t.Errorf("ConnectViewModel keeps its own %s", gone)
+		}
+	}
+	start := strings.Index(model, "val turnOffPostQuantum: () -> Unit = {")
+	if start < 0 {
+		t.Fatal("ConnectViewModel has no turnOffPostQuantum")
+	}
+	turnOff := model[start:]
+	turnOff = turnOff[:advancedBlockEnd(t, turnOff, 0)+1]
+	if !strings.Contains(turnOff, "localState.setPostQuantumEncryption(false)") {
+		t.Errorf("turnOffPostQuantum is not the sdk's setting: %s", turnOff)
+	}
+	screen := advancedKotlin(t, "ui/connect/ConnectScreen.kt")
+	if got := strings.Count(screen, "turnOffPostQuantum = connectViewModel.turnOffPostQuantum,"); got != 2 {
+		t.Errorf("the notice's Turn off post-quantum is wired %d times, want 2", got)
+	}
+}
+
 // The connection's profile is the sdk's: built from the drawer's options and
 // the advanced provider settings, and again on every change of them; Fixed
 // IP's switch reads the sdk's answer.
@@ -533,12 +584,7 @@ func TestAdvancedProfileIsTheSdks(t *testing.T) {
 	update := model[strings.Index(model, "val updatePerformanceProfile: () -> Unit = {"):]
 	update = update[:advancedBlockEnd(t, update, 0)+1]
 	advancedContainsInOrder(t, "updatePerformanceProfile", update,
-		"deviceManager.asyncLocalState?.localState?.let { localState ->",
-		"deviceManager.performanceProfile = localState.buildPerformanceProfile(",
-		"selectedWindowType.sdkWindowType,",
-		"fixedIpSize,",
-		"allowDirect,",
-		"postQuantumEncryption,",
+		"deviceManager.saveConnectOptions(selectedWindowType.sdkWindowType, fixedIpSize, allowDirect)",
 	)
 	advancedContainsInOrder(t, "WindowType", model[strings.Index(model, "enum class WindowType("):],
 		"val sdkWindowType: String",
@@ -579,7 +625,7 @@ func TestAdvancedStringsAreInTheCatalogs(t *testing.T) {
 	for _, m := range regexp.MustCompile(`R\.(string|plurals)\.(\w+)`).FindAllStringSubmatch(ui, -1) {
 		used[m[2]] = true
 	}
-	for _, key := range []string{"advanced", "close", "done", "none", "supporter", "site_app_providers", "widget_provider_count", "excluded_exit_locations", "dns_lookup_latency", "provide_share_speed_mbps"} {
+	for _, key := range []string{"advanced", "close", "done", "none", "supporter", "site_app_providers", "widget_provider_count", "excluded_exit_locations", "dns_lookup_latency", "provide_share_speed_mbps", "advanced_speed_at_least"} {
 		if !used[key] {
 			t.Errorf("the Advanced screens no longer use the shared key %s", key)
 		}
@@ -659,6 +705,63 @@ func TestAdvancedUniqueIp(t *testing.T) {
 	}
 }
 
+// Unique IP's New address (owner, 2026-12-25: "Yes, in all four apps"), as
+// ur.io has it for a hosted proxy: under the switch and only while it is on.
+// The panel says when it can be pressed and which note it has; the app has a
+// line for every note, amber for the three that refuse, and keeps the longest
+// note's room, so nothing under it moves. TalkBack says a note as it comes.
+func TestAdvancedNewAddress(t *testing.T) {
+	ui := advancedKotlin(t, "ui/connect/AdvancedSettings.kt")
+	advancedContainsInOrder(t, "the exit type's New address", advancedFunction(t, ui, "private fun AdvancedExitTypeSection("),
+		"upgrade(Sdk.PaywallFeatureUniqueExit)",
+		"if (snapshot.uniqueIp) {",
+		"AdvancedNewAddress(snapshot, requestNewAddress)",
+		"when (snapshot.exitFilterStatus) {",
+	)
+	if !strings.Contains(ui, "requestNewAddress = viewModel::requestNewAddress,") {
+		t.Error("the editor does not wire New address")
+	}
+	button := advancedFunction(t, ui, "private fun AdvancedNewAddress(")
+	advancedContainsInOrder(t, "New address", button,
+		"URButton(",
+		"onClick = requestNewAddress,",
+		"style = ButtonStyle.OUTLINE,",
+		"enabled = snapshot.newAddressEnabled,",
+		"R.string.advanced_new_address)",
+		"AdvancedNewAddressNotes.forEach { note ->",
+		".alpha(0f)",
+		".clearAndSetSemantics {},",
+		"advancedNewAddressText(snapshot.newAddressNote).orEmpty(),",
+		"color = if (isAdvancedNewAddressRefusal(snapshot.newAddressNote)) Amber else TextMuted,",
+		"liveRegion = LiveRegionMode.Polite",
+	)
+	text := advancedFunction(t, ui, "private fun advancedNewAddressText(")
+	room := ui[strings.Index(ui, "private val AdvancedNewAddressNotes = listOf("):]
+	room = room[:strings.Index(room, "\n)")]
+	for note, key := range map[string]string{
+		"NotConnected": "not_connected",
+		"Changing":     "changing",
+		"Changed":      "changed",
+		"RateLimited":  "rate_limited",
+		"NoSupply":     "no_supply",
+		"Unconfirmed":  "unconfirmed",
+		"Failed":       "failed",
+	} {
+		if !strings.Contains(text, "Sdk.AdvancedNewAddressNote"+note+" -> stringResource(id = R.string.advanced_new_address_"+key+")") {
+			t.Errorf("New address has no line for %s", note)
+		}
+		if !strings.Contains(room, "Sdk.AdvancedNewAddressNote"+note+",") {
+			t.Errorf("New address keeps no room for %s", note)
+		}
+	}
+	reading := advancedKotlin(t, "ui/connect/AdvancedSettingsReading.kt")
+	for _, line := range []string{"newAddressEnabled = snapshot.newAddressEnabled,", "newAddressNote = snapshot.newAddressNote,"} {
+		if !strings.Contains(reading, line) {
+			t.Errorf("the reading lost %q", line)
+		}
+	}
+}
+
 // The speed check's live rows (owner, 2026-12-07: "we need to see a list of
 // all the providers, and status updates in real time as the checks are
 // running. there should be a remove icon next to each result to remove that
@@ -713,7 +816,10 @@ func TestAdvancedSpeedCheckRows(t *testing.T) {
 	advancedContainsInOrder(t, "a speed check row", row,
 		"val place = row.place.ifEmpty { stringResource(id = R.string.provider_location_unknown) }",
 		"R.string.dns_lookup_latency, row.latencyMillis.toInt()",
-		"R.string.provide_share_speed_mbps, row.speedMbps.toInt()",
+		// a test that could measure no more says so: the provider may be faster
+		"!row.hasSpeed -> null",
+		"row.speedAtLeast -> stringResource(id = R.string.advanced_speed_at_least, row.speedMbps.toInt())",
+		"else -> stringResource(id = R.string.provide_share_speed_mbps, row.speedMbps.toInt())",
 		"R.string.advanced_speed_no_answer",
 		".heightIn(min = 48.dp)",
 	)
@@ -1058,8 +1164,9 @@ func TestAdvancedEditorReadsOnlyTheController(t *testing.T) {
 	sheet := advancedFunction(t, ui, "fun AdvancedSettingsSheet(")
 	allowed := map[string]bool{
 		"snapshot": true, "setCarriersWanted": true,
-		"stepMinProviders": true, "stepMaxProviders": true, "setResidentialOnly": true, "setUniqueIp": true,
-		"setCarrier": true, "setFixedIpBackup": true, "resetToDefaults": true, "reloadCarriers": true,
+		"stepMinProviders": true, "stepMaxProviders": true, "setResidentialOnly": true, "setUniqueIp": true, "requestNewAddress": true,
+		"setCarrier": true, "setFixedIpBackup": true, "setPostQuantumEncryption": true,
+		"resetToDefaults": true, "reloadCarriers": true,
 		"testConnectedProviders": true, "stopTest": true, "removeSlowProviders": true, "removeProvider": true,
 	}
 	for _, m := range regexp.MustCompile(`viewModel(?:\.|::)(\w+)`).FindAllStringSubmatch(sheet, -1) {

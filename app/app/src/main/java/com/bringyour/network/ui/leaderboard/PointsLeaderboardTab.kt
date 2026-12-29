@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.SegmentLabel
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.indexedLazyListKey
@@ -591,7 +592,7 @@ private fun PointsSortChips(
                 onClick = { setSort(id) },
                 selected = sort == id,
                 label = {
-                    Text(label, maxLines = 1)
+                    SegmentLabel(label)
                 }
             )
         }

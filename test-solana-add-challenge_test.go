@@ -28,7 +28,7 @@ const solAddCall = "requestAndSignSolanaChallenge("
 
 const solAddPurpose = "Sdk.BittensorWalletPurposeAdd"
 
-var solAddFlavors = []string{"google", "ungoogle", "ethos_dapp", "solana_dapp"}
+var solAddFlavors = []string{"google", "ungoogle", "solana_dapp"}
 
 func solAddRoot(t *testing.T) string {
 	t.Helper()

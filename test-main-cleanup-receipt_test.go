@@ -68,7 +68,8 @@ wait() { return 0; }
 `)
 	script.WriteString(body)
 	dir := t.TempDir()
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	// ends a fixture that hangs; a busy machine needs about half of it for the slowest case
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 	command := exec.CommandContext(ctx, "bash", "--noprofile", "--norc", "-c", script.String(), "fixture", dir)
 	command.WaitDelay = time.Second

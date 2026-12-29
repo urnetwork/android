@@ -9,6 +9,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -83,7 +84,9 @@ class VpnConsentLaunchTest {
 
     /** MainApplication's side of the start, to the request it hands the screen. */
     private inner class App {
-        val consentLaunch = VpnConsentLaunch()
+        // the clock of the request, main thread
+        var nowMillis = 5_000L
+        val consentLaunch = VpnConsentLaunch(nowMillis = { nowMillis })
         val consent = VpnConsentRequests()
         // the consent intents launched, main thread
         val launched = mutableListOf<Any>()
@@ -123,8 +126,8 @@ class VpnConsentLaunchTest {
         }
 
         /** vpnPermissionDeclined: the connect cleared, the decline recorded. */
-        fun declined() {
-            consent.declined()
+        fun declined(byAndroid: Boolean) {
+            consent.declined(byAndroid)
             vpnRequestStart = false
             connectRequested = false
         }
@@ -169,14 +172,15 @@ class VpnConsentLaunchTest {
             onFailure = { failures += it },
         )
 
-        /** The consent launcher's answer, OK or Cancel. */
-        fun answer(ok: Boolean) {
-            app.consentLaunch.answered()
+        /** The consent launcher's answer, OK or Cancel, [afterMillis] after the last event. */
+        fun answer(ok: Boolean, afterMillis: Long = 3_000L) {
+            app.nowMillis += afterMillis
+            val unseen = app.consentLaunch.answered()
             if (ok) {
                 app.prepared = true
                 app.start()
             } else {
-                app.declined()
+                app.declined(byAndroid = unseen)
             }
         }
 
@@ -325,5 +329,61 @@ class VpnConsentLaunchTest {
         }
         settle()
         assertEquals(1, onMain { app.launched.size })
+    }
+
+    // another app is the Always-on VPN, or the device's policy allows none:
+    // Android's request closes itself as it opens. The user is told, for each
+    // Connect that ends so. Before: Disconnected again, with no word
+    @Test
+    fun aRequestAndroidDeclinesItselfIsToldToTheUser() {
+        val app = App()
+        val screen = Screen(app)
+        onMain { screen.start() }
+        for (attempt in 1..2) {
+            onMain {
+                app.connectRequested = true
+                app.start()
+            }
+            settle()
+            assertEquals(attempt, onMain { app.launched.size })
+            // shown again only for this attempt's own answer
+            assertFalse(app.consent.blockedByAndroid.value)
+
+            onMain { screen.answer(ok = false, afterMillis = 60) }
+            settle()
+            assertTrue(app.consent.blockedByAndroid.value)
+            assertFalse(onMain { app.connectRequested })
+        }
+
+        // the app's own starts neither ask nor clear the notice
+        onMain { app.start() }
+        settle()
+        assertEquals(2, onMain { app.launched.size })
+        assertTrue(app.consent.blockedByAndroid.value)
+
+        onMain { app.consent.blockedNoticeClosed() }
+        assertFalse(app.consent.blockedByAndroid.value)
+    }
+
+    // a user who reads the request and cancels it knows why nothing connects
+    @Test
+    fun aRequestTheUserDeclinesIsNotToldToThem() {
+        val app = App()
+        val screen = Screen(app)
+        onMain {
+            screen.start()
+            app.connectRequested = true
+            app.start()
+        }
+        settle()
+        onMain { screen.answer(ok = false, afterMillis = VPN_CONSENT_UNSEEN_MILLIS) }
+        settle()
+        assertFalse(app.consent.blockedByAndroid.value)
+
+        // an answer to no request, as after the process was started again under
+        // one, is the user's too
+        onMain { screen.answer(ok = false, afterMillis = 0) }
+        settle()
+        assertFalse(app.consent.blockedByAndroid.value)
     }
 }

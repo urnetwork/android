@@ -388,7 +388,7 @@ class LoginActivity : AppCompatActivity() {
         referralCode = queryParameters.remove("bonus")
         targetUrl = queryParameters.remove("target")
 
-        defaultLocation = extractDefaultLocation(uri)
+        defaultLocation = linkLocationName(uri.queryParameterNames)
 
         // a campaign email landing link: park the in-app destination (and the
         // feedback pre-fill) for MainNavHost, then continue the normal entry
@@ -824,15 +824,6 @@ class LoginActivity : AppCompatActivity() {
         }
     }
 
-    private fun extractDefaultLocation(uri: Uri): String? {
-        val reservedQueryNames = setOf("auth_code", "guest", "target", "subscription", "bonus")
-        return uri.queryParameterNames
-            .firstOrNull { it.lowercase() !in reservedQueryNames }
-            ?.removeSuffix("=")
-            ?.replace('+', ' ')
-            ?.takeIf { it.isNotBlank() }
-    }
-
     private fun hasTruthyQueryParameter(uri: Uri, name: String): Boolean {
         val queryName = uri.queryParameterNames.firstOrNull { it.equals(name, ignoreCase = true) }
             ?: return false
@@ -853,6 +844,11 @@ class LoginActivity : AppCompatActivity() {
         targetUrl: String?,
         defaultLocation: String?
     ) {
+        // nothing for a new main screen to read: the open one shows as it stands
+        if (targetUrl == null && defaultLocation == null && OpenMainScreens.show(this)) {
+            return
+        }
+
         val intent = Intent(this@LoginActivity, MainActivity::class.java)
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_TASK_ON_HOME)
 
@@ -1032,7 +1028,10 @@ class LoginActivity : AppCompatActivity() {
 
     private fun finishAuthenticatedLogin() {
         val intent = Intent(this@LoginActivity, MainActivity::class.java)
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_TASK_ON_HOME)
+        // a link signs in over the main screen of whoever was signed in: that one goes (MainScreens)
+        intent.setFlags(
+            Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_TASK_ON_HOME
+        )
         intent.putExtra("ANIMATE_IN", true)
 
         if (targetUrl != null) {

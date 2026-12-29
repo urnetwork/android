@@ -41,6 +41,8 @@ import com.bringyour.network.ui.leaderboard.ProtocolFleet
 import com.bringyour.network.ui.leaderboard.ProtocolLabel
 import com.bringyour.network.ui.leaderboard.ProtocolLabelChip
 import com.bringyour.network.ui.leaderboard.ProtocolSelectedChip
+import com.bringyour.network.ui.leaderboard.ProtocolSpotStart
+import com.bringyour.network.ui.leaderboard.ProtocolSpotStartLine
 import com.bringyour.network.ui.leaderboard.ProtocolText
 import com.bringyour.network.ui.leaderboard.protocolPositionText
 import com.bringyour.network.ui.leaderboard.protocolUidText
@@ -61,6 +63,7 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.ReferralGoldText
 import com.bringyour.network.ui.theme.ReferralGoldStrongText
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.sdk.Sdk
 
 /**
  * The Top 200 tile (apple/LEADERTOP.md §8) for a network projected inside the
@@ -221,6 +224,55 @@ fun Top200BoundRow(
                 color = Amber
             )
         }
+        Spacer(modifier = Modifier.height(4.dp))
+        TileLink(text = stringResource(id = R.string.top200_claim_open), onClick = onOpenSpot)
+        if (state.bindingOpen) {
+            Spacer(modifier = Modifier.height(4.dp))
+            SignFleetBindingButton(onClick = onSignFleetBinding)
+        }
+        Spacer(modifier = Modifier.height(4.dp))
+        SeeBoardLink(onClick = onSeeBoard)
+    }
+}
+
+/**
+ * The claimed spot that hasn't started, drawn like the claimed state: when it
+ * starts, its projected position once the network has a rank, the way to the
+ * Top 200 screen, and Sign fleet binding while binding is open.
+ */
+@Composable
+fun Top200StartsRow(
+    state: Top200TileState.Starts,
+    modifier: Modifier = Modifier,
+    onOpenSpot: () -> Unit = {},
+    onSignFleetBinding: () -> Unit = {},
+    onSeeBoard: () -> Unit = {},
+) {
+    val text = rememberProtocolText()
+    val ranked = 0L < state.position
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
+            .padding(16.dp)
+    ) {
+        Top200Heading(label = state.label.takeIf { ranked })
+
+        if (ranked) {
+            Spacer(modifier = Modifier.height(8.dp))
+            Top200Position(position = state.position, margin = state.margin, text = text)
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+        ProtocolSpotStartLine(start = state.start, text = text)
+
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            stringResource(id = R.string.top200_bound_detail),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextMuted
+        )
         Spacer(modifier = Modifier.height(4.dp))
         TileLink(text = stringResource(id = R.string.top200_claim_open), onClick = onOpenSpot)
         if (state.bindingOpen) {
@@ -444,6 +496,20 @@ private fun Top200TilePreview() {
                     label = ProtocolLabel.ESTIMATE,
                     bindingOpen = false,
                     borderline = false,
+                )
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Top200StartsRow(
+                state = Top200TileState.Starts(
+                    position = 0,
+                    margin = 0.0,
+                    label = null,
+                    start = ProtocolSpotStart(
+                        textId = Sdk.SnTopStartsTextDated,
+                        epoch = 13,
+                        startMillis = 1_798_828_800_000,
+                    ),
+                    bindingOpen = true,
                 )
             )
             Spacer(modifier = Modifier.height(16.dp))

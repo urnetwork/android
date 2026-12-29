@@ -2,7 +2,12 @@ package com.bringyour.network.ui.leaderboard
 
 import androidx.annotation.StringRes
 import com.bringyour.network.R
+import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
 
 /*
@@ -124,6 +129,18 @@ data class ProtocolFleet(
     val incentiveStale: Boolean,
 )
 
+/**
+ * A claimed spot that hasn't started, on the caller's own row. The sdk picks
+ * the text (SnTopRow.startsText, an Sdk.SnTopStartsText*).
+ */
+data class ProtocolSpotStart(
+    val textId: String,
+    // the first epoch the spot holds, and about when it starts; null while the
+    // server doesn't know the time
+    val epoch: Long,
+    val startMillis: Long?,
+)
+
 /** SnTopRow: one ranked network. */
 data class ProtocolRow(
     // 1-based position in the board's total order: the list's key
@@ -150,6 +167,8 @@ data class ProtocolRow(
     val isMe: Boolean,
     // empty when the network has not claimed
     val fleets: List<ProtocolFleet>,
+    // the caller's claimed spot that hasn't started; null for none
+    val start: ProtocolSpotStart? = null,
 )
 
 /** One day of the caller's 90-day history, oldest first. */
@@ -273,6 +292,8 @@ data class ProtocolStanding(
     // why the validator can't score the network; null while measurable
     val notMeasurable: ProtocolNotMeasurableReason?,
     val fleets: List<ProtocolFleet>,
+    // the claimed spot that hasn't started; null for none
+    val start: ProtocolSpotStart? = null,
 )
 
 /**
@@ -289,6 +310,8 @@ data class ProtocolUnranked(
     val namePublic: Boolean?,
     // null when the server gives no reason
     val reason: ProtocolNotMeasurableReason?,
+    // the claimed spot that hasn't started; null for none
+    val start: ProtocolSpotStart? = null,
 )
 
 /** The own-status card (LEADERTOP §5), or what stands in its place. */
@@ -420,6 +443,7 @@ fun protocolCard(
                 name = if (state.namePublic == false) "" else row.name,
                 namePublic = state.namePublic,
                 reason = me.notMeasurableReason.takeIf { it != ProtocolNotMeasurableReason.NONE },
+                start = row.start,
             )
         )
     }
@@ -449,6 +473,7 @@ fun protocolCard(
             prompt = prompt,
             notMeasurable = if (measurable) null else me.notMeasurableReason,
             fleets = row.fleets,
+            start = row.start,
         )
     )
 }
@@ -567,6 +592,9 @@ interface ProtocolText {
 
     // a past time relative to now: "3 hours ago"
     fun relativeTime(timeMillis: Long): String
+
+    // the reader's local date with its year: "Jan 1, 2027"
+    fun date(timeMillis: Long): String
 }
 
 /** The numbers of [ProtocolText] in one locale, by java.text: plain JVM code the tests run as is. */
@@ -601,11 +629,26 @@ class ProtocolNumberFormat(
     }.format(fraction)
 }
 
+/** A time as the date in [zone], with its year and without the time of day: "Jan 1, 2027". */
+fun protocolDateText(timeMillis: Long, zone: ZoneId, locale: Locale): String =
+    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
+        .withLocale(locale)
+        .withZone(zone)
+        .format(Instant.ofEpochMilli(timeMillis))
+
 fun protocolRowNameText(name: ProtocolRowName, text: ProtocolText): String = when (name) {
     is ProtocolRowName.Named -> name.name
     is ProtocolRowName.Uid -> protocolUidText(name.uid, text)
     ProtocolRowName.Anonymous -> text.string(R.string.anonymous)
 }
+
+/** "Your spot starts with epoch 13, around Jan 1, 2027.", or the epoch alone without a date. */
+fun protocolSpotStartText(start: ProtocolSpotStart, text: ProtocolText): String =
+    if (start.textId == Sdk.SnTopStartsTextDated && start.startMillis != null) {
+        text.string(R.string.top200_starts_epoch, start.epoch, text.date(start.startMillis))
+    } else {
+        text.string(R.string.top200_starts_epoch_undated, start.epoch)
+    }
 
 /** "UID 81": the claimed badge, and an anonymous claimed network's name. */
 fun protocolUidText(uid: Long, text: ProtocolText): String = text.string(R.string.leaderboard_protocol_uid, uid)

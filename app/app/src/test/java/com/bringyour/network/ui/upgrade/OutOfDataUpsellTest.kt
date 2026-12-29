@@ -25,8 +25,6 @@ class OutOfDataUpsellTest {
         "play" to false,
         // the Solana dApp Store
         "solana_dapp" to true,
-        // the Ethos dApp store
-        "ethos_dapp" to true,
     )
 
     // gradle runs unit tests with the module directory as the working

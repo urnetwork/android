@@ -138,7 +138,7 @@ class ShownPlanTest {
     @Test
     fun everyPlanCardShowsTheSdksPlan() {
         // the Account plan, in every flavor
-        for (flavor in listOf("google", "ethos_dapp", "solana_dapp", "ungoogle")) {
+        for (flavor in listOf("google", "solana_dapp", "ungoogle")) {
             val row = source("$flavor/java/com/bringyour/network/ui/account/AccountRootSubscription.kt")
             assertTrue(flavor, row.contains("ShownPlanName("))
             assertTrue(flavor, row.contains("if (buyPro != null && "))
