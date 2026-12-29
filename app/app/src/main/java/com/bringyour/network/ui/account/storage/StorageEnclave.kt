@@ -63,6 +63,8 @@ internal val StorageEnclaveUi.act: StorageEnclaveAct?
 
 /** What the line asks for. Unlock is the person's yes, from their press alone. */
 internal interface StorageEnclaveActions {
+    /** Reads it again now, which its controller does by itself once a minute. */
+    fun refresh() = Unit
     fun unlock() = Unit
     fun signIn() = Unit
 }
@@ -92,6 +94,10 @@ internal fun storageEnclaveController(controller: SidecarStorageEnclaveViewContr
 @HiltViewModel
 internal class StorageEnclaveViewModel @Inject constructor(host: SidecarHost, access: SidecarSdkAccess) : ViewModel(), StorageEnclaveActions {
     val enclave = sidecarPage(host, access, { sidecar, api -> sidecar.openStorageEnclaveViewController(api) }, ::storageEnclaveController)
+
+    override fun refresh() {
+        enclave.controller?.refresh()
+    }
 
     override fun unlock() {
         enclave.controller?.unlock()

@@ -230,6 +230,11 @@ internal fun StorageMoveFrame(
     val enclaveSays = enclave != null && storageEnclaveWords(enclave).isNotEmpty()
     // the enclave alone knows when it can be unlocked, and that its press is on its way
     val offered = move?.buttons.orEmpty().map { if (it.unlocks) it.copy(enabled = it.enabled && enclave?.canUnlock == true) else it }
+    val unlocks = offered.any { it.unlocks }
+    // its last reading can be a minute old, from before it started again, and Unlock would stay off until the next one
+    LaunchedEffect(unlocks) {
+        if (unlocks) enclaveActions.refresh()
+    }
     val buttons = if (move == null) emptyList() else shownButtons(offered, links, move.planId, support, onLeave = onBack, unlock = enclaveActions::unlock) { button ->
         pressedId = button.actionId
         actions.press(move, button)
@@ -297,7 +302,7 @@ internal fun StorageMoveFrame(
                     storageLines(move.lines, move.from, move.to, barWordId = "storage_move_title")
                     if (enclave != null && enclaveSays) {
                         block("enclave") {
-                            StorageEnclaveCard(enclave, enclaveActions, machine = links.machine, move = null, offersUnlock = offered.none { it.unlocks })
+                            StorageEnclaveCard(enclave, enclaveActions, machine = links.machine, move = null, offersUnlock = !unlocks)
                         }
                     }
                     buttons.filter { !it.atFoot }.forEach { shown ->
