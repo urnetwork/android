@@ -63,6 +63,8 @@ internal data class BotSessionItem(
     // the app closed while its agent was at work, and nothing went on since
     val cutOff: Boolean = false,
     val current: Boolean = false,
+    // a part of it was written by a device that was removed before any other had checked it
+    val notChecked: Boolean = false,
     // of what its model can hold
     val contextPercent: Long = 0,
     val contextNearFull: Boolean = false,
@@ -101,6 +103,12 @@ internal data class BotSessionSwitch(
     val private: Boolean = false,
     val limitedUse: Boolean = false,
     val cut: Boolean = false,
+    // with a refusal of "not checked": the device that wrote what nobody had checked
+    val notCheckedDeviceName: String = "",
+    // when the last checked part was written, which a new session can start from; null where none was
+    val lastCheckedMillis: Long? = null,
+    // the plan is of a new session that starts there
+    val fromLastChecked: Boolean = false,
 )
 
 /** A run that was opened by its id and that another harness runs (SidecarSessionJoin): its page is BotRemoteSessionScreen's. */
@@ -152,6 +160,9 @@ internal class SdkBotSessionsController(
                     private = it.private,
                     limitedUse = it.limitedUse,
                     cut = it.cut,
+                    notCheckedDeviceName = it.notCheckedDeviceName,
+                    lastCheckedMillis = it.lastChecked?.timeMillis,
+                    fromLastChecked = it.fromLastChecked,
                 )
             },
             joinDeniedBy = snapshot.joinDeniedBy,
@@ -173,6 +184,7 @@ internal class SdkBotSessionsController(
             inUseHere = row.inUseHere,
             cutOff = row.cutOff,
             current = row.current,
+            notChecked = row.notChecked,
             contextPercent = row.contextPercent,
             contextNearFull = row.contextNearFull,
             holderName = row.holderName,

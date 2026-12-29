@@ -334,6 +334,7 @@ private fun BotSessionRow(
             title = botSessionName(row.label, row.key),
             supporting = withReason(kitFacts(
                 stringResource(R.string.bot_sessions_current).takeIf { row.current },
+                stringResource(R.string.sessions_not_checked).takeIf { row.notChecked },
                 stringResource(R.string.remote_harnesses_state_unknown).takeIf { row.action == "unavailable" && refused == null },
                 // "Current" says that it is in use
                 if (row.current && row.here) stringResource(R.string.bot_run_this_device) else where,

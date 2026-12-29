@@ -30,6 +30,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -157,8 +159,11 @@ internal fun BotThreadRowContent(row: BotThreadRow, text: String, links: BotThre
     val words = stringResource(R.string.record_erase_menu)
     // a text that can be selected has it in its selection's menu
     val selects = row.part == null && !row.writing && row.gone.isEmpty() && row.kind != Sdk.SidecarThreadThinking
+    // no row is marked for the eye; a screen reader is told on the row itself
+    val unchecked = if (row.notChecked) stringResource(R.string.thread_not_checked_part) else null
+    val place = Modifier.padding(top = gapOver(row)).let { if (unchecked == null) it else it.semantics(mergeDescendants = true) { stateDescription = unchecked } }
     RunErase(erase.takeIf { selects }) {
-        KitHeldMenu(if (erase == null || selects) emptyList() else listOf(KitAction(words, danger = true, onClick = erase)), words, Modifier.padding(top = gapOver(row))) {
+        KitHeldMenu(if (erase == null || selects) emptyList() else listOf(KitAction(words, danger = true, onClick = erase)), words, place) {
             RowContent(row, text, links, disclosures)
         }
     }
@@ -174,7 +179,10 @@ private fun gapOver(row: BotThreadRow): Dp = when {
 @Composable
 private fun RowContent(row: BotThreadRow, text: String, links: BotThreadLinks, disclosures: BotDisclosureWords) {
     if (row.gone.isNotEmpty()) {
-        KitNote(goneWords(row.gone))
+        // hidden keeps its text until the person erases it, with the thread's own Erase on this row
+        KitNote(
+            if (row.gone == Sdk.SidecarThreadGoneHidden) stringResource(R.string.thread_gone_hidden, pageName(row.goneDevice)) else goneWords(row.gone),
+        )
         return
     }
     when (val part = row.part) {
@@ -716,6 +724,11 @@ private fun lineWords(line: BotThreadLine): String? = when (line.what) {
         stringResource(if (line.detail == Sdk.SidecarThreadNotesNotRead) R.string.bot_run_notes_not_read else R.string.bot_run_notes_unavailable)
     else -> null
 }
+
+/** The line above a thread for each removed device whose part nobody had checked. */
+@Composable
+internal fun threadNotCheckedWords(notChecked: List<BotThreadNotChecked>): List<String> =
+    notChecked.map { stringResource(R.string.thread_not_checked, pageName(it.deviceName)) }
 
 @Composable
 private fun goneWords(gone: String): String = stringResource(
