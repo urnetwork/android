@@ -188,7 +188,6 @@
     <string name="agent_prefs_standing">Maliza bila kuuliza</string>
     <string name="agent_prefs_unavailable">Imeshindikana kuthibitisha mipangilio. Pakia tena kabla ya kubadilisha.</string>
     <string name="agent_prefs_update">Sasisha programu ili kubadilisha hii.</string>
-    <string name="allow_local_connections">Ruhusu miunganisho ya ndani</string>
     <string name="allow_providing_cell">Ruhusu utoaji kwenye mtandao wa simu</string>
     <string name="allowed">Imeruhusiwa</string>
     <string name="allowed_blocked_counts">%1$d zimeruhusiwa · %2$d zimezuiwa</string>
@@ -934,7 +933,6 @@
     <string name="approvals_lasting_unsure">Hakuna jibu lililokuja. Huenda hii imeisha, au bado.</string>
     <string name="approvals_lasting_uses">Matumizi yaliyobaki: %1$d kati ya %2$d</string>
     <string name="apps">Programu</string>
-    <string name="are_you_sure_delete_account">Una uhakika unataka kufuta akaunti yako?</string>
     <string name="are_you_sure_you_want_to_remove">Una uhakika unataka kuondoa %1$s kama njia ya kuingia?</string>
     <string name="assistants_address">Anwani</string>
     <string name="assistants_awake">Wasaidizi hufikia kompyuta tu ikiwa imewashwa na iko mtandaoni.</string>
@@ -1008,7 +1006,6 @@
     <string name="auth_code_login_button_text">Ingia kwa nambari ya uthibitishaji</string>
     <string name="auth_code_login_sheet_header">Ingia kwa nambari ya uthibitishaji</string>
     <string name="auth_code_outcome_unknown">Hatukuweza kuthibitisha kuingia. Huenda nambari ilishatumika: pata nambari mpya kisha ujaribu tena.</string>
-    <string name="authentication">Uthibitishaji</string>
     <string name="authentication_code">Nambari ya uthibitishaji</string>
     <string name="authentication_code_input_placeholder">Weka nambari yako ya uthibitishaji ya mara moja</string>
     <string name="auto">Moja kwa moja</string>
@@ -1079,7 +1076,6 @@
     <string name="become_supporter">Pata UR Pro</string>
     <string name="best_available_provider">Mtoa huduma bora zaidi anayepatikana</string>
     <string name="bittensor_choose_wallet">Chagua pochi yako ya Bittensor</string>
-    <string name="bittensor_continue_in_browser">Endelea kwenye kivinjari chako na uidhinishe ombi kwenye kiendelezi cha %1$s.</string>
     <string name="bittensor_convert_action">Badilisha kuwa TAO</string>
     <string name="bittensor_convert_balance">Kwenye ufunguo huu</string>
     <string name="bittensor_convert_body">TAO hufika kwenye ufunguo huu huu. Ili kuituma, tumia pochi ya Bittensor yenye kifungu chako cha urejeshaji.</string>
@@ -1226,7 +1222,6 @@
     <string name="blocked_locations">Maeneo yaliyofungwa</string>
     <string name="blocked_locations_load_failed">Imeshindwa kupakia maeneo uliyozuia. Vuta chini ili ujaribu tena.</string>
     <string name="blocks">Vitalu</string>
-    <string name="bonus_referral_code_label">Nambari ya rufaa ya ziada</string>
     <string name="bot_agent_addresses">Anwani</string>
     <string name="bot_agent_end">Maliza</string>
     <string name="bot_agent_end_body">Hatua hii haiwezi kutenduliwa. Kazi yake kwenye kifaa hiki inasimama, na anaondoka kwenye orodha zako. Alichoandika kinabaki. Kipindi katika programu nyingine, kama Claude Code, kinaendelea bila yeye.</string>
@@ -1375,7 +1370,6 @@
     <string name="bot_harnesses_search">Tafuta harness na vipindi</string>
     <string name="bot_harnesses_title">Harness</string>
     <string name="bot_harnesses_working">Inafanya kazi</string>
-    <string name="bot_programs_line">Kila programu ambayo mawakala wako wanaendesha, pamoja na chanzo chake, ratiba yake, maendeleo yake na matumizi yake.</string>
     <string name="bot_programs_title">Programu</string>
     <string name="bot_question_answer_by">Jibu kabla ya %1$s</string>
     <string name="bot_run_agents_active">Vipindi vilivyo hai: %1$d</string>
@@ -1735,7 +1729,6 @@
     <string name="bridge_list_truncated">Baadhi ya ncha hazionyeshwi</string>
     <string name="bridge_list_unavailable">Orodha ya kifaa hiki haipatikani</string>
     <string name="bridge_listed">Imeorodheshwa</string>
-    <string name="bridge_live_updates">Masasisho ya moja kwa moja</string>
     <string name="bridge_member_device">Kifaa cha mwanachama</string>
     <string name="bridge_named_socket">Soketi yenye jina</string>
     <string name="bridge_new_enclave">Enclave mpya</string>
@@ -1844,7 +1837,6 @@
     <string name="burner_autofill_unavailable">Burner haiwezi kujaza sasa hivi. Fungua URnetwork kisha ujaribu tena.</string>
     <string name="burner_bad_address">Angalia anwani hii: %1$s</string>
     <string name="burner_bcc">Nakala fiche</string>
-    <string name="burner_bot_audit_line">Burner na Bot ni mpya na bado hazijakaguliwa. Ukaguzi wa Cure53 wa Novemba 2026 ulihusu itifaki ya connect ya URnetwork, safu ya data, usimbaji wa vipindi na utambulisho wa vifaa rika, huku matokeo 9 yakirekebishwa na kuthibitishwa.</string>
     <string name="burner_cancel_send">Ghairi kutuma</string>
     <string name="burner_cancel_send_late">Hausubiri tena, kwa hivyo hauwezi kughairiwa.</string>
     <string name="burner_categories">Aina</string>
@@ -2543,7 +2535,6 @@
     <string name="calendar_links_default">Kalenda chaguomsingi</string>
     <string name="calendar_links_empty">Hakuna kalenda zilizounganishwa</string>
     <string name="calendar_links_failed">Imeshindwa kupakia kalenda</string>
-    <string name="calendar_links_loading">Inapakia kalenda</string>
     <string name="calendar_links_read_only">Kusoma tu</string>
     <string name="calendar_links_refused">Kifaa hiki hakiwezi kusoma viungo vya kalenda</string>
     <string name="calendar_links_title">Kalenda</string>
@@ -2575,7 +2566,6 @@
     <string name="change">Badili</string>
     <string name="change_network_api">Badilisha API ya mtandao</string>
     <string name="change_network_api_title">Badilisha API ya mtandao</string>
-    <string name="change_network_name_hint">Gusa aikoni ya kuhariri ili kubadilisha jina la mtandao wako</string>
     <string name="change_password">Badilisha Nenosiri</string>
     <string name="check_internet">Angalia muunganisho wako wa intaneti</string>
     <string name="check_ip">Kagua IP yangu</string>
@@ -2588,7 +2578,6 @@
     <string name="checkout_error_trial_used_account">Akaunti hii tayari ilipata jaribio la bila malipo, kwa hivyo hujatozwa chochote. Jaribu tena ili kujisajili bila siku za bila malipo.</string>
     <string name="checkout_error_trial_used_card">Kadi hii tayari ilipata jaribio la bila malipo, kwa hivyo hujatozwa chochote. Jaribu tena ili kujisajili bila siku za bila malipo.</string>
     <string name="choose_file">Chagua faili</string>
-    <string name="choose_image_file">Chagua faili ya picha</string>
     <string name="choose_photo">Chagua picha</string>
     <string name="cities">Miji</string>
     <string name="claim">DAI</string>
@@ -2751,10 +2740,7 @@
     <string name="code">Msimbo</string>
     <string name="collapsed">Imekunjwa</string>
     <string name="coming_soon">Inakuja hivi karibuni</string>
-    <string name="commitment_issues">Masuala ya kujitolea?</string>
     <string name="community_edition">Toleo la jamii</string>
-    <string name="community_edition_details">Shiriki katika mtandao na upate ufikiaji wa bure wa toleo la jamii.</string>
-    <string name="companion">Mshirika</string>
     <string name="compute_activity_unread">Malipo hayakuweza kusomwa.</string>
     <string name="compute_add_credit">Ongeza salio</string>
     <string name="compute_auto_renew_turn_on">Washa</string>
@@ -2797,7 +2783,6 @@
     <string name="compute_charge_asked">Iliyoombwa ni %1$s</string>
     <string name="compute_charge_overrun">%1$s zaidi ya kiasi kilichohifadhiwa</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
-    <string name="compute_checkout_threshold">Washa kujaza kiotomatiki kwa ununuzi huu</string>
     <string name="compute_cloud_checked">Vifaa vyako hukagua kila kitu inachowasha.</string>
     <string name="compute_cloud_partly_checked">Vifaa vyako hukagua ripoti ya chipu yake na programu dhibiti. Google hudhamini mengine yote inayowasha.</string>
     <string name="compute_credit_adjustment">Limeongezwa na timu ya usaidizi</string>
@@ -3040,7 +3025,6 @@
     <string name="connect_optimize_hint">Hujaribu watoa huduma waliounganishwa na kuondoa walio polepole.</string>
     <string name="connect_optimize_none">Hakuna mtoa huduma aliyeondolewa</string>
     <string name="connect_optimizing">Inaboresha…</string>
-    <string name="connect_options">Chaguo za kuunganisha</string>
     <string name="connect_pill_auto_accessibility">Hali ya muunganisho Moja kwa moja, inatumia watoa huduma wa Ubora. Badilisha kwenda Kasi.</string>
     <string name="connect_pill_post_quantum">Baada ya kwantamu</string>
     <string name="connect_pill_quality">Ubora</string>
@@ -3069,7 +3053,6 @@
     <string name="connected_apps_wrong_network">Umeingia katika mtandao mwingine</string>
     <string name="connecting_from">Kuunganisha kutoka</string>
     <string name="connecting_status_indicator">Inaunganisha kwa watoa huduma</string>
-    <string name="connection_mode">Hali ya muunganisho</string>
     <string name="connection_region">Eneo la muunganisho</string>
     <string name="connection_region_default_resolvers">Visuluhishi chaguo-msingi</string>
     <string name="connection_region_description">Huathiri tu jinsi programu inavyofikia URnetwork, si trafiki yako.</string>
@@ -3110,10 +3093,8 @@
     <string name="connections_suspended">Imesimamishwa</string>
     <string name="connections_suspended_detail">Huduma imeacha kukubali URnetwork. Huhitaji kufanya chochote.</string>
     <string name="connections_use_here">Tumia kwenye kifaa hiki</string>
-    <string name="connectivity_label">Muunganisho</string>
     <string name="continue_txt">Endelea</string>
     <string name="continue_with_free_plan">Endelea na mpango wa bila malipo</string>
-    <string name="contract">Mkataba</string>
     <string name="contract_stack_max">kiwango cha juu %1$s</string>
     <string name="contracts_appear_connected">Mikataba huonekana hapa ukiwa umeunganishwa.</string>
     <string name="contracts_appear_providing">Mikataba huonekana hapa unapotoa huduma.</string>
@@ -3124,7 +3105,6 @@
     <string name="control_doh_urls">Seva za DNS-over-HTTPS za kuanzisha</string>
     <string name="control_doh_urls_description">URnetwork hutafuta majina ya seva zake kupitia DNS-over-HTTPS. Ikiwa seva zilizojengewa ndani zimezuiwa kwenye mtandao wako, ongeza seva zinazofanya kazi huko. URnetwork huzijaribu kwanza, na seva hizo zinaweza kuona utafutaji huu.</string>
     <string name="control_doh_urls_hint">URL moja kwa kila mstari, inayoanza na https:// na anwani ya IP, kwa mfano https://223.5.5.5/dns-query.</string>
-    <string name="control_doh_urls_next_connect">VPN itatumia seva mpya za kuanzisha itakapounganisha tena.</string>
     <string name="control_doh_urls_reset">Tumia seva zilizojengewa ndani pekee</string>
     <string name="control_doh_urls_saved">Seva za DNS-over-HTTPS za kuanzisha zimehifadhiwa</string>
     <string name="control_doh_use_china">Tumia seva za DNS za China</string>
@@ -3155,7 +3135,6 @@
     <string name="create_network_waiting">Huenda akaunti yako tayari imeundwa. Ili kumaliza, weka nenosiri lile lile kisha uendelee.</string>
     <string name="create_network_wallet_sign_in_again">Huenda akaunti yako tayari imeundwa. Ingia tena kwa pochi yako ili kuendelea.</string>
     <string name="crypto_does_not_renew">Haisasishwi. Lipa tena ikiisha.</string>
-    <string name="crypto_fine_print_data">Malipo ya mara moja. Data inabaki halali kwa mwaka mmoja.</string>
     <string name="crypto_fine_print_yearly">Malipo ya mara moja kwa mwaka mmoja wa Pro. Hayasasishwi, na hakuna jaribio la bila malipo.</string>
     <string name="crypto_invoice_bitcoin_awaiting_confirmation">Muda wa bei hii umeisha. Malipo uliyotuma kabla muda wake kuisha yanahesabiwa kwa bei hii mara yanapothibitishwa, jambo linaloweza kuchukua hadi saa 3. Ikiwa hukutuma malipo, lipa kwa njia nyingine.</string>
     <string name="crypto_invoice_bitcoin_confirmation_time">Malipo ya Bitcoin yanaweza kuchukua hadi saa 3 kuthibitishwa. Malipo yaliyotumwa kabla muda wa bei kuisha yanahesabiwa kwa bei hii.</string>
@@ -3204,7 +3183,6 @@
     <string name="custom_dns">DNS maalum</string>
     <string name="daily_data_balance_label">Salio la data ya kila siku:</string>
     <string name="data">Data</string>
-    <string name="data_bar_explanation">Upau huu kwenye programu unaonyesha ni kiasi gani cha data ya bure unachopata kutoka kwa mtoa huduma wako. Unaweza kukagua wakati wowote na kurekebisha mipangilio yako ili kuongeza mapato yako.</string>
     <string name="data_info_available">Data ambayo bado unaweza kutumia.</string>
     <string name="data_info_pending">Data iliyohifadhiwa kwa ajili ya miunganisho yako iliyo wazi. Isiyotumika hurejeshwa miunganisho hiyo inapofungwa.</string>
     <string name="data_info_refresh_at">Data ya bure husasishwa kila siku saa 00:00 UTC (baada ya %1$s).</string>
@@ -3216,11 +3194,9 @@
     <string name="data_low_body">Zimebaki %1$s. Data ya bure itasasishwa baada ya %2$s. UR Pro inaongeza 10 TiB kwa mwezi.</string>
     <string name="data_low_notification_body">Zimebaki %1$s. Data ya bure itasasishwa baada ya %2$s.</string>
     <string name="data_low_title">Sehemu kubwa ya data ya bure ya leo imetumika</string>
-    <string name="data_usage">Matumizi ya data</string>
     <string name="default_daily_data">Kwa chaguomsingi, unapata %1$s kila siku.</string>
     <string name="default_option">Chaguo-msingi</string>
     <string name="delete">Futa</string>
-    <string name="delete_account">Futa akaunti</string>
     <string name="delete_account_action">Futa akaunti yangu</string>
     <string name="delete_account_connections">Kufuta akaunti yako pia kunakatisha uingiaji huu:</string>
     <string name="delete_account_connections_anyway">Futa hata hivyo</string>
@@ -3276,7 +3252,6 @@
     <string name="delivery_review_scope">Mkaguzi huona kazi, matokeo na ushahidi pekee. Haoni mazungumzo kamwe. Hii ikiwashwa, mshauri hakagui kinachowasilishwa.</string>
     <string name="delivery_review_send_anyway">Tuma hata hivyo</string>
     <string name="delivery_review_title">Ukaguzi huru kabla ya kuwasilisha</string>
-    <string name="dev_behaviour">Tabia</string>
     <string name="dev_blast_radius">Upana wa athari</string>
     <string name="dev_blast_radius_detail">Miunganisho inayopotea kwa kila hitilafu ya mtoa huduma. Chache ni bora</string>
     <string name="dev_blast_radius_value">%1$s kwa kila hitilafu</string>
@@ -3359,7 +3334,6 @@
     <string name="dev_state_proven">imethibitishwa</string>
     <string name="dev_state_tier">daraja %1$s</string>
     <string name="dev_state_warned">imeonywa</string>
-    <string name="dev_timing">Muda</string>
     <string name="dev_verdicts_held">Hukumu zilizozuiliwa</string>
     <string name="dev_verdicts_held_detail">Hukumu zilizozuiliwa kwa sababu uplink ya simu yenyewe, si mtoa huduma, ilikuwa kimya (uplink / usafirishaji)</string>
     <string name="dev_verdicts_held_value">%1$d / %2$d</string>
@@ -3511,7 +3485,6 @@
     <string name="done">Nimemaliza</string>
     <string name="dont_see_it">Hauoni?</string>
     <string name="dont_send">Usitume</string>
-    <string name="earn_more_bullet_stay_connected">Unganishwa kila siku = Pata hadi %1$s GiB/siku</string>
     <string name="earning_multipliers">Vizidishi vya mapato</string>
     <string name="earnings">Mapato</string>
     <string name="earnings_address_placeholder">Weka anwani ya Bittensor</string>
@@ -3526,7 +3499,6 @@
     <string name="edit_device_name">Hariri jina la kifaa</string>
     <string name="edit_emoji">Hariri emoji</string>
     <string name="edit_network_name">Hariri jina la mtandao</string>
-    <string name="edit_profile">Hariri Wasifu</string>
     <string name="edit_split_rule">Hariri sheria ya mgawanyo</string>
     <string name="email_change">Badilisha barua pepe</string>
     <string name="email_change_body">Weka barua pepe yako mpya. Tutatuma msimbo kwa barua pepe yako ya sasa na mwingine kwa mpya. Barua pepe yako hubadilika ukiweka yote mawili. Nenosiri lako linabaki vilevile.</string>
@@ -3599,7 +3571,6 @@
     <string name="error_deleting_account">Samahani, hitilafu imetokea wakati wa kufuta akaunti yako.</string>
     <string name="error_loading_account_plan">Hitilafu katika kupakia mpango wa akaunti yako.</string>
     <string name="error_logging_in_please_try_again">Hitilafu ya kuingia, tafadhali jaribu tena.</string>
-    <string name="error_redeeming_transfer_balance_code">Hitilafu katika kukomboa msimbo wa uhamisho wa salio.</string>
     <string name="error_sending_password_reset_link">Hitilafu wakati wa kutuma kiungo cha kuweka upya nenosiri</string>
     <string name="error_sending_verification_code">Hitilafu imetokea wakati wa kutuma msimbo wa uthibitishaji.</string>
     <string name="error_signing_in_with_google">Hitilafu ya kuingia kwa kutumia Google</string>
@@ -3614,7 +3585,6 @@
     <string name="excluded_exit_locations_description">Miunganisho haitatumia njia za kutoka katika maeneo haya, isipokuwa uchague mojawapo moja kwa moja.</string>
     <string name="expanded">Imepanuliwa</string>
     <string name="expires">Inaisha</string>
-    <string name="expiry_time">Muda wa kumalizika</string>
     <string name="export_logs">Hamisha kumbukumbu</string>
     <string name="extender_address_copied">Anwani ya kipanuzi imenakiliwa</string>
     <string name="extender_address_label">Kipanuzi %1$s</string>
@@ -3623,11 +3593,9 @@
     <string name="extender_hosts">Seva za vipanuzi</string>
     <string name="extender_hosts_hint">Jina moja la seva au anwani moja ya IP kwa kila mstari. Hivi huongezwa kwenye vipanuzi vilivyogunduliwa.</string>
     <string name="extender_settings">Mipangilio ya kipanuzi</string>
-    <string name="extender_settings_next_connect">Tunnel itatumia mipangilio mipya ya kipanuzi itakapounganisha wakati ujao.</string>
     <string name="extender_settings_saved">Mipangilio ya kipanuzi imehifadhiwa</string>
     <string name="extenders">Vipanuzi</string>
     <string name="extenders_active_of_reserve">%1$d kati ya %2$d</string>
-    <string name="extenders_no_session">Ingia na uunganishe ili kudhibiti vipanuzi.</string>
     <string name="extenders_reset_done">Vipanuzi vimewekwa upya</string>
     <string name="fast_dns_on_connect">DNS ya haraka wakati wa kuunganisha</string>
     <string name="fast_dns_on_connect_description">Hujibu DNS kupitia mtandao wa ndani wakati DNS ya tuneli inaanza. Hii inaweza kufichua utafutaji wako kwa mtandao wa ndani na kurudisha majibu yasiyolingana na eneo lako la kutokea. Ikizimwa, DNS husuluhishwa kupitia tuneli pekee.</string>
@@ -3797,10 +3765,8 @@
     <string name="finish_signing_in_notice">Kifaa hiki bado hakijamaliza kuingia kwenye akaunti yako.</string>
     <string name="fixed_ip">IP ya kudumu</string>
     <string name="fixed_ip_subtitle">Hutumia njia moja ya kutoka kwa kipindi chote; hubadilika tu ikiwa mtoa huduma huyo atatoka mtandaoni.</string>
-    <string name="forget_password">Umesahau nenosiri lako?</string>
     <string name="forgot_password">Umesahau nenosiri lako?</string>
     <string name="free">Bure</string>
-    <string name="friends_save_too">Marafiki zako pia wanaokoa -- kila mtu anashinda.</string>
     <string name="gas_key">Ufunguo wa gas</string>
     <string name="general">Jumla</string>
     <string name="generate">Tengeneza</string>
@@ -3809,7 +3775,6 @@
     <string name="get_connected">Unganisha</string>
     <string name="get_pro">Pata Pro</string>
     <string name="get_started">Anza</string>
-    <string name="get_urnetwork_free_for_life_by_participating">Pata URnetwork bure maisha yote kwa kushiriki</string>
     <string name="gift_does_not_renew">Zawadi. Haisasishwi.</string>
     <string name="gift_pro_redeemed">Mwaka mmoja wa Pro sasa ni wako.</string>
     <string name="gift_pro_redeemed_queued">Mwaka wako wa Pro uliopewa kama zawadi utaanza tarehe %1$s, baada ya kipindi chako cha sasa cha Pro kuisha.</string>
@@ -3974,7 +3939,6 @@
     <string name="go_app_built_at">Ilijengwa</string>
     <string name="go_app_built_by">Imejengwa na %1$s</string>
     <string name="go_app_cannot_build_engine">Programu ya kifaa hiki ni ya zamani mno kwa programu za Go. Isasishe, au tumia kifaa kingine.</string>
-    <string name="go_app_cannot_build_play">Toleo hili la programu haliwezi kujenga programu za Go. Toleo la Google Play linaweza, na pia URnetwork kwenye kompyuta.</string>
     <string name="go_app_cannot_build_tools">Programu hii haina kikusanyaji cha Go. Unaweza kujenga hii katika URnetwork kwenye kifaa chako kingine.</string>
     <string name="go_app_changed">Imebadilika</string>
     <string name="go_app_changes">Kilichobadilika kwenye msimbo wa chanzo</string>
@@ -4080,7 +4044,6 @@
     <string name="go_apps_title">Programu za Go</string>
     <string name="go_back">Rudi nyuma</string>
     <string name="google">Google</string>
-    <string name="google_auth_btn_text">Ingia ukitumia Google</string>
     <string name="google_sign_in_method_added">Njia ya kuingia ya Google imeongezwa</string>
     <string name="gossip_connecting">Inaunganisha</string>
     <string name="gossip_network">Mtandao wa gossip</string>
@@ -4162,7 +4125,6 @@
     <string name="includes_free_trial_days">Inajumuisha jaribio la bila malipo la siku %1$d</string>
     <string name="instant_account_failed">Imeshindwa kuunda akaunti. Tafadhali jaribu tena.</string>
     <string name="instant_account_no_email_password">Hakuna haja ya barua pepe au nenosiri. Akaunti yako inalindwa na seedphrase.</string>
-    <string name="insufficient_balance">Salio halitoshi</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">Ili kupandisha kiwango, chagua kwanza \"Tenganisha\" na uzime Kill switch ikiwa imewashwa. Malipo hayawezi kukamilika kabla ya hapo.</string>
     <string name="insufficient_balance_exhausted">Data yako imeisha hadi usasishaji wa bure au hadi upandishe kiwango.</string>
     <string name="insufficient_balance_held_notice">Trafiki yako imeshikiliwa ndani ya handaki hadi upandishe kiwango au utenganishe.</string>
@@ -4170,7 +4132,6 @@
     <string name="insufficient_balance_refreshes_in">Data ya bure itasasishwa baada ya %1$s.</string>
     <string name="insufficient_balance_reserved">%1$s imehifadhiwa kwa ajili ya miunganisho yako iliyo wazi. Isiyotumika hurejeshwa miunganisho hiyo inapofungwa.</string>
     <string name="insufficient_balance_will_reconnect">Utaunganishwa tena data itakapopatikana tena.</string>
-    <string name="insufficient_funds">Fedha haitoshi</string>
     <string name="intro_quick_connect_details">Washa na uzime URnetwork kutoka kwenye Mipangilio ya Haraka, na uifuatilie kutoka kwenye skrini ya kwanza.</string>
     <string name="intro_quick_connect_title">Unganisha kwa mguso mmoja</string>
     <string name="intro_quick_tile_added">Imeongezwa kwenye Mipangilio ya Haraka</string>
@@ -4190,7 +4151,6 @@
     <string name="ipv4">IPv4</string>
     <string name="ipv6">IPv6</string>
     <string name="join_community_discord">Jiunge na jumuiya kwenye</string>
-    <string name="join_solana_wallet">Jiunge na pochi ya Solana</string>
     <string name="join_urnetwork">Jiunge na URnetwork</string>
     <string name="kept_busy">Inatumika sasa</string>
     <string name="kept_delete_ask">Futa folda hii?</string>
@@ -4278,7 +4238,6 @@
     <string name="leaderboard_tier_top">Juu %1$s%%</string>
     <string name="learn_more">Pata maelezo zaidi</string>
     <string name="learn_more_about_multiplier">Jifunze zaidi kuhusu kizidishi</string>
-    <string name="learn_more_protocol_page">Jifunze zaidi kwenye ukurasa wa itifaki</string>
     <string name="left_data_body">Hii inafuta barua, taarifa za kuingia zilizohifadhiwa, vipindi na faili zilizoachwa hapa na walioingia awali, pamoja na funguo zao. Kilicho kwenye kifaa hiki pekee kinapotea kabisa, hata kwa vifaa vingine vinavyokitumia. Akaunti itaendelea kuonyesha kifaa hiki hadi ukiondoe kwenye kifaa kingine.</string>
     <string name="left_data_erase">Futa data ya kifaa hiki</string>
     <string name="left_data_title">Ufute data ya kifaa hiki?</string>
@@ -4341,7 +4300,6 @@
     <string name="local_dns_servers">Seva za DNS za ndani</string>
     <string name="local_doh_urls">URL za DoH za ndani</string>
     <string name="local_lowercase">ya ndani</string>
-    <string name="local_provider_safety_description">Mtoa huduma wa eneo lako ataendeshwa unapounganishwa na mtandao. Kuna zaidi ya watoa huduma 30,000 leo, na hatuna matukio yoyote yanayojulikana ya usalama au ISP. Tunathamini uwezo wa watu kushiriki bila matatizo, na tumeunda itifaki inayoweka usalama kwanza.</string>
     <string name="local_statistics">Takwimu za ndani</string>
     <string name="login_client_error">Kuna kitu kilienda vibaya wakati wa kuthibitisha mteja. Jaribu tena.</string>
     <string name="login_client_outcome_unknown">Hatukuweza kuthibitisha kuwa kifaa hiki kiliingia. Jaribu tena.</string>
@@ -4400,7 +4358,6 @@
     <string name="manage_devices_this_device">Kifaa hiki</string>
     <string name="manage_subscription">Dhibiti usajili</string>
     <string name="member">Mwanachama</string>
-    <string name="method">Njia</string>
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Njia ya kuingia ya Microsoft imeongezwa</string>
     <string name="microsoft_sign_in_unavailable">Kuingia na Microsoft bado hakupatikani. Jaribu njia nyingine ya kuingia.</string>
@@ -4500,7 +4457,6 @@
     <string name="models_exits_title">Maombi yanatoka wapi</string>
     <string name="models_exits_unknown">Njia ambayo programu hii haiwezi kuonyesha bado</string>
     <string name="models_harnesses">Kwenye harness zako</string>
-    <string name="models_harnesses_coming">Modeli zinazotumiwa na harness zako zitaonekana hapa programu hii ikiweza kuziorodhesha.</string>
     <string name="models_holder">mshikaji asiyejulikana</string>
     <string name="models_local_none">Modeli za AI haziwezi kufanya kazi kwenye kifaa hiki.</string>
     <string name="models_local_none_unread">Haikuwezekana kuangalia kama modeli za AI zinaweza kufanya kazi kwenye kifaa hiki.</string>
@@ -4542,7 +4498,6 @@
     <string name="models_unreadable">Mipangilio hii haikuweza kusomwa, kwa hiyo hakuna modeli inayoruhusiwa.</string>
     <string name="models_unsigned">Haijathibitishwa na chanzo kilichotiwa sahihi</string>
     <string name="monthly">Kila mwezi</string>
-    <string name="multiple_ips">IP nyingi</string>
     <string name="multiplier">Vizidishi</string>
     <string name="name_address_end">Acha kutumia anwani hii</string>
     <string name="name_address_end_line">Itafanya kazi kwa siku 90 zaidi. Baada ya hapo huwezi kuirudisha.</string>
@@ -4624,7 +4579,6 @@
     <string name="name_case_withdraw_line">Kesi inafungwa na jina linabaki mahali lilipo.</string>
     <string name="name_case_withdraw_title">Uondoe dai lako la %1$s?</string>
     <string name="name_cases">Kesi</string>
-    <string name="name_changed_hands">Jina hili lilibadilisha mmiliki %1$s.</string>
     <string name="name_claim_cancel">Ghairi dai</string>
     <string name="name_claim_cancel_line">Unaweza kudai tena jina ambalo mtu analo baada ya siku 30.</string>
     <string name="name_claim_cancel_title">Ughairi dai lako la %1$s?</string>
@@ -4718,7 +4672,6 @@
     <string name="name_offer_person">Mtu ataamua kuhusu %1$s.</string>
     <string name="name_open_case">Fungua kesi</string>
     <string name="name_owner_only">Mmiliki au msimamizi pekee anaweza kubadilisha jina.</string>
-    <string name="name_placeholder">Jina lako</string>
     <string name="name_reason_brand">Ni jina la chapa inayojulikana.</string>
     <string name="name_reason_claim_open">Tayari una dai lililo wazi.</string>
     <string name="name_reason_decided">Mtu aliwahi kuamua kuhusu jina hili.</string>
@@ -4795,7 +4748,6 @@
     <string name="name_x_open_again">Fungua X tena</string>
     <string name="name_x_posts">X inaomba turuhusiwe kusoma machapisho kwa sababu inahitaji hilo kwa hili. Hatuyasomi kamwe, na hatuhifadhi ufikiaji wowote.</string>
     <string name="name_x_title">Kabla ya kwenda X</string>
-    <string name="need_more_data_faster">Unahitaji data zaidi, haraka zaidi?</string>
     <string name="net_provided">Data Zilizotolewa</string>
     <string name="netshare_accept">Kubali</string>
     <string name="netshare_accept_line">Kila msimamizi na kifaa chako kitaona kinachoshirikiwa. %1$s itaona jina la mtandao wako. Hakuna chako kinachoshirikiwa.</string>
@@ -4895,19 +4847,16 @@
     <string name="network_api_domain_help">Mfano: bringyour.com au kikoa chako maalum.</string>
     <string name="network_api_domain_label">Kikoa cha mtandao</string>
     <string name="network_api_enter_domain">Weka kikoa cha mtandao</string>
-    <string name="network_api_failed">Imeshindikana: %1$s</string>
     <string name="network_api_insecure_warning">Onyo: kituo kimoja au zaidi maalum hakitumii HTTPS/WSS. Trafiki inaweza kuwa haijasimbwa.</string>
     <string name="network_api_manager_unavailable">Msimamizi wa mtandao hapatikani</string>
     <string name="network_api_switched_to">Imebadilishwa hadi %1$s</string>
     <string name="network_api_use_default">Tumia mtandao wa chaguomsingi</string>
-    <string name="network_create_bonus_message">Mtu fulani amekualika kujiunga 🥳\\nDai bonasi yako kwa kuunda mtandao!</string>
     <string name="network_disclosures_ack">Thibitisha kwa niaba ya mtandao huu</string>
     <string name="network_menu_badge_no_address">Hakuna anwani</string>
     <string name="network_menu_badge_not_from_here">Haifikiki kutoka hapa</string>
     <string name="network_menu_badge_shared_port">Lango linaloshirikiwa</string>
     <string name="network_menu_badge_waiting">Inasubiri</string>
     <string name="network_menu_offline">Nje ya mtandao</string>
-    <string name="network_name_check_error">Haipatikani. Lazima iwe na angalau herufi 3 tofauti na mtandao uliopo. Ifanye iwe ya kipekee au ndefu zaidi.</string>
     <string name="network_name_check_failed">Imeshindwa kukagua upatikanaji. Bado unaweza kuendelea.</string>
     <string name="network_name_label">Jina la mtandao</string>
     <string name="network_name_length_error">Majina ya mtandao lazima yawe na herufi 6 au zaidi.</string>
@@ -4923,7 +4872,6 @@
     <string name="no">Hapana</string>
     <string name="no_apps_found">Hakuna programu zilizopatikana</string>
     <string name="no_blocked_locations">Hakuna maeneo yaliyofungwa</string>
-    <string name="no_compatible_wallet_app_found">Hakuna programu ya pochi inayooana iliyopatikana kwenye kifaa hiki.</string>
     <string name="no_excluded_exit_locations">Bado hakuna maeneo yaliyoondolewa. Tafuta nchi, eneo au jiji ili kuliondoa.</string>
     <string name="no_extender_reachable">Hakuna kipanuzi kinachofikika</string>
     <string name="no_locations_found">Hakuna maeneo yaliyopatikana</string>
@@ -4934,7 +4882,6 @@
     <string name="no_previous_purchases_were_found">Hakuna ununuzi wa awali uliopatikana.</string>
     <string name="no_providers_found">Hatukupata watoa huduma wowote.</string>
     <string name="no_redeemed_balance_codes_found">Hakuna msimbo wa salio uliokombolewa uliopatikana</string>
-    <string name="no_solana_wallet_found">Hakuna programu ya pochi iliyopatikana kwa malipo ya Solana.</string>
     <string name="no_solana_wallets_found">Hakuna pochi za Solana zilizopatikana</string>
     <string name="no_wallets_found_alert_content">Hakuna pochi za Solana zilizopatikana zimewekwa kwenye kifaa hiki. Tafadhali sakinisha pochi na ujaribu tena.</string>
     <string name="none">Hakuna</string>
@@ -5028,7 +4975,6 @@
     <string name="old_versions_when_week">Baada ya siku 7. Unaweza kuisimamisha hadi wakati huo.</string>
     <string name="on">Imewashwa</string>
     <string name="onboarding_step_of">Hatua %1$d kati ya %2$d</string>
-    <string name="one_gib_per_day">1 GiB/siku</string>
     <string name="only_device_enclave">Hifadhi yako iko katika enclave ambayo kifaa hiki pekee kinaweza kuifungua. Ukipoteza kifaa hiki, kila kitu kilichomo kinaweza kupotea, na msimbo wa urejeshaji hausaidii. Ongeza kifaa cha pili.</string>
     <string name="only_device_hosted">Ukipoteza kifaa hiki, hutaweza kutumia Burner na Bot kwenye akaunti hii tena. Tengeneza msimbo wa urejeshaji.</string>
     <string name="only_device_store">Ukipoteza kifaa hiki au ukifuta programu, barua pepe na vipindi vyake vitapotea.</string>
@@ -5159,9 +5105,6 @@
     <string name="overrun_title_member">%1$s amezidi bajeti yako</string>
     <string name="overrun_total">Siku 30 zilizopita · bajeti imevukwa mara %1$d · jumla ya ziada %2$s</string>
     <string name="overrun_unread">Watoa modeli hawakuweza kusomwa.</string>
-    <string name="paid_in_usdc_on_solana">Hulipwa kwa USDC kwenye Solana.</string>
-    <string name="participate">Shiriki</string>
-    <string name="participate_intro">Shiriki katika mtandao na upate ufikiaji wa bure wa toleo la jamii.</string>
     <string name="password_label">Nenosiri</string>
     <string name="password_reset_outcome_unknown">Hatukuweza kuthibitisha kuwa kiungo cha kuweka upya kilitumwa. Angalia kikasha chako kabla ya kuomba kingine.</string>
     <string name="password_support_txt">Nenosiri lazima liwe na angalau herufi 12</string>
@@ -5173,8 +5116,6 @@
     <string name="pay_method_more_coins_a11y">Sarafu nyingine: %1$s</string>
     <string name="pay_method_unavailable">Haipatikani kwa muda</string>
     <string name="pay_method_usdc_solana">USDC kwenye Solana</string>
-    <string name="pay_with_solana_wallet">Lipa kwa pochi ya Solana</string>
-    <string name="pay_with_stripe">Jiunge na Stripe</string>
     <string name="payment_confirmation_delayed">Uthibitishaji unachukua muda mrefu kuliko ilivyotarajiwa. Mpango wako utasasishwa kiotomatiki mara utakapothibitishwa — hakuna haja ya kununua tena.</string>
     <string name="payment_confirmation_processing">Tunathibitisha malipo yako sasa. Mpango wako utasasishwa kiotomatiki — huhitaji kufanya chochote.</string>
     <string name="payment_failed_not_charged">Malipo yako hayakufanikiwa, na hujatozwa chochote. Jaribu tena, au lipa kwa njia nyingine.</string>
@@ -5334,7 +5275,6 @@
     <string name="plans_wait_limit">Subiri kikomo kiwekwe upya</string>
     <string name="plans_waiting_for_copy">Inasubiri kifaa chako kingine</string>
     <string name="please_try_again">Tafadhali jaribu tena.</string>
-    <string name="please_wait">Tafadhali subiri dakika chache kisha ujaribu tena.</string>
     <string name="points">Pointi</string>
     <string name="points_earned">Pointi ulizopata</string>
     <string name="points_leaderboard_description">Pointi za wakati wote. Kitalu ni wiki moja; mfululizo huhesabu vitalu mfululizo vyenye pointi, na wiki ambayo pointi zake hazikuweza kutolewa, au bado zinatolewa, haiuvunji.</string>
@@ -5424,7 +5364,6 @@
     <string name="private_unverified">Haijathibitishwa. Hakuna kilichotumwa. Jaribu tena.</string>
     <string name="private_use_run">Tumia katika utekelezaji huu</string>
     <string name="private_used_at">Ilitumika mwisho %1$s</string>
-    <string name="pro_benefits_simple">Toleo bora zaidi la URnetwork.</string>
     <string name="pro_benefits_tooltip">UR Pro inaongeza 10 TiB kwa mwezi, daraja la ubora la watoa huduma, wasifu wa WireGuard, OpenVPN na SOCKS, na proksi zaidi zilizopangishwa.</string>
     <string name="pro_benefits_with_extension">UR Pro inaongeza 10 TiB kwa mwezi, daraja la ubora la watoa huduma, kiendelezi cha kivinjari na proksi zilizopangishwa: HTTPS, SOCKS, WireGuard na OpenVPN.</string>
     <string name="pro_ending_body">Hausasishwi wenyewe. Sasisha ili uendelee na Pro.</string>
@@ -6047,7 +5986,6 @@
     <string name="recovery_code_wrong">Huu si msimbo wa urejeshaji wa funguo za kifaa hiki.</string>
     <string name="redeem">Komboa</string>
     <string name="redeem_balance_code">Komboa msimbo wa salio</string>
-    <string name="redeem_time">Muda wa kukomboa</string>
     <string name="redeemed">Imekombolewa</string>
     <string name="reengage_auto_connect_android">Android inaweza kuiweka URnetwork ikiwa imeunganishwa, hata baada ya kuwasha upya. Washa “VPN iliyowashwa kila mara” kwa URnetwork kwenye mipangilio ya VPN.</string>
     <string name="reengage_auto_connect_android_action">Fungua mipangilio ya VPN</string>
@@ -6065,16 +6003,12 @@
     <string name="reengage_welcome_back_thanks">Asante kwa kutuambia.</string>
     <string name="reengage_welcome_back_title">Karibu tena</string>
     <string name="refer_and_earn">Alika marafiki</string>
-    <string name="refer_friends_code_hint">Shiriki msimbo wako. Marafiki wanauweka wanapojisajili.</string>
-    <string name="refer_friends_detail">Alika rafiki: kila mmoja wenu atapata 3 GiB zaidi kwa siku baada ya rafiki yako kutumia programu kwa siku 2.</string>
     <string name="refer_friends_header">Rejelea marafiki</string>
-    <string name="refer_friends_increase_free_data">Rejelea marafiki na uone data yako ya bure ikiongezeka.</string>
     <string name="refer_friends_perks">Unapata +%1$s GiB/siku maisha yote</string>
     <string name="refer_friends_they_get_data">Rafiki yako anapata +%1$s GiB/siku maisha yote</string>
     <string name="referral">Rufaa</string>
     <string name="referral_bonus">+%1$d GiB/siku</string>
     <string name="referral_bonus_applied">Bonasi ya rufaa imetumika</string>
-    <string name="referral_code">Msimbo wa rufaa</string>
     <string name="referral_code_capped">Msimbo huu umetumika tayari</string>
     <string name="referral_code_check_failed">Imeshindikana kukagua msimbo huu. Utakaguliwa utakapounda mtandao wako.</string>
     <string name="referral_code_optional">Msimbo wa rufaa (si lazima)</string>
@@ -6096,11 +6030,9 @@
     <string name="regions">Mikoa</string>
     <string name="release_notes">Maelezo ya toleo</string>
     <string name="reliability">Uaminifu</string>
-    <string name="reliability_bonus">+%1$.3f GiB/siku</string>
     <string name="reliability_network_event_not_counted">Tukio la mtandao mzima, halihesabiwi</string>
     <string name="reliability_settings">Changia kipimo data</string>
     <string name="reliability_weight">Uzito wa uaminifu</string>
-    <string name="reliability_with_value">Uaminifu: %1$.3f</string>
     <string name="remote">Mbali</string>
     <string name="remote_dns_servers">Seva za DNS za mbali</string>
     <string name="remote_doh_urls">URL za DoH za mbali</string>
@@ -6319,7 +6251,6 @@
     <string name="review_refused">Hii haiwezi kufanywa jinsi ilivyo. Angalia ulichoweka.</string>
     <string name="review_text_unread">Imeshindwa kupakia maandishi haya. Hayawezi kukubaliwa kabla hujayasoma.</string>
     <string name="route_internet">Intaneti</string>
-    <string name="route_local">Ruhusu trafiki ya ndani wakati haujaungwa</string>
     <string name="route_you">Wewe</string>
     <string name="rules">Sheria</string>
     <string name="run_act_failed_not_sent">Kifaa kingine hakikufikiwa. Hakuna kilichobadilika.</string>
@@ -6459,9 +6390,7 @@
     <string name="set_up_wrote_down">Nimeandika</string>
     <string name="settings">Mipangilio</string>
     <string name="settings_add_quick_tile">Ongeza kigae cha kuunganisha haraka</string>
-    <string name="settings_add_quick_tile_description">Unganisha na utenganishe kutoka kwenye paneli ya Mipangilio ya Haraka na skrini iliyofungwa.</string>
     <string name="settings_add_widgets">Ongeza wijeti kwenye Skrini ya Kwanza</string>
-    <string name="settings_add_widgets_description">Kuunganisha haraka, salio la data, watoa huduma kwenye tufe na mikataba yako mikuu.</string>
     <string name="settings_approval_admission">Ruhusu kifaa kuingia</string>
     <string name="settings_approval_id">Kitambulisho cha idhini</string>
     <string name="settings_approval_proposal">Kitambulisho cha pendekezo</string>
@@ -6472,7 +6401,6 @@
     <string name="settings_approvals_recorded">Uamuzi umerekodiwa</string>
     <string name="settings_auto_approval_ask">Uliza kila wakati</string>
     <string name="settings_auto_approval_check_result">Angalia mpangilio wa sasa ili kuona kama mabadiliko yalihifadhiwa.</string>
-    <string name="settings_auto_approval_read_only">Mpangilio huu ni wa kusoma tu.</string>
     <string name="settings_auto_approval_review">Pitia taarifa</string>
     <string name="settings_auto_approval_review_changed">Kagua tena mpangilio wa sasa. Thamani yake au taarifa inaweza kuwa imebadilika.</string>
     <string name="settings_auto_approval_revision">%1$s, marekebisho %2$s</string>
@@ -6541,7 +6469,6 @@
     <string name="share_text_copied">Maandishi ya kushiriki yamenakiliwa</string>
     <string name="shortcut_connect_long">Unganisha na URnetwork</string>
     <string name="shortcut_disconnect_long">Tenganisha na URnetwork</string>
-    <string name="show_icon_when_connected">Onyesha ikoni ya UR wakati umeunganishwa</string>
     <string name="show_kill_switch_exception">Onyesha kighairi cha Kill switch</string>
     <string name="show_on_points_leaderboard">Onyesha jina la mtandao wangu</string>
     <string name="sidecar_add_sign_in_first">Kwanza ongeza njia ya kuingia kwenye akaunti hii ili uweze kuirudia.</string>
@@ -6605,7 +6532,6 @@
     <string name="sidecar_thread_link_stopped_credit">%1$s imesimamishwa hadi salio liongezwe.</string>
     <string name="sidecar_update_required">Mtandao huu unahitaji toleo jipya zaidi la URnetwork</string>
     <string name="sign_in">Ingia</string>
-    <string name="sign_in_dgen1">Ingia kwa dGEN1</string>
     <string name="sign_in_link_details">Ingia tu ikiwa wewe mwenyewe ulifungua kiungo hiki: kiungo kutoka kwa mtu mwingine kinakuingiza kwenye mtandao wake.</string>
     <string name="sign_in_link_title">Ungependa kuingia kwenye %1$s?</string>
     <string name="sign_in_method_add_failed">Hatukuweza kuongeza njia ya kuingia. Jaribu tena.</string>
@@ -6751,10 +6677,7 @@
     <string name="skills_withdrawn">Imeondolewa kwenye ujuzi ulioangaziwa</string>
     <string name="skip">Ruka</string>
     <string name="slow_internet">Intaneti ya polepole</string>
-    <string name="slow_internet_body">Mtandao wako unachelewesha trafiki. URnetwork bado imeunganishwa.</string>
     <string name="slow_internet_download_delay">Ucheleweshaji wa kupakua</string>
-    <string name="slow_internet_fallback">Muunganisho mbadala</string>
-    <string name="slow_internet_fallback_body">URnetwork inatumia muunganisho mbadala wa polepole zaidi kwa sababu muunganisho wake wa kawaida haupatikani kwenye mtandao huu.</string>
     <string name="slow_internet_fallback_short">Mbadala</string>
     <string name="slow_internet_fallback_title">Inatumia muunganisho mbadala wa polepole zaidi</string>
     <string name="slow_internet_poor_signal">Mtandao dhaifu</string>
@@ -6811,7 +6734,6 @@
     <string name="sn_payout_schedule">Mapato hulipwa kila kipindi kwa SN25α kwenye coldkey yako ya Bittensor unapoyadai.</string>
     <string name="sn_payout_schedule_times">Kipindi hiki kinaisha %1$s. Dai sehemu yako kuanzia %2$s hadi %3$s.</string>
     <string name="sn_status_not_finalized">Hakuna malipo yaliyochapishwa</string>
-    <string name="solana_one_time_payment">Kulipa kwa USDC kwenye Solana ni malipo ya mara moja kwa mwaka, bila jaribio la bila malipo.</string>
     <string name="solana_payment_still_checking">Bado tunakagua malipo yako ya Solana. Uthibitishaji kwenye mtandao unaweza kuchukua dakika moja au mbili.</string>
     <string name="solana_sign_in">Ingia na Solana</string>
     <string name="solana_wallet">Pochi ya Solana</string>
@@ -6835,11 +6757,9 @@
     <string name="split_rule_preset_microsoft_teams_calls">Simu za Microsoft Teams</string>
     <string name="split_rules">Sheria za mgawanyo</string>
     <string name="split_rules_activity_hint">Shughuli za upitishaji huonekana hapa ukiwa umeunganishwa.</string>
-    <string name="split_rules_hint">Gusa trafiki hapa chini ili ipitishwe ndani, ikiepuka tuneli.</string>
     <string name="split_rules_host_hint">Ongeza mwenyeji hapo juu, au gusa trafiki hapa chini ili ipitishwe ndani, ikiepuka tuneli.</string>
     <string name="split_rules_info_note_block_cluster">Kuzuia hutumika kwa kundi zima la mtandao linalohusiana, hivyo trafiki inayohusiana hunaswa pamoja. Sheria nyingine hutumika tu kwa wapangishi na anwani zinazotajwa.</string>
     <string name="split_rules_start_from_preset">Anza kutoka kwa mpangilio uliowekwa tayari</string>
-    <string name="start_earning_join">Ili kuanza kupata, jiunge na mtandao</string>
     <string name="start_free_trial">Anza jaribio la bila malipo</string>
     <string name="stay">Baki</string>
     <string name="stay_in_touch">Kaa nasi</string>
@@ -6852,8 +6772,6 @@
     <string name="staying_on_this_exit_through_extender">Unabaki kwenye njia hii ya kutoka kupitia kipanuzi %1$s. Ikiwa kimojawapo kitakuwa nje ya mtandao, chagua eneo lingine.</string>
     <string name="step_in">Ingia kwenye mtandao jinsi unavyopaswa kuwa.</string>
     <string name="step_into_the_internet">Ingia kwenye mtandao\nkama inavyopaswa kuwa.</string>
-    <string name="step_one">Hatua ya 1</string>
-    <string name="step_two">Hatua ya 2</string>
     <string name="still_working">Bado inashughulikiwa…</string>
     <string name="storage_act_check">Hakuna jibu lililokuja kwa badiliko hilo. Angalia kinachoonyeshwa hapa.</string>
     <string name="storage_act_refused">Mabadiliko hayo hayakufanikiwa.</string>
@@ -7286,7 +7204,6 @@
     <string name="storage_restore_dates_app">Fungua programu kati ya %1$s na %2$s na uweke maneno yako 12 tena. Baada ya hapo unaweza kusoma na kuandika. Weka maneno hayo karibu.</string>
     <string name="storage_restore_device">Kiliidhinishwa %1$s</string>
     <string name="storage_restore_devices">Vifaa vilivyo kwenye uhamishaji huu</string>
-    <string name="storage_restore_enter">Weka maneno yako 12</string>
     <string name="storage_restore_erased">Kilichofutwa tangu wakati huo kinarudi.</string>
     <string name="storage_restore_files_app">Huu si uhamishaji kamili wa mtandao wako. Chagua folda uliyomo pamoja na faili zake zote.</string>
     <string name="storage_restore_folder">Chagua folda ya uhamishaji</string>
@@ -7453,13 +7370,11 @@
     <string name="support_unreached">Usaidizi haukufikiwa. Unachotuma sasa kinasubiri kwenye kifaa hiki.</string>
     <string name="support_unreadable">Jibu halikusomeka. Angalia mazungumzo kabla ya kutuma tena.</string>
     <string name="support_urnetwork">Usaidizi wa URnetwork</string>
-    <string name="support_us">Tuunge mkono katika kujenga aina mpya ya mtandao ambayo hutoa badala ya kuchukua.</string>
     <string name="support_write">Andikia usaidizi</string>
     <string name="supporter">Pro</string>
     <string name="svc_start_action">Anzisha</string>
     <string name="switch_account">Badilisha Akaunti</string>
     <string name="switch_account_details">Je, unataka kukata muunganisho kutoka %1$s na kubadilisha akaunti?</string>
-    <string name="sync_device_location_with_oldest_provider">Sawazisha mahali pa kifaa na mtoa huduma aliyeunganishwa kwa muda mrefu zaidi</string>
     <string name="sync_device_location_with_provider">Sawazisha mahali pa kifaa na mtoa huduma</string>
     <string name="system_stop_notice">VPN imesimamishwa na Android</string>
     <string name="take_back_admitted">Kifaa kingine kimeidhinisha hiki, kwa hivyo huwezi kurudi tena.</string>
@@ -7683,9 +7598,7 @@
     <string name="team_charges_off_title">Ungependa kuacha kulipia tovuti za watu wengine?</string>
     <string name="team_charges_who">Mmiliki, msimamizi au msimamizi wa malipo anaweza kubadilisha hili.</string>
     <string name="team_create_continuity">Boresha mtandao wako binafsi bila kuubadilisha. Vifaa, anwani na barua zake hubaki humo, nawe unakuwa mmiliki wa kwanza.</string>
-    <string name="team_create_credit">Siku za Pro ambazo hazijatumika huwekwa kama salio mtandao binafsi unapoboreshwa.</string>
     <string name="team_create_features">Ongeza watu na vifaa, lipe kila jukumu masafa yake ya anwani na utumie njia yako ya kuingia na kikoa chako. Kila nafasi huongeza viwango vya juu vya timu kwa kiasi kinachokaribia cha mpango mmoja wa Pro.</string>
-    <string name="team_create_seats">Usajili wa Google Play unajumuisha nafasi tatu. Nafasi za ziada zinauzwa kwenye ur.io.</string>
     <string name="team_custom_domain">Kikoa maalum</string>
     <string name="team_delete_action">Futa timu</string>
     <string name="team_delete_effect">Kufuta %1$s huondoa data yake na ufikiaji wa wanachama wote. Kila mtu atabaki na akaunti yake.</string>
@@ -7951,10 +7864,8 @@
     <string name="team_removals_owed">Uondoaji wa kutia saini</string>
     <string name="team_remove">Ondoa kwenye timu</string>
     <string name="team_remove_agents">Mawakala wanaobaki kwenye timu</string>
-    <string name="team_remove_agents_count">Mawakala wake wanaobaki: %1$s</string>
     <string name="team_remove_anyway">Nimesoma hili. Mwondoe hata hivyo.</string>
     <string name="team_remove_devices">Vifaa vinavyopoteza ufikiaji</string>
-    <string name="team_remove_devices_count">Vifaa vinavyopoteza ufikiaji: %1$s</string>
     <string name="team_remove_effect">Atapoteza ufikiaji wa timu hii kwenye vifaa vyake vyote. Akaunti yake inabaki.</string>
     <string name="team_remove_invites">Mialiko iliyo wazi aliyotuma au kupokea inakoma pia.</string>
     <string name="team_remove_keeps">Vifaa vyake havipati kitu kipya kutoka mtandao huu. Vinabaki na vilivyokwisha kupakua.</string>
@@ -8436,7 +8347,6 @@
     <string name="templates_without_rule">Bila sheria</string>
     <string name="templates_without_skill">Bila ujuzi</string>
     <string name="templates_wordings">Kwa sheria na bila sheria</string>
-    <string name="test_animation">Jaribu uhuishaji</string>
     <string name="thanks_for_building_the_new_internet_with_us">Asante kwa kujenga intaneti mpya pamoja nasi</string>
     <string name="thanks_for_the_feedback">Asante kwa maoni yako!</string>
     <string name="this_region">eneo hili</string>
@@ -8447,10 +8357,8 @@
     <string name="thread_search_passed_unavailable">%1$s haikujibu, kwa hivyo %2$s ilijibu. Huenda %1$s pia ilisoma utafutaji.</string>
     <string name="tile_status_connected">Imeunganishwa</string>
     <string name="tile_status_disconnected">Haijaunganishwa</string>
-    <string name="title_login">Ingia</string>
     <string name="top200">Top 200</string>
     <string name="top200_bound_detail">Utoaji hulipwa moja kwa moja kwenye coldkey yako. Ufungaji mmoja hudumu hadi vipindi 12, kisha lazima usasishwe.</string>
-    <string name="top200_bound_status">UID %1$d · nafasi #%2$d</string>
     <string name="top200_claim_again_body">Usajili wa mchimbaji mwingine umechukua mahali pa wako. Kupata nafasi tena kunamaanisha kulipa gharama ya usajili tena, na hairudishwi.</string>
     <string name="top200_claim_again_title">Umepoteza nafasi yako</string>
     <string name="top200_claim_choosing_body">Hii huchukua takriban saa 12 baada ya kupata nafasi. Vifaa vyako huripoti, kisha URnetwork huchagua kimoja kwa kila kiambishi awali cha IP. Fungua programu tena baada ya hapo ili kumaliza.</string>
@@ -8522,7 +8430,6 @@
     <string name="top200_claim_window_title">Usajili utafunguliwa baadaye</string>
     <string name="top200_copy_address">Nakili anwani</string>
     <string name="top200_demotion_warning">Alama zako ziko karibu na kizingiti cha kuondolewa. Ongeza IP zinazoweza kupitishwa ili kubaki na nafasi.</string>
-    <string name="top200_detail">Upana wa IP zinazoweza kupitishwa za mtandao wako uko karibu na nafasi #%1$d kati ya nafasi %2$d za juu. Wachimbaji wa juu hupata SN25α moja kwa moja, kila tempo.</string>
     <string name="top200_sign_action">Saini kwa kifaa hiki</string>
     <string name="top200_sign_binding">Saini ufungaji wa kundi</string>
     <string name="top200_sign_binding_label">Ufungaji wa kusaini</string>
@@ -8543,15 +8450,10 @@
     <string name="top200_sign_paste">Bandika</string>
     <string name="top200_sign_review">Kabla ya kusaini, hakikisha kitambulisho cha kundi, hotkey na epoch zinalingana na ukurasa wa Top 200.</string>
     <string name="top200_sign_this_device">Kifaa hiki</string>
-    <string name="top200_you_qualify">Unastahili</string>
     <string name="top_matches">Milinganisho Bora</string>
-    <string name="total_account_points">Jumla ya pointi za akaunti</string>
-    <string name="total_clients">Jumla ya wateja</string>
     <string name="total_referrals">Jumla ya marejeleo</string>
     <string name="traffic_dns">DNS ya trafiki</string>
     <string name="transaction">Muamala</string>
-    <string name="transfer">Hamisha</string>
-    <string name="transfer_funds">Hamisha Fedha</string>
     <string name="transfer_submitted">Uhamisho Umewasilishwa</string>
     <string name="transfer_submitted_details">Uhamisho wako umeanza na utakamilika mara tu muamala utakapochakatwa kwenye mnyororo.</string>
     <string name="transport">Usafirishaji</string>
@@ -8586,7 +8488,6 @@
     <string name="trial_used_card_body">Kadi hii tayari ilipata jaribio la bila malipo, kwa hivyo hatukuanza jipya. Hujatozwa chochote. Je, ungependa kujisajili sasa?</string>
     <string name="trial_used_title">Jaribio la bila malipo tayari limetumika</string>
     <string name="try_again">Jaribu tena</string>
-    <string name="try_guest_mode">Jaribu Hali ya Mgeni</string>
     <string name="tuning_about">Takriban %1$s</string>
     <string name="tuning_about_most">Takriban %1$s, isiyozidi %2$s</string>
     <string name="tuning_again">Rekebisha tena</string>
@@ -8744,12 +8645,10 @@
     <string name="unsent_there_unread">Toleo lingine haliwezi kusomwa sasa.</string>
     <string name="unsent_title">Mabadiliko ambayo hayamo kwenye hifadhi yako</string>
     <string name="unstable_connection">Muunganisho usio thabiti</string>
-    <string name="unstable_providers_warning">* (huenda isiwe imara)</string>
     <string name="update">Sasisha</string>
     <string name="update_notification_settings">Sasisha ruhusa za arifa katika Mipangilio yako ya Android</string>
     <string name="update_referral_network">Sasisha mtandao wa rufaa</string>
     <string name="upgrade_now">Boresha sasa</string>
-    <string name="upgrade_subscription">Boresha Usajili</string>
     <string name="usdc_solana_network_only">Tuma USDC kwenye mtandao wa Solana pekee. USDC zilizotumwa kwenye mtandao mwingine hazitafika.</string>
     <string name="use_extender_settings">Tumia mipangilio ya kipanuzi</string>
     <string name="use_most_stable_provider">Hutumia mtoa huduma thabiti zaidi</string>
@@ -8764,9 +8663,6 @@
     <string name="verified_project_on">Mradi uliothibitishwa kwenye %1$s</string>
     <string name="verify_error">Kuna kitu kilienda vibaya. Jaribu tena.</string>
     <string name="verify_input_invalid">Kulikuwa na tatizo katika kuthibitisha nambari yako ya uthibitisho.</string>
-    <string name="verify_seeker">Thibitisha Seeker</string>
-    <string name="verify_seeker_token_btn">Thibitisha Tokeni ya Agizo la Mapema la Seeker</string>
-    <string name="verify_send_error">Hitilafu</string>
     <string name="verify_send_outcome_unknown">Hatukuweza kuthibitisha kuwa msimbo ulitumwa. Angalia kikasha chako kabla ya kuomba mwingine.</string>
     <string name="version_info">Taarifa za toleo na ujenzi</string>
     <string name="via_exit">kupitia %1$s</string>
@@ -8800,7 +8696,6 @@
     <string name="vless_server_address">Anwani ya seva</string>
     <string name="vless_server_name">Jina la seva (SNI)</string>
     <string name="vless_settings_description">Unganisha kwenye URnetwork kupitia seva yako ya VLESS wakati miunganisho ya moja kwa moja imezuiwa. Trafiki yako kwenda URnetwork inabaki imesimbwa kutoka mwanzo hadi mwisho.</string>
-    <string name="vless_settings_next_connect">VPN itatumia mipangilio mipya ya VLESS itakapounganisha tena.</string>
     <string name="vless_settings_saved">Mipangilio ya VLESS imehifadhiwa</string>
     <string name="vless_short_id">Kitambulisho kifupi</string>
     <string name="vless_user_id">Kitambulisho cha mtumiaji (UUID)</string>
@@ -8865,13 +8760,11 @@
     <string name="widget_connect_once">Unganisha mara moja ili kuona trafiki yako hapa</string>
     <string name="widget_connect_to_see_contracts">Unganisha ili kuona mikataba yako</string>
     <string name="widget_contracts_description">Mikataba yako mikuu ya mteja, ikitiririka inapokuja na kuondoka.</string>
-    <string name="widget_control_description">Unganisha au tenganisha VPN ya URnetwork.</string>
     <string name="widget_dashboard_description">Salio la data, eneo lililounganishwa na trafiki, pamoja na kuunganisha haraka.</string>
     <string name="widget_globe_description">Watoa huduma wako waliounganishwa kwenye tufe.</string>
     <string name="widget_more_providers">+%1$d zaidi</string>
     <string name="widget_no_contracts">Hakuna mikataba</string>
     <string name="widget_no_providers">Hakuna watoa huduma</string>
-    <string name="widget_not_providing">Haitoi huduma</string>
     <string name="widget_not_signed_in">Hujaingia</string>
     <string name="widget_open">Fungua</string>
     <string name="widget_open_to_set_up">Fungua URnetwork ili kuweka mipangilio</string>
@@ -8881,7 +8774,6 @@
     <string name="widget_provider_mode_title">Mtoa huduma · %1$s</string>
     <string name="widget_provider_stats_when_enabled">Takwimu za mtoa huduma zitaonekana mtoa huduma atakapowashwa.</string>
     <string name="widget_quick_tile_added">Kigae cha kuunganisha haraka kimeongezwa</string>
-    <string name="widget_toggle_intent_title">Washa au zima VPN ya URnetwork</string>
     <string name="widget_traffic_today">Trafiki ya leo</string>
     <string name="widget_updated_ago">Imesasishwa %1$s</string>
     <string name="widget_updated_just_now">Imesasishwa sasa hivi</string>
@@ -9012,14 +8904,6 @@
         <item quantity="one">%1$d imeshindwa</item>
         <item quantity="other">%1$d zimeshindwa</item>
     </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">imebaki takriban saa %1$d</item>
-        <item quantity="other">zimebaki takriban saa %1$d</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">zimebaki takriban dakika %1$d</item>
-        <item quantity="other">zimebaki takriban dakika %1$d</item>
-    </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d imerukwa</item>
         <item quantity="other">%1$d zimerukwa</item>
@@ -9108,10 +8992,6 @@
         <item quantity="one">Imeunganishwa na mtoa huduma %1$d</item>
         <item quantity="other">Imeunganishwa na watoa huduma %1$d</item>
     </plurals>
-    <plurals name="contract_count">
-        <item quantity="one">%1$d mkataba</item>
-        <item quantity="other">%1$d mikataba</item>
-    </plurals>
     <plurals name="deleted_network_unread">
         <item quantity="one">Haikuwezekana kukagua kama kipindi %1$d hapa kina kazi ambayo haijahifadhiwa. Ikiwa ipo, nayo itafutwa.</item>
         <item quantity="other">Haikuwezekana kukagua kama vipindi %1$d hapa vina kazi ambayo haijahifadhiwa. Ikiwa ipo, nayo itafutwa.</item>
@@ -9151,10 +9031,6 @@
     <plurals name="gossip_events_per_minute">
         <item quantity="one">Tukio %1$d/dak</item>
         <item quantity="other">Matukio %1$d/dak</item>
-    </plurals>
-    <plurals name="host_count">
-        <item quantity="one">%1$d kikoa</item>
-        <item quantity="other">%1$d vikoa</item>
     </plurals>
     <plurals name="import_extenders_imported">
         <item quantity="one">Kipanuzi %1$d kimeletwa</item>

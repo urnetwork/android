@@ -188,7 +188,6 @@
     <string name="agent_prefs_standing">Завершать без запроса</string>
     <string name="agent_prefs_unavailable">Не удалось проверить настройки. Загрузите их снова перед изменением.</string>
     <string name="agent_prefs_update">Обновите приложение, чтобы изменить это.</string>
-    <string name="allow_local_connections">Разрешить локальные подключения</string>
     <string name="allow_providing_cell">Разрешить предоставление в сотовой сети</string>
     <string name="allowed">Разрешено</string>
     <string name="allowed_blocked_counts">%1$d разрешено · %2$d заблокировано</string>
@@ -934,7 +933,6 @@
     <string name="approvals_lasting_unsure">Ответ не пришёл. Возможно, это закончилось, а возможно, нет.</string>
     <string name="approvals_lasting_uses">Осталось использований: %1$d из %2$d</string>
     <string name="apps">Приложения</string>
-    <string name="are_you_sure_delete_account">Вы уверены, что хотите удалить свой аккаунт?</string>
     <string name="are_you_sure_you_want_to_remove">Вы уверены, что хотите удалить %1$s как способ входа?</string>
     <string name="assistants_address">Адрес</string>
     <string name="assistants_awake">Ассистентам доступен только включённый компьютер, который в сети.</string>
@@ -1008,7 +1006,6 @@
     <string name="auth_code_login_button_text">Войти с кодом аутентификации</string>
     <string name="auth_code_login_sheet_header">Вход по коду аутентификации</string>
     <string name="auth_code_outcome_unknown">Не удалось подтвердить вход. Возможно, код уже использован: получите новый код и попробуйте ещё раз.</string>
-    <string name="authentication">Аутентификация</string>
     <string name="authentication_code">Код аутентификации</string>
     <string name="authentication_code_input_placeholder">Введите ваш одноразовый код аутентификации</string>
     <string name="auto">Автоматически</string>
@@ -1079,7 +1076,6 @@
     <string name="become_supporter">Получить UR Pro</string>
     <string name="best_available_provider">Лучший доступный провайдер</string>
     <string name="bittensor_choose_wallet">Выберите кошелек Bittensor</string>
-    <string name="bittensor_continue_in_browser">Продолжите в браузере и подтвердите запрос в расширении %1$s.</string>
     <string name="bittensor_convert_action">Конвертировать в TAO</string>
     <string name="bittensor_convert_balance">На этом ключе</string>
     <string name="bittensor_convert_body">TAO поступят на этот же ключ. Чтобы отправить их, используйте кошелек Bittensor с вашей фразой восстановления.</string>
@@ -1226,7 +1222,6 @@
     <string name="blocked_locations">Заблокированные локации</string>
     <string name="blocked_locations_load_failed">Не удалось загрузить заблокированные локации. Потяните вниз, чтобы попробовать ещё раз.</string>
     <string name="blocks">Блоки</string>
-    <string name="bonus_referral_code_label">Бонусный реферальный код</string>
     <string name="bot_agent_addresses">Адреса</string>
     <string name="bot_agent_end">Завершить</string>
     <string name="bot_agent_end_body">Это действие нельзя отменить. Его работа на этом устройстве прекратится, и он исчезнет из ваших списков. Всё, что он написал, останется. Сеанс в другой программе, например Claude Code, продолжится без него.</string>
@@ -1375,7 +1370,6 @@
     <string name="bot_harnesses_search">Поиск оболочек и сеансов</string>
     <string name="bot_harnesses_title">Оболочки</string>
     <string name="bot_harnesses_working">Работает</string>
-    <string name="bot_programs_line">Каждая программа, которую запускают ваши агенты, с её источником, расписанием, ходом выполнения и расходами.</string>
     <string name="bot_programs_title">Программы</string>
     <string name="bot_question_answer_by">Ответьте до %1$s</string>
     <string name="bot_run_agents_active">Активные сеансы: %1$d</string>
@@ -1735,7 +1729,6 @@
     <string name="bridge_list_truncated">Некоторые конечные точки не отображаются</string>
     <string name="bridge_list_unavailable">Список этого устройства недоступен</string>
     <string name="bridge_listed">В списке</string>
-    <string name="bridge_live_updates">Обновления в реальном времени</string>
     <string name="bridge_member_device">Устройство участника</string>
     <string name="bridge_named_socket">Именованный сокет</string>
     <string name="bridge_new_enclave">Новый анклав</string>
@@ -1844,7 +1837,6 @@
     <string name="burner_autofill_unavailable">Burner сейчас не может заполнить. Откройте URnetwork и повторите попытку.</string>
     <string name="burner_bad_address">Проверьте этот адрес: %1$s</string>
     <string name="burner_bcc">Скрытая копия</string>
-    <string name="burner_bot_audit_line">Burner и Bot новые и ещё не проходили аудит. Аудит Cure53 в ноябре 2026 года охватил протокол connect, плоскость данных, шифрование сеансов и идентификацию узлов URnetwork; 9 найденных проблем исправлены, и исправления проверены.</string>
     <string name="burner_cancel_send">Отменить отправку</string>
     <string name="burner_cancel_send_late">Письмо уже не ожидает отправки, поэтому отменить её нельзя.</string>
     <string name="burner_categories">Категории</string>
@@ -2543,7 +2535,6 @@
     <string name="calendar_links_default">Календарь по умолчанию</string>
     <string name="calendar_links_empty">Нет связанных календарей</string>
     <string name="calendar_links_failed">Не удалось загрузить календари</string>
-    <string name="calendar_links_loading">Загрузка календарей</string>
     <string name="calendar_links_read_only">Только чтение</string>
     <string name="calendar_links_refused">Это устройство не может читать ссылки на календари</string>
     <string name="calendar_links_title">Календари</string>
@@ -2575,7 +2566,6 @@
     <string name="change">Изменить</string>
     <string name="change_network_api">Изменить API сети</string>
     <string name="change_network_api_title">Изменить API сети</string>
-    <string name="change_network_name_hint">Нажмите на значок редактирования, чтобы изменить имя сети</string>
     <string name="change_password">Изменить пароль</string>
     <string name="check_internet">Проверьте ваше интернет-соединение</string>
     <string name="check_ip">Проверить мой IP</string>
@@ -2588,7 +2578,6 @@
     <string name="checkout_error_trial_used_account">В этом аккаунте уже был бесплатный пробный период, поэтому ничего не списано. Попробуйте ещё раз, чтобы оформить подписку без бесплатных дней.</string>
     <string name="checkout_error_trial_used_card">С этой картой уже был бесплатный пробный период, поэтому ничего не списано. Попробуйте ещё раз, чтобы оформить подписку без бесплатных дней.</string>
     <string name="choose_file">Выбрать файл</string>
-    <string name="choose_image_file">Выбрать файл изображения</string>
     <string name="choose_photo">Выбрать фото</string>
     <string name="cities">Города</string>
     <string name="claim">Получить</string>
@@ -2751,10 +2740,7 @@
     <string name="code">Код</string>
     <string name="collapsed">Свёрнуто</string>
     <string name="coming_soon">Скоро</string>
-    <string name="commitment_issues">Не хотите регистрироваться?</string>
     <string name="community_edition">Версия для сообщества</string>
-    <string name="community_edition_details">Получите бесплатный доступ к версии для сообщества.</string>
-    <string name="companion">Партнёр</string>
     <string name="compute_activity_unread">Не удалось прочитать списания.</string>
     <string name="compute_add_credit">Пополнить</string>
     <string name="compute_auto_renew_turn_on">Включить</string>
@@ -2797,7 +2783,6 @@
     <string name="compute_charge_asked">Запрошена модель %1$s</string>
     <string name="compute_charge_overrun">%1$s сверх резерва</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
-    <string name="compute_checkout_threshold">Включить автопополнение с этой покупкой</string>
     <string name="compute_cloud_checked">Ваши устройства проверяют всё, что она загружает.</string>
     <string name="compute_cloud_partly_checked">Ваши устройства проверяют отчёт её чипа и прошивку. За остальное, что она загружает, ручается Google.</string>
     <string name="compute_credit_adjustment">Начислено поддержкой</string>
@@ -3040,7 +3025,6 @@
     <string name="connect_optimize_hint">Проверяет подключённых провайдеров и убирает медленных.</string>
     <string name="connect_optimize_none">Ни один провайдер не убран</string>
     <string name="connect_optimizing">Оптимизация…</string>
-    <string name="connect_options">Параметры подключения</string>
     <string name="connect_pill_auto_accessibility">Режим подключения: «Авто», с провайдерами уровня «Качество». Переключить на «Скорость».</string>
     <string name="connect_pill_post_quantum">Постквантовое</string>
     <string name="connect_pill_quality">Качество</string>
@@ -3069,7 +3053,6 @@
     <string name="connected_apps_wrong_network">Выполнен вход в другую сеть</string>
     <string name="connecting_from">Подключение из</string>
     <string name="connecting_status_indicator">Подключение к провайдерам</string>
-    <string name="connection_mode">Режим подключения</string>
     <string name="connection_region">Регион подключения</string>
     <string name="connection_region_default_resolvers">Резолверы по умолчанию</string>
     <string name="connection_region_description">Влияет только на то, как приложение связывается с URnetwork, а не на ваш трафик.</string>
@@ -3110,10 +3093,8 @@
     <string name="connections_suspended">Приостановлено</string>
     <string name="connections_suspended_detail">Сервис перестал принимать URnetwork. От вас ничего не требуется.</string>
     <string name="connections_use_here">Использовать на этом устройстве</string>
-    <string name="connectivity_label">Подключение</string>
     <string name="continue_txt">Продолжить</string>
     <string name="continue_with_free_plan">Продолжить с бесплатным планом</string>
-    <string name="contract">Контракт</string>
     <string name="contract_stack_max">макс. %1$s</string>
     <string name="contracts_appear_connected">Контракты появятся здесь при подключении.</string>
     <string name="contracts_appear_providing">Контракты появятся здесь во время предоставления.</string>
@@ -3124,7 +3105,6 @@
     <string name="control_doh_urls">Bootstrap-серверы DNS-over-HTTPS</string>
     <string name="control_doh_urls_description">URnetwork ищет имена своих серверов через DNS-over-HTTPS. Если встроенные серверы заблокированы в вашей сети, добавьте серверы, которые в ней работают. URnetwork обращается к ним в первую очередь, и они видят эти запросы.</string>
     <string name="control_doh_urls_hint">Один URL в строке: https:// и IP-адрес, например https://223.5.5.5/dns-query.</string>
-    <string name="control_doh_urls_next_connect">VPN будет использовать новые bootstrap-серверы при следующем подключении.</string>
     <string name="control_doh_urls_reset">Только встроенные серверы</string>
     <string name="control_doh_urls_saved">Bootstrap-серверы DNS-over-HTTPS сохранены</string>
     <string name="control_doh_use_china">Использовать китайские DNS-серверы</string>
@@ -3155,7 +3135,6 @@
     <string name="create_network_waiting">Возможно, ваш аккаунт уже создан. Чтобы завершить, введите тот же пароль и продолжите.</string>
     <string name="create_network_wallet_sign_in_again">Возможно, ваш аккаунт уже создан. Чтобы продолжить, снова войдите с помощью кошелька.</string>
     <string name="crypto_does_not_renew">Не продлевается. По окончании оплатите снова.</string>
-    <string name="crypto_fine_print_data">Разовый платёж. Данные действительны один год.</string>
     <string name="crypto_fine_print_yearly">Разовый платёж за год Pro. Не продлевается, бесплатного пробного периода нет.</string>
     <string name="crypto_invoice_bitcoin_awaiting_confirmation">Срок действия курса истёк. Платёж, отправленный до истечения срока, будет зачислен по этой цене после подтверждения — это может занять до 3 часов. Если вы ничего не отправляли, оплатите другим способом.</string>
     <string name="crypto_invoice_bitcoin_confirmation_time">Подтверждение платежа в Bitcoin может занять до 3 часов. Платёж, отправленный до истечения срока действия курса, зачисляется по этой цене.</string>
@@ -3204,7 +3183,6 @@
     <string name="custom_dns">Пользовательский DNS</string>
     <string name="daily_data_balance_label">Дневной баланс данных:</string>
     <string name="data">Данные</string>
-    <string name="data_bar_explanation">Эта шкала в приложении показывает, сколько бесплатных данных вы получаете от своего провайдера. Вы можете проверить это в любое время и настроить параметры для максимизации заработка.</string>
     <string name="data_info_available">Данные, которые вы ещё можете использовать.</string>
     <string name="data_info_pending">Данные, зарезервированные для ваших открытых подключений. То, что они не используют, возвращается, когда они закрываются.</string>
     <string name="data_info_refresh_at">Бесплатные данные обновляются ежедневно в 00:00 UTC (через %1$s).</string>
@@ -3216,11 +3194,9 @@
     <string name="data_low_body">Осталось %1$s. Бесплатные данные обновятся через %2$s. UR Pro добавляет 10 TiB в месяц.</string>
     <string name="data_low_notification_body">Осталось %1$s. Бесплатные данные обновятся через %2$s.</string>
     <string name="data_low_title">Большая часть бесплатных данных на сегодня израсходована</string>
-    <string name="data_usage">Использование данных</string>
     <string name="default_daily_data">По умолчанию вы получаете %1$s каждый день.</string>
     <string name="default_option">По умолчанию</string>
     <string name="delete">Удалить</string>
-    <string name="delete_account">Удалить аккаунт</string>
     <string name="delete_account_action">Удалить мой аккаунт</string>
     <string name="delete_account_connections">При удалении аккаунта завершатся и эти входы:</string>
     <string name="delete_account_connections_anyway">Всё равно удалить</string>
@@ -3276,7 +3252,6 @@
     <string name="delivery_review_scope">Проверяющему доступны только задача, результат и доказательства. Переписку он не видит. Когда проверка включена, наставник не проверяет работу перед сдачей.</string>
     <string name="delivery_review_send_anyway">Всё равно отправить</string>
     <string name="delivery_review_title">Независимая проверка перед сдачей</string>
-    <string name="dev_behaviour">Поведение</string>
     <string name="dev_blast_radius">Радиус поражения</string>
     <string name="dev_blast_radius_detail">Потерянные соединения на один сбой провайдера. Чем меньше, тем лучше</string>
     <string name="dev_blast_radius_value">%1$s на сбой</string>
@@ -3359,7 +3334,6 @@
     <string name="dev_state_proven">проверен</string>
     <string name="dev_state_tier">уровень %1$s</string>
     <string name="dev_state_warned">предупреждён</string>
-    <string name="dev_timing">Тайминги</string>
     <string name="dev_verdicts_held">Отложенные вердикты</string>
     <string name="dev_verdicts_held_detail">Осуждения, отложенные потому, что молчал собственный аплинк телефона, а не провайдер (аплинк / транспорт)</string>
     <string name="dev_verdicts_held_value">%1$d / %2$d</string>
@@ -3511,7 +3485,6 @@
     <string name="done">Готово</string>
     <string name="dont_see_it">Не видите письмо?</string>
     <string name="dont_send">Не отправлять</string>
-    <string name="earn_more_bullet_stay_connected">Оставайтесь на связи ежедневно = Зарабатывайте до %1$s GiB/день</string>
     <string name="earning_multipliers">Множители заработка</string>
     <string name="earnings">Заработок</string>
     <string name="earnings_address_placeholder">Введите адрес Bittensor</string>
@@ -3526,7 +3499,6 @@
     <string name="edit_device_name">Изменить имя устройства</string>
     <string name="edit_emoji">Изменить эмодзи</string>
     <string name="edit_network_name">Изменить имя сети</string>
-    <string name="edit_profile">Редактировать профиль</string>
     <string name="edit_split_rule">Изменить правило разделения</string>
     <string name="email_change">Изменить почту</string>
     <string name="email_change_body">Введите новый адрес почты. Мы отправим код на текущий адрес и ещё один на новый. Адрес изменится, когда вы введёте оба кода. Пароль останется прежним.</string>
@@ -3599,7 +3571,6 @@
     <string name="error_deleting_account">К сожалению, произошла ошибка при удалении вашего аккаунта.</string>
     <string name="error_loading_account_plan">Ошибка загрузки вашего тарифного плана.</string>
     <string name="error_logging_in_please_try_again">Ошибка входа, попробуйте еще раз.</string>
-    <string name="error_redeeming_transfer_balance_code">Ошибка при активации кода перевода баланса.</string>
     <string name="error_sending_password_reset_link">Ошибка при отправке ссылки для сброса пароля</string>
     <string name="error_sending_verification_code">Произошла ошибка при отправке кода подтверждения.</string>
     <string name="error_signing_in_with_google">Ошибка входа через Google</string>
@@ -3614,7 +3585,6 @@
     <string name="excluded_exit_locations_description">Подключения не будут использовать выходы в этих местах, если вы не выберете одно из них напрямую.</string>
     <string name="expanded">Развёрнуто</string>
     <string name="expires">Истекает</string>
-    <string name="expiry_time">Время истечения</string>
     <string name="export_logs">Экспорт логов</string>
     <string name="extender_address_copied">Адрес экстендера скопирован</string>
     <string name="extender_address_label">Экстендер %1$s</string>
@@ -3623,11 +3593,9 @@
     <string name="extender_hosts">Хосты экстендеров</string>
     <string name="extender_hosts_hint">Одно имя хоста или IP-адрес на строку. Они добавляются к найденным экстендерам.</string>
     <string name="extender_settings">Настройки экстендера</string>
-    <string name="extender_settings_next_connect">Туннель применит новые настройки экстендера при следующем подключении.</string>
     <string name="extender_settings_saved">Настройки экстендера сохранены</string>
     <string name="extenders">Экстендеры</string>
     <string name="extenders_active_of_reserve">%1$d из %2$d</string>
-    <string name="extenders_no_session">Войдите и подключитесь, чтобы управлять экстендерами.</string>
     <string name="extenders_reset_done">Экстендеры сброшены</string>
     <string name="fast_dns_on_connect">Быстрый DNS при подключении</string>
     <string name="fast_dns_on_connect_description">Отвечает на DNS-запросы через локальную сеть, пока запускается DNS туннеля. Это может раскрыть ваши запросы локальной сети и вернуть ответы, не соответствующие вашему местоположению выхода. Если выключено, DNS разрешается только через туннель.</string>
@@ -3797,10 +3765,8 @@
     <string name="finish_signing_in_notice">Это устройство ещё не завершило вход в ваш аккаунт.</string>
     <string name="fixed_ip">Фиксированный IP</string>
     <string name="fixed_ip_subtitle">Сохраняет один выход на всю сессию; меняется, только если этот провайдер отключится.</string>
-    <string name="forget_password">Забыли пароль?</string>
     <string name="forgot_password">Забыли пароль?</string>
     <string name="free">Бесплатно</string>
-    <string name="friends_save_too">Ваши друзья тоже экономят — выигрывают все.</string>
     <string name="gas_key">Ключ для оплаты газа</string>
     <string name="general">Общие</string>
     <string name="generate">Создать</string>
@@ -3809,7 +3775,6 @@
     <string name="get_connected">Подключиться</string>
     <string name="get_pro">Получить Pro</string>
     <string name="get_started">Начать</string>
-    <string name="get_urnetwork_free_for_life_by_participating">Получите URnetwork бесплатно навсегда, участвуя</string>
     <string name="gift_does_not_renew">Подарок. Не продлевается.</string>
     <string name="gift_pro_redeemed">Год Pro теперь ваш.</string>
     <string name="gift_pro_redeemed_queued">Ваш подарочный год Pro начнётся %1$s, после окончания текущего периода Pro.</string>
@@ -3974,7 +3939,6 @@
     <string name="go_app_built_at">Собрано</string>
     <string name="go_app_built_by">Собрал %1$s</string>
     <string name="go_app_cannot_build_engine">Программное обеспечение этого устройства слишком старое для приложений Go. Обновите его или используйте другое устройство.</string>
-    <string name="go_app_cannot_build_play">Эта версия приложения не может собирать приложения Go. Версия из Google Play может, как и URnetwork на компьютере.</string>
     <string name="go_app_cannot_build_tools">В этом приложении нет компилятора Go. Собрать это можно в URnetwork на другом вашем устройстве.</string>
     <string name="go_app_changed">Изменён</string>
     <string name="go_app_changes">Что изменилось в исходном коде</string>
@@ -4080,7 +4044,6 @@
     <string name="go_apps_title">Приложения на Go</string>
     <string name="go_back">Назад</string>
     <string name="google">Google</string>
-    <string name="google_auth_btn_text">Войти через Google</string>
     <string name="google_sign_in_method_added">Способ входа через Google добавлен</string>
     <string name="gossip_connecting">Подключение</string>
     <string name="gossip_network">Gossip-сеть</string>
@@ -4162,7 +4125,6 @@
     <string name="includes_free_trial_days">Включает бесплатный пробный период: %1$d дн.</string>
     <string name="instant_account_failed">Не удалось создать аккаунт. Попробуйте ещё раз.</string>
     <string name="instant_account_no_email_password">Не нужны ни почта, ни пароль. Ваш аккаунт защищён сид-фразой.</string>
-    <string name="insufficient_balance">Недостаточный баланс данных</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">Чтобы повысить тариф, сначала выберите «Отключить» и выключите Kill switch, если он включён. До этого оплата не пройдёт.</string>
     <string name="insufficient_balance_exhausted">Данные закончились до бесплатного обновления или повышения тарифа.</string>
     <string name="insufficient_balance_held_notice">Ваш трафик удерживается в туннеле, пока вы не повысите тариф или не отключитесь.</string>
@@ -4170,7 +4132,6 @@
     <string name="insufficient_balance_refreshes_in">Бесплатные данные обновятся через %1$s.</string>
     <string name="insufficient_balance_reserved">%1$s зарезервировано для ваших открытых подключений. То, что они не используют, возвращается по мере их закрытия.</string>
     <string name="insufficient_balance_will_reconnect">Вы будете переподключены, когда данные снова станут доступны.</string>
-    <string name="insufficient_funds">Недостаточно средств</string>
     <string name="intro_quick_connect_details">Включайте и выключайте URnetwork в быстрых настройках и следите за ним с главного экрана.</string>
     <string name="intro_quick_connect_title">Подключение одним касанием</string>
     <string name="intro_quick_tile_added">Добавлено в быстрые настройки</string>
@@ -4190,7 +4151,6 @@
     <string name="ipv4">IPv4</string>
     <string name="ipv6">IPv6</string>
     <string name="join_community_discord">Присоединяйтесь к сообществу в</string>
-    <string name="join_solana_wallet">Присоединиться через кошелек Solana</string>
     <string name="join_urnetwork">Присоединяйтесь к URnetwork</string>
     <string name="kept_busy">Сейчас используется</string>
     <string name="kept_delete_ask">Удалить эту папку?</string>
@@ -4278,7 +4238,6 @@
     <string name="leaderboard_tier_top">Топ %1$s%%</string>
     <string name="learn_more">Подробнее</string>
     <string name="learn_more_about_multiplier">Узнать больше о множителе</string>
-    <string name="learn_more_protocol_page">Подробнее на странице протокола</string>
     <string name="left_data_body">Будут стёрты почта, сохранённые логины, сеансы и файлы, оставшиеся здесь от прежних входов, вместе с ключами. То, что есть только на этом устройстве, пропадёт навсегда, в том числе для других устройств, которые этим пользуются. Аккаунт будет показывать это устройство, пока вы не удалите его на другом.</string>
     <string name="left_data_erase">Стереть данные этого устройства</string>
     <string name="left_data_title">Стереть данные этого устройства?</string>
@@ -4341,7 +4300,6 @@
     <string name="local_dns_servers">Локальные DNS-серверы</string>
     <string name="local_doh_urls">Локальные DoH URL</string>
     <string name="local_lowercase">локально</string>
-    <string name="local_provider_safety_description">Локальный провайдер будет работать, когда вы подключены к сети. Сегодня существует более 30 тысяч провайдеров, и у нас нет известных инцидентов, связанных с безопасностью или интернет-провайдерами. Мы ценим возможность участия без проблем и создали протокол с приоритетом безопасности.</string>
     <string name="local_statistics">Локальная статистика</string>
     <string name="login_client_error">Произошла ошибка при аутентификации клиента. Попробуйте еще раз.</string>
     <string name="login_client_outcome_unknown">Не удалось подтвердить, что на этом устройстве выполнен вход. Попробуйте ещё раз.</string>
@@ -4400,7 +4358,6 @@
     <string name="manage_devices_this_device">Это устройство</string>
     <string name="manage_subscription">Управление подпиской</string>
     <string name="member">Участник</string>
-    <string name="method">Способ</string>
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Способ входа через Microsoft добавлен</string>
     <string name="microsoft_sign_in_unavailable">Вход через Microsoft пока недоступен. Попробуйте другой способ входа.</string>
@@ -4500,7 +4457,6 @@
     <string name="models_exits_title">Откуда уходят запросы</string>
     <string name="models_exits_unknown">Путь, который приложение пока не умеет показать</string>
     <string name="models_harnesses">В ваших оболочках</string>
-    <string name="models_harnesses_coming">Модели ваших оболочек появятся здесь, когда приложение сможет их показать.</string>
     <string name="models_holder">анонимный держатель</string>
     <string name="models_local_none">Модели ИИ не могут работать на этом устройстве.</string>
     <string name="models_local_none_unread">Не удалось проверить, могут ли модели ИИ работать на этом устройстве.</string>
@@ -4542,7 +4498,6 @@
     <string name="models_unreadable">Эти настройки не читаются, поэтому ни одна модель не разрешена.</string>
     <string name="models_unsigned">Не подтверждена подписанным источником</string>
     <string name="monthly">Ежемесячно</string>
-    <string name="multiple_ips">Несколько IP</string>
     <string name="multiplier">Множитель</string>
     <string name="name_address_end">Больше не использовать этот адрес</string>
     <string name="name_address_end_line">Он будет работать ещё 90 дней. После этого вернуть его нельзя.</string>
@@ -4624,7 +4579,6 @@
     <string name="name_case_withdraw_line">Дело закроется, а имя останется там, где оно есть.</string>
     <string name="name_case_withdraw_title">Отозвать вашу заявку на %1$s?</string>
     <string name="name_cases">Дела</string>
-    <string name="name_changed_hands">Это имя сменило владельца %1$s.</string>
     <string name="name_claim_cancel">Отменить заявку</string>
     <string name="name_claim_cancel_line">Снова заявить права на имя, которое кому-то принадлежит, можно будет через 30 дней.</string>
     <string name="name_claim_cancel_title">Отменить вашу заявку на %1$s?</string>
@@ -4718,7 +4672,6 @@
     <string name="name_offer_person">О %1$s решает человек.</string>
     <string name="name_open_case">Открыть дело</string>
     <string name="name_owner_only">Сменить имя может только владелец или администратор.</string>
-    <string name="name_placeholder">Ваше имя</string>
     <string name="name_reason_brand">Это имя известного бренда.</string>
     <string name="name_reason_claim_open">У вас уже есть открытая заявка.</string>
     <string name="name_reason_decided">Человек уже принимал решение по этому имени.</string>
@@ -4795,7 +4748,6 @@
     <string name="name_x_open_again">Открыть X снова</string>
     <string name="name_x_posts">X просит разрешить нам читать записи, потому что требует этого здесь. Мы никогда их не читаем и не сохраняем доступ.</string>
     <string name="name_x_title">Прежде чем перейти в X</string>
-    <string name="need_more_data_faster">Нужно больше данных и выше скорость?</string>
     <string name="net_provided">Предоставлено (нетто)</string>
     <string name="netshare_accept">Принять</string>
     <string name="netshare_accept_line">То, чем с вами делятся, увидят все ваши администраторы и устройства. %1$s увидит имя вашей сети. Ничего вашего при этом не открывается.</string>
@@ -4895,19 +4847,16 @@
     <string name="network_api_domain_help">Пример: bringyour.com или ваш собственный домен.</string>
     <string name="network_api_domain_label">Домен сети</string>
     <string name="network_api_enter_domain">Введите домен сети</string>
-    <string name="network_api_failed">Сбой: %1$s</string>
     <string name="network_api_insecure_warning">Внимание: один или несколько пользовательских эндпоинтов не используют HTTPS/WSS. Трафик может быть незашифрованным.</string>
     <string name="network_api_manager_unavailable">Менеджер сети недоступен</string>
     <string name="network_api_switched_to">Переключено на %1$s</string>
     <string name="network_api_use_default">Использовать сеть по умолчанию</string>
-    <string name="network_create_bonus_message">"Кто-то пригласил вас присоединиться 🥳 \nПолучите свой бонус, создав сеть!"</string>
     <string name="network_disclosures_ack">Подтвердить от имени этой сети</string>
     <string name="network_menu_badge_no_address">Нет адреса</string>
     <string name="network_menu_badge_not_from_here">Недоступно отсюда</string>
     <string name="network_menu_badge_shared_port">Общий порт</string>
     <string name="network_menu_badge_waiting">Ожидание</string>
     <string name="network_menu_offline">Не в сети</string>
-    <string name="network_name_check_error">Недоступно. Имя должно отличаться от существующего как минимум на 3 символа. Сделайте его уникальнее или длиннее.</string>
     <string name="network_name_check_failed">Не удалось проверить доступность. Вы всё равно можете продолжить.</string>
     <string name="network_name_label">Имя сети</string>
     <string name="network_name_length_error">Название сети должно содержать не менее 6 символов</string>
@@ -4923,7 +4872,6 @@
     <string name="no">Нет</string>
     <string name="no_apps_found">Приложения не найдены</string>
     <string name="no_blocked_locations">Нет заблокированных локаций</string>
-    <string name="no_compatible_wallet_app_found">На этом устройстве не найдено совместимое приложение кошелька.</string>
     <string name="no_excluded_exit_locations">Исключённых мест пока нет. Найдите страну, регион или город, чтобы исключить их.</string>
     <string name="no_extender_reachable">Нет доступных экстендеров</string>
     <string name="no_locations_found">Локации не найдены</string>
@@ -4934,7 +4882,6 @@
     <string name="no_previous_purchases_were_found">Предыдущие покупки не найдены.</string>
     <string name="no_providers_found">Нам не удалось найти провайдеров.</string>
     <string name="no_redeemed_balance_codes_found">Не найдено активированных кодов баланса</string>
-    <string name="no_solana_wallet_found">Не найдено приложение кошелька для оплаты через Solana.</string>
     <string name="no_solana_wallets_found">Кошельки Solana не найдены</string>
     <string name="no_wallets_found_alert_content">На этом устройстве не найдено установленных кошельков Solana. Пожалуйста, установите кошелек и попробуйте снова.</string>
     <string name="none">Нет</string>
@@ -5028,7 +4975,6 @@
     <string name="old_versions_when_week">Через 7 дн. До этого удаление можно остановить.</string>
     <string name="on">Вкл.</string>
     <string name="onboarding_step_of">Шаг %1$d из %2$d</string>
-    <string name="one_gib_per_day">1 GiB/день</string>
     <string name="only_device_enclave">Ваше хранилище находится в анклаве, который может разблокировать только это устройство. Если вы потеряете это устройство, всё в нём может быть утрачено, и код восстановления не поможет. Добавьте второе устройство.</string>
     <string name="only_device_hosted">Если вы потеряете это устройство, вы больше не сможете пользоваться Burner и Bot в этом аккаунте. Создайте код восстановления.</string>
     <string name="only_device_store">Если вы потеряете это устройство или удалите приложение, его почта и сеансы пропадут.</string>
@@ -5159,9 +5105,6 @@
     <string name="overrun_title_member">Счёт %1$s превысил ваш бюджет</string>
     <string name="overrun_total">За 30 дней · превышений %1$d · всего сверх бюджета %2$s</string>
     <string name="overrun_unread">Не удалось прочитать список провайдеров.</string>
-    <string name="paid_in_usdc_on_solana">Оплата в USDC в сети Solana.</string>
-    <string name="participate">Участвовать</string>
-    <string name="participate_intro">Участвуйте в сети и получите бесплатный доступ к версии для сообщества.</string>
     <string name="password_label">Пароль</string>
     <string name="password_reset_outcome_unknown">Не удалось подтвердить, что ссылка для сброса отправлена. Проверьте входящие, прежде чем запрашивать новую.</string>
     <string name="password_support_txt">Пароль должен содержать не менее 12 символов</string>
@@ -5173,8 +5116,6 @@
     <string name="pay_method_more_coins_a11y">Другие монеты: %1$s</string>
     <string name="pay_method_unavailable">Временно недоступно</string>
     <string name="pay_method_usdc_solana">USDC в сети Solana</string>
-    <string name="pay_with_solana_wallet">Оплатить через кошелек Solana</string>
-    <string name="pay_with_stripe">Присоединиться через Stripe</string>
     <string name="payment_confirmation_delayed">Подтверждение занимает больше времени, чем ожидалось. Ваш тариф обновится автоматически, как только оплата будет подтверждена, — покупать повторно не нужно.</string>
     <string name="payment_confirmation_processing">Мы подтверждаем ваш платёж. Ваш тариф обновится автоматически — ничего делать не нужно.</string>
     <string name="payment_failed_not_charged">Платёж не прошёл, и ничего не списано. Попробуйте ещё раз или оплатите другим способом.</string>
@@ -5334,7 +5275,6 @@
     <string name="plans_wait_limit">Ждать сброса лимита</string>
     <string name="plans_waiting_for_copy">Ожидание другого вашего устройства</string>
     <string name="please_try_again">Пожалуйста, попробуйте снова.</string>
-    <string name="please_wait">Пожалуйста, подождите несколько минут и попробуйте снова.</string>
     <string name="points">Очки</string>
     <string name="points_earned">Заработано очков</string>
     <string name="points_leaderboard_description">Очки за всё время. Блок — одна неделя; серия считает подряд идущие блоки с очками, и неделя, очки за которую не удалось начислить или ещё начисляются, её не прерывает.</string>
@@ -5424,7 +5364,6 @@
     <string name="private_unverified">Не подтверждено. Ничего не отправлено. Попробуйте ещё раз.</string>
     <string name="private_use_run">Использовать при этом запуске</string>
     <string name="private_used_at">Последнее использование %1$s</string>
-    <string name="pro_benefits_simple">Лучшая версия URnetwork.</string>
     <string name="pro_benefits_tooltip">UR Pro добавляет 10 TiB в месяц, уровень качества провайдеров, профили WireGuard, OpenVPN и SOCKS и больше размещённых прокси.</string>
     <string name="pro_benefits_with_extension">UR Pro добавляет 10 TiB в месяц, уровень качества провайдеров, расширение браузера и размещённые прокси: HTTPS, SOCKS, WireGuard и OpenVPN.</string>
     <string name="pro_ending_body">Он не продлевается автоматически. Продлите, чтобы сохранить Pro.</string>
@@ -6047,7 +5986,6 @@
     <string name="recovery_code_wrong">Это не код восстановления ключей этого устройства.</string>
     <string name="redeem">Активировать</string>
     <string name="redeem_balance_code">Активировать код баланса</string>
-    <string name="redeem_time">Время активации</string>
     <string name="redeemed">Активирован</string>
     <string name="reengage_auto_connect_android">Android может держать URnetwork подключённым даже после перезагрузки. Включите для URnetwork «Постоянную VPN» в настройках VPN.</string>
     <string name="reengage_auto_connect_android_action">Открыть настройки VPN</string>
@@ -6065,16 +6003,12 @@
     <string name="reengage_welcome_back_thanks">Спасибо, что рассказали.</string>
     <string name="reengage_welcome_back_title">С возвращением</string>
     <string name="refer_and_earn">Пригласить друзей</string>
-    <string name="refer_friends_code_hint">Поделитесь своим кодом. Друзья вводят его при регистрации.</string>
-    <string name="refer_friends_detail">Пригласите друга: вы оба будете получать на 3 GiB больше в день, когда он воспользуется приложением в 2 разных дня.</string>
     <string name="refer_friends_header">Пригласить друзей</string>
-    <string name="refer_friends_increase_free_data">Пригласите друзей и наблюдайте, как увеличивается ваш бесплатный трафик.</string>
     <string name="refer_friends_perks">Вы получаете +%1$s GiB/день навсегда</string>
     <string name="refer_friends_they_get_data">Ваш друг получает +%1$s GiB/день навсегда</string>
     <string name="referral">Реферал</string>
     <string name="referral_bonus">+%1$d GiB/день</string>
     <string name="referral_bonus_applied">Реферальный бонус применен</string>
-    <string name="referral_code">Реферальный код</string>
     <string name="referral_code_capped">Этот код уже был использован</string>
     <string name="referral_code_check_failed">Не удалось проверить этот код. Он будет проверен при создании вашей сети.</string>
     <string name="referral_code_optional">Реферальный код (необязательно)</string>
@@ -6096,11 +6030,9 @@
     <string name="regions">Регионы</string>
     <string name="release_notes">Примечания к выпуску</string>
     <string name="reliability">Надежность</string>
-    <string name="reliability_bonus">+%1$.3f GiB/день</string>
     <string name="reliability_network_event_not_counted">Событие во всей сети, не учитывается</string>
     <string name="reliability_settings">Поделиться пропускной способностью</string>
     <string name="reliability_weight">Вес надёжности</string>
-    <string name="reliability_with_value">Надёжность: %1$.3f</string>
     <string name="remote">Удалённо</string>
     <string name="remote_dns_servers">Удалённые DNS-серверы</string>
     <string name="remote_doh_urls">Удалённые DoH URL</string>
@@ -6319,7 +6251,6 @@
     <string name="review_refused">В таком виде это невозможно. Проверьте введённые данные.</string>
     <string name="review_text_unread">Не удалось загрузить этот текст. Его нельзя принять, пока вы его не прочитали.</string>
     <string name="route_internet">Интернет</string>
-    <string name="route_local">Разрешить локальный трафик при отключении</string>
     <string name="route_you">Вы</string>
     <string name="rules">Правила</string>
     <string name="run_act_failed_not_sent">Не удалось связаться с другим устройством. Ничего не изменилось.</string>
@@ -6459,9 +6390,7 @@
     <string name="set_up_wrote_down">Всё записано</string>
     <string name="settings">Настройки</string>
     <string name="settings_add_quick_tile">Добавить плитку быстрого подключения</string>
-    <string name="settings_add_quick_tile_description">Подключайтесь и отключайтесь с панели быстрых настроек и экрана блокировки.</string>
     <string name="settings_add_widgets">Добавить виджеты на главный экран</string>
-    <string name="settings_add_widgets_description">Быстрое подключение, баланс трафика, провайдеры на глобусе и ваши главные контракты.</string>
     <string name="settings_approval_admission">Впустить устройство</string>
     <string name="settings_approval_id">ID одобрения</string>
     <string name="settings_approval_proposal">ID предложения</string>
@@ -6472,7 +6401,6 @@
     <string name="settings_approvals_recorded">Решение записано</string>
     <string name="settings_auto_approval_ask">Спрашивать каждый раз</string>
     <string name="settings_auto_approval_check_result">Проверьте текущую настройку, чтобы узнать, сохранилось ли изменение.</string>
-    <string name="settings_auto_approval_read_only">Эта настройка доступна только для чтения.</string>
     <string name="settings_auto_approval_review">Просмотреть уведомления</string>
     <string name="settings_auto_approval_review_changed">Снова проверьте текущую настройку. Её значение или уведомление могли измениться.</string>
     <string name="settings_auto_approval_revision">%1$s, редакция %2$s</string>
@@ -6541,7 +6469,6 @@
     <string name="share_text_copied">Текст кода скопирован</string>
     <string name="shortcut_connect_long">Подключиться к URnetwork</string>
     <string name="shortcut_disconnect_long">Отключиться от URnetwork</string>
-    <string name="show_icon_when_connected">Показывать значок UR при подключении</string>
     <string name="show_kill_switch_exception">Показать исключение для Kill switch</string>
     <string name="show_on_points_leaderboard">Показывать название моей сети</string>
     <string name="sidecar_add_sign_in_first">Сначала добавьте способ входа в этот аккаунт, чтобы можно было в него вернуться.</string>
@@ -6605,7 +6532,6 @@
     <string name="sidecar_thread_link_stopped_credit">Устройство %1$s остановлено до пополнения баланса.</string>
     <string name="sidecar_update_required">Этой сети нужна более новая версия URnetwork</string>
     <string name="sign_in">Войти</string>
-    <string name="sign_in_dgen1">Войти с помощью dGEN1</string>
     <string name="sign_in_link_details">Входите, только если вы сами открыли эту ссылку: ссылка от другого человека выполняет вход в его сеть.</string>
     <string name="sign_in_link_title">Войти в %1$s?</string>
     <string name="sign_in_method_add_failed">Не удалось добавить способ входа. Попробуйте ещё раз.</string>
@@ -6751,10 +6677,7 @@
     <string name="skills_withdrawn">Удалено из рекомендованных навыков</string>
     <string name="skip">Пропустить</string>
     <string name="slow_internet">Медленный интернет</string>
-    <string name="slow_internet_body">Ваша сеть задерживает трафик. URnetwork по-прежнему подключён.</string>
     <string name="slow_internet_download_delay">Задержка получения</string>
-    <string name="slow_internet_fallback">Резервное подключение</string>
-    <string name="slow_internet_fallback_body">URnetwork использует более медленное резервное подключение, потому что обычное подключение недоступно в этой сети.</string>
     <string name="slow_internet_fallback_short">Резерв</string>
     <string name="slow_internet_fallback_title">Используется более медленное резервное подключение</string>
     <string name="slow_internet_poor_signal">Слабый сигнал</string>
@@ -6811,7 +6734,6 @@
     <string name="sn_payout_schedule">Заработок рассчитывается каждую эпоху и выплачивается в SN25α на ваш coldkey Bittensor, когда вы его получаете.</string>
     <string name="sn_payout_schedule_times">Эта эпоха заканчивается %1$s. Получите свою долю с %2$s до %3$s.</string>
     <string name="sn_status_not_finalized">Выплата не опубликована</string>
-    <string name="solana_one_time_payment">Оплата в USDC в сети Solana — это разовый годовой платёж без бесплатного пробного периода.</string>
     <string name="solana_payment_still_checking">Всё ещё проверяем ваш платёж в Solana. Подтверждение в сети может занять минуту-две.</string>
     <string name="solana_sign_in">Войти через Solana</string>
     <string name="solana_wallet">Кошелек Solana</string>
@@ -6835,11 +6757,9 @@
     <string name="split_rule_preset_microsoft_teams_calls">Звонки Microsoft Teams</string>
     <string name="split_rules">Правила разделения</string>
     <string name="split_rules_activity_hint">Активность маршрутизации появится здесь при подключении.</string>
-    <string name="split_rules_hint">Нажмите на трафик ниже, чтобы направить его локально, в обход туннеля.</string>
     <string name="split_rules_host_hint">Добавьте хост выше или нажмите на трафик ниже, чтобы направить его локально, в обход туннеля.</string>
     <string name="split_rules_info_note_block_cluster">Блокировка действует на весь связанный сетевой кластер, поэтому сопутствующий трафик учитывается вместе. Остальные правила применяются только к указанным в них хостам и адресам.</string>
     <string name="split_rules_start_from_preset">Начать с шаблона</string>
-    <string name="start_earning_join">Чтобы начать зарабатывать, присоединяйтесь к сети</string>
     <string name="start_free_trial">Начать бесплатный пробный период</string>
     <string name="stay">Остаться</string>
     <string name="stay_in_touch">Оставайтесь на связи</string>
@@ -6852,8 +6772,6 @@
     <string name="staying_on_this_exit_through_extender">Вы остаётесь на этом выходе через экстендер %1$s. Если один из них отключится, выберите другую локацию.</string>
     <string name="step_in">Откройте для себя интернет таким, каким он должен быть.</string>
     <string name="step_into_the_internet">Войдите в интернет\nтаким, каким он должен быть.</string>
-    <string name="step_one">Шаг 1</string>
-    <string name="step_two">Шаг 2</string>
     <string name="still_working">Всё ещё выполняется…</string>
     <string name="storage_act_check">На это изменение не пришёл ответ. Проверьте, что показано здесь.</string>
     <string name="storage_act_refused">Это изменение не применилось.</string>
@@ -7286,7 +7204,6 @@
     <string name="storage_restore_dates_app">Откройте приложение в период с %1$s по %2$s и ещё раз введите свои 12 слов. После этого можно будет читать и писать. Держите слова под рукой.</string>
     <string name="storage_restore_device">Допущено %1$s</string>
     <string name="storage_restore_devices">Устройства в этом экспорте</string>
-    <string name="storage_restore_enter">Ввести 12 слов</string>
     <string name="storage_restore_erased">То, что с тех пор стёрли, вернётся.</string>
     <string name="storage_restore_files_app">Это не полный экспорт вашей сети. Выберите папку, в которой он лежит со всеми файлами.</string>
     <string name="storage_restore_folder">Выбрать папку экспорта</string>
@@ -7453,13 +7370,11 @@
     <string name="support_unreached">Не удалось связаться с поддержкой. То, что вы отправите сейчас, подождёт на этом устройстве.</string>
     <string name="support_unreadable">Ответ не удалось прочитать. Проверьте переписку, прежде чем отправлять снова.</string>
     <string name="support_urnetwork">Поддержка URnetwork</string>
-    <string name="support_us">Поддержите нас в создании нового типа сети, которая дает, а не забирает.</string>
     <string name="support_write">Написать в поддержку</string>
     <string name="supporter">Pro</string>
     <string name="svc_start_action">Запустить</string>
     <string name="switch_account">Сменить аккаунт</string>
     <string name="switch_account_details">Вы хотите отключиться от %1$s и сменить аккаунт?</string>
-    <string name="sync_device_location_with_oldest_provider">Синхронизировать местоположение устройства с провайдером, подключенным дольше всего</string>
     <string name="sync_device_location_with_provider">Синхронизировать местоположение устройства с провайдером</string>
     <string name="system_stop_notice">VPN остановлен Android</string>
     <string name="take_back_admitted">Другое устройство уже одобрило это, поэтому вернуться больше нельзя.</string>
@@ -7683,9 +7598,7 @@
     <string name="team_charges_off_title">Больше не платить за чужие сайты?</string>
     <string name="team_charges_who">Это может изменить владелец, администратор или администратор оплаты.</string>
     <string name="team_create_continuity">Обновите свою личную сеть. Устройства, адреса и почта останутся в ней, а вы станете её первым владельцем.</string>
-    <string name="team_create_credit">При обновлении личной сети стоимость неиспользованных дней Pro зачисляется в счёт оплаты.</string>
     <string name="team_create_features">Добавляйте людей и устройства, задавайте диапазоны адресов для каждой роли и используйте собственную систему входа и домен. Каждое место увеличивает лимиты команды примерно на объём одного тарифа Pro.</string>
-    <string name="team_create_seats">Подписка в Google Play включает три места. Дополнительные места продаются на ur.io.</string>
     <string name="team_custom_domain">Свой домен</string>
     <string name="team_delete_action">Удалить команду</string>
     <string name="team_delete_effect">Удаление команды %1$s сотрёт её данные и закроет доступ всем участникам. Личные аккаунты останутся.</string>
@@ -7951,10 +7864,8 @@
     <string name="team_removals_owed">Удаления, ожидающие подписи</string>
     <string name="team_remove">Удалить из команды</string>
     <string name="team_remove_agents">Агенты, которые останутся в команде</string>
-    <string name="team_remove_agents_count">Агенты этого человека, которые останутся: %1$s</string>
     <string name="team_remove_anyway">Я прочитал(а) это. Всё равно удалить.</string>
     <string name="team_remove_devices">Устройства, теряющие доступ</string>
-    <string name="team_remove_devices_count">Устройства, которые потеряют доступ: %1$s</string>
     <string name="team_remove_effect">Человек потеряет доступ к этой команде на всех устройствах. Его учётная запись останется.</string>
     <string name="team_remove_invites">Открытые приглашения, которые этот человек отправил или получил, тоже перестанут действовать.</string>
     <string name="team_remove_keeps">Устройства этого человека больше не получат из сети ничего нового. Уже скачанное у них останется.</string>
@@ -8436,7 +8347,6 @@
     <string name="templates_without_rule">Без правила</string>
     <string name="templates_without_skill">Без навыка</string>
     <string name="templates_wordings">С правилом и без него</string>
-    <string name="test_animation">Проверить анимацию</string>
     <string name="thanks_for_building_the_new_internet_with_us">Спасибо, что строите новый интернет вместе с нами</string>
     <string name="thanks_for_the_feedback">Спасибо за отзыв!</string>
     <string name="this_region">Этот регион</string>
@@ -8447,10 +8357,8 @@
     <string name="thread_search_passed_unavailable">%1$s не ответил, поэтому ответил %2$s. %1$s тоже мог прочитать запрос.</string>
     <string name="tile_status_connected">Подключено</string>
     <string name="tile_status_disconnected">Отключено</string>
-    <string name="title_login">Вход</string>
     <string name="top200">Топ-200</string>
     <string name="top200_bound_detail">Эмиссия выплачивается напрямую на ваш coldkey. Привязка действует не более 12 эпох, затем её нужно обновить.</string>
-    <string name="top200_bound_status">UID %1$d · место #%2$d</string>
     <string name="top200_claim_again_body">Регистрация другого майнера заменила вашу. Чтобы снова занять место, придётся ещё раз оплатить регистрацию, и эта сумма не возвращается.</string>
     <string name="top200_claim_again_title">Вы потеряли своё место</string>
     <string name="top200_claim_choosing_body">Это занимает около 12 часов после того, как вы заняли место. Ваши устройства отмечаются, затем URnetwork выбирает по одному на каждый IP-префикс. После этого снова откройте приложение, чтобы завершить.</string>
@@ -8522,7 +8430,6 @@
     <string name="top200_claim_window_title">Регистрация откроется позже</string>
     <string name="top200_copy_address">Копировать адрес</string>
     <string name="top200_demotion_warning">Ваш балл близок к порогу вытеснения. Добавьте маршрутизируемые IP, чтобы сохранить место.</string>
-    <string name="top200_detail">По разнообразию маршрутизируемых IP ваша сеть занимает примерно #%1$d место из %2$d ведущих мест. Ведущие майнеры нативно получают SN25α в каждом tempo.</string>
     <string name="top200_sign_action">Подписать этим устройством</string>
     <string name="top200_sign_binding">Подписать привязку парка</string>
     <string name="top200_sign_binding_label">Привязка для подписи</string>
@@ -8543,15 +8450,10 @@
     <string name="top200_sign_paste">Вставить</string>
     <string name="top200_sign_review">Перед подписью убедитесь, что ID парка, hotkey и эпохи совпадают со страницей Топ-200.</string>
     <string name="top200_sign_this_device">Это устройство</string>
-    <string name="top200_you_qualify">Вы проходите отбор</string>
     <string name="top_matches">Лучшие совпадения</string>
-    <string name="total_account_points">Всего очков аккаунта</string>
-    <string name="total_clients">Всего клиентов</string>
     <string name="total_referrals">Всего рефералов</string>
     <string name="traffic_dns">DNS для трафика</string>
     <string name="transaction">Транзакция</string>
-    <string name="transfer">Перевести</string>
-    <string name="transfer_funds">Перевести средства</string>
     <string name="transfer_submitted">Перевод отправлен</string>
     <string name="transfer_submitted_details">Ваш перевод инициирован и будет завершен после обработки транзакции в сети.</string>
     <string name="transport">Транспорт</string>
@@ -8586,7 +8488,6 @@
     <string name="trial_used_card_body">С этой картой уже был бесплатный пробный период, поэтому новый мы не начали. Ничего не списано. Хотите оформить подписку сейчас?</string>
     <string name="trial_used_title">Бесплатный пробный период уже использован</string>
     <string name="try_again">Попробовать снова</string>
-    <string name="try_guest_mode">Попробуйте гостевой режим</string>
     <string name="tuning_about">Примерно %1$s</string>
     <string name="tuning_about_most">Примерно %1$s, не больше %2$s</string>
     <string name="tuning_again">Подстроить снова</string>
@@ -8744,12 +8645,10 @@
     <string name="unsent_there_unread">Другую версию сейчас нельзя прочитать.</string>
     <string name="unsent_title">Изменения, которых нет в вашем хранилище</string>
     <string name="unstable_connection">Нестабильное подключение</string>
-    <string name="unstable_providers_warning">* (может быть нестабильным)</string>
     <string name="update">Обновить</string>
     <string name="update_notification_settings">Обновите разрешения для уведомлений в настройках Android</string>
     <string name="update_referral_network">Обновить реферальную сеть</string>
     <string name="upgrade_now">Улучшить сейчас</string>
-    <string name="upgrade_subscription">Улучшить подписку</string>
     <string name="usdc_solana_network_only">Отправляйте USDC только в сети Solana. USDC, отправленные в другой сети, не дойдут.</string>
     <string name="use_extender_settings">Использовать настройки экстендера</string>
     <string name="use_most_stable_provider">Используется самый стабильный провайдер</string>
@@ -8764,9 +8663,6 @@
     <string name="verified_project_on">Проверенный проект на %1$s</string>
     <string name="verify_error">Что-то пошло не так. Попробуйте еще раз.</string>
     <string name="verify_input_invalid">Возникла проблема с подтверждением вашего кода.</string>
-    <string name="verify_seeker">Подтвердить Seeker</string>
-    <string name="verify_seeker_token_btn">Проверить токен Seeker Pre-Order</string>
-    <string name="verify_send_error">Ошибка</string>
     <string name="verify_send_outcome_unknown">Не удалось подтвердить, что код отправлен. Проверьте входящие, прежде чем запрашивать новый.</string>
     <string name="version_info">Информация о версии и сборке</string>
     <string name="via_exit">через %1$s</string>
@@ -8800,7 +8696,6 @@
     <string name="vless_server_address">Адрес сервера</string>
     <string name="vless_server_name">Имя сервера (SNI)</string>
     <string name="vless_settings_description">Подключайтесь к URnetwork через собственный сервер VLESS, когда прямые подключения заблокированы. Ваш трафик к URnetwork по-прежнему защищён сквозным шифрованием.</string>
-    <string name="vless_settings_next_connect">VPN будет использовать новые настройки VLESS при следующем подключении.</string>
     <string name="vless_settings_saved">Настройки VLESS сохранены</string>
     <string name="vless_short_id">Короткий ID</string>
     <string name="vless_user_id">ID пользователя (UUID)</string>
@@ -8865,13 +8760,11 @@
     <string name="widget_connect_once">Подключитесь хотя бы раз, чтобы видеть здесь свой трафик</string>
     <string name="widget_connect_to_see_contracts">Подключитесь, чтобы увидеть свои контракты</string>
     <string name="widget_contracts_description">Ваши главные клиентские контракты в движении — по мере того как они появляются и исчезают.</string>
-    <string name="widget_control_description">Подключение и отключение VPN URnetwork.</string>
     <string name="widget_dashboard_description">Баланс трафика, подключённая локация и трафик, с быстрым подключением.</string>
     <string name="widget_globe_description">Ваши подключённые провайдеры на глобусе.</string>
     <string name="widget_more_providers">+ ещё %1$d</string>
     <string name="widget_no_contracts">Нет контрактов</string>
     <string name="widget_no_providers">Нет провайдеров</string>
-    <string name="widget_not_providing">Не предоставляет</string>
     <string name="widget_not_signed_in">Вход не выполнен</string>
     <string name="widget_open">Открыть</string>
     <string name="widget_open_to_set_up">Откройте URnetwork для настройки</string>
@@ -8881,7 +8774,6 @@
     <string name="widget_provider_mode_title">Провайдер · %1$s</string>
     <string name="widget_provider_stats_when_enabled">Статистика провайдера появится, когда провайдер будет включён.</string>
     <string name="widget_quick_tile_added">Плитка быстрого подключения добавлена</string>
-    <string name="widget_toggle_intent_title">Переключить VPN URnetwork</string>
     <string name="widget_traffic_today">Трафик за сегодня</string>
     <string name="widget_updated_ago">Обновлено %1$s</string>
     <string name="widget_updated_just_now">Обновлено только что</string>
@@ -9062,18 +8954,6 @@
         <item quantity="many">%1$d сбоев</item>
         <item quantity="other">%1$d сбоя</item>
     </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">осталось около %1$d ч</item>
-        <item quantity="few">осталось около %1$d ч</item>
-        <item quantity="many">осталось около %1$d ч</item>
-        <item quantity="other">осталось около %1$d ч</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">осталось около %1$d мин</item>
-        <item quantity="few">осталось около %1$d мин</item>
-        <item quantity="many">осталось около %1$d мин</item>
-        <item quantity="other">осталось около %1$d мин</item>
-    </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">пропущено: %1$d</item>
         <item quantity="few">пропущено: %1$d</item>
@@ -9206,12 +9086,6 @@
         <item quantity="many">Подключено к %1$d провайдерам</item>
         <item quantity="other">Подключено к %1$d провайдерам</item>
     </plurals>
-    <plurals name="contract_count">
-        <item quantity="one">%1$d контракт</item>
-        <item quantity="few">%1$d контракта</item>
-        <item quantity="many">%1$d контрактов</item>
-        <item quantity="other">Контрактов: %1$d</item>
-    </plurals>
     <plurals name="deleted_network_unread">
         <item quantity="one">Не удалось проверить, есть ли в %1$d сеансе здесь несохранённая работа. Если есть, она тоже будет стёрта.</item>
         <item quantity="few">Не удалось проверить, есть ли в %1$d сеансах здесь несохранённая работа. Если есть, она тоже будет стёрта.</item>
@@ -9271,12 +9145,6 @@
         <item quantity="few">%1$d события/мин</item>
         <item quantity="many">%1$d событий/мин</item>
         <item quantity="other">%1$d события/мин</item>
-    </plurals>
-    <plurals name="host_count">
-        <item quantity="one">%1$d хост</item>
-        <item quantity="few">%1$d хоста</item>
-        <item quantity="many">%1$d хостов</item>
-        <item quantity="other">%1$d хоста</item>
     </plurals>
     <plurals name="import_extenders_imported">
         <item quantity="one">Импортирован %1$d экстендер</item>

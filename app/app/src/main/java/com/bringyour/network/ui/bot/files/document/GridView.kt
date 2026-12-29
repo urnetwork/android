@@ -807,7 +807,7 @@ private fun gridClip(state: GridState, reads: DocumentReads, actions: DocumentAc
     val clipboard = LocalClipboard.current
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val words = listOf(stringResource(R.string.file_doc_copy), stringResource(R.string.file_doc_paste), stringResource(R.string.clear))
+    val words = listOf(stringResource(R.string.file_doc_copy), stringResource(R.string.file_doc_paste), stringResource(R.string.file_doc_clear))
     return remember(state, reads, actions, canEdit, copy, clipboard, words) {
         GridClip(
             copy = { after ->

@@ -242,7 +242,7 @@ class UnsentFixtureTest {
         assertEquals(reasons.size, reasons.toSet().size)
         for (id in listOf(
             Sdk.SidecarStorageConflictErrorMoved, Sdk.SidecarStorageConflictErrorWaits, Sdk.SidecarStorageConflictErrorHolderOffline,
-            Sdk.SidecarStorageConflictErrorFolder, Sdk.SidecarStorageConflictErrorUnsure,
+            Sdk.SidecarStorageConflictErrorNoRoom, Sdk.SidecarStorageConflictErrorFolder, Sdk.SidecarStorageConflictErrorUnsure,
         )) assertNotEquals(id, R.string.unsent_error_failed, unsentError(id))
         assertEquals(R.string.unsent_error_failed, unsentError("later"))
     }

@@ -188,7 +188,6 @@
     <string name="agent_prefs_standing">बिना पूछे पूरा करें</string>
     <string name="agent_prefs_unavailable">सेटिंग सत्यापित नहीं हो सकीं। बदलाव से पहले फिर लोड करें।</string>
     <string name="agent_prefs_update">इसे बदलने के लिए ऐप अपडेट करें।</string>
-    <string name="allow_local_connections">स्थानीय कनेक्शन की अनुमति दें</string>
     <string name="allow_providing_cell">सेलुलर नेटवर्क पर प्रदान करने की अनुमति दें</string>
     <string name="allowed">अनुमत</string>
     <string name="allowed_blocked_counts">%1$d अनुमत · %2$d अवरुद्ध</string>
@@ -934,7 +933,6 @@
     <string name="approvals_lasting_unsure">कोई जवाब नहीं आया। हो सकता है यह खत्म हो गई हो, हो सकता है नहीं।</string>
     <string name="approvals_lasting_uses">बाकी उपयोग: %2$d में से %1$d</string>
     <string name="apps">ऐप्स</string>
-    <string name="are_you_sure_delete_account">क्या आप वाकई अपना अकाउंट डिलीट करना चाहते हैं?</string>
     <string name="are_you_sure_you_want_to_remove">क्या आप वाकई %1$s को साइन-इन विधि के रूप में हटाना चाहते हैं?</string>
     <string name="assistants_address">पता</string>
     <string name="assistants_awake">असिस्टेंट किसी कंप्यूटर तक तभी पहुँचते हैं जब वह चालू और ऑनलाइन हो।</string>
@@ -1008,7 +1006,6 @@
     <string name="auth_code_login_button_text">ऑथ कोड से लॉगिन करें</string>
     <string name="auth_code_login_sheet_header">ऑथ कोड लॉगिन</string>
     <string name="auth_code_outcome_unknown">हम साइन इन की पुष्टि नहीं कर सके। हो सकता है कोड इस्तेमाल हो चुका हो: नया कोड लें और फिर से कोशिश करें।</string>
-    <string name="authentication">प्रमाणीकरण</string>
     <string name="authentication_code">प्रमाणीकरण कोड</string>
     <string name="authentication_code_input_placeholder">अपना एक बार का ऑथ कोड दर्ज करें</string>
     <string name="auto">स्वचालित</string>
@@ -1079,7 +1076,6 @@
     <string name="become_supporter">UR Pro प्राप्त करें</string>
     <string name="best_available_provider">सर्वश्रेष्ठ उपलब्ध प्रदाता</string>
     <string name="bittensor_choose_wallet">अपना Bittensor वॉलेट चुनें</string>
-    <string name="bittensor_continue_in_browser">अपने ब्राउज़र में जारी रखें और %1$s एक्सटेंशन में अनुरोध को मंज़ूरी दें।</string>
     <string name="bittensor_convert_action">TAO में बदलें</string>
     <string name="bittensor_convert_balance">इस कुंजी में</string>
     <string name="bittensor_convert_body">TAO इसी कुंजी में आता है। इसे भेजने के लिए, अपने रिकवरी फ़्रेज़ के साथ Bittensor वॉलेट इस्तेमाल करें।</string>
@@ -1226,7 +1222,6 @@
     <string name="blocked_locations">अवरुद्ध स्थान</string>
     <string name="blocked_locations_load_failed">आपकी ब्लॉक की गई लोकेशन लोड नहीं हो सकीं। दोबारा कोशिश करने के लिए नीचे खींचें।</string>
     <string name="blocks">ब्लॉक</string>
-    <string name="bonus_referral_code_label">बोनस रेफ़रल कोड</string>
     <string name="bot_agent_addresses">पते</string>
     <string name="bot_agent_end">समाप्त करें</string>
     <string name="bot_agent_end_body">इसे पहले जैसा नहीं किया जा सकता। इस डिवाइस पर इसका काम रुक जाता है और यह आपकी सूचियों से हट जाता है। इसने जो लिखा, वह बना रहता है। Claude Code जैसे किसी दूसरे प्रोग्राम का सेशन इसके बिना चलता रहता है।</string>
@@ -1375,7 +1370,6 @@
     <string name="bot_harnesses_search">हार्नेस और सत्र खोजें</string>
     <string name="bot_harnesses_title">हार्नेस</string>
     <string name="bot_harnesses_working">काम कर रहा है</string>
-    <string name="bot_programs_line">आपके एजेंट जो भी प्रोग्राम चलाते हैं, उसका स्रोत, शेड्यूल, प्रगति और खर्च।</string>
     <string name="bot_programs_title">प्रोग्राम</string>
     <string name="bot_question_answer_by">%1$s तक जवाब दें</string>
     <string name="bot_run_agents_active">सक्रिय सत्र: %1$d</string>
@@ -1735,7 +1729,6 @@
     <string name="bridge_list_truncated">कुछ एंडपॉइंट नहीं दिखाए गए हैं</string>
     <string name="bridge_list_unavailable">इस डिवाइस की सूची उपलब्ध नहीं है</string>
     <string name="bridge_listed">सूची में है</string>
-    <string name="bridge_live_updates">लाइव अपडेट</string>
     <string name="bridge_member_device">सदस्य का डिवाइस</string>
     <string name="bridge_named_socket">नामित सॉकेट</string>
     <string name="bridge_new_enclave">नया एन्क्लेव</string>
@@ -1844,7 +1837,6 @@
     <string name="burner_autofill_unavailable">Burner अभी नहीं भर सकता। URnetwork खोलें और फिर से कोशिश करें।</string>
     <string name="burner_bad_address">यह पता जाँचें: %1$s</string>
     <string name="burner_bcc">Bcc</string>
-    <string name="burner_bot_audit_line">Burner और Bot नए हैं और इनका अभी तक ऑडिट नहीं हुआ है। Cure53 के नवंबर 2026 के ऑडिट में URnetwork का connect प्रोटोकॉल, डेटा प्लेन, सत्र एन्क्रिप्शन और पीयर पहचान शामिल थे, और 9 निष्कर्ष ठीक करके सत्यापित किए गए।</string>
     <string name="burner_cancel_send">भेजना रद्द करें</string>
     <string name="burner_cancel_send_late">यह अब इंतज़ार में नहीं है, इसलिए इसे रद्द नहीं किया जा सकता।</string>
     <string name="burner_categories">श्रेणियाँ</string>
@@ -2543,7 +2535,6 @@
     <string name="calendar_links_default">डिफ़ॉल्ट कैलेंडर</string>
     <string name="calendar_links_empty">कोई कैलेंडर लिंक नहीं है</string>
     <string name="calendar_links_failed">कैलेंडर लोड नहीं हो सके</string>
-    <string name="calendar_links_loading">कैलेंडर लोड हो रहे हैं</string>
     <string name="calendar_links_read_only">सिर्फ़ पढ़ने के लिए</string>
     <string name="calendar_links_refused">यह डिवाइस कैलेंडर लिंक नहीं पढ़ सकता</string>
     <string name="calendar_links_title">कैलेंडर</string>
@@ -2575,7 +2566,6 @@
     <string name="change">बदलें</string>
     <string name="change_network_api">नेटवर्क API बदलें</string>
     <string name="change_network_api_title">नेटवर्क API बदलें</string>
-    <string name="change_network_name_hint">अपना नेटवर्क नाम बदलने के लिए संपादन आइकॉन पर टैप करें</string>
     <string name="change_password">पासवर्ड बदलें</string>
     <string name="check_internet">अपना इंटरनेट कनेक्शन जांचें</string>
     <string name="check_ip">मेरा IP जांचें</string>
@@ -2588,7 +2578,6 @@
     <string name="checkout_error_trial_used_account">इस खाते पर मुफ़्त ट्रायल पहले ही मिल चुका है, इसलिए कोई शुल्क नहीं लिया गया। मुफ़्त दिनों के बिना सदस्यता लेने के लिए फिर से कोशिश करें।</string>
     <string name="checkout_error_trial_used_card">इस कार्ड पर मुफ़्त ट्रायल पहले ही मिल चुका है, इसलिए कोई शुल्क नहीं लिया गया। मुफ़्त दिनों के बिना सदस्यता लेने के लिए फिर से कोशिश करें।</string>
     <string name="choose_file">फ़ाइल चुनें</string>
-    <string name="choose_image_file">इमेज फ़ाइल चुनें</string>
     <string name="choose_photo">फ़ोटो चुनें</string>
     <string name="cities">शहर</string>
     <string name="claim">दावा करें</string>
@@ -2751,10 +2740,7 @@
     <string name="code">कोड</string>
     <string name="collapsed">संक्षिप्त</string>
     <string name="coming_soon">जल्द आ रहा है</string>
-    <string name="commitment_issues">प्रतिबद्धता संबंधी समस्याएं?</string>
     <string name="community_edition">कम्युनिटी एडिशन</string>
-    <string name="community_edition_details">नेटवर्क में भाग लें और कम्युनिटी एडिशन तक मुफ्त पहुंच प्राप्त करें।</string>
-    <string name="companion">साथी</string>
     <string name="compute_activity_unread">शुल्क पढ़े नहीं जा सके।</string>
     <string name="compute_add_credit">क्रेडिट जोड़ें</string>
     <string name="compute_auto_renew_turn_on">चालू करें</string>
@@ -2797,7 +2783,6 @@
     <string name="compute_charge_asked">%1$s मांगा गया था</string>
     <string name="compute_charge_overrun">आरक्षण से %1$s ज़्यादा</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
-    <string name="compute_checkout_threshold">इस खरीद के साथ ऑटो-रिन्यू चालू करें</string>
     <string name="compute_cloud_checked">यह जो कुछ बूट करता है, उसे आपके डिवाइस जाँचते हैं।</string>
     <string name="compute_cloud_partly_checked">आपके डिवाइस इसकी चिप की रिपोर्ट और फ़र्मवेयर जाँचते हैं। यह बाकी जो बूट करता है, उसकी गारंटी Google देता है।</string>
     <string name="compute_credit_adjustment">सहायता टीम ने जोड़ा</string>
@@ -3040,7 +3025,6 @@
     <string name="connect_optimize_hint">कनेक्टेड प्रदाताओं को टेस्ट करता है और धीमे प्रदाता हटाता है।</string>
     <string name="connect_optimize_none">हटाने के लिए कोई धीमा प्रदाता नहीं</string>
     <string name="connect_optimizing">ऑप्टिमाइज़ हो रहा है…</string>
-    <string name="connect_options">कनेक्शन विकल्प</string>
     <string name="connect_pill_auto_accessibility">कनेक्शन मोड स्वचालित, गुणवत्ता प्रोवाइडर का उपयोग कर रहा है। स्पीड पर स्विच करें।</string>
     <string name="connect_pill_post_quantum">पोस्ट-क्वांटम</string>
     <string name="connect_pill_quality">गुणवत्ता</string>
@@ -3069,7 +3053,6 @@
     <string name="connected_apps_wrong_network">यह साइन-इन किसी दूसरे नेटवर्क के लिए है</string>
     <string name="connecting_from">यहाँ से कनेक्ट</string>
     <string name="connecting_status_indicator">प्रदाताओं से कनेक्ट हो रहा है</string>
-    <string name="connection_mode">कनेक्शन मोड</string>
     <string name="connection_region">कनेक्शन क्षेत्र</string>
     <string name="connection_region_default_resolvers">डिफ़ॉल्ट रिज़ॉल्वर</string>
     <string name="connection_region_description">केवल यह बदलता है कि ऐप URnetwork तक कैसे पहुँचता है, आपका ट्रैफ़िक नहीं।</string>
@@ -3110,10 +3093,8 @@
     <string name="connections_suspended">निलंबित</string>
     <string name="connections_suspended_detail">सेवा ने URnetwork को स्वीकार करना बंद कर दिया है। आपको कुछ नहीं करना है।</string>
     <string name="connections_use_here">इस डिवाइस पर इस्तेमाल करें</string>
-    <string name="connectivity_label">कनेक्टिविटी</string>
     <string name="continue_txt">जारी रखें</string>
     <string name="continue_with_free_plan">मुफ़्त प्लान के साथ जारी रखें</string>
-    <string name="contract">कॉन्ट्रैक्ट</string>
     <string name="contract_stack_max">अधिकतम %1$s</string>
     <string name="contracts_appear_connected">कनेक्ट होने पर कॉन्ट्रैक्ट यहाँ दिखाई देंगे।</string>
     <string name="contracts_appear_providing">प्रदान करते समय कॉन्ट्रैक्ट यहाँ दिखाई देंगे।</string>
@@ -3124,7 +3105,6 @@
     <string name="control_doh_urls">बूटस्ट्रैप DNS-over-HTTPS सर्वर</string>
     <string name="control_doh_urls_description">URnetwork अपने सर्वरों के नाम DNS-over-HTTPS के ज़रिए खोजता है। अगर आपके नेटवर्क पर बिल्ट-इन सर्वर ब्लॉक हैं, तो ऐसे सर्वर जोड़ें जो वहाँ काम करते हों। URnetwork पहले उन्हें आज़माता है, और वे इन खोजों को देख सकते हैं।</string>
     <string name="control_doh_urls_hint">हर पंक्ति में एक URL, जो https:// और किसी IP पते से शुरू हो, जैसे https://223.5.5.5/dns-query।</string>
-    <string name="control_doh_urls_next_connect">VPN अगली बार कनेक्ट होने पर नए बूटस्ट्रैप सर्वर का उपयोग करेगा।</string>
     <string name="control_doh_urls_reset">केवल बिल्ट-इन सर्वर इस्तेमाल करें</string>
     <string name="control_doh_urls_saved">बूटस्ट्रैप DNS-over-HTTPS सर्वर सहेजे गए</string>
     <string name="control_doh_use_china">चीन के DNS रिज़ॉल्वर इस्तेमाल करें</string>
@@ -3155,7 +3135,6 @@
     <string name="create_network_waiting">हो सकता है कि आपका खाता पहले ही बन गया हो। पूरा करने के लिए वही पासवर्ड दर्ज करें और जारी रखें।</string>
     <string name="create_network_wallet_sign_in_again">हो सकता है कि आपका खाता पहले ही बन गया हो। जारी रखने के लिए अपने वॉलेट से फिर से साइन इन करें।</string>
     <string name="crypto_does_not_renew">नवीनीकृत नहीं होता। समाप्त होने पर फिर से भुगतान करें।</string>
-    <string name="crypto_fine_print_data">एक बार का भुगतान। डेटा एक साल तक मान्य रहता है।</string>
     <string name="crypto_fine_print_yearly">Pro के एक साल के लिए एक बार का भुगतान। यह नवीनीकृत नहीं होता, और इसमें मुफ़्त ट्रायल नहीं है।</string>
     <string name="crypto_invoice_bitcoin_awaiting_confirmation">यह दर समाप्त हो गई है। इसके समाप्त होने से पहले भेजा गया आपका भुगतान पुष्टि होते ही इसी कीमत पर जमा किया जाता है, जिसमें 3 घंटे तक लग सकते हैं। अगर आपने कोई भुगतान नहीं भेजा है, तो दूसरे तरीके से भुगतान करें।</string>
     <string name="crypto_invoice_bitcoin_confirmation_time">Bitcoin भुगतानों की पुष्टि में 3 घंटे तक लग सकते हैं। दर समाप्त होने से पहले भेजा गया भुगतान इसी कीमत पर जमा किया जाता है।</string>
@@ -3204,7 +3183,6 @@
     <string name="custom_dns">कस्टम DNS</string>
     <string name="daily_data_balance_label">दैनिक डेटा बैलेंस:</string>
     <string name="data">डेटा</string>
-    <string name="data_bar_explanation">ऐप में यह बार आपको दिखाता है कि आप अपने प्रदाता से कितने मुफ्त डेटा कमा रहे हैं। आप कभी भी जांच सकते हैं और अपनी सेटिंग्स समायोजित कर सकते हैं ताकि अपनी कमाई अधिकतम कर सकें।</string>
     <string name="data_info_available">वह डेटा जिसे आप अभी भी उपयोग कर सकते हैं।</string>
     <string name="data_info_pending">आपके खुले कनेक्शनों के लिए आरक्षित डेटा। वे जो उपयोग नहीं करते, वह उनके बंद होने पर वापस मिल जाता है।</string>
     <string name="data_info_refresh_at">निःशुल्क डेटा हर दिन 00:00 UTC पर रीफ़्रेश होता है (%1$s में)।</string>
@@ -3216,11 +3194,9 @@
     <string name="data_low_body">%1$s बचा है। निःशुल्क डेटा %2$s में रीफ़्रेश होगा। UR Pro हर महीने 10 TiB जोड़ता है।</string>
     <string name="data_low_notification_body">%1$s बचा है। निःशुल्क डेटा %2$s में रीफ़्रेश होगा।</string>
     <string name="data_low_title">आज का ज़्यादातर मुफ़्त डेटा इस्तेमाल हो चुका है</string>
-    <string name="data_usage">डेटा उपयोग</string>
     <string name="default_daily_data">डिफ़ॉल्ट रूप से, आपको हर दिन %1$s मिलता है।</string>
     <string name="default_option">डिफ़ॉल्ट</string>
     <string name="delete">डिलीट करें</string>
-    <string name="delete_account">अकाउंट डिलीट करें</string>
     <string name="delete_account_action">मेरा खाता मिटाएँ</string>
     <string name="delete_account_connections">अकाउंट डिलीट करने पर ये साइन-इन भी खत्म हो जाते हैं:</string>
     <string name="delete_account_connections_anyway">फिर भी डिलीट करें</string>
@@ -3276,7 +3252,6 @@
     <string name="delivery_review_scope">समीक्षक सिर्फ़ काम, नतीजा और सबूत देखता है। बातचीत कभी नहीं देखता। यह विकल्प चालू होने पर मेंटर डिलीवरी की समीक्षा नहीं करता।</string>
     <string name="delivery_review_send_anyway">फिर भी भेजें</string>
     <string name="delivery_review_title">डिलीवरी से पहले स्वतंत्र समीक्षा</string>
-    <string name="dev_behaviour">व्यवहार</string>
     <string name="dev_blast_radius">असर का दायरा</string>
     <string name="dev_blast_radius_detail">हर प्रदाता विफलता पर खोए कनेक्शन। जितने कम, उतना बेहतर</string>
     <string name="dev_blast_radius_value">प्रति विफलता %1$s</string>
@@ -3359,7 +3334,6 @@
     <string name="dev_state_proven">सिद्ध</string>
     <string name="dev_state_tier">स्तर %1$s</string>
     <string name="dev_state_warned">चेतावनी दी गई</string>
-    <string name="dev_timing">समय</string>
     <string name="dev_verdicts_held">रोके गए फ़ैसले</string>
     <string name="dev_verdicts_held_detail">सज़ाएँ जो इसलिए रोकी गईं क्योंकि प्रदाता नहीं, बल्कि फ़ोन का अपना अपलिंक चुप था (अपलिंक / ट्रांसपोर्ट)</string>
     <string name="dev_verdicts_held_value">%1$d / %2$d</string>
@@ -3511,7 +3485,6 @@
     <string name="done">हो गया</string>
     <string name="dont_see_it">आपको यह दिखाई नहीं दे रहा है?</string>
     <string name="dont_send">न भेजें</string>
-    <string name="earn_more_bullet_stay_connected">रोज़ाना जुड़े रहें = प्रतिदिन %1$s GiB तक कमाएँ</string>
     <string name="earning_multipliers">कमाई गुणक</string>
     <string name="earnings">आय</string>
     <string name="earnings_address_placeholder">Bittensor पता डालें</string>
@@ -3526,7 +3499,6 @@
     <string name="edit_device_name">डिवाइस का नाम संपादित करें</string>
     <string name="edit_emoji">इमोजी संपादित करें</string>
     <string name="edit_network_name">नेटवर्क का नाम संपादित करें</string>
-    <string name="edit_profile">प्रोफ़ाइल संपादित करें</string>
     <string name="edit_split_rule">स्प्लिट नियम संपादित करें</string>
     <string name="email_change">ईमेल बदलें</string>
     <string name="email_change_body">अपना नया ईमेल दर्ज करें। हम आपके मौजूदा ईमेल पर एक कोड और नए ईमेल पर दूसरा कोड भेजेंगे। दोनों दर्ज करने पर आपका ईमेल बदल जाएगा। आपका पासवर्ड वही रहेगा।</string>
@@ -3599,7 +3571,6 @@
     <string name="error_deleting_account">क्षमा करें, आपका खाता हटाते समय त्रुटि हुई।</string>
     <string name="error_loading_account_plan">आपके अकाउंट प्लान को लोड करने में त्रुटि हुई।</string>
     <string name="error_logging_in_please_try_again">लॉग इन करने में त्रुटि, कृपया पुनः प्रयास करें।</string>
-    <string name="error_redeeming_transfer_balance_code">ट्रांसफर बैलेंस कोड रिडीम करने में त्रुटि।</string>
     <string name="error_sending_password_reset_link">पासवर्ड रीसेट लिंक भेजने में त्रुटि</string>
     <string name="error_sending_verification_code">सत्यापन कोड भेजने में त्रुटि हुई।</string>
     <string name="error_signing_in_with_google">Google से साइन इन करने में त्रुटि</string>
@@ -3614,7 +3585,6 @@
     <string name="excluded_exit_locations_description">कनेक्शन इन जगहों के एग्ज़िट का उपयोग नहीं करेंगे, जब तक आप इनमें से किसी को सीधे न चुनें।</string>
     <string name="expanded">विस्तृत</string>
     <string name="expires">समाप्त होता है</string>
-    <string name="expiry_time">समाप्ति समय</string>
     <string name="export_logs">लॉग्स एक्सपोर्ट करें</string>
     <string name="extender_address_copied">एक्सटेंडर का पता कॉपी किया गया</string>
     <string name="extender_address_label">एक्सटेंडर %1$s</string>
@@ -3623,11 +3593,9 @@
     <string name="extender_hosts">एक्सटेंडर होस्ट</string>
     <string name="extender_hosts_hint">हर पंक्ति में एक होस्टनेम या IP पता। इन्हें खोजे गए एक्सटेंडर में जोड़ा जाता है।</string>
     <string name="extender_settings">एक्सटेंडर सेटिंग</string>
-    <string name="extender_settings_next_connect">टनल अगली बार कनेक्ट होने पर नई एक्सटेंडर सेटिंग इस्तेमाल करेगी।</string>
     <string name="extender_settings_saved">एक्सटेंडर सेटिंग सहेजी गईं</string>
     <string name="extenders">एक्सटेंडर</string>
     <string name="extenders_active_of_reserve">%2$d में से %1$d</string>
-    <string name="extenders_no_session">एक्सटेंडर प्रबंधित करने के लिए साइन इन करें और कनेक्ट करें।</string>
     <string name="extenders_reset_done">एक्सटेंडर रीसेट हो गए</string>
     <string name="fast_dns_on_connect">कनेक्ट करते समय तेज़ DNS</string>
     <string name="fast_dns_on_connect_description">टनल का DNS शुरू होने तक स्थानीय नेटवर्क से DNS का जवाब देता है। इससे आपके लुकअप स्थानीय नेटवर्क को दिख सकते हैं और ऐसे जवाब मिल सकते हैं जो आपके एग्ज़िट स्थान से मेल नहीं खाते। बंद होने पर DNS केवल टनल से ही रिज़ॉल्व होता है।</string>
@@ -3797,10 +3765,8 @@
     <string name="finish_signing_in_notice">इस डिवाइस ने अभी तक आपके खाते में साइन इन पूरा नहीं किया है।</string>
     <string name="fixed_ip">स्थिर IP</string>
     <string name="fixed_ip_subtitle">पूरे सत्र में एक ही एग्ज़िट रखता है; यह तभी बदलता है जब वह प्रदाता ऑफ़लाइन हो जाए।</string>
-    <string name="forget_password">अपना पासवर्ड भूल गए?</string>
     <string name="forgot_password">अपना पासवर्ड भूल गए?</string>
     <string name="free">निःशुल्क</string>
-    <string name="friends_save_too">आपके दोस्त भी बचत करते हैं -- सभी जीतते हैं।</string>
     <string name="gas_key">गैस कुंजी</string>
     <string name="general">सामान्य</string>
     <string name="generate">बनाएं</string>
@@ -3809,7 +3775,6 @@
     <string name="get_connected">कनेक्ट करें</string>
     <string name="get_pro">प्रो प्राप्त करें</string>
     <string name="get_started">आरंभ करें</string>
-    <string name="get_urnetwork_free_for_life_by_participating">भाग लेकर URnetwork जीवनभर मुफ्त पाएं</string>
     <string name="gift_does_not_renew">एक उपहार। नवीनीकृत नहीं होता।</string>
     <string name="gift_pro_redeemed">Pro का एक साल अब आपका है।</string>
     <string name="gift_pro_redeemed_queued">उपहार में मिला Pro का साल आपकी मौजूदा Pro अवधि खत्म होने के बाद, %1$s से शुरू होगा।</string>
@@ -3974,7 +3939,6 @@
     <string name="go_app_built_at">बिल्ड का समय</string>
     <string name="go_app_built_by">%1$s ने बिल्ड किया</string>
     <string name="go_app_cannot_build_engine">इस डिवाइस का सॉफ़्टवेयर Go ऐप के लिए बहुत पुराना है। इसे अपडेट करें या दूसरा डिवाइस इस्तेमाल करें।</string>
-    <string name="go_app_cannot_build_play">ऐप का यह वर्शन Go ऐप बिल्ड नहीं कर सकता। Google Play वाला वर्शन कर सकता है, और कंप्यूटर पर URnetwork भी।</string>
     <string name="go_app_cannot_build_tools">इस ऐप में Go कंपाइलर नहीं है। आप इसे अपने किसी दूसरे डिवाइस पर URnetwork में बिल्ड कर सकते हैं।</string>
     <string name="go_app_changed">बदला गया</string>
     <string name="go_app_changes">सोर्स में क्या बदला</string>
@@ -4080,7 +4044,6 @@
     <string name="go_apps_title">Go ऐप्स</string>
     <string name="go_back">वापस जाएँ</string>
     <string name="google">Google</string>
-    <string name="google_auth_btn_text">Google से लॉग इन करें</string>
     <string name="google_sign_in_method_added">Google साइन-इन विधि जोड़ी गई</string>
     <string name="gossip_connecting">कनेक्ट हो रहा है</string>
     <string name="gossip_network">गॉसिप नेटवर्क</string>
@@ -4162,7 +4125,6 @@
     <string name="includes_free_trial_days">%1$d दिन का मुफ़्त ट्रायल शामिल है</string>
     <string name="instant_account_failed">खाता नहीं बनाया जा सका। कृपया फिर से कोशिश करें।</string>
     <string name="instant_account_no_email_password">ईमेल या पासवर्ड की ज़रूरत नहीं। आपका खाता एक सीडफ़्रेज़ से सुरक्षित है।</string>
-    <string name="insufficient_balance">अपर्याप्त शेष राशि</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">अपग्रेड करने के लिए पहले \"डिस्कनेक्ट करें\" चुनें, और किल स्विच चालू हो तो उसे बंद करें। तब तक भुगतान पूरा नहीं हो पाएगा।</string>
     <string name="insufficient_balance_exhausted">निःशुल्क रीफ़्रेश या अपग्रेड तक आपका डेटा खत्म हो गया है।</string>
     <string name="insufficient_balance_held_notice">जब तक आप अपग्रेड या डिस्कनेक्ट नहीं करते, आपका ट्रैफ़िक टनल में रोका रहता है।</string>
@@ -4170,7 +4132,6 @@
     <string name="insufficient_balance_refreshes_in">निःशुल्क डेटा %1$s में रीफ़्रेश होगा।</string>
     <string name="insufficient_balance_reserved">%1$s आपके खुले कनेक्शनों के लिए आरक्षित है। वे जो उपयोग नहीं करते, वह उनके बंद होने पर वापस मिल जाता है।</string>
     <string name="insufficient_balance_will_reconnect">डेटा फिर से उपलब्ध होने पर आपको दोबारा कनेक्ट कर दिया जाएगा।</string>
-    <string name="insufficient_funds">अपर्याप्त धन</string>
     <string name="intro_quick_connect_details">क्विक सेटिंग से URnetwork चालू और बंद करें, और होम स्क्रीन से उस पर नज़र रखें।</string>
     <string name="intro_quick_connect_title">एक टैप में कनेक्ट करें</string>
     <string name="intro_quick_tile_added">क्विक सेटिंग में जोड़ा गया</string>
@@ -4190,7 +4151,6 @@
     <string name="ipv4">IPv4</string>
     <string name="ipv6">IPv6</string>
     <string name="join_community_discord">समुदाय में शामिल हों</string>
-    <string name="join_solana_wallet">Solana वॉलेट से जुड़ें</string>
     <string name="join_urnetwork">शामिल हों URnetwork</string>
     <string name="kept_busy">अभी उपयोग में</string>
     <string name="kept_delete_ask">यह फ़ोल्डर मिटाएँ?</string>
@@ -4278,7 +4238,6 @@
     <string name="leaderboard_tier_top">शीर्ष %1$s%%</string>
     <string name="learn_more">और जानें</string>
     <string name="learn_more_about_multiplier">गुणक के बारे में और जानें</string>
-    <string name="learn_more_protocol_page">प्रोटोकॉल पेज पर और जानें</string>
     <string name="left_data_body">इससे पिछले साइन-इन की यहाँ छोड़ी गई मेल, सेव किए गए लॉगिन, सेशन, फ़ाइलें और उनकी कुंजियाँ मिट जाती हैं। जो सिर्फ़ इस डिवाइस पर है, वह हमेशा के लिए चला जाता है, उन दूसरे डिवाइसों के लिए भी जो उसका इस्तेमाल करते हैं। अकाउंट इस डिवाइस को तब तक दिखाता रहेगा, जब तक आप इसे किसी दूसरे डिवाइस पर न हटाएँ।</string>
     <string name="left_data_erase">इस डिवाइस का डेटा मिटाएँ</string>
     <string name="left_data_title">इस डिवाइस का डेटा मिटाएँ?</string>
@@ -4341,7 +4300,6 @@
     <string name="local_dns_servers">स्थानीय DNS सर्वर</string>
     <string name="local_doh_urls">स्थानीय DoH URLs</string>
     <string name="local_lowercase">स्थानीय</string>
-    <string name="local_provider_safety_description">जब आप नेटवर्क से जुड़े होते हैं, एक स्थानीय प्रदाता चलेगा। आज 30,000 से अधिक प्रदाता हैं, और हमारे पास कोई ज्ञात सुरक्षा या ISP घटनाएं नहीं हैं। हम लोगों की बिना किसी समस्या के भागीदारी को महत्व देते हैं और सुरक्षा को प्राथमिकता देने के लिए प्रोटोकॉल बनाया है।</string>
     <string name="local_statistics">स्थानीय आँकड़े</string>
     <string name="login_client_error">क्लाइंट को प्रमाणित करते समय कुछ गड़बड़ हो गई. पुनः प्रयास करें.</string>
     <string name="login_client_outcome_unknown">हम पुष्टि नहीं कर सके कि यह डिवाइस साइन इन हुआ है। फिर से कोशिश करें।</string>
@@ -4400,7 +4358,6 @@
     <string name="manage_devices_this_device">यह डिवाइस</string>
     <string name="manage_subscription">सदस्यता प्रबंधित करें</string>
     <string name="member">सदस्य</string>
-    <string name="method">विधि</string>
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Microsoft साइन-इन विधि जोड़ी गई</string>
     <string name="microsoft_sign_in_unavailable">Microsoft से साइन इन अभी उपलब्ध नहीं है। साइन इन करने का कोई और तरीका आज़माएँ।</string>
@@ -4500,7 +4457,6 @@
     <string name="models_exits_title">कॉल कहाँ से निकलते हैं</string>
     <string name="models_exits_unknown">एक रास्ता जिसे यह ऐप अभी नहीं दिखा सकता</string>
     <string name="models_harnesses">आपके हार्नेस में</string>
-    <string name="models_harnesses_coming">जब यह ऐप उन्हें सूचीबद्ध कर पाएगा, आपके हार्नेस के मॉडल यहां दिखेंगे।</string>
     <string name="models_holder">अज्ञात धारक</string>
     <string name="models_local_none">AI मॉडल इस डिवाइस पर नहीं चल सकते।</string>
     <string name="models_local_none_unread">यह जाँचा नहीं जा सका कि AI मॉडल इस डिवाइस पर चल सकते हैं या नहीं।</string>
@@ -4542,7 +4498,6 @@
     <string name="models_unreadable">ये सेटिंग पढ़ी नहीं जा सकीं, इसलिए किसी मॉडल की अनुमति नहीं है।</string>
     <string name="models_unsigned">किसी हस्ताक्षरित स्रोत ने इसकी पुष्टि नहीं की</string>
     <string name="monthly">मासिक</string>
-    <string name="multiple_ips">एकाधिक IP</string>
     <string name="multiplier">गुणक</string>
     <string name="name_address_end">इस पते का इस्तेमाल बंद करें</string>
     <string name="name_address_end_line">यह 90 दिन और चलेगा। उसके बाद आप इसे वापस नहीं पा सकते।</string>
@@ -4624,7 +4579,6 @@
     <string name="name_case_withdraw_line">मामला बंद हो जाएगा और नाम जहाँ है वहीं रहेगा।</string>
     <string name="name_case_withdraw_title">%1$s पर अपना दावा वापस लें?</string>
     <string name="name_cases">मामले</string>
-    <string name="name_changed_hands">यह नाम %1$s को दूसरे के पास गया।</string>
     <string name="name_claim_cancel">दावा रद्द करें</string>
     <string name="name_claim_cancel_line">जो नाम किसी के पास है उस पर आप 30 दिन बाद फिर दावा कर सकते हैं।</string>
     <string name="name_claim_cancel_title">%1$s पर अपना दावा रद्द करें?</string>
@@ -4718,7 +4672,6 @@
     <string name="name_offer_person">%1$s के बारे में एक व्यक्ति फ़ैसला करता है।</string>
     <string name="name_open_case">मामला खोलें</string>
     <string name="name_owner_only">केवल मालिक या व्यवस्थापक नाम बदल सकता है।</string>
-    <string name="name_placeholder">आपका नाम</string>
     <string name="name_reason_brand">यह एक जाने-माने ब्रांड का नाम है।</string>
     <string name="name_reason_claim_open">आपका एक दावा पहले से खुला है।</string>
     <string name="name_reason_decided">इस नाम के बारे में पहले एक व्यक्ति फ़ैसला कर चुका है।</string>
@@ -4795,7 +4748,6 @@
     <string name="name_x_open_again">X फिर से खोलें</string>
     <string name="name_x_posts">X हमें पोस्ट पढ़ने देने के लिए पूछता है क्योंकि इसके लिए उसे यह चाहिए। हम उन्हें कभी नहीं पढ़ते और कोई ऐक्सेस नहीं रखते।</string>
     <string name="name_x_title">X पर जाने से पहले</string>
-    <string name="need_more_data_faster">क्या आपको अधिक डेटा, तेज़ी से चाहिए?</string>
     <string name="net_provided">प्रदान किया गया नेट</string>
     <string name="netshare_accept">स्वीकार करें</string>
     <string name="netshare_accept_line">यह शेयर आपके सभी व्यवस्थापकों और डिवाइस को दिखता है। %1$s को आपके नेटवर्क का नाम दिखता है। आपका कुछ भी शेयर नहीं होता।</string>
@@ -4895,19 +4847,16 @@
     <string name="network_api_domain_help">उदाहरण: bringyour.com या आपका कस्टम डोमेन।</string>
     <string name="network_api_domain_label">नेटवर्क डोमेन</string>
     <string name="network_api_enter_domain">नेटवर्क डोमेन दर्ज करें</string>
-    <string name="network_api_failed">विफल: %1$s</string>
     <string name="network_api_insecure_warning">चेतावनी: एक या अधिक कस्टम एंडपॉइंट HTTPS/WSS का उपयोग नहीं कर रहे हैं। ट्रैफ़िक अनएन्क्रिप्टेड हो सकता है।</string>
     <string name="network_api_manager_unavailable">नेटवर्क प्रबंधक उपलब्ध नहीं है</string>
     <string name="network_api_switched_to">%1$s पर स्विच किया गया</string>
     <string name="network_api_use_default">डिफ़ॉल्ट नेटवर्क का उपयोग करें</string>
-    <string name="network_create_bonus_message">किसी ने आपको जुड़ने के लिए आमंत्रित किया 🥳\\nनेटवर्क बनाकर अपना बोनस प्राप्त करें!</string>
     <string name="network_disclosures_ack">इस नेटवर्क की ओर से पुष्टि करें</string>
     <string name="network_menu_badge_no_address">कोई पता नहीं</string>
     <string name="network_menu_badge_not_from_here">यहाँ से उपलब्ध नहीं</string>
     <string name="network_menu_badge_shared_port">साझा पोर्ट</string>
     <string name="network_menu_badge_waiting">प्रतीक्षा में</string>
     <string name="network_menu_offline">ऑफ़लाइन</string>
-    <string name="network_name_check_error">उपलब्ध नहीं है। किसी मौजूदा नेटवर्क से कम से कम 3 वर्ण अलग होने चाहिए। इसे अद्वितीय या लंबा बनाएं।</string>
     <string name="network_name_check_failed">उपलब्धता की जांच नहीं हो सकी। आप फिर भी जारी रख सकते हैं।</string>
     <string name="network_name_label">नेटवर्क का नाम</string>
     <string name="network_name_length_error">नेटवर्क नाम कम से कम 6 अक्षरों का होना चाहिए</string>
@@ -4923,7 +4872,6 @@
     <string name="no">नहीं</string>
     <string name="no_apps_found">कोई ऐप नहीं मिला</string>
     <string name="no_blocked_locations">कोई अवरुद्ध स्थान नहीं</string>
-    <string name="no_compatible_wallet_app_found">इस डिवाइस पर कोई संगत वॉलेट ऐप नहीं मिला।</string>
     <string name="no_excluded_exit_locations">अभी कोई स्थान बाहर नहीं रखा गया है। किसी देश, क्षेत्र या शहर को बाहर रखने के लिए उसे खोजें।</string>
     <string name="no_extender_reachable">कोई एक्सटेंडर पहुँच में नहीं है</string>
     <string name="no_locations_found">कोई स्थान नहीं मिला</string>
@@ -4934,7 +4882,6 @@
     <string name="no_previous_purchases_were_found">कोई पिछली खरीदारी नहीं मिली।</string>
     <string name="no_providers_found">हमें कोई प्रदाता नहीं मिला।</string>
     <string name="no_redeemed_balance_codes_found">कोई रिडीम किए गए बैलेंस कोड नहीं मिले</string>
-    <string name="no_solana_wallet_found">Solana भुगतान के लिए कोई वॉलेट ऐप नहीं मिला।</string>
     <string name="no_solana_wallets_found">कोई Solana वॉलेट नहीं मिला</string>
     <string name="no_wallets_found_alert_content">इस डिवाइस पर कोई Solana वॉलेट इंस्टॉल नहीं मिला. कृपया एक वॉलेट इंस्टॉल करें और फिर से प्रयास करें.</string>
     <string name="none">कोई नहीं</string>
@@ -5028,7 +4975,6 @@
     <string name="old_versions_when_week">7 दिन में। तब तक आप इसे रोक सकते हैं।</string>
     <string name="on">चालू</string>
     <string name="onboarding_step_of">%2$d में से चरण %1$d</string>
-    <string name="one_gib_per_day">1 GiB/दिन</string>
     <string name="only_device_enclave">आपका स्टोरेज ऐसे एन्क्लेव में है जिसे केवल यह डिवाइस अनलॉक कर सकता है। यह डिवाइस खो जाने पर उसमें सब कुछ खो सकता है, और रिकवरी कोड मदद नहीं करता। दूसरा डिवाइस जोड़ें।</string>
     <string name="only_device_hosted">अगर यह डिवाइस खो गया, तो आप इस खाते पर Burner और Bot फिर कभी इस्तेमाल नहीं कर पाएँगे। एक रिकवरी कोड बनाएँ।</string>
     <string name="only_device_store">अगर यह डिवाइस खो गया या आपने ऐप हटा दिया, तो इसके ईमेल और सत्र चले जाएँगे।</string>
@@ -5159,9 +5105,6 @@
     <string name="overrun_title_member">%1$s ने आपका बजट पार किया</string>
     <string name="overrun_total">पिछले 30 दिन · बजट %1$d बार पार हुआ · बजट से कुल %2$s ज़्यादा</string>
     <string name="overrun_unread">प्रदाता पढ़े नहीं जा सके।</string>
-    <string name="paid_in_usdc_on_solana">Solana पर USDC में भुगतान।</string>
-    <string name="participate">भाग लें</string>
-    <string name="participate_intro">नेटवर्क में भाग लें और कम्युनिटी एडिशन तक मुफ्त पहुंच प्राप्त करें।</string>
     <string name="password_label">पासवर्ड</string>
     <string name="password_reset_outcome_unknown">हम पुष्टि नहीं कर सके कि रीसेट लिंक भेजा गया। दूसरा लिंक माँगने से पहले अपना इनबॉक्स देखें।</string>
     <string name="password_support_txt">पासवर्ड कम से कम 12 वर्णों का होना चाहिए</string>
@@ -5173,8 +5116,6 @@
     <string name="pay_method_more_coins_a11y">और कॉइन: %1$s</string>
     <string name="pay_method_unavailable">अस्थायी रूप से उपलब्ध नहीं</string>
     <string name="pay_method_usdc_solana">Solana पर USDC</string>
-    <string name="pay_with_solana_wallet">Solana वॉलेट से भुगतान करें</string>
-    <string name="pay_with_stripe">Stripe के साथ जुड़ें</string>
     <string name="payment_confirmation_delayed">पुष्टि में उम्मीद से ज़्यादा समय लग रहा है। पुष्टि होते ही आपका प्लान अपने-आप अपडेट हो जाएगा — दोबारा खरीदने की ज़रूरत नहीं है।</string>
     <string name="payment_confirmation_processing">हम अभी आपके भुगतान की पुष्टि कर रहे हैं। आपका प्लान अपने-आप अपडेट हो जाएगा — आपको कुछ करने की ज़रूरत नहीं है।</string>
     <string name="payment_failed_not_charged">आपका भुगतान नहीं हो पाया, और कोई शुल्क नहीं लिया गया। फिर से कोशिश करें, या किसी और तरीके से भुगतान करें।</string>
@@ -5334,7 +5275,6 @@
     <string name="plans_wait_limit">सीमा रीसेट होने तक रुकें</string>
     <string name="plans_waiting_for_copy">आपके किसी दूसरे डिवाइस की प्रतीक्षा है</string>
     <string name="please_try_again">कृपया पुनः प्रयास करें।</string>
-    <string name="please_wait">कृपया कुछ मिनट प्रतीक्षा करें और पुनः प्रयास करें।</string>
     <string name="points">पॉइंट</string>
     <string name="points_earned">अर्जित पॉइंट</string>
     <string name="points_leaderboard_description">अब तक के कुल पॉइंट। एक ब्लॉक एक सप्ताह है; स्ट्रीक पॉइंट वाले लगातार ब्लॉक गिनती है, और जिस सप्ताह के पॉइंट नहीं दिए जा सके या अभी दिए जा रहे हैं, उससे स्ट्रीक नहीं टूटती।</string>
@@ -5424,7 +5364,6 @@
     <string name="private_unverified">पुष्टि नहीं हुई। कुछ भी नहीं भेजा गया। फिर से कोशिश करें।</string>
     <string name="private_use_run">इस रन के लिए इस्तेमाल करें</string>
     <string name="private_used_at">पिछली बार %1$s को इस्तेमाल हुआ</string>
-    <string name="pro_benefits_simple">URnetwork का सबसे बेहतरीन संस्करण।</string>
     <string name="pro_benefits_tooltip">UR Pro हर महीने 10 TiB, प्रदाताओं का गुणवत्ता स्तर, WireGuard, OpenVPN और SOCKS प्रोफ़ाइल, और ज़्यादा होस्ट की गई प्रॉक्सी जोड़ता है।</string>
     <string name="pro_benefits_with_extension">UR Pro हर महीने 10 TiB, प्रदाताओं का गुणवत्ता स्तर, ब्राउज़र एक्सटेंशन और होस्ट की गई प्रॉक्सी जोड़ता है: HTTPS, SOCKS, WireGuard और OpenVPN।</string>
     <string name="pro_ending_body">यह अपने-आप नवीनीकृत नहीं होता। Pro बनाए रखने के लिए नवीनीकरण करें।</string>
@@ -6047,7 +5986,6 @@
     <string name="recovery_code_wrong">यह इस डिवाइस की कुंजियों का रिकवरी कोड नहीं है।</string>
     <string name="redeem">रिडीम करें</string>
     <string name="redeem_balance_code">बैलेंस कोड रिडीम करें</string>
-    <string name="redeem_time">रिडीम समय</string>
     <string name="redeemed">रिडीम किया गया</string>
     <string name="reengage_auto_connect_android">Android रीस्टार्ट के बाद भी URnetwork को कनेक्ट रख सकता है। VPN सेटिंग में URnetwork के लिए “हमेशा चालू रहने वाला VPN” चालू करें।</string>
     <string name="reengage_auto_connect_android_action">VPN सेटिंग खोलें</string>
@@ -6065,16 +6003,12 @@
     <string name="reengage_welcome_back_thanks">हमें बताने के लिए धन्यवाद।</string>
     <string name="reengage_welcome_back_title">फिर से स्वागत है</string>
     <string name="refer_and_earn">दोस्तों को आमंत्रित करें</string>
-    <string name="refer_friends_code_hint">अपना कोड शेयर करें। दोस्त साइन अप करते समय इसे डालते हैं।</string>
-    <string name="refer_friends_detail">किसी दोस्त को आमंत्रित करें: जब वे 2 दिन ऐप इस्तेमाल कर लें, तो आप दोनों को हर दिन 3 GiB ज़्यादा मिलेगा।</string>
     <string name="refer_friends_header">दोस्तों को रेफ़र करें</string>
-    <string name="refer_friends_increase_free_data">कुछ दोस्तों को रेफ़र करें और अपनी मुफ्त डेटा को बढ़ते हुए देखें।</string>
     <string name="refer_friends_perks">आपको जीवनभर +%1$s GiB/दिन मिलेगा</string>
     <string name="refer_friends_they_get_data">आपके दोस्त को जीवनभर +%1$s GiB/दिन मिलेगा</string>
     <string name="referral">रेफ़रल</string>
     <string name="referral_bonus">+%1$d GiB/दिन</string>
     <string name="referral_bonus_applied">रेफरल बोनस लागू किया गया</string>
-    <string name="referral_code">रेफरल कोड</string>
     <string name="referral_code_capped">यह कोड पहले ही उपयोग हो चुका है</string>
     <string name="referral_code_check_failed">इस कोड की जाँच नहीं हो सकी। आपका नेटवर्क बनाते समय इसकी जाँच की जाएगी।</string>
     <string name="referral_code_optional">रेफरल कोड (वैकल्पिक)</string>
@@ -6096,11 +6030,9 @@
     <string name="regions">क्षेत्र</string>
     <string name="release_notes">रिलीज़ नोट्स</string>
     <string name="reliability">विश्वसनीयता</string>
-    <string name="reliability_bonus">+%1$.3f GiB/दिन</string>
     <string name="reliability_network_event_not_counted">पूरे नेटवर्क की घटना, गिनती में नहीं</string>
     <string name="reliability_settings">बैंडविड्थ का योगदान करें</string>
     <string name="reliability_weight">विश्वसनीयता भार</string>
-    <string name="reliability_with_value">विश्वसनीयता: %1$.3f</string>
     <string name="remote">रिमोट</string>
     <string name="remote_dns_servers">रिमोट DNS सर्वर</string>
     <string name="remote_doh_urls">रिमोट DoH URLs</string>
@@ -6319,7 +6251,6 @@
     <string name="review_refused">यह इस रूप में नहीं किया जा सकता। आपने जो दर्ज किया है उसे जाँचें।</string>
     <string name="review_text_unread">यह टेक्स्ट लोड नहीं हो सका। जब तक आप इसे पढ़ न लें, इसे स्वीकार नहीं किया जा सकता।</string>
     <string name="route_internet">इंटरनेट</string>
-    <string name="route_local">डिस्कनेक्ट होने पर स्थानीय ट्रैफ़िक की अनुमति दें</string>
     <string name="route_you">आप</string>
     <string name="rules">नियम</string>
     <string name="run_act_failed_not_sent">दूसरे डिवाइस से संपर्क नहीं हुआ। कुछ नहीं बदला।</string>
@@ -6459,9 +6390,7 @@
     <string name="set_up_wrote_down">मैंने लिख लिया</string>
     <string name="settings">सेटिंग</string>
     <string name="settings_add_quick_tile">क्विक कनेक्ट टाइल जोड़ें</string>
-    <string name="settings_add_quick_tile_description">क्विक सेटिंग पैनल और लॉक स्क्रीन से कनेक्ट और डिस्कनेक्ट करें।</string>
     <string name="settings_add_widgets">होम स्क्रीन पर विजेट जोड़ें</string>
-    <string name="settings_add_widgets_description">क्विक कनेक्ट, डेटा बैलेंस, ग्लोब पर प्रदाता और आपके शीर्ष कॉन्ट्रैक्ट।</string>
     <string name="settings_approval_admission">किसी डिवाइस को अंदर आने दें</string>
     <string name="settings_approval_id">स्वीकृति आईडी</string>
     <string name="settings_approval_proposal">प्रस्ताव आईडी</string>
@@ -6472,7 +6401,6 @@
     <string name="settings_approvals_recorded">निर्णय दर्ज किया गया</string>
     <string name="settings_auto_approval_ask">हर बार पूछें</string>
     <string name="settings_auto_approval_check_result">बदलाव सेव हुआ या नहीं, यह जानने के लिए मौजूदा प्राथमिकता देखें।</string>
-    <string name="settings_auto_approval_read_only">इस प्राथमिकता को केवल देखा जा सकता है।</string>
     <string name="settings_auto_approval_review">सूचनाएँ देखें</string>
     <string name="settings_auto_approval_review_changed">मौजूदा प्राथमिकता फिर से देखें। इसका मान या सूचना बदल गई हो सकती है।</string>
     <string name="settings_auto_approval_revision">%1$s, संशोधन %2$s</string>
@@ -6541,7 +6469,6 @@
     <string name="share_text_copied">शेयर टेक्स्ट कॉपी हो गया</string>
     <string name="shortcut_connect_long">URnetwork से कनेक्ट करें</string>
     <string name="shortcut_disconnect_long">URnetwork से डिस्कनेक्ट करें</string>
-    <string name="show_icon_when_connected">कनेक्ट होने पर UR आइकन दिखाएँ</string>
     <string name="show_kill_switch_exception">किल स्विच अपवाद दिखाएँ</string>
     <string name="show_on_points_leaderboard">मेरे नेटवर्क का नाम दिखाएँ</string>
     <string name="sidecar_add_sign_in_first">पहले इस खाते में साइन इन जोड़ें, ताकि आप इस तक फिर पहुंच सकें।</string>
@@ -6605,7 +6532,6 @@
     <string name="sidecar_thread_link_stopped_credit">क्रेडिट जुड़ने तक %1$s रुका रहेगा।</string>
     <string name="sidecar_update_required">इस नेटवर्क के लिए URnetwork का नया वर्शन चाहिए</string>
     <string name="sign_in">साइन इन करें</string>
-    <string name="sign_in_dgen1">dGEN1 से साइन इन करें</string>
     <string name="sign_in_link_details">केवल तभी साइन इन करें जब आपने यह लिंक खुद खोला हो: किसी और का लिंक आपको उसके नेटवर्क में साइन इन कर देता है।</string>
     <string name="sign_in_link_title">%1$s में साइन इन करें?</string>
     <string name="sign_in_method_add_failed">हम साइन-इन विधि नहीं जोड़ सके। फिर से कोशिश करें।</string>
@@ -6751,10 +6677,7 @@
     <string name="skills_withdrawn">चुनिंदा कौशल से हटाया गया</string>
     <string name="skip">छोड़ें</string>
     <string name="slow_internet">धीमा इंटरनेट</string>
-    <string name="slow_internet_body">आपका नेटवर्क ट्रैफ़िक में देरी कर रहा है। URnetwork अब भी कनेक्टेड है।</string>
     <string name="slow_internet_download_delay">डाउनलोड में देरी</string>
-    <string name="slow_internet_fallback">बैकअप कनेक्शन</string>
-    <string name="slow_internet_fallback_body">URnetwork धीमे बैकअप कनेक्शन का उपयोग कर रहा है, क्योंकि इस नेटवर्क पर उसका सामान्य कनेक्शन उपलब्ध नहीं है।</string>
     <string name="slow_internet_fallback_short">बैकअप</string>
     <string name="slow_internet_fallback_title">धीमे बैकअप कनेक्शन का उपयोग हो रहा है</string>
     <string name="slow_internet_poor_signal">कमज़ोर सिग्नल</string>
@@ -6811,7 +6734,6 @@
     <string name="sn_payout_schedule">कमाई हर एपोक में तय होती है और जब आप उस पर दावा करते हैं, तो SN25α में आपके Bittensor coldkey पर भुगतान की जाती है।</string>
     <string name="sn_payout_schedule_times">यह एपोक %1$s को समाप्त होता है। अपने हिस्से का दावा %2$s से %3$s तक करें।</string>
     <string name="sn_status_not_finalized">कोई भुगतान प्रकाशित नहीं हुआ</string>
-    <string name="solana_one_time_payment">Solana पर USDC से भुगतान एक बार का सालाना भुगतान है, जिसमें मुफ़्त ट्रायल नहीं है।</string>
     <string name="solana_payment_still_checking">आपके Solana भुगतान की जाँच अभी जारी है। नेटवर्क पर पुष्टि में एक-दो मिनट लग सकते हैं।</string>
     <string name="solana_sign_in">Solana से साइन इन करें</string>
     <string name="solana_wallet">Solana वॉलेट</string>
@@ -6835,11 +6757,9 @@
     <string name="split_rule_preset_microsoft_teams_calls">Microsoft Teams कॉल</string>
     <string name="split_rules">स्प्लिट नियम</string>
     <string name="split_rules_activity_hint">कनेक्ट होने पर रूटिंग गतिविधि यहाँ दिखाई देगी।</string>
-    <string name="split_rules_hint">नीचे किसी ट्रैफ़िक पर टैप करें ताकि वह टनल को बायपास कर स्थानीय रूप से रूट हो।</string>
     <string name="split_rules_host_hint">ऊपर एक होस्ट जोड़ें, या नीचे किसी ट्रैफ़िक पर टैप करें ताकि वह टनल को बायपास कर स्थानीय रूप से रूट हो।</string>
     <string name="split_rules_info_note_block_cluster">ब्लॉक पूरे संबद्ध नेटवर्क क्लस्टर पर लागू होता है, इसलिए संबंधित ट्रैफ़िक एक साथ शामिल हो जाता है। अन्य नियम केवल उन्हीं होस्ट और पतों पर लागू होते हैं जिनका वे नाम देते हैं।</string>
     <string name="split_rules_start_from_preset">किसी प्रीसेट से शुरू करें</string>
-    <string name="start_earning_join">कमाई शुरू करने के लिए, नेटवर्क से जुड़ें</string>
     <string name="start_free_trial">मुफ़्त ट्रायल शुरू करें</string>
     <string name="stay">यहीं रहें</string>
     <string name="stay_in_touch">संपर्क में रहें</string>
@@ -6852,8 +6772,6 @@
     <string name="staying_on_this_exit_through_extender">आप एक्सटेंडर %1$s के ज़रिए इसी एग्ज़िट पर बने हुए हैं। अगर इनमें से कोई ऑफ़लाइन हो जाए, तो कोई दूसरी लोकेशन चुनें।</string>
     <string name="step_in">इंटरनेट में कदम रखें जैसा कि यह होना चाहिए</string>
     <string name="step_into_the_internet">इंटरनेट में कदम रखें\nजैसा कि होना चाहिए।</string>
-    <string name="step_one">चरण 1</string>
-    <string name="step_two">चरण 2</string>
     <string name="still_working">अभी भी काम जारी है…</string>
     <string name="storage_act_check">उस बदलाव का कोई जवाब नहीं आया। यहाँ जो दिख रहा है उसे जाँचें।</string>
     <string name="storage_act_refused">यह बदलाव लागू नहीं हुआ।</string>
@@ -7286,7 +7204,6 @@
     <string name="storage_restore_dates_app">%1$s और %2$s के बीच ऐप खोलें और अपने 12 शब्द फिर से डालें। उसके बाद आप पढ़ और लिख सकते हैं। शब्द अपने पास रखें।</string>
     <string name="storage_restore_device">%1$s को मंज़ूर</string>
     <string name="storage_restore_devices">इस एक्सपोर्ट के डिवाइस</string>
-    <string name="storage_restore_enter">अपने 12 शब्द डालें</string>
     <string name="storage_restore_erased">तब से जो मिटाया गया, वह वापस आ जाता है।</string>
     <string name="storage_restore_files_app">यह आपके नेटवर्क का पूरा एक्सपोर्ट नहीं है। वह फ़ोल्डर चुनें जिसमें यह अपनी सभी फ़ाइलों के साथ है।</string>
     <string name="storage_restore_folder">एक्सपोर्ट का फ़ोल्डर चुनें</string>
@@ -7453,13 +7370,11 @@
     <string name="support_unreached">सहायता तक पहुँचा नहीं जा सका। अभी भेजा गया संदेश इस डिवाइस पर रुका रहेगा।</string>
     <string name="support_unreadable">जवाब पढ़ा नहीं जा सका। दोबारा भेजने से पहले बातचीत देख लें।</string>
     <string name="support_urnetwork">URnetwork सहायता</string>
-    <string name="support_us">एक नए प्रकार के नेटवर्क के निर्माण में हमारा समर्थन करें जो लेने के बजाय देता है।</string>
     <string name="support_write">सहायता को लिखें</string>
     <string name="supporter">Pro</string>
     <string name="svc_start_action">शुरू करें</string>
     <string name="switch_account">खाता बदलें</string>
     <string name="switch_account_details">क्या आप %1$s से डिस्कनेक्ट करना और खाते बदलना चाहते हैं?</string>
-    <string name="sync_device_location_with_oldest_provider">डिवाइस का स्थान सबसे लंबे समय से कनेक्ट प्रदाता के साथ सिंक करें</string>
     <string name="sync_device_location_with_provider">डिवाइस का स्थान प्रदाता के साथ सिंक करें</string>
     <string name="system_stop_notice">Android ने VPN रोक दिया</string>
     <string name="take_back_admitted">किसी दूसरे डिवाइस ने इसे मंज़ूरी दे दी है, इसलिए अब आप लौट नहीं सकते।</string>
@@ -7683,9 +7598,7 @@
     <string name="team_charges_off_title">दूसरों की साइटों के लिए भुगतान बंद करें?</string>
     <string name="team_charges_who">इसे कोई मालिक, व्यवस्थापक या बिलिंग व्यवस्थापक बदल सकता है।</string>
     <string name="team_create_continuity">अपना मौजूदा निजी नेटवर्क अपग्रेड करें। उसके डिवाइस, पते और मेल उसी में रहते हैं और आप पहले मालिक बनते हैं।</string>
-    <string name="team_create_credit">निजी नेटवर्क अपग्रेड करने पर Pro के बचे हुए दिनों का क्रेडिट मिलता है।</string>
     <string name="team_create_features">लोग और डिवाइस जोड़ें, हर भूमिका को अलग पता सीमा दें और अपना साइन-इन और डोमेन इस्तेमाल करें। हर सीट से टीम की सीमाएँ लगभग एक Pro प्लान जितनी बढ़ती हैं।</string>
-    <string name="team_create_seats">Google Play की सदस्यता में तीन सीटें शामिल हैं। अतिरिक्त सीटें ur.io पर मिलती हैं।</string>
     <string name="team_custom_domain">कस्टम डोमेन</string>
     <string name="team_delete_action">टीम मिटाएँ</string>
     <string name="team_delete_effect">%1$s मिटाने पर उसका डेटा हट जाएगा और सभी सदस्यों की पहुँच खत्म हो जाएगी। सबके अपने खाते बने रहेंगे।</string>
@@ -7951,10 +7864,8 @@
     <string name="team_removals_owed">हस्ताक्षर के लिए बाकी हटाने के अनुरोध</string>
     <string name="team_remove">टीम से हटाएँ</string>
     <string name="team_remove_agents">टीम में बने रहने वाले एजेंट</string>
-    <string name="team_remove_agents_count">इनके जो एजेंट बने रहेंगे: %1$s</string>
     <string name="team_remove_anyway">मैंने यह पढ़ लिया है। फिर भी हटाएँ।</string>
     <string name="team_remove_devices">पहुँच खोने वाले डिवाइस</string>
-    <string name="team_remove_devices_count">एक्सेस खोने वाले डिवाइस: %1$s</string>
     <string name="team_remove_effect">उनके सभी डिवाइस पर इस टीम तक उनकी पहुँच खत्म हो जाएगी। उनका अपना अकाउंट बना रहेगा।</string>
     <string name="team_remove_invites">उनके भेजे या पाए हुए खुले निमंत्रण भी खत्म हो जाएँगे।</string>
     <string name="team_remove_keeps">इनके डिवाइस को इस नेटवर्क से कुछ नया नहीं मिलेगा। जो वे डाउनलोड कर चुके हैं, वह उनके पास रहेगा।</string>
@@ -8436,7 +8347,6 @@
     <string name="templates_without_rule">नियम के बिना</string>
     <string name="templates_without_skill">कौशल के बिना</string>
     <string name="templates_wordings">नियम के साथ और उसके बिना</string>
-    <string name="test_animation">एनीमेशन परखें</string>
     <string name="thanks_for_building_the_new_internet_with_us">हमारे साथ नया इंटरनेट बनाने के लिए धन्यवाद</string>
     <string name="thanks_for_the_feedback">प्रतिक्रिया के लिए धन्यवाद!</string>
     <string name="this_region">इस क्षेत्र</string>
@@ -8447,10 +8357,8 @@
     <string name="thread_search_passed_unavailable">%1$s ने जवाब नहीं दिया, इसलिए %2$s ने दिया। हो सकता है %1$s ने भी खोज पढ़ी हो।</string>
     <string name="tile_status_connected">कनेक्टेड</string>
     <string name="tile_status_disconnected">डिस्कनेक्टेड</string>
-    <string name="title_login">लॉग इन करें</string>
     <string name="top200">टॉप 200</string>
     <string name="top200_bound_detail">एमिशन का भुगतान सीधे आपकी coldkey पर होता है। एक बाइंडिंग ज़्यादा से ज़्यादा 12 एपोक तक चलती है, उसके बाद उसे नवीनीकृत करना होता है।</string>
-    <string name="top200_bound_status">UID %1$d · रैंक #%2$d</string>
     <string name="top200_claim_again_body">किसी दूसरे माइनर के रजिस्ट्रेशन ने आपके रजिस्ट्रेशन की जगह ले ली। दोबारा जगह पक्की करने पर रजिस्ट्रेशन की लागत फिर से देनी होगी, और वह वापस नहीं मिलती।</string>
     <string name="top200_claim_again_title">आपकी जगह चली गई</string>
     <string name="top200_claim_choosing_body">जगह पक्की करने के बाद इसमें लगभग 12 घंटे लगते हैं। आपके डिवाइस हाज़िरी देते हैं, फिर URnetwork हर IP प्रीफ़िक्स के लिए एक चुनता है। पूरा करने के लिए उसके बाद ऐप फिर से खोलें।</string>
@@ -8522,7 +8430,6 @@
     <string name="top200_claim_window_title">रजिस्ट्रेशन बाद में खुलेगा</string>
     <string name="top200_copy_address">पता कॉपी करें</string>
     <string name="top200_demotion_warning">आपका स्कोर निष्कासन सीमा के करीब है। अपनी जगह बनाए रखने के लिए रूट करने योग्य IP जोड़ें।</string>
-    <string name="top200_detail">आपके नेटवर्क के रूट करने योग्य IP का दायरा %2$d शीर्ष स्थानों में लगभग #%1$d पर है। शीर्ष माइनर हर tempo में सीधे SN25α कमाते हैं।</string>
     <string name="top200_sign_action">इस डिवाइस से हस्ताक्षर करें</string>
     <string name="top200_sign_binding">फ़्लीट बाइंडिंग पर हस्ताक्षर करें</string>
     <string name="top200_sign_binding_label">हस्ताक्षर के लिए बाइंडिंग</string>
@@ -8543,15 +8450,10 @@
     <string name="top200_sign_paste">पेस्ट करें</string>
     <string name="top200_sign_review">हस्ताक्षर करने से पहले जाँच लें कि फ़्लीट ID, हॉटकी और एपॉक टॉप 200 पेज से मेल खाते हैं।</string>
     <string name="top200_sign_this_device">यह डिवाइस</string>
-    <string name="top200_you_qualify">आप योग्य हैं</string>
     <string name="top_matches">सबसे अच्छे मिलान</string>
-    <string name="total_account_points">कुल खाता अंक</string>
-    <string name="total_clients">कुल क्लाइंट्स</string>
     <string name="total_referrals">कुल रेफरल</string>
     <string name="traffic_dns">ट्रैफ़िक DNS</string>
     <string name="transaction">लेन-देन</string>
-    <string name="transfer">ट्रांसफर करें</string>
-    <string name="transfer_funds">धनराशि स्थानांतरित करें</string>
     <string name="transfer_submitted">ट्रांसफर सबमिट किया गया</string>
     <string name="transfer_submitted_details">आपका हस्तांतरण शुरू हो गया है और चेन पर लेनदेन संसाधित होने के बाद पूरा हो जाएगा।</string>
     <string name="transport">ट्रांसपोर्ट</string>
@@ -8586,7 +8488,6 @@
     <string name="trial_used_card_body">इस कार्ड पर मुफ़्त ट्रायल पहले ही मिल चुका है, इसलिए हमने नया ट्रायल शुरू नहीं किया। कोई शुल्क नहीं लिया गया। क्या आप अभी सदस्यता लेना चाहते हैं?</string>
     <string name="trial_used_title">मुफ़्त ट्रायल पहले ही इस्तेमाल हो चुका है</string>
     <string name="try_again">पुनः प्रयास करें</string>
-    <string name="try_guest_mode">गेस्ट मोड आज़माएँ</string>
     <string name="tuning_about">लगभग %1$s</string>
     <string name="tuning_about_most">लगभग %1$s, ज़्यादा से ज़्यादा %2$s</string>
     <string name="tuning_again">फिर से ट्यून करें</string>
@@ -8744,12 +8645,10 @@
     <string name="unsent_there_unread">दूसरा संस्करण अभी पढ़ा नहीं जा सकता।</string>
     <string name="unsent_title">बदलाव जो आपके स्टोरेज में नहीं हैं</string>
     <string name="unstable_connection">अस्थिर कनेक्शन</string>
-    <string name="unstable_providers_warning">* (अस्थिर हो सकता है)</string>
     <string name="update">अपडेट करें</string>
     <string name="update_notification_settings">अपनी Android सेटिंग में सूचना अनुमतियों को अपडेट करें</string>
     <string name="update_referral_network">रेफ़रल नेटवर्क अपडेट करें</string>
     <string name="upgrade_now">अभी अपग्रेड करें</string>
-    <string name="upgrade_subscription">सदस्यता अपग्रेड करें</string>
     <string name="usdc_solana_network_only">USDC केवल Solana नेटवर्क पर भेजें। किसी अन्य नेटवर्क पर भेजे गए USDC नहीं पहुंचेंगे।</string>
     <string name="use_extender_settings">एक्सटेंडर सेटिंग इस्तेमाल करें</string>
     <string name="use_most_stable_provider">सबसे स्थिर प्रदाता का उपयोग करता है</string>
@@ -8764,9 +8663,6 @@
     <string name="verified_project_on">%1$s पर सत्यापित परियोजना</string>
     <string name="verify_error">कुछ गलत हो गया. पुनः प्रयास करें.</string>
     <string name="verify_input_invalid">आपके सत्यापन कोड को प्रमाणित करने में समस्या हुई।</string>
-    <string name="verify_seeker">Seeker सत्यापित करें</string>
-    <string name="verify_seeker_token_btn">सीकर प्री-ऑर्डर टोकन सत्यापित करें</string>
-    <string name="verify_send_error">त्रुटि</string>
     <string name="verify_send_outcome_unknown">हम पुष्टि नहीं कर सके कि कोड भेजा गया। दूसरा कोड माँगने से पहले अपना इनबॉक्स देखें।</string>
     <string name="version_info">संस्करण और बिल्ड जानकारी</string>
     <string name="via_exit">%1$s के ज़रिए</string>
@@ -8800,7 +8696,6 @@
     <string name="vless_server_address">सर्वर पता</string>
     <string name="vless_server_name">सर्वर नाम (SNI)</string>
     <string name="vless_settings_description">जब सीधे कनेक्शन ब्लॉक हों, तब अपने VLESS सर्वर के ज़रिए URnetwork से कनेक्ट करें। URnetwork तक आपका ट्रैफ़िक शुरू से अंत तक एन्क्रिप्टेड रहता है।</string>
-    <string name="vless_settings_next_connect">VPN अगली बार कनेक्ट होने पर नई VLESS सेटिंग्स का उपयोग करेगा।</string>
     <string name="vless_settings_saved">VLESS सेटिंग्स सेव हो गईं</string>
     <string name="vless_short_id">शॉर्ट आईडी</string>
     <string name="vless_user_id">यूज़र आईडी (UUID)</string>
@@ -8865,13 +8760,11 @@
     <string name="widget_connect_once">अपना ट्रैफ़िक यहाँ देखने के लिए एक बार कनेक्ट करें</string>
     <string name="widget_connect_to_see_contracts">अपने कॉन्ट्रैक्ट देखने के लिए कनेक्ट करें</string>
     <string name="widget_contracts_description">आपके शीर्ष क्लाइंट कॉन्ट्रैक्ट, आते-जाते हुए बहते रहते हैं।</string>
-    <string name="widget_control_description">URnetwork VPN कनेक्ट या डिस्कनेक्ट करें।</string>
     <string name="widget_dashboard_description">डेटा बैलेंस, कनेक्टेड लोकेशन और ट्रैफ़िक, क्विक कनेक्ट के साथ।</string>
     <string name="widget_globe_description">ग्लोब पर आपके कनेक्टेड प्रदाता।</string>
     <string name="widget_more_providers">+%1$d और</string>
     <string name="widget_no_contracts">कोई कॉन्ट्रैक्ट नहीं</string>
     <string name="widget_no_providers">कोई प्रदाता नहीं</string>
-    <string name="widget_not_providing">प्रदान नहीं कर रहा</string>
     <string name="widget_not_signed_in">साइन इन नहीं है</string>
     <string name="widget_open">खोलें</string>
     <string name="widget_open_to_set_up">सेट अप करने के लिए URnetwork खोलें</string>
@@ -8881,7 +8774,6 @@
     <string name="widget_provider_mode_title">प्रदाता · %1$s</string>
     <string name="widget_provider_stats_when_enabled">प्रदाता चालू होने पर प्रदाता के आँकड़े दिखेंगे।</string>
     <string name="widget_quick_tile_added">क्विक कनेक्ट टाइल जोड़ी गई</string>
-    <string name="widget_toggle_intent_title">URnetwork VPN चालू/बंद करें</string>
     <string name="widget_traffic_today">आज का ट्रैफ़िक</string>
     <string name="widget_updated_ago">%1$s अपडेट किया गया</string>
     <string name="widget_updated_just_now">अभी-अभी अपडेट किया गया</string>
@@ -9012,14 +8904,6 @@
         <item quantity="one">%1$d विफल</item>
         <item quantity="other">%1$d विफल</item>
     </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">लगभग %1$d घंटा बाकी</item>
-        <item quantity="other">लगभग %1$d घंटे बाकी</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">लगभग %1$d मिनट बाकी</item>
-        <item quantity="other">लगभग %1$d मिनट बाकी</item>
-    </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d छोड़ा गया</item>
         <item quantity="other">%1$d छोड़े गए</item>
@@ -9108,10 +8992,6 @@
         <item quantity="one">%1$d प्रदाता से कनेक्ट किया गया</item>
         <item quantity="other">%1$d प्रदाताओं से कनेक्ट किया गया</item>
     </plurals>
-    <plurals name="contract_count">
-        <item quantity="one">%1$d कॉन्ट्रैक्ट</item>
-        <item quantity="other">%1$d कॉन्ट्रैक्ट</item>
-    </plurals>
     <plurals name="deleted_network_unread">
         <item quantity="one">यहाँ %1$d सत्र में बिना सेव किए काम की जाँच नहीं हो सकी। अगर कोई है, तो वह भी मिट जाएगा।</item>
         <item quantity="other">यहाँ %1$d सत्रों में बिना सेव किए काम की जाँच नहीं हो सकी। अगर कोई है, तो वह भी मिट जाएगा।</item>
@@ -9151,10 +9031,6 @@
     <plurals name="gossip_events_per_minute">
         <item quantity="one">%1$d इवेंट/मिनट</item>
         <item quantity="other">%1$d इवेंट/मिनट</item>
-    </plurals>
-    <plurals name="host_count">
-        <item quantity="one">%1$d होस्ट</item>
-        <item quantity="other">%1$d होस्ट</item>
     </plurals>
     <plurals name="import_extenders_imported">
         <item quantity="one">%1$d एक्सटेंडर इंपोर्ट किया गया</item>

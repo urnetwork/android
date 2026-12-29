@@ -188,7 +188,6 @@
     <string name="agent_prefs_standing">无需询问即可完成</string>
     <string name="agent_prefs_unavailable">无法验证这些设置。更改前请重新加载。</string>
     <string name="agent_prefs_update">请更新应用后再更改此项。</string>
-    <string name="allow_local_connections">允许本地连接</string>
     <string name="allow_providing_cell">允许在蜂窝网络上提供</string>
     <string name="allowed">已允许</string>
     <string name="allowed_blocked_counts">%1$d 已允许 · %2$d 已拦截</string>
@@ -934,7 +933,6 @@
     <string name="approvals_lasting_unsure">没有收到回应。此项可能已结束，也可能没有。</string>
     <string name="approvals_lasting_uses">剩余次数：%1$d/%2$d</string>
     <string name="apps">应用</string>
-    <string name="are_you_sure_delete_account">您确定要删除您的账户吗？</string>
     <string name="are_you_sure_you_want_to_remove">确定要移除 %1$s 作为登录方式吗？</string>
     <string name="assistants_address">地址</string>
     <string name="assistants_awake">只有当电脑处于唤醒并在线状态时，助手才能访问它。</string>
@@ -1008,7 +1006,6 @@
     <string name="auth_code_login_button_text">使用授权码登录</string>
     <string name="auth_code_login_sheet_header">授权码登录</string>
     <string name="auth_code_outcome_unknown">无法确认登录。授权码可能已被使用：请获取新的授权码后重试。</string>
-    <string name="authentication">认证</string>
     <string name="authentication_code">授权码</string>
     <string name="authentication_code_input_placeholder">输入您的一次性授权码</string>
     <string name="auto">自动</string>
@@ -1079,7 +1076,6 @@
     <string name="become_supporter">升级为 UR Pro</string>
     <string name="best_available_provider">最佳可用提供商</string>
     <string name="bittensor_choose_wallet">选择您的 Bittensor 钱包</string>
-    <string name="bittensor_continue_in_browser">请在浏览器中继续，并在 %1$s 扩展中批准请求。</string>
     <string name="bittensor_convert_action">转换为 TAO</string>
     <string name="bittensor_convert_balance">此密钥上的余额</string>
     <string name="bittensor_convert_body">TAO 会到达同一个密钥。要发送它，请使用持有您的恢复短语的 Bittensor 钱包。</string>
@@ -1226,7 +1222,6 @@
     <string name="blocked_locations">被屏蔽的位置</string>
     <string name="blocked_locations_load_failed">无法加载您已屏蔽的位置。下拉即可重试。</string>
     <string name="blocks">区块</string>
-    <string name="bonus_referral_code_label">奖励推荐码</string>
     <string name="bot_agent_addresses">地址</string>
     <string name="bot_agent_end">结束</string>
     <string name="bot_agent_end_body">此操作无法撤销。它在此设备上的工作会停止，并会从你的列表中消失。它写下的内容会保留。其他程序（如 Claude Code）中的会话会在没有它的情况下继续。</string>
@@ -1375,7 +1370,6 @@
     <string name="bot_harnesses_search">搜索 harness 和会话</string>
     <string name="bot_harnesses_title">Harness</string>
     <string name="bot_harnesses_working">工作中</string>
-    <string name="bot_programs_line">你的智能体运行的每个程序，以及它的来源、日程、进度和花费。</string>
     <string name="bot_programs_title">程序</string>
     <string name="bot_question_answer_by">请在 %1$s 前回答</string>
     <string name="bot_run_agents_active">活跃的会话：%1$d</string>
@@ -1735,7 +1729,6 @@
     <string name="bridge_list_truncated">部分端点未显示</string>
     <string name="bridge_list_unavailable">此设备的列表不可用</string>
     <string name="bridge_listed">已列出</string>
-    <string name="bridge_live_updates">实时更新</string>
     <string name="bridge_member_device">成员的设备</string>
     <string name="bridge_named_socket">命名套接字</string>
     <string name="bridge_new_enclave">新建飞地</string>
@@ -1844,7 +1837,6 @@
     <string name="burner_autofill_unavailable">Burner 现在无法填充。请打开 URnetwork 后重试。</string>
     <string name="burner_bad_address">请检查此地址：%1$s</string>
     <string name="burner_bcc">密送</string>
-    <string name="burner_bot_audit_line">Burner 和 Bot 是新产品，尚未经过审计。Cure53 于 2026 年 11 月的审计涵盖 URnetwork 的 connect 协议、数据平面、会话加密和对等节点身份，发现的 9 个问题已修复并经过验证。</string>
     <string name="burner_cancel_send">取消发送</string>
     <string name="burner_cancel_send_late">它已不在等待中，因此无法取消。</string>
     <string name="burner_categories">类别</string>
@@ -2543,7 +2535,6 @@
     <string name="calendar_links_default">默认日历</string>
     <string name="calendar_links_empty">没有已关联的日历</string>
     <string name="calendar_links_failed">无法加载日历</string>
-    <string name="calendar_links_loading">正在加载日历</string>
     <string name="calendar_links_read_only">只读</string>
     <string name="calendar_links_refused">此设备无法读取日历链接</string>
     <string name="calendar_links_title">日历</string>
@@ -2575,7 +2566,6 @@
     <string name="change">更改</string>
     <string name="change_network_api">更改网络 API</string>
     <string name="change_network_api_title">更改网络 API</string>
-    <string name="change_network_name_hint">点按编辑图标即可更改网络名称</string>
     <string name="change_password">更改密码</string>
     <string name="check_internet">检查您的互联网连接</string>
     <string name="check_ip">检查我的 IP</string>
@@ -2588,7 +2578,6 @@
     <string name="checkout_error_trial_used_account">此账户已使用过免费试用，因此未产生任何扣款。请重试，以便在没有免费天数的情况下订阅。</string>
     <string name="checkout_error_trial_used_card">此卡已使用过免费试用，因此未产生任何扣款。请重试，以便在没有免费天数的情况下订阅。</string>
     <string name="choose_file">选择文件</string>
-    <string name="choose_image_file">选择图片文件</string>
     <string name="choose_photo">选择照片</string>
     <string name="cities">城市</string>
     <string name="claim">领取</string>
@@ -2751,10 +2740,7 @@
     <string name="code">代码</string>
     <string name="collapsed">已收起</string>
     <string name="coming_soon">即将推出</string>
-    <string name="commitment_issues">承诺问题？</string>
     <string name="community_edition">社区版</string>
-    <string name="community_edition_details">参与网络并免费获得社区版的访问权限。</string>
-    <string name="companion">对端</string>
     <string name="compute_activity_unread">无法读取扣费记录。</string>
     <string name="compute_add_credit">充值</string>
     <string name="compute_auto_renew_turn_on">开启</string>
@@ -2797,7 +2783,6 @@
     <string name="compute_charge_asked">请求的模型是 %1$s</string>
     <string name="compute_charge_overrun">超出预留金额 %1$s</string>
     <string name="compute_chart_day">%1$s：%2$s</string>
-    <string name="compute_checkout_threshold">购买时开启自动充值</string>
     <string name="compute_cloud_checked">你的设备会检查它启动的一切。</string>
     <string name="compute_cloud_partly_checked">你的设备会检查其芯片的报告和固件。它启动的其余部分由 Google 担保。</string>
     <string name="compute_credit_adjustment">由客服添加</string>
@@ -3040,7 +3025,6 @@
     <string name="connect_optimize_hint">测试已连接的提供商，并移除较慢的提供商。</string>
     <string name="connect_optimize_none">没有需要移除的较慢提供商</string>
     <string name="connect_optimizing">正在优化…</string>
-    <string name="connect_options">连接选项</string>
     <string name="connect_pill_auto_accessibility">连接模式：自动，使用质量提供者。切换到速度。</string>
     <string name="connect_pill_post_quantum">后量子</string>
     <string name="connect_pill_quality">质量</string>
@@ -3069,7 +3053,6 @@
     <string name="connected_apps_wrong_network">此登录用于其他网络</string>
     <string name="connecting_from">连接位置</string>
     <string name="connecting_status_indicator">正在连接到提供商</string>
-    <string name="connection_mode">连接模式</string>
     <string name="connection_region">连接地区</string>
     <string name="connection_region_default_resolvers">默认解析器</string>
     <string name="connection_region_description">只影响应用连接 URnetwork 的方式，不影响你的流量。</string>
@@ -3110,10 +3093,8 @@
     <string name="connections_suspended">已停用</string>
     <string name="connections_suspended_detail">该服务已停止接受 URnetwork。你无需执行任何操作。</string>
     <string name="connections_use_here">在此设备上使用</string>
-    <string name="connectivity_label">连接</string>
     <string name="continue_txt">继续</string>
     <string name="continue_with_free_plan">继续使用免费方案</string>
-    <string name="contract">合约</string>
     <string name="contract_stack_max">最大 %1$s</string>
     <string name="contracts_appear_connected">连接后，合约会显示在这里。</string>
     <string name="contracts_appear_providing">提供数据时，合约会显示在这里。</string>
@@ -3124,7 +3105,6 @@
     <string name="control_doh_urls">引导 DNS-over-HTTPS 服务器</string>
     <string name="control_doh_urls_description">URnetwork 通过 DNS-over-HTTPS 查找自身服务器的名称。如果内置服务器在您的网络上被封锁，请添加在该网络上可用的服务器。URnetwork 会优先使用它们，而这些服务器能够看到这些查询。</string>
     <string name="control_doh_urls_hint">每行一个 URL，以 https:// 和 IP 地址开头，例如 https://223.5.5.5/dns-query。</string>
-    <string name="control_doh_urls_next_connect">VPN 将在下次连接时使用新的引导服务器。</string>
     <string name="control_doh_urls_reset">仅使用内置服务器</string>
     <string name="control_doh_urls_saved">引导 DNS-over-HTTPS 服务器已保存</string>
     <string name="control_doh_use_china">使用中国解析服务器</string>
@@ -3155,7 +3135,6 @@
     <string name="create_network_waiting">您的账户可能已经创建。要完成操作，请输入相同的密码并继续。</string>
     <string name="create_network_wallet_sign_in_again">您的账户可能已经创建。请使用钱包重新登录以继续。</string>
     <string name="crypto_does_not_renew">不会自动续订。到期后请再次支付。</string>
-    <string name="crypto_fine_print_data">一次性支付。数据一年内有效。</string>
     <string name="crypto_fine_print_yearly">一次性支付一年 Pro 费用。不会自动续订，也不含免费试用。</string>
     <string name="crypto_invoice_bitcoin_awaiting_confirmation">此报价已过期。在过期前发送的付款将在确认后按此价格入账，确认最多可能需要 3 小时。如果你尚未付款，请使用其他方式支付。</string>
     <string name="crypto_invoice_bitcoin_confirmation_time">Bitcoin 付款最多可能需要 3 小时才能确认。在报价过期前发送的付款将按此价格入账。</string>
@@ -3204,7 +3183,6 @@
     <string name="custom_dns">自定义 DNS</string>
     <string name="daily_data_balance_label">每日数据余额：</string>
     <string name="data">数据</string>
-    <string name="data_bar_explanation">应用中的此条形图显示您从提供者获得了多少免费数据。您可以随时查看并调整设置以最大化收益。</string>
     <string name="data_info_available">你仍可使用的数据。</string>
     <string name="data_info_pending">为你当前打开的连接预留的数据。未使用的部分会在连接关闭时退回。</string>
     <string name="data_info_refresh_at">免费数据每天 00:00 UTC 更新（还有 %1$s）。</string>
@@ -3216,11 +3194,9 @@
     <string name="data_low_body">剩余 %1$s。免费数据将在 %2$s 后更新。UR Pro 每月额外提供 10 TiB。</string>
     <string name="data_low_notification_body">剩余 %1$s。免费数据将在 %2$s 后更新。</string>
     <string name="data_low_title">今天的免费数据已用掉大部分</string>
-    <string name="data_usage">数据使用量</string>
     <string name="default_daily_data">默认情况下，您每天可获得 %1$s。</string>
     <string name="default_option">默认</string>
     <string name="delete">删除</string>
-    <string name="delete_account">删除账户</string>
     <string name="delete_account_action">删除我的账户</string>
     <string name="delete_account_connections">删除账户也会结束以下登录：</string>
     <string name="delete_account_connections_anyway">仍然删除</string>
@@ -3276,7 +3252,6 @@
     <string name="delivery_review_scope">审核者只能看到任务、结果和证据，无法看到对话。开启后，导师不再审核交付内容。</string>
     <string name="delivery_review_send_anyway">仍然发送</string>
     <string name="delivery_review_title">交付前独立审核</string>
-    <string name="dev_behaviour">行为</string>
     <string name="dev_blast_radius">爆炸半径</string>
     <string name="dev_blast_radius_detail">每次提供商故障丢失的连接数。越低越好</string>
     <string name="dev_blast_radius_value">每次故障 %1$s</string>
@@ -3359,7 +3334,6 @@
     <string name="dev_state_proven">已验证</string>
     <string name="dev_state_tier">层级 %1$s</string>
     <string name="dev_state_warned">已警告</string>
-    <string name="dev_timing">时序</string>
     <string name="dev_verdicts_held">暂缓的判定</string>
     <string name="dev_verdicts_held_detail">因手机自身上行（而非提供商）静默而暂缓的定罪（上行 / 传输方式）</string>
     <string name="dev_verdicts_held_value">%1$d / %2$d</string>
@@ -3511,7 +3485,6 @@
     <string name="done">完成</string>
     <string name="dont_see_it">没有看到？</string>
     <string name="dont_send">不发送</string>
-    <string name="earn_more_bullet_stay_connected">每天保持连接 = 每日最多可赚 %1$s GiB</string>
     <string name="earning_multipliers">收益倍增器</string>
     <string name="earnings">收益</string>
     <string name="earnings_address_placeholder">输入 Bittensor 地址</string>
@@ -3526,7 +3499,6 @@
     <string name="edit_device_name">编辑设备名称</string>
     <string name="edit_emoji">编辑表情</string>
     <string name="edit_network_name">编辑网络名称</string>
-    <string name="edit_profile">编辑个人资料</string>
     <string name="edit_split_rule">编辑分流规则</string>
     <string name="email_change">更改邮箱</string>
     <string name="email_change_body">输入您的新邮箱。我们会向您当前的邮箱和新邮箱各发送一个验证码。输入两个验证码后，邮箱即会更改。您的密码保持不变。</string>
@@ -3599,7 +3571,6 @@
     <string name="error_deleting_account">抱歉，删除账户时出错。</string>
     <string name="error_loading_account_plan">加载您的账户方案时出错。</string>
     <string name="error_logging_in_please_try_again">登录出错，请重试。</string>
-    <string name="error_redeeming_transfer_balance_code">兑换转账余额码时出错。</string>
     <string name="error_sending_password_reset_link">发送密码重置链接时出错</string>
     <string name="error_sending_verification_code">发送验证码时出错。</string>
     <string name="error_signing_in_with_google">使用 Google 登录时出错</string>
@@ -3614,7 +3585,6 @@
     <string name="excluded_exit_locations_description">连接不会使用这些地方的出口，除非你直接选择其中之一。</string>
     <string name="expanded">已展开</string>
     <string name="expires">到期</string>
-    <string name="expiry_time">到期时间</string>
     <string name="export_logs">导出日志</string>
     <string name="extender_address_copied">扩展器地址已复制</string>
     <string name="extender_address_label">扩展器 %1$s</string>
@@ -3623,11 +3593,9 @@
     <string name="extender_hosts">扩展器主机</string>
     <string name="extender_hosts_hint">每行一个主机名或 IP 地址。这些将添加到已发现的扩展器中。</string>
     <string name="extender_settings">扩展器设置</string>
-    <string name="extender_settings_next_connect">隧道将在下次连接时使用新的扩展器设置。</string>
     <string name="extender_settings_saved">扩展器设置已保存</string>
     <string name="extenders">扩展器</string>
     <string name="extenders_active_of_reserve">%1$d / %2$d</string>
-    <string name="extenders_no_session">登录并连接后即可管理扩展器。</string>
     <string name="extenders_reset_done">扩展器已重置</string>
     <string name="fast_dns_on_connect">连接时快速 DNS</string>
     <string name="fast_dns_on_connect_description">在隧道 DNS 启动期间通过本地网络应答 DNS。这可能会向本地网络暴露你的查询，并返回与你的出口位置不符的结果。关闭后，DNS 仅通过隧道解析。</string>
@@ -3797,10 +3765,8 @@
     <string name="finish_signing_in_notice">此设备尚未完成登录您的账户。</string>
     <string name="fixed_ip">固定 IP</string>
     <string name="fixed_ip_subtitle">在整个会话中保持同一个出口；仅当该提供商离线时才会更换。</string>
-    <string name="forget_password">忘记密码？</string>
     <string name="forgot_password">忘记密码？</string>
     <string name="free">免费</string>
-    <string name="friends_save_too">你的朋友也能省钱——人人受益。</string>
     <string name="gas_key">Gas 密钥</string>
     <string name="general">常规</string>
     <string name="generate">生成</string>
@@ -3809,7 +3775,6 @@
     <string name="get_connected">连接</string>
     <string name="get_pro">升级为 Pro</string>
     <string name="get_started">开始使用</string>
-    <string name="get_urnetwork_free_for_life_by_participating">通过参与，终身免费获得 URnetwork</string>
     <string name="gift_does_not_renew">获赠，不会自动续订。</string>
     <string name="gift_pro_redeemed">您已获得一年 Pro。</string>
     <string name="gift_pro_redeemed_queued">您获赠的一年 Pro 将在当前 Pro 期限结束后，于 %1$s 开始。</string>
@@ -3974,7 +3939,6 @@
     <string name="go_app_built_at">构建时间</string>
     <string name="go_app_built_by">由 %1$s 构建</string>
     <string name="go_app_cannot_build_engine">此设备的软件过旧，无法使用 Go 应用。请更新软件，或使用其他设备。</string>
-    <string name="go_app_cannot_build_play">此版本的应用无法构建 Go 应用。Google Play 上的版本可以，电脑上的 URnetwork 也可以。</string>
     <string name="go_app_cannot_build_tools">此应用不包含 Go 编译器。你可以在自己的其他设备上用 URnetwork 构建。</string>
     <string name="go_app_changed">已更改</string>
     <string name="go_app_changes">源代码中的更改</string>
@@ -4080,7 +4044,6 @@
     <string name="go_apps_title">Go 应用</string>
     <string name="go_back">返回</string>
     <string name="google">Google</string>
-    <string name="google_auth_btn_text">使用 Google 登录</string>
     <string name="google_sign_in_method_added">已添加 Google 登录方式</string>
     <string name="gossip_connecting">正在连接</string>
     <string name="gossip_network">Gossip 网络</string>
@@ -4162,7 +4125,6 @@
     <string name="includes_free_trial_days">包含 %1$d 天免费试用</string>
     <string name="instant_account_failed">无法创建账户。请重试。</string>
     <string name="instant_account_no_email_password">无需邮箱或密码。您的账户由助记词保护。</string>
-    <string name="insufficient_balance">余额不足</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">要升级，请先选择“断开连接”；如果断网保护已开启，请将其关闭。在此之前，付款无法完成。</string>
     <string name="insufficient_balance_exhausted">在免费数据更新或升级之前，你的数据已用完。</string>
     <string name="insufficient_balance_held_notice">在你升级或断开连接之前，你的流量会保留在隧道中。</string>
@@ -4170,7 +4132,6 @@
     <string name="insufficient_balance_refreshes_in">免费数据将在 %1$s 后更新。</string>
     <string name="insufficient_balance_reserved">%1$s 已为你当前打开的连接预留。未使用的部分会在连接关闭时退回。</string>
     <string name="insufficient_balance_will_reconnect">数据再次可用时，将为你重新连接。</string>
-    <string name="insufficient_funds">资金不足</string>
     <string name="intro_quick_connect_details">在快捷设置中开关 URnetwork，并在主屏幕上随时查看其状态。</string>
     <string name="intro_quick_connect_title">一键连接</string>
     <string name="intro_quick_tile_added">已添加到快捷设置</string>
@@ -4190,7 +4151,6 @@
     <string name="ipv4">IPv4</string>
     <string name="ipv6">IPv6</string>
     <string name="join_community_discord">加入社区</string>
-    <string name="join_solana_wallet">使用 Solana 钱包加入</string>
     <string name="join_urnetwork">加入 URnetwork</string>
     <string name="kept_busy">正在使用</string>
     <string name="kept_delete_ask">删除此文件夹？</string>
@@ -4278,7 +4238,6 @@
     <string name="leaderboard_tier_top">前 %1$s%%</string>
     <string name="learn_more">了解更多</string>
     <string name="learn_more_about_multiplier">了解更多关于倍数的信息</string>
-    <string name="learn_more_protocol_page">在协议页面了解更多信息</string>
     <string name="left_data_body">这会清除之前的登录留在此处的邮件、已保存的登录信息、会话和文件，以及它们的密钥。仅存于此设备上的内容将永久丢失，正在使用这些内容的其他设备也无法再使用。在您从其他设备上移除此设备之前，账户仍会列出它。</string>
     <string name="left_data_erase">清除此设备的数据</string>
     <string name="left_data_title">清除此设备的数据？</string>
@@ -4341,7 +4300,6 @@
     <string name="local_dns_servers">本地 DNS 服务器</string>
     <string name="local_doh_urls">本地 DoH URLs</string>
     <string name="local_lowercase">本地</string>
-    <string name="local_provider_safety_description">当您连接到网络时，本地提供者将运行。目前有超过 3 万个提供者，我们没有已知的安全或 ISP 事件。我们重视让每个人都能无障碍参与，并将安全性作为协议设计的首要任务。</string>
     <string name="local_statistics">本地统计</string>
     <string name="login_client_error">客户端身份验证出错。再试一次。</string>
     <string name="login_client_outcome_unknown">无法确认此设备是否已登录。请重试。</string>
@@ -4400,7 +4358,6 @@
     <string name="manage_devices_this_device">这台设备</string>
     <string name="manage_subscription">管理订阅</string>
     <string name="member">会员</string>
-    <string name="method">方式</string>
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">已添加 Microsoft 登录方式</string>
     <string name="microsoft_sign_in_unavailable">Microsoft 登录暂不可用。请尝试其他登录方式。</string>
@@ -4500,7 +4457,6 @@
     <string name="models_exits_title">调用从哪里发出</string>
     <string name="models_exits_unknown">此应用尚无法显示的方式</string>
     <string name="models_harnesses">在你的 harness 中</string>
-    <string name="models_harnesses_coming">当此应用可以列出时，你的 harness 所用的模型会显示在这里。</string>
     <string name="models_holder">匿名持有者</string>
     <string name="models_local_none">AI 模型无法在此设备上运行。</string>
     <string name="models_local_none_unread">无法确认 AI 模型能否在此设备上运行。</string>
@@ -4542,7 +4498,6 @@
     <string name="models_unreadable">无法读取这些设置，因此不允许任何模型。</string>
     <string name="models_unsigned">没有已签名来源为其担保</string>
     <string name="monthly">按月</string>
-    <string name="multiple_ips">多个 IP</string>
     <string name="multiplier">倍增器</string>
     <string name="name_address_end">停止使用此地址</string>
     <string name="name_address_end_line">它还可使用 90 天。之后无法恢复。</string>
@@ -4624,7 +4579,6 @@
     <string name="name_case_withdraw_line">案件结束，名称保持不变。</string>
     <string name="name_case_withdraw_title">撤回你对 %1$s 的申请？</string>
     <string name="name_cases">案件</string>
-    <string name="name_changed_hands">此名称已于 %1$s 更换持有人。</string>
     <string name="name_claim_cancel">取消申请</string>
     <string name="name_claim_cancel_line">你可在 30 天后再次申请他人持有的名称。</string>
     <string name="name_claim_cancel_title">取消你对 %1$s 的申请？</string>
@@ -4718,7 +4672,6 @@
     <string name="name_offer_person">%1$s 由人来决定。</string>
     <string name="name_open_case">打开案件</string>
     <string name="name_owner_only">只有所有者或管理员可以更改名称。</string>
-    <string name="name_placeholder">您的姓名</string>
     <string name="name_reason_brand">这是一个知名品牌的名称。</string>
     <string name="name_reason_claim_open">你已有一个进行中的申请。</string>
     <string name="name_reason_decided">此前已有人就这个名称作出决定。</string>
@@ -4795,7 +4748,6 @@
     <string name="name_x_open_again">再次打开 X</string>
     <string name="name_x_posts">X 会请求让我们读取帖子，因为它要求这样做。我们绝不会读取帖子，也不保留任何访问权限。</string>
     <string name="name_x_title">前往 X 之前</string>
-    <string name="need_more_data_faster">需要更多数据，更快吗？</string>
     <string name="net_provided">已提供网络量</string>
     <string name="netshare_accept">接受</string>
     <string name="netshare_accept_line">你的所有管理员和设备都会看到共享内容。%1$s 会看到你的网络名称。你的任何内容都不会被共享。</string>
@@ -4895,19 +4847,16 @@
     <string name="network_api_domain_help">例如：bringyour.com 或您的自定义域名。</string>
     <string name="network_api_domain_label">网络域名</string>
     <string name="network_api_enter_domain">请输入网络域名</string>
-    <string name="network_api_failed">失败：%1$s</string>
     <string name="network_api_insecure_warning">警告：一个或多个自定义端点未使用 HTTPS/WSS。流量可能未加密。</string>
     <string name="network_api_manager_unavailable">网络管理器不可用</string>
     <string name="network_api_switched_to">已切换到 %1$s</string>
     <string name="network_api_use_default">使用默认网络</string>
-    <string name="network_create_bonus_message">"有人邀请你加入 🥳 \n创建网络即可领取你的奖励！"</string>
     <string name="network_disclosures_ack">代表此网络确认</string>
     <string name="network_menu_badge_no_address">无地址</string>
     <string name="network_menu_badge_not_from_here">无法从此处访问</string>
     <string name="network_menu_badge_shared_port">共享端口</string>
     <string name="network_menu_badge_waiting">等待中</string>
     <string name="network_menu_offline">离线</string>
-    <string name="network_name_check_error">不可用。必须与现有网络至少有 3 个字符不同。使其独特或更长。</string>
     <string name="network_name_check_failed">无法检查是否可用。你仍可以继续。</string>
     <string name="network_name_label">网络名称</string>
     <string name="network_name_length_error">网络名称必须至少包含 6 个字符。</string>
@@ -4923,7 +4872,6 @@
     <string name="no">否</string>
     <string name="no_apps_found">未找到应用</string>
     <string name="no_blocked_locations">没有被屏蔽的位置</string>
-    <string name="no_compatible_wallet_app_found">此设备上未找到兼容的钱包应用。</string>
     <string name="no_excluded_exit_locations">还没有排除的位置。搜索国家、地区或城市即可排除。</string>
     <string name="no_extender_reachable">无法连接任何扩展器</string>
     <string name="no_locations_found">未找到任何位置</string>
@@ -4934,7 +4882,6 @@
     <string name="no_previous_purchases_were_found">未找到以前的购买记录。</string>
     <string name="no_providers_found">我们找不到任何提供商。</string>
     <string name="no_redeemed_balance_codes_found">未找到已兑换的余额码</string>
-    <string name="no_solana_wallet_found">未找到可处理 Solana 付款的钱包应用。</string>
     <string name="no_solana_wallets_found">未找到 Solana 钱包</string>
     <string name="no_wallets_found_alert_content">在此设备上未找到已安装的 Solana 钱包。请安装一个钱包，然后重试。</string>
     <string name="none">无</string>
@@ -5028,7 +4975,6 @@
     <string name="old_versions_when_week">7 天后。在此之前你可以停止。</string>
     <string name="on">开</string>
     <string name="onboarding_step_of">第 %1$d 步，共 %2$d 步</string>
-    <string name="one_gib_per_day">1 GiB/天</string>
     <string name="only_device_enclave">你的存储空间位于只有此设备才能解锁的飞地中。如果你丢失此设备，其中的所有内容都可能丢失，恢复码也无济于事。请添加第二台设备。</string>
     <string name="only_device_hosted">如果丢失此设备，你将无法再在此账户上使用 Burner 和 Bot。请创建恢复码。</string>
     <string name="only_device_store">如果丢失此设备或删除应用，其中的邮件和会话就会丢失。</string>
@@ -5159,9 +5105,6 @@
     <string name="overrun_title_member">%1$s 的收费超出你的预算</string>
     <string name="overrun_total">近 30 天 · 超支 %1$d 次 · 共超支 %2$s</string>
     <string name="overrun_unread">无法读取提供商。</string>
-    <string name="paid_in_usdc_on_solana">使用 Solana 上的 USDC 支付。</string>
-    <string name="participate">参与</string>
-    <string name="participate_intro">参与网络并免费获得社区版的访问权限。</string>
     <string name="password_label">密码</string>
     <string name="password_reset_outcome_unknown">无法确认重置链接是否已发送。请先查看收件箱，再请求新的链接。</string>
     <string name="password_support_txt">密码长度必须至少为 12 个字符</string>
@@ -5173,8 +5116,6 @@
     <string name="pay_method_more_coins_a11y">更多币种：%1$s</string>
     <string name="pay_method_unavailable">暂时不可用</string>
     <string name="pay_method_usdc_solana">Solana 上的 USDC</string>
-    <string name="pay_with_solana_wallet">使用 Solana 钱包支付</string>
-    <string name="pay_with_stripe">使用 Stripe 加入</string>
     <string name="payment_confirmation_delayed">确认时间比预期要长。确认后，您的方案会自动更新，无需再次购买。</string>
     <string name="payment_confirmation_processing">我们正在确认您的付款。您的方案会自动更新，您无需进行任何操作。</string>
     <string name="payment_failed_not_charged">您的付款未成功，也未产生任何扣款。请重试，或改用其他方式付款。</string>
@@ -5334,7 +5275,6 @@
     <string name="plans_wait_limit">等待限额重置</string>
     <string name="plans_waiting_for_copy">正在等待你的另一台设备</string>
     <string name="please_try_again">请再试一次。</string>
-    <string name="please_wait">请稍等片刻，然后重试。</string>
     <string name="points">积分</string>
     <string name="points_earned">已获得积分</string>
     <string name="points_leaderboard_description">历史累计积分。一个区块为一周；连续统计连续得分的区块数，积分未能发放或仍在发放中的一周不会中断连续。</string>
@@ -5424,7 +5364,6 @@
     <string name="private_unverified">未确认。没有发送任何内容。请重试。</string>
     <string name="private_use_run">本次运行使用</string>
     <string name="private_used_at">上次使用于 %1$s</string>
-    <string name="pro_benefits_simple">URnetwork 的最佳版本。</string>
     <string name="pro_benefits_tooltip">UR Pro 额外提供每月 10 TiB、质量层级的提供者、WireGuard、OpenVPN 和 SOCKS 配置文件，以及更多托管代理。</string>
     <string name="pro_benefits_with_extension">UR Pro 额外提供每月 10 TiB、质量层级的提供者、浏览器扩展，以及托管代理：HTTPS、SOCKS、WireGuard 和 OpenVPN。</string>
     <string name="pro_ending_body">它不会自动续订。续订即可保留 Pro。</string>
@@ -6047,7 +5986,6 @@
     <string name="recovery_code_wrong">这不是此设备密钥的恢复码。</string>
     <string name="redeem">兑换</string>
     <string name="redeem_balance_code">兑换余额码</string>
-    <string name="redeem_time">兑换时间</string>
     <string name="redeemed">已兑换</string>
     <string name="reengage_auto_connect_android">Android 可以让 URnetwork 保持连接，重启后也一样。请在 VPN 设置中为 URnetwork 开启“始终开启的 VPN”。</string>
     <string name="reengage_auto_connect_android_action">打开 VPN 设置</string>
@@ -6065,16 +6003,12 @@
     <string name="reengage_welcome_back_thanks">感谢告诉我们。</string>
     <string name="reengage_welcome_back_title">欢迎回来</string>
     <string name="refer_and_earn">邀请好友</string>
-    <string name="refer_friends_code_hint">分享你的推荐码。朋友注册时输入即可。</string>
-    <string name="refer_friends_detail">邀请好友：好友使用应用满 2 天后，你们每人每天多得 3 GiB。</string>
     <string name="refer_friends_header">推荐朋友</string>
-    <string name="refer_friends_increase_free_data">推荐一些朋友，看看你的免费流量如何增加。</string>
     <string name="refer_friends_perks">你获得 +%1$s GiB/天，终身享有</string>
     <string name="refer_friends_they_get_data">你的朋友获得 +%1$s GiB/天，终身享有</string>
     <string name="referral">推荐</string>
     <string name="referral_bonus">+%1$d GiB/天</string>
     <string name="referral_bonus_applied">已应用推荐奖励</string>
-    <string name="referral_code">推荐码</string>
     <string name="referral_code_capped">此代码已被用完</string>
     <string name="referral_code_check_failed">无法检查此代码。创建网络时会再次检查。</string>
     <string name="referral_code_optional">推荐码（可选）</string>
@@ -6096,11 +6030,9 @@
     <string name="regions">地区</string>
     <string name="release_notes">发行说明</string>
     <string name="reliability">可靠性</string>
-    <string name="reliability_bonus">+%1$.3f GiB/天</string>
     <string name="reliability_network_event_not_counted">全网事件，不计入</string>
     <string name="reliability_settings">贡献带宽</string>
     <string name="reliability_weight">可靠性权重</string>
-    <string name="reliability_with_value">可靠性：%1$.3f</string>
     <string name="remote">远程</string>
     <string name="remote_dns_servers">远程 DNS 服务器</string>
     <string name="remote_doh_urls">远程 DoH URLs</string>
@@ -6319,7 +6251,6 @@
     <string name="review_refused">无法按现有内容执行。请检查你输入的内容。</string>
     <string name="review_text_unread">无法加载此文本。在你阅读之前，无法接受。</string>
     <string name="route_internet">互联网</string>
-    <string name="route_local">断开连接时允许本地流量</string>
     <string name="route_you">您</string>
     <string name="rules">规则</string>
     <string name="run_act_failed_not_sent">无法连接到另一台设备。没有任何更改。</string>
@@ -6459,9 +6390,7 @@
     <string name="set_up_wrote_down">我已写下</string>
     <string name="settings">设置</string>
     <string name="settings_add_quick_tile">添加快速连接图块</string>
-    <string name="settings_add_quick_tile_description">从快捷设置面板和锁定屏幕连接或断开连接。</string>
     <string name="settings_add_widgets">添加主屏幕小组件</string>
-    <string name="settings_add_widgets_description">快速连接、流量余额、地球上的提供商以及您的主要合约。</string>
     <string name="settings_approval_admission">允许设备加入</string>
     <string name="settings_approval_id">审批 ID</string>
     <string name="settings_approval_proposal">提案 ID</string>
@@ -6472,7 +6401,6 @@
     <string name="settings_approvals_recorded">决定已记录</string>
     <string name="settings_auto_approval_ask">每次询问</string>
     <string name="settings_auto_approval_check_result">请检查当前偏好设置，确认更改是否已保存。</string>
-    <string name="settings_auto_approval_read_only">此偏好设置为只读。</string>
     <string name="settings_auto_approval_review">查看披露说明</string>
     <string name="settings_auto_approval_review_changed">请再次查看当前偏好设置。其值或披露说明可能已更改。</string>
     <string name="settings_auto_approval_revision">%1$s，修订 %2$s</string>
@@ -6541,7 +6469,6 @@
     <string name="share_text_copied">已复制分享文本</string>
     <string name="shortcut_connect_long">连接到 URnetwork</string>
     <string name="shortcut_disconnect_long">断开与 URnetwork 的连接</string>
-    <string name="show_icon_when_connected">连接时显示 UR 图标</string>
     <string name="show_kill_switch_exception">显示断网保护例外</string>
     <string name="show_on_points_leaderboard">显示我的网络名称</string>
     <string name="sidecar_add_sign_in_first">请先为此账户添加登录方式，以便以后找回它。</string>
@@ -6605,7 +6532,6 @@
     <string name="sidecar_thread_link_stopped_credit">在充值之前，%1$s 会保持停止。</string>
     <string name="sidecar_update_required">此网络需要更新版本的 URnetwork</string>
     <string name="sign_in">登录</string>
-    <string name="sign_in_dgen1">使用 dGEN1 登录</string>
     <string name="sign_in_link_details">仅当此链接是您自己打开的时才登录：他人发来的链接会让您登录到对方的网络。</string>
     <string name="sign_in_link_title">登录到 %1$s？</string>
     <string name="sign_in_method_add_failed">无法添加登录方式。请重试。</string>
@@ -6751,10 +6677,7 @@
     <string name="skills_withdrawn">已从精选技能中移除</string>
     <string name="skip">跳过</string>
     <string name="slow_internet">网速较慢</string>
-    <string name="slow_internet_body">您的网络出现流量延迟。URnetwork 仍保持连接。</string>
     <string name="slow_internet_download_delay">下载延迟</string>
-    <string name="slow_internet_fallback">备用连接</string>
-    <string name="slow_internet_fallback_body">由于此网络无法使用常规连接，URnetwork 正在使用较慢的备用连接。</string>
     <string name="slow_internet_fallback_short">备用连接</string>
     <string name="slow_internet_fallback_title">正在使用较慢的备用连接</string>
     <string name="slow_internet_poor_signal">信号差</string>
@@ -6811,7 +6734,6 @@
     <string name="sn_payout_schedule">收益每个周期结算一次，你领取后会以 SN25α 支付到你的 Bittensor coldkey。</string>
     <string name="sn_payout_schedule_times">本周期于 %1$s 结束。请在 %2$s 至 %3$s 之间领取你的份额。</string>
     <string name="sn_status_not_finalized">未发布支付</string>
-    <string name="solana_one_time_payment">使用 Solana 上的 USDC 支付为一次性年付，不含免费试用。</string>
     <string name="solana_payment_still_checking">仍在检查您的 Solana 付款。网络确认可能需要一两分钟。</string>
     <string name="solana_sign_in">使用 Solana 登录</string>
     <string name="solana_wallet">Solana 钱包</string>
@@ -6835,11 +6757,9 @@
     <string name="split_rule_preset_microsoft_teams_calls">Microsoft Teams 通话</string>
     <string name="split_rules">分流规则</string>
     <string name="split_rules_activity_hint">连接后，路由活动会显示在这里。</string>
-    <string name="split_rules_hint">点击下方流量，将其改走本地路由，绕过隧道。</string>
     <string name="split_rules_host_hint">在上方添加主机，或点击下方流量，将其改走本地路由，绕过隧道。</string>
     <string name="split_rules_info_note_block_cluster">阻止会应用到整个关联网络集群，因此相关流量会被一并处理。其他规则只适用于其中列出的主机和地址。</string>
     <string name="split_rules_start_from_preset">从预设开始</string>
-    <string name="start_earning_join">要开始赚取收入，请加入网络</string>
     <string name="start_free_trial">开始免费试用</string>
     <string name="stay">留下</string>
     <string name="stay_in_touch">保持联系</string>
@@ -6852,8 +6772,6 @@
     <string name="staying_on_this_exit_through_extender">正在通过扩展器 %1$s 固定使用此出口。如果其中任一离线，请选择其他位置。</string>
     <string name="step_in">进入互联网应有的样子</string>
     <string name="step_into_the_internet">踏入互联网\n如其本应如此。</string>
-    <string name="step_one">步骤 1</string>
-    <string name="step_two">步骤 2</string>
     <string name="still_working">仍在处理…</string>
     <string name="storage_act_check">该更改没有收到答复。请查看此处显示的内容。</string>
     <string name="storage_act_refused">该更改未能生效。</string>
@@ -7286,7 +7204,6 @@
     <string name="storage_restore_dates_app">请在 %1$s 至 %2$s 之间打开应用，并再次输入你的 12 个词。之后你就可以阅读和写入。请把这些词放在手边。</string>
     <string name="storage_restore_device">于 %1$s 准入</string>
     <string name="storage_restore_devices">此导出中的设备</string>
-    <string name="storage_restore_enter">输入你的 12 个词</string>
     <string name="storage_restore_erased">自那时以来被清除的内容会恢复。</string>
     <string name="storage_restore_files_app">这不是你网络的完整导出。请选择它所在的文件夹，其中应包含它的所有文件。</string>
     <string name="storage_restore_folder">选择导出文件夹</string>
@@ -7453,13 +7370,11 @@
     <string name="support_unreached">无法联系客户支持。现在发送的内容会在此设备上等待。</string>
     <string name="support_unreadable">无法读取响应。再次发送前请查看对话。</string>
     <string name="support_urnetwork">URnetwork 客户支持</string>
-    <string name="support_us">支持我们构建一种新的网络，它可以给予而不是索取。</string>
     <string name="support_write">写信给客户支持</string>
     <string name="supporter">Pro</string>
     <string name="svc_start_action">启动</string>
     <string name="switch_account">切换账户</string>
     <string name="switch_account_details">您要断开与 %1$s 的连接并切换账户吗？</string>
-    <string name="sync_device_location_with_oldest_provider">将设备位置与连接时间最长的提供商同步</string>
     <string name="sync_device_location_with_provider">将设备位置与提供商同步</string>
     <string name="system_stop_notice">VPN 已被 Android 停止</string>
     <string name="take_back_admitted">另一台设备已批准此设备，所以无法再返回。</string>
@@ -7683,9 +7598,7 @@
     <string name="team_charges_off_title">停止为他人的网站付费？</string>
     <string name="team_charges_who">所有者、管理员或账单管理员可以更改此设置。</string>
     <string name="team_create_continuity">就地升级现有个人网络。设备、地址和邮件都会保留，你将成为首位所有者。</string>
-    <string name="team_create_credit">升级个人网络时，未使用的 Pro 天数会折算为抵扣额度。</string>
     <string name="team_create_features">添加人员和设备，为每种角色分配独立地址范围，并使用自己的登录系统和域名。每个席位为团队增加的额度约相当于一个 Pro 套餐。</string>
-    <string name="team_create_seats">Google Play 订阅包含三个席位。可在 ur.io 购买额外席位。</string>
     <string name="team_custom_domain">自定义域名</string>
     <string name="team_delete_action">删除团队</string>
     <string name="team_delete_effect">删除 %1$s 会移除团队数据和所有成员的访问权限。每个人的账户都会保留。</string>
@@ -7951,10 +7864,8 @@
     <string name="team_removals_owed">待签名的移除</string>
     <string name="team_remove">从团队中移除</string>
     <string name="team_remove_agents">留在团队中的智能体</string>
-    <string name="team_remove_agents_count">此人保留下来的代理：%1$s</string>
     <string name="team_remove_anyway">我已阅读。仍然移除。</string>
     <string name="team_remove_devices">将失去访问权限的设备</string>
-    <string name="team_remove_devices_count">失去访问权限的设备：%1$s</string>
     <string name="team_remove_effect">对方将在所有设备上失去对此团队的访问权限，但会保留自己的账户。</string>
     <string name="team_remove_invites">对方发出或收到的未接受邀请也会失效。</string>
     <string name="team_remove_keeps">此人的设备不会再从此网络收到新内容，但会保留已下载的内容。</string>
@@ -8436,7 +8347,6 @@
     <string name="templates_without_rule">没有该规则时</string>
     <string name="templates_without_skill">没有该技能时</string>
     <string name="templates_wordings">有该规则与没有该规则</string>
-    <string name="test_animation">测试动画</string>
     <string name="thanks_for_building_the_new_internet_with_us">感谢您与我们一起构建新互联网</string>
     <string name="thanks_for_the_feedback">感谢您的反馈！</string>
     <string name="this_region">此地区</string>
@@ -8447,10 +8357,8 @@
     <string name="thread_search_passed_unavailable">%1$s 没有响应，因此由 %2$s 回答。%1$s 可能也读取了这次搜索。</string>
     <string name="tile_status_connected">已连接</string>
     <string name="tile_status_disconnected">已断开连接</string>
-    <string name="title_login">登录</string>
     <string name="top200">前 200 名</string>
     <string name="top200_bound_detail">释放的奖励将直接支付到您的 coldkey。一次绑定最长持续 12 个周期，之后需要续期。</string>
-    <string name="top200_bound_status">UID %1$d · 第 %2$d 名</string>
     <string name="top200_claim_again_body">另一位矿工的注册取代了您的注册。再次获取席位需要重新支付注册费用，且不予退还。</string>
     <string name="top200_claim_again_title">您失去了席位</string>
     <string name="top200_claim_choosing_body">获取席位后，这大约需要 12 小时。您的设备会报到，然后 URnetwork 为每个 IP 前缀挑选一台。请在此之后再次打开应用以完成操作。</string>
@@ -8522,7 +8430,6 @@
     <string name="top200_claim_window_title">注册稍后开放</string>
     <string name="top200_copy_address">复制地址</string>
     <string name="top200_demotion_warning">您的分数接近淘汰线。请添加可路由的 IP 以保住席位。</string>
-    <string name="top200_detail">按可路由 IP 广度计算，您的网络在 %2$d 个头部席位中约排第 %1$d 名。头部矿工在每个 tempo 原生赚取 SN25α。</string>
     <string name="top200_sign_action">用这台设备签名</string>
     <string name="top200_sign_binding">签署设备群绑定</string>
     <string name="top200_sign_binding_label">待签署的绑定</string>
@@ -8543,15 +8450,10 @@
     <string name="top200_sign_paste">粘贴</string>
     <string name="top200_sign_review">签名前，请确认设备群 ID、hotkey 和纪元与前 200 名页面一致。</string>
     <string name="top200_sign_this_device">这台设备</string>
-    <string name="top200_you_qualify">您符合条件</string>
     <string name="top_matches">最佳匹配</string>
-    <string name="total_account_points">账户总积分</string>
-    <string name="total_clients">客户端总数</string>
     <string name="total_referrals">推荐总数</string>
     <string name="traffic_dns">流量 DNS</string>
     <string name="transaction">交易</string>
-    <string name="transfer">转移</string>
-    <string name="transfer_funds">转移资金</string>
     <string name="transfer_submitted">转移已提交</string>
     <string name="transfer_submitted_details">您的转账已启动，一旦在链上处理完交易，转账就会完成。</string>
     <string name="transport">传输方式</string>
@@ -8586,7 +8488,6 @@
     <string name="trial_used_card_body">此卡已使用过免费试用，因此我们没有开始新的试用。未产生任何扣款。您想现在订阅吗？</string>
     <string name="trial_used_title">免费试用已使用过</string>
     <string name="try_again">重试</string>
-    <string name="try_guest_mode">尝试访客模式</string>
     <string name="tuning_about">约 %1$s</string>
     <string name="tuning_about_most">约 %1$s，最多 %2$s</string>
     <string name="tuning_again">重新调优</string>
@@ -8744,12 +8645,10 @@
     <string name="unsent_there_unread">目前无法读取另一个版本。</string>
     <string name="unsent_title">不在你存储中的更改</string>
     <string name="unstable_connection">连接不稳定</string>
-    <string name="unstable_providers_warning">*（可能不稳定）</string>
     <string name="update">更新</string>
     <string name="update_notification_settings">在您的 Android 设置中更新通知权限</string>
     <string name="update_referral_network">更新推荐网络</string>
     <string name="upgrade_now">立即升级</string>
-    <string name="upgrade_subscription">升级订阅</string>
     <string name="usdc_solana_network_only">请仅在 Solana 网络上发送 USDC。通过其他网络发送的 USDC 将无法到账。</string>
     <string name="use_extender_settings">使用扩展器设置</string>
     <string name="use_most_stable_provider">使用最稳定的提供商</string>
@@ -8764,9 +8663,6 @@
     <string name="verified_project_on">在 %1$s 上已验证的项目</string>
     <string name="verify_error">出了些问题。再试一次。</string>
     <string name="verify_input_invalid">验证您的验证码时出现问题。</string>
-    <string name="verify_seeker">验证 Seeker</string>
-    <string name="verify_seeker_token_btn">验证 Seeker 预售代币</string>
-    <string name="verify_send_error">错误</string>
     <string name="verify_send_outcome_unknown">无法确认验证码是否已发送。请先查看收件箱，再请求新的验证码。</string>
     <string name="version_info">版本和构建信息</string>
     <string name="via_exit">经由 %1$s</string>
@@ -8800,7 +8696,6 @@
     <string name="vless_server_address">服务器地址</string>
     <string name="vless_server_name">服务器名称（SNI）</string>
     <string name="vless_settings_description">当直接连接被封锁时，通过您自己的 VLESS 服务器连接 URnetwork。您到 URnetwork 的流量始终保持端到端加密。</string>
-    <string name="vless_settings_next_connect">VPN 将在下次连接时使用新的 VLESS 设置。</string>
     <string name="vless_settings_saved">已保存 VLESS 设置</string>
     <string name="vless_short_id">短 ID</string>
     <string name="vless_user_id">用户 ID（UUID）</string>
@@ -8865,13 +8760,11 @@
     <string name="widget_connect_once">连接一次即可在此查看您的流量</string>
     <string name="widget_connect_to_see_contracts">连接后即可查看您的合约</string>
     <string name="widget_contracts_description">您的主要客户端合约，随其建立与结束实时流动。</string>
-    <string name="widget_control_description">连接或断开 URnetwork VPN。</string>
     <string name="widget_dashboard_description">流量余额、已连接位置和流量，并支持快速连接。</string>
     <string name="widget_globe_description">在地球上显示您已连接的提供商。</string>
     <string name="widget_more_providers">另有 %1$d 个</string>
     <string name="widget_no_contracts">没有合约</string>
     <string name="widget_no_providers">没有提供商</string>
-    <string name="widget_not_providing">未提供</string>
     <string name="widget_not_signed_in">未登录</string>
     <string name="widget_open">打开</string>
     <string name="widget_open_to_set_up">打开 URnetwork 进行设置</string>
@@ -8881,7 +8774,6 @@
     <string name="widget_provider_mode_title">提供商 · %1$s</string>
     <string name="widget_provider_stats_when_enabled">启用提供商后，将显示提供商统计信息。</string>
     <string name="widget_quick_tile_added">已添加快速连接图块</string>
-    <string name="widget_toggle_intent_title">切换 URnetwork VPN</string>
     <string name="widget_traffic_today">今日流量</string>
     <string name="widget_updated_ago">更新于 %1$s</string>
     <string name="widget_updated_just_now">刚刚更新</string>
@@ -8987,12 +8879,6 @@
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d 个失败</item>
     </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="other">大约还剩 %1$d 小时</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="other">大约还剩 %1$d 分钟</item>
-    </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">跳过 %1$d 项</item>
     </plurals>
@@ -9059,9 +8945,6 @@
     <plurals name="connected_provider_count">
         <item quantity="other">已连接到 %1$d 个提供商</item>
     </plurals>
-    <plurals name="contract_count">
-        <item quantity="other">%1$d 个合约</item>
-    </plurals>
     <plurals name="deleted_network_unread">
         <item quantity="other">无法检查这里的 %1$d 个会话是否有未保存的工作。如果有，也会一并清除。</item>
     </plurals>
@@ -9091,9 +8974,6 @@
     </plurals>
     <plurals name="gossip_events_per_minute">
         <item quantity="other">%1$d 个事件/分钟</item>
-    </plurals>
-    <plurals name="host_count">
-        <item quantity="other">%1$d 个主机</item>
     </plurals>
     <plurals name="import_extenders_imported">
         <item quantity="other">已导入 %1$d 个扩展器</item>

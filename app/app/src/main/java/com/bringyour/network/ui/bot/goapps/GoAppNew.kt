@@ -101,5 +101,6 @@ private fun goAppMakeProblem(make: GoAppMake): String? = when (make.errorId) {
     Sdk.SidecarGoAppErrorFull -> stringResource(R.string.go_app_new_full)
     Sdk.SidecarGoAppErrorTeamNotReady -> stringResource(R.string.go_app_new_team)
     Sdk.SidecarStaleOffline -> stringResource(R.string.go_app_new_offline)
+    Sdk.SidecarViewNotBuilt -> stringResource(R.string.go_app_not_here)
     else -> kitFacts(stringResource(R.string.go_app_error_failed), untrusted(make.errorText))
 }

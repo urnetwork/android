@@ -22,12 +22,17 @@ import com.bringyour.sdk.Sdk
 
 /** What a page about Go apps says of its [read]. */
 @Composable
+@Composable
 internal fun goAppReadWords(read: PageRead, host: SidecarHostState, empty: String, failed: String, unavailable: String): KitReadWords = pageWords(
     read = read,
     host = host,
     empty = empty,
     failed = failed,
-    unavailable = if (host == SidecarHostState.Online) unavailable else null,
+    unavailable = when {
+        host != SidecarHostState.Online -> null
+        read.errorId == Sdk.SidecarViewNotBuilt -> stringResource(R.string.go_app_not_here)
+        else -> unavailable
+    },
 )
 
 /** What a Go app does now, in words: an Sdk.SidecarGoAppState* value. */
@@ -196,6 +201,8 @@ internal fun goAppProblem(ui: GoAppUi): String? {
         Sdk.SidecarGoAppErrorNotAllowed -> stringResource(R.string.go_app_error_rules)
         Sdk.SidecarGoAppErrorNewerApp -> stringResource(R.string.go_app_error_newer)
         Sdk.SidecarStaleOffline -> stringResource(R.string.connected_apps_unconfirmed)
+        // this phone can't build or run one
+        Sdk.SidecarViewNotBuilt -> stringResource(R.string.go_app_not_here)
         else -> kitFacts(stringResource(R.string.go_app_error_failed), untrusted(ui.errorText))
     }
 }

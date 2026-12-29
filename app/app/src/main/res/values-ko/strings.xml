@@ -188,7 +188,6 @@
     <string name="agent_prefs_standing">묻지 않고 완료</string>
     <string name="agent_prefs_unavailable">설정을 확인할 수 없습니다. 변경하기 전에 새로고침하세요.</string>
     <string name="agent_prefs_update">변경하려면 앱을 업데이트하세요.</string>
-    <string name="allow_local_connections">로컬 연결 허용</string>
     <string name="allow_providing_cell">셀룰러 네트워크에서 제공 허용</string>
     <string name="allowed">허용</string>
     <string name="allowed_blocked_counts">허용 %1$d · 차단 %2$d</string>
@@ -934,7 +933,6 @@
     <string name="approvals_lasting_unsure">응답이 없습니다. 종료되었을 수도 있고 아닐 수도 있습니다.</string>
     <string name="approvals_lasting_uses">남은 횟수: %2$d회 중 %1$d회</string>
     <string name="apps">앱</string>
-    <string name="are_you_sure_delete_account">정말로 계정을 삭제하시겠습니까?</string>
     <string name="are_you_sure_you_want_to_remove">%1$s을(를) 로그인 방법에서 제거하시겠습니까?</string>
     <string name="assistants_address">주소</string>
     <string name="assistants_awake">어시스턴트는 컴퓨터가 켜져 있고 온라인일 때만 접근할 수 있습니다.</string>
@@ -1008,7 +1006,6 @@
     <string name="auth_code_login_button_text">인증 코드로 로그인</string>
     <string name="auth_code_login_sheet_header">인증 코드 로그인</string>
     <string name="auth_code_outcome_unknown">로그인을 확인할 수 없습니다. 코드가 이미 사용되었을 수 있습니다. 새 코드를 받아 다시 시도하세요.</string>
-    <string name="authentication">인증</string>
     <string name="authentication_code">인증 코드</string>
     <string name="authentication_code_input_placeholder">일회용 인증 코드를 입력하세요</string>
     <string name="auto">자동</string>
@@ -1079,7 +1076,6 @@
     <string name="become_supporter">UR Pro로 업그레이드</string>
     <string name="best_available_provider">최상의 사용 가능한 제공자</string>
     <string name="bittensor_choose_wallet">Bittensor 지갑 선택</string>
-    <string name="bittensor_continue_in_browser">브라우저에서 계속하고 %1$s 확장 프로그램에서 요청을 승인하세요.</string>
     <string name="bittensor_convert_action">TAO로 전환</string>
     <string name="bittensor_convert_balance">이 키의 잔액</string>
     <string name="bittensor_convert_body">TAO는 이 키로 그대로 들어옵니다. 보내려면 복구 문구가 들어 있는 Bittensor 지갑을 사용하세요.</string>
@@ -1226,7 +1222,6 @@
     <string name="blocked_locations">차단된 위치</string>
     <string name="blocked_locations_load_failed">차단한 위치를 불러올 수 없습니다. 아래로 당겨 다시 시도하세요.</string>
     <string name="blocks">블록</string>
-    <string name="bonus_referral_code_label">보너스 추천 코드</string>
     <string name="bot_agent_addresses">주소</string>
     <string name="bot_agent_end">종료</string>
     <string name="bot_agent_end_body">이 작업은 되돌릴 수 없습니다. 이 기기에서 하던 작업이 중지되고 목록에서 사라집니다. 작성한 내용은 남습니다. Claude Code 같은 다른 프로그램의 세션은 이 에이전트 없이 계속됩니다.</string>
@@ -1375,7 +1370,6 @@
     <string name="bot_harnesses_search">하네스와 세션 검색</string>
     <string name="bot_harnesses_title">하네스</string>
     <string name="bot_harnesses_working">작업 중</string>
-    <string name="bot_programs_line">에이전트가 실행하는 모든 프로그램과 그 출처, 일정, 진행 상황, 지출.</string>
     <string name="bot_programs_title">프로그램</string>
     <string name="bot_question_answer_by">%1$s까지 답변</string>
     <string name="bot_run_agents_active">활성 세션: %1$d</string>
@@ -1735,7 +1729,6 @@
     <string name="bridge_list_truncated">일부 엔드포인트가 표시되지 않습니다</string>
     <string name="bridge_list_unavailable">이 기기의 목록을 사용할 수 없습니다</string>
     <string name="bridge_listed">목록에 표시됨</string>
-    <string name="bridge_live_updates">실시간 업데이트</string>
     <string name="bridge_member_device">구성원의 기기</string>
     <string name="bridge_named_socket">이름이 지정된 소켓</string>
     <string name="bridge_new_enclave">새 엔클레이브</string>
@@ -1844,7 +1837,6 @@
     <string name="burner_autofill_unavailable">Burner가 지금은 채울 수 없습니다. URnetwork를 열고 다시 시도하세요.</string>
     <string name="burner_bad_address">이 주소를 확인하세요: %1$s</string>
     <string name="burner_bcc">숨은참조</string>
-    <string name="burner_bot_audit_line">Burner와 Bot은 새로 나왔으며 아직 감사를 받지 않았습니다. Cure53의 2026년 11월 감사는 URnetwork의 connect 프로토콜, 데이터 플레인, 세션 암호화, 피어 신원을 다루었으며, 발견된 9건은 수정되고 검증되었습니다.</string>
     <string name="burner_cancel_send">보내기 취소</string>
     <string name="burner_cancel_send_late">더 이상 대기 중이 아니어서 취소할 수 없습니다.</string>
     <string name="burner_categories">카테고리</string>
@@ -2543,7 +2535,6 @@
     <string name="calendar_links_default">기본 캘린더</string>
     <string name="calendar_links_empty">연결된 캘린더 없음</string>
     <string name="calendar_links_failed">캘린더를 불러올 수 없음</string>
-    <string name="calendar_links_loading">캘린더 불러오는 중</string>
     <string name="calendar_links_read_only">읽기 전용</string>
     <string name="calendar_links_refused">이 기기에서는 캘린더 링크를 읽을 수 없습니다</string>
     <string name="calendar_links_title">캘린더</string>
@@ -2575,7 +2566,6 @@
     <string name="change">변경</string>
     <string name="change_network_api">네트워크 API 변경</string>
     <string name="change_network_api_title">네트워크 API 변경</string>
-    <string name="change_network_name_hint">수정 아이콘을 탭하여 네트워크 이름을 변경하세요</string>
     <string name="change_password">비밀번호 변경</string>
     <string name="check_internet">인터넷 연결을 확인하세요</string>
     <string name="check_ip">내 IP 확인</string>
@@ -2588,7 +2578,6 @@
     <string name="checkout_error_trial_used_account">이 계정으로 이미 무료 체험을 사용했으므로 청구된 금액은 없습니다. 무료 기간 없이 구독하려면 다시 시도하세요.</string>
     <string name="checkout_error_trial_used_card">이 카드로 이미 무료 체험을 사용했으므로 청구된 금액은 없습니다. 무료 기간 없이 구독하려면 다시 시도하세요.</string>
     <string name="choose_file">파일 선택</string>
-    <string name="choose_image_file">이미지 파일 선택</string>
     <string name="choose_photo">사진 선택</string>
     <string name="cities">도시</string>
     <string name="claim">받기</string>
@@ -2751,10 +2740,7 @@
     <string name="code">코드</string>
     <string name="collapsed">접힘</string>
     <string name="coming_soon">곧 제공 예정</string>
-    <string name="commitment_issues">결정하기 어려우신가요?</string>
     <string name="community_edition">커뮤니티 에디션</string>
-    <string name="community_edition_details">네트워크에 참여하고 커뮤니티 에디션을 무료로 이용하세요.</string>
-    <string name="companion">상대방</string>
     <string name="compute_activity_unread">요금을 읽을 수 없습니다.</string>
     <string name="compute_add_credit">크레딧 추가</string>
     <string name="compute_auto_renew_turn_on">켜기</string>
@@ -2797,7 +2783,6 @@
     <string name="compute_charge_asked">요청한 모델: %1$s</string>
     <string name="compute_charge_overrun">예약액보다 %1$s 초과</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
-    <string name="compute_checkout_threshold">이번 구매로 자동 충전 켜기</string>
     <string name="compute_cloud_checked">부팅하는 모든 것을 사용자의 기기가 확인합니다.</string>
     <string name="compute_cloud_partly_checked">칩의 보고서와 펌웨어는 사용자의 기기가 확인합니다. 그 밖에 부팅하는 것은 Google이 보증합니다.</string>
     <string name="compute_credit_adjustment">고객 지원에서 추가</string>
@@ -3040,7 +3025,6 @@
     <string name="connect_optimize_hint">연결된 제공업체를 테스트하고 느린 제공업체를 제거합니다.</string>
     <string name="connect_optimize_none">제거할 느린 제공업체 없음</string>
     <string name="connect_optimizing">최적화 중…</string>
-    <string name="connect_options">연결 옵션</string>
     <string name="connect_pill_auto_accessibility">연결 모드 자동, 품질 제공자 사용 중. 속도로 전환합니다.</string>
     <string name="connect_pill_post_quantum">포스트 양자</string>
     <string name="connect_pill_quality">품질</string>
@@ -3069,7 +3053,6 @@
     <string name="connected_apps_wrong_network">다른 네트워크에 로그인되어 있습니다</string>
     <string name="connecting_from">연결 위치</string>
     <string name="connecting_status_indicator">제공업체에 연결 중</string>
-    <string name="connection_mode">연결 모드</string>
     <string name="connection_region">연결 지역</string>
     <string name="connection_region_default_resolvers">기본 리졸버</string>
     <string name="connection_region_description">앱이 URnetwork에 연결하는 방식에만 영향을 주며 트래픽에는 영향을 주지 않습니다.</string>
@@ -3110,10 +3093,8 @@
     <string name="connections_suspended">정지됨</string>
     <string name="connections_suspended_detail">서비스가 URnetwork를 더 이상 허용하지 않습니다. 따로 하실 일은 없습니다.</string>
     <string name="connections_use_here">이 기기에서 사용</string>
-    <string name="connectivity_label">연결성</string>
     <string name="continue_txt">계속</string>
     <string name="continue_with_free_plan">무료 플랜으로 계속</string>
-    <string name="contract">계약</string>
     <string name="contract_stack_max">최대 %1$s</string>
     <string name="contracts_appear_connected">연결 중에 계약이 여기에 표시됩니다.</string>
     <string name="contracts_appear_providing">제공 중에 계약이 여기에 표시됩니다.</string>
@@ -3124,7 +3105,6 @@
     <string name="control_doh_urls">부트스트랩 DNS-over-HTTPS 서버</string>
     <string name="control_doh_urls_description">URnetwork는 자체 서버 이름을 DNS-over-HTTPS로 조회합니다. 네트워크에서 기본 서버가 차단된 경우 그 네트워크에서 작동하는 서버를 추가하세요. URnetwork는 추가한 서버를 먼저 사용하며, 해당 서버는 이 조회 내용을 볼 수 있습니다.</string>
     <string name="control_doh_urls_hint">한 줄에 URL 하나씩, https://와 IP 주소로 시작하도록 입력하세요(예: https://223.5.5.5/dns-query).</string>
-    <string name="control_doh_urls_next_connect">VPN은 다음 연결 시 새 부트스트랩 서버를 사용합니다.</string>
     <string name="control_doh_urls_reset">기본 서버만 사용</string>
     <string name="control_doh_urls_saved">부트스트랩 DNS-over-HTTPS 서버를 저장했습니다</string>
     <string name="control_doh_use_china">중국 리졸버 사용</string>
@@ -3155,7 +3135,6 @@
     <string name="create_network_waiting">계정이 이미 생성되었을 수 있습니다. 완료하려면 같은 비밀번호를 입력하고 계속하세요.</string>
     <string name="create_network_wallet_sign_in_again">계정이 이미 생성되었을 수 있습니다. 계속하려면 지갑으로 다시 로그인하세요.</string>
     <string name="crypto_does_not_renew">자동 갱신되지 않습니다. 종료 시 다시 결제하세요.</string>
-    <string name="crypto_fine_print_data">일회성 결제입니다. 데이터는 1년 동안 유효합니다.</string>
     <string name="crypto_fine_print_yearly">Pro 1년 이용을 위한 일회성 결제입니다. 자동 갱신되지 않으며 무료 체험이 없습니다.</string>
     <string name="crypto_invoice_bitcoin_awaiting_confirmation">이 견적은 만료되었습니다. 만료 전에 보낸 결제는 확인되는 대로 이 가격으로 입금 처리되며, 최대 3시간이 걸릴 수 있습니다. 결제를 보내지 않았다면 다른 방법으로 결제하세요.</string>
     <string name="crypto_invoice_bitcoin_confirmation_time">Bitcoin 결제는 확인까지 최대 3시간이 걸릴 수 있습니다. 견적이 만료되기 전에 보낸 결제는 이 가격으로 입금 처리됩니다.</string>
@@ -3204,7 +3183,6 @@
     <string name="custom_dns">사용자 지정 DNS</string>
     <string name="daily_data_balance_label">일일 데이터 잔액:</string>
     <string name="data">데이터</string>
-    <string name="data_bar_explanation">앱의 이 막대는 제공자로부터 얼마나 많은 무료 데이터를 얻고 있는지 보여줍니다. 언제든지 확인하고 설정을 조정하여 수익을 극대화할 수 있습니다.</string>
     <string name="data_info_available">아직 사용할 수 있는 데이터입니다.</string>
     <string name="data_info_pending">열려 있는 연결을 위해 예약된 데이터입니다. 사용하지 않은 만큼은 연결이 닫히면 돌아옵니다.</string>
     <string name="data_info_refresh_at">무료 데이터는 매일 00:00 UTC에 갱신됩니다(%1$s 후).</string>
@@ -3216,11 +3194,9 @@
     <string name="data_low_body">%1$s 남았습니다. 무료 데이터는 %2$s 후에 갱신됩니다. UR Pro는 매달 10 TiB를 추가로 제공합니다.</string>
     <string name="data_low_notification_body">%1$s 남았습니다. 무료 데이터는 %2$s 후에 갱신됩니다.</string>
     <string name="data_low_title">오늘의 무료 데이터를 대부분 사용했습니다</string>
-    <string name="data_usage">데이터 사용량</string>
     <string name="default_daily_data">기본적으로 매일 %1$s를 받습니다.</string>
     <string name="default_option">기본값</string>
     <string name="delete">삭제</string>
-    <string name="delete_account">계정 삭제</string>
     <string name="delete_account_action">내 계정 삭제</string>
     <string name="delete_account_connections">계정을 삭제하면 다음 로그인도 종료됩니다:</string>
     <string name="delete_account_connections_anyway">그래도 삭제</string>
@@ -3276,7 +3252,6 @@
     <string name="delivery_review_scope">검토자는 작업, 결과, 근거만 볼 수 있습니다. 대화 내용은 볼 수 없습니다. 이 기능을 켜면 멘토는 전달 전에 검토하지 않습니다.</string>
     <string name="delivery_review_send_anyway">그래도 보내기</string>
     <string name="delivery_review_title">전달 전 독립 검토</string>
-    <string name="dev_behaviour">동작</string>
     <string name="dev_blast_radius">영향 범위</string>
     <string name="dev_blast_radius_detail">제공자 장애 한 번당 끊기는 연결 수입니다. 적을수록 좋습니다</string>
     <string name="dev_blast_radius_value">장애당 %1$s</string>
@@ -3359,7 +3334,6 @@
     <string name="dev_state_proven">검증됨</string>
     <string name="dev_state_tier">등급 %1$s</string>
     <string name="dev_state_warned">경고됨</string>
-    <string name="dev_timing">타이밍</string>
     <string name="dev_verdicts_held">보류된 판정</string>
     <string name="dev_verdicts_held_detail">제공자가 아니라 휴대폰 자체의 업링크가 무응답이어서 보류된 판정(업링크 / 전송)</string>
     <string name="dev_verdicts_held_value">%1$d / %2$d</string>
@@ -3511,7 +3485,6 @@
     <string name="done">완료</string>
     <string name="dont_see_it">메일이 보이지 않나요?</string>
     <string name="dont_send">보내지 않기</string>
-    <string name="earn_more_bullet_stay_connected">매일 연결 유지 = 하루 최대 %1$s GiB 적립</string>
     <string name="earning_multipliers">수익 배수</string>
     <string name="earnings">수익</string>
     <string name="earnings_address_placeholder">Bittensor 주소 입력</string>
@@ -3526,7 +3499,6 @@
     <string name="edit_device_name">기기 이름 편집</string>
     <string name="edit_emoji">이모지 편집</string>
     <string name="edit_network_name">네트워크 이름 편집</string>
-    <string name="edit_profile">프로필 수정</string>
     <string name="edit_split_rule">분할 규칙 편집</string>
     <string name="email_change">이메일 변경</string>
     <string name="email_change_body">새 이메일을 입력하세요. 현재 이메일과 새 이메일로 각각 코드를 보내드립니다. 두 코드를 모두 입력하면 이메일이 변경됩니다. 비밀번호는 그대로 유지됩니다.</string>
@@ -3599,7 +3571,6 @@
     <string name="error_deleting_account">죄송합니다. 계정을 삭제하는 중 오류가 발생했습니다.</string>
     <string name="error_loading_account_plan">계정 플랜을 불러오는 중 오류가 발생했습니다.</string>
     <string name="error_logging_in_please_try_again">로그인 중 오류가 발생했습니다. 다시 시도하세요.</string>
-    <string name="error_redeeming_transfer_balance_code">이체 잔액 코드 사용 중 오류가 발생했습니다.</string>
     <string name="error_sending_password_reset_link">비밀번호 재설정 링크를 보내는 중 오류가 발생했습니다</string>
     <string name="error_sending_verification_code">인증 코드를 보내는 중 오류가 발생했습니다.</string>
     <string name="error_signing_in_with_google">Google로 로그인하는 중 오류가 발생했습니다</string>
@@ -3614,7 +3585,6 @@
     <string name="excluded_exit_locations_description">직접 선택하지 않는 한 이 위치의 출구는 연결에 사용되지 않습니다.</string>
     <string name="expanded">펼쳐짐</string>
     <string name="expires">만료</string>
-    <string name="expiry_time">만료 시간</string>
     <string name="export_logs">로그 내보내기</string>
     <string name="extender_address_copied">익스텐더 주소가 복사되었습니다</string>
     <string name="extender_address_label">익스텐더 %1$s</string>
@@ -3623,11 +3593,9 @@
     <string name="extender_hosts">익스텐더 호스트</string>
     <string name="extender_hosts_hint">한 줄에 호스트 이름 또는 IP 주소 하나씩 입력하세요. 발견된 익스텐더에 추가됩니다.</string>
     <string name="extender_settings">익스텐더 설정</string>
-    <string name="extender_settings_next_connect">터널은 다음에 연결할 때 새 익스텐더 설정을 사용합니다.</string>
     <string name="extender_settings_saved">익스텐더 설정을 저장했습니다</string>
     <string name="extenders">익스텐더</string>
     <string name="extenders_active_of_reserve">%2$d개 중 %1$d개</string>
-    <string name="extenders_no_session">익스텐더를 관리하려면 로그인하고 연결하세요.</string>
     <string name="extenders_reset_done">익스텐더를 재설정했습니다</string>
     <string name="fast_dns_on_connect">연결 시 빠른 DNS</string>
     <string name="fast_dns_on_connect_description">터널 DNS가 시작되는 동안 로컬 네트워크를 통해 DNS에 응답합니다. 이로 인해 조회 내용이 로컬 네트워크에 노출되거나 출구 위치와 맞지 않는 응답이 반환될 수 있습니다. 끄면 DNS는 터널을 통해서만 확인됩니다.</string>
@@ -3797,10 +3765,8 @@
     <string name="finish_signing_in_notice">이 기기는 아직 계정 로그인을 완료하지 않았습니다.</string>
     <string name="fixed_ip">고정 IP</string>
     <string name="fixed_ip_subtitle">세션 동안 하나의 출구를 유지하며, 해당 제공자가 오프라인이 될 때만 바뀝니다.</string>
-    <string name="forget_password">비밀번호를 잊으셨나요?</string>
     <string name="forgot_password">비밀번호를 잊으셨나요?</string>
     <string name="free">무료</string>
-    <string name="friends_save_too">친구들도 절약합니다 -- 모두가 이깁니다.</string>
     <string name="gas_key">가스 키</string>
     <string name="general">일반</string>
     <string name="generate">생성</string>
@@ -3809,7 +3775,6 @@
     <string name="get_connected">연결하기</string>
     <string name="get_pro">Pro로 업그레이드</string>
     <string name="get_started">시작하기</string>
-    <string name="get_urnetwork_free_for_life_by_participating">참여하면 URnetwork를 평생 무료로 이용할 수 있습니다</string>
     <string name="gift_does_not_renew">선물입니다. 자동 갱신되지 않습니다.</string>
     <string name="gift_pro_redeemed">이제 Pro를 1년 동안 이용할 수 있습니다.</string>
     <string name="gift_pro_redeemed_queued">선물로 받은 Pro 1년은 현재 Pro 기간이 끝난 후 %1$s에 시작됩니다.</string>
@@ -3974,7 +3939,6 @@
     <string name="go_app_built_at">빌드 시각</string>
     <string name="go_app_built_by">%1$s이(가) 빌드함</string>
     <string name="go_app_cannot_build_engine">이 기기의 소프트웨어가 너무 오래되어 Go 앱을 사용할 수 없습니다. 업데이트하거나 다른 기기를 사용하세요.</string>
-    <string name="go_app_cannot_build_play">이 버전의 앱에서는 Go 앱을 빌드할 수 없습니다. Google Play 버전이나 컴퓨터의 URnetwork에서는 빌드할 수 있습니다.</string>
     <string name="go_app_cannot_build_tools">이 앱에는 Go 컴파일러가 포함되어 있지 않습니다. 내 다른 기기의 URnetwork에서 빌드할 수 있습니다.</string>
     <string name="go_app_changed">변경됨</string>
     <string name="go_app_changes">소스에서 변경된 내용</string>
@@ -4080,7 +4044,6 @@
     <string name="go_apps_title">Go 앱</string>
     <string name="go_back">돌아가기</string>
     <string name="google">Google</string>
-    <string name="google_auth_btn_text">Google로 로그인</string>
     <string name="google_sign_in_method_added">Google 로그인 방법이 추가되었습니다</string>
     <string name="gossip_connecting">연결 중</string>
     <string name="gossip_network">가십 네트워크</string>
@@ -4162,7 +4125,6 @@
     <string name="includes_free_trial_days">%1$d일 무료 체험 포함</string>
     <string name="instant_account_failed">계정을 만들 수 없습니다. 다시 시도하세요.</string>
     <string name="instant_account_no_email_password">이메일이나 비밀번호가 필요 없습니다. 계정은 시드 문구로 보호됩니다.</string>
-    <string name="insufficient_balance">잔액 부족</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">업그레이드하려면 먼저 \'연결 해제\'를 선택하고, 킬 스위치가 켜져 있으면 끄세요. 그 전에는 결제를 완료할 수 없습니다.</string>
     <string name="insufficient_balance_exhausted">무료 갱신 또는 업그레이드 전까지 데이터가 없습니다.</string>
     <string name="insufficient_balance_held_notice">업그레이드하거나 연결을 해제할 때까지 트래픽이 터널 안에 보류됩니다.</string>
@@ -4170,7 +4132,6 @@
     <string name="insufficient_balance_refreshes_in">무료 데이터는 %1$s 후에 갱신됩니다.</string>
     <string name="insufficient_balance_reserved">%1$s이(가) 열려 있는 연결을 위해 예약되어 있습니다. 사용하지 않은 만큼은 연결이 닫히는 대로 돌아옵니다.</string>
     <string name="insufficient_balance_will_reconnect">데이터를 다시 사용할 수 있게 되면 다시 연결됩니다.</string>
-    <string name="insufficient_funds">잔액 부족</string>
     <string name="intro_quick_connect_details">빠른 설정에서 URnetwork를 켜고 끄고, 홈 화면에서 상태를 확인하세요.</string>
     <string name="intro_quick_connect_title">한 번 탭으로 연결</string>
     <string name="intro_quick_tile_added">빠른 설정에 추가됨</string>
@@ -4190,7 +4151,6 @@
     <string name="ipv4">IPv4</string>
     <string name="ipv6">IPv6</string>
     <string name="join_community_discord">커뮤니티에 참여하세요:</string>
-    <string name="join_solana_wallet">Solana 지갑으로 가입하기</string>
     <string name="join_urnetwork">가입하기 URnetwork</string>
     <string name="kept_busy">지금 사용 중</string>
     <string name="kept_delete_ask">이 폴더를 삭제할까요?</string>
@@ -4278,7 +4238,6 @@
     <string name="leaderboard_tier_top">상위 %1$s%%</string>
     <string name="learn_more">자세히 알아보기</string>
     <string name="learn_more_about_multiplier">배수에 대해 자세히 알아보기</string>
-    <string name="learn_more_protocol_page">프로토콜 페이지에서 자세히 알아보기</string>
     <string name="left_data_body">이전 로그인이 여기에 남긴 메일, 저장된 로그인 정보, 세션, 파일과 그 키를 지웁니다. 이 기기에만 있는 것은 영구히 사라지며, 이를 사용하는 다른 기기에서도 마찬가지입니다. 다른 기기에서 제거할 때까지 계정에는 이 기기가 계속 표시됩니다.</string>
     <string name="left_data_erase">이 기기의 데이터 지우기</string>
     <string name="left_data_title">이 기기의 데이터를 지울까요?</string>
@@ -4341,7 +4300,6 @@
     <string name="local_dns_servers">로컬 DNS 서버</string>
     <string name="local_doh_urls">로컬 DoH URL</string>
     <string name="local_lowercase">로컬</string>
-    <string name="local_provider_safety_description">네트워크에 연결되면 로컬 제공자가 실행됩니다. 현재 3만 개 이상의 제공자가 있으며, 알려진 보안 또는 ISP 사고는 없습니다. 누구나 문제 없이 참여할 수 있는 능력을 중요하게 여기며, 안전을 최우선으로 하는 프로토콜을 구축했습니다.</string>
     <string name="local_statistics">로컬 통계</string>
     <string name="login_client_error">클라이언트 인증 중 문제가 발생했습니다. 다시 시도해 주세요.</string>
     <string name="login_client_outcome_unknown">이 기기가 로그인되었는지 확인할 수 없습니다. 다시 시도하세요.</string>
@@ -4400,7 +4358,6 @@
     <string name="manage_devices_this_device">이 기기</string>
     <string name="manage_subscription">구독 관리</string>
     <string name="member">회원</string>
-    <string name="method">방법</string>
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Microsoft 로그인 방법이 추가되었습니다</string>
     <string name="microsoft_sign_in_unavailable">Microsoft 로그인은 아직 사용할 수 없습니다. 다른 방법으로 로그인하세요.</string>
@@ -4500,7 +4457,6 @@
     <string name="models_exits_title">호출이 나가는 곳</string>
     <string name="models_exits_unknown">이 앱에서 아직 표시할 수 없는 경로</string>
     <string name="models_harnesses">내 하네스에서</string>
-    <string name="models_harnesses_coming">이 앱에서 표시할 수 있게 되면 하네스가 쓰는 모델이 여기에 나타납니다.</string>
     <string name="models_holder">익명 보유자</string>
     <string name="models_local_none">이 기기에서는 AI 모델을 실행할 수 없습니다.</string>
     <string name="models_local_none_unread">이 기기에서 AI 모델을 실행할 수 있는지 확인할 수 없습니다.</string>
@@ -4542,7 +4498,6 @@
     <string name="models_unreadable">이 설정을 읽을 수 없어 어떤 모델도 허용되지 않습니다.</string>
     <string name="models_unsigned">서명된 출처의 보증 없음</string>
     <string name="monthly">월간</string>
-    <string name="multiple_ips">여러 IP</string>
     <string name="multiplier">배수</string>
     <string name="name_address_end">이 주소 사용 중지</string>
     <string name="name_address_end_line">90일 더 작동합니다. 그 후에는 되찾을 수 없습니다.</string>
@@ -4624,7 +4579,6 @@
     <string name="name_case_withdraw_line">사례가 종료되고 이름은 그대로 유지됩니다.</string>
     <string name="name_case_withdraw_title">%1$s에 대한 신청을 철회할까요?</string>
     <string name="name_cases">사례</string>
-    <string name="name_changed_hands">이 이름은 %1$s에 보유자가 바뀌었습니다.</string>
     <string name="name_claim_cancel">신청 취소</string>
     <string name="name_claim_cancel_line">다른 사람이 가진 이름은 30일 후에 다시 신청할 수 있습니다.</string>
     <string name="name_claim_cancel_title">%1$s에 대한 신청을 취소할까요?</string>
@@ -4718,7 +4672,6 @@
     <string name="name_offer_person">%1$s에 대해서는 담당자가 결정합니다.</string>
     <string name="name_open_case">사례 열기</string>
     <string name="name_owner_only">소유자나 관리자만 이름을 바꿀 수 있습니다.</string>
-    <string name="name_placeholder">당신의 이름</string>
     <string name="name_reason_brand">알려진 브랜드의 이름입니다.</string>
     <string name="name_reason_claim_open">이미 진행 중인 신청이 있습니다.</string>
     <string name="name_reason_decided">이 이름에 대해 이전에 담당자가 결정한 적이 있습니다.</string>
@@ -4795,7 +4748,6 @@
     <string name="name_x_open_again">X 다시 열기</string>
     <string name="name_x_posts">X는 이 절차에 필요하다는 이유로 게시물 읽기를 허용해 달라고 요청합니다. 게시물을 읽는 일은 절대 없으며 어떤 접근 권한도 보관하지 않습니다.</string>
     <string name="name_x_title">X로 이동하기 전에</string>
-    <string name="need_more_data_faster">더 많은 데이터를 더 빠르게 원하십니까?</string>
     <string name="net_provided">제공된 넷</string>
     <string name="netshare_accept">수락</string>
     <string name="netshare_accept_line">내 모든 관리자와 기기가 이 공유를 볼 수 있습니다. %1$s에는 내 네트워크의 이름이 표시됩니다. 내 것은 아무것도 공유되지 않습니다.</string>
@@ -4895,19 +4847,16 @@
     <string name="network_api_domain_help">예: bringyour.com 또는 사용자 지정 도메인.</string>
     <string name="network_api_domain_label">네트워크 도메인</string>
     <string name="network_api_enter_domain">네트워크 도메인을 입력하세요</string>
-    <string name="network_api_failed">실패: %1$s</string>
     <string name="network_api_insecure_warning">경고: 하나 이상의 사용자 지정 엔드포인트가 HTTPS/WSS를 사용하지 않습니다. 트래픽이 암호화되지 않을 수 있습니다.</string>
     <string name="network_api_manager_unavailable">네트워크 관리자를 사용할 수 없습니다</string>
     <string name="network_api_switched_to">%1$s(으)로 전환했습니다</string>
     <string name="network_api_use_default">기본 네트워크 사용</string>
-    <string name="network_create_bonus_message">누군가가 당신을 초대했어요 🥳\\n네트워크를 만들어 보너스를 받아보세요!</string>
     <string name="network_disclosures_ack">이 네트워크를 대표하여 확인</string>
     <string name="network_menu_badge_no_address">주소 없음</string>
     <string name="network_menu_badge_not_from_here">여기서 접근 불가</string>
     <string name="network_menu_badge_shared_port">공유 포트</string>
     <string name="network_menu_badge_waiting">대기 중</string>
     <string name="network_menu_offline">오프라인</string>
-    <string name="network_name_check_error">사용할 수 없습니다. 기존 네트워크와 최소 3자 이상 달라야 합니다. 고유하게 만들거나 더 길게 만드세요.</string>
     <string name="network_name_check_failed">사용 가능 여부를 확인할 수 없습니다. 계속 진행할 수 있습니다.</string>
     <string name="network_name_label">네트워크 이름</string>
     <string name="network_name_length_error">네트워크 이름은 6자 이상이어야 합니다</string>
@@ -4923,7 +4872,6 @@
     <string name="no">아니요</string>
     <string name="no_apps_found">앱을 찾을 수 없습니다</string>
     <string name="no_blocked_locations">차단된 위치 없음</string>
-    <string name="no_compatible_wallet_app_found">이 기기에서 호환되는 지갑 앱을 찾을 수 없습니다.</string>
     <string name="no_excluded_exit_locations">아직 제외된 위치가 없습니다. 제외할 국가, 지역 또는 도시를 검색하세요.</string>
     <string name="no_extender_reachable">연결할 수 있는 익스텐더 없음</string>
     <string name="no_locations_found">위치를 찾을 수 없습니다</string>
@@ -4934,7 +4882,6 @@
     <string name="no_previous_purchases_were_found">이전 구매 내역이 없습니다.</string>
     <string name="no_providers_found">제공자를 찾을 수 없습니다.</string>
     <string name="no_redeemed_balance_codes_found">사용된 잔액 코드가 없습니다</string>
-    <string name="no_solana_wallet_found">Solana 결제를 처리할 지갑 앱을 찾을 수 없습니다.</string>
     <string name="no_solana_wallets_found">Solana 지갑을 찾을 수 없습니다</string>
     <string name="no_wallets_found_alert_content">이 장치에 설치된 Solana 지갑이 없습니다. 지갑을 설치하고 다시 시도하십시오.</string>
     <string name="none">없음</string>
@@ -5028,7 +4975,6 @@
     <string name="old_versions_when_week">7일 뒤. 그때까지 중지할 수 있습니다.</string>
     <string name="on">켜짐</string>
     <string name="onboarding_step_of">%2$d단계 중 %1$d단계</string>
-    <string name="one_gib_per_day">1 GiB/일</string>
     <string name="only_device_enclave">저장 공간이 이 기기만 잠금 해제할 수 있는 엔클레이브에 있습니다. 이 기기를 잃어버리면 그 안의 모든 것이 사라질 수 있으며 복구 코드로도 되찾을 수 없습니다. 두 번째 기기를 추가하세요.</string>
     <string name="only_device_hosted">이 기기를 잃어버리면 이 계정에서 Burner와 Bot을 다시 사용할 수 없습니다. 복구 코드를 만드세요.</string>
     <string name="only_device_store">이 기기를 잃어버리거나 앱을 삭제하면 기기의 메일과 세션이 사라집니다.</string>
@@ -5159,9 +5105,6 @@
     <string name="overrun_title_member">%1$s 청구액이 내 예산을 초과했습니다</string>
     <string name="overrun_total">최근 30일 · 초과 %1$d건 · 초과 합계 %2$s</string>
     <string name="overrun_unread">제공업체를 읽을 수 없습니다.</string>
-    <string name="paid_in_usdc_on_solana">Solana의 USDC로 결제.</string>
-    <string name="participate">참여하기</string>
-    <string name="participate_intro">네트워크에 참여하고 커뮤니티 에디션을 무료로 이용하세요.</string>
     <string name="password_label">비밀번호</string>
     <string name="password_reset_outcome_unknown">재설정 링크가 전송되었는지 확인할 수 없습니다. 다른 링크를 요청하기 전에 받은편지함을 확인하세요.</string>
     <string name="password_support_txt">비밀번호는 최소 12자 이상이어야 합니다</string>
@@ -5173,8 +5116,6 @@
     <string name="pay_method_more_coins_a11y">기타 코인: %1$s</string>
     <string name="pay_method_unavailable">일시적으로 사용할 수 없음</string>
     <string name="pay_method_usdc_solana">Solana의 USDC</string>
-    <string name="pay_with_solana_wallet">Solana 지갑으로 결제</string>
-    <string name="pay_with_stripe">Stripe로 가입하기</string>
     <string name="payment_confirmation_delayed">확인이 예상보다 오래 걸리고 있습니다. 확인되는 즉시 요금제가 자동으로 업데이트됩니다. 다시 구매할 필요는 없습니다.</string>
     <string name="payment_confirmation_processing">지금 결제를 확인하고 있습니다. 요금제가 자동으로 업데이트되니 아무것도 하지 않으셔도 됩니다.</string>
     <string name="payment_failed_not_charged">결제가 완료되지 않았으며 청구된 금액은 없습니다. 다시 시도하거나 다른 방법으로 결제하세요.</string>
@@ -5334,7 +5275,6 @@
     <string name="plans_wait_limit">한도가 재설정될 때까지 대기</string>
     <string name="plans_waiting_for_copy">다른 기기를 기다리는 중</string>
     <string name="please_try_again">다시 시도해 주세요.</string>
-    <string name="please_wait">잠시 후 다시 시도해 주세요.</string>
     <string name="points">포인트</string>
     <string name="points_earned">획득한 포인트</string>
     <string name="points_leaderboard_description">누적 포인트입니다. 블록은 한 주이며, 연속은 포인트를 얻은 연속 블록 수로, 포인트를 지급하지 못했거나 아직 지급 중인 주가 있어도 끊기지 않습니다.</string>
@@ -5424,7 +5364,6 @@
     <string name="private_unverified">확인되지 않았습니다. 아무것도 전송되지 않았습니다. 다시 시도하세요.</string>
     <string name="private_use_run">이번 실행에 사용</string>
     <string name="private_used_at">마지막 사용 %1$s</string>
-    <string name="pro_benefits_simple">URnetwork의 최고의 버전.</string>
     <string name="pro_benefits_tooltip">UR Pro는 매달 10 TiB, 품질 등급 제공자, WireGuard·OpenVPN·SOCKS 프로필, 더 많은 호스팅 프록시를 추가로 제공합니다.</string>
     <string name="pro_benefits_with_extension">UR Pro는 매달 10 TiB, 품질 등급 제공자, 브라우저 확장 프로그램, 호스팅 프록시(HTTPS·SOCKS·WireGuard·OpenVPN)를 추가로 제공합니다.</string>
     <string name="pro_ending_body">자동으로 갱신되지 않습니다. Pro를 계속 이용하려면 갱신하세요.</string>
@@ -6047,7 +5986,6 @@
     <string name="recovery_code_wrong">이 기기의 키에 대한 복구 코드가 아닙니다.</string>
     <string name="redeem">사용하기</string>
     <string name="redeem_balance_code">잔액 코드 사용</string>
-    <string name="redeem_time">사용 시간</string>
     <string name="redeemed">사용됨</string>
     <string name="reengage_auto_connect_android">Android에서는 다시 시작한 뒤에도 URnetwork 연결을 유지할 수 있습니다. VPN 설정에서 URnetwork의 \'상시 연결 VPN\'을 켜세요.</string>
     <string name="reengage_auto_connect_android_action">VPN 설정 열기</string>
@@ -6065,16 +6003,12 @@
     <string name="reengage_welcome_back_thanks">알려 주셔서 감사합니다.</string>
     <string name="reengage_welcome_back_title">다시 오신 것을 환영합니다</string>
     <string name="refer_and_earn">친구 초대</string>
-    <string name="refer_friends_code_hint">코드를 공유하세요. 친구가 가입할 때 입력하면 됩니다.</string>
-    <string name="refer_friends_detail">친구 초대: 친구가 앱을 2일 동안 사용하면 두 분 모두 하루에 3 GiB를 더 받습니다.</string>
     <string name="refer_friends_header">친구 추천하기</string>
-    <string name="refer_friends_increase_free_data">친구를 추천하고 무료 데이터가 늘어나는 것을 확인하세요.</string>
     <string name="refer_friends_perks">평생 +%1$s GiB/일을 받습니다</string>
     <string name="refer_friends_they_get_data">친구도 평생 +%1$s GiB/일을 받습니다</string>
     <string name="referral">추천</string>
     <string name="referral_bonus">+%1$d GiB/일</string>
     <string name="referral_bonus_applied">추천 보너스 적용됨</string>
-    <string name="referral_code">추천 코드</string>
     <string name="referral_code_capped">이 코드는 이미 모두 사용되었습니다</string>
     <string name="referral_code_check_failed">이 코드를 확인할 수 없습니다. 네트워크를 만들 때 확인됩니다.</string>
     <string name="referral_code_optional">추천 코드 (선택 사항)</string>
@@ -6096,11 +6030,9 @@
     <string name="regions">지역</string>
     <string name="release_notes">릴리스 노트</string>
     <string name="reliability">신뢰성</string>
-    <string name="reliability_bonus">+%1$.3f GiB/일</string>
     <string name="reliability_network_event_not_counted">네트워크 전체 이벤트, 집계 제외</string>
     <string name="reliability_settings">대역폭 기여</string>
     <string name="reliability_weight">신뢰성 가중치</string>
-    <string name="reliability_with_value">신뢰성: %1$.3f</string>
     <string name="remote">원격</string>
     <string name="remote_dns_servers">원격 DNS 서버</string>
     <string name="remote_doh_urls">원격 DoH URL</string>
@@ -6319,7 +6251,6 @@
     <string name="review_refused">이대로는 처리할 수 없습니다. 입력한 내용을 확인하세요.</string>
     <string name="review_text_unread">이 텍스트를 불러올 수 없습니다. 읽기 전에는 수락할 수 없습니다.</string>
     <string name="route_internet">인터넷</string>
-    <string name="route_local">연결 해제 시 로컬 트래픽 허용</string>
     <string name="route_you">나</string>
     <string name="rules">규칙</string>
     <string name="run_act_failed_not_sent">다른 기기에 연결할 수 없었습니다. 아무것도 바뀌지 않았습니다.</string>
@@ -6459,9 +6390,7 @@
     <string name="set_up_wrote_down">적었습니다</string>
     <string name="settings">설정</string>
     <string name="settings_add_quick_tile">빠른 연결 타일 추가</string>
-    <string name="settings_add_quick_tile_description">빠른 설정 패널과 잠금 화면에서 연결하고 연결을 끊습니다.</string>
     <string name="settings_add_widgets">홈 화면에 위젯 추가</string>
-    <string name="settings_add_widgets_description">빠른 연결, 데이터 잔액, 지구본 위의 제공자, 주요 계약.</string>
     <string name="settings_approval_admission">기기 들여보내기</string>
     <string name="settings_approval_id">승인 ID</string>
     <string name="settings_approval_proposal">제안 ID</string>
@@ -6472,7 +6401,6 @@
     <string name="settings_approvals_recorded">결정이 기록되었습니다</string>
     <string name="settings_auto_approval_ask">매번 확인</string>
     <string name="settings_auto_approval_check_result">변경 사항이 저장되었는지 현재 설정을 확인하세요.</string>
-    <string name="settings_auto_approval_read_only">이 설정은 읽기 전용입니다.</string>
     <string name="settings_auto_approval_review">안내문 검토</string>
     <string name="settings_auto_approval_review_changed">현재 설정을 다시 검토하세요. 값이나 안내문이 변경되었을 수 있습니다.</string>
     <string name="settings_auto_approval_revision">%1$s, 개정 %2$s</string>
@@ -6541,7 +6469,6 @@
     <string name="share_text_copied">공유 텍스트를 복사했습니다</string>
     <string name="shortcut_connect_long">URnetwork에 연결</string>
     <string name="shortcut_disconnect_long">URnetwork 연결 해제</string>
-    <string name="show_icon_when_connected">연결 시 UR 아이콘 표시</string>
     <string name="show_kill_switch_exception">킬 스위치 예외 보기</string>
     <string name="show_on_points_leaderboard">내 네트워크 이름 표시</string>
     <string name="sidecar_add_sign_in_first">이 계정에 다시 접근할 수 있도록 먼저 로그인 방법을 추가하세요.</string>
@@ -6605,7 +6532,6 @@
     <string name="sidecar_thread_link_stopped_credit">크레딧을 추가할 때까지 %1$s이(가) 중지됩니다.</string>
     <string name="sidecar_update_required">이 네트워크에는 더 새로운 버전의 URnetwork가 필요합니다</string>
     <string name="sign_in">로그인</string>
-    <string name="sign_in_dgen1">dGEN1로 로그인</string>
     <string name="sign_in_link_details">이 링크를 직접 연 경우에만 로그인하세요. 다른 사람이 보낸 링크는 그 사람의 네트워크에 로그인합니다.</string>
     <string name="sign_in_link_title">%1$s에 로그인하시겠습니까?</string>
     <string name="sign_in_method_add_failed">로그인 방법을 추가할 수 없습니다. 다시 시도하세요.</string>
@@ -6751,10 +6677,7 @@
     <string name="skills_withdrawn">추천 스킬에서 삭제됨</string>
     <string name="skip">건너뛰기</string>
     <string name="slow_internet">인터넷 속도 느림</string>
-    <string name="slow_internet_body">사용 중인 네트워크에서 트래픽 지연이 발생하고 있습니다. URnetwork는 계속 연결되어 있습니다.</string>
     <string name="slow_internet_download_delay">다운로드 지연</string>
-    <string name="slow_internet_fallback">대체 연결</string>
-    <string name="slow_internet_fallback_body">이 네트워크에서는 평소 연결을 사용할 수 없어 URnetwork가 더 느린 대체 연결을 사용하고 있습니다.</string>
     <string name="slow_internet_fallback_short">대체 연결</string>
     <string name="slow_internet_fallback_title">더 느린 대체 연결 사용 중</string>
     <string name="slow_internet_poor_signal">신호 약함</string>
@@ -6811,7 +6734,6 @@
     <string name="sn_payout_schedule">수익은 에포크마다 정산되며, 받기를 하면 SN25α로 Bittensor coldkey에 지급됩니다.</string>
     <string name="sn_payout_schedule_times">이번 에포크는 %1$s에 끝납니다. 내 몫은 %2$s부터 %3$s까지 받을 수 있습니다.</string>
     <string name="sn_status_not_finalized">공개된 지급 없음</string>
-    <string name="solana_one_time_payment">Solana의 USDC로 결제하면 연 1회 일시불 결제이며 무료 체험이 없습니다.</string>
     <string name="solana_payment_still_checking">Solana 결제를 아직 확인하고 있습니다. 네트워크에서 확인되기까지 1~2분 걸릴 수 있습니다.</string>
     <string name="solana_sign_in">Solana로 로그인</string>
     <string name="solana_wallet">Solana 지갑</string>
@@ -6835,11 +6757,9 @@
     <string name="split_rule_preset_microsoft_teams_calls">Microsoft Teams 통화</string>
     <string name="split_rules">분할 규칙</string>
     <string name="split_rules_activity_hint">연결 중에 라우팅 활동이 여기에 표시됩니다.</string>
-    <string name="split_rules_hint">아래 트래픽을 탭하면 터널을 우회하여 로컬로 라우팅됩니다.</string>
     <string name="split_rules_host_hint">위에서 호스트를 추가하거나 아래 트래픽을 탭하면 터널을 우회하여 로컬로 라우팅됩니다.</string>
     <string name="split_rules_info_note_block_cluster">차단은 연관된 네트워크 클러스터 전체에 적용되므로 관련 트래픽이 함께 처리됩니다. 다른 규칙은 지정한 호스트와 주소에만 적용됩니다.</string>
     <string name="split_rules_start_from_preset">프리셋으로 시작</string>
-    <string name="start_earning_join">수익을 얻기 시작하려면 네트워크에 가입하세요</string>
     <string name="start_free_trial">무료 체험 시작</string>
     <string name="stay">머무르기</string>
     <string name="stay_in_touch">연락 유지하기</string>
@@ -6852,8 +6772,6 @@
     <string name="staying_on_this_exit_through_extender">익스텐더 %1$s를 통해 이 출구를 유지하는 중입니다. 둘 중 하나가 오프라인이 되면 다른 위치를 선택하세요.</string>
     <string name="step_in">인터넷이 마땅히 되어야 할 모습으로 들어가세요</string>
     <string name="step_into_the_internet">인터넷에 들어가세요\n원래 그래야 하는 것처럼.</string>
-    <string name="step_one">1단계</string>
-    <string name="step_two">2단계</string>
     <string name="still_working">아직 처리 중…</string>
     <string name="storage_act_check">변경에 대한 응답이 없습니다. 여기 표시된 내용을 확인하세요.</string>
     <string name="storage_act_refused">변경 사항이 적용되지 않았습니다.</string>
@@ -7286,7 +7204,6 @@
     <string name="storage_restore_dates_app">%1$s부터 %2$s까지 사이에 앱을 열고 12개 단어를 다시 입력하세요. 그다음부터 읽고 쓸 수 있습니다. 단어를 가까이에 두세요.</string>
     <string name="storage_restore_device">%1$s에 승인됨</string>
     <string name="storage_restore_devices">이 내보내기에 있는 기기</string>
-    <string name="storage_restore_enter">12개 단어 입력</string>
     <string name="storage_restore_erased">그 뒤에 지운 것이 다시 나타납니다.</string>
     <string name="storage_restore_files_app">네트워크의 전체 내보내기가 아닙니다. 모든 파일과 함께 들어 있는 폴더를 선택하세요.</string>
     <string name="storage_restore_folder">내보내기 폴더 선택</string>
@@ -7453,13 +7370,11 @@
     <string name="support_unreached">고객 지원에 연결할 수 없습니다. 지금 보내는 메시지는 이 기기에서 대기합니다.</string>
     <string name="support_unreadable">응답을 읽을 수 없습니다. 다시 보내기 전에 대화를 확인하세요.</string>
     <string name="support_urnetwork">URnetwork 고객 지원</string>
-    <string name="support_us">취하지 않고 제공하는 새로운 종류의 네트워크를 구축하는 데 도움을 주세요.</string>
     <string name="support_write">고객 지원에 메시지 쓰기</string>
     <string name="supporter">Pro</string>
     <string name="svc_start_action">시작</string>
     <string name="switch_account">계정 전환</string>
     <string name="switch_account_details">%1$s에서 연결을 끊고 계정을 전환하시겠습니까?</string>
-    <string name="sync_device_location_with_oldest_provider">기기 위치를 가장 오래 연결된 제공업체와 동기화</string>
     <string name="sync_device_location_with_provider">기기 위치를 제공업체와 동기화</string>
     <string name="system_stop_notice">Android에서 VPN을 중지함</string>
     <string name="take_back_admitted">다른 기기가 이 기기를 승인했으므로 더 이상 돌아갈 수 없습니다.</string>
@@ -7683,9 +7598,7 @@
     <string name="team_charges_off_title">다른 사람의 사이트에 대한 지불을 중단할까요?</string>
     <string name="team_charges_who">소유자, 관리자 또는 결제 관리자가 변경할 수 있습니다.</string>
     <string name="team_create_continuity">기존 개인 네트워크를 그대로 업그레이드합니다. 기기, 주소, 메일은 유지되며 내가 첫 번째 소유자가 됩니다.</string>
-    <string name="team_create_credit">개인 네트워크를 업그레이드하면 사용하지 않은 Pro 이용 일수가 크레딧으로 적립됩니다.</string>
     <string name="team_create_features">사람과 기기를 추가하고, 역할별 주소 범위를 지정하고, 자체 로그인과 도메인을 사용하세요. 좌석마다 팀 한도가 Pro 요금제 하나에 해당하는 수준만큼 늘어납니다.</string>
-    <string name="team_create_seats">Google Play 구독에는 3석이 포함됩니다. 추가 좌석은 ur.io에서 구매할 수 있습니다.</string>
     <string name="team_custom_domain">사용자 지정 도메인</string>
     <string name="team_delete_action">팀 삭제</string>
     <string name="team_delete_effect">%1$s을 삭제하면 팀 데이터가 사라지고 모든 멤버의 접근 권한이 종료됩니다. 각자의 계정은 유지됩니다.</string>
@@ -7951,10 +7864,8 @@
     <string name="team_removals_owed">서명할 삭제</string>
     <string name="team_remove">팀에서 삭제</string>
     <string name="team_remove_agents">팀에 남는 에이전트</string>
-    <string name="team_remove_agents_count">남는 이 사람의 에이전트: %1$s</string>
     <string name="team_remove_anyway">내용을 읽었습니다. 그래도 제거합니다.</string>
     <string name="team_remove_devices">액세스를 잃는 기기</string>
-    <string name="team_remove_devices_count">액세스를 잃는 기기: %1$s</string>
     <string name="team_remove_effect">모든 기기에서 이 팀에 액세스할 수 없게 됩니다. 본인 계정은 유지됩니다.</string>
     <string name="team_remove_invites">보냈거나 받은 미수락 초대도 함께 종료됩니다.</string>
     <string name="team_remove_keeps">이 사람의 기기는 이 네트워크에서 새로운 것을 받지 않습니다. 이미 다운로드한 것은 그대로 남습니다.</string>
@@ -8436,7 +8347,6 @@
     <string name="templates_without_rule">규칙 없음</string>
     <string name="templates_without_skill">스킬 없음</string>
     <string name="templates_wordings">규칙 있을 때와 없을 때</string>
-    <string name="test_animation">애니메이션 테스트</string>
     <string name="thanks_for_building_the_new_internet_with_us">저희와 함께 새로운 인터넷을 구축해 주셔서 감사합니다</string>
     <string name="thanks_for_the_feedback">피드백 감사합니다!</string>
     <string name="this_region">이 지역</string>
@@ -8447,10 +8357,8 @@
     <string name="thread_search_passed_unavailable">%1$s에서 답변이 없어 %2$s에서 답변했습니다. %1$s도 이 검색을 읽었을 수 있습니다.</string>
     <string name="tile_status_connected">연결됨</string>
     <string name="tile_status_disconnected">연결 끊김</string>
-    <string name="title_login">로그인</string>
     <string name="top200">Top 200</string>
     <string name="top200_bound_detail">에미션은 coldkey로 직접 지급됩니다. 바인딩은 최대 12에포크 동안 유효하며, 그 후에는 갱신해야 합니다.</string>
-    <string name="top200_bound_status">UID %1$d · 순위 #%2$d</string>
     <string name="top200_claim_again_body">다른 채굴자의 등록이 내 등록을 대체했습니다. 다시 확보하면 등록 비용을 또 내야 하며, 환불되지 않습니다.</string>
     <string name="top200_claim_again_title">자리를 잃었습니다</string>
     <string name="top200_claim_choosing_body">자리를 확보한 뒤 약 12시간이 걸립니다. 기기들이 응답하면 URnetwork가 IP 프리픽스마다 하나씩 고릅니다. 마무리하려면 그 후에 앱을 다시 여세요.</string>
@@ -8522,7 +8430,6 @@
     <string name="top200_claim_window_title">등록은 나중에 열립니다</string>
     <string name="top200_copy_address">주소 복사</string>
     <string name="top200_demotion_warning">점수가 탈락 기준에 가깝습니다. 자리를 지키려면 라우팅 가능한 IP를 추가하세요.</string>
-    <string name="top200_detail">내 네트워크의 라우팅 가능한 IP 범위는 상위 %2$d자리 중 약 #%1$d위입니다. 상위 채굴자는 tempo마다 SN25α를 직접 받습니다.</string>
     <string name="top200_sign_action">이 기기로 서명</string>
     <string name="top200_sign_binding">플릿 바인딩 서명</string>
     <string name="top200_sign_binding_label">서명할 바인딩</string>
@@ -8543,15 +8450,10 @@
     <string name="top200_sign_paste">붙여넣기</string>
     <string name="top200_sign_review">서명하기 전에 플릿 ID, 핫키, 에포크가 Top 200 페이지와 일치하는지 확인하세요.</string>
     <string name="top200_sign_this_device">이 기기</string>
-    <string name="top200_you_qualify">자격이 있습니다</string>
     <string name="top_matches">최고 일치 항목</string>
-    <string name="total_account_points">총 계정 포인트</string>
-    <string name="total_clients">전체 클라이언트</string>
     <string name="total_referrals">총 추천 수</string>
     <string name="traffic_dns">트래픽 DNS</string>
     <string name="transaction">트랜잭션</string>
-    <string name="transfer">전송</string>
-    <string name="transfer_funds">자금 이체</string>
     <string name="transfer_submitted">이체 제출됨</string>
     <string name="transfer_submitted_details">이체가 시작되었으며 블록체인에서 거래가 처리되면 완료됩니다.</string>
     <string name="transport">전송 방식</string>
@@ -8586,7 +8488,6 @@
     <string name="trial_used_card_body">이 카드로 이미 무료 체험을 사용했으므로 새 체험을 시작하지 않았습니다. 청구된 금액은 없습니다. 지금 구독하시겠습니까?</string>
     <string name="trial_used_title">무료 체험을 이미 사용했습니다</string>
     <string name="try_again">다시 시도</string>
-    <string name="try_guest_mode">게스트 모드 시도하기</string>
     <string name="tuning_about">약 %1$s</string>
     <string name="tuning_about_most">약 %1$s, 최대 %2$s</string>
     <string name="tuning_again">다시 튜닝</string>
@@ -8744,12 +8645,10 @@
     <string name="unsent_there_unread">지금은 다른 버전을 읽을 수 없습니다.</string>
     <string name="unsent_title">저장 공간에 없는 변경</string>
     <string name="unstable_connection">불안정한 연결</string>
-    <string name="unstable_providers_warning">* (불안정할 수 있음)</string>
     <string name="update">업데이트</string>
     <string name="update_notification_settings">Android 설정에서 알림 권한 업데이트</string>
     <string name="update_referral_network">추천 네트워크 업데이트</string>
     <string name="upgrade_now">지금 업그레이드하세요</string>
-    <string name="upgrade_subscription">구독 업그레이드</string>
     <string name="usdc_solana_network_only">USDC는 Solana 네트워크로만 보내세요. 다른 네트워크로 보낸 USDC는 도착하지 않습니다.</string>
     <string name="use_extender_settings">익스텐더 설정 사용</string>
     <string name="use_most_stable_provider">가장 안정적인 제공업체를 사용합니다</string>
@@ -8764,9 +8663,6 @@
     <string name="verified_project_on">%1$s에서 인증된 프로젝트</string>
     <string name="verify_error">문제가 발생했습니다. 다시 시도해 주세요.</string>
     <string name="verify_input_invalid">인증 코드 인증에 문제가 발생했습니다.</string>
-    <string name="verify_seeker">Seeker 인증</string>
-    <string name="verify_seeker_token_btn">Seeker 선주문 토큰 확인</string>
-    <string name="verify_send_error">오류</string>
     <string name="verify_send_outcome_unknown">코드가 전송되었는지 확인할 수 없습니다. 다른 코드를 요청하기 전에 받은편지함을 확인하세요.</string>
     <string name="version_info">버전 및 빌드 정보</string>
     <string name="via_exit">%1$s 경유</string>
@@ -8800,7 +8696,6 @@
     <string name="vless_server_address">서버 주소</string>
     <string name="vless_server_name">서버 이름(SNI)</string>
     <string name="vless_settings_description">직접 연결이 차단된 경우 자신의 VLESS 서버를 통해 URnetwork에 연결합니다. URnetwork로 가는 트래픽은 계속 종단 간 암호화됩니다.</string>
-    <string name="vless_settings_next_connect">VPN은 다음 연결 시 새 VLESS 설정을 사용합니다.</string>
     <string name="vless_settings_saved">VLESS 설정이 저장되었습니다</string>
     <string name="vless_short_id">짧은 ID</string>
     <string name="vless_user_id">사용자 ID(UUID)</string>
@@ -8865,13 +8760,11 @@
     <string name="widget_connect_once">한 번 연결하면 여기에 트래픽이 표시됩니다</string>
     <string name="widget_connect_to_see_contracts">연결하면 계약이 표시됩니다</string>
     <string name="widget_contracts_description">주요 클라이언트 계약이 생기고 사라지는 대로 흐르듯 표시됩니다.</string>
-    <string name="widget_control_description">URnetwork VPN을 연결하거나 연결을 끊습니다.</string>
     <string name="widget_dashboard_description">데이터 잔액, 연결된 위치와 트래픽, 빠른 연결.</string>
     <string name="widget_globe_description">연결된 제공자를 지구본에 표시합니다.</string>
     <string name="widget_more_providers">+%1$d개 더</string>
     <string name="widget_no_contracts">계약 없음</string>
     <string name="widget_no_providers">제공자 없음</string>
-    <string name="widget_not_providing">제공하지 않음</string>
     <string name="widget_not_signed_in">로그인하지 않음</string>
     <string name="widget_open">열기</string>
     <string name="widget_open_to_set_up">URnetwork를 열어 설정하세요</string>
@@ -8881,7 +8774,6 @@
     <string name="widget_provider_mode_title">제공자 · %1$s</string>
     <string name="widget_provider_stats_when_enabled">제공자를 켜면 제공자 통계가 표시됩니다.</string>
     <string name="widget_quick_tile_added">빠른 연결 타일을 추가했습니다</string>
-    <string name="widget_toggle_intent_title">URnetwork VPN 켜기/끄기</string>
     <string name="widget_traffic_today">오늘 트래픽</string>
     <string name="widget_updated_ago">%1$s 업데이트됨</string>
     <string name="widget_updated_just_now">방금 업데이트됨</string>
@@ -8987,12 +8879,6 @@
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d개 실패</item>
     </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="other">약 %1$d시간 남음</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="other">약 %1$d분 남음</item>
-    </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">%1$d개 건너뜀</item>
     </plurals>
@@ -9059,9 +8945,6 @@
     <plurals name="connected_provider_count">
         <item quantity="other">%1$d개의 제공업체에 연결됨</item>
     </plurals>
-    <plurals name="contract_count">
-        <item quantity="other">계약 %1$d개</item>
-    </plurals>
     <plurals name="deleted_network_unread">
         <item quantity="other">여기에 있는 세션 %1$d개에 저장되지 않은 작업이 있는지 확인하지 못했습니다. 있다면 함께 지워집니다.</item>
     </plurals>
@@ -9091,9 +8974,6 @@
     </plurals>
     <plurals name="gossip_events_per_minute">
         <item quantity="other">분당 이벤트 %1$d개</item>
-    </plurals>
-    <plurals name="host_count">
-        <item quantity="other">호스트 %1$d개</item>
     </plurals>
     <plurals name="import_extenders_imported">
         <item quantity="other">익스텐더 %1$d개를 가져왔습니다</item>
