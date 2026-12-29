@@ -3,6 +3,8 @@ package com.bringyour.network.ui.upgrade
 import com.bringyour.network.R
 import com.bringyour.sdk.Sdk
 import java.io.File
+import java.util.Locale
+import java.util.TimeZone
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -24,7 +26,28 @@ class CheckoutRefusalTest {
     private val text: (Int) -> String = { id -> "string resource $id" }
 
     private fun shown(failure: StripeSheetFailure): String =
-        CheckoutRefusal.message(failure, screenLine, text)
+        CheckoutRefusal.message(failure, screenLine, Locale.US) { id, args ->
+            args.joinToString(separator = "") { arg -> " with $arg" }.let { values -> text(id) + values }
+        }
+
+    /**
+     * A free trial that was started too often said "Your payment could not be completed."
+     * with the server's English words. It now says when the trial can start again, in the
+     * reader's own time.
+     */
+    @Test
+    fun aTrialStartedTooOftenSaysWhenItCanStartAgain() {
+        val zone = TimeZone.getDefault()
+        try {
+            // 2026-12-30T14:11:00Z
+            val retryAt = StripeSheetFailure.TrialLimit(1798639860000)
+            TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"))
+            val evening = shown(retryAt).replace('\u202f', ' ')
+            assertEquals("string resource ${R.string.trial_refused_try_after} with Dec 30, 2026, 10:11 PM", evening.replace(" at ", ", "))
+        } finally {
+            TimeZone.setDefault(zone)
+        }
+    }
 
     // the server's exact refusals (controller.StripePaymentSheet)
     private val alreadySubscribed = StripeSheetFailure.Refused(

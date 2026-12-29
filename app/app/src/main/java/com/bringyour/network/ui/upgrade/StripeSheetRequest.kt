@@ -18,7 +18,9 @@ import com.bringyour.sdk.StripePaymentSheetResult
  * A refusal says what it leads to: a legacy guest network is refused with
  * `guest_sign_in_required`, which opens the add-sign-in sheet
  * (GuestAccount.purchaseRefusal) instead of the error. Any other failure comes
- * back as a StripeSheetFailure, which CheckoutRefusal words.
+ * back as a StripeSheetFailure, which CheckoutRefusal words. A free trial that a limit
+ * refused is kept by the sdk's api, for the question before paying without it
+ * (PayNowQuestion.kt).
  */
 object StripeSheetRequest {
 
@@ -42,11 +44,18 @@ object StripeSheetRequest {
                 // the sdk's kind of the call's own error, never its text
                 err != null -> callback(null, StripeSheetFailure.NoAnswer(Sdk.apiErrorKindFor(err)), PurchaseRefusal.PaymentError)
                 result == null -> callback(null, StripeSheetFailure.NoAnswer(Sdk.ApiErrorKindFailed), PurchaseRefusal.PaymentError)
-                result.error != null -> callback(
-                    null,
-                    StripeSheetFailure.Refused(result.error.code ?: "", result.error.message ?: ""),
-                    GuestAccount.purchaseRefusal(result.error.code),
-                )
+                result.error != null -> {
+                    val refused = Sdk.stripePaymentSheetRefusedStart(result.error, plan == PlanType.YEARLY && !skipTrial)
+                    callback(
+                        null,
+                        if (refused != null && refused.line == Sdk.StripeRefusedStartLineTrial) {
+                            StripeSheetFailure.TrialLimit(refused.retryAt.unixMilli())
+                        } else {
+                            StripeSheetFailure.Refused(result.error.code ?: "", result.error.message ?: "")
+                        },
+                        GuestAccount.purchaseRefusal(result.error.code),
+                    )
+                }
                 else -> callback(result, null, PurchaseRefusal.PaymentError)
             }
         }

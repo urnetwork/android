@@ -91,6 +91,35 @@ class SkipTrialWiringTest {
         assertTrue(button.contains("if (presence == Sdk.StripeSkipTrialButtonNone) return"))
     }
 
+    /**
+     * After a free trial that the server refused, "Skip the trial and pay now" asks first
+     * (owner 2026-12-29). Before, it charged the year at once, right beside the refusal.
+     */
+    @Test
+    fun afterARefusedTrialPayingWithoutItAsksFirst() {
+        for (sourceSet in listOf("stripeSheet", "webPay")) {
+            val purchasers = code("$sourceSet/$network/ui/upgrade/PlanPurchasers.kt")
+            assertTrue(sourceSet, purchasers.contains("    return rememberPurchaserThatAsks(planViewModel, purchaser)\n"))
+        }
+        val asks = code("cryptoPay/$network/ui/upgrade/PayNowQuestion.kt")
+        val payNow = asks.substringAfter("payNow = { presentation ->").substringBefore("purchase = purchaser.purchase,")
+        // the sdk's rule, for the prices the screen shows
+        assertTrue(payNow, payNow.contains("api?.stripePayNowQuestion(\n"))
+        assertTrue(payNow, payNow.contains("presentation.firstChargeAmount(PlanType.YEARLY),\n"))
+        assertTrue(payNow, payNow.contains("presentation.yearlyAmount,\n"))
+        // it pays at once only without a question, and else only on the button that names the price
+        assertTrue(payNow, payNow.contains("if (question == null) {\n                    purchaser.payNow(presentation)\n"))
+        assertEquals(2, Regex("purchaser\\.payNow\\(").findAll(asks).count())
+        assertTrue(asks.contains("onPay = {\n                asked = null\n                purchaser.payNow(question.presentation)\n            },"))
+        assertTrue(asks.contains("onWait = { asked = null },"))
+        assertTrue(asks.contains("onDismissRequest = onWait,"))
+        // the title, the text and the button name one price
+        assertTrue(asks.contains("val price = question.presentation.offer?.firstYearPrice ?: question.presentation.yearlyPrice"))
+        for (key in listOf("trial_refused_pay_title", "trial_refused_pay_charge", "trial_refused_pay_now")) {
+            assertTrue(key, asks.contains("R.string.$key, price)"))
+        }
+    }
+
     /** The question's other way never does nothing: its purchase starts once the refusal is gone, and outlasts it. */
     @Test
     fun theQuestionsOtherWayStartsANewPurchase() {

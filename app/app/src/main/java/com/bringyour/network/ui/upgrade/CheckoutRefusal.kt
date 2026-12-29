@@ -5,6 +5,9 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.shared.models.ApiFailure
 import com.bringyour.network.ui.shared.models.apiFailureCommonLineRes
 import com.bringyour.sdk.Sdk
+import java.text.DateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * Why the server did not prepare an inline Stripe purchase
@@ -16,6 +19,12 @@ sealed interface StripeSheetFailure {
      * values, empty from an older server) and its words.
      */
     data class Refused(val code: String, val words: String) : StripeSheetFailure
+
+    /**
+     * The free trial was started too often (Sdk.StripeRefusedStartLineTrial): when it can
+     * be started again. Nothing was charged, and the account keeps its trial.
+     */
+    data class TrialLimit(val retryAtMillis: Long) : StripeSheetFailure
 
     /**
      * No answer: the sdk's kind of the call's error (Sdk.ApiErrorKind*), never
@@ -115,14 +124,21 @@ object CheckoutRefusal {
 
     /**
      * The error text for [failure]. [screenLine] is the screen's own line
-     * ([notChargedLine] for a start), and [text] reads a string resource.
+     * ([notChargedLine] for a start), [locale] the reader's, and [text] reads a string
+     * resource with its arguments.
      */
-    fun message(failure: StripeSheetFailure, screenLine: String, text: (Int) -> String): String =
+    fun message(failure: StripeSheetFailure, screenLine: String, locale: Locale, text: (Int, Array<out Any>) -> String): String =
         when (failure) {
-            is StripeSheetFailure.Refused -> refusedMessage(failure.code, failure.words, screenLine, text)
+            is StripeSheetFailure.Refused -> refusedMessage(failure.code, failure.words, screenLine) { id -> text(id, emptyArray()) }
+            is StripeSheetFailure.TrialLimit ->
+                text(R.string.trial_refused_try_after, arrayOf(retryTime(failure.retryAtMillis, locale)))
             // busy or sign in again by the sdk's kind, else that nothing was charged
-            is StripeSheetFailure.NoAnswer -> text(startFailedLine(failure.errorKind))
+            is StripeSheetFailure.NoAnswer -> text(startFailedLine(failure.errorKind), emptyArray())
         }
+
+    /** When a refused start can be tried again, in the reader's own time and language. */
+    fun retryTime(millis: Long, locale: Locale): String =
+        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale).format(Date(millis))
 
     /**
      * The line for a start (a sheet's or a crypto invoice's) whose call failed,

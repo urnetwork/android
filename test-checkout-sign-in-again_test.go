@@ -153,7 +153,8 @@ func TestPaymentSheetFailureIsTheSdksKind(t *testing.T) {
 	} {
 		checkoutSignInAgainRequire(t, rel, checkoutSignInAgainKotlin(t, rel),
 			`StripeSheetRequest.request(api, plan, skipTrial, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->`,
-			`failure?.let { CheckoutRefusal.message(it, notCharged) { id -> context.getString(id) } } ?: notCharged`,
+			`CheckoutRefusal.message(it, notCharged, context.resources.configuration.locales[0]) { id, args -> context.getString(id, *args) }`,
+			`} ?: notCharged`,
 		)
 	}
 }

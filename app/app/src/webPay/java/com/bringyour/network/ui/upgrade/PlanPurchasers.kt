@@ -94,7 +94,7 @@ fun rememberPlanPurchaser(
         )
     }
 
-    return remember(planViewModel) {
+    val purchaser = remember(planViewModel) {
         stripePlanPurchaser { plan, presentation, skipTrial ->
             scope.startPurchaseWhenReady(
                 inProgress = planViewModel.inProgress,
@@ -127,7 +127,9 @@ fun rememberPlanPurchaser(
                         ClientEvents.endPurchase(attempt) { it.fail("prepare", "") }
                         // a refusal the app has a line for reads that line, in the reader's language
                         planViewModel.setChangePlanError(
-                            failure?.let { CheckoutRefusal.message(it, notCharged) { id -> context.getString(id) } } ?: notCharged
+                            failure?.let {
+                                CheckoutRefusal.message(it, notCharged, context.resources.configuration.locales[0]) { id, args -> context.getString(id, *args) }
+                            } ?: notCharged
                         )
                         return@request
                     }
@@ -163,6 +165,8 @@ fun rememberPlanPurchaser(
             }
         }
     }
+    // after a refused trial, today's charge gets a yes of its own
+    return rememberPurchaserThatAsks(planViewModel, purchaser)
 }
 
 // the pay page's hand-back (Sdk.PaySheetReturnLink, which the page's url carries)
