@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">Δεν αποθηκεύτηκε. Οι αλλαγές σας διατηρούνται εδώ.</string>
     <string name="bot_file_save_now">Αποθήκευση τώρα</string>
     <string name="bot_file_save_offline">Δεν αποθηκεύτηκε: δεν είναι δυνατή η σύνδεση με αυτή τη συσκευή. Οι αλλαγές σας διατηρούνται εδώ.</string>
+    <string name="bot_file_search_more">Αναζήτηση σε περισσότερα</string>
     <string name="bot_file_take">Χρήση της άλλης έκδοσης</string>
     <string name="bot_file_take_line">Οι αλλαγές σας θα διαγραφούν.</string>
     <string name="bot_file_theirs">Η άλλη έκδοση</string>
@@ -8988,6 +8989,10 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="one">%1$d ακόμη από διαγραμμένα email</item>
         <item quantity="other">%1$d ακόμη από διαγραμμένα email</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">Δεν έγινε αναζήτηση σε %1$d αποθετήριο σε αυτήν τη συσκευή</item>
+        <item quantity="other">Δεν έγινε αναζήτηση σε %1$d αποθετήρια σε αυτήν τη συσκευή</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d πράκτορας</item>

@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">Haijahifadhiwa. Mabadiliko yako yamebaki hapa.</string>
     <string name="bot_file_save_now">Hifadhi sasa</string>
     <string name="bot_file_save_offline">Haijahifadhiwa: kifaa hicho hakifikiki. Mabadiliko yako yamebaki hapa.</string>
+    <string name="bot_file_search_more">Tafuta zaidi</string>
     <string name="bot_file_take">Tumia toleo jingine</string>
     <string name="bot_file_take_line">Mabadiliko yako yatafutwa.</string>
     <string name="bot_file_theirs">Toleo jingine</string>
@@ -8988,6 +8989,10 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="one">%1$d zaidi kutoka barua pepe zilizofutwa</item>
         <item quantity="other">%1$d zaidi kutoka barua pepe zilizofutwa</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">Hifadhi %1$d haikutafutwa kwenye kifaa hiki</item>
+        <item quantity="other">Hifadhi %1$d hazikutafutwa kwenye kifaa hiki</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">wakala %1$d</item>

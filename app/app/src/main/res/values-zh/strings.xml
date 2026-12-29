@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">未保存。你的更改保留在此处。</string>
     <string name="bot_file_save_now">立即保存</string>
     <string name="bot_file_save_offline">未保存：无法连接到该设备。你的更改保留在此处。</string>
+    <string name="bot_file_search_more">搜索更多</string>
     <string name="bot_file_take">使用对方的版本</string>
     <string name="bot_file_take_line">你的更改将被删除。</string>
     <string name="bot_file_theirs">对方的版本</string>
@@ -8976,6 +8977,9 @@
     </plurals>
     <plurals name="bot_file_deleted_mail">
         <item quantity="other">已删除邮件中还有 %1$d 个</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="other">此设备上有 %1$d 个仓库未搜索</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">%1$d 个智能体</item>

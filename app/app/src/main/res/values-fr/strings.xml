@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">Non enregistré. Vos modifications sont conservées ici.</string>
     <string name="bot_file_save_now">Enregistrer maintenant</string>
     <string name="bot_file_save_offline">Non enregistré : cet appareil est injoignable. Vos modifications sont conservées ici.</string>
+    <string name="bot_file_search_more">Chercher ailleurs aussi</string>
     <string name="bot_file_take">Utiliser l’autre version</string>
     <string name="bot_file_take_line">Vos modifications seront supprimées.</string>
     <string name="bot_file_theirs">Autre version</string>
@@ -8988,6 +8989,10 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="one">%1$d autre dans des e-mails supprimés</item>
         <item quantity="other">%1$d autres dans des e-mails supprimés</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">%1$d dépôt non exploré sur cet appareil</item>
+        <item quantity="other">%1$d dépôts non explorés sur cet appareil</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>

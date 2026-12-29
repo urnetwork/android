@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">Nicht gespeichert. Deine Änderungen bleiben hier erhalten.</string>
     <string name="bot_file_save_now">Jetzt speichern</string>
     <string name="bot_file_save_offline">Nicht gespeichert: Das Gerät ist nicht erreichbar. Deine Änderungen bleiben hier erhalten.</string>
+    <string name="bot_file_search_more">Mehr durchsuchen</string>
     <string name="bot_file_take">Andere Version übernehmen</string>
     <string name="bot_file_take_line">Deine Änderungen werden gelöscht.</string>
     <string name="bot_file_theirs">Andere Fassung</string>
@@ -8988,6 +8989,10 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="one">%1$d weitere aus gelöschten E-Mails</item>
         <item quantity="other">%1$d weitere aus gelöschten E-Mails</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">%1$d Repo wurde auf diesem Gerät nicht durchsucht</item>
+        <item quantity="other">%1$d Repos wurden auf diesem Gerät nicht durchsucht</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d Agent</item>

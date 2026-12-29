@@ -1351,6 +1351,7 @@
     <string name="bot_file_save_failed">Not saved. Your changes are kept here.</string>
     <string name="bot_file_save_now">Save now</string>
     <string name="bot_file_save_offline">Not saved: that device can’t be reached. Your changes are kept here.</string>
+    <string name="bot_file_search_more">Search more</string>
     <string name="bot_file_take">Take theirs</string>
     <string name="bot_file_take_line">Your changes are deleted.</string>
     <string name="bot_file_theirs">Theirs</string>
@@ -9022,6 +9023,10 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="one">%1$d more from deleted mail</item>
         <item quantity="other">%1$d more from deleted mail</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">%1$d repo not searched on this device</item>
+        <item quantity="other">%1$d repos not searched on this device</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>

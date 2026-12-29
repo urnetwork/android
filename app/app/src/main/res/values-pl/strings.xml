@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">Nie zapisano. Twoje zmiany pozostają tutaj.</string>
     <string name="bot_file_save_now">Zapisz teraz</string>
     <string name="bot_file_save_offline">Nie zapisano: nie można połączyć się z tym urządzeniem. Twoje zmiany pozostają tutaj.</string>
+    <string name="bot_file_search_more">Szukaj w pozostałych</string>
     <string name="bot_file_take">Użyj drugiej wersji</string>
     <string name="bot_file_take_line">Twoje zmiany zostaną usunięte.</string>
     <string name="bot_file_theirs">Druga wersja</string>
@@ -9012,6 +9013,12 @@
         <item quantity="few">Jeszcze %1$d z usuniętej poczty</item>
         <item quantity="many">Jeszcze %1$d z usuniętej poczty</item>
         <item quantity="other">Jeszcze %1$d z usuniętej poczty</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">Na tym urządzeniu nie przeszukano %1$d repozytorium</item>
+        <item quantity="few">Na tym urządzeniu nie przeszukano %1$d repozytoriów</item>
+        <item quantity="many">Na tym urządzeniu nie przeszukano %1$d repozytoriów</item>
+        <item quantity="other">Na tym urządzeniu nie przeszukano %1$d repozytorium</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>

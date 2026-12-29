@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">ذخیره نشد. تغییرات شما همین‌جا نگه داشته می‌شود.</string>
     <string name="bot_file_save_now">ذخیرهٔ فوری</string>
     <string name="bot_file_save_offline">ذخیره نشد: آن دستگاه در دسترس نیست. تغییرات شما همین‌جا نگه داشته می‌شود.</string>
+    <string name="bot_file_search_more">جستجوی بیشتر</string>
     <string name="bot_file_take">استفاده از نسخهٔ دیگر</string>
     <string name="bot_file_take_line">تغییرات شما حذف می‌شود.</string>
     <string name="bot_file_theirs">نسخهٔ دیگر</string>
@@ -8988,6 +8989,10 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="one">%1$d مورد دیگر از ایمیل‌های حذف‌شده</item>
         <item quantity="other">%1$d مورد دیگر از ایمیل‌های حذف‌شده</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">%1$d مخزن در این دستگاه جستجو نشد</item>
+        <item quantity="other">%1$d مخزن در این دستگاه جستجو نشد</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d عامل</item>

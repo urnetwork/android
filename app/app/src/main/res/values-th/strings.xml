@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">ไม่ได้บันทึก การเปลี่ยนแปลงของคุณยังเก็บไว้ที่นี่</string>
     <string name="bot_file_save_now">บันทึกเลย</string>
     <string name="bot_file_save_offline">ไม่ได้บันทึก: ติดต่ออุปกรณ์นั้นไม่ได้ การเปลี่ยนแปลงของคุณยังเก็บไว้ที่นี่</string>
+    <string name="bot_file_search_more">ค้นหาเพิ่มเติม</string>
     <string name="bot_file_take">ใช้เวอร์ชันอื่น</string>
     <string name="bot_file_take_line">การเปลี่ยนแปลงของคุณจะถูกลบ</string>
     <string name="bot_file_theirs">เวอร์ชันอื่น</string>
@@ -8976,6 +8977,9 @@
     </plurals>
     <plurals name="bot_file_deleted_mail">
         <item quantity="other">อีก %1$d รายการจากอีเมลที่ลบแล้ว</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="other">ยังไม่ได้ค้นหา %1$d รีโพบนอุปกรณ์นี้</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">เอเจนต์ %1$d ตัว</item>

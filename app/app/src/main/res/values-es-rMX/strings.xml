@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">No se guardó. Tus cambios se conservan aquí.</string>
     <string name="bot_file_save_now">Guardar ahora</string>
     <string name="bot_file_save_offline">No se guardó: no se puede conectar con ese dispositivo. Tus cambios se conservan aquí.</string>
+    <string name="bot_file_search_more">Buscar en más</string>
     <string name="bot_file_take">Usar la otra versión</string>
     <string name="bot_file_take_line">Se eliminarán tus cambios.</string>
     <string name="bot_file_theirs">La otra versión</string>
@@ -8988,6 +8989,10 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="one">%1$d más de correo eliminado</item>
         <item quantity="other">%1$d más de correo eliminado</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">No se buscó en %1$d repositorio en este dispositivo</item>
+        <item quantity="other">No se buscó en %1$d repositorios en este dispositivo</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agente</item>

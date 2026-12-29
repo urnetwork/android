@@ -1348,6 +1348,7 @@
     <string name="bot_file_save_failed">Chưa lưu. Các thay đổi của bạn được giữ tại đây.</string>
     <string name="bot_file_save_now">Lưu ngay</string>
     <string name="bot_file_save_offline">Chưa lưu: không thể kết nối với thiết bị đó. Các thay đổi của bạn được giữ tại đây.</string>
+    <string name="bot_file_search_more">Tìm thêm</string>
     <string name="bot_file_take">Dùng bản kia</string>
     <string name="bot_file_take_line">Các thay đổi của bạn sẽ bị xóa.</string>
     <string name="bot_file_theirs">Bản kia</string>
@@ -8976,6 +8977,9 @@
     </plurals>
     <plurals name="bot_file_deleted_mail">
         <item quantity="other">Thêm %1$d mục từ email đã xóa</item>
+    </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="other">%1$d kho chưa được tìm trên thiết bị này</item>
     </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">%1$d tác nhân</item>
