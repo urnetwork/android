@@ -224,6 +224,8 @@ internal data class BotAgentUi(
     val threadShown: KitShown? = null,
     val thread: BotFeedItem? = null,
     val end: BotAgentEnd = BotAgentEnd(),
+    // null where its session has no switch for the skill library
+    val library: BotAgentLibrary? = null,
 )
 
 /** End agent: whether it is offered, how it goes and what came of it. The sdk says each; the page works none of it out. */
@@ -235,6 +237,15 @@ internal data class BotAgentEnd(
     val outcome: String = "",
     // once it is done: it left the lists, or does so when the network can be reached
     val retired: Boolean = false,
+)
+
+/** Whether the agent's session may use the skill library, and why the last change of that was not kept. */
+@Immutable
+internal data class BotAgentLibrary(
+    val on: Boolean,
+    // an Sdk.SidecarSkillLibraryError* value or one of those named beside them, with the core's own words
+    val errorId: String = "",
+    val errorText: String = "",
 )
 
 @Immutable
@@ -334,6 +345,11 @@ internal class SdkBotAgentController(
             threadShown = if (snapshot.openThreadKey.isEmpty()) null else kitShown(threadRead.state, threadRead.stale, threadRead.canRetry),
             thread = snapshot.thread?.let(::feedItemOf),
             end = BotAgentEnd(snapshot.canEnd, snapshot.ending, snapshot.endOutcome, snapshot.endRetired),
+            library = if (snapshot.canSetSkillLibrary) {
+                BotAgentLibrary(snapshot.skillLibraryOn, snapshot.skillLibraryErrorId, snapshot.skillLibraryErrorText)
+            } else {
+                null
+            },
         )
     }
 
