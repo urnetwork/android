@@ -187,11 +187,13 @@ class SessionsWiringTest {
         // and session1118's 13 (C.md §4: the groups, their row labels, Show
         // more, the hosted proxy bodies, the refusal at the cap, signed out
         // and signed in, and the browser extension's label), and the sign-in
-        // kinds of Sign in with Microsoft (5624b6b03) and with X (4ead8753d)
-        assertEquals(61, keys.size)
+        // kinds of Sign in with Microsoft (5624b6b03) and with X (4ead8753d),
+        // and of a sign-in from a terminal (0e1b6120f)
+        assertEquals(62, keys.size)
         assertTrue(english.containsKey("sessions_limit_reached"))
         assertTrue(english.containsKey("sessions_kind_microsoft"))
         assertTrue(english.containsKey("sessions_kind_x"))
+        assertTrue(english.containsKey("sessions_kind_terminal"))
         // the site's own key is not in the app's catalogs
         assertFalse(english.containsKey("sessions_open"))
 

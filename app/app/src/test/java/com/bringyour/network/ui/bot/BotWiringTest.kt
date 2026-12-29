@@ -76,11 +76,20 @@ class BotWiringTest {
         val reaching = sources.filter { Regex("""import com\.bringyour\.sdk\.(?!Sdk\n)""").containsMatchIn(it.readText()) }.map { it.name }.sorted()
         assertEquals(
             listOf(
-                "BotAgentsController.kt", "BotAttachedController.kt", "BotHarnessesController.kt", "BotLeftOpenController.kt",
-                "BotLeftOpenNavigation.kt", "BotPageViewModel.kt", "BotQuestion.kt", "BotRunController.kt", "BotRunPages.kt", "BotSessionsController.kt", "BotThreadController.kt",
+                "BotAgentAddress.kt", "BotAgentsController.kt", "BotAttachedController.kt", "BotCalendarOffers.kt", "BotHarnessesController.kt", "BotLeftOpenController.kt",
+                "BotLeftOpenNavigation.kt", "BotPageViewModel.kt", "BotQuestion.kt", "BotRunActs.kt", "BotRunConnect.kt", "BotRunController.kt", "BotRunPages.kt",
+                "BotSessionsController.kt", "BotThreadController.kt", "LeftOpenNotice.kt",
             ),
             reaching,
         )
+        // each of these holds its controller's reading beside what it draws (e9cb15ad1, aaae2b5c6, a4c263cb2, 7256bac55,
+        // 414d794a0): what draws takes the reading, and nothing of the sdk
+        val drawn = Regex("""@Composable\n(?:@.*\n)*(?:(?:private|internal) )?fun [^{=]*""")
+        for (name in listOf("BotAgentAddress.kt", "BotCalendarOffers.kt", "BotRunActs.kt", "BotRunConnect.kt", "LeftOpenNotice.kt")) {
+            val source = sources.single { it.name == name }.readText()
+            val types = Regex("""import com\.bringyour\.sdk\.(?!Sdk\n)(\w+)""").findAll(source).map { it.groupValues[1] }.toList()
+            for (head in drawn.findAll(source)) for (type in types) assertFalse("$name $type", Regex("""\b$type\b""").containsMatchIn(head.value))
+        }
         // a harness is the controller's, and so is each answer the core gives
         for (forbidden in listOf("newHarness(", ".harness(", ".continue_(", ".manage(", ".attach(", ".abort(", ".registerRemoteKey(", "JSONObject", "SidecarJson")) {
             // the answer to another device's dialog is written as the core takes it, and nothing is read from one

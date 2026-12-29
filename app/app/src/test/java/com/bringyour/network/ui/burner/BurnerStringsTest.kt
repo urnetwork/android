@@ -54,10 +54,11 @@ class BurnerStringsTest {
             .associate { it.name to catalog(File(it, "strings.xml")) }
     }
 
-    // The tab, autofill service and credential provider all display Burner words.
+    // The tab, autofill service and credential provider all display Burner words, and an agent's settings its mail address (e9cb15ad1).
     private fun used(kind: String): Set<String> =
         listOf("ui/burner", "autofill", "credential")
             .flatMap { moduleDirectory("src/main/java/com/bringyour/network/$it").walkTopDown().toList() }
+            .plus(File(moduleDirectory("src/main/java/com/bringyour/network/ui/bot/agents"), "BotAgentAddress.kt"))
             .filter { it.isFile && it.extension == "kt" }
             .flatMap { it.kotlinResourceIds(kind) }
             .toSet()
@@ -89,7 +90,8 @@ class BurnerStringsTest {
     @Test
     fun everyPluralIsInEveryCatalogAndCounts() {
         val plurals = used("plurals")
-        assertEquals(12, plurals.size)
+        // with the one that says how many more removed devices there are (d18bd9e69)
+        assertEquals(13, plurals.size)
         for (id in plurals) {
             for ((name, catalog) in catalogs) {
                 val forms = catalog.plurals[id]

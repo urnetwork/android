@@ -14,6 +14,9 @@ class LastingApprovalsWordsTest {
         Sdk.SidecarStandingKindProgramShare, Sdk.SidecarStandingKindProgramSchedule, Sdk.SidecarStandingKindRepository,
         Sdk.SidecarStandingKindAlwaysFinish, Sdk.SidecarStandingKindListen, Sdk.SidecarStandingKindPublish, Sdk.SidecarStandingKindForward,
         Sdk.SidecarStandingKindRoute, Sdk.SidecarStandingKindDevice, Sdk.SidecarStandingKindNetwork, Sdk.SidecarStandingKindAccess,
+        // what a person started themselves (d3a39e5ac), mail to an unverified server (4d3f7f12b) and the outside assistants (156fb3fe1)
+        Sdk.SidecarStandingKindExpose, Sdk.SidecarStandingKindEgress, Sdk.SidecarStandingKindGroupAddress,
+        Sdk.SidecarStandingKindSpendingLimit, Sdk.SidecarStandingKindMailServer, Sdk.SidecarStandingKindAssistant,
     )
 
     @Test
@@ -28,7 +31,7 @@ class LastingApprovalsWordsTest {
     fun eachGroupHasWordsOfItsOwn() {
         val groups = listOf(
             Sdk.SidecarStandingGroupPrograms, Sdk.SidecarStandingGroupRepositories, Sdk.SidecarStandingGroupRepeated,
-            Sdk.SidecarStandingGroupDevices, Sdk.SidecarStandingGroupNetworks,
+            Sdk.SidecarStandingGroupDevices, Sdk.SidecarStandingGroupNetworks, Sdk.SidecarStandingGroupAssistants,
         )
         assertEquals(groups.size, groups.map(::lastingGroupWords).toSet().size)
     }

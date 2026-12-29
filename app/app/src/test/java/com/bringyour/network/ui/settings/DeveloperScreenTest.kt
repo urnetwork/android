@@ -51,9 +51,15 @@ class DeveloperScreenTest {
         )) {
             assertTrue("the developer screen lost $part", screen.contains(part))
         }
-        // the only switches left are the debug build's sample earnings
-        val shipped = screen.substringBefore("private fun EarningsSampleDataSettings()")
-        assertFalse(shipped.contains("URSwitch("))
+        // the only switches left are the debug build's: the five tabs', which the gate below keeps out of every other
+        // build (a0039c39e), and the sample earnings
+        val shell = "private fun SidecarShellSetting("
+        val earnings = "private fun EarningsSampleDataSettings()"
+        assertTrue(screen.indexOf(shell) in 1..<screen.indexOf(earnings))
+        assertFalse(screen.substringBefore(shell).contains("URSwitch("))
+        assertEquals(1, screen.substringAfter(shell).substringBefore(earnings).split("URSwitch(").size - 1)
+        assertEquals(1, screen.substringBefore(shell).split("SidecarShellSetting(").size - 1)
+        assertTrue(screen.contains("if (BetaChannel.developerShellAllowed) {\n        SidecarShellSetting("))
     }
 
     @Test
