@@ -69,11 +69,11 @@ import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.ButtonBlue
-import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.sdk.Sdk
 
 /**
@@ -235,7 +235,7 @@ internal fun SupportInput(
                 onClick = onSend,
                 enabled = canSend,
                 colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = ButtonBlue, contentColor = OnHueFill,
+                    containerColor = ButtonBlue, contentColor = labelOnButtonBlue(KitType.body),
                     disabledContainerColor = kitCardColor(), disabledContentColor = TextFaint,
                 ),
                 modifier = Modifier.focusRing(CircleShape),
