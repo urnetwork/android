@@ -384,13 +384,18 @@ private fun KitColumnScope.plan(plan: TemplatePlan, changeId: String, review: Re
 
 /** The library, the tasks it learns from and is measured on, what that costs, and the files it would propose; the last two not where something stops it, which then has no runs. */
 @Composable
-private fun TeachRows(teach: TeachPlan) {
+internal fun TeachRows(teach: TeachPlan) {
     val locale = LocalConfiguration.current.locales[0]
     SentenceRow(
         untrusted(teach.library),
         stringResource(R.string.templates_teach_tasks, teach.minedCount, teach.ownCount) + "\n" +
             stringResource(R.string.templates_teach_split, teach.draftedFromCount, teach.measuredOnCount),
     )
+    // said with every plan, one that is blocked for too few tasks too
+    if (teach.unreadTasks.isNotEmpty()) {
+        SentenceRow(stringResource(R.string.templates_teach_unread), teach.unreadTasks.joinToString("\n") { untrusted(it) })
+        SentenceRow(stringResource(R.string.templates_teach_unread_how))
+    }
     if (teach.runCount == 0) return
     SentenceRow(
         stringResource(R.string.templates_teach_cost, kitMoney(teach.costNanoUsd, KitMoney.Exact, locale), teach.runCount),
