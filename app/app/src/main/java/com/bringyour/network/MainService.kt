@@ -275,6 +275,19 @@ import com.bringyour.network.ui.theme.DarkURColors
 
         val stop = intent?.getBooleanExtra("stop", false) ?: false
         val start = intent?.getBooleanExtra("start", true) ?: false
+        if (stopping) {
+            // a start right after a stop, before the system let go of this
+            // instance: onCreate does not run again, and the start still owes
+            // its promotion. The app's retry makes it anew
+            answerStartWhileStopping(
+                startRequested = start && !stop,
+                promote = { promoteToForeground("Starting…") },
+                leaveForeground = ::stopForegroundNotification,
+                stopForThisStart = { stopSelf(startId) },
+                handBack = { app.vpnServiceDidNotStart(this) },
+            )?.let { e -> Log.e(TAG, "[service] promotion while stopping failed: ${e.message}", e) }
+            return START_NOT_STICKY
+        }
         val redelivered =
             flags and android.app.Service.START_FLAG_REDELIVERY != 0 ||
                 flags and android.app.Service.START_FLAG_RETRY != 0
