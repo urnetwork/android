@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">あなた自身のパスワード、メール、セッションを、現在ネットワークのストレージがある URnetwork に移動しています。</string>
     <string name="storage_part_store">このデバイスに保存</string>
     <string name="storage_part_unread">ストレージの一部を読み取れませんでした。</string>
+    <string name="storage_ready">ホスト型ストレージの準備ができました。%2$s から %1$s を移動してください。</string>
     <string name="storage_repo_checked">確認済み</string>
     <string name="storage_repo_elsewhere">別のデバイスから</string>
     <string name="storage_repo_moved">移動済み</string>

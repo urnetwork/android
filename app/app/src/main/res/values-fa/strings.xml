@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">گذرواژه‌ها، ایمیل‌ها و نشست‌های خودتان در حال انتقال به URnetwork است، جایی که اکنون فضای ذخیره‌سازی شبکه در آن است.</string>
     <string name="storage_part_store">ذخیره روی این دستگاه</string>
     <string name="storage_part_unread">بخشی از فضای ذخیره‌سازی شما خوانده نشد.</string>
+    <string name="storage_ready">فضای ذخیره‌سازی میزبانی‌شدهٔ شما آماده است. %1$s را از %2$s منتقل کنید.</string>
     <string name="storage_repo_checked">بررسی شد</string>
     <string name="storage_repo_elsewhere">از دستگاه دیگر</string>
     <string name="storage_repo_moved">منتقل شد</string>

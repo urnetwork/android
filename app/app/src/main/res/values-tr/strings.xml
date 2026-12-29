@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Kendi parolalarınız, iletileriniz ve oturumlarınız, ağın depolamasının şimdi bulunduğu URnetwork’e taşınıyor.</string>
     <string name="storage_part_store">Bu cihazda saklanan</string>
     <string name="storage_part_unread">Depolamanızın bir kısmı okunamadı.</string>
+    <string name="storage_ready">Barındırılan depolamanız hazır. %2$s cihazından %1$s taşıyın.</string>
     <string name="storage_repo_checked">Denetlendi</string>
     <string name="storage_repo_elsewhere">Başka bir cihazdan</string>
     <string name="storage_repo_moved">Taşındı</string>

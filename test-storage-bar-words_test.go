@@ -1,0 +1,152 @@
+package main
+
+import (
+	"os"
+	"path/filepath"
+	"regexp"
+	"runtime"
+	"strings"
+	"testing"
+)
+
+// The storage bar over every tab (DESIGN-UI.md ST1, ST13) says what the sdk chose, by the names of its kinds and of its
+// sentences. Neither has a list that the app is compiled against, so a name that this app doesn't know shows nothing:
+// the offer of a plan's storage did, as its kind and its sentence came to the sdk alone. These hold the Kotlin, which
+// can't run here, to every name in the sdk's source.
+// Run: GOWORK=off go test -count=1 test-storage-bar-words_test.go
+//
+// URNETWORK_SDK_SOURCE names the sdk directory when it is not beside this repository; without one they are skipped.
+
+const storageBarApp = "app/app/src/main/java/com/bringyour/network/ui/"
+
+var storageBarComment = regexp.MustCompile(`(?m)(^|\s)//.*$`)
+
+func storageBarRead(t *testing.T, path string) string {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return storageBarComment.ReplaceAllString(string(data), "")
+}
+
+func storageBarRoot(t *testing.T) string {
+	t.Helper()
+	_, source, _, ok := runtime.Caller(0)
+	if !ok {
+		t.Fatal("cannot locate the Android source")
+	}
+	return filepath.Dir(source)
+}
+
+func storageBarKotlin(t *testing.T, rel string) string {
+	t.Helper()
+	return storageBarRead(t, filepath.Join(storageBarRoot(t), storageBarApp, rel))
+}
+
+func storageBarSdk(t *testing.T, name string) string {
+	t.Helper()
+	dir := os.Getenv("URNETWORK_SDK_SOURCE")
+	if dir == "" {
+		dir = filepath.Join(storageBarRoot(t), "..", "sdk")
+	}
+	if _, err := os.Stat(filepath.Join(dir, name)); os.IsNotExist(err) {
+		t.Skipf("NOT TESTED: no sdk %s beside this repository (set URNETWORK_SDK_SOURCE)", name)
+	}
+	return storageBarRead(t, filepath.Join(dir, name))
+}
+
+// What stands between two texts of source, which has to have both.
+func storageBarBetween(t *testing.T, source, begin, end string) string {
+	t.Helper()
+	_, after, found := strings.Cut(source, begin)
+	body, _, ended := strings.Cut(after, end)
+	if !found || !ended {
+		t.Fatalf("the source no longer has %q before %q; update this test", begin, end)
+	}
+	return body
+}
+
+// The first group of each match, without the empty ones.
+func storageBarNames(t *testing.T, source, pattern string) []string {
+	t.Helper()
+	names := []string{}
+	for _, match := range regexp.MustCompile(pattern).FindAllStringSubmatch(source, -1) {
+		if match[1] != "" {
+			names = append(names, match[1])
+		}
+	}
+	if len(names) == 0 {
+		t.Fatalf("the sdk's source has no %s; update this test", pattern)
+	}
+	return names
+}
+
+// The kinds that a bar can have: the storage's own, without the one for no bar and the one that names where a bar comes
+// from, and those that stand in for a sentence whose names aren't known.
+func storageBarKinds(t *testing.T) []string {
+	t.Helper()
+	kinds := []string{}
+	for _, kind := range storageBarNames(t, storageBarSdk(t, "sidecar_storage_bar.go"), `(?m)^\s*sidecarStorageBar\w+\s*=\s*"(\w+)"`) {
+		if kind != "none" && kind != "provider" {
+			kinds = append(kinds, kind)
+		}
+	}
+	said := storageBarBetween(t, storageBarSdk(t, "sidecar_shell_rules.go"), "saidKindId() string {", "\n}")
+	return append(kinds, storageBarNames(t, said, `return "(\w+)"`)...)
+}
+
+// Whether a when of Kotlin has a branch for name.
+func storageBarHasBranch(when, name string) bool {
+	return regexp.MustCompile(`(?m)^\s*(?:"\w+", )*"` + name + `"(?:, "\w+")* -> `).MatchString(when)
+}
+
+func TestStorageBarHasEachKindOfTheSdk(t *testing.T) {
+	kinds := storageBarKinds(t)
+	words := storageBarBetween(t, storageBarKotlin(t, "shell/ShellStatus.kt"), "fun shellBarWords(bar: ShellBar): String? {", "\n}")
+	for _, kind := range kinds {
+		if !storageBarHasBranch(words, kind) {
+			t.Errorf("the sdk's bar can be %q, and shellBarWords has no sentence for it", kind)
+		}
+	}
+}
+
+// A button that isn't known is left out, and one whose screen isn't known does nothing.
+func TestStorageBarHasEachButtonOfTheSdk(t *testing.T) {
+	rules := storageBarSdk(t, "sidecar_shell_rules.go")
+	acts := storageBarBetween(t, storageBarKotlin(t, "shell/ShellStatus.kt"), "fun shellBarAct(actionId: String): Int? = when (actionId) {", "\n}")
+	for _, action := range storageBarNames(t, rules, `(?m)^\s*SidecarShellBarAction\w+\s*=\s*"(\w*)"`) {
+		if !storageBarHasBranch(acts, action) {
+			t.Errorf("the bar's button can be %q, and shellBarAct has no word for it", action)
+		}
+	}
+	host := storageBarKotlin(t, "MainNavHost.kt")
+	pages := storageBarBetween(t, host, "private fun shellPage(", "\n    }")
+	for _, name := range storageBarNames(t, storageBarSdk(t, "sidecar_shell_view_controller.go"), `bar\.ScreenId = (\w+)`) {
+		for _, screen := range storageBarNames(t, rules, `(?m)^\s*`+name+`\s*=\s*"(\w+)"`) {
+			if !storageBarHasBranch(pages, screen) {
+				t.Errorf("the bar's button opens %q, and shellPage has no page for it", screen)
+			}
+		}
+	}
+	// what a plan offers is in no list of moves: the page has to look for it, as it does from Storage
+	bar := storageBarBetween(t, host, "ShellBarLine(shell.bar) { screenId ->", "\n                            }")
+	if !strings.Contains(bar, `if (shell.bar?.kindId == "offer") navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro))`) {
+		t.Error("the button of an offer opens the move's page without what it is to look for")
+	}
+}
+
+// The sentences and the buttons that the sdk gives the storage's pages and the bar.
+func TestStorageLinesHaveEachWordOfTheSdk(t *testing.T) {
+	// what only a page in a browser gets
+	browser := map[string]bool{"storage_home_offer_browser": true, "storage_move_blocked_reload": true, "storage_move_blocked_session": true,
+		"storage_move_load": true, "storage_move_load_failed": true}
+	lines := storageBarKotlin(t, "account/storage/StorageLines.kt")
+	for _, file := range []string{"sidecar_storage_home.go", "sidecar_storage_move_words.go", "sidecar_storage_stays.go"} {
+		for _, word := range storageBarNames(t, storageBarSdk(t, file), `"((?:account_compute|other_device|storage|takeout)_[a-z_]+)"`) {
+			if !browser[word] && !strings.Contains(lines, `"`+word+`" to `) && !strings.Contains(lines, `"`+word+`" -> `) {
+				t.Errorf("the sdk's %s says %s, which StorageLines.kt has no words for", file, word)
+			}
+		}
+	}
+}

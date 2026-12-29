@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Οι δικοί σας κωδικοί πρόσβασης, τα email και οι συνεδρίες σας μετακινούνται στο URnetwork, όπου είναι πλέον ο χώρος αποθήκευσης του δικτύου.</string>
     <string name="storage_part_store">Χώρος σε αυτή τη συσκευή</string>
     <string name="storage_part_unread">Δεν ήταν δυνατή η ανάγνωση μέρους του χώρου αποθήκευσής σας.</string>
+    <string name="storage_ready">Ο φιλοξενούμενος χώρος αποθήκευσής σας είναι έτοιμος. Μετακινήστε %1$s από τη συσκευή %2$s.</string>
     <string name="storage_repo_checked">Ελέγχθηκε</string>
     <string name="storage_repo_elsewhere">Από άλλη συσκευή</string>
     <string name="storage_repo_moved">Μετακινήθηκε</string>

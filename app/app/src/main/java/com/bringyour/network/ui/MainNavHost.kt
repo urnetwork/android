@@ -1560,7 +1560,9 @@ private fun MainNavHostContent(
                             DeviceClockSlot(deviceClock)
                             CompositionLocalProvider(LocalSellsBiggerPlan provides sellsBiggerPlan) { ShellLimitLine(shell.deviceLimit) }
                             ShellBarLine(shell.bar) { screenId ->
-                                navController.openShellScreen(screenId, sidecarShell, once = true)
+                                // a plan's offer is no move yet: its page looks for it, as from Storage (ST13)
+                                if (shell.bar?.kindId == "offer") navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) { launchSingleTop = true }
+                                else navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
                             if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp)
                             planSheets {

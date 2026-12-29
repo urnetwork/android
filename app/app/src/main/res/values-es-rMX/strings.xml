@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Tus propias contraseñas, correo y sesiones se están trasladando a URnetwork, donde está ahora el almacenamiento de la red.</string>
     <string name="storage_part_store">Guardado en este dispositivo</string>
     <string name="storage_part_unread">No se pudo leer parte de tu almacenamiento.</string>
+    <string name="storage_ready">Tu almacenamiento alojado está listo. Mueve %1$s desde %2$s.</string>
     <string name="storage_repo_checked">Comprobado</string>
     <string name="storage_repo_elsewhere">Desde otro dispositivo</string>
     <string name="storage_repo_moved">Movido</string>

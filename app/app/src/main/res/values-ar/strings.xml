@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">يجري نقل كلمات مرورك وبريدك وجلساتك الخاصة إلى URnetwork، حيث توجد الآن مساحة تخزين الشبكة.</string>
     <string name="storage_part_store">التخزين على هذا الجهاز</string>
     <string name="storage_part_unread">تعذّرت قراءة جزء من مساحة التخزين لديك.</string>
+    <string name="storage_ready">مساحة تخزينك المستضافة جاهزة. انقل %1$s من %2$s.</string>
     <string name="storage_repo_checked">تم التحقق</string>
     <string name="storage_repo_elsewhere">من جهاز آخر</string>
     <string name="storage_repo_moved">نُقل</string>

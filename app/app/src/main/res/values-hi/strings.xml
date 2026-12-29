@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">आपके अपने पासवर्ड, मेल और सत्र URnetwork पर जा रहे हैं, जहाँ अब नेटवर्क का स्टोरेज है।</string>
     <string name="storage_part_store">इस डिवाइस पर सहेजा गया</string>
     <string name="storage_part_unread">आपके स्टोरेज का कुछ हिस्सा पढ़ा नहीं जा सका।</string>
+    <string name="storage_ready">आपका होस्टेड स्टोरेज तैयार है। %2$s से %1$s ले जाएँ।</string>
     <string name="storage_repo_checked">जाँचा गया</string>
     <string name="storage_repo_elsewhere">किसी और डिवाइस से</string>
     <string name="storage_repo_moved">ले जाया गया</string>

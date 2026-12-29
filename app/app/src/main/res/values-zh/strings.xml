@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">你自己的密码、邮件和会话正在移至 URnetwork，网络的存储空间现在就在那里。</string>
     <string name="storage_part_store">存储在此设备上</string>
     <string name="storage_part_unread">无法读取你的部分存储。</string>
+    <string name="storage_ready">你的托管存储已就绪。请从 %2$s 移动 %1$s。</string>
     <string name="storage_repo_checked">已核对</string>
     <string name="storage_repo_elsewhere">从其他设备</string>
     <string name="storage_repo_moved">已移动</string>

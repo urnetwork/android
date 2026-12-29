@@ -7294,6 +7294,7 @@
     <string name="storage_part_moving_urnetwork">Your own passwords, mail and sessions are moving to URnetwork, where the network’s storage is now.</string>
     <string name="storage_part_store">Stored on this device</string>
     <string name="storage_part_unread">Part of your storage couldn’t be read.</string>
+    <string name="storage_ready">Your hosted storage is ready. Move %1$s from %2$s.</string>
     <string name="storage_repo_checked">Checked</string>
     <string name="storage_repo_elsewhere">From another device</string>
     <string name="storage_repo_moved">Moved</string>

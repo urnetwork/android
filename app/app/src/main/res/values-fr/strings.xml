@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Vos propres mots de passe, e-mails et sessions passent chez URnetwork, où se trouve maintenant le stockage du réseau.</string>
     <string name="storage_part_store">Stocké sur cet appareil</string>
     <string name="storage_part_unread">Une partie de votre stockage n’a pas pu être lue.</string>
+    <string name="storage_ready">Votre stockage hébergé est prêt. Déplacez %1$s depuis %2$s.</string>
     <string name="storage_repo_checked">Vérifié</string>
     <string name="storage_repo_elsewhere">Depuis un autre appareil</string>
     <string name="storage_repo_moved">Déplacé</string>

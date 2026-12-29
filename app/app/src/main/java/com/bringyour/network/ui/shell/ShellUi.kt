@@ -61,7 +61,7 @@ data class ShellRow(val id: String, val groupId: String, val enabled: Boolean)
 
 /** The migration bar's one line above every tab (ST1, ST17). */
 data class ShellBar(
-    // waiting, outside, moving, skipped, countdown, ends or plan_end
+    // waiting, outside, moving, skipped, countdown, ends, plan_end or offer
     val kindId: String,
     val repoCount: Long,
     val byteCount: Long,
@@ -74,7 +74,7 @@ data class ShellBar(
     // move, open, review, or empty for no button
     val actionId: String,
     val screenId: String,
-    // of plan_end, what it says, a title and one sentence
+    // what a plan_end says, a title and one sentence, and an offer, one sentence
     val lines: List<StorageLine> = emptyList(),
 )
 

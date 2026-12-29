@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Manenosiri, barua pepe na vipindi vyako mwenyewe vinahamia URnetwork, ambako hifadhi ya mtandao iko sasa.</string>
     <string name="storage_part_store">Imehifadhiwa kwenye kifaa hiki</string>
     <string name="storage_part_unread">Sehemu ya hifadhi yako haikuweza kusomwa.</string>
+    <string name="storage_ready">Hifadhi yako iliyopangishwa iko tayari. Hamisha %1$s kutoka %2$s.</string>
     <string name="storage_repo_checked">Imekaguliwa</string>
     <string name="storage_repo_elsewhere">Kutoka kifaa kingine</string>
     <string name="storage_repo_moved">Imehamishwa</string>

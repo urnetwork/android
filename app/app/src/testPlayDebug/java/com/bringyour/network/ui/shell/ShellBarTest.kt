@@ -52,6 +52,14 @@ class ShellBarTest {
         for (text in listOf("Your plan has ended", "URnetwork keeps your mail, sessions and files until")) compose.onNodeWithText(text, substring = true).assertExists()
         compose.onNode(hasText("Open") and hasClickAction()).performClick()
         assertEquals(listOf("storage_move", "storage"), opened)
+        // what the plan's storage can take, and from where (ST13), with its button on the device that has it alone
+        compose.runOnIdle { shown = bar.copy(kindId = "offer", lines = StorageMoveSamples.offerLines) }
+        for (text in listOf("Your hosted storage is ready. Move", "41", "nas")) compose.onNodeWithText(text, substring = true).assertExists()
+        compose.onNode(hasText("Move") and hasClickAction()).performClick()
+        assertEquals(listOf("storage_move", "storage", "storage_move"), opened)
+        compose.runOnIdle { shown = bar.copy(kindId = "offer", actionId = "", screenId = "", lines = StorageMoveSamples.offerLines) }
+        compose.onNodeWithText("Your hosted storage is ready. Move", substring = true).assertExists()
+        compose.onNode(hasClickAction()).assertDoesNotExist()
         // one that a later sdk names takes no room
         compose.runOnIdle { shown = bar.copy(kindId = "later") }
         compose.onNode(hasClickAction()).assertDoesNotExist()

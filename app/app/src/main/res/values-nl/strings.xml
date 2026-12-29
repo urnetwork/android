@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Je eigen wachtwoorden, mail en sessies gaan naar URnetwork, waar de opslag van het netwerk nu is.</string>
     <string name="storage_part_store">Opgeslagen op dit apparaat</string>
     <string name="storage_part_unread">Een deel van je opslag kon niet worden gelezen.</string>
+    <string name="storage_ready">Je gehoste opslag is klaar. Verplaats %1$s vanaf %2$s.</string>
     <string name="storage_repo_checked">Gecontroleerd</string>
     <string name="storage_repo_elsewhere">Vanaf een ander apparaat</string>
     <string name="storage_repo_moved">Verplaatst</string>

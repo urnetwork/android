@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">내 비밀번호, 메일, 세션을 지금 네트워크 저장 공간이 있는 URnetwork로 옮기고 있습니다.</string>
     <string name="storage_part_store">이 기기에 저장됨</string>
     <string name="storage_part_unread">저장 공간의 일부를 읽을 수 없습니다.</string>
+    <string name="storage_ready">호스팅 저장 공간이 준비되었습니다. %2$s에서 %1$s을(를) 옮기세요.</string>
     <string name="storage_repo_checked">확인됨</string>
     <string name="storage_repo_elsewhere">다른 기기에서</string>
     <string name="storage_repo_moved">옮겨짐</string>

@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">กำลังย้ายรหัสผ่าน อีเมล และเซสชันของคุณเองไปที่ URnetwork ซึ่งเป็นที่อยู่ของพื้นที่จัดเก็บของเครือข่ายในตอนนี้</string>
     <string name="storage_part_store">เก็บไว้บนอุปกรณ์นี้</string>
     <string name="storage_part_unread">อ่านพื้นที่จัดเก็บบางส่วนของคุณไม่ได้</string>
+    <string name="storage_ready">ที่เก็บข้อมูลแบบโฮสต์ของคุณพร้อมแล้ว ย้าย %1$s จาก %2$s</string>
     <string name="storage_repo_checked">ตรวจสอบแล้ว</string>
     <string name="storage_repo_elsewhere">จากอุปกรณ์อื่น</string>
     <string name="storage_repo_moved">ย้ายแล้ว</string>

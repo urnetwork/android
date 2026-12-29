@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Vaše vlastní hesla, pošta a relace se přesouvají do URnetwork, kde je teď úložiště sítě.</string>
     <string name="storage_part_store">Úložiště na tomto zařízení</string>
     <string name="storage_part_unread">Část úložiště se nepodařilo načíst.</string>
+    <string name="storage_ready">Vaše hostované úložiště je připravené. Přesuňte %1$s ze zařízení %2$s.</string>
     <string name="storage_repo_checked">Ověřeno</string>
     <string name="storage_repo_elsewhere">Z jiného zařízení</string>
     <string name="storage_repo_moved">Přesunuto</string>

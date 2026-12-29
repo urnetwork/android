@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Ваши собственные пароли, почта и сеансы переносятся в URnetwork, где теперь хранилище сети.</string>
     <string name="storage_part_store">Хранится на этом устройстве</string>
     <string name="storage_part_unread">Не удалось прочитать часть хранилища.</string>
+    <string name="storage_ready">Ваше размещённое хранилище готово. Перенесите %1$s с устройства %2$s.</string>
     <string name="storage_repo_checked">Проверено</string>
     <string name="storage_repo_elsewhere">С другого устройства</string>
     <string name="storage_repo_moved">Перенесено</string>

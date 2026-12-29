@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Mật khẩu, thư và phiên của riêng bạn đang chuyển sang URnetwork, nơi hiện có bộ nhớ của mạng.</string>
     <string name="storage_part_store">Lưu trên thiết bị này</string>
     <string name="storage_part_unread">Không thể đọc một phần bộ nhớ của bạn.</string>
+    <string name="storage_ready">Bộ nhớ được lưu trữ hộ của bạn đã sẵn sàng. Hãy chuyển %1$s từ %2$s.</string>
     <string name="storage_repo_checked">Đã kiểm tra</string>
     <string name="storage_repo_elsewhere">Từ thiết bị khác</string>
     <string name="storage_repo_moved">Đã chuyển</string>

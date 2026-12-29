@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Deine eigenen Passwörter, E-Mails und Sitzungen ziehen zu URnetwork um, wo jetzt der Speicher des Netzwerks ist.</string>
     <string name="storage_part_store">Speicher auf diesem Gerät</string>
     <string name="storage_part_unread">Ein Teil deines Speichers konnte nicht gelesen werden.</string>
+    <string name="storage_ready">Dein gehosteter Speicher ist bereit. Verschiebe %1$s von %2$s.</string>
     <string name="storage_repo_checked">Geprüft</string>
     <string name="storage_repo_elsewhere">Von einem anderen Gerät</string>
     <string name="storage_repo_moved">Verschoben</string>

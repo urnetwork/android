@@ -7270,6 +7270,7 @@
     <string name="storage_part_moving_urnetwork">Twoje własne hasła, poczta i sesje przenoszą się do URnetwork, gdzie jest teraz pamięć sieci.</string>
     <string name="storage_part_store">Zapisane na tym urządzeniu</string>
     <string name="storage_part_unread">Nie udało się odczytać części pamięci.</string>
+    <string name="storage_ready">Twoja hostowana pamięć jest gotowa. Przenieś %1$s z urządzenia %2$s.</string>
     <string name="storage_repo_checked">Sprawdzono</string>
     <string name="storage_repo_elsewhere">Z innego urządzenia</string>
     <string name="storage_repo_moved">Przeniesiono</string>
