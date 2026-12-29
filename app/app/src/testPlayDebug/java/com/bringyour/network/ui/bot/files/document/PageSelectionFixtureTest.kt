@@ -42,7 +42,7 @@ import org.robolectric.annotation.GraphicsMode
 @RunWith(RobolectricTestRunner::class)
 // a place in a text is measured as a phone does
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w411dp-h1600dp")
+@Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w411dp-h1600dp", shadows = [ShadowKeys::class])
 class PageSelectionFixtureTest {
     @get:Rule val compose = createComposeRule()
     private val file by lazy { StandingFile(compose, "plan.md") }

@@ -251,7 +251,9 @@ private fun PageRowView(
         val inside = width - QUOTE * row.quote - INDENT * row.indent
         when (row.kindId) {
             Sdk.FileRowLine -> Chosen(row, state, canEdit) {
-                HorizontalDivider(Modifier.padding(vertical = KitSpace.m), thickness = KitSpace.hairline, color = MainBorderBase)
+                // it has no words of its own to be chosen by
+                val name = stringResource(R.string.file_doc_row_line)
+                HorizontalDivider(Modifier.padding(vertical = KitSpace.m).semantics { contentDescription = name }, thickness = KitSpace.hairline, color = MainBorderBase)
             }
             Sdk.FileRowPicture -> Chosen(row, state, canEdit) { PictureRow(row, pictures, onLink) }
             Sdk.FileRowKept -> Chosen(row, state, canEdit) {

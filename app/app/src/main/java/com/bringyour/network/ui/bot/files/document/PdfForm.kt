@@ -22,7 +22,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
-
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.untrusted
 import com.bringyour.network.ui.components.URTextInput
