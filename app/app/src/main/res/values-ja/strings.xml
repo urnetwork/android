@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">接続中のデバイスやプロキシは、それぞれプランの枠を 1 つ使います。使わなくなったものを削除すると、その枠が空きます。</string>
     <string name="manage_devices_last_seen">最終確認: %1$s</string>
     <string name="manage_devices_load_failed">デバイスを読み込めませんでした。</string>
+    <string name="manage_devices_newest_only">デバイスとプロバイダーが多すぎるため、すべてを表示することはできません。表示しているのは最も新しいデバイスで、プロバイダーは表示されません。</string>
     <string name="manage_devices_proxy">ホスト型プロキシ</string>
     <string name="manage_devices_remove_failed">デバイスを削除できませんでした。もう一度お試しください。</string>
     <string name="manage_devices_remove_title">このデバイスを削除しますか？</string>

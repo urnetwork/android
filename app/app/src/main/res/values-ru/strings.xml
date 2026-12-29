@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">Каждое подключённое устройство или прокси занимает одно место в тарифе. Удалите то, которым больше не пользуетесь, чтобы освободить место.</string>
     <string name="manage_devices_last_seen">Последняя активность: %1$s</string>
     <string name="manage_devices_load_failed">Не удалось загрузить устройства.</string>
+    <string name="manage_devices_newest_only">У вас слишком много устройств и провайдеров, чтобы показать их все. Это ваши самые новые устройства; провайдеры не показаны.</string>
     <string name="manage_devices_proxy">Размещённый прокси</string>
     <string name="manage_devices_remove_failed">Не удалось удалить устройство. Попробуйте ещё раз.</string>
     <string name="manage_devices_remove_title">Удалить это устройство?</string>

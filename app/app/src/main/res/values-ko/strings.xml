@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">연결된 기기나 프록시는 각각 요금제의 자리를 하나씩 사용합니다. 더 이상 사용하지 않는 것을 제거하면 자리가 비워집니다.</string>
     <string name="manage_devices_last_seen">마지막 확인: %1$s</string>
     <string name="manage_devices_load_failed">기기를 불러오지 못했습니다.</string>
+    <string name="manage_devices_newest_only">기기와 제공업체가 너무 많아 모두 표시할 수 없습니다. 여기에는 가장 새로운 기기가 표시되며, 제공업체는 표시되지 않습니다.</string>
     <string name="manage_devices_proxy">호스팅 프록시</string>
     <string name="manage_devices_remove_failed">기기를 제거하지 못했습니다. 다시 시도하세요.</string>
     <string name="manage_devices_remove_title">이 기기를 제거할까요?</string>

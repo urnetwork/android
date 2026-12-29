@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">Każde połączone urządzenie lub serwer proxy zajmuje jedno miejsce w Twoim planie. Usuń to, którego już nie używasz, aby zwolnić miejsce.</string>
     <string name="manage_devices_last_seen">Ostatnio widziane: %1$s</string>
     <string name="manage_devices_load_failed">Nie udało się wczytać urządzeń.</string>
+    <string name="manage_devices_newest_only">Masz zbyt wiele urządzeń i dostawców, aby wyświetlić wszystko. To Twoje najnowsze urządzenia; dostawcy nie są wyświetlani.</string>
     <string name="manage_devices_proxy">Hostowany serwer proxy</string>
     <string name="manage_devices_remove_failed">Nie udało się usunąć urządzenia. Spróbuj ponownie.</string>
     <string name="manage_devices_remove_title">Usunąć to urządzenie?</string>

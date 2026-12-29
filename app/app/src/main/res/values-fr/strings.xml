@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">Chaque appareil ou proxy connecté occupe une place de votre offre. Retirez celui que vous n’utilisez plus pour libérer sa place.</string>
     <string name="manage_devices_last_seen">Vu pour la dernière fois : %1$s</string>
     <string name="manage_devices_load_failed">Impossible de charger vos appareils.</string>
+    <string name="manage_devices_newest_only">Vous avez trop d’appareils et de fournisseurs pour les afficher tous. Voici vos appareils les plus récents ; les fournisseurs ne sont pas affichés.</string>
     <string name="manage_devices_proxy">Proxy hébergé</string>
     <string name="manage_devices_remove_failed">Impossible de retirer l’appareil. Réessayez.</string>
     <string name="manage_devices_remove_title">Retirer cet appareil ?</string>

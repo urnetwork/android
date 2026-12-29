@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">อุปกรณ์หรือพร็อกซีที่เชื่อมต่ออยู่แต่ละรายการใช้ช่องหนึ่งในแพ็กเกจของคุณ นำรายการที่ไม่ได้ใช้แล้วออกเพื่อเพิ่มช่องว่าง</string>
     <string name="manage_devices_last_seen">เห็นล่าสุด: %1$s</string>
     <string name="manage_devices_load_failed">โหลดอุปกรณ์ของคุณไม่ได้</string>
+    <string name="manage_devices_newest_only">คุณมีอุปกรณ์และผู้ให้บริการมากเกินกว่าจะแสดงได้ทั้งหมด รายการนี้คืออุปกรณ์ใหม่ล่าสุดของคุณ โดยไม่แสดงผู้ให้บริการ</string>
     <string name="manage_devices_proxy">พร็อกซีที่โฮสต์ไว้</string>
     <string name="manage_devices_remove_failed">นำอุปกรณ์ออกไม่ได้ ลองอีกครั้ง</string>
     <string name="manage_devices_remove_title">นำอุปกรณ์นี้ออกไหม</string>

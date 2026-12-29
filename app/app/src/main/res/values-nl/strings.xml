@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">Elk verbonden apparaat of elke proxy gebruikt een plek van je abonnement. Verwijder er een die je niet meer gebruikt om de plek vrij te maken.</string>
     <string name="manage_devices_last_seen">Laatst gezien: %1$s</string>
     <string name="manage_devices_load_failed">Je apparaten konden niet worden geladen.</string>
+    <string name="manage_devices_newest_only">Je hebt te veel apparaten en providers om ze allemaal te tonen. Dit zijn je nieuwste apparaten; providers worden niet getoond.</string>
     <string name="manage_devices_proxy">Gehoste proxy</string>
     <string name="manage_devices_remove_failed">Het apparaat kon niet worden verwijderd. Probeer het opnieuw.</string>
     <string name="manage_devices_remove_title">Dit apparaat verwijderen?</string>

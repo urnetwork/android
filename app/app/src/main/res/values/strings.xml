@@ -1075,6 +1075,7 @@
     <string name="manage_devices_help">Each connected device or proxy uses a slot of your plan. Remove one you no longer use to free its slot.</string>
     <string name="manage_devices_last_seen">Last seen %1$s</string>
     <string name="manage_devices_load_failed">Couldn\'t load your devices.</string>
+    <string name="manage_devices_newest_only">You have too many devices and providers to list them all. These are your newest devices; providers aren\'t shown.</string>
     <string name="manage_devices_proxy">Hosted proxy</string>
     <string name="manage_devices_remove_failed">Couldn\'t remove the device. Try again.</string>
     <string name="manage_devices_remove_title">Remove this device?</string>

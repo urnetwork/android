@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">Mỗi thiết bị hoặc proxy đang kết nối dùng một chỗ trong gói của bạn. Hãy xóa cái bạn không còn dùng để giải phóng chỗ.</string>
     <string name="manage_devices_last_seen">Lần cuối: %1$s</string>
     <string name="manage_devices_load_failed">Không thể tải thiết bị của bạn.</string>
+    <string name="manage_devices_newest_only">Bạn có quá nhiều thiết bị và nhà cung cấp nên không thể liệt kê hết. Đây là các thiết bị mới nhất của bạn; nhà cung cấp không được hiển thị.</string>
     <string name="manage_devices_proxy">Proxy được lưu trữ</string>
     <string name="manage_devices_remove_failed">Không thể xóa thiết bị. Hãy thử lại.</string>
     <string name="manage_devices_remove_title">Xóa thiết bị này?</string>

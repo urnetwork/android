@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">Kila kifaa au proksi iliyounganishwa hutumia nafasi moja ya mpango wako. Ondoa usichokitumia tena ili kuachilia nafasi yake.</string>
     <string name="manage_devices_last_seen">Ilionekana mwisho: %1$s</string>
     <string name="manage_devices_load_failed">Imeshindwa kupakia vifaa vyako.</string>
+    <string name="manage_devices_newest_only">Una vifaa na watoa huduma wengi mno kuweza kuorodheshwa wote. Hivi ni vifaa vyako vipya zaidi; watoa huduma hawaonyeshwi.</string>
     <string name="manage_devices_proxy">Proksi iliyopangishwa</string>
     <string name="manage_devices_remove_failed">Imeshindwa kuondoa kifaa. Jaribu tena.</string>
     <string name="manage_devices_remove_title">Ondoa kifaa hiki?</string>

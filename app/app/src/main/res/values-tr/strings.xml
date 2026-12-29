@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">Bağlı her cihaz veya proxy, planınızdaki bir yeri kullanır. Artık kullanmadığınız birini kaldırarak yerini boşaltın.</string>
     <string name="manage_devices_last_seen">Son görülme: %1$s</string>
     <string name="manage_devices_load_failed">Cihazlarınız yüklenemedi.</string>
+    <string name="manage_devices_newest_only">Tümünü listelemek için çok fazla cihazınız ve sağlayıcınız var. Bunlar en yeni cihazlarınız; sağlayıcılar gösterilmiyor.</string>
     <string name="manage_devices_proxy">Barındırılan proxy</string>
     <string name="manage_devices_remove_failed">Cihaz kaldırılamadı. Tekrar deneyin.</string>
     <string name="manage_devices_remove_title">Bu cihaz kaldırılsın mı?</string>

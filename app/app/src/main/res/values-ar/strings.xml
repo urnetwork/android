@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">يستخدم كل جهاز أو وكيل متصل مكانًا من خطتك. أزل ما لم تعد تستخدمه لتحرير مكانه.</string>
     <string name="manage_devices_last_seen">آخر ظهور: %1$s</string>
     <string name="manage_devices_load_failed">تعذّر تحميل أجهزتك.</string>
+    <string name="manage_devices_newest_only">عدد أجهزتك ومزوديك أكبر من أن يُعرض كاملًا. هذه أحدث أجهزتك، ولا يظهر المزودون هنا.</string>
     <string name="manage_devices_proxy">وكيل مستضاف</string>
     <string name="manage_devices_remove_failed">تعذّرت إزالة الجهاز. حاول مرة أخرى.</string>
     <string name="manage_devices_remove_title">إزالة هذا الجهاز؟</string>

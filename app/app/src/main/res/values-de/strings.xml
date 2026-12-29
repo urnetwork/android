@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">Jedes verbundene Gerät und jeder Proxy belegt einen Platz deines Tarifs. Entferne eines, das du nicht mehr nutzt, um seinen Platz freizugeben.</string>
     <string name="manage_devices_last_seen">Zuletzt gesehen: %1$s</string>
     <string name="manage_devices_load_failed">Deine Geräte konnten nicht geladen werden.</string>
+    <string name="manage_devices_newest_only">Du hast zu viele Geräte und Anbieter, um alle aufzulisten. Dies sind deine neuesten Geräte; Anbieter werden nicht angezeigt.</string>
     <string name="manage_devices_proxy">Gehosteter Proxy</string>
     <string name="manage_devices_remove_failed">Das Gerät konnte nicht entfernt werden. Versuche es erneut.</string>
     <string name="manage_devices_remove_title">Dieses Gerät entfernen?</string>

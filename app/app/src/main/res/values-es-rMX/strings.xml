@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">Cada dispositivo o proxy conectado ocupa un lugar de tu plan. Quita el que ya no uses para liberar su lugar.</string>
     <string name="manage_devices_last_seen">Visto por última vez: %1$s</string>
     <string name="manage_devices_load_failed">No se pudieron cargar tus dispositivos.</string>
+    <string name="manage_devices_newest_only">Tienes demasiados dispositivos y proveedores para mostrarlos todos. Estos son tus dispositivos más nuevos; los proveedores no se muestran.</string>
     <string name="manage_devices_proxy">Proxy alojado</string>
     <string name="manage_devices_remove_failed">No se pudo quitar el dispositivo. Vuelve a intentarlo.</string>
     <string name="manage_devices_remove_title">¿Quitar este dispositivo?</string>

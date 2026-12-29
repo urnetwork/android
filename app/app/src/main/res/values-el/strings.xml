@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">Κάθε συνδεδεμένη συσκευή ή διακομιστής μεσολάβησης καταλαμβάνει μία θέση του προγράμματός σας. Αφαιρέστε όποιο δεν χρησιμοποιείτε πια για να ελευθερώσετε τη θέση του.</string>
     <string name="manage_devices_last_seen">Τελευταία εμφάνιση: %1$s</string>
     <string name="manage_devices_load_failed">Δεν ήταν δυνατή η φόρτωση των συσκευών σας.</string>
+    <string name="manage_devices_newest_only">Έχετε πάρα πολλές συσκευές και παρόχους για να εμφανιστούν όλοι. Αυτές είναι οι νεότερες συσκευές σας· οι πάροχοι δεν εμφανίζονται.</string>
     <string name="manage_devices_proxy">Φιλοξενούμενος διακομιστής μεσολάβησης</string>
     <string name="manage_devices_remove_failed">Δεν ήταν δυνατή η αφαίρεση της συσκευής. Δοκιμάστε ξανά.</string>
     <string name="manage_devices_remove_title">Αφαίρεση αυτής της συσκευής;</string>

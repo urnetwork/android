@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">هر دستگاه یا پروکسی متصل، یکی از جایگاه‌های طرح شما را اشغال می‌کند. موردی را که دیگر از آن استفاده نمی‌کنید حذف کنید تا جایگاهش آزاد شود.</string>
     <string name="manage_devices_last_seen">آخرین فعالیت: %1$s</string>
     <string name="manage_devices_load_failed">دستگاه‌های شما بارگذاری نشد.</string>
+    <string name="manage_devices_newest_only">تعداد دستگاه‌ها و ارائه‌دهندگان شما بیشتر از آن است که همه نمایش داده شوند. این‌ها جدیدترین دستگاه‌های شما هستند؛ ارائه‌دهندگان نمایش داده نمی‌شوند.</string>
     <string name="manage_devices_proxy">پروکسی میزبانی‌شده</string>
     <string name="manage_devices_remove_failed">حذف دستگاه ممکن نشد. دوباره امتحان کنید.</string>
     <string name="manage_devices_remove_title">این دستگاه حذف شود؟</string>

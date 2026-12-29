@@ -1067,6 +1067,7 @@
     <string name="manage_devices_help">हर कनेक्ट डिवाइस या प्रॉक्सी आपके प्लान की एक जगह लेता है। जिसका अब इस्तेमाल नहीं करते, उसे हटाकर उसकी जगह खाली करें।</string>
     <string name="manage_devices_last_seen">आख़िरी बार देखा गया: %1$s</string>
     <string name="manage_devices_load_failed">आपके डिवाइस लोड नहीं हो सके।</string>
+    <string name="manage_devices_newest_only">आपके डिवाइस और प्रदाता इतने ज़्यादा हैं कि सभी को सूची में नहीं दिखाया जा सकता। ये आपके सबसे नए डिवाइस हैं; प्रदाता नहीं दिखाए गए हैं।</string>
     <string name="manage_devices_proxy">होस्ट की गई प्रॉक्सी</string>
     <string name="manage_devices_remove_failed">डिवाइस नहीं हटाया जा सका। फिर से कोशिश करें।</string>
     <string name="manage_devices_remove_title">यह डिवाइस हटाएं?</string>
