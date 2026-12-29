@@ -152,7 +152,7 @@ func TestPaymentSheetFailureIsTheSdksKind(t *testing.T) {
 		"app/app/src/webPay/java/com/bringyour/network/ui/upgrade/PlanPurchasers.kt",
 	} {
 		checkoutSignInAgainRequire(t, rel, checkoutSignInAgainKotlin(t, rel),
-			`StripeSheetRequest.request(api, plan, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->`,
+			`StripeSheetRequest.request(api, plan, skipTrial, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->`,
 			`failure?.let { CheckoutRefusal.message(it, notCharged) { id -> context.getString(id) } } ?: notCharged`,
 		)
 	}

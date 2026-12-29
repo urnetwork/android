@@ -29,6 +29,8 @@ fun NonPlayPlanSurface(
     purchaser: PlanPurchaser,
     upgradeInProgress: Boolean,
     freeTrialDays: Int,
+    trialNoteKey: String,
+    skipTrialButton: (plan: PlanType, byCard: Boolean) -> String,
 ) {
     var selectedPlan by rememberSaveable { mutableStateOf(PlanType.YEARLY) }
     val planNotes by subscriptionBalanceViewModel.planNotes.collectAsState()
@@ -42,6 +44,8 @@ fun NonPlayPlanSurface(
         surface = surface,
         experiment = subscriptionBalanceViewModel.offerExperiment,
         freeTrialDays = freeTrialDays,
+        trialNoteKey = trialNoteKey,
+        skipTrialButton = skipTrialButton,
         planNotes = planNotes,
         methodSlot = rememberPlanMethodSlot(
             presentation = presentation,

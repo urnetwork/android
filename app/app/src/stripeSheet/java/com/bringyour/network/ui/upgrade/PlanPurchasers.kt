@@ -170,7 +170,7 @@ fun rememberPlanPurchaser(
     }
 
     return remember(planViewModel, paymentSheet) {
-        PlanPurchaser(store = Sdk.EventStoreStripe) { plan, presentation ->
+        stripePlanPurchaser { plan, presentation, skipTrial ->
             scope.startPurchaseWhenReady(
                 inProgress = planViewModel.inProgress,
                 setInProgress = planViewModel.setInProgress,
@@ -184,11 +184,11 @@ fun rememberPlanPurchaser(
                 val planName = if (yearly) Sdk.PlanYearly else Sdk.PlanMonthly
                 // the attempt the sheet's result, or the preparation's failure, ends
                 val attempt = ClientEvents.startPurchase(
-                    Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly,
+                    Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly && !skipTrial,
                     presentation.firstChargeAmount(plan),
                     presentation.currency,
                 )
-                StripeSheetRequest.request(api, plan, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->
+                StripeSheetRequest.request(api, plan, skipTrial, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->
                     if (result == null) {
                         subscriptionBalanceViewModel.cancelPurchaseConfirmation()
                         planViewModel.setInProgress(false)

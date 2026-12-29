@@ -42,6 +42,7 @@ import com.bringyour.network.ui.upgrade.PlanMethodSlot
 import com.bringyour.network.ui.upgrade.PlanPresentation
 import com.bringyour.network.ui.upgrade.PlanLegalLine
 import com.bringyour.network.ui.upgrade.PlanTermsLine
+import com.bringyour.network.ui.upgrade.SkipTrialButton
 import com.bringyour.network.ui.upgrade.formatOfferDeadline
 import com.bringyour.sdk.Sdk
 
@@ -78,10 +79,16 @@ fun IntroductionOffer(
     store: String,
     upgradeInProgress: Boolean,
     startTrial: () -> Unit,
+    // buys the year at once, without the trial
+    payNow: () -> Unit,
     dismiss: () -> Unit,
     onBack: (() -> Unit)? = null,
     methodSlot: PlanMethodSlot? = null,
     freeTrialDays: Int,
+    // the line about the free trial under the terms (trialNoteRes)
+    trialNoteKey: String,
+    // whether the button that pays without the trial stands here (SkipTrialButton)
+    skipTrialButton: (plan: PlanType, byCard: Boolean) -> String,
 ) {
     val shownAt = remember { System.currentTimeMillis() }
     val offer = presentation.offer
@@ -207,7 +214,25 @@ fun IntroductionOffer(
                 if (alternative != null) {
                     PlanFinePrintLine(alternative.finePrint)
                 } else {
-                    PlanTermsLine(presentation = presentation, selectedPlan = PlanType.YEARLY, freeTrialDays = freeTrialDays)
+                    PlanTermsLine(
+                        presentation = presentation,
+                        selectedPlan = PlanType.YEARLY,
+                        freeTrialDays = freeTrialDays,
+                        trialNoteKey = trialNoteKey,
+                    )
+                }
+
+                SkipTrialButton(
+                    presentation = presentation,
+                    presence = skipTrialButton(PlanType.YEARLY, alternative == null),
+                    enabled = !upgradeInProgress,
+                    payNow = {
+                        ClientEvents.offerCtaTapped(Sdk.PlanYearly, store)
+                        payNow()
+                    },
+                )
+
+                if (alternative == null) {
                     Spacer(modifier = Modifier.height(4.dp))
                     PlanLegalLine()
                 }
