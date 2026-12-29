@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
@@ -411,7 +412,8 @@ private fun StorageLineView(line: StorageLine, from: MovePlace? = null, to: Move
         Sdk.SidecarStorageLineToneCaution -> StorageCaution(text)
         Sdk.SidecarStorageLineToneProgress -> Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
             KitProgressBar(kitProgress(line.byteCount, 0, line.totalByteCount), text)
-            KitText(text, KitType.detail, TextMuted)
+            // the bar says its words to a screen reader
+            KitText(text, KitType.detail, TextMuted, Modifier.clearAndSetSemantics {})
         }
         else -> KitText(text, KitType.body, TextPrimary)
     }

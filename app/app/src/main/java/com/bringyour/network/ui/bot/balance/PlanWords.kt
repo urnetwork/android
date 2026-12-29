@@ -97,6 +97,8 @@ internal fun planReasonWords(reason: String): Int = when (reason) {
 /** What a plan bought here does to the one another store bills, said before it is paid for. */
 @StringRes
 internal fun takesOverWords(plan: OtherPlan): Int = when {
+    // a plan that is paid for elsewhere gets no store's name, whatever becomes of its renewal
+    plan.market == Sdk.SidecarComputeMarketElsewhere -> R.string.compute_takes_over_ended
     plan.renewal == Sdk.SidecarComputeRenewalOff -> R.string.compute_takes_over_ended
     plan.renewal == Sdk.SidecarComputeRenewalOn -> R.string.compute_takes_over_app_store
     plan.market == "google_play" -> R.string.compute_takes_over_google_play
