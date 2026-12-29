@@ -87,6 +87,9 @@ class GoAppPagesTest : ScreenshotTest() {
 
     private fun sheet(content: @Composable () -> Unit) = show { Column(Modifier.verticalScroll(rememberScrollState())) { content() } }
 
+    // a dialog has the window's height at most, and its words scroll in what its buttons leave
+    private fun dialog(content: @Composable () -> Unit) = show { Column { content() } }
+
     private fun programs(goApps: GoAppsUi?, programs: ProgramsUi) = show {
         ProgramsFrame(
             programs, SidecarHostState.Online, object : ProgramsActions {}, object : ProgramsLinks {}, onBack = {},
@@ -243,7 +246,7 @@ class GoAppPagesTest : ScreenshotTest() {
     // F-Droid asks for both: that its reader is told, and that a no is as easy as a yes
     @Test
     fun theCompilersDownloadIsAskedForWithTwoButtonsThatWeighTheSame() {
-        sheet { ToolsQuestion(sample.asksTools.build, actions) }
+        dialog { ToolsQuestion(sample.asksTools.build, actions) }
         val size = size(BotGoAppsSample.TOOLS_BYTES)
         compose.onNodeWithText("Download the build tools?").assertIsDisplayed()
         compose.onNodeWithText("This gets the Go compiler from URnetwork: $size. F-Droid doesn’t check this download.").assertIsDisplayed()
@@ -259,7 +262,7 @@ class GoAppPagesTest : ScreenshotTest() {
 
     @Test
     fun anAppFromTheStoreNamesNoStore() {
-        sheet { ToolsQuestion(sample.asksTools.build.copy(toolsOutsideStore = false), actions) }
+        dialog { ToolsQuestion(sample.asksTools.build.copy(toolsOutsideStore = false), actions) }
         compose.onNodeWithText("The first build here downloads the build tools once: ${size(BotGoAppsSample.TOOLS_BYTES)}.").assertIsDisplayed()
         compose.onAllNodesWithText("F-Droid", substring = true).assertCountEquals(0)
     }
@@ -267,8 +270,11 @@ class GoAppPagesTest : ScreenshotTest() {
     @Test
     fun theDownloadSaysHowFarItIs() {
         build(sample.gettingTools)
-        compose.onNodeWithText("Downloading the build tools", substring = true).assertExists()
-        compose.onNodeWithText("${size(12_000_000)} of ${size(BotGoAppsSample.TOOLS_BYTES)}", substring = true).assertExists()
+        for (words in listOf("Downloading the build tools", "${size(12_000_000)} of ${size(BotGoAppsSample.TOOLS_BYTES)}")) {
+            // its bar says it to a screen reader, and the line under it is read by eye alone
+            compose.onNodeWithContentDescription(words, substring = true).assertExists()
+            compose.onNodeWithText(words, substring = true, useUnmergedTree = true).assertExists()
+        }
     }
 
     @Test

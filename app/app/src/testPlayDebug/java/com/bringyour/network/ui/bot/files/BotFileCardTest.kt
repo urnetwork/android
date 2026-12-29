@@ -57,7 +57,8 @@ class BotFileCardTest {
             ),
         )
         compose.setContent { URNetworkTheme { BotFileFrame(BotFileShown(ui), actions) } }
-        compose.onNodeWithText("Can’t be edited here yet", substring = true).assertIsDisplayed()
+        // the reason stands behind it (0e1b6120f)
+        compose.onNodeWithText("Can’t be edited here", substring = true).assertIsDisplayed()
         compose.onNodeWithText("Open in vim on dana-laptop").assertIsDisplayed()
         // the text file's card offers neither
         for (action in listOf("Share", "Export")) compose.onAllNodes(hasText(action) and hasClickAction()).assertCountEquals(1)

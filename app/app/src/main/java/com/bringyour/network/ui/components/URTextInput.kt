@@ -35,6 +35,10 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
@@ -92,7 +96,8 @@ fun URTextInput(
     Column {
 
         if (label != null) {
-            URTextInputLabel(text = label, inputIsValid = isValid)
+            // a screen reader hears it with the field, which it names
+            Box(Modifier.clearAndSetSemantics { }) { URTextInputLabel(text = label, inputIsValid = isValid) }
         }
 
         Row(
@@ -117,13 +122,18 @@ fun URTextInput(
                         true
                     },
                 decorationBox = { innerTextField ->
-                    if (value.text.isEmpty()) {
-                        Text(
-                            text = if (isPassword) "************" else placeholder,
-                            style = KitType.body.copy(color = TextFaint)
-                        )
+                    Box(
+                        if (label == null) Modifier else Modifier.semantics { text = AnnotatedString(label) },
+                        propagateMinConstraints = true,
+                    ) {
+                        if (value.text.isEmpty()) {
+                            Text(
+                                text = if (isPassword) "************" else placeholder,
+                                style = KitType.body.copy(color = TextFaint)
+                            )
+                        }
+                        innerTextField()
                     }
-                    innerTextField()
                 },
                 keyboardOptions = keyboardOptions,
                 keyboardActions = KeyboardActions(

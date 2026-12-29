@@ -491,7 +491,7 @@ private fun CellBox(draw: GridDraw, row: Int, column: Int, cell: GridCell?, modi
         box
             .then(if (cell?.isOld != true) Modifier else Modifier.drawBehind { drawCircle(dot, KitSpace.segment.toPx(), Offset(KitSpace.xs.toPx() * 1.5f, KitSpace.xs.toPx() * 1.5f)) })
             .clearAndSetSemantics {
-                contentDescription = if (text.isEmpty()) name else "$name, $text"
+                contentDescription = if (text.isEmpty()) name else listOf(name, text).joinToString(", ")
                 selected = chosen
                 onClick {
                     state.choose(row, column)

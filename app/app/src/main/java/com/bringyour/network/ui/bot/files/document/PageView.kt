@@ -226,6 +226,8 @@ private fun PageRowView(
         Sdk.FileRowHeading -> Modifier.padding(top = KitSpace.m, bottom = KitSpace.xs)
         // as high as its box, which a finger has to find
         Sdk.FileRowCheck -> Modifier.heightIn(min = KitSpace.target)
+        // a line under it reaches up for a finger, and its last cells are no lower for that
+        Sdk.FileRowTable -> Modifier.padding(vertical = KitSpace.m)
         else -> Modifier.padding(vertical = KitSpace.xs)
     }
     Row(
@@ -249,7 +251,9 @@ private fun PageRowView(
         val inside = width - QUOTE * row.quote - INDENT * row.indent
         when (row.kindId) {
             Sdk.FileRowLine -> Chosen(row, state, canEdit) {
-                HorizontalDivider(Modifier.padding(vertical = KitSpace.m), thickness = KitSpace.hairline, color = MainBorderBase)
+                // it has no words of its own to be chosen by
+                val name = stringResource(R.string.file_doc_row_line)
+                HorizontalDivider(Modifier.padding(vertical = KitSpace.m).semantics { contentDescription = name }, thickness = KitSpace.hairline, color = MainBorderBase)
             }
             Sdk.FileRowPicture -> Chosen(row, state, canEdit) { PictureRow(row, pictures, onLink) }
             Sdk.FileRowKept -> Chosen(row, state, canEdit) {

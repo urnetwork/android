@@ -234,7 +234,8 @@ class CalendarsFixtureTest {
         show(adding(review).copy(actId = Sdk.SidecarCalendarActSave))
         compose.onNodeWithContentDescription("Back").performClick()
         assertAsked("close")
-        show(adding(review))
+        // the save ended without it
+        show(adding(review).copy(actId = ""))
         compose.onNodeWithContentDescription("Back").performClick()
         assertAsked("close", "back")
     }
