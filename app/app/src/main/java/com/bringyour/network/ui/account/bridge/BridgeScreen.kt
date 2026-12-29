@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.isSensitiveData
@@ -904,8 +905,8 @@ private fun BridgeDeciders(access: BridgeAccessUi) {
         }
         access.roleIds.forEach { role -> KitRow(stringResource(R.string.bridge_access_role, stringResource(teamRole(role)))) }
         val more = access.deciderCount - access.deciders.size
-        if (0 < more) KitRow(stringResource(R.string.bridge_access_more, kitCount(more)))
-        if (1 < access.count) KitRow(stringResource(R.string.bridge_access_count, kitCount(access.count)), titleLines = KIT_WHOLE)
+        if (0 < more) KitRow(stringResource(R.string.bridge_access_more, more.toInt()))
+        if (1 < access.count) KitRow(pluralStringResource(R.plurals.bridge_access_count, access.count.toInt(), access.count.toInt()), titleLines = KIT_WHOLE)
         if (access.adminToo) KitRow(stringResource(R.string.bridge_access_admin_too), titleLines = KIT_WHOLE)
     }
 }
