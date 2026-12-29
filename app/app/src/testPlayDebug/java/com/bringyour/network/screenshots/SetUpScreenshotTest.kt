@@ -42,7 +42,7 @@ class SetUpScreenshotTest : ScreenshotTest() {
     fun theWarningOnTop() {
         compose.setContent {
             AppWindow(viewModels, TopLevelScaffoldRoutes.BURNER_CONTAINER, TopLevelTabs.open) {
-                Column { ShellWarningLine(Sdk.SidecarShellWarningOnlyDevice) {} }
+                Column { ShellWarningLine(Sdk.SidecarShellWarningOnlyDevice, onCreateCode = {}, onDevices = {}) }
             }
         }
         compose.captureWindow("shell-warning-compact")

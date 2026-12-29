@@ -122,6 +122,11 @@ internal object StorageMoveSamples {
         waitsForId = Sdk.SidecarStorageMoveWaitsForCredit, lines = listOf(StorageLine("storage_move_wait_credit", WAITING, nanoUsd = 1_210_000_000), progress()),
         buttons = listOf(StorageButton(Sdk.SidecarStorageActionOpenCredit, "account_compute_balance", primary = true), pause),
     )
+    // the enclave that takes it restarted, and is locked
+    val waitsForEnclave = moving.copy(
+        waitsForId = Sdk.SidecarStorageMoveWaitsForEnclave, lines = listOf(progress()),
+        buttons = listOf(StorageButton(Sdk.SidecarStorageActionUnlockEnclave, "enclave_reopen_unlock", primary = true), pause),
+    )
     val removedDevice = moving.copy(
         waitsForId = Sdk.SidecarStorageMoveWaitsForRemovedDevice,
         lines = listOf(

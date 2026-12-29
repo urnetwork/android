@@ -136,6 +136,7 @@ internal class LineWord(val id: Int, vararg val places: LinePlace, val plural: B
 internal val storageLineWords = mapOf(
     "account_compute_balance" to LineWord(R.string.account_compute_balance),
     "done" to LineWord(R.string.done),
+    "enclave_reopen_unlock" to LineWord(R.string.enclave_reopen_unlock),
     "not_now" to LineWord(R.string.not_now),
     "other_device_signs_out" to LineWord(R.string.other_device_signs_out),
     "other_device_signs_out_unless" to LineWord(R.string.other_device_signs_out_unless),
@@ -454,8 +455,12 @@ internal class StorageMoveLinks(
     val export: (() -> Unit)? = null,
     // Support, with this text for the person to read and send
     val support: ((String) -> Unit)? = null,
-    // the person's other devices, where one is removed
+    // the person's other devices, where one is added or removed
     val devices: (() -> Unit)? = null,
+    // the devices that keep a full copy
+    val copies: (() -> Unit)? = null,
+    // a computer's page among the person's cloud machines, by its key
+    val machine: ((key: String) -> Unit)? = null,
 )
 
 /**
@@ -469,15 +474,19 @@ private fun buttonAct(
     planId: String,
     supportText: String,
     onLeave: (() -> Unit)?,
+    unlock: (() -> Unit)?,
     press: (() -> Unit)?,
 ): (() -> Unit)? = when (actionId) {
     in sdkActions -> press
+    Sdk.SidecarStorageActionUnlockEnclave -> unlock
     Sdk.SidecarStorageActionOpenPlan -> links.plan
     Sdk.SidecarStorageActionOpenPayment -> links.pay?.let { pay -> { pay(planId) } }
     Sdk.SidecarStorageActionOpenCredit -> links.balance
     Sdk.SidecarStorageActionOpenHome -> links.home
     Sdk.SidecarStorageActionOpenTakeout -> links.takeout
     Sdk.SidecarStorageActionOpenExport -> links.export
+    Sdk.SidecarStorageActionOpenDevices -> links.devices
+    Sdk.SidecarStorageActionOpenCopies -> links.copies
     Sdk.SidecarStorageActionOpenSupport -> links.support?.let { support -> { support(supportText) } }
     Sdk.SidecarStorageActionLeave -> onLeave
     else -> null
@@ -487,7 +496,7 @@ private fun buttonAct(
 @Immutable
 internal class ShownButton(val button: StorageButton, val label: String, val act: () -> Unit)
 
-/** Those of [buttons] that this page can draw, in their order. One whose question it can't ask whole isn't offered. */
+/** Those of [buttons] that this page can draw, in their order. One whose question it can't ask whole isn't offered. [unlock] opens the storage's enclave. */
 @Composable
 internal fun shownButtons(
     buttons: List<StorageButton>,
@@ -495,10 +504,11 @@ internal fun shownButtons(
     planId: String = "",
     supportText: String = "",
     onLeave: (() -> Unit)? = null,
+    unlock: (() -> Unit)? = null,
     press: ((StorageButton) -> Unit)? = null,
 ): List<ShownButton> = buttons.mapNotNull { button ->
     val word = storageWord(button.wordId)
-    val act = buttonAct(button.actionId, links, planId, supportText, onLeave, press?.let { { it(button) } })
+    val act = buttonAct(button.actionId, links, planId, supportText, onLeave, unlock, press?.let { { it(button) } })
     if (word == 0 || act == null || button.confirmLines.any { it.wordId !in storageLineWords }) null else ShownButton(button, stringResource(word), act)
 }
 

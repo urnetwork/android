@@ -19,6 +19,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.setup.waitingTime
@@ -96,7 +97,13 @@ internal const val MOVE_TO_DEVICE = "device"
  * [MOVE_TO_DEVICE], or "" for the move that stands.
  */
 @Composable
-internal fun StorageMoveScreen(viewModel: StorageMoveViewModel, onBack: () -> Unit, links: StorageMoveLinks = StorageMoveLinks(), wanted: String = "") {
+internal fun StorageMoveScreen(
+    viewModel: StorageMoveViewModel,
+    onBack: () -> Unit,
+    links: StorageMoveLinks = StorageMoveLinks(),
+    wanted: String = "",
+    enclave: StorageEnclaveViewModel = hiltViewModel(),
+) {
     val page = viewModel.moves
     val host by viewModel.hostState.collectAsState()
     val ui = page.shown()
@@ -157,7 +164,7 @@ internal fun StorageMoveScreen(viewModel: StorageMoveViewModel, onBack: () -> Un
             )
         }
     }
-    StorageMoveFrame(ui, host, actions, onBack, links)
+    StorageMoveFrame(ui, host, actions, onBack, links, enclave.shownEnclave(), enclave)
 }
 
 private val noRepos = KitWindow<MoveRepo>(emptyList(), KitNewest.First)
@@ -195,6 +202,9 @@ internal fun StorageMoveFrame(
     actions: StorageMoveActions,
     onBack: () -> Unit,
     links: StorageMoveLinks = StorageMoveLinks(),
+    // the enclave that the storage moves into or out of, null until it is known
+    enclave: StorageEnclaveUi? = null,
+    enclaveActions: StorageEnclaveActions = object : StorageEnclaveActions {},
 ) {
     val move = ui?.move
     if (move != null && move.runs && move.keepOpen && move.waitsForId.isEmpty()) KitKeepsScreenOn()
@@ -217,11 +227,16 @@ internal fun StorageMoveFrame(
         stringResource(R.string.storage_move_support_text, it.doneByName.ifEmpty { stringResource(R.string.manage_devices_this_device) }, it.supportId)
     }.orEmpty()
     val idle = ui?.actId.isNullOrEmpty()
-    val buttons = if (move == null) emptyList() else shownButtons(move.buttons, links, move.planId, support, onLeave = onBack) { button ->
+    val enclaveSays = enclave != null && storageEnclaveWords(enclave).isNotEmpty()
+    // the enclave alone knows when it can be unlocked, and that its press is on its way
+    val offered = move?.buttons.orEmpty().map { if (it.unlocks) it.copy(enabled = it.enabled && enclave?.canUnlock == true) else it }
+    val buttons = if (move == null) emptyList() else shownButtons(offered, links, move.planId, support, onLeave = onBack, unlock = enclaveActions::unlock) { button ->
         pressedId = button.actionId
         actions.press(move, button)
     }
-    val busy = { button: StorageButton -> !idle && presses(ui?.actId.orEmpty(), button.actionId, pressedId) }
+    val busy = { button: StorageButton ->
+        if (button.unlocks) enclave?.isUnlocking == true else !idle && presses(ui?.actId.orEmpty(), button.actionId, pressedId)
+    }
     KitScreen(
         title = stringResource(R.string.storage_move_title),
         onBack = onBack,
@@ -280,6 +295,11 @@ internal fun StorageMoveFrame(
                         return@read
                     }
                     storageLines(move.lines, move.from, move.to, barWordId = "storage_move_title")
+                    if (enclave != null && enclaveSays) {
+                        block("enclave") {
+                            StorageEnclaveCard(enclave, enclaveActions, machine = links.machine, move = null, offersUnlock = offered.none { it.unlocks })
+                        }
+                    }
                     buttons.filter { !it.atFoot }.forEach { shown ->
                         block("button-${shown.button.actionId}") { StorageActButton(shown, idle, busy(shown.button), version = move.planVersion) }
                     }
@@ -310,6 +330,8 @@ private fun presses(actId: String, actionId: String, pressedId: String): Boolean
     Sdk.SidecarStorageMoveActRemovedDevice -> actionId == pressedId
     else -> actionId == actId
 }
+
+private val StorageButton.unlocks: Boolean get() = actionId == Sdk.SidecarStorageActionUnlockEnclave
 
 private val ShownButton.atFoot: Boolean get() = button.primary || button.actionId == Sdk.SidecarStorageActionLeave
 

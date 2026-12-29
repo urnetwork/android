@@ -327,7 +327,7 @@ class ShellWiringTest {
         // the migration bar (ST1), whose button opens the screen it names
         assertTrue(between(host, "Column(Modifier.shellLinesTop(", "MainNavContent(").contains("ShellBarLine(shell.bar) { screenId ->"))
         // what is lost with this device alone: over Storage, and over Burner's home where a code gets the person back in
-        assertTrue(between(host, "Column(Modifier.shellLinesTop(", "MainNavContent(").contains("if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp)"))
+        assertTrue(between(host, "Column(Modifier.shellLinesTop(", "MainNavContent(").contains("if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp, onDevices = { navController.navigate(Route.OtherDevices) { launchSingleTop = true } })"))
         assertTrue(host.contains("val warns = warnsOnTop(navController, shell.warningId)"))
         assertTrue(host.contains("shown.hasRoute<Route.Storage>() || warningId == com.bringyour.sdk.Sdk.SidecarShellWarningOnlyDevice && shown.hasRoute<Route.BurnerHome>()"))
         // whichever of them stands, it begins below the system's bar

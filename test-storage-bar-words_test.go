@@ -13,6 +13,8 @@ import (
 // sentences. Neither has a list that the app is compiled against, so a name that this app doesn't know shows nothing:
 // the offer of a plan's storage did, as its kind and its sentence came to the sdk alone. These hold the Kotlin, which
 // can't run here, to every name in the sdk's source.
+// The same holds for the pages under it: a button that isn't known is left out, and a storage in an enclave that waits for
+// its person, or that one device alone can open, says nothing.
 // Run: GOWORK=off go test -count=1 test-storage-bar-words_test.go
 //
 // URNETWORK_SDK_SOURCE names the sdk directory when it is not beside this repository; without one they are skipped.
@@ -147,6 +149,56 @@ func TestStorageLinesHaveEachWordOfTheSdk(t *testing.T) {
 			if !browser[word] && !strings.Contains(lines, `"`+word+`" to `) && !strings.Contains(lines, `"`+word+`" -> `) {
 				t.Errorf("the sdk's %s says %s, which StorageLines.kt has no words for", file, word)
 			}
+		}
+	}
+}
+
+// What the buttons of a move and of a plan's end do, and their words. Before, those that lead out of a restarted enclave,
+// to a second device and to the full copies weren't drawn.
+func TestStoragePagesHaveEachButtonOfTheSdk(t *testing.T) {
+	lines := storageBarKotlin(t, "account/storage/StorageLines.kt")
+	acts := storageBarBetween(t, lines, "private fun buttonAct(", "\n}")
+	pressed := storageBarBetween(t, lines, "private val sdkActions = setOf(", "\n)")
+	for _, name := range storageBarNames(t, storageBarSdk(t, "sidecar_storage_home.go"), `(?m)^\s*(SidecarStorageAction\w+)\s*=\s*"\w+"`) {
+		known := regexp.MustCompile(`\bSdk\.` + name + `\b`)
+		if !known.MatchString(acts) && !known.MatchString(pressed) {
+			t.Errorf("a button of the storage's pages can be %s, and StorageLines.kt draws none", name)
+		}
+	}
+	for _, word := range storageBarNames(t, storageBarSdk(t, "sidecar_storage_move_words.go"), `\.button\(\w+, "(\w+)"`) {
+		if !strings.Contains(lines, `"`+word+`" to `) {
+			t.Errorf("a button of the storage's pages says %s, which StorageLines.kt has no words for", word)
+		}
+	}
+	links := storageBarBetween(t, storageBarKotlin(t, "MainNavHost.kt"), "private fun NavController.storageLinks(", "\n)\n\n")
+	for _, name := range storageBarNames(t, storageBarBetween(t, lines, "internal class StorageMoveLinks(", "\n)"), `val (\w+): `) {
+		if !strings.Contains(links, "\n    "+name+" = ") {
+			t.Errorf("the page behind the storage's %q is opened by nothing", name)
+		}
+	}
+}
+
+// What is said of a storage in an enclave, and why it stayed closed.
+func TestStorageEnclaveHasEachStateOfTheSdk(t *testing.T) {
+	line := storageBarKotlin(t, "account/storage/StorageEnclave.kt")
+	for _, name := range storageBarNames(t, storageBarSdk(t, "sidecar_storage_enclave_view_controller.go"), `(?m)^\s*(SidecarStorageEnclave\w+)\s*=\s*"\w+"`) {
+		if !regexp.MustCompile(`\bSdk\.` + name + `\b[^\n]* -> R\.string\.|\bstateId == Sdk\.` + name + `\) return stringResource\(`).MatchString(line) {
+			t.Errorf("a storage in an enclave can be %s, and StorageEnclave.kt has no sentence for it", name)
+		}
+	}
+	for _, place := range []string{"account/storage/StorageScreen.kt", "account/storage/StorageMoveScreen.kt", "bot/BotRunScreen.kt"} {
+		if !regexp.MustCompile(`storageEnclaveNotice\(|StorageEnclaveCard\(`).MatchString(storageBarKotlin(t, place)) {
+			t.Errorf("%s doesn't say that the storage's enclave waits", place)
+		}
+	}
+}
+
+// What is lost with this device alone.
+func TestShellHasEachWarningOfTheSdk(t *testing.T) {
+	words := storageBarBetween(t, storageBarKotlin(t, "shell/ShellStatus.kt"), "fun shellWarningWord(warningId: String): Int = when (warningId) {", "\n}")
+	for _, warning := range storageBarNames(t, storageBarSdk(t, "sidecar_shell_rules.go"), `(?m)^\s*SidecarShellWarning\w+\s*=\s*"(\w*)"`) {
+		if !storageBarHasBranch(words, warning) {
+			t.Errorf("the shell can warn of %q, and shellWarningWord has no sentence for it", warning)
 		}
 	}
 }

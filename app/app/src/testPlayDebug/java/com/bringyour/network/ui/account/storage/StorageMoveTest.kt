@@ -40,6 +40,7 @@ class StorageMoveTest : ScreenshotTest() {
 
     private val calls = mutableListOf<String>()
     private var ui: StorageMoveUi by mutableStateOf(shows(StorageMoveSamples.toUs))
+    private var enclave: StorageEnclaveUi? by mutableStateOf(null)
     private lateinit var view: View
 
     private val actions = object : StorageMoveActions {
@@ -60,7 +61,13 @@ class StorageMoveTest : ScreenshotTest() {
                     links = StorageMoveLinks(
                         plan = { calls += "plan" }, pay = { calls += "pay '$it'" }, balance = { calls += "balance" }, home = { calls += "home" },
                         takeout = { calls += "takeout" }, export = { calls += "export" }, support = { calls += "support: $it" }, devices = { calls += "devices" },
+                        copies = { calls += "copies" }, machine = { calls += "machine $it" },
                     ),
+                    enclave = enclave,
+                    enclaveActions = object : StorageEnclaveActions {
+                        override fun unlock() { calls += "unlock" }
+                        override fun signIn() { calls += "sign in" }
+                    },
                 )
             }
         }
@@ -199,6 +206,60 @@ class StorageMoveTest : ScreenshotTest() {
         set(StorageMoveSamples.done.copy(buttons = listOf(StorageButton("an act of next year", "done"), StorageButton(Sdk.SidecarStorageActionPause, "a word of next year"))))
         button("Done").assertDoesNotExist()
         saysNot("next year")
+    }
+
+    // each lessens what a lost device costs
+    @Test
+    fun aSecondDeviceAndFullCopiesHaveTheirPages() {
+        show(StorageMoveSamples.toUs.copy(buttons = listOf(StorageButton(Sdk.SidecarStorageActionOpenDevices, "storage_device_offer_enclave_add_device"))))
+        tap("Add a second device")
+        assertEquals("devices", called())
+        set(StorageMoveSamples.moving.copy(buttons = listOf(StorageButton(Sdk.SidecarStorageActionOpenCopies, "storage_copy_title"))))
+        tap("Full copies")
+        assertEquals("copies", called())
+    }
+
+    // the sdk's button opens nothing until the enclave says that it can be unlocked, and is there once
+    @Test
+    fun anEnclaveThatRestartedIsUnlockedFromItsMove() {
+        val locked = StorageEnclaveUi(Sdk.SidecarStorageEnclaveLocked, Sdk.SidecarCloudAmazon, machineKey = "a", canUnlock = true)
+        show(StorageMoveSamples.waitsForEnclave)
+        button("Unlock").assertIsNotEnabled()
+        compose.runOnIdle { enclave = locked }
+        says("The computer in AWS that holds your storage has restarted and is locked.")
+        tap("Unlock")
+        assertEquals("unlock", called())
+        // where this phone has to sign in first, that is the button to press
+        compose.runOnIdle { enclave = locked.copy(canUnlock = false, needsSignIn = true) }
+        button("Unlock").assertIsNotEnabled()
+        tap("Sign in to AWS")
+        assertEquals("sign in", called())
+        tap("Cloud machines")
+        assertEquals("machine a", called())
+        // under another button of the move it has its own
+        compose.runOnIdle { enclave = locked }
+        set(StorageMoveSamples.waitsForCredit)
+        tap("Unlock")
+        assertEquals("unlock", called())
+        // nothing is said of a cloud that isn't known, or in a state of next year
+        compose.runOnIdle { enclave = locked.copy(cloudId = "") }
+        button("Unlock").assertDoesNotExist()
+        compose.runOnIdle { enclave = locked.copy(stateId = "a state of next year") }
+        button("Unlock").assertDoesNotExist()
+    }
+
+    @Test
+    fun theLineOfAnEnclaveHasOneButton() {
+        val line = StorageEnclaveUi(Sdk.SidecarStorageEnclaveLocked, Sdk.SidecarCloudGoogle)
+        assertEquals(null, line.act)
+        assertEquals(StorageEnclaveAct.Unlock, line.copy(canUnlock = true).act)
+        assertEquals(StorageEnclaveAct.Unlock, line.copy(isUnlocking = true).act)
+        assertEquals(StorageEnclaveAct.SignIn, line.copy(needsSignIn = true).act)
+        assertEquals(StorageEnclaveAct.Update, line.copy(stateId = Sdk.SidecarStorageEnclaveEnding, canUnlock = true).act)
+        assertEquals(StorageEnclaveAct.Move, line.copy(stateId = Sdk.SidecarStorageEnclaveMoveOut).act)
+        assertEquals(StorageEnclaveAct.Move, line.copy(alsoMoveOut = true).act)
+        assertEquals(null, line.copy(stateId = Sdk.SidecarStorageEnclaveEnded).act)
+        assertEquals(null, StorageEnclaveUi().act)
     }
 
     // nothing is asked of the sdk before the person said yes to what is lost

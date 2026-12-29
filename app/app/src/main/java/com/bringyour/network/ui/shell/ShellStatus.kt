@@ -130,24 +130,39 @@ internal fun ShellLine(words: String, act: KitAction?, color: Color = Color.Unsp
 
 /**
  * On top of Burner and Storage, what is lost with this device alone. Where a
- * recovery code would help, the line leads to the page that makes one. It
- * can't be dismissed, and goes once something else could bring the person back.
+ * recovery code would help, the line leads to the page that makes one, and
+ * where a second device would, to the person's devices. It can't be dismissed,
+ * and goes once something else could bring the person back.
  */
 @Composable
-internal fun ShellWarningLine(warningId: String, onCreateCode: () -> Unit) {
-    val code = warningId == "only_device"
-    if (!code && warningId != "only_store") return
+internal fun ShellWarningLine(warningId: String, onCreateCode: () -> Unit, onDevices: () -> Unit) {
+    val words = shellWarningWord(warningId)
+    if (words == 0) return
+    val open = when (warningId) {
+        "only_device" -> onCreateCode
+        "only_enclave" -> onDevices
+        else -> null
+    }
     KitFrame(KitSurface.Page) {
         Surface(color = kitCardColor(), modifier = Modifier.fillMaxWidth()) {
             KitRow(
-                title = stringResource(if (code) R.string.only_device_hosted else R.string.only_device_store),
+                title = stringResource(words),
                 titleLines = KIT_WHOLE,
                 titleStyle = KitType.detail,
-                end = if (code) KitEnd.Go() else KitEnd.None,
-                onClick = onCreateCode.takeIf { code },
+                end = if (open != null) KitEnd.Go() else KitEnd.None,
+                onClick = open,
             )
         }
     }
+}
+
+/** The sentence of a warning, 0 for one that this app doesn't know. */
+@StringRes
+internal fun shellWarningWord(warningId: String): Int = when (warningId) {
+    "only_device" -> R.string.only_device_hosted
+    "only_store" -> R.string.only_device_store
+    "only_enclave" -> R.string.only_device_enclave
+    else -> 0
 }
 
 @StringRes

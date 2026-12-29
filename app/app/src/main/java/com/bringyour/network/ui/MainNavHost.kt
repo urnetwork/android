@@ -1564,7 +1564,7 @@ private fun MainNavHostContent(
                                 if (shell.bar?.kindId == "offer") navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) { launchSingleTop = true }
                                 else navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
-                            if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp)
+                            if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp, onDevices = { navController.navigate(Route.OtherDevices) { launchSingleTop = true } })
                             planSheets {
                             val computeBarPlace = computeBar?.let { bar ->
                                 ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
@@ -3353,6 +3353,8 @@ fun MainNavContent(
                                 pair = { navController.navigate(Route.StoragePairing) },
                                 chooseIndexer = burnerStoreAction(),
                                 cloudMachines = { navController.navigate(Route.CloudMachines()) },
+                                cloudMachine = { navController.navigate(Route.CloudMachines(it)) },
+                                move = { navController.navigate(Route.StorageMove()) },
                                 moveToHosted = { navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) },
                                 moveHome = { navController.navigate(Route.StorageMove(MOVE_HOME)) },
                                 moveToDevice = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
@@ -3882,6 +3884,8 @@ private fun NavController.storageLinks(
     },
     support = { text -> if (shows()) openSupport(text) },
     devices = { if (shows()) navigate(Route.OtherDevices) },
+    copies = { if (shows()) navigate(Route.StorageCopies) },
+    machine = { key -> if (shows()) navigate(Route.CloudMachines(key)) },
 )
 
 private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: Boolean) {

@@ -20,6 +20,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.balance.StorageKept
@@ -72,6 +73,10 @@ internal class StorageLinks(
     val chooseIndexer: (() -> Unit)? = null,
     // CL10, for storage on a machine in the person's own cloud
     val cloudMachines: () -> Unit = {},
+    // one of those machines, by its key
+    val cloudMachine: (key: String) -> Unit = {},
+    // the page of the storage's moves
+    val move: () -> Unit = {},
     // moves this network's storage to URnetwork, as Pro includes it
     val moveToHosted: () -> Unit = {},
     // moves it to this phone, or to another of the person's devices
@@ -110,6 +115,7 @@ internal fun StorageScreen(
     // the key of the repository whose page another page leads to, "" for none
     wantedPage: String = "",
     onPageOpened: () -> Unit = {},
+    enclave: StorageEnclaveViewModel = hiltViewModel(),
 ) {
     val page = viewModel.storage
     val host by viewModel.hostState.collectAsState()
@@ -167,6 +173,7 @@ internal fun StorageScreen(
         onExportOpened = onExportOpened,
         wantedPage = wantedPage,
         onPageOpened = onPageOpened,
+        enclave = storageEnclaveNotice(enclave, links.cloudMachine, links.move),
     ) { row, new, close -> RepositoryPage(viewModel, row, new, close) }
 }
 
@@ -196,6 +203,8 @@ internal fun StorageFrame(
     // another page leads to a repository's, by its key
     wantedPage: String = "",
     onPageOpened: () -> Unit = {},
+    // what is said of a storage in an enclave, null for nothing
+    enclave: (@Composable () -> Unit)? = null,
     // the page of one repository, which the Team's part belongs to
     repositoryPage: @Composable (row: Repository, onNew: () -> Unit, onClose: () -> Unit) -> Unit = { row, _, close ->
         RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
@@ -238,7 +247,7 @@ internal fun StorageFrame(
             else -> null
         },
         onCloseDetail = { open = "" },
-        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }) { open = it } },
+        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }, enclave = enclave) { open = it } },
     )
     val repositories = ui?.repositories
     form?.let { begins -> if (repositories != null) RepositorySheet(repositories, begins, actions) { form = null } }
@@ -258,6 +267,7 @@ private fun StorageList(
     takeout: TakeoutUi?,
     // null where none was downloaded
     compiler: GoCompilerUi?,
+    enclave: (@Composable () -> Unit)?,
     onOpen: (String) -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -275,6 +285,8 @@ private fun StorageList(
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
             ui?.planEnd?.let { end -> block("plan-end") { StoragePlanEndCard(end, links.planEnd) } }
+            // over the read, which fails while the enclave is locked
+            if (enclave != null) block("enclave") { enclave() }
             // it is tried again by itself, so there is nothing to press
             if (notOpen != null) block("not-open") { KitMessage(notOpen, inCard = true) }
             if (notice != null) {

@@ -13,6 +13,8 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.bringyour.network.ui.account.cloud.CloudUnfinishedViewModel
 import com.bringyour.network.ui.account.cloud.unfinishedEnclaves
+import com.bringyour.network.ui.account.storage.StorageEnclaveViewModel
+import com.bringyour.network.ui.account.storage.storageEnclaveNotice
 import com.bringyour.network.ui.bot.attached.BotAttachedCards
 import com.bringyour.network.ui.bot.attached.BotAttachedRunsRoute
 import com.bringyour.network.ui.bot.attached.BotAttachedSendSheet
@@ -46,6 +48,8 @@ internal class BotRunDestinations(
     val plan: (BotRunPlanRoute) -> Unit = {},
     // a machine in the person's own cloud, by its key
     val cloudMachine: (key: String) -> Unit = {},
+    // the page of the storage's moves
+    val storageMove: () -> Unit = {},
     // a message of the person's, by its id: the one that a file was found by
     val mail: (messageId: String) -> Unit = {},
     // the Go app that a file of the source is of (T73)
@@ -66,6 +70,7 @@ internal fun BotRunScreen(
     viewModel: BotRunViewModel = hiltViewModel(),
     attached: BotAttachedViewModel = hiltViewModel(),
     cloud: CloudUnfinishedViewModel = hiltViewModel(),
+    storageEnclave: StorageEnclaveViewModel = hiltViewModel(),
 ) {
     val file by viewModel.files.shown.collectAsStateWithLifecycle()
     if (!file.ui.closed) {
@@ -93,6 +98,7 @@ internal fun BotRunScreen(
     }
     val ready = viewModel.pages.run.snapshot?.read?.shown?.body == KitBody.Content
     val unfinished = unfinishedEnclaves(cloud, open = destinations.cloudMachine)
+    val enclave = storageEnclaveNotice(storageEnclave, destinations.cloudMachine, destinations.storageMove)
     val weekly = leftOpenNoticeRow(onOpen = { destinations.routes.leftOpen?.invoke() })
     val toConfirm = settingsToConfirmRow(SettingsToConfirmPlace.Bot, onOpen = destinations.settingsToConfirm)
     val plan = botRunWork(viewModel.pages.plan?.shown(), onOpen = openPlan)
@@ -109,10 +115,11 @@ internal fun BotRunScreen(
                 if (it.id == Sdk.SidecarBotOpenFile) viewModel.findFile(it.text, session?.agentId.orEmpty()) else destinations.open(it)
             },
             onFirstPass = { viewModel.tellFirstPass() },
-            aside = if (toConfirm == null && secrets == null && unfinished == null && weekly == null && runs.isEmpty()) null else ({
+            aside = if (toConfirm == null && secrets == null && enclave == null && unfinished == null && weekly == null && runs.isEmpty()) null else ({
                 Column(verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
                     toConfirm?.invoke()
                     secrets?.invoke()
+                    enclave?.invoke()
                     unfinished?.invoke()
                     weekly?.invoke()
                     BotAttachedCards(
