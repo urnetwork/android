@@ -57,19 +57,43 @@ import java.time.LocalTime
 import java.time.ZoneId
 import java.time.ZoneOffset
 
-/** T11: how much of the context is in use, what the summary is to keep, and Compact. */
+/**
+ * T11: how much of the context is in use, what the summary is to keep, and
+ * Compact. The summary takes as long as its model works, so the sheet says that
+ * it is being made, and [onStop] ends it (DESIGN-COMPUTE 7.4).
+ */
 @Composable
-internal fun BotCompactSheet(compact: BotRunCompact, onCompact: (focus: String) -> Unit, onDismiss: () -> Unit) {
+internal fun BotCompactSheet(
+    compact: BotRunCompact,
+    // the session is at work, which Stop ends, and whether what its model still writes is paid for (BotRunUi)
+    canStop: Boolean,
+    stopCharged: Boolean,
+    onCompact: (focus: String) -> Unit,
+    onStop: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     var focus by rememberSaveable { mutableStateOf(compact.focus) }
     val busy = compact.state == Sdk.SidecarBotCompactCompacting
     KitSheet(
         title = stringResource(R.string.bot_run_compact_title),
         onDismiss = onDismiss,
         foot = {
-            KitButton(
-                KitAction(stringResource(R.string.bot_run_compact), enabled = compact.state == Sdk.SidecarBotCompactReady && !compact.offline) { onCompact(focus) },
-                KitWeight.Primary, fill = true, busy = busy,
-            )
+            val start = @Composable {
+                KitButton(
+                    KitAction(stringResource(R.string.bot_run_compact), enabled = compact.state == Sdk.SidecarBotCompactReady && !compact.offline) { onCompact(focus) },
+                    KitWeight.Primary, fill = true, busy = busy,
+                )
+            }
+            if (busy) {
+                KitButtonPair(
+                    secondary = {
+                        KitButton(KitAction(stringResource(R.string.bot_run_stop), danger = true, enabled = canStop, onClick = onStop), KitWeight.Secondary, fill = true)
+                    },
+                    primary = start,
+                )
+            } else {
+                start()
+            }
         },
     ) {
         when (compact.state) {
@@ -82,6 +106,10 @@ internal fun BotCompactSheet(compact: BotRunCompact, onCompact: (focus: String) 
         }
         BotAnswerField(focus, stringResource(R.string.bot_run_compact_focus), enabled = !busy) { focus = it }
         KitNote(stringResource(R.string.bot_run_compact_kept))
+        if (busy) {
+            KitNote(stringResource(R.string.bot_run_compacting))
+            if (canStop && stopCharged) KitNote(stringResource(R.string.bot_run_stop_charged))
+        }
         if (compact.offline) KitNote(stringResource(R.string.sidecar_state_offline))
         if (compact.failed) {
             val why = botFailedWords(compact.failedId)

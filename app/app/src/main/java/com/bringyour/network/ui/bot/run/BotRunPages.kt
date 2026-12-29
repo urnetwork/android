@@ -210,6 +210,13 @@ internal class BotRunCalls(private val pages: BotRunPages) : BotRunActions, BotR
     fun openCompact() = run?.openCompact() ?: Unit
     fun closeCompact() = run?.closeCompact() ?: Unit
     fun compact(focus: String) = run?.compact(focus) ?: Unit
+
+    /** Ends the summary that is being made. Its sheet closes first: the end that the person asked for is no failure to read on it. */
+    fun stopCompact() {
+        closeCompact()
+        stopTurn()
+    }
+
     fun newSession() = command(Sdk.SidecarBotCommandNew)
     fun screenOpened() = run?.screenOpened() ?: Unit
     fun firstPassTold(first: BotRunFirstPass) = run?.firstPassTold(first.agentId, first.runId) ?: Unit

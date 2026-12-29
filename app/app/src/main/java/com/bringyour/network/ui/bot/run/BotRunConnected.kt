@@ -110,7 +110,12 @@ internal fun BotRunHere(
             }
         },
     )
-    ui?.compact?.let { BotCompactSheet(it, onCompact = calls::compact, onDismiss = calls::closeCompact) }
+    if (ui?.compact != null) {
+        BotCompactSheet(
+            ui.compact, canStop = ui.canStop, stopCharged = ui.model?.stopCharged == true,
+            onCompact = calls::compact, onStop = calls::stopCompact, onDismiss = calls::closeCompact,
+        )
+    }
     ui?.modelChange?.let { BotModelChangeSheet(it, onConfirm = calls::confirmModel, onDismiss = calls::cancelModel) }
     asked.firstOrNull { it.kind == Sdk.SidecarRunRequestModelTiers }?.let { request -> TiersOverAct(onNotNow = { calls.cancel(request.key) }) }
     asked.firstOrNull { it.key == calls.disclosing }?.let { BotDisclosureSheet(it, calls, onDismiss = { calls.disclosing = "" }) }

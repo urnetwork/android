@@ -607,7 +607,7 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 		"deleteAccount( { signedOutDevice, committedNetworkId -> setShowDeleteAccountDialog(false)",
 		"if (keyReview != null && deletedPayoutKey(keyReview.networkId, committedNetworkId) != null) { BittensorKeySignOut.forgetNetwork(context, keyReview) }",
 		"if (application?.logout(signedOutDevice) == true)",
-		"{ failed ->",
+		"{ failed -> setShowDeleteAccountDialog(false)",
 	)
 	if strings.Count(settings, "BittensorKeySignOut.forgetNetwork(") != 1 || strings.Count(settings, "application?.logout(") != 1 {
 		t.Error("only the confirmed deletion may forget the reviewed item and sign its device out")

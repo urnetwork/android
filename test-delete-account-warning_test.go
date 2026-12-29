@@ -149,11 +149,18 @@ func TestDeleteAccountWarningIsTheControllers(t *testing.T) {
 	show := deleteWarningBetween(t, "SettingsViewModel.kt", model, "val setShowDeleteAccountDialog: (Boolean) -> Unit = { show ->", "\n    }\n")
 	deleteWarningBefore(t, "setShowDeleteAccountDialog", show, "openAccountDeletion()", "closeAccountDeletion()")
 
-	// no api, or no sign-in that may delete: no dialog, never one that checks for good
+	// no sign-in to delete (the dialog is bound to the current one, DESIGN 7.5):
+	// no dialog, so never one that checks for good, and the tap is answered
 	open := deleteWarningBetween(t, "SettingsViewModel.kt", model, "private fun openAccountDeletion() {", "\n    }\n")
-	if !strings.Contains(open, "api == null || !api.hasNetworkCredential()) {\n            _showDeleteAccountDialog.value = false\n            return\n") {
-		t.Error("without an api the dialog would wait for a check that never runs")
+	refused := deleteWarningBetween(t, "openAccountDeletion", open,
+		"if (device == null || signIn == null || api == null || !api.hasNetworkCredential()) {", "\n        }\n")
+	if !strings.Contains(refused, "_showDeleteAccountDialog.value = false\n") || !strings.HasSuffix(refused, "            return\n        }\n") {
+		t.Error("without a sign-in the dialog would wait for a check that never runs")
 	}
+	if !strings.Contains(refused, "Toast.makeText(context, R.string.api_error_sign_in_again, Toast.LENGTH_LONG).show()") {
+		t.Error("without a sign-in Delete account does nothing and does not say why")
+	}
+	deleteWarningBefore(t, "openAccountDeletion", open, refused, "api.openAccountDeletionViewController()")
 
 	// back from a store's page: checked again; the view model's end closes it
 	start := deleteWarningBetween(t, "SettingsViewModel.kt", model, "override fun onStart(owner: LifecycleOwner) {", "\n    }\n")
@@ -210,8 +217,9 @@ func TestDeleteAccountWarningIsTheSnapshot(t *testing.T) {
 	}
 }
 
-// The dialog draws the warning before the typed name, and its delete button
-// waits while the sdk checks.
+// The dialog draws the warning before the typed name, and each button that
+// asks for the deletion waits while the sdk checks the subscriptions and this
+// device the sign-ins at other companies, which it ends first (DESIGN 7.5).
 func TestDeleteAccountDialogDrawsTheWarning(t *testing.T) {
 	screen := deleteWarningRead(t, "SettingsScreen.kt")
 	for _, want := range []string{
@@ -223,8 +231,30 @@ func TestDeleteAccountDialogDrawsTheWarning(t *testing.T) {
 		}
 	}
 	dialog := deleteWarningBetween(t, "SettingsScreen.kt", screen, "if (showDeleteAccountDialog) {", "@Preview")
-	if !strings.Contains(strings.Join(strings.Fields(dialog), " "), "val deleteEnabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking && deleteAccountConnections.canDelete") || !strings.Contains(dialog, "enabled = deleteEnabled") {
-		t.Error("the delete button does not wait while the subscriptions are checked")
+	words := strings.Join(strings.Fields(dialog), " ")
+	if !strings.Contains(words, "val deleteEnabled = deleteConfirmed && !isDeletingAccount && !deleteAccountWarning.checking && deleteAccountConnections.canDelete val ") {
+		t.Error("the delete button does not wait while the subscriptions and the sign-ins are checked")
+	}
+	// the sdk's own answer, which is no while it reads the sign-ins
+	connections := deleteWarningRead(t, "DeleteAccountConnections.kt")
+	for _, want := range []string{
+		"val canDelete: Boolean = false,",
+		"val Reading = DeleteAccountConnections(Sdk.SidecarAccountSignInsReading)\n",
+		"            snapshot.canDelete,\n",
+	} {
+		if !strings.Contains(connections, want) {
+			t.Errorf("whether the sign-ins let the account be deleted is not the controller's: %s", want)
+		}
+	}
+	asks := strings.Split(words, "onClick = { askForDeletion(")[1:]
+	if len(asks) != 2 || strings.Count(words, "askForDeletion(") != 2 || strings.Count(words, " deleteAccount( ") != 1 {
+		t.Errorf("the dialog asks for the deletion from %d buttons, not Delete account and its Delete anyway", len(asks))
+	}
+	for _, ask := range asks {
+		button, _, _ := strings.Cut(ask, ") { buttonTextStyle ->")
+		if !strings.Contains(button, " enabled = deleteEnabled, ") {
+			t.Errorf("a delete button does not wait for the checks: askForDeletion(%s", button)
+		}
 	}
 	deleteWarningBefore(t, "the delete dialog", dialog, "DeleteAccountSubscriptionWarning(", "if (requiresTypedName) {")
 
