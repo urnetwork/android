@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">Η αγορά βρέθηκε. Επιβεβαιώνουμε το πρόγραμμά σας — θα ενημερωθεί αυτόματα.</string>
     <string name="purchase_pending_body">Η αγορά σας αναμένει έγκριση. Το UR Pro θα ενεργοποιηθεί αυτόματα μόλις ολοκληρωθεί — δεν χρειάζεται να αγοράσετε ξανά.</string>
     <string name="purchase_pending_title">Σχεδόν έτοιμο.</string>
+    <string name="purchase_refused_try_after">Πάρα πολλές προσπάθειες. Μπορείτε να προσπαθήσετε ξανά μετά τις %1$s. Δεν χρεωθήκατε τίποτα.</string>
     <string name="qr_code_not_found">Δεν βρέθηκε κωδικός QR στην εικόνα.</string>
     <string name="ranked_networks_count">%1$s δίκτυα με κατάταξη</string>
     <string name="ready_to_connect">Έτοιμο για σύνδεση</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">Η δωρεάν δοκιμή χρειάζεται κάρτα</string>
     <string name="trial_question_not_now_notice">Δεν χρεωθήκατε τίποτα. Έχετε το δωρεάν πρόγραμμα.</string>
     <string name="trial_refused_pay_charge">Αν πληρώσετε τώρα, θα χρεωθείτε %1$s σήμερα και μετά κάθε χρόνο.</string>
+    <string name="trial_refused_pay_charge_offer">Αν πληρώσετε τώρα, θα χρεωθείτε %1$s σήμερα για τον πρώτο χρόνο και μετά %2$s κάθε χρόνο.</string>
     <string name="trial_refused_pay_now">Πληρωμή %1$s τώρα</string>
     <string name="trial_refused_pay_time">Μπορείτε να ξεκινήσετε ξανά τη δωρεάν δοκιμή μετά τις %1$s.</string>
     <string name="trial_refused_pay_title">Πληρωμή %1$s σήμερα, χωρίς τη δωρεάν δοκιμή;</string>

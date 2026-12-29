@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">تم العثور على عملية الشراء. جارٍ تأكيد خطتك — سيتم تحديثها تلقائيًا.</string>
     <string name="purchase_pending_body">عملية الشراء بانتظار الموافقة. سيتم تفعيل UR Pro تلقائيًا بمجرد إتمامها — لا حاجة للشراء مرة أخرى.</string>
     <string name="purchase_pending_title">اقتربت من الانتهاء.</string>
+    <string name="purchase_refused_try_after">محاولات كثيرة جدًا. يمكنك المحاولة مرة أخرى بعد %1$s. لم يُخصم أي مبلغ.</string>
     <string name="qr_code_not_found">لم يتم العثور على رمز QR في الصورة.</string>
     <string name="ranked_networks_count">%1$s شبكة مصنفة</string>
     <string name="ready_to_connect">جاهز للاتصال</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">التجربة المجانية تتطلب بطاقة</string>
     <string name="trial_question_not_now_notice">لم يُخصم أي مبلغ. أنت على الخطة المجانية.</string>
     <string name="trial_refused_pay_charge">إذا دفعت الآن، فسيُخصم %1$s اليوم، ثم كل عام.</string>
+    <string name="trial_refused_pay_charge_offer">إذا دفعت الآن، فسيُخصم %1$s اليوم عن السنة الأولى، ثم %2$s كل عام.</string>
     <string name="trial_refused_pay_now">ادفع %1$s الآن</string>
     <string name="trial_refused_pay_time">يمكنك بدء التجربة المجانية مرة أخرى بعد %1$s.</string>
     <string name="trial_refused_pay_title">هل تريد دفع %1$s اليوم بدون التجربة المجانية؟</string>

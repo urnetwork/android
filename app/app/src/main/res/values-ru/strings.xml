@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">Покупка найдена. Подтверждаем ваш тариф — он обновится автоматически.</string>
     <string name="purchase_pending_body">Ваша покупка ожидает подтверждения. UR Pro включится сам, как только она пройдёт, — покупать повторно не нужно.</string>
     <string name="purchase_pending_title">Почти готово.</string>
+    <string name="purchase_refused_try_after">Слишком много попыток. Попробовать снова можно будет после %1$s. Ничего не списано.</string>
     <string name="qr_code_not_found">На изображении не найден QR-код.</string>
     <string name="ranked_networks_count">Сетей в рейтинге: %1$s</string>
     <string name="ready_to_connect">Готово к подключению</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">Для бесплатного пробного периода нужна карта</string>
     <string name="trial_question_not_now_notice">Ничего не списано. У вас бесплатный тариф.</string>
     <string name="trial_refused_pay_charge">Если оплатить сейчас, %1$s спишется сегодня, затем каждый год.</string>
+    <string name="trial_refused_pay_charge_offer">Если оплатить сейчас, %1$s спишется сегодня за первый год, затем %2$s каждый год.</string>
     <string name="trial_refused_pay_now">Оплатить %1$s сейчас</string>
     <string name="trial_refused_pay_time">Бесплатный пробный период можно будет начать снова после %1$s.</string>
     <string name="trial_refused_pay_title">Оплатить %1$s сегодня, без бесплатного пробного периода?</string>

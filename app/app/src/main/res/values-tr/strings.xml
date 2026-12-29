@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">Satın alma bulundu. Planınız doğrulanıyor — otomatik olarak güncellenecek.</string>
     <string name="purchase_pending_body">Satın alma işleminiz onay bekliyor. İşlem tamamlandığında UR Pro kendiliğinden etkinleşecek — tekrar satın almanıza gerek yok.</string>
     <string name="purchase_pending_title">Neredeyse tamam.</string>
+    <string name="purchase_refused_try_after">Çok fazla deneme yapıldı. %1$s tarihinden sonra yeniden deneyebilirsiniz. Sizden ücret alınmadı.</string>
     <string name="qr_code_not_found">Görselde QR kodu bulunamadı.</string>
     <string name="ranked_networks_count">Sıralamada %1$s ağ</string>
     <string name="ready_to_connect">Bağlanmaya hazır</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">Ücretsiz deneme için kart gerekir</string>
     <string name="trial_question_not_now_notice">Sizden ücret alınmadı. Ücretsiz plandasınız.</string>
     <string name="trial_refused_pay_charge">Şimdi öderseniz %1$s bugün, ardından her yıl tahsil edilir.</string>
+    <string name="trial_refused_pay_charge_offer">Şimdi öderseniz ilk yıl için bugün %1$s, ardından her yıl %2$s tahsil edilir.</string>
     <string name="trial_refused_pay_now">Şimdi %1$s öde</string>
     <string name="trial_refused_pay_time">Ücretsiz denemeyi %1$s tarihinden sonra yeniden başlatabilirsiniz.</string>
     <string name="trial_refused_pay_title">Ücretsiz deneme olmadan bugün %1$s ödensin mi?</string>

@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">Nákup nalezen. Potvrzujeme váš tarif — aktualizuje se automaticky.</string>
     <string name="purchase_pending_body">Váš nákup čeká na schválení. Jakmile projde, UR Pro se zapne samo — není třeba kupovat znovu.</string>
     <string name="purchase_pending_title">Už to skoro je.</string>
+    <string name="purchase_refused_try_after">Příliš mnoho pokusů. Znovu to můžete zkusit po %1$s. Nic vám nebylo účtováno.</string>
     <string name="qr_code_not_found">V obrázku nebyl nalezen žádný QR kód.</string>
     <string name="ranked_networks_count">%1$s hodnocených sítí</string>
     <string name="ready_to_connect">Připraveno k připojení</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">Zkušební období zdarma vyžaduje kartu</string>
     <string name="trial_question_not_now_notice">Nic vám nebylo účtováno. Máte bezplatný tarif.</string>
     <string name="trial_refused_pay_charge">Pokud zaplatíte teď, %1$s se vám naúčtuje dnes a pak každý rok.</string>
+    <string name="trial_refused_pay_charge_offer">Pokud zaplatíte teď, %1$s se vám naúčtuje dnes za první rok a pak %2$s každý rok.</string>
     <string name="trial_refused_pay_now">Zaplatit %1$s hned</string>
     <string name="trial_refused_pay_time">Zkušební období zdarma můžete znovu zahájit po %1$s.</string>
     <string name="trial_refused_pay_title">Zaplatit dnes %1$s bez zkušebního období zdarma?</string>

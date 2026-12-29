@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">구매 내역을 찾았습니다. 요금제를 확인하는 중이며 자동으로 업데이트됩니다.</string>
     <string name="purchase_pending_body">구매가 승인 대기 중입니다. 승인되면 UR Pro가 자동으로 켜지므로 다시 구매할 필요가 없습니다.</string>
     <string name="purchase_pending_title">거의 다 됐습니다.</string>
+    <string name="purchase_refused_try_after">시도 횟수가 너무 많습니다. %1$s 이후에 다시 시도할 수 있습니다. 청구된 금액은 없습니다.</string>
     <string name="qr_code_not_found">이미지에서 QR 코드를 찾을 수 없습니다.</string>
     <string name="ranked_networks_count">순위가 매겨진 네트워크 %1$s개</string>
     <string name="ready_to_connect">연결 준비 완료</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">무료 체험에는 카드가 필요합니다</string>
     <string name="trial_question_not_now_notice">청구된 금액은 없습니다. 현재 무료 요금제를 사용 중입니다.</string>
     <string name="trial_refused_pay_charge">지금 결제하면 오늘 %1$s가 청구되고, 이후 매년 청구됩니다.</string>
+    <string name="trial_refused_pay_charge_offer">지금 결제하면 오늘 첫해 요금 %1$s가 청구되고, 이후 매년 %2$s가 청구됩니다.</string>
     <string name="trial_refused_pay_now">지금 %1$s 결제</string>
     <string name="trial_refused_pay_time">%1$s 이후에 무료 체험을 다시 시작할 수 있습니다.</string>
     <string name="trial_refused_pay_title">무료 체험 없이 오늘 %1$s를 결제할까요?</string>

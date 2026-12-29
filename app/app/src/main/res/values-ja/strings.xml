@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">購入が見つかりました。プランを確認しています。自動的に更新されます。</string>
     <string name="purchase_pending_body">購入は承認待ちです。承認されると UR Pro が自動的に有効になります。再度購入する必要はありません。</string>
     <string name="purchase_pending_title">あと少しです。</string>
+    <string name="purchase_refused_try_after">試行回数が多すぎます。%1$s以降にもう一度お試しいただけます。料金は請求されていません。</string>
     <string name="qr_code_not_found">画像から QR コードが見つかりませんでした。</string>
     <string name="ranked_networks_count">ランク付けされたネットワーク %1$s</string>
     <string name="ready_to_connect">接続準備完了</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">無料トライアルにはカードが必要です</string>
     <string name="trial_question_not_now_notice">料金は請求されていません。現在は無料プランをご利用中です。</string>
     <string name="trial_refused_pay_charge">今すぐ支払うと、本日 %1$s が請求され、以降は毎年請求されます。</string>
+    <string name="trial_refused_pay_charge_offer">今すぐ支払うと、最初の 1 年分として本日 %1$s が請求され、以降は毎年 %2$s が請求されます。</string>
     <string name="trial_refused_pay_now">今すぐ %1$s を支払う</string>
     <string name="trial_refused_pay_time">無料トライアルは%1$s以降にもう一度開始できます。</string>
     <string name="trial_refused_pay_title">無料トライアルなしで本日 %1$s を支払いますか？</string>

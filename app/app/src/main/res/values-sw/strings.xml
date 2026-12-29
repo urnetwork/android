@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">Ununuzi umepatikana. Tunathibitisha mpango wako — utasasishwa kiotomatiki.</string>
     <string name="purchase_pending_body">Ununuzi wako unasubiri idhini. UR Pro itawashwa yenyewe mara utakapokamilika — hakuna haja ya kununua tena.</string>
     <string name="purchase_pending_title">Karibu tayari.</string>
+    <string name="purchase_refused_try_after">Majaribio ni mengi mno. Unaweza kujaribu tena baada ya %1$s. Hujatozwa chochote.</string>
     <string name="qr_code_not_found">Hakuna msimbo wa QR uliopatikana kwenye picha.</string>
     <string name="ranked_networks_count">Mitandao %1$s iliyoorodheshwa</string>
     <string name="ready_to_connect">Tayari kuunganisha</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">Jaribio la bila malipo linahitaji kadi</string>
     <string name="trial_question_not_now_notice">Hujatozwa chochote. Uko kwenye mpango wa bila malipo.</string>
     <string name="trial_refused_pay_charge">Ukilipa sasa, utatozwa %1$s leo, kisha kila mwaka.</string>
+    <string name="trial_refused_pay_charge_offer">Ukilipa sasa, utatozwa %1$s leo kwa mwaka wa kwanza, kisha %2$s kila mwaka.</string>
     <string name="trial_refused_pay_now">Lipa %1$s sasa</string>
     <string name="trial_refused_pay_time">Unaweza kuanzisha tena jaribio la bila malipo baada ya %1$s.</string>
     <string name="trial_refused_pay_title">Ulipe %1$s leo, bila jaribio la bila malipo?</string>

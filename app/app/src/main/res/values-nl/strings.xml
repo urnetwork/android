@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">Aankoop gevonden. Je abonnement wordt bevestigd — het wordt automatisch bijgewerkt.</string>
     <string name="purchase_pending_body">Je aankoop wacht op goedkeuring. UR Pro gaat vanzelf aan zodra die rond is — je hoeft niet opnieuw te kopen.</string>
     <string name="purchase_pending_title">Bijna klaar.</string>
+    <string name="purchase_refused_try_after">Te veel pogingen. Je kunt het na %1$s opnieuw proberen. Er is niets in rekening gebracht.</string>
     <string name="qr_code_not_found">Er is geen QR-code in de afbeelding gevonden.</string>
     <string name="ranked_networks_count">%1$s gerangschikte netwerken</string>
     <string name="ready_to_connect">Klaar om te verbinden</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">Voor de gratis proefperiode is een kaart nodig</string>
     <string name="trial_question_not_now_notice">Er is niets in rekening gebracht. Je hebt het gratis abonnement.</string>
     <string name="trial_refused_pay_charge">Als je nu betaalt, wordt %1$s vandaag in rekening gebracht en daarna elk jaar.</string>
+    <string name="trial_refused_pay_charge_offer">Als je nu betaalt, wordt %1$s vandaag in rekening gebracht voor het eerste jaar en daarna %2$s elk jaar.</string>
     <string name="trial_refused_pay_now">Nu %1$s betalen</string>
     <string name="trial_refused_pay_time">Je kunt de gratis proefperiode na %1$s opnieuw starten.</string>
     <string name="trial_refused_pay_title">Vandaag %1$s betalen, zonder de gratis proefperiode?</string>

@@ -1399,6 +1399,7 @@
     <string name="purchase_found_confirming_your_plan">Purchase found. Confirming your plan — it will update automatically.</string>
     <string name="purchase_pending_body">Your purchase is waiting for approval. UR Pro will turn on by itself once it goes through — there\'s no need to buy again.</string>
     <string name="purchase_pending_title">Almost there.</string>
+    <string name="purchase_refused_try_after">Too many attempts. You can try again after %1$s. Nothing was charged.</string>
     <string name="qr_code_not_found">No QR code was found in the image.</string>
     <string name="ranked_networks_count">%1$s ranked networks</string>
     <string name="ready_to_connect">Ready to connect</string>
@@ -1906,6 +1907,7 @@
     <string name="trial_needs_card_title">Free trials need a card</string>
     <string name="trial_question_not_now_notice">Nothing was charged. You\'re on the free plan.</string>
     <string name="trial_refused_pay_charge">If you pay now, %1$s is charged today, then every year.</string>
+    <string name="trial_refused_pay_charge_offer">If you pay now, %1$s is charged today for the first year, then %2$s every year.</string>
     <string name="trial_refused_pay_now">Pay %1$s now</string>
     <string name="trial_refused_pay_time">You can start the free trial again after %1$s.</string>
     <string name="trial_refused_pay_title">Pay %1$s today, without the free trial?</string>

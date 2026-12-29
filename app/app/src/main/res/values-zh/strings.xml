@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">已找到购买记录。正在确认您的方案，方案将自动更新。</string>
     <string name="purchase_pending_body">你的购买正在等待批准。购买完成后，UR Pro 会自动开启，无需再次购买。</string>
     <string name="purchase_pending_title">快好了。</string>
+    <string name="purchase_refused_try_after">尝试次数过多。%1$s 之后可以再试。未产生任何扣款。</string>
     <string name="qr_code_not_found">图片中未找到二维码。</string>
     <string name="ranked_networks_count">%1$s 个已排名网络</string>
     <string name="ready_to_connect">准备连接</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">免费试用需要银行卡</string>
     <string name="trial_question_not_now_notice">未产生任何扣款。您正在使用免费方案。</string>
     <string name="trial_refused_pay_charge">如果现在支付，今天收取 %1$s，之后每年收取。</string>
+    <string name="trial_refused_pay_charge_offer">如果现在支付，今天收取首年费用 %1$s，之后每年收取 %2$s。</string>
     <string name="trial_refused_pay_now">立即支付 %1$s</string>
     <string name="trial_refused_pay_time">%1$s 之后可以再次启动免费试用。</string>
     <string name="trial_refused_pay_title">今天支付 %1$s，不使用免费试用？</string>

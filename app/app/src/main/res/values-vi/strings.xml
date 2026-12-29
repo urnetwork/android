@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">Đã tìm thấy giao dịch mua. Đang xác nhận gói của bạn — gói sẽ tự động cập nhật.</string>
     <string name="purchase_pending_body">Giao dịch mua của bạn đang chờ phê duyệt. UR Pro sẽ tự bật khi giao dịch hoàn tất — bạn không cần mua lại.</string>
     <string name="purchase_pending_title">Sắp xong rồi.</string>
+    <string name="purchase_refused_try_after">Quá nhiều lần thử. Bạn có thể thử lại sau %1$s. Bạn chưa bị tính phí.</string>
     <string name="qr_code_not_found">Không tìm thấy mã QR nào trong hình ảnh.</string>
     <string name="ranked_networks_count">%1$s mạng được xếp hạng</string>
     <string name="ready_to_connect">Sẵn sàng kết nối</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">Dùng thử miễn phí cần có thẻ</string>
     <string name="trial_question_not_now_notice">Bạn chưa bị tính phí. Bạn đang dùng gói miễn phí.</string>
     <string name="trial_refused_pay_charge">Nếu bạn thanh toán bây giờ, %1$s sẽ được tính hôm nay, sau đó hằng năm.</string>
+    <string name="trial_refused_pay_charge_offer">Nếu bạn thanh toán bây giờ, %1$s sẽ được tính hôm nay cho năm đầu tiên, sau đó %2$s hằng năm.</string>
     <string name="trial_refused_pay_now">Thanh toán %1$s ngay</string>
     <string name="trial_refused_pay_time">Bạn có thể bắt đầu lại bản dùng thử miễn phí sau %1$s.</string>
     <string name="trial_refused_pay_title">Thanh toán %1$s hôm nay mà không dùng thử miễn phí?</string>

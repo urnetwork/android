@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">خرید پیدا شد. در حال تأیید طرح شما؛ طرح به‌طور خودکار به‌روزرسانی می‌شود.</string>
     <string name="purchase_pending_body">خرید شما در انتظار تأیید است. UR Pro پس از نهایی شدن خرید، خودبه‌خود فعال می‌شود؛ نیازی به خرید دوباره نیست.</string>
     <string name="purchase_pending_title">تقریباً تمام شد.</string>
+    <string name="purchase_refused_try_after">تعداد تلاش‌ها بیش از حد است. پس از %1$s می‌توانید دوباره امتحان کنید. هیچ مبلغی از شما دریافت نشد.</string>
     <string name="qr_code_not_found">هیچ کد QR در تصویر پیدا نشد.</string>
     <string name="ranked_networks_count">%1$s شبکهٔ رتبه‌بندی‌شده</string>
     <string name="ready_to_connect">آمادهٔ اتصال</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">دورهٔ آزمایشی رایگان به کارت نیاز دارد</string>
     <string name="trial_question_not_now_notice">هیچ مبلغی از شما دریافت نشد. شما از طرح رایگان استفاده می‌کنید.</string>
     <string name="trial_refused_pay_charge">اگر اکنون پرداخت کنید، %1$s امروز و سپس هر سال از شما دریافت می‌شود.</string>
+    <string name="trial_refused_pay_charge_offer">اگر اکنون پرداخت کنید، %1$s امروز برای سال اول و سپس هر سال %2$s از شما دریافت می‌شود.</string>
     <string name="trial_refused_pay_now">پرداخت %1$s همین حالا</string>
     <string name="trial_refused_pay_time">پس از %1$s می‌توانید دوباره دورهٔ آزمایشی رایگان را شروع کنید.</string>
     <string name="trial_refused_pay_title">امروز %1$s بدون دورهٔ آزمایشی رایگان پرداخت شود؟</string>

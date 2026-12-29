@@ -1384,6 +1384,7 @@
     <string name="purchase_found_confirming_your_plan">Kauf gefunden. Dein Plan wird bestätigt — er wird automatisch aktualisiert.</string>
     <string name="purchase_pending_body">Dein Kauf wartet auf Genehmigung. UR Pro schaltet sich von selbst ein, sobald er durchgeht – du musst nicht noch einmal kaufen.</string>
     <string name="purchase_pending_title">Fast geschafft.</string>
+    <string name="purchase_refused_try_after">Zu viele Versuche. Du kannst es ab %1$s wieder versuchen. Es wurde nichts berechnet.</string>
     <string name="qr_code_not_found">Im Bild wurde kein QR-Code gefunden.</string>
     <string name="ranked_networks_count">%1$s platzierte Netzwerke</string>
     <string name="ready_to_connect">Bereit zur Verbindung</string>
@@ -1887,6 +1888,7 @@
     <string name="trial_needs_card_title">Für die kostenlose Testphase ist eine Karte nötig</string>
     <string name="trial_question_not_now_notice">Es wurde nichts berechnet. Du nutzt den kostenlosen Plan.</string>
     <string name="trial_refused_pay_charge">Wenn du jetzt bezahlst, werden %1$s heute abgebucht, danach jedes Jahr.</string>
+    <string name="trial_refused_pay_charge_offer">Wenn du jetzt bezahlst, werden %1$s heute für das erste Jahr abgebucht, danach %2$s jedes Jahr.</string>
     <string name="trial_refused_pay_now">%1$s jetzt bezahlen</string>
     <string name="trial_refused_pay_time">Du kannst die kostenlose Testphase ab %1$s wieder starten.</string>
     <string name="trial_refused_pay_title">Heute %1$s bezahlen, ohne die kostenlose Testphase?</string>
