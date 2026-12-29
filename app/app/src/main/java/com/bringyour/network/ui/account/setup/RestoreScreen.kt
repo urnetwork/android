@@ -191,8 +191,9 @@ private fun KitColumnScope.export(ui: RestoreUi, form: RestoreForm, actions: Res
         restoreError(ui.errorId)?.let { id -> block("error") { RestoreSaid(stringResource(id)) } }
         return choose(KitWeight.Primary, form)
     }
-    line("made") { stringResource(R.string.storage_restore_made, storageDay(export.timeMillis)) }
-    line("erased") { stringResource(R.string.storage_restore_erased) }
+    // an export that doesn't say when it was made has no day to count from
+    if (0 < export.timeMillis) line("made") { stringResource(R.string.storage_restore_made, storageDay(export.timeMillis)) }
+    line("erased") { stringResource(if (0 < export.timeMillis) R.string.storage_restore_erased else R.string.storage_import_erased) }
     group("size") {
         KitRow(
             title = stringResource(R.string.storage_move_size),

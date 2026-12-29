@@ -148,6 +148,7 @@ internal fun computeBarUi(snapshot: SidecarComputeBarSnapshot) = ComputeBarUi(
     shown = snapshot.shown,
     read = snapshot.read.let { kitShown(it.state, it.stale, it.canRetry) },
     usedNanoUsd = snapshot.usedNanoUsd,
+    sinceDay = snapshot.periodStartDay,
     setAsideNanoUsd = snapshot.setAsideNanoUsd,
     availableNanoUsd = snapshot.availableNanoUsd,
     usedPoints = snapshot.usedPoints,

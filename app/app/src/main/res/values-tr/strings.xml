@@ -188,7 +188,6 @@
     <string name="agent_prefs_standing">Sormadan bitir</string>
     <string name="agent_prefs_unavailable">Ayarlar doğrulanamadı. Değiştirmeden önce yeniden yükleyin.</string>
     <string name="agent_prefs_update">Bunu değiştirmek için uygulamayı güncelleyin.</string>
-    <string name="allow_local_connections">Yerel bağlantılara izin ver</string>
     <string name="allow_providing_cell">Hücresel ağda sağlamaya izin ver</string>
     <string name="allowed">İzin verildi</string>
     <string name="allowed_blocked_counts">%1$d izin verilen · %2$d engellenen</string>
@@ -934,7 +933,6 @@
     <string name="approvals_lasting_unsure">Yanıt gelmedi. Bu sona ermiş de olabilir, ermemiş de.</string>
     <string name="approvals_lasting_uses">Kalan kullanım: %1$d / %2$d</string>
     <string name="apps">Uygulamalar</string>
-    <string name="are_you_sure_delete_account">Hesabınızı silmek istediğinizden emin misiniz?</string>
     <string name="are_you_sure_you_want_to_remove">%1$s giriş yöntemini kaldırmak istediğinizden emin misiniz?</string>
     <string name="assistants_address">Adres</string>
     <string name="assistants_awake">Asistanlar bir bilgisayara yalnızca açık ve çevrimiçiyken ulaşır.</string>
@@ -1008,7 +1006,6 @@
     <string name="auth_code_login_button_text">Yetkilendirme koduyla giriş yap</string>
     <string name="auth_code_login_sheet_header">Yetkilendirme koduyla giriş</string>
     <string name="auth_code_outcome_unknown">Girişi doğrulayamadık. Kod kullanılmış olabilir: yeni bir kod alıp tekrar deneyin.</string>
-    <string name="authentication">Kimlik doğrulama</string>
     <string name="authentication_code">Yetkilendirme kodu</string>
     <string name="authentication_code_input_placeholder">Tek kullanımlık yetkilendirme kodunuzu girin</string>
     <string name="auto">Otomatik</string>
@@ -1079,7 +1076,6 @@
     <string name="become_supporter">UR Pro\'ya geç</string>
     <string name="best_available_provider">En iyi kullanılabilir sağlayıcı</string>
     <string name="bittensor_choose_wallet">Bittensor cüzdanınızı seçin</string>
-    <string name="bittensor_continue_in_browser">Tarayıcınızda devam edin ve isteği %1$s uzantısında onaylayın.</string>
     <string name="bittensor_convert_action">TAO\'ya dönüştür</string>
     <string name="bittensor_convert_balance">Bu anahtarda</string>
     <string name="bittensor_convert_body">TAO aynı anahtara gelir. Göndermek için kurtarma ifadenizle bir Bittensor cüzdanı kullanın.</string>
@@ -1226,7 +1222,6 @@
     <string name="blocked_locations">Engellenen konumlar</string>
     <string name="blocked_locations_load_failed">Engellenen konumlarınız yüklenemedi. Tekrar denemek için aşağı çekin.</string>
     <string name="blocks">Bloklar</string>
-    <string name="bonus_referral_code_label">Bonus davet kodu</string>
     <string name="bot_agent_addresses">Adresler</string>
     <string name="bot_agent_end">Sonlandır</string>
     <string name="bot_agent_end_body">Bu işlem geri alınamaz. Bu cihazdaki işi durur ve listelerinizden kaldırılır. Yazdıkları kalır. Claude Code gibi başka bir programdaki oturum onsuz devam eder.</string>
@@ -1375,7 +1370,6 @@
     <string name="bot_harnesses_search">Harness ve oturum ara</string>
     <string name="bot_harnesses_title">Harness’ler</string>
     <string name="bot_harnesses_working">Çalışıyor</string>
-    <string name="bot_programs_line">Ajanlarınızın çalıştırdığı her program; nereden geldiği, zamanlaması, ilerlemesi ve harcamasıyla.</string>
     <string name="bot_programs_title">Programlar</string>
     <string name="bot_question_answer_by">Son yanıt: %1$s</string>
     <string name="bot_run_agents_active">Etkin oturumlar: %1$d</string>
@@ -1735,7 +1729,6 @@
     <string name="bridge_list_truncated">Bazı uç noktalar gösterilmiyor</string>
     <string name="bridge_list_unavailable">Bu cihazın listesi kullanılamıyor</string>
     <string name="bridge_listed">Listelendi</string>
-    <string name="bridge_live_updates">Canlı güncellemeler</string>
     <string name="bridge_member_device">Üye cihazı</string>
     <string name="bridge_named_socket">Adlandırılmış soket</string>
     <string name="bridge_new_enclave">Yeni enklav</string>
@@ -1844,7 +1837,6 @@
     <string name="burner_autofill_unavailable">Burner şu anda dolduramıyor. URnetwork’ü açıp yeniden deneyin.</string>
     <string name="burner_bad_address">Bu adresi kontrol edin: %1$s</string>
     <string name="burner_bcc">Bcc</string>
-    <string name="burner_bot_audit_line">Burner ve Bot yeni ve henüz denetlenmedi. Cure53\'ün Kasım 2026 denetimi URnetwork\'ün connect protokolünü, veri düzlemini, oturum şifrelemesini ve eş kimliğini kapsadı; 9 bulgu düzeltildi ve doğrulandı.</string>
     <string name="burner_cancel_send">Göndermeyi iptal et</string>
     <string name="burner_cancel_send_late">Artık beklemede değil, bu yüzden iptal edilemez.</string>
     <string name="burner_categories">Kategoriler</string>
@@ -2543,7 +2535,6 @@
     <string name="calendar_links_default">Varsayılan takvim</string>
     <string name="calendar_links_empty">Bağlı takvim yok</string>
     <string name="calendar_links_failed">Takvimler yüklenemedi</string>
-    <string name="calendar_links_loading">Takvimler yükleniyor</string>
     <string name="calendar_links_read_only">Salt okunur</string>
     <string name="calendar_links_refused">Bu cihaz takvim bağlantılarını okuyamıyor</string>
     <string name="calendar_links_title">Takvimler</string>
@@ -2575,7 +2566,6 @@
     <string name="change">Değiştir</string>
     <string name="change_network_api">Ağ API\'sini değiştir</string>
     <string name="change_network_api_title">Ağ API\'sini değiştir</string>
-    <string name="change_network_name_hint">Ağ adınızı değiştirmek için düzenleme simgesine dokunun</string>
     <string name="change_password">Şifreyi değiştir</string>
     <string name="check_internet">İnternet bağlantınızı kontrol edin</string>
     <string name="check_ip">IP\'mi kontrol et</string>
@@ -2588,7 +2578,6 @@
     <string name="checkout_error_trial_used_account">Bu hesapla daha önce ücretsiz deneme kullanıldı, bu yüzden sizden ücret alınmadı. Ücretsiz günler olmadan abone olmak için tekrar deneyin.</string>
     <string name="checkout_error_trial_used_card">Bu kartla daha önce ücretsiz deneme kullanıldı, bu yüzden sizden ücret alınmadı. Ücretsiz günler olmadan abone olmak için tekrar deneyin.</string>
     <string name="choose_file">Dosya seç</string>
-    <string name="choose_image_file">Görüntü dosyası seç</string>
     <string name="choose_photo">Fotoğraf seç</string>
     <string name="cities">Şehirler</string>
     <string name="claim">Talep et</string>
@@ -2751,10 +2740,7 @@
     <string name="code">Kod</string>
     <string name="collapsed">Daraltıldı</string>
     <string name="coming_soon">Çok yakında</string>
-    <string name="commitment_issues">Bağlanma korkusu mu?</string>
     <string name="community_edition">Topluluk sürümü</string>
-    <string name="community_edition_details">Topluluk sürümüne ücretsiz erişin.</string>
-    <string name="companion">Eşlik eden</string>
     <string name="compute_activity_unread">Ücretler okunamadı.</string>
     <string name="compute_add_credit">Kredi ekle</string>
     <string name="compute_auto_renew_turn_on">Aç</string>
@@ -2797,7 +2783,6 @@
     <string name="compute_charge_asked">İstenen model %1$s</string>
     <string name="compute_charge_overrun">Ayrılan tutardan %1$s fazla</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
-    <string name="compute_checkout_threshold">Bu satın alımla otomatik yüklemeyi aç</string>
     <string name="compute_cloud_checked">Başlattığı her şeyi cihazlarınız denetler.</string>
     <string name="compute_cloud_partly_checked">Çipinin raporunu ve donanım yazılımını cihazlarınız denetler. Başlattığı diğer her şeye Google kefil olur.</string>
     <string name="compute_credit_adjustment">Destek ekibi ekledi</string>
@@ -3040,7 +3025,6 @@
     <string name="connect_optimize_hint">Bağlı sağlayıcıları test eder ve yavaş olanları kaldırır.</string>
     <string name="connect_optimize_none">Kaldırılacak yavaş sağlayıcı yok</string>
     <string name="connect_optimizing">Optimize ediliyor…</string>
-    <string name="connect_options">Bağlantı seçenekleri</string>
     <string name="connect_pill_auto_accessibility">Bağlantı modu Otomatik, Kalite sağlayıcılarını kullanıyor. Hız moduna geç.</string>
     <string name="connect_pill_post_quantum">Kuantum sonrası</string>
     <string name="connect_pill_quality">Kalite</string>
@@ -3069,7 +3053,6 @@
     <string name="connected_apps_wrong_network">Oturum başka bir ağa ait</string>
     <string name="connecting_from">Bağlandığınız bölge</string>
     <string name="connecting_status_indicator">Sağlayıcılara bağlanıyor</string>
-    <string name="connection_mode">Bağlantı modu</string>
     <string name="connection_region">Bağlantı bölgesi</string>
     <string name="connection_region_default_resolvers">Varsayılan çözümleyiciler</string>
     <string name="connection_region_description">Yalnızca uygulamanın URnetwork\'e nasıl ulaştığını etkiler, trafiğinizi etkilemez.</string>
@@ -3110,10 +3093,8 @@
     <string name="connections_suspended">Askıya alındı</string>
     <string name="connections_suspended_detail">Hizmet URnetwork’ü kabul etmeyi bıraktı. Bir şey yapmanız gerekmiyor.</string>
     <string name="connections_use_here">Bu cihazda kullan</string>
-    <string name="connectivity_label">Bağlantı</string>
     <string name="continue_txt">Devam et</string>
     <string name="continue_with_free_plan">Ücretsiz planla devam et</string>
-    <string name="contract">Sözleşme</string>
     <string name="contract_stack_max">maks. %1$s</string>
     <string name="contracts_appear_connected">Bağlı olduğunuzda sözleşmeler burada görünür.</string>
     <string name="contracts_appear_providing">Sağlama sırasında sözleşmeler burada görünür.</string>
@@ -3124,7 +3105,6 @@
     <string name="control_doh_urls">Önyükleme DNS-over-HTTPS sunucuları</string>
     <string name="control_doh_urls_description">URnetwork, kendi sunucularının adlarını DNS-over-HTTPS üzerinden sorgular. Yerleşik sunucular ağınızda engelleniyorsa orada çalışan sunucular ekleyin. URnetwork önce bu sunucuları dener ve bu sunucular söz konusu sorguları görebilir.</string>
     <string name="control_doh_urls_hint">Her satıra https:// ve bir IP adresiyle başlayan bir URL girin, örneğin https://223.5.5.5/dns-query.</string>
-    <string name="control_doh_urls_next_connect">VPN, bir sonraki bağlantıda yeni önyükleme sunucularını kullanır.</string>
     <string name="control_doh_urls_reset">Yalnızca yerleşik sunucuları kullan</string>
     <string name="control_doh_urls_saved">Önyükleme DNS-over-HTTPS sunucuları kaydedildi</string>
     <string name="control_doh_use_china">Çin çözümleyicilerini kullan</string>
@@ -3155,7 +3135,6 @@
     <string name="create_network_waiting">Hesabınız zaten oluşturulmuş olabilir. Tamamlamak için aynı şifreyi girip devam edin.</string>
     <string name="create_network_wallet_sign_in_again">Hesabınız zaten oluşturulmuş olabilir. Devam etmek için cüzdanınızla yeniden giriş yapın.</string>
     <string name="crypto_does_not_renew">Yenilenmez. Süresi dolduğunda yeniden ödeme yapın.</string>
-    <string name="crypto_fine_print_data">Tek seferlik ödeme. Veri bir yıl boyunca geçerli kalır.</string>
     <string name="crypto_fine_print_yearly">Bir yıllık Pro için tek seferlik ödeme. Yenilenmez ve ücretsiz deneme yoktur.</string>
     <string name="crypto_invoice_bitcoin_awaiting_confirmation">Bu fiyat teklifinin süresi doldu. Süre dolmadan gönderdiğiniz bir ödeme, onaylandığında bu fiyattan hesabınıza yansır. Onay 3 saate kadar sürebilir. Ödeme göndermediyseniz başka bir yöntemle ödeyin.</string>
     <string name="crypto_invoice_bitcoin_confirmation_time">Bitcoin ödemelerinin onaylanması 3 saate kadar sürebilir. Fiyat teklifinin süresi dolmadan gönderilen bir ödeme bu fiyattan hesabınıza yansır.</string>
@@ -3204,7 +3183,6 @@
     <string name="custom_dns">Özel DNS</string>
     <string name="daily_data_balance_label">Günlük veri bakiyesi:</string>
     <string name="data">Veri</string>
-    <string name="data_bar_explanation">Uygulamadaki bu çubuk, sağlayıcınızdan ne kadar ücretsiz veri kazandığınızı gösterir. İstediğiniz zaman kontrol edebilir ve kazancınızı en üst düzeye çıkarmak için ayarlarınızı düzenleyebilirsiniz.</string>
     <string name="data_info_available">Kullanabileceğiniz kalan veri.</string>
     <string name="data_info_pending">Açık bağlantılarınız için ayrılmış veri. Bağlantıların kullanmadığı kısım, kapandıklarında iade edilir.</string>
     <string name="data_info_refresh_at">Ücretsiz veri her gün 00:00 UTC\'de yenilenir (%1$s sonra).</string>
@@ -3216,11 +3194,9 @@
     <string name="data_low_body">%1$s kaldı. Ücretsiz veri %2$s sonra yenilenir. UR Pro ayda 10 TiB ekler.</string>
     <string name="data_low_notification_body">%1$s kaldı. Ücretsiz veri %2$s sonra yenilenir.</string>
     <string name="data_low_title">Bugünkü ücretsiz verinizin çoğu kullanıldı</string>
-    <string name="data_usage">Veri kullanımı</string>
     <string name="default_daily_data">Varsayılan olarak her gün %1$s alırsınız.</string>
     <string name="default_option">Varsayılan</string>
     <string name="delete">Sil</string>
-    <string name="delete_account">Hesabı sil</string>
     <string name="delete_account_action">Hesabımı sil</string>
     <string name="delete_account_connections">Hesabınızı silmek şu oturumları da sonlandırır:</string>
     <string name="delete_account_connections_anyway">Yine de sil</string>
@@ -3276,7 +3252,6 @@
     <string name="delivery_review_scope">İnceleyen yalnızca görevi, sonucu ve kanıtları görür. Konuşmayı asla görmez. Bu seçenek açıkken danışman teslimi incelemez.</string>
     <string name="delivery_review_send_anyway">Yine de gönder</string>
     <string name="delivery_review_title">Teslimden önce bağımsız inceleme</string>
-    <string name="dev_behaviour">Davranış</string>
     <string name="dev_blast_radius">Etki yarıçapı</string>
     <string name="dev_blast_radius_detail">Sağlayıcı arızası başına kaybedilen bağlantılar. Ne kadar düşükse o kadar iyi</string>
     <string name="dev_blast_radius_value">Arıza başına %1$s</string>
@@ -3359,7 +3334,6 @@
     <string name="dev_state_proven">kanıtlanmış</string>
     <string name="dev_state_tier">kademe %1$s</string>
     <string name="dev_state_warned">uyarıldı</string>
-    <string name="dev_timing">Zamanlama</string>
     <string name="dev_verdicts_held">Bekletilen kararlar</string>
     <string name="dev_verdicts_held_detail">Sessiz kalan sağlayıcı değil, telefonun kendi yukarı bağlantısı olduğu için bekletilen mahkûmiyetler (yukarı bağlantı / aktarım)</string>
     <string name="dev_verdicts_held_value">%1$d / %2$d</string>
@@ -3511,7 +3485,6 @@
     <string name="done">Bitti</string>
     <string name="dont_see_it">Göremiyor musunuz?</string>
     <string name="dont_send">Gönderme</string>
-    <string name="earn_more_bullet_stay_connected">Her gün bağlı kalın = En fazla %1$s GiB/gün kazanın</string>
     <string name="earning_multipliers">Kazanç çarpanları</string>
     <string name="earnings">Kazançlar</string>
     <string name="earnings_address_placeholder">Bir Bittensor adresi girin</string>
@@ -3526,7 +3499,6 @@
     <string name="edit_device_name">Cihaz adını düzenle</string>
     <string name="edit_emoji">Emojiyi düzenle</string>
     <string name="edit_network_name">Ağ adını düzenle</string>
-    <string name="edit_profile">Profili düzenle</string>
     <string name="edit_split_rule">Bölünmüş tünel kuralını düzenle</string>
     <string name="email_change">E-postayı değiştir</string>
     <string name="email_change_body">Yeni e-posta adresinizi girin. Mevcut e-posta adresinize bir kod, yeni adresinize de başka bir kod göndereceğiz. İkisini de girdiğinizde e-posta adresiniz değişir. Şifreniz aynı kalır.</string>
@@ -3599,7 +3571,6 @@
     <string name="error_deleting_account">Üzgünüz, hesabınız silinirken bir hata oluştu.</string>
     <string name="error_loading_account_plan">Hesap planınız yüklenirken hata oluştu.</string>
     <string name="error_logging_in_please_try_again">Giriş yapılırken hata oluştu, lütfen tekrar deneyin.</string>
-    <string name="error_redeeming_transfer_balance_code">Bakiye kodu kullanılırken hata oluştu</string>
     <string name="error_sending_password_reset_link">Şifre sıfırlama bağlantısı gönderilirken hata oluştu</string>
     <string name="error_sending_verification_code">Doğrulama kodu gönderilirken bir hata oluştu.</string>
     <string name="error_signing_in_with_google">Google ile giriş yapılırken hata oluştu</string>
@@ -3614,7 +3585,6 @@
     <string name="excluded_exit_locations_description">Bağlantılar, birini doğrudan seçmediğiniz sürece bu yerlerdeki çıkışları kullanmaz.</string>
     <string name="expanded">Genişletildi</string>
     <string name="expires">Sona erme</string>
-    <string name="expiry_time">Sona erme zamanı</string>
     <string name="export_logs">Günlükleri dışa aktar</string>
     <string name="extender_address_copied">Genişletici adresi kopyalandı</string>
     <string name="extender_address_label">Genişletici %1$s</string>
@@ -3623,11 +3593,9 @@
     <string name="extender_hosts">Genişletici ana bilgisayarları</string>
     <string name="extender_hosts_hint">Satır başına bir ana bilgisayar adı veya IP adresi. Bunlar keşfedilen genişleticilere eklenir.</string>
     <string name="extender_settings">Genişletici ayarları</string>
-    <string name="extender_settings_next_connect">Tünel, yeni genişletici ayarlarını bir sonraki bağlantıda kullanır.</string>
     <string name="extender_settings_saved">Genişletici ayarları kaydedildi</string>
     <string name="extenders">Genişleticiler</string>
     <string name="extenders_active_of_reserve">%1$d/%2$d</string>
-    <string name="extenders_no_session">Genişleticileri yönetmek için giriş yapın ve bağlanın.</string>
     <string name="extenders_reset_done">Genişleticiler sıfırlandı</string>
     <string name="fast_dns_on_connect">Bağlanırken hızlı DNS</string>
     <string name="fast_dns_on_connect_description">Tünelin DNS\'i başlarken DNS sorgularını yerel ağ üzerinden yanıtlar. Bu, sorgularınızın yerel ağ tarafından görülmesine ve çıkış konumunuzla uyuşmayan yanıtlar alınmasına yol açabilir. Kapalıyken DNS yalnızca tünel üzerinden çözümlenir.</string>
@@ -3797,10 +3765,8 @@
     <string name="finish_signing_in_notice">Bu cihaz hesabınıza girişi henüz tamamlamadı.</string>
     <string name="fixed_ip">Sabit IP</string>
     <string name="fixed_ip_subtitle">Oturum boyunca tek bir çıkışı korur; yalnızca o sağlayıcı çevrimdışı olursa değişir.</string>
-    <string name="forget_password">Şifrenizi mi unuttunuz?</string>
     <string name="forgot_password">Şifrenizi mi unuttunuz?</string>
     <string name="free">Ücretsiz</string>
-    <string name="friends_save_too">Arkadaşlarınız da tasarruf eder — herkes kazanır.</string>
     <string name="gas_key">Gas anahtarı</string>
     <string name="general">Genel</string>
     <string name="generate">Oluştur</string>
@@ -3809,7 +3775,6 @@
     <string name="get_connected">Bağlan</string>
     <string name="get_pro">Pro\'ya geç</string>
     <string name="get_started">Başla</string>
-    <string name="get_urnetwork_free_for_life_by_participating">Katılarak URnetwork\'ü ömür boyu ücretsiz kullanın</string>
     <string name="gift_does_not_renew">Hediye. Yenilenmez.</string>
     <string name="gift_pro_redeemed">Bir yıllık Pro artık sizin.</string>
     <string name="gift_pro_redeemed_queued">Hediye Pro yılınız, mevcut Pro sürenizin ardından %1$s tarihinde başlar.</string>
@@ -3974,7 +3939,6 @@
     <string name="go_app_built_at">Derlenme zamanı</string>
     <string name="go_app_built_by">Derleyen: %1$s</string>
     <string name="go_app_cannot_build_engine">Bu cihazın yazılımı Go uygulamaları için çok eski. Güncelleyin veya başka bir cihaz kullanın.</string>
-    <string name="go_app_cannot_build_play">Uygulamanın bu sürümü Go uygulamalarını derleyemez. Google Play’deki sürüm derleyebilir, bilgisayardaki URnetwork de.</string>
     <string name="go_app_cannot_build_tools">Bu uygulama Go derleyicisi içermiyor. Bunu başka bir cihazınızdaki URnetwork’te derleyebilirsiniz.</string>
     <string name="go_app_changed">Değişti</string>
     <string name="go_app_changes">Kaynak kodda değişenler</string>
@@ -4080,7 +4044,6 @@
     <string name="go_apps_title">Go uygulamaları</string>
     <string name="go_back">Geri dön</string>
     <string name="google">Google</string>
-    <string name="google_auth_btn_text">Google ile giriş yap</string>
     <string name="google_sign_in_method_added">Google giriş yöntemi eklendi</string>
     <string name="gossip_connecting">Bağlanıyor</string>
     <string name="gossip_network">Gossip ağı</string>
@@ -4162,7 +4125,6 @@
     <string name="includes_free_trial_days">%1$d günlük ücretsiz deneme dahil</string>
     <string name="instant_account_failed">Hesap oluşturulamadı. Lütfen tekrar deneyin.</string>
     <string name="instant_account_no_email_password">E-posta veya şifre gerekmez. Hesabınız bir kurtarma ifadesiyle korunur.</string>
-    <string name="insufficient_balance">Yetersiz veri bakiyesi</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">Yükseltmek için önce “Bağlantıyı kes” düğmesine basın; Kill switch açıksa onu da kapatın. Bunları yapana kadar ödeme tamamlanamaz.</string>
     <string name="insufficient_balance_exhausted">Ücretsiz yenilemeye veya yükseltmeye kadar veriniz yok.</string>
     <string name="insufficient_balance_held_notice">Yükseltme yapana veya bağlantıyı kesene kadar trafiğiniz tünelde tutulur.</string>
@@ -4170,7 +4132,6 @@
     <string name="insufficient_balance_refreshes_in">Ücretsiz veri %1$s sonra yenilenir.</string>
     <string name="insufficient_balance_reserved">Açık bağlantılarınız için %1$s ayrılmış durumda. Kullanılmayan kısım, bağlantılar kapandıkça geri verilir.</string>
     <string name="insufficient_balance_will_reconnect">Veri tekrar kullanılabilir olduğunda yeniden bağlanacaksınız.</string>
-    <string name="insufficient_funds">Yetersiz bakiye</string>
     <string name="intro_quick_connect_details">URnetwork\'ü Hızlı Ayarlar üzerinden açıp kapatın ve ana ekranınızdan takip edin.</string>
     <string name="intro_quick_connect_title">Tek dokunuşla bağlanın</string>
     <string name="intro_quick_tile_added">Hızlı Ayarlar\'a eklendi</string>
@@ -4190,7 +4151,6 @@
     <string name="ipv4">IPv4</string>
     <string name="ipv6">IPv6</string>
     <string name="join_community_discord">Topluluğa katılın:</string>
-    <string name="join_solana_wallet">Solana cüzdanıyla katıl</string>
     <string name="join_urnetwork">URnetwork\'e katılın</string>
     <string name="kept_busy">Şu anda kullanımda</string>
     <string name="kept_delete_ask">Bu klasör silinsin mi?</string>
@@ -4278,7 +4238,6 @@
     <string name="leaderboard_tier_top">İlk %%%1$s</string>
     <string name="learn_more">Daha fazla bilgi</string>
     <string name="learn_more_about_multiplier">Çarpan hakkında daha fazla bilgi</string>
-    <string name="learn_more_protocol_page">Protokol sayfasında daha fazla bilgi edinin</string>
     <string name="left_data_body">Bu işlem, önceki oturumların burada bıraktığı e-postaları, kayıtlı giriş bilgilerini, oturumları, dosyaları ve bunların anahtarlarını siler. Yalnızca bu cihazda olanlar, onları kullanan diğer cihazlar için de kalıcı olarak kaybolur. Hesap, başka bir cihazda kaldırana kadar bu cihazı listelemeye devam eder.</string>
     <string name="left_data_erase">Bu cihazın verilerini sil</string>
     <string name="left_data_title">Bu cihazın verileri silinsin mi?</string>
@@ -4341,7 +4300,6 @@
     <string name="local_dns_servers">Yerel DNS sunucuları</string>
     <string name="local_doh_urls">Yerel DoH URL\'leri</string>
     <string name="local_lowercase">yerel</string>
-    <string name="local_provider_safety_description">Ağa bağlıyken yerel bir sağlayıcı çalışır. Bugün 30 binden fazla sağlayıcı var ve bilinen hiçbir güvenlik ya da İSS olayı yaşanmadı. İnsanların sorunsuz bir şekilde katılabilmesine önem veriyoruz ve protokolü güvenliği ön planda tutacak şekilde geliştirdik.</string>
     <string name="local_statistics">Yerel istatistikler</string>
     <string name="login_client_error">İstemcinin kimliği doğrulanırken bir sorun oluştu. Tekrar deneyin.</string>
     <string name="login_client_outcome_unknown">Bu cihazda giriş yapıldığını doğrulayamadık. Tekrar deneyin.</string>
@@ -4400,7 +4358,6 @@
     <string name="manage_devices_this_device">Bu cihaz</string>
     <string name="manage_subscription">Aboneliği yönet</string>
     <string name="member">Üye</string>
-    <string name="method">Yöntem</string>
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Microsoft ile giriş yöntemi eklendi</string>
     <string name="microsoft_sign_in_unavailable">Microsoft ile giriş henüz kullanılamıyor. Başka bir giriş yöntemi deneyin.</string>
@@ -4500,7 +4457,6 @@
     <string name="models_exits_title">Çağrıların çıktığı yer</string>
     <string name="models_exits_unknown">Bu uygulamanın henüz gösteremediği bir yol</string>
     <string name="models_harnesses">Harness\'lerinizde</string>
-    <string name="models_harnesses_coming">Harness\'lerinizin kullandığı modeller, bu uygulama listeleyebildiğinde burada görünür.</string>
     <string name="models_holder">anonim makine sahibi</string>
     <string name="models_local_none">Yapay zekâ modelleri bu cihazda çalışamaz.</string>
     <string name="models_local_none_unread">Yapay zekâ modellerinin bu cihazda çalışıp çalışamayacağı kontrol edilemedi.</string>
@@ -4542,7 +4498,6 @@
     <string name="models_unreadable">Bu ayarlar okunamadı, bu yüzden hiçbir modele izin verilmiyor.</string>
     <string name="models_unsigned">İmzalı bir kaynak tarafından onaylanmadı</string>
     <string name="monthly">Aylık</string>
-    <string name="multiple_ips">Birden fazla IP</string>
     <string name="multiplier">Çarpan</string>
     <string name="name_address_end">Bu adresi kullanmayı bırak</string>
     <string name="name_address_end_line">90 gün daha çalışır. Ondan sonra geri alamazsınız.</string>
@@ -4624,7 +4579,6 @@
     <string name="name_case_withdraw_line">Dosya kapanır ve ad olduğu yerde kalır.</string>
     <string name="name_case_withdraw_title">%1$s talebiniz geri çekilsin mi?</string>
     <string name="name_cases">Dosyalar</string>
-    <string name="name_changed_hands">Bu ad %1$s tarihinde el değiştirdi.</string>
     <string name="name_claim_cancel">Talebi iptal et</string>
     <string name="name_claim_cancel_line">Birinin sahip olduğu bir adı 30 gün sonra yeniden talep edebilirsiniz.</string>
     <string name="name_claim_cancel_title">%1$s talebiniz iptal edilsin mi?</string>
@@ -4718,7 +4672,6 @@
     <string name="name_offer_person">%1$s hakkında bir kişi karar verir.</string>
     <string name="name_open_case">Dosyayı aç</string>
     <string name="name_owner_only">Adı yalnızca bir sahip veya yönetici değiştirebilir.</string>
-    <string name="name_placeholder">Adınız</string>
     <string name="name_reason_brand">Bu, bilinen bir markanın adı.</string>
     <string name="name_reason_claim_open">Zaten açık bir talebiniz var.</string>
     <string name="name_reason_decided">Bu ad hakkında daha önce bir kişi karar vermişti.</string>
@@ -4795,7 +4748,6 @@
     <string name="name_x_open_again">X’i yeniden aç</string>
     <string name="name_x_posts">X, bunun için gerekli kıldığından gönderileri okumamıza izin ister. Bunları asla okumayız ve hiçbir erişimi saklamayız.</string>
     <string name="name_x_title">X’e gitmeden önce</string>
-    <string name="need_more_data_faster">Daha fazla veriye ve daha yüksek hıza mı ihtiyacınız var?</string>
     <string name="net_provided">Net sağlanan</string>
     <string name="netshare_accept">Kabul et</string>
     <string name="netshare_accept_line">Tüm yöneticileriniz ve cihazlarınız paylaşılanları görür. %1$s ağınızın adını görür. Size ait hiçbir şey paylaşılmaz.</string>
@@ -4895,19 +4847,16 @@
     <string name="network_api_domain_help">Örnek: bringyour.com veya kendi alan adınız.</string>
     <string name="network_api_domain_label">Ağ alan adı</string>
     <string name="network_api_enter_domain">Bir ağ alan adı girin</string>
-    <string name="network_api_failed">Başarısız oldu: %1$s</string>
     <string name="network_api_insecure_warning">Uyarı: Bir veya daha fazla özel uç nokta HTTPS/WSS kullanmıyor. Trafik şifrelenmemiş olabilir.</string>
     <string name="network_api_manager_unavailable">Ağ yöneticisi kullanılamıyor</string>
     <string name="network_api_switched_to">Geçiş yapıldı: %1$s</string>
     <string name="network_api_use_default">Varsayılan ağı kullan</string>
-    <string name="network_create_bonus_message">"Biri sizi katılmaya davet etti 🥳 \nBir ağ oluşturarak bonusunuzu alın!"</string>
     <string name="network_disclosures_ack">Bu ağ adına onayla</string>
     <string name="network_menu_badge_no_address">Adres yok</string>
     <string name="network_menu_badge_not_from_here">Buradan erişilemez</string>
     <string name="network_menu_badge_shared_port">Paylaşılan bağlantı noktası</string>
     <string name="network_menu_badge_waiting">Bekliyor</string>
     <string name="network_menu_offline">Çevrimdışı</string>
-    <string name="network_name_check_error">Kullanılamıyor. Mevcut bir ağın adından en az 3 karakter farklı olmalıdır. Benzersiz veya daha uzun bir ad seçin.</string>
     <string name="network_name_check_failed">Kullanılabilirlik kontrol edilemedi. Yine de devam edebilirsiniz.</string>
     <string name="network_name_label">Ağ adı</string>
     <string name="network_name_length_error">Ağ adları en az 6 karakter olmalıdır</string>
@@ -4923,7 +4872,6 @@
     <string name="no">Hayır</string>
     <string name="no_apps_found">Uygulama bulunamadı</string>
     <string name="no_blocked_locations">Engellenen konum yok</string>
-    <string name="no_compatible_wallet_app_found">Bu cihazda uyumlu bir cüzdan uygulaması bulunamadı.</string>
     <string name="no_excluded_exit_locations">Henüz hariç tutulan konum yok. Hariç tutmak için bir ülke, bölge veya şehir arayın.</string>
     <string name="no_extender_reachable">Erişilebilir genişletici yok</string>
     <string name="no_locations_found">Konum bulunamadı</string>
@@ -4934,7 +4882,6 @@
     <string name="no_previous_purchases_were_found">Önceki satın alma işlemi bulunamadı.</string>
     <string name="no_providers_found">Hiçbir sağlayıcı bulamadık.</string>
     <string name="no_redeemed_balance_codes_found">Kullanılmış bakiye kodu bulunamadı</string>
-    <string name="no_solana_wallet_found">Solana ödemesini gerçekleştirecek bir cüzdan uygulaması bulunamadı.</string>
     <string name="no_solana_wallets_found">Solana cüzdanı bulunamadı</string>
     <string name="no_wallets_found_alert_content">Bu cihazda yüklü Solana cüzdanı bulunamadı. Lütfen bir cüzdan yükleyip tekrar deneyin.</string>
     <string name="none">Yok</string>
@@ -5028,7 +4975,6 @@
     <string name="old_versions_when_week">7 gün sonra. O zamana kadar durdurabilirsiniz.</string>
     <string name="on">Açık</string>
     <string name="onboarding_step_of">Adım %1$d, toplam %2$d</string>
-    <string name="one_gib_per_day">1 GiB/gün</string>
     <string name="only_device_enclave">Depolamanız yalnızca bu cihazın kilidini açabildiği bir enklavda. Bu cihazı kaybederseniz içindeki her şey kaybolabilir ve kurtarma kodu işe yaramaz. İkinci bir cihaz ekleyin.</string>
     <string name="only_device_hosted">Bu cihazı kaybederseniz bu hesapta Burner ve Bot’u bir daha kullanamazsınız. Bir kurtarma kodu oluşturun.</string>
     <string name="only_device_store">Bu cihazı kaybederseniz veya uygulamayı silerseniz cihazdaki e-postalar ve oturumlar kaybolur.</string>
@@ -5159,9 +5105,6 @@
     <string name="overrun_title_member">%1$s bütçenizi aştı</string>
     <string name="overrun_total">Son 30 gün · %1$d aşım · toplam fazla %2$s</string>
     <string name="overrun_unread">Sağlayıcılar okunamadı.</string>
-    <string name="paid_in_usdc_on_solana">Solana üzerinde USDC ile ödenir.</string>
-    <string name="participate">Katıl</string>
-    <string name="participate_intro">Ağa katılın ve topluluk sürümüne ücretsiz erişin.</string>
     <string name="password_label">Şifre</string>
     <string name="password_reset_outcome_unknown">Sıfırlama bağlantısının gönderildiğini doğrulayamadık. Başka bir bağlantı istemeden önce gelen kutunuzu kontrol edin.</string>
     <string name="password_support_txt">Şifre en az 12 karakter olmalıdır</string>
@@ -5173,8 +5116,6 @@
     <string name="pay_method_more_coins_a11y">Diğer coinler: %1$s</string>
     <string name="pay_method_unavailable">Geçici olarak kullanılamıyor</string>
     <string name="pay_method_usdc_solana">Solana\'da USDC</string>
-    <string name="pay_with_solana_wallet">Solana cüzdanıyla öde</string>
-    <string name="pay_with_stripe">Stripe ile katıl</string>
     <string name="payment_confirmation_delayed">Onay beklenenden uzun sürüyor. Onaylandığında planınız otomatik olarak güncellenecek — tekrar satın almanıza gerek yok.</string>
     <string name="payment_confirmation_processing">Ödemenizi şu anda onaylıyoruz. Planınız otomatik olarak güncellenecek — herhangi bir şey yapmanıza gerek yok.</string>
     <string name="payment_failed_not_charged">Ödemeniz gerçekleşmedi ve sizden ücret alınmadı. Tekrar deneyin veya başka bir şekilde ödeyin.</string>
@@ -5334,7 +5275,6 @@
     <string name="plans_wait_limit">Sınırın sıfırlanmasını bekle</string>
     <string name="plans_waiting_for_copy">Diğer cihazlarınızdan biri bekleniyor</string>
     <string name="please_try_again">Lütfen tekrar deneyin.</string>
-    <string name="please_wait">Lütfen birkaç dakika bekleyip tekrar deneyin.</string>
     <string name="points">Puan</string>
     <string name="points_earned">Kazanılan puan</string>
     <string name="points_leaderboard_description">Tüm zamanlar boyunca kazanılan puanlar. Bir blok bir haftadır; seri, puan kazanılan ardışık blokları sayar. Puanları verilemeyen veya hâlâ verilmekte olan bir hafta seriyi bozmaz.</string>
@@ -5424,7 +5364,6 @@
     <string name="private_unverified">Onaylanmadı. Hiçbir şey gönderilmedi. Tekrar deneyin.</string>
     <string name="private_use_run">Bu çalıştırma için kullan</string>
     <string name="private_used_at">Son kullanım %1$s</string>
-    <string name="pro_benefits_simple">URnetwork\'ün en iyi sürümü.</string>
     <string name="pro_benefits_tooltip">UR Pro; ayda 10 TiB, sağlayıcıların kalite kademesini, WireGuard, OpenVPN ve SOCKS profillerini ve daha fazla barındırılan proxy ekler.</string>
     <string name="pro_benefits_with_extension">UR Pro; ayda 10 TiB, sağlayıcıların kalite kademesini, tarayıcı uzantısını ve barındırılan proxy\'leri ekler: HTTPS, SOCKS, WireGuard ve OpenVPN.</string>
     <string name="pro_ending_body">Kendiliğinden yenilenmez. Pro\'yu korumak için yenileyin.</string>
@@ -6047,7 +5986,6 @@
     <string name="recovery_code_wrong">Bu, bu cihazın anahtarlarının kurtarma kodu değil.</string>
     <string name="redeem">Kullan</string>
     <string name="redeem_balance_code">Bakiye kodunu kullan</string>
-    <string name="redeem_time">Kullanım zamanı</string>
     <string name="redeemed">Kullanıldı</string>
     <string name="reengage_auto_connect_android">Android, yeniden başlatmadan sonra bile URnetwork\'ü bağlı tutabilir. VPN ayarlarında URnetwork için “Her zaman açık VPN” seçeneğini açın.</string>
     <string name="reengage_auto_connect_android_action">VPN ayarlarını aç</string>
@@ -6065,16 +6003,12 @@
     <string name="reengage_welcome_back_thanks">Bize bildirdiğiniz için teşekkürler.</string>
     <string name="reengage_welcome_back_title">Tekrar hoş geldiniz</string>
     <string name="refer_and_earn">Arkadaşlarını davet et</string>
-    <string name="refer_friends_code_hint">Kodunuzu paylaşın. Arkadaşlarınız kaydolurken bu kodu girer.</string>
-    <string name="refer_friends_detail">Bir arkadaşınızı davet edin: Arkadaşınız uygulamayı 2 gün kullandıktan sonra ikiniz de günde 3 GiB daha fazla alırsınız.</string>
     <string name="refer_friends_header">Arkadaşlarını davet et</string>
-    <string name="refer_friends_increase_free_data">Birkaç arkadaşınızı davet edin ve ücretsiz verinizin arttığını görün.</string>
     <string name="refer_friends_perks">Ömür boyu +%1$s GiB/gün kazanırsınız</string>
     <string name="refer_friends_they_get_data">Arkadaşınız ömür boyu +%1$s GiB/gün kazanır</string>
     <string name="referral">Davet</string>
     <string name="referral_bonus">+%1$d GiB/gün</string>
     <string name="referral_bonus_applied">Davet bonusu uygulandı</string>
-    <string name="referral_code">Davet kodu</string>
     <string name="referral_code_capped">Bu kodun kullanım sınırı doldu</string>
     <string name="referral_code_check_failed">Bu kod kontrol edilemedi. Ağınızı oluşturduğunuzda kontrol edilecek.</string>
     <string name="referral_code_optional">Davet kodu (isteğe bağlı)</string>
@@ -6096,11 +6030,9 @@
     <string name="regions">Bölgeler</string>
     <string name="release_notes">Sürüm notları</string>
     <string name="reliability">Güvenilirlik</string>
-    <string name="reliability_bonus">+%1$.3f GiB/gün</string>
     <string name="reliability_network_event_not_counted">Ağ genelinde olay, hesaba katılmaz</string>
     <string name="reliability_settings">Bant genişliğiyle katkıda bulun</string>
     <string name="reliability_weight">Güvenilirlik ağırlığı</string>
-    <string name="reliability_with_value">Güvenilirlik: %1$.3f</string>
     <string name="remote">Uzak</string>
     <string name="remote_dns_servers">Uzak DNS sunucuları</string>
     <string name="remote_doh_urls">Uzak DoH URL\'leri</string>
@@ -6319,7 +6251,6 @@
     <string name="review_refused">Bu haliyle yapılamaz. Girdiklerinizi kontrol edin.</string>
     <string name="review_text_unread">Bu metin yüklenemedi. Siz okumadan kabul edilemez.</string>
     <string name="route_internet">İnternet</string>
-    <string name="route_local">Bağlantı kesikken yerel trafiğe izin ver</string>
     <string name="route_you">Siz</string>
     <string name="rules">Kurallar</string>
     <string name="run_act_failed_not_sent">Diğer cihaza ulaşılamadı. Hiçbir şey değişmedi.</string>
@@ -6459,9 +6390,7 @@
     <string name="set_up_wrote_down">Yazdım</string>
     <string name="settings">Ayarlar</string>
     <string name="settings_add_quick_tile">Hızlı bağlan kutucuğu ekle</string>
-    <string name="settings_add_quick_tile_description">Hızlı Ayarlar panelinden ve kilit ekranından bağlanın ve bağlantıyı kesin.</string>
     <string name="settings_add_widgets">Ana ekran widget\'ları ekle</string>
-    <string name="settings_add_widgets_description">Hızlı bağlan, veri bakiyesi, küre üzerindeki sağlayıcılar ve başlıca sözleşmeleriniz.</string>
     <string name="settings_approval_admission">Bir cihazı içeri al</string>
     <string name="settings_approval_id">Onay kimliği</string>
     <string name="settings_approval_proposal">Öneri kimliği</string>
@@ -6472,7 +6401,6 @@
     <string name="settings_approvals_recorded">Karar kaydedildi</string>
     <string name="settings_auto_approval_ask">Her seferinde sor</string>
     <string name="settings_auto_approval_check_result">Değişikliğin kaydedilip kaydedilmediğini görmek için geçerli tercihi kontrol edin.</string>
-    <string name="settings_auto_approval_read_only">Bu tercih salt okunurdur.</string>
     <string name="settings_auto_approval_review">Bildirimleri incele</string>
     <string name="settings_auto_approval_review_changed">Geçerli tercihi yeniden inceleyin. Değer veya bildirim değişmiş olabilir.</string>
     <string name="settings_auto_approval_revision">%1$s, düzeltme %2$s</string>
@@ -6541,7 +6469,6 @@
     <string name="share_text_copied">Paylaşım metni kopyalandı</string>
     <string name="shortcut_connect_long">URnetwork\'e bağlan</string>
     <string name="shortcut_disconnect_long">URnetwork bağlantısını kes</string>
-    <string name="show_icon_when_connected">Bağlıyken UR simgesini göster</string>
     <string name="show_kill_switch_exception">Kill switch istisnasını göster</string>
     <string name="show_on_points_leaderboard">Ağ adımı göster</string>
     <string name="sidecar_add_sign_in_first">Bu hesaba geri dönebilmek için önce hesaba bir oturum açma yöntemi ekleyin.</string>
@@ -6605,7 +6532,6 @@
     <string name="sidecar_thread_link_stopped_credit">Kredi eklenene kadar %1$s durduruldu.</string>
     <string name="sidecar_update_required">Bu ağ, URnetwork’ün daha yeni bir sürümünü gerektiriyor</string>
     <string name="sign_in">Giriş yap</string>
-    <string name="sign_in_dgen1">dGEN1 ile giriş yap</string>
     <string name="sign_in_link_details">Yalnızca bu bağlantıyı kendiniz açtıysanız oturum açın: başkasından gelen bir bağlantı sizi onun ağında oturum açtırır.</string>
     <string name="sign_in_link_title">%1$s ağında oturum açılsın mı?</string>
     <string name="sign_in_method_add_failed">Giriş yöntemini ekleyemedik. Tekrar deneyin.</string>
@@ -6751,10 +6677,7 @@
     <string name="skills_withdrawn">Öne çıkan becerilerden kaldırıldı</string>
     <string name="skip">Atla</string>
     <string name="slow_internet">Yavaş internet</string>
-    <string name="slow_internet_body">Ağınız trafiği geciktiriyor. URnetwork hâlâ bağlı.</string>
     <string name="slow_internet_download_delay">İndirme gecikmesi</string>
-    <string name="slow_internet_fallback">Yedek bağlantı</string>
-    <string name="slow_internet_fallback_body">URnetwork, olağan bağlantısı bu ağda kullanılamadığı için daha yavaş bir yedek bağlantı kullanıyor.</string>
     <string name="slow_internet_fallback_short">Yedek</string>
     <string name="slow_internet_fallback_title">Daha yavaş bir yedek bağlantı kullanılıyor</string>
     <string name="slow_internet_poor_signal">Zayıf sinyal</string>
@@ -6811,7 +6734,6 @@
     <string name="sn_payout_schedule">Kazançlar her dönem kesinleşir ve talep ettiğinizde Bittensor coldkey adresinize SN25α olarak ödenir.</string>
     <string name="sn_payout_schedule_times">Bu dönem %1$s tarihinde sona eriyor. Payınızı %2$s ile %3$s arasında talep edin.</string>
     <string name="sn_status_not_finalized">Yayımlanan ödeme yok</string>
-    <string name="solana_one_time_payment">Solana üzerinde USDC ile ödeme, ücretsiz deneme içermeyen tek seferlik yıllık bir ödemedir.</string>
     <string name="solana_payment_still_checking">Solana ödemeniz hâlâ kontrol ediliyor. Ağda onaylanması bir iki dakika sürebilir.</string>
     <string name="solana_sign_in">Solana ile giriş yap</string>
     <string name="solana_wallet">Solana cüzdanı</string>
@@ -6835,11 +6757,9 @@
     <string name="split_rule_preset_microsoft_teams_calls">Microsoft Teams aramaları</string>
     <string name="split_rules">Bölünmüş tünel kuralları</string>
     <string name="split_rules_activity_hint">Bağlıyken yönlendirme etkinliği burada görünür.</string>
-    <string name="split_rules_hint">Aşağıdaki trafiğe dokunarak onu tünelden geçirmeden yerel olarak yönlendirin.</string>
     <string name="split_rules_host_hint">Yukarıdan bir ana bilgisayar ekleyin veya aşağıdaki trafiğe dokunarak onu tünelden geçirmeden yerel olarak yönlendirin.</string>
     <string name="split_rules_info_note_block_cluster">Engelleme, birbiriyle ilişkili ağ kümesinin tamamını kapsar; böylece ilgili trafik birlikte yakalanır. Diğer kurallar yalnızca belirttikleri ana bilgisayarlara ve adreslere uygulanır.</string>
     <string name="split_rules_start_from_preset">Hazır ayarla başla</string>
-    <string name="start_earning_join">Kazanmaya başlamak için ağa katılın</string>
     <string name="start_free_trial">Ücretsiz denemeyi başlat</string>
     <string name="stay">Kal</string>
     <string name="stay_in_touch">İletişimde kalın</string>
@@ -6852,8 +6772,6 @@
     <string name="staying_on_this_exit_through_extender">%1$s adresli genişletici üzerinden bu çıkışta kalıyorsunuz. İkisinden biri çevrimdışı olursa başka bir konum seçin.</string>
     <string name="step_in">Olması gerektiği gibi bir internete adım atın.</string>
     <string name="step_into_the_internet">Olması gerektiği gibi\nbir internete adım atın.</string>
-    <string name="step_one">Adım 1</string>
-    <string name="step_two">Adım 2</string>
     <string name="still_working">Hâlâ devam ediyor…</string>
     <string name="storage_act_check">Bu değişiklik için yanıt gelmedi. Burada görünene bakın.</string>
     <string name="storage_act_refused">Bu değişiklik uygulanamadı.</string>
@@ -7286,7 +7204,6 @@
     <string name="storage_restore_dates_app">Uygulamayı %1$s ile %2$s arasında açın ve 12 kelimenizi yeniden girin. Ondan sonra okuyup yazabilirsiniz. Kelimeleri elinizin altında tutun.</string>
     <string name="storage_restore_device">%1$s tarihinde onaylandı</string>
     <string name="storage_restore_devices">Bu dışa aktarımdaki cihazlar</string>
-    <string name="storage_restore_enter">12 kelimenizi girin</string>
     <string name="storage_restore_erased">O zamandan beri silinenler geri gelir.</string>
     <string name="storage_restore_files_app">Bu, ağınızın tam bir dışa aktarımı değil. Tüm dosyalarıyla birlikte bulunduğu klasörü seçin.</string>
     <string name="storage_restore_folder">Dışa aktarım klasörünü seç</string>
@@ -7453,13 +7370,11 @@
     <string name="support_unreached">Desteğe ulaşılamadı. Şimdi gönderdikleriniz bu cihazda bekler.</string>
     <string name="support_unreadable">Yanıt okunamadı. Yeniden göndermeden önce konuşmayı kontrol edin.</string>
     <string name="support_urnetwork">URnetwork desteği</string>
-    <string name="support_us">Almak yerine veren yeni tür bir ağ kurmamıza destek olun.</string>
     <string name="support_write">Desteğe yazın</string>
     <string name="supporter">Pro</string>
     <string name="svc_start_action">Başlat</string>
     <string name="switch_account">Hesap değiştir</string>
     <string name="switch_account_details">%1$s ağıyla bağlantıyı kesip hesap değiştirmek istiyor musunuz?</string>
-    <string name="sync_device_location_with_oldest_provider">Cihaz konumunu en uzun süredir bağlı sağlayıcıyla eşitle</string>
     <string name="sync_device_location_with_provider">Cihaz konumunu sağlayıcıyla eşitle</string>
     <string name="system_stop_notice">VPN Android tarafından durduruldu</string>
     <string name="take_back_admitted">Başka bir cihaz bu cihazı onayladı, bu yüzden artık geri dönemezsiniz.</string>
@@ -7683,9 +7598,7 @@
     <string name="team_charges_off_title">Başkalarının siteleri için ödeme durdurulsun mu?</string>
     <string name="team_charges_who">Bunu bir sahip, yönetici veya faturalandırma yöneticisi değiştirebilir.</string>
     <string name="team_create_continuity">Mevcut kişisel ağını yükselt. Cihazlar, adresler ve postalar aynı ağda kalır ve ağın ilk sahibi olursun.</string>
-    <string name="team_create_credit">Kişisel ağ yükseltildiğinde kullanılmayan Pro günleri alacak olarak hesaba geçirilir.</string>
     <string name="team_create_features">Kişi ve cihaz ekleyin, her role kendi adres aralığını verin, kendi oturum açma sisteminizi ve alan adınızı kullanın. Her koltuk takımın sınırlarını yaklaşık bir Pro planının sağladığı kadar artırır.</string>
-    <string name="team_create_seats">Google Play aboneliği üç koltuk içerir. Ek koltuklar ur.io üzerinden satılır.</string>
     <string name="team_custom_domain">Özel alan adı</string>
     <string name="team_delete_action">Ekibi sil</string>
     <string name="team_delete_effect">%1$s silindiğinde verileri kaldırılır ve tüm üyelerin erişimi sona erer. Herkes kendi hesabını korur.</string>
@@ -7951,10 +7864,8 @@
     <string name="team_removals_owed">İmzalanacak kaldırmalar</string>
     <string name="team_remove">Ekipten kaldır</string>
     <string name="team_remove_agents">Ekipte kalan ajanlar</string>
-    <string name="team_remove_agents_count">Bu kişinin kalan aracıları: %1$s</string>
     <string name="team_remove_anyway">Bunu okudum. Yine de kaldır.</string>
     <string name="team_remove_devices">Erişimi kaybedecek cihazlar</string>
-    <string name="team_remove_devices_count">Erişimini kaybeden cihazlar: %1$s</string>
     <string name="team_remove_effect">Tüm cihazlarında bu ekibe erişimini kaybeder. Kendi hesabı kalır.</string>
     <string name="team_remove_invites">Gönderdiği veya aldığı açık davetler de sona erer.</string>
     <string name="team_remove_keeps">Bu kişinin cihazları bu ağdan yeni bir şey almaz. Daha önce indirdikleri onlarda kalır.</string>
@@ -8436,7 +8347,6 @@
     <string name="templates_without_rule">Kural olmadan</string>
     <string name="templates_without_skill">Beceri olmadan</string>
     <string name="templates_wordings">Kural varken ve yokken</string>
-    <string name="test_animation">Animasyonu test et</string>
     <string name="thanks_for_building_the_new_internet_with_us">Yeni interneti bizimle birlikte kurduğunuz için teşekkürler</string>
     <string name="thanks_for_the_feedback">Geri bildiriminiz için teşekkürler!</string>
     <string name="this_region">bu bölge</string>
@@ -8447,10 +8357,8 @@
     <string name="thread_search_passed_unavailable">%1$s yanıt vermedi, bu yüzden %2$s yanıtladı. %1$s de aramayı okumuş olabilir.</string>
     <string name="tile_status_connected">Bağlı</string>
     <string name="tile_status_disconnected">Bağlantı kesildi</string>
-    <string name="title_login">Giriş yap</string>
     <string name="top200">Top 200</string>
     <string name="top200_bound_detail">Emisyon doğrudan coldkey adresinize ödenir. Bir bağlama en fazla 12 dönem sürer, sonra yenilenmesi gerekir.</string>
-    <string name="top200_bound_status">UID %1$d · sıra #%2$d</string>
     <string name="top200_claim_again_body">Başka bir madencinin kaydı sizinkinin yerini aldı. Yeniden talep ederseniz kayıt ücretini tekrar ödersiniz ve bu ücret iade edilmez.</string>
     <string name="top200_claim_again_title">Yerinizi kaybettiniz</string>
     <string name="top200_claim_choosing_body">Bu, talep ettikten sonra yaklaşık 12 saat sürer. Cihazlarınız kendini bildirir, ardından URnetwork her IP öneki için birini seçer. Tamamlamak için bundan sonra uygulamayı yeniden açın.</string>
@@ -8522,7 +8430,6 @@
     <string name="top200_claim_window_title">Kayıt daha sonra açılır</string>
     <string name="top200_copy_address">Adresi kopyala</string>
     <string name="top200_demotion_warning">Skorunuz çıkarılma eşiğine yakın. Yerinizi korumak için yönlendirilebilir IP\'ler ekleyin.</string>
-    <string name="top200_detail">Ağınız, yönlendirilebilir IP çeşitliliğinde üst sıra yerleri arasında yaklaşık #%1$d / %2$d sırada. Üst sıradaki madenciler her tempoda yerel olarak SN25α kazanır.</string>
     <string name="top200_sign_action">Bu cihazla imzala</string>
     <string name="top200_sign_binding">Filo bağlamasını imzala</string>
     <string name="top200_sign_binding_label">İmzalanacak bağlama</string>
@@ -8543,15 +8450,10 @@
     <string name="top200_sign_paste">Yapıştır</string>
     <string name="top200_sign_review">İmzalamadan önce filo kimliği, hotkey ve dönemlerin Top 200 sayfasıyla eşleştiğini kontrol edin.</string>
     <string name="top200_sign_this_device">Bu cihaz</string>
-    <string name="top200_you_qualify">Uygunsunuz</string>
     <string name="top_matches">En iyi eşleşmeler</string>
-    <string name="total_account_points">Toplam hesap puanı</string>
-    <string name="total_clients">Toplam istemci</string>
     <string name="total_referrals">Toplam davet</string>
     <string name="traffic_dns">Trafik DNS\'i</string>
     <string name="transaction">İşlem</string>
-    <string name="transfer">Transfer et</string>
-    <string name="transfer_funds">Para transfer et</string>
     <string name="transfer_submitted">Transfer gönderildi</string>
     <string name="transfer_submitted_details">Transferiniz başlatıldı ve işlem zincir üzerinde gerçekleştiğinde tamamlanacak.</string>
     <string name="transport">Aktarım</string>
@@ -8586,7 +8488,6 @@
     <string name="trial_used_card_body">Bu kartla daha önce ücretsiz deneme kullanıldı, bu yüzden yenisini başlatmadık. Sizden ücret alınmadı. Şimdi abone olmak ister misiniz?</string>
     <string name="trial_used_title">Ücretsiz deneme zaten kullanıldı</string>
     <string name="try_again">Tekrar dene</string>
-    <string name="try_guest_mode">Misafir modunu dene</string>
     <string name="tuning_about">Yaklaşık %1$s</string>
     <string name="tuning_about_most">Yaklaşık %1$s, en çok %2$s</string>
     <string name="tuning_again">Yeniden ince ayar yap</string>
@@ -8744,12 +8645,10 @@
     <string name="unsent_there_unread">Diğer sürüm şu anda okunamıyor.</string>
     <string name="unsent_title">Depolama alanınızda olmayan değişiklikler</string>
     <string name="unstable_connection">Kararsız bağlantı</string>
-    <string name="unstable_providers_warning">* (kararsız olabilir)</string>
     <string name="update">Güncelle</string>
     <string name="update_notification_settings">Bildirim izinlerini Android ayarlarınızdan güncelleyin</string>
     <string name="update_referral_network">Davet ağını güncelle</string>
     <string name="upgrade_now">Şimdi yükselt</string>
-    <string name="upgrade_subscription">Aboneliği yükselt</string>
     <string name="usdc_solana_network_only">USDC\'yi yalnızca Solana ağında gönderin. Başka herhangi bir ağda gönderilen USDC yerine ulaşmaz.</string>
     <string name="use_extender_settings">Genişletici ayarlarını kullan</string>
     <string name="use_most_stable_provider">En kararlı sağlayıcı kullanılıyor</string>
@@ -8764,9 +8663,6 @@
     <string name="verified_project_on">%1$s üzerinde doğrulanmış proje</string>
     <string name="verify_error">Bir sorun oluştu. Tekrar deneyin.</string>
     <string name="verify_input_invalid">Doğrulama kodunuz kontrol edilirken bir sorun oluştu.</string>
-    <string name="verify_seeker">Seeker cihazını doğrula</string>
-    <string name="verify_seeker_token_btn">Seeker ön sipariş token\'ını doğrula</string>
-    <string name="verify_send_error">Hata</string>
     <string name="verify_send_outcome_unknown">Kodun gönderildiğini doğrulayamadık. Başka bir kod istemeden önce gelen kutunuzu kontrol edin.</string>
     <string name="version_info">Sürüm ve derleme bilgileri</string>
     <string name="via_exit">%1$s üzerinden</string>
@@ -8800,7 +8696,6 @@
     <string name="vless_server_address">Sunucu adresi</string>
     <string name="vless_server_name">Sunucu adı (SNI)</string>
     <string name="vless_settings_description">Doğrudan bağlantılar engellendiğinde URnetwork\'e kendi VLESS sunucunuz üzerinden bağlanın. URnetwork\'e giden trafiğiniz uçtan uca şifreli kalır.</string>
-    <string name="vless_settings_next_connect">VPN, bir sonraki bağlantıda yeni VLESS ayarlarını kullanır.</string>
     <string name="vless_settings_saved">VLESS ayarları kaydedildi</string>
     <string name="vless_short_id">Kısa kimlik</string>
     <string name="vless_user_id">Kullanıcı kimliği (UUID)</string>
@@ -8865,13 +8760,11 @@
     <string name="widget_connect_once">Trafiğinizi burada görmek için bir kez bağlanın</string>
     <string name="widget_connect_to_see_contracts">Sözleşmelerinizi görmek için bağlanın</string>
     <string name="widget_contracts_description">Başlıca istemci sözleşmeleriniz, gelip gittikçe akış halinde.</string>
-    <string name="widget_control_description">URnetwork VPN\'e bağlanın veya bağlantıyı kesin.</string>
     <string name="widget_dashboard_description">Veri bakiyesi, bağlı konum ve trafik, Hızlı bağlan ile birlikte.</string>
     <string name="widget_globe_description">Bağlı sağlayıcılarınız küre üzerinde.</string>
     <string name="widget_more_providers">+%1$d daha</string>
     <string name="widget_no_contracts">Sözleşme yok</string>
     <string name="widget_no_providers">Sağlayıcı yok</string>
-    <string name="widget_not_providing">Sağlama yapılmıyor</string>
     <string name="widget_not_signed_in">Giriş yapılmadı</string>
     <string name="widget_open">Aç</string>
     <string name="widget_open_to_set_up">Kurulum için URnetwork\'ü açın</string>
@@ -8881,7 +8774,6 @@
     <string name="widget_provider_mode_title">Sağlayıcı · %1$s</string>
     <string name="widget_provider_stats_when_enabled">Sağlayıcı istatistikleri, sağlayıcı etkinleştirildiğinde görünecek.</string>
     <string name="widget_quick_tile_added">Hızlı bağlan kutucuğu eklendi</string>
-    <string name="widget_toggle_intent_title">URnetwork VPN\'i aç/kapat</string>
     <string name="widget_traffic_today">Bugünkü trafik</string>
     <string name="widget_updated_ago">%1$s güncellendi</string>
     <string name="widget_updated_just_now">Az önce güncellendi</string>
@@ -9012,14 +8904,6 @@
         <item quantity="one">%1$d başarısız</item>
         <item quantity="other">%1$d başarısız</item>
     </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">yaklaşık %1$d sa kaldı</item>
-        <item quantity="other">yaklaşık %1$d sa kaldı</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">yaklaşık %1$d dk kaldı</item>
-        <item quantity="other">yaklaşık %1$d dk kaldı</item>
-    </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d atlandı</item>
         <item quantity="other">%1$d atlandı</item>
@@ -9108,10 +8992,6 @@
         <item quantity="one">%1$d sağlayıcıya bağlı</item>
         <item quantity="other">%1$d sağlayıcıya bağlı</item>
     </plurals>
-    <plurals name="contract_count">
-        <item quantity="one">%1$d sözleşme</item>
-        <item quantity="other">%1$d sözleşme</item>
-    </plurals>
     <plurals name="deleted_network_unread">
         <item quantity="one">Buradaki %1$d oturumda kaydedilmemiş çalışma olup olmadığı denetlenemedi. Varsa o da silinir.</item>
         <item quantity="other">Buradaki %1$d oturumda kaydedilmemiş çalışma olup olmadığı denetlenemedi. Varsa o da silinir.</item>
@@ -9151,10 +9031,6 @@
     <plurals name="gossip_events_per_minute">
         <item quantity="one">%1$d olay/dk</item>
         <item quantity="other">%1$d olay/dk</item>
-    </plurals>
-    <plurals name="host_count">
-        <item quantity="one">%1$d ana bilgisayar</item>
-        <item quantity="other">%1$d ana bilgisayar</item>
     </plurals>
     <plurals name="import_extenders_imported">
         <item quantity="one">%1$d genişletici içe aktarıldı</item>

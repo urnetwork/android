@@ -66,6 +66,8 @@ internal data class ComputeBarUi(
     val shown: Boolean = false,
     val read: KitShown = kitShown("loading", "", false),
     val usedNanoUsd: Long = 0,
+    // the day the used part counts from, "2026-12-14"; empty while it isn't known
+    val sinceDay: String = "",
     val setAsideNanoUsd: Long = 0,
     // under 0 for a balance that ran under
     val availableNanoUsd: Long = 0,

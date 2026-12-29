@@ -248,6 +248,17 @@ func TestStoragePageHasEachStateOfTheSdk(t *testing.T) {
 	}
 }
 
+// Why a choice about a change that isn't in the storage did nothing (ST20). A full device's reason was told as "That didn't
+// work", which the person can only try again.
+func TestUnsentChangesHaveEachErrorOfTheSdk(t *testing.T) {
+	page := storageBarKotlin(t, "account/storage/UnsentScreen.kt")
+	errors := storageBarBetween(t, page, "fun unsentError(id: String): Int = when (id) {", "\n}")
+	storageBarBranches(t, errors, "sidecar_storage_conflicts.go", `(?m)^\s*(SidecarStorageConflictError\w+)\s*=\s*"\w+"`, "SidecarStorageConflictErrorFailed", "unsentError tells it as a failure")
+	if !strings.Contains(errors, "Sdk.SidecarStorageConflictErrorNoRoom -> R.string.unsaved_queue_full") {
+		t.Error("a device with no room for more changes doesn't say so")
+	}
+}
+
 // How a device's full copy stands (ST17), and that the holder may only be locked, which is why no copy can take its place.
 func TestFullCopiesHaveEachStateOfTheSdk(t *testing.T) {
 	const file = "sidecar_storage_copies_view_controller.go"
