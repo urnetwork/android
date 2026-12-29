@@ -49,7 +49,7 @@ object StripeSheetRequest {
                     callback(
                         null,
                         if (refused != null && refused.line == Sdk.StripeRefusedStartLineTrial) {
-                            StripeSheetFailure.TrialLimit(refused.retryAt.unixMilli())
+                            StripeSheetFailure.TrialLimit(refused.retryTimeUnixMillis)
                         } else {
                             StripeSheetFailure.Refused(result.error.code ?: "", result.error.message ?: "")
                         },

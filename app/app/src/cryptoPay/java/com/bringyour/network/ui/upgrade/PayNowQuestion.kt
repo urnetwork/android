@@ -48,7 +48,7 @@ fun rememberPurchaserThatAsks(planViewModel: PlanViewModel, purchaser: PlanPurch
                 if (question == null) {
                     purchaser.payNow(presentation)
                 } else {
-                    asked = PayNowQuestion(presentation, question.firstYear, question.retryAt?.unixMilli())
+                    asked = PayNowQuestion(presentation, question.firstYear, question.retryTimeUnixMillis)
                 }
             },
             purchase = purchaser.purchase,
@@ -56,11 +56,11 @@ fun rememberPurchaserThatAsks(planViewModel: PlanViewModel, purchaser: PlanPurch
     }
 }
 
-/** The question for the prices of [presentation]; [retryAtMillis] is null when the server didn't say when. */
+/** The question for the prices of [presentation]; [retryAtMillis] is 0 when the server didn't say when. */
 private class PayNowQuestion(
     val presentation: PlanPresentation,
     val firstYear: Boolean,
-    val retryAtMillis: Long?,
+    val retryAtMillis: Long,
 )
 
 @Composable
@@ -72,8 +72,8 @@ private fun PayNowDialog(question: PayNowQuestion, onPay: () -> Unit, onWait: ()
         title = { Text(stringResource(id = R.string.trial_refused_pay_title, price)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                question.retryAtMillis?.let { millis ->
-                    Text(stringResource(id = R.string.trial_refused_pay_time, CheckoutRefusal.retryTime(millis, locale)))
+                if (question.retryAtMillis != 0L) {
+                    Text(stringResource(id = R.string.trial_refused_pay_time, CheckoutRefusal.retryTime(question.retryAtMillis, locale)))
                 }
                 Text(
                     if (question.firstYear) yearlyBilledTodayTerms(question.presentation)
