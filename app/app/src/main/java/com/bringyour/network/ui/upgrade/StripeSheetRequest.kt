@@ -48,10 +48,12 @@ object StripeSheetRequest {
                     val refused = Sdk.stripePaymentSheetRefusedStart(result.error, plan == PlanType.YEARLY && !skipTrial)
                     callback(
                         null,
-                        if (refused != null && refused.line == Sdk.StripeRefusedStartLineTrial) {
-                            StripeSheetFailure.TrialLimit(refused.retryTimeUnixMillis)
-                        } else {
-                            StripeSheetFailure.Refused(result.error.code ?: "", result.error.message ?: "")
+                        when {
+                            refused != null && refused.line == Sdk.StripeRefusedStartLineTrial ->
+                                StripeSheetFailure.TrialLimit(refused.retryTimeUnixMillis)
+                            refused != null && refused.line == Sdk.StripeRefusedStartLineGeneral ->
+                                StripeSheetFailure.PurchaseLimit(refused.retryTimeUnixMillis)
+                            else -> StripeSheetFailure.Refused(result.error.code ?: "", result.error.message ?: "")
                         },
                         GuestAccount.purchaseRefusal(result.error.code),
                     )

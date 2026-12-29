@@ -118,6 +118,9 @@ class SkipTrialWiringTest {
         for (key in listOf("trial_refused_pay_title", "trial_refused_pay_charge", "trial_refused_pay_now")) {
             assertTrue(key, asks.contains("R.string.$key, price)"))
         }
+        // with the welcome offer the text names today's price and every later year's
+        assertTrue(asks.contains("if (question.firstYear) stringResource(id = R.string.trial_refused_pay_charge_offer, price, laterPrice)"))
+        assertTrue(asks.contains("val laterPrice = question.presentation.offer?.regularYearPrice ?: question.presentation.yearlyPrice"))
     }
 
     /** The question's other way never does nothing: its purchase starts once the refusal is gone, and outlasts it. */

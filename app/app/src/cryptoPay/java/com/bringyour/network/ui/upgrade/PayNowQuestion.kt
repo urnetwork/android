@@ -67,6 +67,7 @@ private class PayNowQuestion(
 private fun PayNowDialog(question: PayNowQuestion, onPay: () -> Unit, onWait: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val price = question.presentation.offer?.firstYearPrice ?: question.presentation.yearlyPrice
+    val laterPrice = question.presentation.offer?.regularYearPrice ?: question.presentation.yearlyPrice
     FoldSafeAlertDialog(
         onDismissRequest = onWait,
         title = { Text(stringResource(id = R.string.trial_refused_pay_title, price)) },
@@ -76,7 +77,7 @@ private fun PayNowDialog(question: PayNowQuestion, onPay: () -> Unit, onWait: ()
                     Text(stringResource(id = R.string.trial_refused_pay_time, CheckoutRefusal.retryTime(question.retryAtMillis, locale)))
                 }
                 Text(
-                    if (question.firstYear) yearlyBilledTodayTerms(question.presentation)
+                    if (question.firstYear) stringResource(id = R.string.trial_refused_pay_charge_offer, price, laterPrice)
                     else stringResource(id = R.string.trial_refused_pay_charge, price)
                 )
             }

@@ -43,6 +43,9 @@ class CheckoutRefusalTest {
             TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"))
             val evening = shown(retryAt).replace('\u202f', ' ')
             assertEquals("string resource ${R.string.trial_refused_try_after} with Dec 30, 2026, 10:11 PM", evening.replace(" at ", ", "))
+            // a limit on every card purchase has a line of its own
+            val anyCard = shown(StripeSheetFailure.PurchaseLimit(1798639860000)).replace('\u202f', ' ')
+            assertEquals("string resource ${R.string.purchase_refused_try_after} with Dec 30, 2026, 10:11 PM", anyCard.replace(" at ", ", "))
         } finally {
             TimeZone.setDefault(zone)
         }

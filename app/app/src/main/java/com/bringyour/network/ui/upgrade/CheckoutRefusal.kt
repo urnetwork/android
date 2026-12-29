@@ -27,6 +27,12 @@ sealed interface StripeSheetFailure {
     data class TrialLimit(val retryAtMillis: Long) : StripeSheetFailure
 
     /**
+     * Too many card purchases were started, with a free trial or without one
+     * (Sdk.StripeRefusedStartLineGeneral): when to try again. Nothing was charged.
+     */
+    data class PurchaseLimit(val retryAtMillis: Long) : StripeSheetFailure
+
+    /**
      * No answer: the sdk's kind of the call's error (Sdk.ApiErrorKind*), never
      * its text, which is Go's or a raw response body.
      */
@@ -132,6 +138,8 @@ object CheckoutRefusal {
             is StripeSheetFailure.Refused -> refusedMessage(failure.code, failure.words, screenLine) { id -> text(id, emptyArray()) }
             is StripeSheetFailure.TrialLimit ->
                 text(R.string.trial_refused_try_after, arrayOf(retryTime(failure.retryAtMillis, locale)))
+            is StripeSheetFailure.PurchaseLimit ->
+                text(R.string.purchase_refused_try_after, arrayOf(retryTime(failure.retryAtMillis, locale)))
             // busy or sign in again by the sdk's kind, else that nothing was charged
             is StripeSheetFailure.NoAnswer -> text(startFailedLine(failure.errorKind), emptyArray())
         }
