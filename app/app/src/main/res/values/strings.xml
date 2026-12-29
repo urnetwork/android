@@ -532,15 +532,19 @@
     <string name="approval_field_service">Service</string>
     <string name="approval_field_session">Session</string>
     <string name="approval_field_setting">Setting</string>
+    <string name="approval_field_setup_minutes">Setup may take (minutes)</string>
     <string name="approval_field_setup_sites">Sites it needs for setup</string>
     <string name="approval_field_severity">How serious it is</string>
     <string name="approval_field_shares">What is shared</string>
     <string name="approval_field_signs_out">Also signs out</string>
     <string name="approval_field_size">Machine size</string>
     <string name="approval_field_socket_name">Answers as</string>
+    <string name="approval_field_spend_limit">Spending limit</string>
     <string name="approval_field_strangers">Strangers can reach it</string>
     <string name="approval_field_support_item">Continues</string>
     <string name="approval_field_support_kind">About</string>
+    <string name="approval_field_support_rating">Stars</string>
+    <string name="approval_field_support_worked">The fix works</string>
     <string name="approval_field_tag">Tag</string>
     <string name="approval_field_tainted">Read outside content</string>
     <string name="approval_field_takes">What it’s for</string>
@@ -665,6 +669,9 @@
     <string name="approval_note_does_delete_enclave">The machine is destroyed with everything on it, and its settings are erased.</string>
     <string name="approval_note_does_delete_record">This deletes every record that has this name and type.</string>
     <string name="approval_note_does_delete_ref">This push deletes a branch or a tag on the git host.</string>
+    <string name="approval_note_does_expose_addresses">Devices that your network’s policy allows can reach the addresses named here through this device after this.</string>
+    <string name="approval_note_does_expose_internet">Devices that your network’s policy allows can use the internet through this device after this.</string>
+    <string name="approval_note_does_expose_port">Devices that your network’s policy allows can reach the port named here through this device after this.</string>
     <string name="approval_note_does_finish_work">Approving merges and pushes this work as the plan here says.</string>
     <string name="approval_note_does_git_away">A cloud computer needs this repository now. Your SSH key stays on your devices, and none of them answered. Keep the app open after you approve.</string>
     <string name="approval_note_does_git_cloud">Agents on your cloud computers can read this repository from now on. What they read there can reach the internet.</string>
@@ -693,6 +700,7 @@
     <string name="approval_note_does_push">Approving sends this push to the git host, once.</string>
     <string name="approval_note_does_push_again">This session has asked for this same push before.</string>
     <string name="approval_note_does_raise_budget">Up to the new budget can be spent after this.</string>
+    <string name="approval_note_does_receive_mail">This device receives your network’s mail after this.</string>
     <string name="approval_note_does_recover_ask">Somebody used this person’s recovery code. Ask them in another way whether it was them.</string>
     <string name="approval_note_does_recover_cosign">The new device gets in once three days have passed and enough admins have signed, unless an Owner or another device of this person stops it.</string>
     <string name="approval_note_does_recover_from">The device can get in from %1$s.</string>
@@ -758,6 +766,7 @@
     <string name="approval_note_signs_out_browser">This also signs out %1$s, last used on %2$s.</string>
     <string name="approval_note_signs_out_their_browser">This also signs out their browser %1$s, last used on %2$s.</string>
     <string name="approval_note_support_files">The files in this message can’t be shown here.</string>
+    <string name="approval_note_support_image">A file in this message is an image. What it carries beside its picture, like a comment, is sent too and isn’t shown here.</string>
     <string name="approval_note_support_readers">URnetwork’s support, and the companies its disclosure names, will read this message.</string>
     <string name="approval_note_support_readers_own">A person on URnetwork’s support team and an AI agent on our own machines will read this message.</string>
     <string name="approval_note_support_readers_person">A person on URnetwork’s support team will read this message.</string>
@@ -812,9 +821,11 @@
     <string name="approval_word_major">Major issue</string>
     <string name="approval_word_may_answer">Answer connections to this name</string>
     <string name="approval_word_may_connect">Connect to it</string>
+    <string name="approval_word_may_prompt_agent">Give one session tasks and stop them</string>
     <string name="approval_word_may_publish">Publish at this address</string>
     <string name="approval_word_may_route">Carry traffic to these addresses</string>
     <string name="approval_word_may_run_agents">Start and answer agents there</string>
+    <string name="approval_word_may_see_agent">See whether one session works or waits</string>
     <string name="approval_word_merge_push">Merge and push</string>
     <string name="approval_word_monday">Monday</string>
     <string name="approval_word_network_members">Members of your network</string>
@@ -6674,6 +6685,9 @@
     <string name="sign_out_storage_hosted">URnetwork keeps your network’s storage. It stays there.</string>
     <string name="sign_out_storage_moving">Your storage is being moved. This device can leave your network once that’s finished. You can still sign out and leave everything here.</string>
     <string name="sign_out_storage_own">Only this device uses this network’s storage. Signing out deletes it for good: files, mail, saved logins and sessions. URnetwork has no copy.</string>
+    <string name="sign_out_storage_removed">This device was removed from your network and still has the storage it kept. Signing out deletes it for good: files, mail, saved logins and sessions. URnetwork has no copy. To keep what was saved only here, export it first.</string>
+    <string name="sign_out_storage_removed_others">Others used this storage too: %1$s. What they saved only here is deleted with it.</string>
+    <string name="sign_out_storage_removed_servers">URnetwork says that this device was removed from your network. Its own records don’t say so. Signing out deletes the storage on it for good: files, mail, saved logins and sessions. URnetwork has no copy. To keep what was saved only here, export it first.</string>
     <string name="sign_out_storage_shared">Others use your network’s storage on this device: %1$s. So this device has to stay in your network. You can still sign out and leave everything here.</string>
     <string name="sign_out_storage_shared_reach">They can’t reach it until you sign in again.</string>
     <string name="sign_out_storage_title">Delete this network’s storage?</string>
@@ -6682,6 +6696,7 @@
     <string name="sign_out_unlock_first">Unlock Burner and Bot first, then sign out.</string>
     <string name="sign_out_unsaved_changes_unknown">Changes that aren’t in your storage yet couldn’t be counted. Signing out deletes them.</string>
     <string name="sign_out_unsaved_unknown">Some sessions couldn’t be checked. They may have work that isn’t saved.</string>
+    <string name="sign_up_password_retired">The password from the sign-up no longer works, because the code was entered on another network. Set a new one for your next sign-in.</string>
     <string name="site_app_contracts">Contracts</string>
     <string name="site_app_email">Email</string>
     <string name="site_app_phone">Phone</string>
@@ -6916,8 +6931,11 @@
     <string name="still_working">Still working…</string>
     <string name="storage_act_check">No answer came for that change. Check what’s shown here.</string>
     <string name="storage_act_refused">That change didn’t go through.</string>
+    <string name="storage_apart_further">Another device keeps your network’s storage now. It doesn’t have everything this one has read, so this device stays with what it has. To use the storage there, first save elsewhere what only this device has, then sign out and sign in again.</string>
     <string name="storage_apart_keeps_own">This device keeps its own storage. Its files can’t move to your network’s storage yet, so your other devices don’t show them.</string>
     <string name="storage_apart_outside">This device keeps its own storage. It can’t join your network’s storage yet, so your other devices don’t show what you save here.</string>
+    <string name="storage_apart_signed_out">This device was signed out of your network. If another device went on with your storage, it doesn’t have what was saved only here. That is still on this device, and you can export it.</string>
+    <string name="storage_apart_some_left">Not everything from this device could be added to your network’s storage. It’s still on this device:</string>
     <string name="storage_aside_delete_body">It holds what this device stored until %1$s: files, mail, saved logins and sessions.</string>
     <string name="storage_aside_delete_final">After this, this device can’t go back to it.</string>
     <string name="storage_aside_row">Storage this device used before</string>
@@ -7015,9 +7033,9 @@
     <string name="storage_copy_take_over">Use this copy</string>
     <string name="storage_copy_take_over_body">%1$s keeps your network’s storage from now on, and %2$s loses its access to your network.</string>
     <string name="storage_copy_take_over_checking">Checking what this copy doesn’t have</string>
-    <string name="storage_copy_take_over_time">The copy is from %1$s. What was saved only on %2$s after that is gone.</string>
+    <string name="storage_copy_take_over_time">The copy is from %1$s. What was saved only on %2$s after that isn’t in it and stays on that device.</string>
     <string name="storage_copy_take_over_title">Use the copy on %1$s?</string>
-    <string name="storage_copy_take_over_unfinished">This copy was never finished. What it doesn’t have is gone.</string>
+    <string name="storage_copy_take_over_unfinished">This copy was never finished. What it doesn’t have stays on the lost device.</string>
     <string name="storage_copy_taking_over">%1$s is taking over your storage</string>
     <string name="storage_copy_title">Full copies</string>
     <string name="storage_copy_took_over">Your network’s storage is on %1$s now.</string>
@@ -7054,6 +7072,7 @@
     <string name="storage_end_today">The last day has come. URnetwork can delete what you stored at any moment.</string>
     <string name="storage_end_what">That’s your files and mail, your agents’ sessions and notes, and the passwords and keys you saved. Your account, devices and settings stay.</string>
     <string name="storage_ends_on">This storage ends on %1$s unless you move it.</string>
+    <string name="storage_export">Export</string>
     <string name="storage_export_about">A sealed copy of all your network’s storage in a folder you choose. It stays encrypted, so only your network’s keys open it. You can restore it only while your network’s storage is on your own devices, not once it is on our servers.</string>
     <string name="storage_export_choose">Choose a folder</string>
     <string name="storage_export_copying">Copying</string>
@@ -7123,6 +7142,7 @@
     <string name="storage_left_clear_data">You can also free the space by clearing this app’s data in the phone’s settings. That deletes everything the app keeps on this phone, yours included.</string>
     <string name="storage_left_delete_body">It’s from an earlier sign-in and may belong to someone else who used this device. Other devices may still need it.</string>
     <string name="storage_left_delete_title">Delete this storage for good?</string>
+    <string name="storage_left_out">Part of your storage can’t be read any more where it was kept, so it’s missing here.</string>
     <string name="storage_left_person">Only the person who left it here can open or delete it, after signing in on this device.</string>
     <string name="storage_left_row">Storage from an earlier sign-in</string>
     <string name="storage_merge_addresses">Addresses from both. One that’s on both keeps the destination’s settings.</string>
@@ -7280,6 +7300,14 @@
     <string name="storage_on_enclave">On your storage enclave</string>
     <string name="storage_on_indexer">On %1$s, your store indexer</string>
     <string name="storage_on_this_device">On this device</string>
+    <string name="storage_other_holder_body">URnetwork’s servers know another device as the one with your network’s storage: %1$s, in your network since %2$s. This device didn’t know that, so your storage probably moved there later.</string>
+    <string name="storage_other_holder_body_undated">URnetwork’s servers know another device as the one with your network’s storage: %1$s. This device didn’t know that, so your storage probably moved there later.</string>
+    <string name="storage_other_holder_confirm">Sign it out and go on</string>
+    <string name="storage_other_holder_keep">I still have it</string>
+    <string name="storage_other_holder_kept">Nothing changed. URnetwork’s servers know another device as the one with your network’s storage. Open URnetwork on that device.</string>
+    <string name="storage_other_holder_loss">If you still have it, use it instead: your storage is there, with everything newer. If it’s lost, or you don’t know it, you can sign it out for good and go on here. What was saved only there stays on it.</string>
+    <string name="storage_other_holder_title">Do you still have %1$s?</string>
+    <string name="storage_other_holder_unnamed">a device without a name (%1$s)</string>
     <string name="storage_pair_act">Pair</string>
     <string name="storage_pair_asks">Wants to pair</string>
     <string name="storage_pair_check">Check that %1$s shows the same number.</string>
@@ -7614,6 +7642,7 @@
     <string name="team_ask_other_team">This invitation is for another team.</string>
     <string name="team_ask_part">The end of this invitation is missing. Paste the whole link.</string>
     <string name="team_ask_waits">Waiting for somebody to let this device in</string>
+    <string name="team_audit_access_suspended">Device or person suspended</string>
     <string name="team_audit_api_key_created">API key created</string>
     <string name="team_audit_api_key_deleted">API key deleted</string>
     <string name="team_audit_app_disconnected">A person’s app was disconnected</string>
@@ -7627,6 +7656,7 @@
     <string name="team_audit_change_signed">Change signed</string>
     <string name="team_audit_charges_off">Paying for data on other sites turned off</string>
     <string name="team_audit_charges_on">Paying for data on other sites turned on</string>
+    <string name="team_audit_checkout_opened">Payment page for the plan opened</string>
     <string name="team_audit_device_access_ended">Device’s access ended</string>
     <string name="team_audit_device_owner_changed">Device’s owner changed</string>
     <string name="team_audit_device_refused">Waiting device refused</string>
@@ -7636,6 +7666,7 @@
     <string name="team_audit_domain_verified">Domain verified</string>
     <string name="team_audit_event">Event</string>
     <string name="team_audit_group_changed">Directory group changed</string>
+    <string name="team_audit_indexer_restarted">Indexer started again on a new computer</string>
     <string name="team_audit_invite_revoked">Invite taken back</string>
     <string name="team_audit_log">Audit log</string>
     <string name="team_audit_mail_off">Mail turned off for the network</string>
@@ -7644,6 +7675,12 @@
     <string name="team_audit_mail_records_changed">Mail records changed</string>
     <string name="team_audit_mail_records_fault">Mail records need a fix</string>
     <string name="team_audit_mail_records_fixed">Mail records fixed</string>
+    <string name="team_audit_name_case_answered">Answered a claim to the name</string>
+    <string name="team_audit_name_case_appealed">Appealed a decision about a name</string>
+    <string name="team_audit_name_claim_objected">Objected to a claim to the name</string>
+    <string name="team_audit_name_claim_withdrawn">Claim to a name taken back</string>
+    <string name="team_audit_name_claimed">Name of another network claimed</string>
+    <string name="team_audit_name_moved">Name moved from one network to another</string>
     <string name="team_audit_network_alias_changed">Network alias changed</string>
     <string name="team_audit_network_name_returned">Network name restored</string>
     <string name="team_audit_network_renamed">Network renamed</string>
@@ -7661,6 +7698,7 @@
     <string name="team_audit_person_suspended">Person’s access suspended</string>
     <string name="team_audit_person_withdrawn">Person request withdrawn</string>
     <string name="team_audit_preapproval_added">Pre-approval added</string>
+    <string name="team_audit_preapproval_removed">Pre-approval removed</string>
     <string name="team_audit_project_not_restored">Project not restored</string>
     <string name="team_audit_project_partly_restored">Project partly restored</string>
     <string name="team_audit_provider_added">Identity provider added</string>
@@ -7679,6 +7717,9 @@
     <string name="team_audit_role_follow">Changed whether a role follows a group</string>
     <string name="team_audit_role_leave">Took a role from somebody who left its group</string>
     <string name="team_audit_roles_changed">Roles changed</string>
+    <string name="team_audit_seats_added">Seats added</string>
+    <string name="team_audit_seats_removed">Seats removed</string>
+    <string name="team_audit_sign_in_deadline_lifted">Deadline to sign in again lifted</string>
     <string name="team_audit_sign_in_not_required">Other ways to sign in allowed</string>
     <string name="team_audit_sign_in_repaired">Owner opened the repair of the sign-in</string>
     <string name="team_audit_sign_in_required">Provider’s sign-in required</string>
@@ -7987,6 +8028,7 @@
     <string name="team_provider_note">People sign in with your provider. A new device still waits for approval.</string>
     <string name="team_provider_remove">Remove provider</string>
     <string name="team_provider_remove_effect">People then sign in their own way. Those whose access has already ended stay out until you let them back in.</string>
+    <string name="team_provider_remove_effect_unknown">Some people keep their access without the provider, maybe also someone it had already shut out. This page can\'t say who. Once you\'re signed in, the Team\'s log names them.</string>
     <string name="team_provider_remove_ends_required">Signing in through a provider is no longer required.</string>
     <string name="team_provider_remove_title">Remove %1$s?</string>
     <string name="team_provider_removed">The provider is removed.</string>
@@ -8285,6 +8327,7 @@
     <string name="team_scope_policy">Access rules</string>
     <string name="team_seat_waiting">Waiting for a seat</string>
     <string name="team_seat_waiting_self">Every seat in the team is taken. You get access once one is free or added.</string>
+    <string name="team_seat_waiting_since">Since %1$s</string>
     <string name="team_seats_add">Add seats</string>
     <string name="team_seats_after">Seats after this: %1$d</string>
     <string name="team_seats_busy">Another change of the seats is still running. Try again in a moment.</string>
@@ -9568,8 +9611,8 @@
         <item quantity="other">%1$d full copies</item>
     </plurals>
     <plurals name="storage_copy_take_over_missing">
-        <item quantity="one">%1$d repository isn’t in this copy. If you use the copy, it’s gone.</item>
-        <item quantity="other">%1$d repositories aren’t in this copy. If you use the copy, they’re gone.</item>
+        <item quantity="one">%1$d repository isn’t whole in this copy. What’s missing stays on the lost device.</item>
+        <item quantity="other">%1$d repositories aren’t whole in this copy. What’s missing stays on the lost device.</item>
     </plurals>
     <plurals name="storage_copy_take_over_missing_more">
         <item quantity="one">%1$d more repository</item>

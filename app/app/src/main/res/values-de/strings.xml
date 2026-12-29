@@ -5877,6 +5877,7 @@
     <string name="storage_enclave_cloud_gcp">Deine Daten liegen auf deiner vertraulichen VM im Google-Cloud-Projekt %1$s. Sie sind versiegelt: Google sieht Größen und Zeitpunkte, nie den Inhalt.</string>
     <string name="storage_enclave_provider">Deine Daten liegen auf deiner Indexer-Enklave, auf ihrer Festplatte bei %1$s. Sie sind versiegelt: %1$s sieht Größen und Zeitpunkte, nie den Inhalt.</string>
     <string name="storage_ends_on">Dieser Speicher endet am %1$s, wenn du ihn nicht verschiebst.</string>
+    <string name="storage_export">Export</string>
     <string name="storage_export_about">Eine versiegelte Kopie des gesamten Speichers deines Netzwerks in einem Ordner deiner Wahl. Sie bleibt verschlüsselt, nur die Schlüssel deines Netzwerks öffnen sie. Du kannst sie nur wiederherstellen, solange der Speicher deines Netzwerks auf deinen eigenen Geräten liegt, nicht mehr, wenn er auf unseren Servern liegt.</string>
     <string name="storage_export_choose">Ordner wählen</string>
     <string name="storage_export_copying">Wird kopiert</string>
