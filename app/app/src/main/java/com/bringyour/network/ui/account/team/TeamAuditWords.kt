@@ -80,5 +80,6 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditPersonLetBackIn -> R.string.team_audit_person_let_back_in
     Sdk.SidecarTeamAuditRestrictionAdded -> R.string.team_audit_restriction_added
     Sdk.SidecarTeamAuditRestrictionLifted -> R.string.team_audit_restriction_lifted
+    Sdk.SidecarTeamAuditAccessSuspended -> R.string.team_audit_access_suspended
     else -> null
 }
