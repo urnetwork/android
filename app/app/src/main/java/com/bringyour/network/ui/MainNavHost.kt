@@ -292,6 +292,7 @@ import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
 import com.bringyour.network.ui.settings.assistants.AssistantsScreen
 import com.bringyour.network.ui.settings.lastingapprovals.LastingApprovalsScreen
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
+import com.bringyour.network.ui.settings.skills.SettingsSkillsRoute
 import com.bringyour.network.ui.settings.notifications.NoticeSettingsScreen
 import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
 import com.bringyour.network.ui.settings.privacy.PrivacyScreen
@@ -3909,6 +3910,7 @@ private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: 
         SidecarSetting.Agents -> navigate(AgentSettingsRoute)
         SidecarSetting.Models -> navigate(Route.BotModelSettings)
         SidecarSetting.Memory -> navigate(SettingsMemoryRoute)
+        SidecarSetting.Skills -> navigate(SettingsSkillsRoute)
         SidecarSetting.DefaultMentor -> navigate(BotProgramsPage.Amplifiers())
         SidecarSetting.Widgets -> navigate(Route.Widgets)
         SidecarSetting.Extenders -> navigate(if (signedIn) Route.Extenders else Route.GuestConversion)

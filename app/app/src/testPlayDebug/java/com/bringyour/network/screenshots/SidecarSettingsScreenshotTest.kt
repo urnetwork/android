@@ -79,6 +79,11 @@ import com.bringyour.network.ui.settings.privacy.PrivacyEntry
 import com.bringyour.network.ui.settings.privacy.PrivacyFrame
 import com.bringyour.network.ui.settings.privacy.PrivacyUi
 import com.bringyour.network.ui.settings.privacy.SavedSecret
+import com.bringyour.network.ui.settings.skills.MissingCommands
+import com.bringyour.network.ui.settings.skills.OwnSkill
+import com.bringyour.network.ui.settings.skills.SkillLibraryActions
+import com.bringyour.network.ui.settings.skills.SkillLibraryFrame
+import com.bringyour.network.ui.settings.skills.SkillLibraryUi
 import com.bringyour.network.ui.shell.ShellRow
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.URNetworkTheme
@@ -541,6 +546,48 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
         )
     }
 
+    // T87: the library with its date and size, a skill on its way out, and what the report said
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun skills() = draw("settings-skills-compact") { Skills(skills) }
+
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun skillsWide() = draw("settings-skills-expanded") { Skills(skills) }
+
+    // as every device begins
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun noSkillLibraryYet() = draw("settings-skills-absent-compact") {
+        Skills(SkillLibraryUi(read = content, stateId = Sdk.SidecarSkillLibraryDeleted, canSetOn = true, canBring = true, reportRead = content, canSetReportOn = true))
+    }
+
+    // it waits for Wi-Fi, a switch went back, and the person's own skills can't be read
+    @Test
+    @Config(qualifiers = RIGHT_TO_LEFT)
+    fun skillLibraryThatWaitsRightToLeft() = draw("settings-skills-waiting-rtl") {
+        Skills(
+            SkillLibraryUi(
+                read = content, stateId = Sdk.SidecarSkillLibraryWaiting, on = true, canSetOn = true, canUpdate = true, canDelete = true,
+                ownProblem = "the repository is away", reportRead = content, canSetReportOn = true,
+                errorActId = Sdk.SidecarSkillLibraryActSetReport, errorId = Sdk.SidecarStaleOffline,
+            ),
+        )
+    }
+
+    @Composable
+    private fun Skills(ui: SkillLibraryUi) = SkillLibraryFrame(ui, SidecarHostState.Online, object : SkillLibraryActions {}, onBack = {})
+
+    private val skills by lazy {
+        SkillLibraryUi(
+            read = content, stateId = Sdk.SidecarSkillLibraryHere, on = true, canSetOn = true, skillCount = 2233, madeAtMillis = AT, byteCount = 12_400_000,
+            canDelete = true, own = listOf(OwnSkill("tax-forms", "tax-forms"), OwnSkill("trip-notes", "trip-notes", removing = true)),
+            reportRead = content, reportOn = true, canSetReportOn = true,
+            waiting = MissingCommands(commands = listOf("rsync" to 4, "watch" to 2), otherCount = 1),
+            sent = listOf(MissingCommands(AT, listOf("tmux" to 3, "nmap" to 1))),
+        )
+    }
+
     // every row, as the sdk's settingsRows gives them. The picture has no Model providers: that row waits for the app's own list of them
     private val settingRows = listOf(
         Sdk.SidecarShellGroupApprovals to listOf(
@@ -552,7 +599,7 @@ class SidecarSettingsScreenshotTest : ScreenshotTest() {
             Sdk.SidecarShellRowOtherDevices, Sdk.SidecarShellRowConnectedServices, Sdk.SidecarShellRowCalendars,
         ),
         Sdk.SidecarShellGroupAgents to listOf(
-            Sdk.SidecarShellRowAgents, Sdk.SidecarShellRowModels, Sdk.SidecarShellRowMemory, Sdk.SidecarShellRowDefaultMentor,
+            Sdk.SidecarShellRowAgents, Sdk.SidecarShellRowModels, Sdk.SidecarShellRowMemory, Sdk.SidecarShellRowSkills, Sdk.SidecarShellRowDefaultMentor,
         ),
         Sdk.SidecarShellGroupMore to listOf(
             Sdk.SidecarShellRowProvider, Sdk.SidecarShellRowBlockedLocations, Sdk.SidecarShellRowBalanceCodes, Sdk.SidecarShellRowEmbed,
