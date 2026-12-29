@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Barındırılan proxy</string>
     <string name="manage_devices_remove_failed">Cihaz kaldırılamadı. Tekrar deneyin.</string>
     <string name="manage_devices_remove_title">Bu cihaz kaldırılsın mı?</string>
+    <string name="manage_devices_remove_unsigned">Cihaz kaldırılmadı. Cihaz size ait değil ve bu cihaz kaldırma işlemini onaylayamadı. Tekrar deneyin veya bir sahipten ya da yöneticiden isteyin.</string>
     <string name="manage_devices_search">Cihaz ara</string>
     <string name="manage_devices_sign_in_required">Cihazları yönetmek için tekrar giriş yapın.</string>
     <string name="manage_devices_this_device">Bu cihaz</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">%1$s bekleniyor</string>
     <string name="storage_exporting">Kopyalanıyor · %1$s</string>
     <string name="storage_finish_first_device">URnetwork’ü ilk kurduğunuz cihazda açın. Özel depolamanızın kurulumunu o cihaz tamamlar.</string>
+    <string name="storage_finishing_writes">Depolamanız taşınıyor. Son yükleme tamamlanıyor.</string>
     <string name="storage_full_body">Yer açılana kadar yeni dosyalar, e-postalar ve geçmiş oraya kaydedilmez. Okuma ve silme çalışır, gelen postalar göndericilerinde bekler.</string>
     <string name="storage_full_on_holder">%1$s üzerinde depolama dolu</string>
     <string name="storage_home_blocked_device">Depolamanızı tutacak telefonda veya bilgisayarda URnetwork’ü açın ve onu oraya taşıyın.</string>

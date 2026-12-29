@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">ホスト型プロキシ</string>
     <string name="manage_devices_remove_failed">デバイスを削除できませんでした。もう一度お試しください。</string>
     <string name="manage_devices_remove_title">このデバイスを削除しますか？</string>
+    <string name="manage_devices_remove_unsigned">デバイスは削除されていません。あなたのデバイスではなく、このデバイスでは削除を確認できませんでした。もう一度試すか、オーナーまたは管理者に依頼してください。</string>
     <string name="manage_devices_search">デバイスを検索</string>
     <string name="manage_devices_sign_in_required">デバイスを管理するには、もう一度サインインしてください。</string>
     <string name="manage_devices_this_device">このデバイス</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">%1$s を待っています</string>
     <string name="storage_exporting">コピー中 · %1$s</string>
     <string name="storage_finish_first_device">最初に設定したデバイスで URnetwork を開いてください。そのデバイスがプライベートストレージの設定を完了します。</string>
+    <string name="storage_finishing_writes">ストレージを移動しています。最後のアップロードを完了しています。</string>
     <string name="storage_full_body">空きができるまで、新しいファイル、メール、履歴はそこに保存されません。閲覧と削除は引き続きでき、受信メールは送信元で待ちます。</string>
     <string name="storage_full_on_holder">%1$s のストレージがいっぱいです</string>
     <string name="storage_home_blocked_device">ストレージを保管するスマートフォンまたはコンピューターで URnetwork を開き、そこに移動してください。</string>

@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">होस्ट की गई प्रॉक्सी</string>
     <string name="manage_devices_remove_failed">डिवाइस नहीं हटाया जा सका। फिर से कोशिश करें।</string>
     <string name="manage_devices_remove_title">यह डिवाइस हटाएं?</string>
+    <string name="manage_devices_remove_unsigned">डिवाइस नहीं हटाया गया। वह आपका नहीं है और यह डिवाइस उसे हटाने की पुष्टि नहीं कर सका। फिर से कोशिश करें या किसी मालिक या व्यवस्थापक से कहें।</string>
     <string name="manage_devices_search">डिवाइस खोजें</string>
     <string name="manage_devices_sign_in_required">डिवाइस प्रबंधित करने के लिए फिर से साइन इन करें।</string>
     <string name="manage_devices_this_device">यह डिवाइस</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">%1$s का इंतज़ार है</string>
     <string name="storage_exporting">कॉपी हो रहा है · %1$s</string>
     <string name="storage_finish_first_device">जिस डिवाइस को आपने सबसे पहले सेट अप किया था, उस पर URnetwork खोलें। वह आपके निजी स्टोरेज का सेटअप पूरा करेगा।</string>
+    <string name="storage_finishing_writes">आपका स्टोरेज अभी दूसरी जगह ले जाया जा रहा है। आखिरी अपलोड पूरा किया जा रहा है।</string>
     <string name="storage_full_body">जगह होने तक नई फ़ाइलें, मेल और इतिहास वहाँ सहेजे नहीं जाते। पढ़ना और मिटाना चलता है, और आने वाला मेल भेजने वालों के पास रुकता है।</string>
     <string name="storage_full_on_holder">%1$s पर स्टोरेज भर गया है</string>
     <string name="storage_home_blocked_device">जिस फ़ोन या कंप्यूटर को आपका स्टोरेज रखना है, उस पर URnetwork खोलें और स्टोरेज वहाँ ले जाएँ।</string>

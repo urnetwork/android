@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Proxy hospedado</string>
     <string name="manage_devices_remove_failed">Não foi possível remover o dispositivo. Tente novamente.</string>
     <string name="manage_devices_remove_title">Remover este dispositivo?</string>
+    <string name="manage_devices_remove_unsigned">O dispositivo não foi removido. Ele não é seu e este dispositivo não conseguiu confirmar a remoção. Tente novamente ou peça a um proprietário ou administrador.</string>
     <string name="manage_devices_search">Buscar dispositivos</string>
     <string name="manage_devices_sign_in_required">Entre novamente para gerenciar os dispositivos.</string>
     <string name="manage_devices_this_device">Este dispositivo</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">Esperando %1$s</string>
     <string name="storage_exporting">Copiando · %1$s</string>
     <string name="storage_finish_first_device">Abra o URnetwork no dispositivo que você configurou primeiro. Ele conclui a configuração do seu armazenamento privado.</string>
+    <string name="storage_finishing_writes">Seu armazenamento está sendo movido. O último envio está terminando.</string>
     <string name="storage_full_body">Novos arquivos, e-mails e histórico não são salvos lá até haver espaço. Ler e apagar continuam funcionando, e os e-mails que chegam esperam nos remetentes.</string>
     <string name="storage_full_on_holder">Armazenamento cheio em %1$s</string>
     <string name="storage_home_blocked_device">Abra o URnetwork no celular ou computador que deve guardar seu armazenamento e mova-o para lá.</string>

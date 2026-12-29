@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Φιλοξενούμενος διακομιστής μεσολάβησης</string>
     <string name="manage_devices_remove_failed">Δεν ήταν δυνατή η αφαίρεση της συσκευής. Δοκιμάστε ξανά.</string>
     <string name="manage_devices_remove_title">Αφαίρεση αυτής της συσκευής;</string>
+    <string name="manage_devices_remove_unsigned">Η συσκευή δεν αφαιρέθηκε. Δεν είναι δική σας και αυτή η συσκευή δεν μπόρεσε να επιβεβαιώσει την αφαίρεση. Δοκιμάστε ξανά ή ζητήστε το από έναν ιδιοκτήτη ή διαχειριστή.</string>
     <string name="manage_devices_search">Αναζήτηση συσκευών</string>
     <string name="manage_devices_sign_in_required">Συνδεθείτε ξανά για να διαχειριστείτε συσκευές.</string>
     <string name="manage_devices_this_device">Αυτή η συσκευή</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">Αναμονή για %1$s</string>
     <string name="storage_exporting">Αντιγραφή · %1$s</string>
     <string name="storage_finish_first_device">Ανοίξτε το URnetwork στη συσκευή που ρυθμίσατε πρώτη. Θα ολοκληρώσει τη ρύθμιση του ιδιωτικού χώρου αποθήκευσής σας.</string>
+    <string name="storage_finishing_writes">Ο χώρος αποθήκευσής σας μετακινείται. Ολοκληρώνεται η τελευταία μεταφόρτωση.</string>
     <string name="storage_full_body">Νέα αρχεία, μηνύματα και ιστορικό δεν αποθηκεύονται εκεί μέχρι να υπάρξει χώρος. Η ανάγνωση και η διαγραφή λειτουργούν και τα εισερχόμενα περιμένουν στους αποστολείς τους.</string>
     <string name="storage_full_on_holder">Ο χώρος αποθήκευσης στο %1$s είναι γεμάτος</string>
     <string name="storage_home_blocked_device">Ανοίξτε το URnetwork στο τηλέφωνο ή στον υπολογιστή που θα κρατά τον χώρο αποθήκευσής σας και μετακινήστε τον εκεί.</string>

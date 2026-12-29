@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Proksi iliyopangishwa</string>
     <string name="manage_devices_remove_failed">Imeshindwa kuondoa kifaa. Jaribu tena.</string>
     <string name="manage_devices_remove_title">Ondoa kifaa hiki?</string>
+    <string name="manage_devices_remove_unsigned">Kifaa hakikuondolewa. Si chako, na kifaa hiki hakikuweza kuthibitisha uondoaji. Jaribu tena, au mwombe mmiliki au msimamizi.</string>
     <string name="manage_devices_search">Tafuta vifaa</string>
     <string name="manage_devices_sign_in_required">Ingia tena ili kudhibiti vifaa.</string>
     <string name="manage_devices_this_device">Kifaa hiki</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">Inasubiri %1$s</string>
     <string name="storage_exporting">Inanakili · %1$s</string>
     <string name="storage_finish_first_device">Fungua URnetwork kwenye kifaa ulichokiandaa kwanza. Kitakamilisha kuandaa hifadhi yako ya faragha.</string>
+    <string name="storage_finishing_writes">Hifadhi yako inahamishwa. Upakiaji wa mwisho unakamilishwa.</string>
     <string name="storage_full_body">Faili, barua pepe na historia mpya hazihifadhiwi huko hadi kuwe na nafasi. Kusoma na kufuta bado kunafanya kazi, na barua zinazoingia husubiri kwa watumaji.</string>
     <string name="storage_full_on_holder">Hifadhi imejaa kwenye %1$s</string>
     <string name="storage_home_blocked_device">Fungua URnetwork kwenye simu au kompyuta itakayoshika hifadhi yako, na uihamishie huko.</string>

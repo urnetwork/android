@@ -14,7 +14,8 @@ import (
 // the offer of a plan's storage did, as its kind and its sentence came to the sdk alone. These hold the Kotlin, which
 // can't run here, to every name in the sdk's source.
 // The same holds for the pages under it: a button that isn't known is left out, and a storage in an enclave that waits for
-// its person, or that one device alone can open, says nothing.
+// its person, or that one device alone can open, says nothing. And for Manage devices and a published name's sign-in,
+// whose reasons the sdk names in the same way.
 // Run: GOWORK=off go test -count=1 test-storage-bar-words_test.go
 //
 // URNETWORK_SDK_SOURCE names the sdk directory when it is not beside this repository; without one they are skipped.
@@ -138,6 +139,27 @@ func TestStorageBarHasEachButtonOfTheSdk(t *testing.T) {
 	}
 }
 
+// The names that the sdk puts together itself: for a person on Pro, for who has no name, and where the storage comes from or
+// goes to.
+func storageBarComposed(source string) []string {
+	names := []string{}
+	for _, put := range []struct {
+		call string
+		ends []string
+	}{
+		{`\bword\("(\w+)"\)`, []string{"_pro"}},
+		{`\bsay\("(\w+)", \w+, `, []string{"_unnamed", "_device", "_unnamed_device"}},
+		{`\bsay\("(\w+)", \w+\)`, []string{"_urnetwork"}},
+	} {
+		for _, match := range regexp.MustCompile(put.call).FindAllStringSubmatch(source, -1) {
+			for _, end := range put.ends {
+				names = append(names, match[1]+end)
+			}
+		}
+	}
+	return names
+}
+
 // The sentences and the buttons that the sdk gives the storage's pages and the bar.
 func TestStorageLinesHaveEachWordOfTheSdk(t *testing.T) {
 	// what only a page in a browser gets
@@ -145,7 +167,8 @@ func TestStorageLinesHaveEachWordOfTheSdk(t *testing.T) {
 		"storage_move_load": true, "storage_move_load_failed": true}
 	lines := storageBarKotlin(t, "account/storage/StorageLines.kt")
 	for _, file := range []string{"sidecar_storage_home.go", "sidecar_storage_move_words.go", "sidecar_storage_stays.go"} {
-		for _, word := range storageBarNames(t, storageBarSdk(t, file), `"((?:account_compute|other_device|storage|takeout)_[a-z_]+)"`) {
+		source := storageBarSdk(t, file)
+		for _, word := range append(storageBarNames(t, source, `"((?:account_compute|other_device|storage|takeout)_[a-z_]+)"`), storageBarComposed(source)...) {
 			if !browser[word] && !strings.Contains(lines, `"`+word+`" to `) && !strings.Contains(lines, `"`+word+`" -> `) {
 				t.Errorf("the sdk's %s says %s, which StorageLines.kt has no words for", file, word)
 			}
@@ -200,5 +223,75 @@ func TestShellHasEachWarningOfTheSdk(t *testing.T) {
 		if !storageBarHasBranch(words, warning) {
 			t.Errorf("the shell can warn of %q, and shellWarningWord has no sentence for it", warning)
 		}
+	}
+}
+
+// Each name of the sdk's file that matches names has a branch in a when of Kotlin, but fallback, whose words are its else.
+func storageBarBranches(t *testing.T, when, file, names, fallback, says string) {
+	t.Helper()
+	for _, name := range storageBarNames(t, storageBarSdk(t, file), names) {
+		if name != fallback && !regexp.MustCompile(`\bSdk\.`+name+`\b[^\n]* -> `).MatchString(when) {
+			t.Errorf("the sdk can say %s, and %s", name, says)
+		}
+	}
+}
+
+// How this device's move to the network's storage stands (ST3). A device that keeps a storage of its own has a row that
+// brings its files in, and no sentence that it can't (owner decision 1593).
+func TestStoragePageHasEachStateOfTheSdk(t *testing.T) {
+	const rules = "sidecar_storage_rules.go"
+	page := storageBarKotlin(t, "account/storage/StorageScreen.kt")
+	moving := storageBarBetween(t, page, "fun storageMovingLine(moving: StorageMoving): String = when (moving.stateId) {", "\n}")
+	storageBarBranches(t, moving, rules, `(?m)^\s*(SidecarStorageMoving\w+)\s*=\s*"\w+"`, "SidecarStorageMovingNow", "storageMovingLine says only that the storage moves")
+	if strings.Contains(page, "storage_apart_") {
+		t.Error("Storage says that this phone's own files can't come in, which its row does")
+	}
+}
+
+// How a device's full copy stands (ST17), and that the holder may only be locked, which is why no copy can take its place.
+func TestFullCopiesHaveEachStateOfTheSdk(t *testing.T) {
+	const file = "sidecar_storage_copies_view_controller.go"
+	page := storageBarKotlin(t, "account/storage/StorageCopiesScreen.kt")
+	states := storageBarBetween(t, page, "private fun copyState(row: StorageCopyRow): String? = when (row.stateId) {", "\n}")
+	for _, name := range storageBarNames(t, storageBarSdk(t, file), `(?m)^\s*(SidecarStorageCopy\w+)\s*=\s*"\w+"`) {
+		if strings.HasPrefix(name, "SidecarStorageCopyAction") || strings.HasPrefix(name, "SidecarStorageCopyGroup") {
+			continue
+		}
+		if !regexp.MustCompile(`\bSdk\.` + name + `\b[^\n]* -> `).MatchString(states) {
+			t.Errorf("a copy can be %s, and copyState has no words for it", name)
+		}
+	}
+	if strings.Contains(storageBarSdk(t, file), `json:"holder_locked"`) && !strings.Contains(page, "if (ui.holderLocked) stringResource(R.string.storage_copy_holder_locked") {
+		t.Error("the holder of the storage may only be locked, and Full copies doesn't say so")
+	}
+}
+
+// Before, a removal that this device couldn't sign for the Team ended with nothing said.
+func TestManageDevicesHasEachErrorOfTheSdk(t *testing.T) {
+	store := storageBarKotlin(t, "account/ManageDevicesStore.kt")
+	page := storageBarKotlin(t, "account/ManageDevicesScreen.kt")
+	// a list in pages is never refused as too long
+	names := storageBarNames(t, storageBarSdk(t, "manage_devices_view_controller.go"), `(?m)^\s*(ManageDevicesError\w+)\s*=\s*"\w+"`)
+	for _, name := range names {
+		if name == "ManageDevicesErrorListTooLong" {
+			continue
+		}
+		getter := regexp.MustCompile(`val (\w+): Boolean get\(\) = errorId == Sdk\.` + name + `\b`).FindStringSubmatch(store)
+		if getter == nil {
+			t.Errorf("Manage devices can fail with %s, which ManageDevicesUi doesn't know", name)
+		} else if !strings.Contains(page, "ui."+getter[1]) {
+			t.Errorf("Manage devices can fail with %s, and its page says nothing", name)
+		}
+	}
+}
+
+// Why a published name's paths and invites aren't this person's to change (BR5).
+func TestBridgeSignInHasEachReasonOfTheSdk(t *testing.T) {
+	page := storageBarKotlin(t, "account/bridge/BridgeSignInScreen.kt")
+	reasons := storageBarBetween(t, page, "fun bridgeRulesReason(id: String): Int = when (id) {", "\n}")
+	storageBarBranches(t, reasons, "sidecar_bridge_sign_in_view_controller.go", `(?m)^\s*(SidecarBridgeRules\w+)\s*=\s*"\w+"`, "SidecarBridgeRulesDevice",
+		"bridgeRulesReason says that only a configuration writer changes them")
+	if !strings.Contains(page, "bridgeRulesReason(ui?.rulesReasonId.orEmpty())") {
+		t.Error("the page doesn't ask why the paths and invites can't be changed")
 	}
 }

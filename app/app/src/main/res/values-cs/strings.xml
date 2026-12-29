@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Hostovaná proxy</string>
     <string name="manage_devices_remove_failed">Zařízení se nepodařilo odebrat. Zkuste to znovu.</string>
     <string name="manage_devices_remove_title">Odebrat toto zařízení?</string>
+    <string name="manage_devices_remove_unsigned">Zařízení nebylo odebráno. Není vaše a toto zařízení nemohlo odebrání potvrdit. Zkuste to znovu, nebo požádejte vlastníka či správce.</string>
     <string name="manage_devices_search">Hledat zařízení</string>
     <string name="manage_devices_sign_in_required">Pro správu zařízení se znovu přihlaste.</string>
     <string name="manage_devices_this_device">Toto zařízení</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">Čeká se na %1$s</string>
     <string name="storage_exporting">Kopíruje se · %1$s</string>
     <string name="storage_finish_first_device">Otevřete URnetwork na zařízení, které jste nastavili jako první. Dokončí nastavení vašeho soukromého úložiště.</string>
+    <string name="storage_finishing_writes">Vaše úložiště se právě přesouvá. Dokončuje se poslední nahrávání.</string>
     <string name="storage_full_body">Nové soubory, pošta a historie se tam neuloží, dokud nebude místo. Číst a mazat jde dál a příchozí pošta čeká u odesílatelů.</string>
     <string name="storage_full_on_holder">Úložiště na %1$s je plné</string>
     <string name="storage_home_blocked_device">Otevřete URnetwork na telefonu nebo počítači, který má mít vaše úložiště, a přesuňte ho tam.</string>

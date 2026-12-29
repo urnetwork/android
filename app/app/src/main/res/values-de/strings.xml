@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Gehosteter Proxy</string>
     <string name="manage_devices_remove_failed">Das Gerät konnte nicht entfernt werden. Versuche es erneut.</string>
     <string name="manage_devices_remove_title">Dieses Gerät entfernen?</string>
+    <string name="manage_devices_remove_unsigned">Das Gerät wurde nicht entfernt. Es gehört dir nicht, und dieses Gerät konnte das Entfernen nicht bestätigen. Versuche es erneut oder bitte einen Inhaber oder Admin darum.</string>
     <string name="manage_devices_search">Geräte suchen</string>
     <string name="manage_devices_sign_in_required">Melde dich erneut an, um Geräte zu verwalten.</string>
     <string name="manage_devices_this_device">Dieses Gerät</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">Wartet auf %1$s</string>
     <string name="storage_exporting">Wird kopiert · %1$s</string>
     <string name="storage_finish_first_device">Öffne URnetwork auf dem Gerät, das du zuerst eingerichtet hast. Es schließt die Einrichtung deines privaten Speichers ab.</string>
+    <string name="storage_finishing_writes">Dein Speicher wird gerade verschoben. Der letzte Upload wird noch abgeschlossen.</string>
     <string name="storage_full_body">Neue Dateien, Mails und Verläufe werden dort erst gespeichert, wenn Platz ist. Lesen und Löschen gehen weiter, eingehende Mail wartet bei ihren Absendern.</string>
     <string name="storage_full_on_holder">Speicher auf %1$s ist voll</string>
     <string name="storage_home_blocked_device">Öffne URnetwork auf dem Telefon oder Computer, der deinen Speicher aufnehmen soll, und verschiebe ihn dort.</string>

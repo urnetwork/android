@@ -111,6 +111,8 @@ data class ManageDevicesUi(
     val loadFailed: Boolean get() = errorId == Sdk.ManageDevicesErrorLoadFailed
     val loadMoreFailed: Boolean get() = errorId == Sdk.ManageDevicesErrorLoadMoreFailed
     val removeFailed: Boolean get() = errorId == Sdk.ManageDevicesErrorRemoveFailed
+    // another person's device, whose removal this one couldn't sign for the Team
+    val removeUnsigned: Boolean get() = errorId == Sdk.ManageDevicesErrorRemoveUnsigned
 }
 
 /**

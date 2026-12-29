@@ -486,6 +486,7 @@ internal fun storageSyncLine(sync: StorageSync): String {
 /** Until this phone uses the network's store its reads and saves fail, and none is lost. */
 @Composable
 internal fun storageMovingLine(moving: StorageMoving): String = when (moving.stateId) {
+    Sdk.SidecarStorageMovingFinishes -> stringResource(R.string.storage_finishing_writes)
     Sdk.SidecarStorageMovingWaits -> stringResource(R.string.storage_moving_waits, pageName(moving.holderName))
     Sdk.SidecarStorageMovingWaitsUnnamed -> stringResource(R.string.storage_moving_waits_unnamed)
     else -> stringResource(R.string.storage_moving)

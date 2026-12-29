@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Размещённый прокси</string>
     <string name="manage_devices_remove_failed">Не удалось удалить устройство. Попробуйте ещё раз.</string>
     <string name="manage_devices_remove_title">Удалить это устройство?</string>
+    <string name="manage_devices_remove_unsigned">Устройство не удалено. Оно не ваше, и это устройство не смогло подтвердить удаление. Повторите попытку или попросите владельца или администратора.</string>
     <string name="manage_devices_search">Поиск устройств</string>
     <string name="manage_devices_sign_in_required">Войдите снова, чтобы управлять устройствами.</string>
     <string name="manage_devices_this_device">Это устройство</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">Ожидание %1$s</string>
     <string name="storage_exporting">Копирование · %1$s</string>
     <string name="storage_finish_first_device">Откройте URnetwork на устройстве, которое вы настроили первым. Оно завершит настройку вашего личного хранилища.</string>
+    <string name="storage_finishing_writes">Ваше хранилище переносится. Завершается последняя загрузка.</string>
     <string name="storage_full_body">Новые файлы, письма и история не сохраняются там, пока не появится место. Чтение и удаление работают, а входящая почта ждёт у отправителей.</string>
     <string name="storage_full_on_holder">Хранилище на %1$s заполнено</string>
     <string name="storage_home_blocked_device">Откройте URnetwork на телефоне или компьютере, где должно быть ваше хранилище, и перенесите его туда.</string>

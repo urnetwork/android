@@ -4421,6 +4421,7 @@
     <string name="manage_devices_proxy">Hosted proxy</string>
     <string name="manage_devices_remove_failed">Couldn\'t remove the device. Try again.</string>
     <string name="manage_devices_remove_title">Remove this device?</string>
+    <string name="manage_devices_remove_unsigned">The device wasn’t removed. It isn’t yours, and this device couldn’t confirm the removal. Try again, or ask an Owner or Admin.</string>
     <string name="manage_devices_search">Search devices</string>
     <string name="manage_devices_sign_in_required">Sign in again to manage devices.</string>
     <string name="manage_devices_this_device">This device</string>
@@ -7049,6 +7050,7 @@
     <string name="storage_export_waits">Waiting for %1$s</string>
     <string name="storage_exporting">Copying · %1$s</string>
     <string name="storage_finish_first_device">Open URnetwork on the device you set up first. It finishes setting up your private storage.</string>
+    <string name="storage_finishing_writes">Your storage is moving. The last upload is being finished.</string>
     <string name="storage_full_body">New files, mail and history aren’t saved there until there’s room. Reading and deleting still work, and incoming mail waits with its senders.</string>
     <string name="storage_full_on_holder">Storage full on %1$s</string>
     <string name="storage_home_blocked_device">Open URnetwork on the phone or computer that should hold your storage, and move it there.</string>

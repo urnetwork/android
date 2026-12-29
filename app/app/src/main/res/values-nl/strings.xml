@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Gehoste proxy</string>
     <string name="manage_devices_remove_failed">Het apparaat kon niet worden verwijderd. Probeer het opnieuw.</string>
     <string name="manage_devices_remove_title">Dit apparaat verwijderen?</string>
+    <string name="manage_devices_remove_unsigned">Het apparaat is niet verwijderd. Het is niet van jou en dit apparaat kon de verwijdering niet bevestigen. Probeer het opnieuw of vraag het een eigenaar of beheerder.</string>
     <string name="manage_devices_search">Apparaten zoeken</string>
     <string name="manage_devices_sign_in_required">Meld je opnieuw aan om apparaten te beheren.</string>
     <string name="manage_devices_this_device">Dit apparaat</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">Wacht op %1$s</string>
     <string name="storage_exporting">Bezig met kopiëren · %1$s</string>
     <string name="storage_finish_first_device">Open URnetwork op het apparaat dat je als eerste hebt ingesteld. Dat rondt het instellen van je privéopslag af.</string>
+    <string name="storage_finishing_writes">Je opslag wordt verplaatst. De laatste upload wordt afgerond.</string>
     <string name="storage_full_body">Nieuwe bestanden, mail en geschiedenis worden daar pas bewaard als er ruimte is. Lezen en verwijderen werken gewoon, en inkomende mail wacht bij de afzenders.</string>
     <string name="storage_full_on_holder">Opslag vol op %1$s</string>
     <string name="storage_home_blocked_device">Open URnetwork op de telefoon of computer die je opslag moet bevatten, en verplaats die daar.</string>

@@ -295,7 +295,7 @@ class BridgeScreenshotTest : ScreenshotTest() {
     private fun SignIn() = BridgeSignInFrame(signIn(), host, object : BridgeSignInActions {}, onBack = {})
 
     private fun signIn() = BridgeSignInUi(
-        content, "notes.example.test", canEditRules = true, fixedId = "", signInOn = true,
+        content, "notes.example.test", canEditRules = true, rulesReasonId = "", fixedId = "", signInOn = true,
         audienceId = Sdk.SidecarBridgeAudienceInvited, visitorsPayId = Sdk.SidecarBridgePayOff,
         routes = listOf(
             BridgeRouteUi("/", Sdk.SidecarBridgeRouteRequired, fixed = true),

@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Hostowany serwer proxy</string>
     <string name="manage_devices_remove_failed">Nie udało się usunąć urządzenia. Spróbuj ponownie.</string>
     <string name="manage_devices_remove_title">Usunąć to urządzenie?</string>
+    <string name="manage_devices_remove_unsigned">Urządzenie nie zostało usunięte. Nie należy do Ciebie, a to urządzenie nie mogło potwierdzić usunięcia. Spróbuj ponownie lub poproś właściciela albo administratora.</string>
     <string name="manage_devices_search">Szukaj urządzeń</string>
     <string name="manage_devices_sign_in_required">Zaloguj się ponownie, aby zarządzać urządzeniami.</string>
     <string name="manage_devices_this_device">To urządzenie</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">Czeka na %1$s</string>
     <string name="storage_exporting">Kopiowanie · %1$s</string>
     <string name="storage_finish_first_device">Otwórz URnetwork na urządzeniu skonfigurowanym jako pierwsze. Dokończy ono konfigurację Twojej prywatnej pamięci.</string>
+    <string name="storage_finishing_writes">Twoja pamięć jest właśnie przenoszona. Kończy się ostatnie przesyłanie.</string>
     <string name="storage_full_body">Nowe pliki, poczta i historia nie są tam zapisywane, dopóki nie będzie miejsca. Czytanie i usuwanie działa, a poczta przychodząca czeka u nadawców.</string>
     <string name="storage_full_on_holder">Pamięć na %1$s jest pełna</string>
     <string name="storage_home_blocked_device">Otwórz URnetwork na telefonie lub komputerze, który ma przechowywać Twoją pamięć, i przenieś ją tam.</string>

@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">호스팅 프록시</string>
     <string name="manage_devices_remove_failed">기기를 제거하지 못했습니다. 다시 시도하세요.</string>
     <string name="manage_devices_remove_title">이 기기를 제거할까요?</string>
+    <string name="manage_devices_remove_unsigned">기기가 제거되지 않았습니다. 내 기기가 아니며, 이 기기에서 제거를 확인하지 못했습니다. 다시 시도하거나 소유자 또는 관리자에게 요청하세요.</string>
     <string name="manage_devices_search">기기 검색</string>
     <string name="manage_devices_sign_in_required">기기를 관리하려면 다시 로그인하세요.</string>
     <string name="manage_devices_this_device">이 기기</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">%1$s 기다리는 중</string>
     <string name="storage_exporting">복사 중 · %1$s</string>
     <string name="storage_finish_first_device">가장 먼저 설정한 기기에서 URnetwork를 여세요. 그 기기가 개인 저장 공간 설정을 마칩니다.</string>
+    <string name="storage_finishing_writes">저장 공간을 옮기는 중입니다. 마지막 업로드를 마무리하고 있습니다.</string>
     <string name="storage_full_body">공간이 생길 때까지 새 파일, 메일, 기록이 그곳에 저장되지 않습니다. 읽기와 삭제는 계속되고, 들어오는 메일은 보낸 쪽에서 기다립니다.</string>
     <string name="storage_full_on_holder">%1$s의 저장 공간이 가득 찼습니다</string>
     <string name="storage_home_blocked_device">저장 공간을 보관할 휴대전화나 컴퓨터에서 URnetwork를 열고 그곳으로 옮기세요.</string>

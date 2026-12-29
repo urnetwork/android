@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Proxy được lưu trữ</string>
     <string name="manage_devices_remove_failed">Không thể xóa thiết bị. Hãy thử lại.</string>
     <string name="manage_devices_remove_title">Xóa thiết bị này?</string>
+    <string name="manage_devices_remove_unsigned">Thiết bị chưa bị xóa. Thiết bị đó không phải của bạn và thiết bị này không thể xác nhận việc xóa. Hãy thử lại hoặc nhờ chủ sở hữu hay quản trị viên.</string>
     <string name="manage_devices_search">Tìm thiết bị</string>
     <string name="manage_devices_sign_in_required">Hãy đăng nhập lại để quản lý thiết bị.</string>
     <string name="manage_devices_this_device">Thiết bị này</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">Đang chờ %1$s</string>
     <string name="storage_exporting">Đang sao chép · %1$s</string>
     <string name="storage_finish_first_device">Mở URnetwork trên thiết bị bạn đã thiết lập đầu tiên. Thiết bị đó sẽ hoàn tất việc thiết lập bộ nhớ riêng tư của bạn.</string>
+    <string name="storage_finishing_writes">Bộ nhớ của bạn đang được chuyển. Lần tải lên cuối cùng đang được hoàn tất.</string>
     <string name="storage_full_body">Tệp, thư và lịch sử mới không được lưu ở đó cho đến khi có chỗ. Vẫn đọc và xóa được, thư đến chờ ở phía người gửi.</string>
     <string name="storage_full_on_holder">Bộ nhớ trên %1$s đã đầy</string>
     <string name="storage_home_blocked_device">Hãy mở URnetwork trên điện thoại hoặc máy tính sẽ giữ bộ nhớ của bạn, rồi chuyển bộ nhớ sang đó.</string>

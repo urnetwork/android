@@ -392,6 +392,18 @@ class StoragePagesFixtureTest {
         hasNot(words(R.string.storage_copy_about, "URnetwork"))
     }
 
+    /** The device that had the storage before a move still has it, and an enclave that may only be locked is not lost yet. */
+    @Test
+    fun whatStaysOfAStorageThatMovedIsSaid() {
+        val left = StorageCopyRow("d", Sdk.SidecarStorageCopyGroupCopies, "old-desk", stateId = Sdk.SidecarStorageCopyLeft)
+        var ui by mutableStateOf(copies.copy(holderName = "vault", awaySinceMillis = AT, rows = listOf(left)))
+        draw { StorageCopiesFrame(ui, SidecarHostState.Online, copiesActions) {} }
+        has(words(R.string.storage_copy_left))
+        hasNot(words(R.string.storage_copy_holder_locked, "vault"))
+        change { ui = ui.copy(holderLocked = true) }
+        has(words(R.string.storage_copy_holder_locked, "vault"))
+    }
+
     /** Nobody can bring back what an own copy has more, so it goes only after the question that says so. */
     @Test
     fun anOwnCopyThatIsAheadIsDeletedAfterItsQuestion() {

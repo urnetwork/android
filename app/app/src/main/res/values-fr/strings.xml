@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">Proxy hébergé</string>
     <string name="manage_devices_remove_failed">Impossible de retirer l’appareil. Réessayez.</string>
     <string name="manage_devices_remove_title">Retirer cet appareil ?</string>
+    <string name="manage_devices_remove_unsigned">L’appareil n’a pas été retiré. Ce n’est pas le vôtre et cet appareil-ci n’a pas pu confirmer le retrait. Réessayez ou demandez à un propriétaire ou à un administrateur.</string>
     <string name="manage_devices_search">Rechercher des appareils</string>
     <string name="manage_devices_sign_in_required">Reconnectez-vous pour gérer les appareils.</string>
     <string name="manage_devices_this_device">Cet appareil</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">En attente de %1$s</string>
     <string name="storage_exporting">Copie en cours · %1$s</string>
     <string name="storage_finish_first_device">Ouvrez URnetwork sur l’appareil que vous avez configuré en premier. Il terminera la configuration de votre stockage privé.</string>
+    <string name="storage_finishing_writes">Votre stockage est en cours de déplacement. Le dernier envoi se termine.</string>
     <string name="storage_full_body">Les nouveaux fichiers, e-mails et historiques n’y sont pas enregistrés tant qu’il n’y a pas de place. Lire et supprimer restent possibles, et le courrier entrant attend chez ses expéditeurs.</string>
     <string name="storage_full_on_holder">Stockage plein sur %1$s</string>
     <string name="storage_home_blocked_device">Ouvrez URnetwork sur le téléphone ou l’ordinateur qui doit accueillir votre stockage, et déplacez-le là.</string>

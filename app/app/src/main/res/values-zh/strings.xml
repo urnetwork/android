@@ -4409,6 +4409,7 @@
     <string name="manage_devices_proxy">托管代理</string>
     <string name="manage_devices_remove_failed">无法移除该设备。请重试。</string>
     <string name="manage_devices_remove_title">移除此设备？</string>
+    <string name="manage_devices_remove_unsigned">该设备未被移除。它不是你的设备，而且此设备无法确认移除。请重试，或请所有者或管理员来移除。</string>
     <string name="manage_devices_search">搜索设备</string>
     <string name="manage_devices_sign_in_required">请重新登录以管理设备。</string>
     <string name="manage_devices_this_device">这台设备</string>
@@ -7025,6 +7026,7 @@
     <string name="storage_export_waits">正在等待 %1$s</string>
     <string name="storage_exporting">正在复制 · %1$s</string>
     <string name="storage_finish_first_device">请在你最先设置的设备上打开 URnetwork。它会完成你的私人存储设置。</string>
+    <string name="storage_finishing_writes">你的存储正在移动。正在完成最后一次上传。</string>
     <string name="storage_full_body">有空间之前，新的文件、邮件和历史记录不会保存在那里。仍可阅读和删除，收到的邮件会在发件方等待。</string>
     <string name="storage_full_on_holder">%1$s 上的存储空间已满</string>
     <string name="storage_home_blocked_device">请在要保存你存储空间的手机或电脑上打开 URnetwork，并将其移到那里。</string>
