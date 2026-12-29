@@ -93,7 +93,7 @@ class SkipTrialWiringTest {
 
     /**
      * After a free trial that the server refused, "Skip the trial and pay now" asks first
-     * (owner 2026-12-29). Before, it charged the year at once, right beside the refusal.
+     * (owner 2026-12-29).
      */
     @Test
     fun afterARefusedTrialPayingWithoutItAsksFirst() {

@@ -31,8 +31,7 @@ class CheckoutRefusalTest {
         }
 
     /**
-     * A free trial that was started too often said "Your payment could not be completed."
-     * with the server's English words. It now says when the trial can start again, in the
+     * A free trial that was started too often says when it can start again, in the
      * reader's own time.
      */
     @Test
