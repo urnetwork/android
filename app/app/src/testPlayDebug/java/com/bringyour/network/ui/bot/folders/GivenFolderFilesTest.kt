@@ -4,6 +4,9 @@ import android.app.Application
 import android.content.pm.ProviderInfo
 import android.provider.DocumentsContract
 import com.bringyour.network.ui.account.storage.FilesProvider
+import com.bringyour.network.ui.account.storage.ShadowGivenFolderCheck
+import com.bringyour.network.ui.account.storage.ShadowGivenFolderFile
+import com.bringyour.network.ui.account.storage.ShadowSdkFolders
 import com.bringyour.sdk.Sdk
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -21,7 +24,11 @@ private const val AUTHORITY = "com.example.given"
 
 /** A given folder over a documents provider that keeps files in a directory: a write is whole or changes nothing. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class)
+@Config(
+    application = Application::class,
+    instrumentedPackages = ["go.", "com.bringyour.sdk."],
+    shadows = [ShadowSdkFolders::class, ShadowGivenFolderCheck::class, ShadowGivenFolderFile::class],
+)
 class GivenFolderFilesTest {
     @get:Rule
     val directory = TemporaryFolder()
@@ -57,7 +64,9 @@ class GivenFolderFilesTest {
         assertEquals(Sdk.SidecarGivenFolderErrorExists, write("2026/taxes/a.txt", "two"))
         assertEquals("one", File(root, "2026/taxes/a.txt").readText())
         assertEquals(listOf("2026/taxes/a.txt"), names())
-        assertEquals("", files.openFile(bookmark, "2026/taxes/a.txt").errorId)
+        val opened = files.openFile(bookmark, "2026/taxes/a.txt")
+        assertEquals("", opened.errorId)
+        assertEquals("the sdk's to close", 7, opened.descriptor)
         assertEquals(Sdk.SidecarGivenFolderErrorNoFile, files.openFile(bookmark, "2026/taxes").errorId)
     }
 
