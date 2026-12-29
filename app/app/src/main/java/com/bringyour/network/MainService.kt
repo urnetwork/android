@@ -280,10 +280,10 @@ import com.bringyour.network.ui.theme.DarkURColors
             // instance: onCreate does not run again, and the start still owes
             // its promotion. The app's retry makes it anew
             answerStartWhileStopping(
-                startRequested = start && !stop,
                 promote = { promoteToForeground("Starting…") },
                 leaveForeground = ::stopForegroundNotification,
                 stopForThisStart = { stopSelf(startId) },
+                startWanted = { start && !stop && app.vpnServiceStartStillWanted() },
                 handBack = { app.vpnServiceDidNotStart(this) },
             )?.let { e -> Log.e(TAG, "[service] promotion while stopping failed: ${e.message}", e) }
             return START_NOT_STICKY

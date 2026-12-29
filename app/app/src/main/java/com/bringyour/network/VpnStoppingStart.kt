@@ -15,18 +15,38 @@ package com.bringyour.network
  * The promotion comes first: a service that stops while it owes one ends the
  * app as well. A promotion that fails still stops the service and hands the
  * start back; it is returned for the log.
+ *
+ * A start the app has withdrawn meanwhile (vpnStartStillWanted) is promoted and
+ * stopped the same way, and not handed back.
  */
 internal fun answerStartWhileStopping(
-    /** the command asks for the VPN; a stop is already being carried out */
-    startRequested: Boolean,
     promote: () -> Unit,
     leaveForeground: () -> Unit,
     stopForThisStart: () -> Unit,
+    /**
+     * the command asks for the VPN, and the app still wants it; a stop is
+     * already being carried out. Asked last: it reads the device, and the
+     * promotion must not wait for that
+     */
+    startWanted: () -> Boolean,
     handBack: () -> Unit,
 ): Throwable? {
     val failure = runCatching(promote).exceptionOrNull()
     leaveForeground()
     stopForThisStart()
-    if (startRequested) handBack()
+    if (startWanted()) handBack()
     return failure
 }
+
+/**
+ * Whether a start that ran no service is still wanted when the stopping service
+ * answers it. A disconnect withdraws the app's start before Android delivers it
+ * (stopVpnService): handed back then, it would leave a start request behind
+ * that nobody asks for, and the main screen's next start would act on it.
+ */
+internal fun vpnStartStillWanted(
+    /** the app's own start, neither answered nor withdrawn; also one for a connect the device does not hold yet */
+    startPending: Boolean,
+    /** the retry's rule (vpnServiceStartRetryEligible), for a start the system made */
+    vpnRequired: Boolean,
+): Boolean = startPending || vpnRequired

@@ -14,6 +14,7 @@ import org.junit.Test
 class VpnStoppingStartWiringTest {
     companion object {
         private const val MAIN_SERVICE = "src/main/java/com/bringyour/network/MainService.kt"
+        private const val MAIN_APPLICATION = "src/main/java/com/bringyour/network/MainApplication.kt"
 
         // gradle runs unit tests with the module directory as the working
         // directory; the other candidates cover runners that start higher up
@@ -58,11 +59,12 @@ class VpnStoppingStartWiringTest {
         }
 
         private val service = normalized(MAIN_SERVICE)
+        private val application = normalized(MAIN_APPLICATION)
 
-        private fun function(signature: String): String {
-            val at = service.indexOf(signature)
+        private fun function(signature: String, source: String = service): String {
+            val at = source.indexOf(signature)
             assertTrue("$signature not found", 0 <= at)
-            return block(service, service.indexOf(" {", at) + 1)
+            return block(source, source.indexOf(" {", at) + 1)
         }
 
         private val onStartCommand = function("override fun onStartCommand(")
@@ -89,15 +91,31 @@ class VpnStoppingStartWiringTest {
         for (
             part in listOf(
                 "answerStartWhileStopping(",
-                "startRequested = start && !stop,",
                 "promote = { promoteToForeground(",
                 "leaveForeground = ::stopForegroundNotification,",
                 "stopForThisStart = { stopSelf(startId) },",
+                "startWanted = { start && !stop && app.vpnServiceStartStillWanted() },",
                 "handBack = { app.vpnServiceDidNotStart(this) },",
             )
         ) {
             assertTrue("$part not in the stopping service's answer", answer.contains(part))
         }
+    }
+
+    @Test
+    fun aStopWithdrawsTheStartTheServiceAsksAbout() {
+        val stop = function("private fun stopVpnService()", application)
+        for (part in listOf("cancelVpnStartRetry()", "vpnRequestStart = false", "vpnStartPending = false")) {
+            assertTrue("$part not in stopVpnService", stop.contains(part))
+        }
+        assertTrue(
+            "the service's question does not read the app's start",
+            application.contains(
+                "fun vpnServiceStartStillWanted(): Boolean = vpnStartStillWanted( " +
+                    "startPending = vpnStartPending, " +
+                    "vpnRequired = systemAlwaysOnVpn || restoredVpnServiceRequired(), )",
+            ),
+        )
     }
 
     @Test
