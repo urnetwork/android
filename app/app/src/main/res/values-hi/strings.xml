@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">%1$s में कुछ बदला</string>
     <string name="auto_approvals_did_support">URnetwork सहायता को लिखा</string>
     <string name="auto_approvals_failed">स्वचालित स्वीकृतियाँ लोड नहीं हो सकीं।</string>
-    <string name="auto_approvals_history">अपने-आप मंज़ूर किए गए</string>
     <string name="auto_approvals_history_failed">इतिहास लोड नहीं हो सका।</string>
     <string name="auto_approvals_history_partial">इस डिवाइस ने पूरा रिकॉर्ड नहीं पढ़ा है, और भी हो सकते हैं।</string>
     <string name="auto_approvals_mark">यह मुझसे पूछा जाना चाहिए था</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">यह सेव नहीं हुआ। फिर से कोशिश करें।</string>
     <string name="auto_approvals_marked">आपने कहा कि यह आपसे पूछा जाना चाहिए था। अगली बार आपसे पूछा जाएगा।</string>
     <string name="auto_approvals_network_refuses">आपका नेटवर्क स्वचालित स्वीकृति की अनुमति नहीं देता। आपसे हमेशा पूछा जाएगा।</string>
-    <string name="auto_approvals_none">कुछ भी अपने-आप मंज़ूर नहीं हुआ।</string>
     <string name="auto_approvals_none_decided">जाँच ने अभी कुछ तय नहीं किया है।</string>
     <string name="auto_approvals_not_offered">इस नेटवर्क में उपलब्ध नहीं है।</string>
     <string name="auto_approvals_read_first">पहले इसे सूचनाएँ में पढ़कर पुष्टि करें।</string>
-    <string name="auto_approvals_today">आज: %1$d</string>
     <string name="auto_approvals_today_approved">आज स्वीकृत: %1$d</string>
     <string name="auto_approvals_today_asked">आज आप पर छोड़े गए: %1$d</string>
     <string name="auto_approvals_turn_on">स्वचालित स्वीकृतियाँ चालू करें</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">अटैच नहीं है</string>
     <string name="burner_attach_missing_help">भेजने के लिए, जो फ़ाइल अटैच नहीं है उसे हटाएँ या फिर से अटैच करें।</string>
     <string name="burner_attach_not_sent">एक फ़ाइल पढ़ी नहीं जा सकी। उसे हटाकर फिर से अटैच करें।</string>
-    <string name="burner_attach_other_device">केवल %1$s फ़ाइलें भेज सकता है।</string>
     <string name="burner_attach_too_large">%1$s अटैच नहीं हुई। सभी फ़ाइलें मिलाकर %2$s तक हो सकती हैं।</string>
     <string name="burner_attach_too_many">%1$s अटैच नहीं हुई। फ़ाइलों की अधिकतम संख्या %2$d है।</string>
     <string name="burner_attachment">अटैचमेंट</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">5,000 में से %1$s ब्लॉक हैं</string>
     <string name="burner_cleanup_cleaned">%1$s भेजने वाले ब्लॉक किए गए</string>
     <string name="burner_cleanup_contacts">मेरे संपर्कों के लोगों को छोड़ दें</string>
-    <string name="burner_cleanup_contacts_here">आपके संपर्कों के ईमेल पते इसी डिवाइस पर पढ़े जाते हैं और इससे कभी बाहर नहीं जाते।</string>
     <string name="burner_cleanup_contacts_line">आपके संपर्कों के ईमेल पते इसी फ़ोन पर पढ़े जाते हैं और इससे बाहर नहीं जाते।</string>
     <string name="burner_cleanup_count">ब्लॉक सहायक · %1$s भेजने वालों की समीक्षा करें</string>
     <string name="burner_cleanup_delivery">सदस्यता रद्द करने का अनुरोध नहीं पहुँच सका</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">फ़ाइल सेव नहीं हुई। फिर से कोशिश करें।</string>
     <string name="burner_file_saved">सेव हो गया</string>
     <string name="burner_files_not_copied">इसके साथ आई कुछ फ़ाइलें कॉपी नहीं हो सकीं।</string>
-    <string name="burner_files_stay">इसके साथ आई फ़ाइलें अभी साथ नहीं जातीं।</string>
     <string name="burner_fill_passwords">पासवर्ड भरने के लिए Burner का इस्तेमाल करें</string>
     <string name="burner_fill_passwords_turn_on">चालू करें</string>
     <string name="burner_fill_passwords_unsupported">इस फ़ोन पर उपलब्ध नहीं</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">%1$s से भेजा गया। आपका अपना पता नहीं दिखाया जाता।</string>
     <string name="burner_reply_category_ended">इस श्रेणी का पता समाप्त हो गया है, इसलिए आप उससे जवाब नहीं दे सकते।</string>
     <string name="burner_reply_category_paused">यह श्रेणी रुकी हुई है। जवाब देने के लिए इसे फिर से शुरू करें।</string>
-    <string name="burner_reply_from_category">अभी किसी श्रेणी के पते से जवाब नहीं दिया जा सकता। दूसरे पते से जवाब देने पर वह भेजने वाले को दिखेगा।</string>
     <string name="burner_rotate_address_line">पुराना पता 30 दिन तक मेल पाता रहेगा। यहाँ मौजूद मेल बनी रहेगी।</string>
     <string name="burner_rotate_another">दूसरा पासवर्ड</string>
     <string name="burner_rotate_password_line">पुराना पासवर्ड आज की तारीख के साथ %1$s के नोट्स में रखा जाएगा।</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/घंटा</string>
     <string name="compute_tier_plans">प्लान देखें</string>
     <string name="compute_tier_prorated">हर महीने %1$s ज़्यादा, अवधि के अनुपात में</string>
-    <string name="compute_tier_raise">वेब पर अपनी सीमा बढ़ाएँ</string>
     <string name="compute_tier_renews">नवीनीकरण %1$s</string>
     <string name="compute_tier_reserve">इस महीने के लिए आरक्षित करें · 30 दिन के लिए %1$s</string>
     <string name="compute_tier_reserved">%1$s तक आरक्षित · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">अन्य ऐप जो इसका उपयोग कर सकते हैं</string>
     <string name="plans_gateway_warning">%1$s यह साइन-इन एक ही ऐप को देती है, और इसे किसी दूसरे ऐप में इस्तेमाल करने पर आपका खाता ब्लॉक कर सकती है।</string>
     <string name="plans_grok_notice">xAI तय करता है कि दूसरे ऐप आपका प्लान इस्तेमाल कर सकते हैं या नहीं, और इसे कभी भी रोक सकता है।</string>
-    <string name="plans_limit_reached">सीमा पूरी हो गई</string>
     <string name="plans_limit_resets">सीमा पूरी हो गई। %1$s पर रीसेट होगी</string>
     <string name="plans_limit_unknown">सीमा पूरी हो गई। %1$s ने नहीं बताया कि यह कब रीसेट होगी।</string>
     <string name="plans_lost_device">अगर आपने इस डिवाइस पर ChatGPT या Grok में साइन इन किया था, तो उस खाते की सेटिंग से भी URnetwork हटाएँ।</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">IP पता</string>
     <string name="private_extender_secret">सीक्रेट</string>
     <string name="private_flag_entry">एंट्री %1$s</string>
-    <string name="private_flag_erase">इस एंट्री को मिटाने के लिए, जिस कंप्यूटर पर ur हो उसके टर्मिनल में यह कमांड चलाएँ:</string>
     <string name="private_flag_fields">%1$s में</string>
     <string name="private_flag_others">टीम का मालिक या व्यवस्थापक इसे ur से मिटा सकता है।</string>
     <string name="private_flags_title">टीम के रिकॉर्ड में चिह्नित</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">अभी भी काम जारी है…</string>
     <string name="storage_act_check">उस बदलाव का कोई जवाब नहीं आया। यहाँ जो दिख रहा है उसे जाँचें।</string>
     <string name="storage_act_refused">यह बदलाव लागू नहीं हुआ।</string>
-    <string name="storage_apart_keeps_own">यह डिवाइस अपना अलग स्टोरेज रखता है। इसकी फ़ाइलें अभी आपके नेटवर्क के स्टोरेज में नहीं जा सकतीं, इसलिए आपके दूसरे डिवाइस उन्हें नहीं दिखाते।</string>
-    <string name="storage_apart_outside">यह डिवाइस अपना अलग स्टोरेज रखता है। यह अभी आपके नेटवर्क के स्टोरेज से नहीं जुड़ सकता, इसलिए आप यहाँ जो सेव करते हैं उसे आपके दूसरे डिवाइस नहीं दिखाते।</string>
     <string name="storage_aside_delete_body">इसमें वह सब है जो इस डिवाइस ने %1$s तक सहेजा था: फ़ाइलें, मेल, सहेजे गए लॉगिन और सत्र।</string>
     <string name="storage_aside_delete_final">इसके बाद यह डिवाइस उस पर वापस नहीं लौट सकता।</string>
     <string name="storage_aside_row">वह स्टोरेज जिसे यह डिवाइस पहले इस्तेमाल करता था</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">%1$s को बनाया गया</string>
     <string name="storage_back_made_on">%1$s को %2$s पर बनाया गया</string>
     <string name="storage_back_missing">आपके स्टोरेज में नहीं है</string>
-    <string name="storage_back_pick">चुनें</string>
     <string name="storage_back_restore">इस डिवाइस पर कोई स्टोरेज नहीं है। इसके बजाय इसे एक्सपोर्ट से वापस लाएँ।</string>
     <string name="storage_back_room">%1$s चाहिए। %2$s खाली है।</string>
     <string name="storage_back_same">आपके स्टोरेज में पहले से है</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">पहले %1$s को अपने नेटवर्क में आने दें, या उसे हटा दें।</string>
     <string name="storage_move_blocked_owner">इस नेटवर्क का स्टोरेज केवल इसका मालिक ले जा सकता है।</string>
     <string name="storage_move_blocked_refused">URnetwork यह स्टोरेज नहीं ले सकता। कुछ भी नहीं खोया, और यह जहाँ है वहीं रहेगा।</string>
-    <string name="storage_move_blocked_repo_admin">पहले %1$s को इस डिवाइस को आपकी कुछ फ़ाइलें ले जाने की अनुमति देनी होगी।</string>
     <string name="storage_move_blocked_room">पहले इस डिवाइस पर %1$s खाली करें। ले जाने के लिए थोड़ी देर इस जगह की ज़रूरत होती है।</string>
     <string name="storage_move_blocked_update">पहले %1$s पर URnetwork अपडेट करें।</string>
     <string name="storage_move_cancel">ले जाना रद्द करें</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">इंतज़ार करते रहें</string>
     <string name="storage_move_no_room">गंतव्य पर पर्याप्त जगह नहीं है</string>
     <string name="storage_move_none">ले जाने को कुछ नहीं</string>
-    <string name="storage_move_not_here">इसे इस डिवाइस से नहीं चलाया जा सकता</string>
     <string name="storage_move_not_on_phone">यह फ़ोन अभी अपना स्टोरेज नहीं ले जा सकता। वह इसी फ़ोन पर रहेगा।</string>
     <string name="storage_move_now">%1$s ले जाया जा रहा है</string>
     <string name="storage_move_offer_action">ले जाएँ और जारी रखें</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">पूरा होने तक इस डिवाइस पर URnetwork खुला रखें। अगर यह बंद हो जाए, तो दोबारा खोलने पर काम आगे बढ़ेगा।</string>
     <string name="storage_move_offer_let_in">%1$s को पूरी पहुँच मिलती है: वह आपके सभी मेल, सत्र और फ़ाइलें पढ़ सकेगा। इसे वापस लेने के लिए आपको वह डिवाइस हटाना होगा।</string>
     <string name="storage_move_offer_no_charge">जब तक आप “%1$s” नहीं चुनते, URnetwork को कुछ नहीं भेजा जाता, और आपकी सेटिंग पहुँचने से पहले आपको कुछ नहीं चुकाना होता। अगर आप वहीं रुक जाते हैं, तो सेटिंग URnetwork के पास रहेंगी, और आपके मेल, सत्र और फ़ाइलें इस डिवाइस पर रहेंगी।</string>
-    <string name="storage_move_offer_no_way_back">ऐप अभी इसे वापस आपके अपने डिवाइस पर नहीं ले जा सकते।</string>
     <string name="storage_move_offer_nothing_yet">जब तक आप “%1$s” नहीं चुनते, URnetwork को कुछ नहीं भेजा जाता।</string>
     <string name="storage_move_offer_paired">%1$s को जोड़ा गया</string>
     <string name="storage_move_offer_plan_end">आपका प्लान खत्म होने पर नए मेल और फ़ाइलों के लिए क्रेडिट चाहिए। क्रेडिट के बिना, आप अपना रखा हुआ डेटा 90 दिन तक पढ़ सकते हैं, या अगर प्लान आपने खुद खत्म किया है तो 30 दिन तक। उसके बाद हम उसे मिटा देते हैं। हम पहले आपको ईमेल करेंगे।</string>

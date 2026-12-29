@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">เปลี่ยนบางอย่างใน %1$s</string>
     <string name="auto_approvals_did_support">เขียนถึงฝ่ายสนับสนุนของ URnetwork</string>
     <string name="auto_approvals_failed">โหลดการอนุมัติอัตโนมัติไม่ได้</string>
-    <string name="auto_approvals_history">อนุมัติโดยอัตโนมัติ</string>
     <string name="auto_approvals_history_failed">โหลดประวัติไม่ได้</string>
     <string name="auto_approvals_history_partial">อุปกรณ์นี้ยังอ่านบันทึกไม่ครบ อาจมีรายการเพิ่มเติม</string>
     <string name="auto_approvals_mark">เรื่องนี้ควรถามฉันก่อน</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">บันทึกไม่สำเร็จ โปรดลองอีกครั้ง</string>
     <string name="auto_approvals_marked">คุณแจ้งว่าเรื่องนี้ควรถามคุณก่อน ครั้งหน้าระบบจะถามคุณ</string>
     <string name="auto_approvals_network_refuses">เครือข่ายของคุณไม่อนุญาตให้อนุมัติอัตโนมัติ ระบบจะถามคุณทุกครั้ง</string>
-    <string name="auto_approvals_none">ยังไม่มีรายการที่อนุมัติโดยอัตโนมัติ</string>
     <string name="auto_approvals_none_decided">การตรวจสอบยังไม่ได้ตัดสินใจอะไร</string>
     <string name="auto_approvals_not_offered">ไม่มีให้ใช้ในเครือข่ายนี้</string>
     <string name="auto_approvals_read_first">อ่านและรับทราบเรื่องนี้ในหน้าคำชี้แจงก่อน</string>
-    <string name="auto_approvals_today">วันนี้: %1$d</string>
     <string name="auto_approvals_today_approved">อนุมัติวันนี้: %1$d</string>
     <string name="auto_approvals_today_asked">ให้คุณตัดสินใจวันนี้: %1$d</string>
     <string name="auto_approvals_turn_on">เปิดการอนุมัติอัตโนมัติ</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">ยังไม่ได้แนบ</string>
     <string name="burner_attach_missing_help">หากต้องการส่ง ให้นำไฟล์ที่ยังไม่ได้แนบออก หรือแนบใหม่</string>
     <string name="burner_attach_not_sent">อ่านไฟล์หนึ่งไม่ได้ นำออกแล้วแนบใหม่</string>
-    <string name="burner_attach_other_device">มีเพียง %1$s เท่านั้นที่ส่งไฟล์ได้</string>
     <string name="burner_attach_too_large">ไม่ได้แนบ %1$s ไฟล์ทั้งหมดรวมกันได้ไม่เกิน %2$s</string>
     <string name="burner_attach_too_many">ไม่ได้แนบ %1$s จำนวนไฟล์สูงสุดคือ %2$d</string>
     <string name="burner_attachment">ไฟล์แนบ</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">บล็อกแล้ว %1$s จาก 5,000 ราย</string>
     <string name="burner_cleanup_cleaned">จัดการผู้ส่งแล้ว %1$s ราย</string>
     <string name="burner_cleanup_contacts">ข้ามผู้คนในรายชื่อติดต่อของฉัน</string>
-    <string name="burner_cleanup_contacts_here">ที่อยู่อีเมลของผู้ติดต่อของคุณถูกอ่านบนอุปกรณ์นี้และไม่ออกจากอุปกรณ์</string>
     <string name="burner_cleanup_contacts_line">อีเมลของรายชื่อติดต่อจะถูกอ่านบนโทรศัพท์เครื่องนี้เท่านั้นและไม่ถูกส่งออกไป</string>
     <string name="burner_cleanup_count">ตัวช่วยบล็อก · มีผู้ส่ง %1$s รายให้ตรวจสอบ</string>
     <string name="burner_cleanup_delivery">ส่งคำขอยกเลิกการรับข่าวสารไม่สำเร็จ</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">ไฟล์ไม่ได้ถูกบันทึก ลองอีกครั้ง</string>
     <string name="burner_file_saved">บันทึกแล้ว</string>
     <string name="burner_files_not_copied">คัดลอกไฟล์บางไฟล์ที่มาด้วยกันไม่ได้</string>
-    <string name="burner_files_stay">ไฟล์ที่มาพร้อมกันยังไม่ถูกส่งไปด้วย</string>
     <string name="burner_fill_passwords">ใช้ Burner กรอกรหัสผ่าน</string>
     <string name="burner_fill_passwords_turn_on">เปิด</string>
     <string name="burner_fill_passwords_unsupported">ไม่พร้อมใช้งานบนโทรศัพท์เครื่องนี้</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">ส่งจาก %1$s ที่อยู่ของคุณเองไม่แสดง</string>
     <string name="burner_reply_category_ended">ที่อยู่ของหมวดหมู่นี้สิ้นสุดแล้ว คุณจึงตอบกลับจากที่อยู่นี้ไม่ได้</string>
     <string name="burner_reply_category_paused">หมวดหมู่นี้หยุดชั่วคราว เปิดใช้ต่อเพื่อตอบกลับ</string>
-    <string name="burner_reply_from_category">ยังตอบกลับจากที่อยู่ของหมวดหมู่ไม่ได้ หากตอบจากที่อยู่อื่น ผู้ส่งจะเห็นที่อยู่นั้น</string>
     <string name="burner_rotate_address_line">ที่อยู่เดิมจะรับอีเมลต่ออีก 30 วัน อีเมลที่อยู่ที่นี่แล้วจะยังอยู่</string>
     <string name="burner_rotate_another">รหัสผ่านอื่น</string>
     <string name="burner_rotate_password_line">รหัสผ่านเดิมจะอยู่ในบันทึกของ %1$s พร้อมวันที่วันนี้</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/ชม.</string>
     <string name="compute_tier_plans">ดูแพ็กเกจ</string>
     <string name="compute_tier_prorated">เพิ่มเดือนละ %1$s คิดตามสัดส่วน</string>
-    <string name="compute_tier_raise">เพิ่มวงเงินบนเว็บ</string>
     <string name="compute_tier_renews">ต่ออายุ %1$s</string>
     <string name="compute_tier_reserve">สำรองเดือนนี้ · %1$s สำหรับ 30 วัน</string>
     <string name="compute_tier_reserved">สำรองถึง %1$s · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">แอปอื่นที่ใช้แพ็กเกจนี้ได้</string>
     <string name="plans_gateway_warning">%1$s ให้การลงชื่อเข้าใช้นี้กับแอปเดียว และอาจบล็อกบัญชีของคุณหากใช้ในแอปอื่น</string>
     <string name="plans_grok_notice">xAI เป็นผู้ตัดสินว่าแอปอื่นใช้แพ็กเกจของคุณได้หรือไม่ และหยุดเรื่องนี้ได้ทุกเมื่อ</string>
-    <string name="plans_limit_reached">ถึงขีดจำกัดแล้ว</string>
     <string name="plans_limit_resets">ถึงขีดจำกัดแล้ว รีเซ็ตเวลา %1$s</string>
     <string name="plans_limit_unknown">ถึงขีดจำกัดแล้ว %1$s ไม่ได้บอกว่าจะรีเซ็ตเมื่อใด</string>
     <string name="plans_lost_device">หากคุณเคยลงชื่อเข้าใช้ ChatGPT หรือ Grok บนอุปกรณ์นี้ โปรดนำ URnetwork ออกในการตั้งค่าของบัญชีนั้นด้วย</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">ที่อยู่ IP</string>
     <string name="private_extender_secret">รหัสลับ</string>
     <string name="private_flag_entry">รายการ %1$s</string>
-    <string name="private_flag_erase">หากต้องการลบรายการนี้ ให้เรียกใช้คำสั่งนี้ในเทอร์มินัลบนคอมพิวเตอร์ที่มี ur:</string>
     <string name="private_flag_fields">ใน %1$s</string>
     <string name="private_flag_others">เจ้าของหรือผู้ดูแลระบบของทีมลบได้ด้วย ur</string>
     <string name="private_flags_title">ถูกทำเครื่องหมายในบันทึกของทีม</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">ยังดำเนินการอยู่…</string>
     <string name="storage_act_check">ไม่มีการตอบกลับสำหรับการเปลี่ยนแปลงนั้น ตรวจสอบสิ่งที่แสดงที่นี่</string>
     <string name="storage_act_refused">การเปลี่ยนแปลงนั้นไม่สำเร็จ</string>
-    <string name="storage_apart_keeps_own">อุปกรณ์นี้เก็บพื้นที่จัดเก็บของตัวเอง ยังย้ายไฟล์ไปยังพื้นที่จัดเก็บของเครือข่ายคุณไม่ได้ อุปกรณ์อื่นของคุณจึงไม่แสดงไฟล์เหล่านี้</string>
-    <string name="storage_apart_outside">อุปกรณ์นี้เก็บพื้นที่จัดเก็บของตัวเอง ยังเข้าร่วมพื้นที่จัดเก็บของเครือข่ายคุณไม่ได้ อุปกรณ์อื่นของคุณจึงไม่แสดงสิ่งที่คุณบันทึกที่นี่</string>
     <string name="storage_aside_delete_body">ในนี้มีสิ่งที่อุปกรณ์นี้จัดเก็บไว้จนถึง %1$s ได้แก่ ไฟล์ อีเมล ข้อมูลเข้าสู่ระบบที่บันทึกไว้ และเซสชัน</string>
     <string name="storage_aside_delete_final">หลังจากนั้น อุปกรณ์นี้จะกลับไปใช้พื้นที่นี้ไม่ได้</string>
     <string name="storage_aside_row">พื้นที่จัดเก็บที่อุปกรณ์นี้เคยใช้</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">สร้างเมื่อ %1$s</string>
     <string name="storage_back_made_on">สร้างเมื่อ %1$s ใน %2$s</string>
     <string name="storage_back_missing">ไม่อยู่ในพื้นที่จัดเก็บของคุณ</string>
-    <string name="storage_back_pick">เลือก</string>
     <string name="storage_back_restore">อุปกรณ์นี้ไม่มีพื้นที่จัดเก็บ ให้กู้คืนจากข้อมูลที่ส่งออกแทน</string>
     <string name="storage_back_room">ต้องใช้ %1$s มีว่าง %2$s</string>
     <string name="storage_back_same">อยู่ในพื้นที่จัดเก็บของคุณแล้ว</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">ให้ %1$s เข้าเครือข่ายของคุณก่อน หรือนำอุปกรณ์นั้นออก</string>
     <string name="storage_move_blocked_owner">เฉพาะเจ้าของเครือข่ายนี้เท่านั้นที่ย้ายพื้นที่จัดเก็บของเครือข่ายได้</string>
     <string name="storage_move_blocked_refused">URnetwork รับช่วงพื้นที่จัดเก็บนี้ไม่ได้ ไม่มีอะไรสูญหาย และข้อมูลยังอยู่ที่เดิม</string>
-    <string name="storage_move_blocked_repo_admin">%1$s ต้องอนุญาตให้อุปกรณ์นี้ย้ายไฟล์บางส่วนของคุณก่อน</string>
     <string name="storage_move_blocked_room">เพิ่มพื้นที่ว่าง %1$s ในอุปกรณ์นี้ก่อน การย้ายต้องใช้พื้นที่นี้เป็นเวลาสั้นๆ</string>
     <string name="storage_move_blocked_update">อัปเดต URnetwork ใน %1$s ก่อน</string>
     <string name="storage_move_cancel">ยกเลิกการย้าย</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">รอต่อไป</string>
     <string name="storage_move_no_room">ปลายทางมีพื้นที่ไม่พอ</string>
     <string name="storage_move_none">ไม่มีอะไรให้ย้าย</string>
-    <string name="storage_move_not_here">ไม่สามารถดำเนินการย้ายนี้จากอุปกรณ์นี้ได้</string>
     <string name="storage_move_not_on_phone">โทรศัพท์เครื่องนี้ยังย้ายพื้นที่จัดเก็บของตัวเองไม่ได้ ข้อมูลจะอยู่บนโทรศัพท์เครื่องนี้ต่อไป</string>
     <string name="storage_move_now">กำลังย้าย %1$s</string>
     <string name="storage_move_offer_action">ย้ายและดำเนินการต่อ</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">เปิด URnetwork ในอุปกรณ์นี้ไว้จนกว่าจะเสร็จ หากแอปปิดไป การย้ายจะดำเนินต่อเมื่อคุณเปิดอีกครั้ง</string>
     <string name="storage_move_offer_let_in">%1$s จะได้รับสิทธิ์เข้าถึงเต็มรูปแบบ อุปกรณ์นั้นจะอ่านอีเมล เซสชัน และไฟล์ทั้งหมดของคุณได้ หากต้องการยกเลิก คุณต้องนำอุปกรณ์นั้นออก</string>
     <string name="storage_move_offer_no_charge">ไม่มีสิ่งใดส่งไปที่ URnetwork จนกว่าคุณจะเลือก “%1$s” และคุณไม่ต้องจ่ายอะไรก่อนที่การตั้งค่าของคุณจะไปถึง หากคุณหยุดแค่นั้น การตั้งค่าจะยังอยู่กับ URnetwork ส่วนอีเมล เซสชัน และไฟล์ของคุณจะยังอยู่ในอุปกรณ์นี้</string>
-    <string name="storage_move_offer_no_way_back">แอปยังย้ายกลับมาที่อุปกรณ์ของคุณเองไม่ได้</string>
     <string name="storage_move_offer_nothing_yet">ไม่มีสิ่งใดส่งไปที่ URnetwork จนกว่าคุณจะเลือก “%1$s”</string>
     <string name="storage_move_offer_paired">จับคู่เมื่อ %1$s</string>
     <string name="storage_move_offer_plan_end">เมื่อแพ็กเกจของคุณสิ้นสุด อีเมลและไฟล์ใหม่ต้องใช้เครดิต หากไม่มีเครดิต คุณยังอ่านสิ่งที่จัดเก็บไว้ได้อีก 90 วัน หรือ 30 วันหากคุณยุติแพ็กเกจเอง หลังจากนั้นเราจะลบ โดยจะส่งอีเมลถึงคุณก่อน</string>

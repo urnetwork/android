@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">%1$s içinde bir şey değiştirdi</string>
     <string name="auto_approvals_did_support">URnetwork desteğine yazdı</string>
     <string name="auto_approvals_failed">Otomatik onaylar yüklenemedi.</string>
-    <string name="auto_approvals_history">Otomatik onaylananlar</string>
     <string name="auto_approvals_history_failed">Geçmiş yüklenemedi.</string>
     <string name="auto_approvals_history_partial">Bu cihaz kaydın tamamını okumadı, daha fazlası olabilir.</string>
     <string name="auto_approvals_mark">Bu bana sorulmalıydı</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">Bu kaydedilmedi. Tekrar deneyin.</string>
     <string name="auto_approvals_marked">Bunun size sorulması gerektiğini söylediniz. Bir dahaki sefere size sorulacak.</string>
     <string name="auto_approvals_network_refuses">Ağınız otomatik onaylara izin vermiyor. Size her zaman sorulur.</string>
-    <string name="auto_approvals_none">Otomatik onaylanan bir şey yok.</string>
     <string name="auto_approvals_none_decided">Denetim henüz hiçbir karar vermedi.</string>
     <string name="auto_approvals_not_offered">Bu ağda sunulmuyor.</string>
     <string name="auto_approvals_read_first">Önce bunu Bildirimler bölümünde okuyup onaylayın.</string>
-    <string name="auto_approvals_today">Bugün: %1$d</string>
     <string name="auto_approvals_today_approved">Bugün onaylanan: %1$d</string>
     <string name="auto_approvals_today_asked">Bugün size bırakılan: %1$d</string>
     <string name="auto_approvals_turn_on">Otomatik onayları aç</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">Eklenmedi</string>
     <string name="burner_attach_missing_help">Göndermek için eklenmeyen her dosyayı kaldırın veya yeniden ekleyin.</string>
     <string name="burner_attach_not_sent">Bir dosya okunamadı. Kaldırıp yeniden ekleyin.</string>
-    <string name="burner_attach_other_device">Yalnızca %1$s dosya gönderebilir.</string>
     <string name="burner_attach_too_large">%1$s eklenmedi. Tüm dosyalar birlikte en fazla %2$s olabilir.</string>
     <string name="burner_attach_too_many">%1$s eklenmedi. En fazla dosya sayısı %2$d.</string>
     <string name="burner_attachment">Ek</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">5.000 gönderenden %1$s tanesi engellendi</string>
     <string name="burner_cleanup_cleaned">%1$s gönderen temizlendi</string>
     <string name="burner_cleanup_contacts">Kişilerimdeki insanları atla</string>
-    <string name="burner_cleanup_contacts_here">Kişilerinizin e-posta adresleri bu cihazda okunur ve cihazdan asla çıkmaz.</string>
     <string name="burner_cleanup_contacts_line">Kişilerinizin e-posta adresleri bu telefonda okunur ve telefondan asla çıkmaz.</string>
     <string name="burner_cleanup_count">Engelleme sihirbazı · incelenecek %1$s gönderen</string>
     <string name="burner_cleanup_delivery">Abonelikten çıkma isteği iletilemedi</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">Dosya kaydedilmedi. Tekrar deneyin.</string>
     <string name="burner_file_saved">Kaydedildi</string>
     <string name="burner_files_not_copied">Beraberinde gelen bazı dosyalar kopyalanamadı.</string>
-    <string name="burner_files_stay">Onunla gelen dosyalar henüz birlikte gitmiyor.</string>
     <string name="burner_fill_passwords">Parolaları doldurmak için Burner’ı kullan</string>
     <string name="burner_fill_passwords_turn_on">Aç</string>
     <string name="burner_fill_passwords_unsupported">Bu telefonda kullanılamıyor</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">%1$s adresinden gönderildi. Kendi adresiniz gösterilmez.</string>
     <string name="burner_reply_category_ended">Bu kategorinin adresi sona erdi, bu yüzden oradan yanıtlayamazsınız.</string>
     <string name="burner_reply_category_paused">Bu kategori duraklatıldı. Yanıtlamak için sürdürün.</string>
-    <string name="burner_reply_from_category">Henüz bir kategorinin adresinden yanıt veremezsiniz. Başka bir adresten verilen yanıt o adresi gönderene gösterir.</string>
     <string name="burner_rotate_address_line">Eski adres 30 gün daha almaya devam eder. Buradaki e-postalar kalır.</string>
     <string name="burner_rotate_another">Başka bir parola</string>
     <string name="burner_rotate_password_line">Eski parola bugünün tarihiyle %1$s notlarına eklenir.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/sa.</string>
     <string name="compute_tier_plans">Planları gör</string>
     <string name="compute_tier_prorated">Ayda %1$s daha fazla, süreye oranlı</string>
-    <string name="compute_tier_raise">Sınırını web’de artır</string>
     <string name="compute_tier_renews">Yenileme %1$s</string>
     <string name="compute_tier_reserve">Bu ayı ayır · 30 gün için %1$s</string>
     <string name="compute_tier_reserved">%1$s tarihine kadar ayrıldı · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">Bunu kullanabilecek diğer uygulamalar</string>
     <string name="plans_gateway_warning">%1$s bu oturumu tek bir uygulamaya verir ve başka bir uygulamada kullanırsanız hesabınızı engelleyebilir.</string>
     <string name="plans_grok_notice">Diğer uygulamaların aboneliğinizi kullanıp kullanamayacağına xAI karar verir ve bunu istediği zaman durdurabilir.</string>
-    <string name="plans_limit_reached">Sınıra ulaşıldı</string>
     <string name="plans_limit_resets">Sınıra ulaşıldı. Sıfırlanma: %1$s</string>
     <string name="plans_limit_unknown">Sınıra ulaşıldı. %1$s ne zaman sıfırlanacağını söylemedi.</string>
     <string name="plans_lost_device">Bu cihazda ChatGPT veya Grok oturumu açtıysanız o hesabın ayarlarında da URnetwork’ü kaldırın.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">IP adresi</string>
     <string name="private_extender_secret">Gizli anahtar</string>
     <string name="private_flag_entry">Girdi %1$s</string>
-    <string name="private_flag_erase">Bu girdiyi silmek için ur bulunan bir bilgisayarda, terminalde şu komutu çalıştırın:</string>
     <string name="private_flag_fields">%1$s içinde</string>
     <string name="private_flag_others">Ekibin bir sahibi veya yöneticisi bunu ur ile silebilir.</string>
     <string name="private_flags_title">Ekibin kaydında işaretlenenler</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">Hâlâ devam ediyor…</string>
     <string name="storage_act_check">Bu değişiklik için yanıt gelmedi. Burada görünene bakın.</string>
     <string name="storage_act_refused">Bu değişiklik uygulanamadı.</string>
-    <string name="storage_apart_keeps_own">Bu cihaz kendi depolama alanını kullanıyor. Dosyaları henüz ağınızın depolama alanına taşınamaz, bu yüzden diğer cihazlarınız onları göstermez.</string>
-    <string name="storage_apart_outside">Bu cihaz kendi depolama alanını kullanıyor. Henüz ağınızın depolama alanına katılamaz, bu yüzden diğer cihazlarınız burada kaydettiklerinizi göstermez.</string>
     <string name="storage_aside_delete_body">Bu cihazın %1$s tarihine kadar depoladıkları burada: dosyalar, e-postalar, kayıtlı girişler ve oturumlar.</string>
     <string name="storage_aside_delete_final">Bundan sonra bu cihaz ona geri dönemez.</string>
     <string name="storage_aside_row">Bu cihazın daha önce kullandığı depolama alanı</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">Yapıldığı tarih: %1$s</string>
     <string name="storage_back_made_on">%1$s tarihinde %2$s cihazında yapıldı</string>
     <string name="storage_back_missing">Depolamanızda yok</string>
-    <string name="storage_back_pick">Seç</string>
     <string name="storage_back_restore">Bu cihazda depolama yok. Bunun yerine bir dışa aktarmadan geri yükleyin.</string>
     <string name="storage_back_room">%1$s gerekiyor. %2$s boş.</string>
     <string name="storage_back_same">Depolamanızda zaten var</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">Önce %1$s cihazını ağınıza alın veya kaldırın.</string>
     <string name="storage_move_blocked_owner">Bu ağın depolamasını yalnızca ağın bir sahibi taşıyabilir.</string>
     <string name="storage_move_blocked_refused">URnetwork bu depolamayı devralamıyor. Hiçbir şey kaybolmadı ve depolama olduğu yerde kalıyor.</string>
-    <string name="storage_move_blocked_repo_admin">Önce %1$s cihazının bu cihaza bazı dosyalarınızı taşıma izni vermesi gerekir.</string>
     <string name="storage_move_blocked_room">Önce bu cihazda %1$s yer açın. Taşıma bu alana kısa bir süre ihtiyaç duyar.</string>
     <string name="storage_move_blocked_update">Önce %1$s cihazında URnetwork’ü güncelleyin.</string>
     <string name="storage_move_cancel">Taşımayı iptal et</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">Beklemeye devam et</string>
     <string name="storage_move_no_room">Hedefte yeterli yer yok</string>
     <string name="storage_move_none">Taşınacak bir şey yok</string>
-    <string name="storage_move_not_here">Bu taşıma bu cihazdan yapılamaz</string>
     <string name="storage_move_not_on_phone">Bu telefon depolamasını henüz taşıyamıyor. Depolama bu telefonda kalır.</string>
     <string name="storage_move_now">%1$s taşınıyor</string>
     <string name="storage_move_offer_action">Taşı ve devam et</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">Bitene kadar bu cihazda URnetwork’ü açık tutun. Kapanırsa, yeniden açtığınızda taşıma devam eder.</string>
     <string name="storage_move_offer_let_in">%1$s tam erişim alır: tüm postalarınızı, oturumlarınızı ve dosyalarınızı okuyabilir. Bunu geri almak için cihazı kaldırırsınız.</string>
     <string name="storage_move_offer_no_charge">“%1$s” seçeneğini seçene kadar URnetwork’e hiçbir şey gitmez ve ayarlarınız ulaşmadan hiçbir şey ödemezsiniz. Orada durursanız ayarlarınız URnetwork’te, postalarınız, oturumlarınız ve dosyalarınız bu cihazda kalır.</string>
-    <string name="storage_move_offer_no_way_back">Uygulamalar onu henüz kendi cihazlarınıza geri taşıyamaz.</string>
     <string name="storage_move_offer_nothing_yet">“%1$s” seçeneğini seçene kadar URnetwork’e hiçbir şey gitmez.</string>
     <string name="storage_move_offer_paired">Eşlendi: %1$s</string>
     <string name="storage_move_offer_plan_end">Planınız sona erdiğinde yeni posta ve dosyalar için kredi gerekir. Kredi yoksa kaydettiklerinizi 90 gün daha okuyabilirsiniz; planı kendiniz sonlandırdıysanız bu süre 30 gündür. Sonra onları sileriz. Öncesinde size e-posta göndeririz.</string>

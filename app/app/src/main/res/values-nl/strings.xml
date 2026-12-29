@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">Heeft iets in %1$s gewijzigd</string>
     <string name="auto_approvals_did_support">Heeft naar de support van URnetwork geschreven</string>
     <string name="auto_approvals_failed">Automatische goedkeuringen konden niet worden geladen.</string>
-    <string name="auto_approvals_history">Automatisch goedgekeurd</string>
     <string name="auto_approvals_history_failed">De geschiedenis kon niet worden geladen.</string>
     <string name="auto_approvals_history_partial">Dit apparaat heeft nog niet alles gelezen, dus er kan meer zijn.</string>
     <string name="auto_approvals_mark">Dit had aan mij gevraagd moeten worden</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">Dat is niet opgeslagen. Probeer het opnieuw.</string>
     <string name="auto_approvals_marked">Je hebt gezegd dat dit aan je gevraagd had moeten worden. De volgende keer wordt het je gevraagd.</string>
     <string name="auto_approvals_network_refuses">Je netwerk staat geen automatische goedkeuringen toe. Je wordt altijd gevraagd.</string>
-    <string name="auto_approvals_none">Er is niets automatisch goedgekeurd.</string>
     <string name="auto_approvals_none_decided">De controle heeft nog niets besloten.</string>
     <string name="auto_approvals_not_offered">Niet beschikbaar in dit netwerk.</string>
     <string name="auto_approvals_read_first">Lees en bevestig dit eerst onder Kennisgevingen.</string>
-    <string name="auto_approvals_today">Vandaag: %1$d</string>
     <string name="auto_approvals_today_approved">Vandaag goedgekeurd: %1$d</string>
     <string name="auto_approvals_today_asked">Vandaag aan jou overgelaten: %1$d</string>
     <string name="auto_approvals_turn_on">Automatische goedkeuringen inschakelen</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">Niet bijgevoegd</string>
     <string name="burner_attach_missing_help">Verwijder elk bestand dat niet is bijgevoegd of voeg het opnieuw bij om te verzenden.</string>
     <string name="burner_attach_not_sent">Een bestand kon niet worden gelezen. Verwijder het en voeg het opnieuw bij.</string>
-    <string name="burner_attach_other_device">Alleen %1$s kan bestanden verzenden.</string>
     <string name="burner_attach_too_large">%1$s is niet bijgevoegd. Alle bestanden samen mogen tot %2$s groot zijn.</string>
     <string name="burner_attach_too_many">%1$s is niet bijgevoegd. Het maximale aantal bestanden is %2$d.</string>
     <string name="burner_attachment">Bijlage</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">%1$s van 5.000 geblokkeerd</string>
     <string name="burner_cleanup_cleaned">%1$s afzenders geblokkeerd</string>
     <string name="burner_cleanup_contacts">Mensen in mijn contacten overslaan</string>
-    <string name="burner_cleanup_contacts_here">De e-mailadressen van je contacten worden op dit apparaat gelezen en verlaten het nooit.</string>
     <string name="burner_cleanup_contacts_line">De e-mailadressen van je contacten worden op deze telefoon gelezen en verlaten die nooit.</string>
     <string name="burner_cleanup_count">Blokkeerwizard · %1$s afzenders controleren</string>
     <string name="burner_cleanup_delivery">Afmeldverzoek kon niet worden bezorgd</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">Het bestand is niet bewaard. Probeer het opnieuw.</string>
     <string name="burner_file_saved">Bewaard</string>
     <string name="burner_files_not_copied">Sommige meegestuurde bestanden konden niet worden gekopieerd.</string>
-    <string name="burner_files_stay">De meegestuurde bestanden gaan nog niet mee.</string>
     <string name="burner_fill_passwords">Burner gebruiken om wachtwoorden in te vullen</string>
     <string name="burner_fill_passwords_turn_on">Inschakelen</string>
     <string name="burner_fill_passwords_unsupported">Niet beschikbaar op deze telefoon</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">Verzonden vanaf %1$s. Je eigen adres wordt niet getoond.</string>
     <string name="burner_reply_category_ended">Het adres van deze categorie is beëindigd, dus je kunt er niet vanaf antwoorden.</string>
     <string name="burner_reply_category_paused">Deze categorie is gepauzeerd. Hervat die om te antwoorden.</string>
-    <string name="burner_reply_from_category">Je kunt nog niet antwoorden vanaf het adres van een categorie. Met een antwoord vanaf een ander adres ziet de afzender dat adres.</string>
     <string name="burner_rotate_address_line">Het oude adres blijft nog 30 dagen ontvangen. Mail die er al is, blijft.</string>
     <string name="burner_rotate_another">Een ander wachtwoord</string>
     <string name="burner_rotate_password_line">Het oude wachtwoord komt met de datum van vandaag in de notities van %1$s.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/uur</string>
     <string name="compute_tier_plans">Bekijk abonnementen</string>
     <string name="compute_tier_prorated">%1$s per maand extra, naar rato</string>
-    <string name="compute_tier_raise">Verhoog je limiet online</string>
     <string name="compute_tier_renews">Verlenging op %1$s</string>
     <string name="compute_tier_reserve">Reserveer deze maand · %1$s voor 30 dagen</string>
     <string name="compute_tier_reserved">Gereserveerd tot %1$s · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">Andere apps die het mogen gebruiken</string>
     <string name="plans_gateway_warning">%1$s geeft deze aanmelding aan één app en kan je account blokkeren als je hem in een andere gebruikt.</string>
     <string name="plans_grok_notice">xAI bepaalt of andere apps je abonnement mogen gebruiken en kan dit op elk moment stoppen.</string>
-    <string name="plans_limit_reached">Limiet bereikt</string>
     <string name="plans_limit_resets">Limiet bereikt. Hersteld op %1$s</string>
     <string name="plans_limit_unknown">Limiet bereikt. %1$s heeft niet gezegd wanneer die wordt gereset.</string>
     <string name="plans_lost_device">Als je op dit apparaat bij ChatGPT of Grok bent ingelogd, verwijder URnetwork dan ook in de instellingen van dat account.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">IP-adres</string>
     <string name="private_extender_secret">Geheim</string>
     <string name="private_flag_entry">Vermelding %1$s</string>
-    <string name="private_flag_erase">Voer deze opdracht uit in een terminal op een computer die ur heeft om deze vermelding te wissen:</string>
     <string name="private_flag_fields">In %1$s</string>
     <string name="private_flag_others">Een eigenaar of beheerder van het team kan deze wissen met ur.</string>
     <string name="private_flags_title">Gemarkeerd in het logboek van het team</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">Nog bezig…</string>
     <string name="storage_act_check">Er kwam geen antwoord op die wijziging. Controleer wat hier staat.</string>
     <string name="storage_act_refused">Die wijziging is niet doorgevoerd.</string>
-    <string name="storage_apart_keeps_own">Dit apparaat bewaart zijn eigen opslag. De bestanden kunnen nog niet naar de opslag van je netwerk worden verplaatst, dus je andere apparaten tonen ze niet.</string>
-    <string name="storage_apart_outside">Dit apparaat bewaart zijn eigen opslag. Het kan de opslag van je netwerk nog niet gebruiken, dus je andere apparaten tonen niet wat je hier opslaat.</string>
     <string name="storage_aside_delete_body">Hierin staat wat dit apparaat tot %1$s heeft opgeslagen: bestanden, e-mail, opgeslagen inloggegevens en sessies.</string>
     <string name="storage_aside_delete_final">Daarna kan dit apparaat er niet meer naar terug.</string>
     <string name="storage_aside_row">Opslag die dit apparaat eerder gebruikte</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">Gemaakt op %1$s</string>
     <string name="storage_back_made_on">Gemaakt op %1$s op %2$s</string>
     <string name="storage_back_missing">Niet in je opslag</string>
-    <string name="storage_back_pick">Kiezen</string>
     <string name="storage_back_restore">Dit apparaat heeft geen opslag. Herstel die in plaats daarvan vanuit een export.</string>
     <string name="storage_back_room">Heeft %1$s nodig. %2$s is vrij.</string>
     <string name="storage_back_same">Al in je opslag</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">Laat %1$s eerst toe tot je netwerk of verwijder het.</string>
     <string name="storage_move_blocked_owner">Alleen een eigenaar van dit netwerk kan de opslag ervan verplaatsen.</string>
     <string name="storage_move_blocked_refused">URnetwork kan deze opslag niet overnemen. Er is niets verloren en de opslag blijft waar die is.</string>
-    <string name="storage_move_blocked_repo_admin">%1$s moet dit apparaat eerst toestaan om een deel van je bestanden te verplaatsen.</string>
     <string name="storage_move_blocked_room">Maak eerst %1$s vrij op dit apparaat. Het verplaatsen heeft die ruimte korte tijd nodig.</string>
     <string name="storage_move_blocked_update">Werk eerst URnetwork bij op %1$s.</string>
     <string name="storage_move_cancel">Verplaatsing annuleren</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">Blijven wachten</string>
     <string name="storage_move_no_room">Er is niet genoeg ruimte op de bestemming</string>
     <string name="storage_move_none">Niets te verplaatsen</string>
-    <string name="storage_move_not_here">Deze verplaatsing kan niet vanaf dit apparaat worden uitgevoerd</string>
     <string name="storage_move_not_on_phone">Deze telefoon kan zijn opslag nog niet verplaatsen. Die blijft op deze telefoon.</string>
     <string name="storage_move_now">%1$s verplaatsen</string>
     <string name="storage_move_offer_action">Verplaatsen en doorgaan</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">Houd URnetwork open op dit apparaat tot het klaar is. Als het sluit, gaat het verder zodra je het weer opent.</string>
     <string name="storage_move_offer_let_in">%1$s krijgt volledige toegang: het kan dan al je mail, sessies en bestanden lezen. Om dat terug te draaien verwijder je het apparaat.</string>
     <string name="storage_move_offer_no_charge">Er gaat niets naar URnetwork totdat je ‘%1$s’ kiest, en je betaalt niets voordat je instellingen zijn aangekomen. Als je daar stopt, blijven die bij URnetwork en blijven je mail, sessies en bestanden op dit apparaat.</string>
-    <string name="storage_move_offer_no_way_back">De apps kunnen de opslag nog niet terugzetten naar je eigen apparaten.</string>
     <string name="storage_move_offer_nothing_yet">Er gaat niets naar URnetwork totdat je ‘%1$s’ kiest.</string>
     <string name="storage_move_offer_paired">Gekoppeld op %1$s</string>
     <string name="storage_move_offer_plan_end">Als je abonnement stopt, is voor nieuwe mail en bestanden tegoed nodig. Zonder tegoed kun je wat je hebt opgeslagen nog 90 dagen lezen, of 30 dagen als je het abonnement zelf hebt beëindigd. Daarna verwijderen we het. We mailen je van tevoren.</string>

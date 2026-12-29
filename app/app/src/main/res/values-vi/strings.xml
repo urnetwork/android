@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">Đã thay đổi nội dung trong %1$s</string>
     <string name="auto_approvals_did_support">Đã viết cho bộ phận hỗ trợ URnetwork</string>
     <string name="auto_approvals_failed">Không tải được phê duyệt tự động.</string>
-    <string name="auto_approvals_history">Đã tự động phê duyệt</string>
     <string name="auto_approvals_history_failed">Không tải được lịch sử.</string>
     <string name="auto_approvals_history_partial">Thiết bị này chưa đọc hết bản ghi nên có thể còn nữa.</string>
     <string name="auto_approvals_mark">Đáng lẽ phải hỏi tôi</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">Chưa lưu được. Hãy thử lại.</string>
     <string name="auto_approvals_marked">Bạn cho biết đáng lẽ phải hỏi bạn. Lần sau bạn sẽ được hỏi.</string>
     <string name="auto_approvals_network_refuses">Mạng của bạn không cho phép phê duyệt tự động. Bạn sẽ luôn được hỏi.</string>
-    <string name="auto_approvals_none">Chưa có gì được tự động phê duyệt.</string>
     <string name="auto_approvals_none_decided">Trình kiểm tra chưa quyết định gì.</string>
     <string name="auto_approvals_not_offered">Không có trong mạng này.</string>
     <string name="auto_approvals_read_first">Trước tiên hãy đọc và xác nhận mục này trong Thông báo.</string>
-    <string name="auto_approvals_today">Hôm nay: %1$d</string>
     <string name="auto_approvals_today_approved">Đã phê duyệt hôm nay: %1$d</string>
     <string name="auto_approvals_today_asked">Để bạn quyết định hôm nay: %1$d</string>
     <string name="auto_approvals_turn_on">Bật phê duyệt tự động</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">Chưa đính kèm</string>
     <string name="burner_attach_missing_help">Để gửi, hãy gỡ từng tệp chưa đính kèm hoặc đính kèm lại.</string>
     <string name="burner_attach_not_sent">Không đọc được một tệp. Hãy gỡ tệp rồi đính kèm lại.</string>
-    <string name="burner_attach_other_device">Chỉ %1$s mới có thể gửi tệp.</string>
     <string name="burner_attach_too_large">%1$s chưa được đính kèm. Tổng tất cả tệp tối đa là %2$s.</string>
     <string name="burner_attach_too_many">%1$s chưa được đính kèm. Số tệp tối đa là %2$d.</string>
     <string name="burner_attachment">Tệp đính kèm</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">Đã chặn %1$s trên 5.000</string>
     <string name="burner_cleanup_cleaned">Đã xử lý %1$s người gửi</string>
     <string name="burner_cleanup_contacts">Bỏ qua những người trong danh bạ của tôi</string>
-    <string name="burner_cleanup_contacts_here">Địa chỉ email trong danh bạ của bạn được đọc trên thiết bị này và không bao giờ rời khỏi thiết bị.</string>
     <string name="burner_cleanup_contacts_line">Địa chỉ email của danh bạ được đọc trên điện thoại này và không bao giờ rời khỏi máy.</string>
     <string name="burner_cleanup_count">Trình chặn · %1$s người gửi cần xem xét</string>
     <string name="burner_cleanup_delivery">Không gửi được yêu cầu hủy đăng ký</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">Tệp chưa được lưu. Hãy thử lại.</string>
     <string name="burner_file_saved">Đã lưu</string>
     <string name="burner_files_not_copied">Không thể sao chép một số tệp đi kèm.</string>
-    <string name="burner_files_stay">Các tệp đi kèm chưa được gửi theo.</string>
     <string name="burner_fill_passwords">Dùng Burner để điền mật khẩu</string>
     <string name="burner_fill_passwords_turn_on">Bật</string>
     <string name="burner_fill_passwords_unsupported">Không khả dụng trên điện thoại này</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">Đã gửi từ %1$s. Địa chỉ của chính bạn không được hiển thị.</string>
     <string name="burner_reply_category_ended">Địa chỉ của danh mục này đã kết thúc nên bạn không thể trả lời từ địa chỉ đó.</string>
     <string name="burner_reply_category_paused">Danh mục này đang tạm dừng. Hãy tiếp tục danh mục để trả lời.</string>
-    <string name="burner_reply_from_category">Bạn chưa thể trả lời từ địa chỉ của danh mục. Trả lời từ địa chỉ khác sẽ để lộ địa chỉ đó cho người gửi.</string>
     <string name="burner_rotate_address_line">Địa chỉ cũ vẫn nhận thư trong 30 ngày. Thư đã có ở đây được giữ lại.</string>
     <string name="burner_rotate_another">Mật khẩu khác</string>
     <string name="burner_rotate_password_line">Mật khẩu cũ được lưu vào ghi chú của %1$s kèm ngày hôm nay.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/giờ</string>
     <string name="compute_tier_plans">Xem các gói</string>
     <string name="compute_tier_prorated">Thêm %1$s mỗi tháng, tính theo thời gian</string>
-    <string name="compute_tier_raise">Tăng hạn mức trên web</string>
     <string name="compute_tier_renews">Gia hạn vào %1$s</string>
     <string name="compute_tier_reserve">Dành trước tháng này · %1$s cho 30 ngày</string>
     <string name="compute_tier_reserved">Dành trước đến %1$s · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">Các ứng dụng khác được dùng gói này</string>
     <string name="plans_gateway_warning">%1$s cấp lần đăng nhập này cho một ứng dụng và có thể chặn tài khoản của bạn nếu dùng nó trong ứng dụng khác.</string>
     <string name="plans_grok_notice">xAI quyết định liệu các ứng dụng khác có được dùng gói của bạn hay không, và có thể dừng việc này bất cứ lúc nào.</string>
-    <string name="plans_limit_reached">Đã đạt giới hạn</string>
     <string name="plans_limit_resets">Đã đạt giới hạn. Đặt lại lúc %1$s</string>
     <string name="plans_limit_unknown">Đã đạt giới hạn. %1$s không cho biết khi nào đặt lại.</string>
     <string name="plans_lost_device">Nếu bạn đã đăng nhập ChatGPT hoặc Grok trên thiết bị này, hãy gỡ URnetwork trong cài đặt của tài khoản đó nữa.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">Địa chỉ IP</string>
     <string name="private_extender_secret">Khóa bí mật</string>
     <string name="private_flag_entry">Mục %1$s</string>
-    <string name="private_flag_erase">Để xóa mục này, hãy chạy lệnh này trong cửa sổ dòng lệnh trên máy tính có ur:</string>
     <string name="private_flag_fields">Trong %1$s</string>
     <string name="private_flag_others">Chủ sở hữu hoặc quản trị viên của nhóm có thể xóa mục này bằng ur.</string>
     <string name="private_flags_title">Được đánh dấu trong bản ghi của nhóm</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">Vẫn đang xử lý…</string>
     <string name="storage_act_check">Không có phản hồi cho thay đổi đó. Hãy kiểm tra nội dung hiển thị ở đây.</string>
     <string name="storage_act_refused">Thay đổi đó chưa được áp dụng.</string>
-    <string name="storage_apart_keeps_own">Thiết bị này giữ bộ nhớ lưu trữ riêng. Các tệp của nó chưa thể chuyển sang bộ nhớ lưu trữ của mạng bạn nên các thiết bị khác của bạn không hiển thị chúng.</string>
-    <string name="storage_apart_outside">Thiết bị này giữ bộ nhớ lưu trữ riêng. Nó chưa thể tham gia bộ nhớ lưu trữ của mạng bạn nên các thiết bị khác của bạn không hiển thị những gì bạn lưu ở đây.</string>
     <string name="storage_aside_delete_body">Bộ nhớ này chứa những gì thiết bị này đã lưu đến %1$s: tệp, thư, thông tin đăng nhập đã lưu và phiên.</string>
     <string name="storage_aside_delete_final">Sau đó, thiết bị này không thể quay lại bộ nhớ này.</string>
     <string name="storage_aside_row">Bộ nhớ mà thiết bị này đã dùng trước đây</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">Tạo ngày %1$s</string>
     <string name="storage_back_made_on">Tạo ngày %1$s trên %2$s</string>
     <string name="storage_back_missing">Không có trong bộ nhớ của bạn</string>
-    <string name="storage_back_pick">Chọn</string>
     <string name="storage_back_restore">Thiết bị này không có bộ nhớ. Thay vào đó, hãy khôi phục từ một bản xuất.</string>
     <string name="storage_back_room">Cần %1$s. Còn trống %2$s.</string>
     <string name="storage_back_same">Đã có trong bộ nhớ của bạn</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">Hãy cho %1$s vào mạng của bạn trước, hoặc gỡ thiết bị đó.</string>
     <string name="storage_move_blocked_owner">Chỉ chủ sở hữu của mạng này mới chuyển được bộ nhớ của mạng.</string>
     <string name="storage_move_blocked_refused">URnetwork không thể nhận bộ nhớ này. Không mất gì cả, và nó vẫn ở nguyên chỗ cũ.</string>
-    <string name="storage_move_blocked_repo_admin">%1$s phải cho phép thiết bị này chuyển một số tệp của bạn trước.</string>
     <string name="storage_move_blocked_room">Hãy giải phóng %1$s trên thiết bị này trước. Việc chuyển cần chỗ trống đó trong thời gian ngắn.</string>
     <string name="storage_move_blocked_update">Hãy cập nhật URnetwork trên %1$s trước.</string>
     <string name="storage_move_cancel">Hủy di chuyển</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">Tiếp tục chờ</string>
     <string name="storage_move_no_room">Nơi đến không đủ chỗ</string>
     <string name="storage_move_none">Không có gì để chuyển</string>
-    <string name="storage_move_not_here">Không thể thực hiện việc chuyển này từ thiết bị này</string>
     <string name="storage_move_not_on_phone">Điện thoại này chưa thể chuyển bộ nhớ của nó. Bộ nhớ vẫn ở trên điện thoại này.</string>
     <string name="storage_move_now">Đang chuyển %1$s</string>
     <string name="storage_move_offer_action">Chuyển và tiếp tục</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">Hãy để URnetwork mở trên thiết bị này cho đến khi xong. Nếu ứng dụng bị đóng, việc chuyển sẽ tiếp tục khi bạn mở lại.</string>
     <string name="storage_move_offer_let_in">%1$s được toàn quyền truy cập: thiết bị đó sẽ đọc được mọi thư, phiên và tệp của bạn. Để rút lại, bạn phải gỡ thiết bị đó.</string>
     <string name="storage_move_offer_no_charge">Không có gì được gửi đến URnetwork cho đến khi bạn chọn “%1$s”, và bạn không trả gì trước khi các cài đặt đến nơi. Nếu bạn dừng ở đó, các cài đặt sẽ ở lại URnetwork, còn thư, phiên và tệp của bạn ở lại thiết bị này.</string>
-    <string name="storage_move_offer_no_way_back">Các ứng dụng chưa thể chuyển nó về lại thiết bị của chính bạn.</string>
     <string name="storage_move_offer_nothing_yet">Không có gì được gửi đến URnetwork cho đến khi bạn chọn “%1$s”.</string>
     <string name="storage_move_offer_paired">Đã ghép nối vào %1$s</string>
     <string name="storage_move_offer_plan_end">Khi gói của bạn kết thúc, thư và tệp mới cần có tín dụng. Nếu không có tín dụng, bạn vẫn đọc được những gì đã lưu trong 90 ngày, hoặc 30 ngày nếu bạn tự kết thúc gói. Sau đó chúng tôi sẽ xóa. Chúng tôi sẽ gửi email cho bạn trước.</string>

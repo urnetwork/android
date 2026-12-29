@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">更改了 %1$s 中的内容</string>
     <string name="auto_approvals_did_support">联系了 URnetwork 支持团队</string>
     <string name="auto_approvals_failed">无法加载自动批准。</string>
-    <string name="auto_approvals_history">已自动批准</string>
     <string name="auto_approvals_history_failed">无法加载历史记录。</string>
     <string name="auto_approvals_history_partial">此设备尚未读取全部记录，可能还有更多。</string>
     <string name="auto_approvals_mark">这本应询问我</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">未能保存。请重试。</string>
     <string name="auto_approvals_marked">你表示这本应询问你。下次会询问你。</string>
     <string name="auto_approvals_network_refuses">你的网络不允许自动批准，每次都会询问你。</string>
-    <string name="auto_approvals_none">没有自动批准的内容。</string>
     <string name="auto_approvals_none_decided">检查程序尚未作出任何决定。</string>
     <string name="auto_approvals_not_offered">此网络未提供。</string>
     <string name="auto_approvals_read_first">请先在“披露说明”中阅读并确认。</string>
-    <string name="auto_approvals_today">今天：%1$d</string>
     <string name="auto_approvals_today_approved">今日已批准：%1$d</string>
     <string name="auto_approvals_today_asked">今日留给你决定：%1$d</string>
     <string name="auto_approvals_turn_on">开启自动批准</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">未添加</string>
     <string name="burner_attach_missing_help">要发送，请移除未添加的文件，或重新添加。</string>
     <string name="burner_attach_not_sent">有文件无法读取。请移除后重新添加。</string>
-    <string name="burner_attach_other_device">只有 %1$s 可以发送文件。</string>
     <string name="burner_attach_too_large">%1$s 未添加。所有文件合计最大为 %2$s。</string>
     <string name="burner_attach_too_many">%1$s 未添加。文件数量上限为 %2$d。</string>
     <string name="burner_attachment">附件</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">已屏蔽 %1$s 个，上限 5,000 个</string>
     <string name="burner_cleanup_cleaned">已清理 %1$s 个发件人</string>
     <string name="burner_cleanup_contacts">跳过我通讯录中的人</string>
-    <string name="burner_cleanup_contacts_here">你的联系人的邮箱地址仅在此设备上读取，绝不会离开此设备。</string>
     <string name="burner_cleanup_contacts_line">通讯录中的电子邮件地址仅在此手机上读取，绝不会离开手机。</string>
     <string name="burner_cleanup_count">屏蔽向导 · 待查看 %1$s 个发件人</string>
     <string name="burner_cleanup_delivery">无法送达退订请求</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">文件未保存。请重试。</string>
     <string name="burner_file_saved">已保存</string>
     <string name="burner_files_not_copied">随附的部分文件无法复制。</string>
-    <string name="burner_files_stay">随它一起来的文件暂时不会一并转发。</string>
     <string name="burner_fill_passwords">使用 Burner 填充密码</string>
     <string name="burner_fill_passwords_turn_on">开启</string>
     <string name="burner_fill_passwords_unsupported">此手机不支持</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">从 %1$s 发送。不会显示你自己的地址。</string>
     <string name="burner_reply_category_ended">此类别的地址已终止，因此你无法用它回复。</string>
     <string name="burner_reply_category_paused">此类别已暂停。要回复，请先恢复。</string>
-    <string name="burner_reply_from_category">目前还不能用类别的地址回复。用其他地址回复会让发件人看到那个地址。</string>
     <string name="burner_rotate_address_line">旧地址会继续接收 30 天。已有的邮件会保留。</string>
     <string name="burner_rotate_another">换一个密码</string>
     <string name="burner_rotate_password_line">旧密码会连同今天的日期存入 %1$s 的备注。</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/小时</string>
     <string name="compute_tier_plans">查看套餐</string>
     <string name="compute_tier_prorated">每月多 %1$s，按比例计费</string>
-    <string name="compute_tier_raise">在网页上提高限额</string>
     <string name="compute_tier_renews">续订日期 %1$s</string>
     <string name="compute_tier_reserve">预留本月费用 · 30 天 %1$s</string>
     <string name="compute_tier_reserved">预留至 %1$s · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">可以使用它的其他应用</string>
     <string name="plans_gateway_warning">%1$s 只把此登录提供给一个应用，若在其他应用中使用，可能会封禁你的账号。</string>
     <string name="plans_grok_notice">其他应用能否使用你的套餐由 xAI 决定，它可以随时停止。</string>
-    <string name="plans_limit_reached">已达到上限</string>
     <string name="plans_limit_resets">已达到上限。重置时间：%1$s</string>
     <string name="plans_limit_unknown">已达上限。%1$s 未说明何时重置。</string>
     <string name="plans_lost_device">如果你曾在此设备上登录 ChatGPT 或 Grok，请在那个账户的设置中也移除 URnetwork。</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">IP 地址</string>
     <string name="private_extender_secret">密钥</string>
     <string name="private_flag_entry">条目 %1$s</string>
-    <string name="private_flag_erase">若要清除此条目，请在装有 ur 的电脑上打开终端并运行此命令：</string>
     <string name="private_flag_fields">位于 %1$s</string>
     <string name="private_flag_others">团队的所有者或管理员可以用 ur 清除它。</string>
     <string name="private_flags_title">团队记录中被标记的条目</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">仍在处理…</string>
     <string name="storage_act_check">该更改没有收到答复。请查看此处显示的内容。</string>
     <string name="storage_act_refused">该更改未能生效。</string>
-    <string name="storage_apart_keeps_own">此设备使用自己的存储。它的文件还不能移到你网络的存储中，因此你的其他设备不会显示这些文件。</string>
-    <string name="storage_apart_outside">此设备使用自己的存储。它还不能加入你网络的存储，因此你的其他设备不会显示你在这里保存的内容。</string>
     <string name="storage_aside_delete_body">其中是此设备在 %1$s 之前存储的内容：文件、邮件、已保存的登录信息和会话。</string>
     <string name="storage_aside_delete_final">此后，此设备无法再回到该存储。</string>
     <string name="storage_aside_row">此设备以前使用的存储</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">创建于 %1$s</string>
     <string name="storage_back_made_on">%1$s 在 %2$s 上创建</string>
     <string name="storage_back_missing">不在你的存储空间中</string>
-    <string name="storage_back_pick">选择</string>
     <string name="storage_back_restore">此设备没有存储空间。请改为从导出文件恢复。</string>
     <string name="storage_back_room">需要 %1$s。可用 %2$s。</string>
     <string name="storage_back_same">已在你的存储空间中</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">请先让 %1$s 加入你的网络，或将其移除。</string>
     <string name="storage_move_blocked_owner">只有此网络的所有者才能移动它的存储。</string>
     <string name="storage_move_blocked_refused">URnetwork 无法接收此存储。没有任何丢失，它会留在原处。</string>
-    <string name="storage_move_blocked_repo_admin">%1$s 需要先允许此设备移动你的部分文件。</string>
     <string name="storage_move_blocked_room">请先在此设备上腾出 %1$s。移动只需短时间占用这些空间。</string>
     <string name="storage_move_blocked_update">请先在 %1$s 上更新 URnetwork。</string>
     <string name="storage_move_cancel">取消移动</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">继续等待</string>
     <string name="storage_move_no_room">目标处空间不足</string>
     <string name="storage_move_none">没有需要移动的内容</string>
-    <string name="storage_move_not_here">无法从此设备执行这次移动</string>
     <string name="storage_move_not_on_phone">此手机暂时无法移动其存储。存储会留在此手机上。</string>
     <string name="storage_move_now">正在移动 %1$s</string>
     <string name="storage_move_offer_action">移动并继续</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">完成之前，请让 URnetwork 在此设备上保持打开。如果它关闭了，你再次打开时会继续。</string>
     <string name="storage_move_offer_let_in">%1$s 将获得完全访问权限：之后它可以读取你的所有邮件、会话和文件。要收回，你需要移除该设备。</string>
     <string name="storage_move_offer_no_charge">在你选择“%1$s”之前，不会有任何内容发送到 URnetwork；在你的设置到达之前，你也不需要付款。如果你就此停下，设置会留在 URnetwork，邮件、会话和文件会留在此设备上。</string>
-    <string name="storage_move_offer_no_way_back">应用目前还不能把它移回你自己的设备。</string>
     <string name="storage_move_offer_nothing_yet">在你选择“%1$s”之前，不会有任何内容发送到 URnetwork。</string>
     <string name="storage_move_offer_paired">配对于 %1$s</string>
     <string name="storage_move_offer_plan_end">套餐到期后，新的邮件和文件需要余额。没有余额时，你仍可在 90 天内读取已存储的内容；如果是你自己结束套餐，则为 30 天。之后我们会将其删除，并会事先发邮件通知你。</string>

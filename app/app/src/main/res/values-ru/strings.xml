@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">Что-то изменено в %1$s</string>
     <string name="auto_approvals_did_support">Отправлено сообщение в поддержку URnetwork</string>
     <string name="auto_approvals_failed">Не удалось загрузить автоматические одобрения.</string>
-    <string name="auto_approvals_history">Одобрено автоматически</string>
     <string name="auto_approvals_history_failed">Не удалось загрузить историю.</string>
     <string name="auto_approvals_history_partial">Это устройство прочитало не все записи, поэтому список может быть неполным.</string>
     <string name="auto_approvals_mark">Об этом нужно было спросить меня</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">Это не сохранилось. Повторите попытку.</string>
     <string name="auto_approvals_marked">Вы указали, что об этом нужно было спросить вас. В следующий раз вас спросят.</string>
     <string name="auto_approvals_network_refuses">Ваша сеть не разрешает автоматические одобрения. Вас всегда будут спрашивать.</string>
-    <string name="auto_approvals_none">Ничего не одобрено автоматически.</string>
     <string name="auto_approvals_none_decided">Проверка пока ничего не решала.</string>
     <string name="auto_approvals_not_offered">Недоступно в этой сети.</string>
     <string name="auto_approvals_read_first">Сначала прочитайте и подтвердите это в разделе «Уведомления».</string>
-    <string name="auto_approvals_today">Сегодня: %1$d</string>
     <string name="auto_approvals_today_approved">Одобрено сегодня: %1$d</string>
     <string name="auto_approvals_today_asked">Оставлено вам сегодня: %1$d</string>
     <string name="auto_approvals_turn_on">Включить автоматические одобрения</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">Не прикреплён</string>
     <string name="burner_attach_missing_help">Чтобы отправить письмо, уберите каждый неприкреплённый файл или прикрепите его снова.</string>
     <string name="burner_attach_not_sent">Не удалось прочитать файл. Уберите его и прикрепите снова.</string>
-    <string name="burner_attach_other_device">Отправлять файлы может только %1$s.</string>
     <string name="burner_attach_too_large">Файл %1$s не прикреплён. Все файлы вместе могут занимать до %2$s.</string>
     <string name="burner_attach_too_many">Файл %1$s не прикреплён. Максимальное число файлов: %2$d.</string>
     <string name="burner_attachment">Вложение</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">Заблокировано %1$s из 5 000</string>
     <string name="burner_cleanup_cleaned">Заблокировано отправителей — %1$s</string>
     <string name="burner_cleanup_contacts">Пропускать людей из моих контактов</string>
-    <string name="burner_cleanup_contacts_here">Адреса эл. почты ваших контактов читаются на этом устройстве и никогда его не покидают.</string>
     <string name="burner_cleanup_contacts_line">Адреса электронной почты ваших контактов читаются на этом телефоне и никогда его не покидают.</string>
     <string name="burner_cleanup_count">Мастер блокировки · проверить отправителей — %1$s</string>
     <string name="burner_cleanup_delivery">Не удалось доставить запрос на отписку</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">Файл не сохранён. Повторите попытку.</string>
     <string name="burner_file_saved">Сохранено</string>
     <string name="burner_files_not_copied">Некоторые приложенные файлы не удалось скопировать.</string>
-    <string name="burner_files_stay">Файлы, пришедшие с ним, пока не пересылаются.</string>
     <string name="burner_fill_passwords">Заполнять пароли с помощью Burner</string>
     <string name="burner_fill_passwords_turn_on">Включить</string>
     <string name="burner_fill_passwords_unsupported">Недоступно на этом телефоне</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">Отправлено с %1$s. Ваш собственный адрес не показывается.</string>
     <string name="burner_reply_category_ended">Адрес этой категории больше не действует, поэтому ответить с него нельзя.</string>
     <string name="burner_reply_category_paused">Эта категория приостановлена. Возобновите её, чтобы ответить.</string>
-    <string name="burner_reply_from_category">Отвечать с адреса категории пока нельзя. Ответ с другого адреса покажет его отправителю.</string>
     <string name="burner_rotate_address_line">Старый адрес будет принимать письма ещё 30 дней. Уже полученные письма останутся.</string>
     <string name="burner_rotate_another">Другой пароль</string>
     <string name="burner_rotate_password_line">Старый пароль попадёт в заметки %1$s с сегодняшней датой.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/ч</string>
     <string name="compute_tier_plans">Посмотреть тарифы</string>
     <string name="compute_tier_prorated">На %1$s в месяц больше, пропорционально сроку</string>
-    <string name="compute_tier_raise">Поднять лимит на сайте</string>
     <string name="compute_tier_renews">Продление %1$s</string>
     <string name="compute_tier_reserve">Зарезервировать месяц · %1$s за 30 дней</string>
     <string name="compute_tier_reserved">Резерв до %1$s · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">Другие приложения, которым можно его использовать</string>
     <string name="plans_gateway_warning">%1$s выдаёт этот вход одному приложению и может заблокировать ваш аккаунт за использование в другом.</string>
     <string name="plans_grok_notice">xAI решает, могут ли другие приложения использовать вашу подписку, и может прекратить это в любой момент.</string>
-    <string name="plans_limit_reached">Лимит исчерпан</string>
     <string name="plans_limit_resets">Лимит исчерпан. Обновится: %1$s</string>
     <string name="plans_limit_unknown">Лимит исчерпан. %1$s не сообщает, когда он сбросится.</string>
     <string name="plans_lost_device">Если вы входили в ChatGPT или Grok на этом устройстве, удалите URnetwork и в настройках того аккаунта.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">IP-адрес</string>
     <string name="private_extender_secret">Секрет</string>
     <string name="private_flag_entry">Запись %1$s</string>
-    <string name="private_flag_erase">Чтобы стереть эту запись, выполните эту команду в терминале на компьютере, где есть ur:</string>
     <string name="private_flag_fields">В %1$s</string>
     <string name="private_flag_others">Владелец или администратор команды может стереть её с помощью ur.</string>
     <string name="private_flags_title">Отмечены в журнале команды</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">Всё ещё выполняется…</string>
     <string name="storage_act_check">На это изменение не пришёл ответ. Проверьте, что показано здесь.</string>
     <string name="storage_act_refused">Это изменение не применилось.</string>
-    <string name="storage_apart_keeps_own">У этого устройства своё хранилище. Его файлы пока нельзя перенести в хранилище вашей сети, поэтому другие ваши устройства их не показывают.</string>
-    <string name="storage_apart_outside">У этого устройства своё хранилище. Оно пока не может подключиться к хранилищу вашей сети, поэтому другие ваши устройства не показывают то, что вы сохраняете здесь.</string>
     <string name="storage_aside_delete_body">В нём то, что это устройство сохранило до %1$s: файлы, почта, сохранённые логины и сеансы.</string>
     <string name="storage_aside_delete_final">После этого устройство не сможет к нему вернуться.</string>
     <string name="storage_aside_row">Хранилище, которым это устройство пользовалось раньше</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">Создано %1$s</string>
     <string name="storage_back_made_on">Создано %1$s на устройстве %2$s</string>
     <string name="storage_back_missing">Нет в вашем хранилище</string>
-    <string name="storage_back_pick">Выбрать</string>
     <string name="storage_back_restore">На этом устройстве нет хранилища. Восстановите его из экспорта.</string>
     <string name="storage_back_room">Нужно %1$s. Свободно %2$s.</string>
     <string name="storage_back_same">Уже есть в вашем хранилище</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">Сначала впустите устройство %1$s в свою сеть или удалите его.</string>
     <string name="storage_move_blocked_owner">Перенести хранилище этой сети может только её владелец.</string>
     <string name="storage_move_blocked_refused">URnetwork не может принять это хранилище. Ничего не потеряно, оно остаётся там, где есть.</string>
-    <string name="storage_move_blocked_repo_admin">Сначала устройство %1$s должно разрешить этому устройству перенести часть ваших файлов.</string>
     <string name="storage_move_blocked_room">Сначала освободите %1$s на этом устройстве. Это место нужно для переноса на короткое время.</string>
     <string name="storage_move_blocked_update">Сначала обновите URnetwork на устройстве %1$s.</string>
     <string name="storage_move_cancel">Отменить перенос</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">Ждать дальше</string>
     <string name="storage_move_no_room">В месте назначения не хватает места</string>
     <string name="storage_move_none">Переносить нечего</string>
-    <string name="storage_move_not_here">Этот перенос нельзя выполнить с этого устройства</string>
     <string name="storage_move_not_on_phone">Этот телефон пока не может перенести своё хранилище. Оно остаётся на этом телефоне.</string>
     <string name="storage_move_now">Перенос %1$s</string>
     <string name="storage_move_offer_action">Перенести и продолжить</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">Не закрывайте URnetwork на этом устройстве, пока всё не закончится. Если приложение закроется, перенос продолжится, когда вы откроете его снова.</string>
     <string name="storage_move_offer_let_in">Устройство %1$s получит полный доступ: оно сможет читать всю вашу почту, сеансы и файлы. Чтобы отменить это, нужно удалить устройство.</string>
     <string name="storage_move_offer_no_charge">Ничего не попадёт в URnetwork, пока вы не выберете «%1$s», и вы ничего не платите, пока ваши настройки не перенесены. Если вы остановитесь на этом, они останутся в URnetwork, а почта, сеансы и файлы — на этом устройстве.</string>
-    <string name="storage_move_offer_no_way_back">Приложения пока не умеют переносить его обратно на ваши устройства.</string>
     <string name="storage_move_offer_nothing_yet">Ничего не попадёт в URnetwork, пока вы не выберете «%1$s».</string>
     <string name="storage_move_offer_paired">Сопряжено %1$s</string>
     <string name="storage_move_offer_plan_end">Когда ваш тариф закончится, для новой почты и новых файлов понадобятся средства на балансе. Без них сохранённое можно будет читать ещё 90 дней или 30 дней, если вы сами отказались от тарифа. Потом мы его удалим. Заранее пришлём вам письмо.</string>

@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">%1$s で何かを変更しました</string>
     <string name="auto_approvals_did_support">URnetwork サポートに連絡しました</string>
     <string name="auto_approvals_failed">自動承認を読み込めませんでした。</string>
-    <string name="auto_approvals_history">自動で承認済み</string>
     <string name="auto_approvals_history_failed">履歴を読み込めませんでした。</string>
     <string name="auto_approvals_history_partial">このデバイスは記録をまだすべて読んでいません。ほかにもある可能性があります。</string>
     <string name="auto_approvals_mark">これは確認してほしかった</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">保存されませんでした。もう一度お試しください。</string>
     <string name="auto_approvals_marked">これは確認してほしかったと伝えました。次回は確認します。</string>
     <string name="auto_approvals_network_refuses">ネットワークで自動承認が許可されていません。毎回確認されます。</string>
-    <string name="auto_approvals_none">自動で承認されたものはありません。</string>
     <string name="auto_approvals_none_decided">チェックはまだ何も決めていません。</string>
     <string name="auto_approvals_not_offered">このネットワークでは利用できません。</string>
     <string name="auto_approvals_read_first">先に「開示事項」でこの内容を読んで確認してください。</string>
-    <string name="auto_approvals_today">今日: %1$d</string>
     <string name="auto_approvals_today_approved">今日の承認: %1$d</string>
     <string name="auto_approvals_today_asked">今日あなたに任せたもの: %1$d</string>
     <string name="auto_approvals_turn_on">自動承認をオンにする</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">添付されていません</string>
     <string name="burner_attach_missing_help">送信するには、添付されていないファイルを削除するか、もう一度添付してください。</string>
     <string name="burner_attach_not_sent">読み取れないファイルがあります。削除してからもう一度添付してください。</string>
-    <string name="burner_attach_other_device">ファイルを送信できるのは %1$s だけです。</string>
     <string name="burner_attach_too_large">%1$s は添付されていません。すべてのファイルの合計は最大 %2$s です。</string>
     <string name="burner_attach_too_many">%1$s は添付されていません。ファイル数の上限は %2$d です。</string>
     <string name="burner_attachment">添付ファイル</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">5,000 件中 %1$s 件をブロック済み</string>
     <string name="burner_cleanup_cleaned">%1$s 件の送信者を整理しました</string>
     <string name="burner_cleanup_contacts">連絡先の相手を除外する</string>
-    <string name="burner_cleanup_contacts_here">連絡先のメールアドレスはこのデバイスで読み取られ、外に出ることはありません。</string>
     <string name="burner_cleanup_contacts_line">連絡先のメールアドレスはこのスマートフォンでのみ読み取られ、外部に送信されません。</string>
     <string name="burner_cleanup_count">ブロックウィザード · %1$s 件の送信者を確認</string>
     <string name="burner_cleanup_delivery">登録解除のリクエストを配信できませんでした</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">ファイルは保存されませんでした。もう一度お試しください。</string>
     <string name="burner_file_saved">保存しました</string>
     <string name="burner_files_not_copied">一緒に届いたファイルの一部をコピーできませんでした。</string>
-    <string name="burner_files_stay">一緒に届いたファイルは、まだ転送されません。</string>
     <string name="burner_fill_passwords">Burner でパスワードを自動入力</string>
     <string name="burner_fill_passwords_turn_on">オンにする</string>
     <string name="burner_fill_passwords_unsupported">このスマートフォンでは使用できません</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">%1$s から送信しました。自分のアドレスは表示されません。</string>
     <string name="burner_reply_category_ended">このカテゴリーのアドレスは終了したため、そこから返信できません。</string>
     <string name="burner_reply_category_paused">このカテゴリーは一時停止中です。返信するには再開してください。</string>
-    <string name="burner_reply_from_category">カテゴリのアドレスからはまだ返信できません。別のアドレスから返信すると、そのアドレスが送信者に知られます。</string>
     <string name="burner_rotate_address_line">以前のアドレスは30日間受信を続けます。すでに届いたメールは残ります。</string>
     <string name="burner_rotate_another">別のパスワード</string>
     <string name="burner_rotate_password_line">以前のパスワードは、今日の日付とともに%1$sのメモに入ります。</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/時間</string>
     <string name="compute_tier_plans">プランを見る</string>
     <string name="compute_tier_prorated">月額 %1$s 増、日割り計算</string>
-    <string name="compute_tier_raise">ウェブで上限を引き上げる</string>
     <string name="compute_tier_renews">更新日 %1$s</string>
     <string name="compute_tier_reserve">今月分を確保 · 30 日間で %1$s</string>
     <string name="compute_tier_reserved">%1$s まで確保済み · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">このプランを使える他のアプリ</string>
     <string name="plans_gateway_warning">%1$s はこのログインを 1 つのアプリに与えており、別のアプリで使うとアカウントをブロックすることがあります。</string>
     <string name="plans_grok_notice">ほかのアプリがプランを使えるかどうかは xAI が決めます。xAI はいつでもこれを止められます。</string>
-    <string name="plans_limit_reached">上限に達しました</string>
     <string name="plans_limit_resets">上限に達しました。リセット：%1$s</string>
     <string name="plans_limit_unknown">上限に達しました。%1$s はリセットの時期を示していません。</string>
     <string name="plans_lost_device">このデバイスで ChatGPT か Grok にサインインしていた場合は、そのアカウントの設定でも URnetwork を削除してください。</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">IP アドレス</string>
     <string name="private_extender_secret">シークレット</string>
     <string name="private_flag_entry">項目 %1$s</string>
-    <string name="private_flag_erase">この項目を消去するには、ur があるコンピューターのターミナルで次のコマンドを実行してください。</string>
     <string name="private_flag_fields">%1$s 内</string>
     <string name="private_flag_others">チームの所有者か管理者が ur で消去できます。</string>
     <string name="private_flags_title">チームの記録で印が付いた項目</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">処理中です…</string>
     <string name="storage_act_check">その変更への応答がありませんでした。ここに表示されている内容を確認してください。</string>
     <string name="storage_act_refused">その変更は反映されませんでした。</string>
-    <string name="storage_apart_keeps_own">このデバイスは独自のストレージを保持しています。ファイルはまだネットワークのストレージに移せないため、ほかのデバイスには表示されません。</string>
-    <string name="storage_apart_outside">このデバイスは独自のストレージを保持しています。まだネットワークのストレージに参加できないため、ここで保存したものはほかのデバイスに表示されません。</string>
     <string name="storage_aside_delete_body">このデバイスが %1$s までに保存した、ファイル、メール、保存したログイン情報、セッションが入っています。</string>
     <string name="storage_aside_delete_final">その後、このデバイスはこのストレージに戻せません。</string>
     <string name="storage_aside_row">このデバイスが以前使用していたストレージ</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">作成日: %1$s</string>
     <string name="storage_back_made_on">%1$s に %2$s で作成</string>
     <string name="storage_back_missing">ストレージにありません</string>
-    <string name="storage_back_pick">選択</string>
     <string name="storage_back_restore">このデバイスにはストレージがありません。代わりに書き出しから復元してください。</string>
     <string name="storage_back_room">%1$s 必要です。空きは %2$s です。</string>
     <string name="storage_back_same">すでにストレージにあります</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">先に %1$s をネットワークに入れるか、削除してください。</string>
     <string name="storage_move_blocked_owner">このネットワークのストレージを移動できるのは、オーナーだけです。</string>
     <string name="storage_move_blocked_refused">URnetwork はこのストレージを引き受けられません。失われたものはなく、今の場所に残ります。</string>
-    <string name="storage_move_blocked_repo_admin">先に %1$s で、このデバイスが一部のファイルを移動することを許可する必要があります。</string>
     <string name="storage_move_blocked_room">先にこのデバイスで %1$s の空きを作ってください。移動には一時的にその容量が必要です。</string>
     <string name="storage_move_blocked_update">先に %1$s の URnetwork を更新してください。</string>
     <string name="storage_move_cancel">移動をキャンセル</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">待ち続ける</string>
     <string name="storage_move_no_room">移動先に十分な空きがありません</string>
     <string name="storage_move_none">移動するものはありません</string>
-    <string name="storage_move_not_here">この移動はこのデバイスからは行えません</string>
     <string name="storage_move_not_on_phone">このスマートフォンのストレージはまだ移動できません。このスマートフォンに残ります。</string>
     <string name="storage_move_now">%1$s を移動中</string>
     <string name="storage_move_offer_action">移動して続ける</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">完了するまで、このデバイスで URnetwork を開いたままにしてください。閉じた場合は、もう一度開くと続きから再開します。</string>
     <string name="storage_move_offer_let_in">%1$s はフルアクセスを得ます。すべてのメール、セッション、ファイルを読めるようになります。取り消すには、そのデバイスを削除します。</string>
     <string name="storage_move_offer_no_charge">「%1$s」を選ぶまで、URnetwork には何も送られません。また、設定が届くまでは何も支払いません。そこでやめた場合、設定は URnetwork に残り、メール、セッション、ファイルはこのデバイスに残ります。</string>
-    <string name="storage_move_offer_no_way_back">アプリで自分のデバイスに戻すことは、まだできません。</string>
     <string name="storage_move_offer_nothing_yet">「%1$s」を選ぶまで、URnetwork には何も送られません。</string>
     <string name="storage_move_offer_paired">ペアリング日: %1$s</string>
     <string name="storage_move_offer_plan_end">プランが終了すると、新しいメールとファイルにはクレジットが必要です。クレジットがない場合、保存済みのものは90日間、ご自身でプランを終了した場合は30日間、引き続き読めます。その後、削除します。事前にメールでお知らせします。</string>

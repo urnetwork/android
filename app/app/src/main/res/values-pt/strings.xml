@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">Alterou algo em %1$s</string>
     <string name="auto_approvals_did_support">Escreveu ao suporte do URnetwork</string>
     <string name="auto_approvals_failed">Não foi possível carregar as aprovações automáticas.</string>
-    <string name="auto_approvals_history">Aprovado automaticamente</string>
     <string name="auto_approvals_history_failed">Não foi possível carregar o histórico.</string>
     <string name="auto_approvals_history_partial">Este dispositivo ainda não leu todo o registo; pode haver mais.</string>
     <string name="auto_approvals_mark">Isto devia ter-me sido perguntado</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">Isso não foi guardado. Tente novamente.</string>
     <string name="auto_approvals_marked">Disse que isto lhe devia ter sido perguntado. Da próxima vez ser-lhe-á perguntado.</string>
     <string name="auto_approvals_network_refuses">A sua rede não permite aprovações automáticas. Ser-lhe-á sempre perguntado.</string>
-    <string name="auto_approvals_none">Nada foi aprovado automaticamente.</string>
     <string name="auto_approvals_none_decided">A verificação ainda não decidiu nada.</string>
     <string name="auto_approvals_not_offered">Não disponível nesta rede.</string>
     <string name="auto_approvals_read_first">Primeiro leia e confirme este aviso em Avisos.</string>
-    <string name="auto_approvals_today">Hoje: %1$d</string>
     <string name="auto_approvals_today_approved">Aprovados hoje: %1$d</string>
     <string name="auto_approvals_today_asked">Deixados à sua decisão hoje: %1$d</string>
     <string name="auto_approvals_turn_on">Ativar aprovações automáticas</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">Não anexado</string>
     <string name="burner_attach_missing_help">Para enviar, remova cada ficheiro que não esteja anexado ou anexe-o novamente.</string>
     <string name="burner_attach_not_sent">Não foi possível ler um ficheiro. Remova-o e anexe-o novamente.</string>
-    <string name="burner_attach_other_device">Só %1$s pode enviar ficheiros.</string>
     <string name="burner_attach_too_large">%1$s não foi anexado. Todos os ficheiros juntos podem ter até %2$s.</string>
     <string name="burner_attach_too_many">%1$s não foi anexado. O número máximo de ficheiros é %2$d.</string>
     <string name="burner_attachment">Anexo</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">%1$s de 5000 bloqueados</string>
     <string name="burner_cleanup_cleaned">%1$s remetentes bloqueados</string>
     <string name="burner_cleanup_contacts">Ignorar pessoas dos meus contactos</string>
-    <string name="burner_cleanup_contacts_here">Os endereços de e-mail dos seus contactos são lidos neste dispositivo e nunca saem dele.</string>
     <string name="burner_cleanup_contacts_line">Os endereços de email dos seus contactos são lidos neste telefone e nunca saem dele.</string>
     <string name="burner_cleanup_count">Assistente de bloqueio · %1$s remetentes a rever</string>
     <string name="burner_cleanup_delivery">Não foi possível entregar o pedido de cancelamento</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">O ficheiro não foi guardado. Tente novamente.</string>
     <string name="burner_file_saved">Guardado</string>
     <string name="burner_files_not_copied">Alguns ficheiros que o acompanhavam não puderam ser copiados.</string>
-    <string name="burner_files_stay">Os ficheiros que vieram com ela ainda não seguem.</string>
     <string name="burner_fill_passwords">Usar o Burner para preencher palavras-passe</string>
     <string name="burner_fill_passwords_turn_on">Ativar</string>
     <string name="burner_fill_passwords_unsupported">Indisponível neste telemóvel</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">Enviado de %1$s. O seu próprio endereço não é mostrado.</string>
     <string name="burner_reply_category_ended">O endereço desta categoria terminou, por isso não pode responder a partir dele.</string>
     <string name="burner_reply_category_paused">Esta categoria está em pausa. Retome-a para responder.</string>
-    <string name="burner_reply_from_category">Ainda não pode responder a partir do endereço de uma categoria. Uma resposta de outro endereço mostrá-lo-ia ao remetente.</string>
     <string name="burner_rotate_address_line">O endereço antigo continua a receber durante 30 dias. O correio que já aqui está mantém-se.</string>
     <string name="burner_rotate_another">Outra palavra-passe</string>
     <string name="burner_rotate_password_line">A palavra-passe antiga fica nas notas de %1$s, com a data de hoje.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/h</string>
     <string name="compute_tier_plans">Ver planos</string>
     <string name="compute_tier_prorated">Mais %1$s por mês, proporcionalmente</string>
-    <string name="compute_tier_raise">Aumentar o limite na Web</string>
     <string name="compute_tier_renews">Renova a %1$s</string>
     <string name="compute_tier_reserve">Reservar este mês · %1$s por 30 dias</string>
     <string name="compute_tier_reserved">Reservado até %1$s · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">Outras apps que o podem usar</string>
     <string name="plans_gateway_warning">A %1$s concede este início de sessão a uma app e pode bloquear a sua conta se o usar noutra.</string>
     <string name="plans_grok_notice">A xAI decide se outras apps podem usar a sua subscrição, e pode impedi-lo a qualquer momento.</string>
-    <string name="plans_limit_reached">Limite atingido</string>
     <string name="plans_limit_resets">Limite atingido. Reposição: %1$s</string>
     <string name="plans_limit_unknown">Limite atingido. %1$s não disse quando é reposto.</string>
     <string name="plans_lost_device">Se iniciou sessão no ChatGPT ou no Grok neste dispositivo, remova também o URnetwork nas definições dessa conta.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">Endereço IP</string>
     <string name="private_extender_secret">Segredo</string>
     <string name="private_flag_entry">Entrada %1$s</string>
-    <string name="private_flag_erase">Para apagar esta entrada, execute este comando num terminal, num computador que tenha ur:</string>
     <string name="private_flag_fields">Em %1$s</string>
     <string name="private_flag_others">Um proprietário ou administrador da equipa pode apagá-la com ur.</string>
     <string name="private_flags_title">Assinaladas no registo da equipa</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">Ainda a processar…</string>
     <string name="storage_act_check">Não chegou resposta a essa alteração. Verifique o que aparece aqui.</string>
     <string name="storage_act_refused">Essa alteração não foi aplicada.</string>
-    <string name="storage_apart_keeps_own">Este dispositivo mantém o seu próprio armazenamento. Os seus ficheiros ainda não podem passar para o armazenamento da sua rede, por isso os seus outros dispositivos não os mostram.</string>
-    <string name="storage_apart_outside">Este dispositivo mantém o seu próprio armazenamento. Ainda não pode juntar-se ao armazenamento da sua rede, por isso os seus outros dispositivos não mostram o que guarda aqui.</string>
     <string name="storage_aside_delete_body">Contém o que este dispositivo guardou até %1$s: ficheiros, correio, inícios de sessão guardados e sessões.</string>
     <string name="storage_aside_delete_final">Depois disso, este dispositivo não poderá voltar a ele.</string>
     <string name="storage_aside_row">Armazenamento que este dispositivo usava antes</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">Feita em %1$s</string>
     <string name="storage_back_made_on">Feita em %1$s no dispositivo %2$s</string>
     <string name="storage_back_missing">Não está no seu armazenamento</string>
-    <string name="storage_back_pick">Escolher</string>
     <string name="storage_back_restore">Este dispositivo não tem armazenamento. Restaure-o antes a partir de uma exportação.</string>
     <string name="storage_back_room">Precisa de %1$s. %2$s livres.</string>
     <string name="storage_back_same">Já está no seu armazenamento</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">Deixe primeiro %1$s entrar na sua rede ou remova-o.</string>
     <string name="storage_move_blocked_owner">Só um proprietário desta rede pode mover o armazenamento dela.</string>
     <string name="storage_move_blocked_refused">A URnetwork não pode receber este armazenamento. Nada se perdeu, e ele fica onde está.</string>
-    <string name="storage_move_blocked_repo_admin">%1$s tem primeiro de permitir que este dispositivo mova alguns dos seus ficheiros.</string>
     <string name="storage_move_blocked_room">Liberte primeiro %1$s neste dispositivo. A mudança precisa desse espaço por pouco tempo.</string>
     <string name="storage_move_blocked_update">Atualize primeiro a URnetwork em %1$s.</string>
     <string name="storage_move_cancel">Cancelar a mudança</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">Continuar à espera</string>
     <string name="storage_move_no_room">Não há espaço suficiente no destino</string>
     <string name="storage_move_none">Nada para mover</string>
-    <string name="storage_move_not_here">Esta mudança não pode ser feita neste dispositivo</string>
     <string name="storage_move_not_on_phone">Este telemóvel ainda não consegue mover o seu armazenamento. Fica neste telemóvel.</string>
     <string name="storage_move_now">A mover %1$s</string>
     <string name="storage_move_offer_action">Mover e continuar</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">Mantenha a URnetwork aberta neste dispositivo até terminar. Se fechar, a mudança continua quando a abrir de novo.</string>
     <string name="storage_move_offer_let_in">%1$s recebe acesso total: poderá ler todo o seu correio, as suas sessões e os seus ficheiros. Para voltar atrás, tem de remover o dispositivo.</string>
     <string name="storage_move_offer_no_charge">Nada vai para a URnetwork até escolher “%1$s”, e não paga nada antes de as suas definições terem chegado. Se parar aí, elas ficam na URnetwork, e o seu correio, as sessões e os ficheiros ficam neste dispositivo.</string>
-    <string name="storage_move_offer_no_way_back">As apps ainda não o conseguem mover de volta para os seus próprios dispositivos.</string>
     <string name="storage_move_offer_nothing_yet">Nada vai para a URnetwork até escolher “%1$s”.</string>
     <string name="storage_move_offer_paired">Emparelhado em %1$s</string>
     <string name="storage_move_offer_plan_end">Quando o seu plano terminar, o correio e os ficheiros novos precisam de crédito. Sem crédito, pode continuar a ler o que guardou durante 90 dias, ou durante 30 se foi o próprio a terminar o plano. Depois, eliminamo-lo. Enviamos-lhe um e-mail antes.</string>

@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">چیزی را در %1$s تغییر داد</string>
     <string name="auto_approvals_did_support">به پشتیبانی URnetwork نوشت</string>
     <string name="auto_approvals_failed">تأییدهای خودکار بارگذاری نشدند.</string>
-    <string name="auto_approvals_history">تأییدشده به‌طور خودکار</string>
     <string name="auto_approvals_history_failed">تاریخچه بارگذاری نشد.</string>
     <string name="auto_approvals_history_partial">این دستگاه هنوز همه سابقه را نخوانده است؛ ممکن است موارد بیشتری باشد.</string>
     <string name="auto_approvals_mark">این باید از من پرسیده می‌شد</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">ذخیره نشد. دوباره تلاش کنید.</string>
     <string name="auto_approvals_marked">گفتید که این باید از شما پرسیده می‌شد. بار بعد از شما پرسیده می‌شود.</string>
     <string name="auto_approvals_network_refuses">شبکه شما تأیید خودکار را مجاز نمی‌داند. همیشه از شما پرسیده می‌شود.</string>
-    <string name="auto_approvals_none">چیزی به‌طور خودکار تأیید نشده است.</string>
     <string name="auto_approvals_none_decided">بررسی هنوز دربارهٔ چیزی تصمیم نگرفته است.</string>
     <string name="auto_approvals_not_offered">در این شبکه ارائه نمی‌شود.</string>
     <string name="auto_approvals_read_first">نخست این اطلاعیه را در بخش اطلاعیه‌ها بخوانید و تأیید کنید.</string>
-    <string name="auto_approvals_today">امروز: %1$d</string>
     <string name="auto_approvals_today_approved">تأییدشده امروز: %1$d</string>
     <string name="auto_approvals_today_asked">واگذارشده به شما امروز: %1$d</string>
     <string name="auto_approvals_turn_on">روشن کردن تأییدهای خودکار</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">پیوست نشده</string>
     <string name="burner_attach_missing_help">برای ارسال، هر فایلی را که پیوست نشده بردارید یا دوباره پیوست کنید.</string>
     <string name="burner_attach_not_sent">یک فایل خوانده نشد. آن را بردارید و دوباره پیوست کنید.</string>
-    <string name="burner_attach_other_device">فقط %1$s می‌تواند فایل بفرستد.</string>
     <string name="burner_attach_too_large">%1$s پیوست نشد. همه فایل‌ها با هم حداکثر %2$s می‌توانند باشند.</string>
     <string name="burner_attach_too_many">%1$s پیوست نشد. حداکثر تعداد فایل‌ها %2$d است.</string>
     <string name="burner_attachment">پیوست</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">%1$s از پنج هزار مسدود شده‌اند</string>
     <string name="burner_cleanup_cleaned">%1$s فرستنده مسدود شد</string>
     <string name="burner_cleanup_contacts">افراد مخاطبین من کنار گذاشته شوند</string>
-    <string name="burner_cleanup_contacts_here">نشانی‌های ایمیل مخاطبان شما روی این دستگاه خوانده می‌شوند و هرگز از آن خارج نمی‌شوند.</string>
     <string name="burner_cleanup_contacts_line">نشانی‌های ایمیل مخاطبین شما فقط در همین تلفن خوانده می‌شوند و از آن خارج نمی‌شوند.</string>
     <string name="burner_cleanup_count">راهنمای مسدودسازی، %1$s فرستنده برای بررسی</string>
     <string name="burner_cleanup_delivery">درخواست لغو اشتراک تحویل نشد</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">فایل ذخیره نشد. دوباره امتحان کنید.</string>
     <string name="burner_file_saved">ذخیره شد</string>
     <string name="burner_files_not_copied">برخی فایل‌های همراه آن کپی نشدند.</string>
-    <string name="burner_files_stay">پرونده‌های همراه آن هنوز فرستاده نمی‌شوند.</string>
     <string name="burner_fill_passwords">پر کردن گذرواژه‌ها با Burner</string>
     <string name="burner_fill_passwords_turn_on">روشن کردن</string>
     <string name="burner_fill_passwords_unsupported">در این گوشی در دسترس نیست</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">از %1$s فرستاده شد. نشانی خودتان نشان داده نمی‌شود.</string>
     <string name="burner_reply_category_ended">نشانی این دسته پایان یافته است، پس نمی‌توانید از آن پاسخ دهید.</string>
     <string name="burner_reply_category_paused">این دسته متوقف شده است. برای پاسخ دادن آن را از سر بگیرید.</string>
-    <string name="burner_reply_from_category">هنوز نمی‌توانید از نشانی یک دسته پاسخ دهید. پاسخ از نشانی دیگر آن را به فرستنده نشان می‌دهد.</string>
     <string name="burner_rotate_address_line">نشانی قبلی تا سی روز دیگر دریافت می‌کند. ایمیل‌های موجود می‌مانند.</string>
     <string name="burner_rotate_another">گذرواژه‌ای دیگر</string>
     <string name="burner_rotate_password_line">گذرواژهٔ قبلی با تاریخ امروز در یادداشت‌های %1$s ثبت می‌شود.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/ساعت</string>
     <string name="compute_tier_plans">مشاهدهٔ طرح‌ها</string>
     <string name="compute_tier_prorated">ماهانه %1$s بیشتر، به نسبت مدت</string>
-    <string name="compute_tier_raise">سقف را در وب افزایش دهید</string>
     <string name="compute_tier_renews">تمدید در %1$s</string>
     <string name="compute_tier_reserve">رزرو این ماه، %1$s برای سی روز</string>
     <string name="compute_tier_reserved">رزرو تا %1$s: %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">برنامه‌های دیگری که می‌توانند از آن استفاده کنند</string>
     <string name="plans_gateway_warning">%1$s این ورود را به یک برنامه می‌دهد و ممکن است به خاطر استفاده از آن در برنامه‌ای دیگر، حساب شما را مسدود کند.</string>
     <string name="plans_grok_notice">xAI تصمیم می‌گیرد که برنامه‌های دیگر بتوانند از اشتراک شما استفاده کنند یا نه، و هر زمان می‌تواند جلوی آن را بگیرد.</string>
-    <string name="plans_limit_reached">به سقف رسید</string>
     <string name="plans_limit_resets">به سقف رسید. بازنشانی در %1$s</string>
     <string name="plans_limit_unknown">به سقف رسید. %1$s نگفت چه زمانی بازنشانی می‌شود.</string>
     <string name="plans_lost_device">اگر روی این دستگاه وارد ChatGPT یا Grok شده‌اید، URnetwork را در تنظیمات آن حساب هم بردارید.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">آدرس IP</string>
     <string name="private_extender_secret">کلید مخفی</string>
     <string name="private_flag_entry">مدخل %1$s</string>
-    <string name="private_flag_erase">برای پاک کردن این مدخل، این دستور را در پایانهٔ رایانه‌ای که ur دارد اجرا کنید:</string>
     <string name="private_flag_fields">در %1$s</string>
     <string name="private_flag_others">مالک یا مدیر تیم می‌تواند آن را با ur پاک کند.</string>
     <string name="private_flags_title">نشان‌شده در سوابق تیم</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">هنوز در حال انجام…</string>
     <string name="storage_act_check">برای این تغییر پاسخی نیامد. آنچه را اینجا نشان داده می‌شود بررسی کنید.</string>
     <string name="storage_act_refused">این تغییر اعمال نشد.</string>
-    <string name="storage_apart_keeps_own">این دستگاه فضای ذخیره‌سازی خودش را نگه می‌دارد. فایل‌هایش هنوز نمی‌توانند به فضای ذخیره‌سازی شبکهٔ شما بروند، پس دستگاه‌های دیگرتان آن‌ها را نشان نمی‌دهند.</string>
-    <string name="storage_apart_outside">این دستگاه فضای ذخیره‌سازی خودش را نگه می‌دارد. هنوز نمی‌تواند به فضای ذخیره‌سازی شبکهٔ شما بپیوندد، پس دستگاه‌های دیگرتان آنچه را اینجا ذخیره می‌کنید نشان نمی‌دهند.</string>
     <string name="storage_aside_delete_body">آنچه این دستگاه تا %1$s ذخیره کرده بود در آن است: فایل‌ها، ایمیل‌ها، اطلاعات ورود ذخیره‌شده و نشست‌ها.</string>
     <string name="storage_aside_delete_final">پس از آن، این دستگاه نمی‌تواند به آن برگردد.</string>
     <string name="storage_aside_row">فضای ذخیره‌سازی‌ای که این دستگاه پیش‌تر استفاده می‌کرد</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">ساخته‌شده در %1$s</string>
     <string name="storage_back_made_on">ساخته‌شده در %1$s روی %2$s</string>
     <string name="storage_back_missing">در فضای ذخیره‌سازی شما نیست</string>
-    <string name="storage_back_pick">انتخاب</string>
     <string name="storage_back_restore">این دستگاه فضای ذخیره‌سازی ندارد. به‌جای آن از یک برون‌بری بازیابی کنید.</string>
     <string name="storage_back_room">به %1$s نیاز دارد. %2$s خالی است.</string>
     <string name="storage_back_same">از قبل در فضای ذخیره‌سازی شما هست</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">ابتدا %1$s را به شبکهٔ خود راه دهید یا آن را حذف کنید.</string>
     <string name="storage_move_blocked_owner">فقط مالک این شبکه می‌تواند فضای ذخیره‌سازی آن را منتقل کند.</string>
     <string name="storage_move_blocked_refused">URnetwork نمی‌تواند این فضای ذخیره‌سازی را تحویل بگیرد. چیزی از دست نرفته و همان‌جا که هست می‌ماند.</string>
-    <string name="storage_move_blocked_repo_admin">ابتدا %1$s باید به این دستگاه اجازه دهد بخشی از فایل‌های شما را منتقل کند.</string>
     <string name="storage_move_blocked_room">ابتدا %1$s روی این دستگاه خالی کنید. انتقال برای مدت کوتاهی به این فضا نیاز دارد.</string>
     <string name="storage_move_blocked_update">ابتدا URnetwork را روی %1$s به‌روزرسانی کنید.</string>
     <string name="storage_move_cancel">لغو جابه‌جایی</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">همچنان منتظر ماندن</string>
     <string name="storage_move_no_room">در مقصد جای کافی نیست</string>
     <string name="storage_move_none">چیزی برای انتقال نیست</string>
-    <string name="storage_move_not_here">این انتقال از این دستگاه انجام نمی‌شود</string>
     <string name="storage_move_not_on_phone">این گوشی هنوز نمی‌تواند فضای ذخیره‌سازی‌اش را منتقل کند. این فضا روی همین گوشی می‌ماند.</string>
     <string name="storage_move_now">انتقال %1$s</string>
     <string name="storage_move_offer_action">انتقال و ادامه</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">تا پایان کار، URnetwork را روی این دستگاه باز نگه دارید. اگر بسته شود، وقتی دوباره بازش کنید ادامه می‌یابد.</string>
     <string name="storage_move_offer_let_in">%1$s دسترسی کامل می‌گیرد: پس از آن می‌تواند همهٔ ایمیل‌ها، نشست‌ها و فایل‌های شما را بخواند. برای پس گرفتن آن باید دستگاه را حذف کنید.</string>
     <string name="storage_move_offer_no_charge">تا وقتی «%1$s» را انتخاب نکنید، چیزی به URnetwork نمی‌رود و پیش از رسیدن تنظیماتتان چیزی پرداخت نمی‌کنید. اگر همان‌جا متوقف شوید، تنظیمات نزد URnetwork می‌مانند و ایمیل، نشست‌ها و فایل‌های شما روی این دستگاه می‌مانند.</string>
-    <string name="storage_move_offer_no_way_back">برنامه‌ها هنوز نمی‌توانند آن را به دستگاه‌های خودتان برگردانند.</string>
     <string name="storage_move_offer_nothing_yet">تا وقتی «%1$s» را انتخاب نکنید، چیزی به URnetwork نمی‌رود.</string>
     <string name="storage_move_offer_paired">جفت‌شده در %1$s</string>
     <string name="storage_move_offer_plan_end">وقتی طرح شما پایان یابد، ایمیل و فایل‌های جدید به اعتبار نیاز دارند. بدون اعتبار، می‌توانید آنچه را ذخیره کرده‌اید تا ۹۰ روز بخوانید، یا اگر خودتان طرح را پایان داده باشید تا ۳۰ روز. سپس آن را حذف می‌کنیم. پیش از آن به شما ایمیل می‌زنیم.</string>

@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">Άλλαξε κάτι στο %1$s</string>
     <string name="auto_approvals_did_support">Έγραψε στην υποστήριξη του URnetwork</string>
     <string name="auto_approvals_failed">Δεν ήταν δυνατή η φόρτωση των αυτόματων εγκρίσεων.</string>
-    <string name="auto_approvals_history">Εγκρίθηκαν αυτόματα</string>
     <string name="auto_approvals_history_failed">Δεν ήταν δυνατή η φόρτωση του ιστορικού.</string>
     <string name="auto_approvals_history_partial">Αυτή η συσκευή δεν έχει διαβάσει όλο το αρχείο. Η λίστα ίσως είναι ελλιπής.</string>
     <string name="auto_approvals_mark">Αυτό έπρεπε να είχε ερωτηθεί</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">Αυτό δεν αποθηκεύτηκε. Δοκιμάστε ξανά.</string>
     <string name="auto_approvals_marked">Είπατε ότι αυτό έπρεπε να είχε ερωτηθεί. Την επόμενη φορά θα ερωτηθείτε.</string>
     <string name="auto_approvals_network_refuses">Το δίκτυό σας δεν επιτρέπει αυτόματες εγκρίσεις. Θα ερωτάστε πάντα.</string>
-    <string name="auto_approvals_none">Τίποτα δεν εγκρίθηκε αυτόματα.</string>
     <string name="auto_approvals_none_decided">Ο έλεγχος δεν έχει αποφασίσει τίποτα.</string>
     <string name="auto_approvals_not_offered">Δεν διατίθεται σε αυτό το δίκτυο.</string>
     <string name="auto_approvals_read_first">Διαβάστε και επιβεβαιώστε πρώτα αυτή την ενημέρωση στις Ενημερώσεις.</string>
-    <string name="auto_approvals_today">Σήμερα: %1$d</string>
     <string name="auto_approvals_today_approved">Εγκρίθηκαν σήμερα: %1$d</string>
     <string name="auto_approvals_today_asked">Αφέθηκαν σε εσάς σήμερα: %1$d</string>
     <string name="auto_approvals_turn_on">Ενεργοποίηση αυτόματων εγκρίσεων</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">Δεν επισυνάφθηκε</string>
     <string name="burner_attach_missing_help">Για να στείλετε το μήνυμα, αφαιρέστε κάθε αρχείο που δεν επισυνάφθηκε ή επισυνάψτε το ξανά.</string>
     <string name="burner_attach_not_sent">Δεν ήταν δυνατή η ανάγνωση ενός αρχείου. Αφαιρέστε το και επισυνάψτε το ξανά.</string>
-    <string name="burner_attach_other_device">Μόνο %1$s μπορεί να στείλει αρχεία.</string>
     <string name="burner_attach_too_large">Το %1$s δεν επισυνάφθηκε. Όλα τα αρχεία μαζί μπορούν να είναι έως %2$s.</string>
     <string name="burner_attach_too_many">Το %1$s δεν επισυνάφθηκε. Ο μέγιστος αριθμός αρχείων είναι %2$d.</string>
     <string name="burner_attachment">Συνημμένο</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">%1$s αποκλεισμένοι από 5.000</string>
     <string name="burner_cleanup_cleaned">Αποκλείστηκαν %1$s αποστολείς</string>
     <string name="burner_cleanup_contacts">Παράλειψη ατόμων από τις επαφές μου</string>
-    <string name="burner_cleanup_contacts_here">Οι διευθύνσεις email των επαφών σας διαβάζονται σε αυτή τη συσκευή και δεν φεύγουν ποτέ από αυτή.</string>
     <string name="burner_cleanup_contacts_line">Οι διευθύνσεις email των επαφών σας διαβάζονται μόνο σε αυτό το τηλέφωνο και δεν φεύγουν από αυτό.</string>
     <string name="burner_cleanup_count">Οδηγός αποκλεισμού · %1$s αποστολείς για έλεγχο</string>
     <string name="burner_cleanup_delivery">Δεν παραδόθηκε το αίτημα κατάργησης εγγραφής</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">Το αρχείο δεν αποθηκεύτηκε. Δοκιμάστε ξανά.</string>
     <string name="burner_file_saved">Αποθηκεύτηκε</string>
     <string name="burner_files_not_copied">Ορισμένα αρχεία που τη συνόδευαν δεν αντιγράφηκαν.</string>
-    <string name="burner_files_stay">Τα αρχεία που ήρθαν μαζί του δεν στέλνονται ακόμη.</string>
     <string name="burner_fill_passwords">Συμπλήρωση κωδικών με το Burner</string>
     <string name="burner_fill_passwords_turn_on">Ενεργοποίηση</string>
     <string name="burner_fill_passwords_unsupported">Δεν είναι διαθέσιμο σε αυτό το τηλέφωνο</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">Στάλθηκε από %1$s. Η δική σας διεύθυνση δεν εμφανίζεται.</string>
     <string name="burner_reply_category_ended">Η διεύθυνση αυτής της κατηγορίας έληξε, οπότε δεν μπορείτε να απαντήσετε από αυτή.</string>
     <string name="burner_reply_category_paused">Αυτή η κατηγορία είναι σε παύση. Συνεχίστε την για να απαντήσετε.</string>
-    <string name="burner_reply_from_category">Δεν μπορείτε ακόμη να απαντήσετε από διεύθυνση κατηγορίας. Μια απάντηση από άλλη διεύθυνση θα την αποκάλυπτε στον αποστολέα.</string>
     <string name="burner_rotate_address_line">Η παλιά διεύθυνση συνεχίζει να λαμβάνει για 30 ημέρες. Τα μηνύματα που υπάρχουν ήδη παραμένουν.</string>
     <string name="burner_rotate_another">Άλλος κωδικός</string>
     <string name="burner_rotate_password_line">Ο παλιός κωδικός μπαίνει στις σημειώσεις του %1$s, με τη σημερινή ημερομηνία.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/ώρα</string>
     <string name="compute_tier_plans">Δείτε προγράμματα</string>
     <string name="compute_tier_prorated">%1$s επιπλέον τον μήνα, αναλογικά</string>
-    <string name="compute_tier_raise">Αυξήστε το όριο στον ιστό</string>
     <string name="compute_tier_renews">Ανανέωση στις %1$s</string>
     <string name="compute_tier_reserve">Δέσμευση για τον μήνα · %1$s για 30 ημέρες</string>
     <string name="compute_tier_reserved">Δέσμευση έως %1$s · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">Άλλες εφαρμογές που μπορούν να το χρησιμοποιούν</string>
     <string name="plans_gateway_warning">Η %1$s δίνει αυτή τη σύνδεση σε μία εφαρμογή και μπορεί να αποκλείσει τον λογαριασμό σας αν τη χρησιμοποιήσετε σε άλλη.</string>
     <string name="plans_grok_notice">Η xAI αποφασίζει αν άλλες εφαρμογές μπορούν να χρησιμοποιούν τη συνδρομή σας, και μπορεί να το σταματήσει οποιαδήποτε στιγμή.</string>
-    <string name="plans_limit_reached">Το όριο εξαντλήθηκε</string>
     <string name="plans_limit_resets">Το όριο εξαντλήθηκε. Επαναφορά: %1$s</string>
     <string name="plans_limit_unknown">Συμπληρώθηκε το όριο. Η %1$s δεν είπε πότε γίνεται επαναφορά.</string>
     <string name="plans_lost_device">Αν συνδεθήκατε στο ChatGPT ή στο Grok σε αυτή τη συσκευή, αφαιρέστε το URnetwork και στις ρυθμίσεις εκείνου του λογαριασμού.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">Διεύθυνση IP</string>
     <string name="private_extender_secret">Μυστικό</string>
     <string name="private_flag_entry">Καταχώριση %1$s</string>
-    <string name="private_flag_erase">Για να διαγράψετε αυτή την καταχώριση, εκτελέστε αυτή την εντολή σε ένα τερματικό, σε υπολογιστή που έχει το ur:</string>
     <string name="private_flag_fields">Σε %1$s</string>
     <string name="private_flag_others">Ένας ιδιοκτήτης ή διαχειριστής της ομάδας μπορεί να τη διαγράψει με το ur.</string>
     <string name="private_flags_title">Επισημασμένες στο αρχείο της ομάδας</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">Ακόμα σε εξέλιξη…</string>
     <string name="storage_act_check">Δεν ήρθε απάντηση για αυτή την αλλαγή. Ελέγξτε τι εμφανίζεται εδώ.</string>
     <string name="storage_act_refused">Αυτή η αλλαγή δεν εφαρμόστηκε.</string>
-    <string name="storage_apart_keeps_own">Αυτή η συσκευή κρατά τον δικό της χώρο αποθήκευσης. Τα αρχεία της δεν μπορούν ακόμα να μεταφερθούν στον χώρο αποθήκευσης του δικτύου σας, οπότε οι άλλες συσκευές σας δεν τα εμφανίζουν.</string>
-    <string name="storage_apart_outside">Αυτή η συσκευή κρατά τον δικό της χώρο αποθήκευσης. Δεν μπορεί ακόμα να ενταχθεί στον χώρο αποθήκευσης του δικτύου σας, οπότε οι άλλες συσκευές σας δεν εμφανίζουν ό,τι αποθηκεύετε εδώ.</string>
     <string name="storage_aside_delete_body">Περιέχει όσα αποθήκευσε αυτή η συσκευή έως %1$s: αρχεία, αλληλογραφία, αποθηκευμένα στοιχεία σύνδεσης και συνεδρίες.</string>
     <string name="storage_aside_delete_final">Μετά από αυτό, αυτή η συσκευή δεν μπορεί να επιστρέψει σε αυτόν.</string>
     <string name="storage_aside_row">Χώρος αποθήκευσης που χρησιμοποιούσε πριν αυτή η συσκευή</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">Δημιουργήθηκε στις %1$s</string>
     <string name="storage_back_made_on">Δημιουργήθηκε στις %1$s στη συσκευή %2$s</string>
     <string name="storage_back_missing">Δεν υπάρχει στον χώρο αποθήκευσής σας</string>
-    <string name="storage_back_pick">Επιλογή</string>
     <string name="storage_back_restore">Αυτή η συσκευή δεν έχει χώρο αποθήκευσης. Επαναφέρετέ τον από μια εξαγωγή.</string>
     <string name="storage_back_room">Χρειάζονται %1$s. Ελεύθερα: %2$s.</string>
     <string name="storage_back_same">Υπάρχει ήδη στον χώρο αποθήκευσής σας</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">Βάλτε πρώτα τη συσκευή %1$s στο δίκτυό σας ή καταργήστε την.</string>
     <string name="storage_move_blocked_owner">Μόνο ένας ιδιοκτήτης αυτού του δικτύου μπορεί να μετακινήσει τον χώρο αποθήκευσής του.</string>
     <string name="storage_move_blocked_refused">Το URnetwork δεν μπορεί να αναλάβει αυτόν τον χώρο αποθήκευσης. Δεν χάθηκε τίποτα και μένει εκεί που είναι.</string>
-    <string name="storage_move_blocked_repo_admin">Η συσκευή %1$s πρέπει πρώτα να επιτρέψει σε αυτήν τη συσκευή να μετακινήσει κάποια από τα αρχεία σας.</string>
     <string name="storage_move_blocked_room">Ελευθερώστε πρώτα %1$s σε αυτήν τη συσκευή. Η μετακίνηση χρειάζεται τον χώρο για λίγο.</string>
     <string name="storage_move_blocked_update">Ενημερώστε πρώτα το URnetwork στη συσκευή %1$s.</string>
     <string name="storage_move_cancel">Ακύρωση της μετακίνησης</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">Συνέχιση αναμονής</string>
     <string name="storage_move_no_room">Δεν υπάρχει αρκετός χώρος στον προορισμό</string>
     <string name="storage_move_none">Δεν υπάρχει κάτι για μετακίνηση</string>
-    <string name="storage_move_not_here">Αυτή η μετακίνηση δεν γίνεται από αυτή τη συσκευή</string>
     <string name="storage_move_not_on_phone">Αυτό το τηλέφωνο δεν μπορεί ακόμη να μετακινήσει τον χώρο του. Μένει σε αυτό το τηλέφωνο.</string>
     <string name="storage_move_now">Μετακίνηση %1$s</string>
     <string name="storage_move_offer_action">Μετακίνηση και συνέχεια</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">Κρατήστε το URnetwork ανοιχτό σε αυτήν τη συσκευή μέχρι να ολοκληρωθεί. Αν κλείσει, η μετακίνηση συνεχίζεται όταν το ανοίξετε ξανά.</string>
     <string name="storage_move_offer_let_in">Η συσκευή %1$s αποκτά πλήρη πρόσβαση: θα μπορεί να διαβάσει όλη την αλληλογραφία, τις συνεδρίες και τα αρχεία σας. Για να το αναιρέσετε, πρέπει να καταργήσετε τη συσκευή.</string>
     <string name="storage_move_offer_no_charge">Τίποτα δεν πηγαίνει στο URnetwork μέχρι να επιλέξετε «%1$s», και δεν πληρώνετε τίποτα πριν φτάσουν οι ρυθμίσεις σας. Αν σταματήσετε εκεί, οι ρυθμίσεις μένουν στο URnetwork και η αλληλογραφία, οι συνεδρίες και τα αρχεία σας μένουν σε αυτήν τη συσκευή.</string>
-    <string name="storage_move_offer_no_way_back">Οι εφαρμογές δεν μπορούν ακόμη να τον μεταφέρουν πίσω στις δικές σας συσκευές.</string>
     <string name="storage_move_offer_nothing_yet">Τίποτα δεν πηγαίνει στο URnetwork μέχρι να επιλέξετε «%1$s».</string>
     <string name="storage_move_offer_paired">Σύζευξη στις %1$s</string>
     <string name="storage_move_offer_plan_end">Όταν λήξει το πρόγραμμά σας, η νέα αλληλογραφία και τα νέα αρχεία χρειάζονται υπόλοιπο. Χωρίς υπόλοιπο, μπορείτε να διαβάζετε ό,τι έχετε αποθηκεύσει για 90 ημέρες ακόμη, ή για 30 αν τερματίσατε εσείς το πρόγραμμα. Μετά το διαγράφουμε. Θα σας στείλουμε email πριν από αυτό.</string>

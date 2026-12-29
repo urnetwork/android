@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">Ulibadilisha kitu katika %1$s</string>
     <string name="auto_approvals_did_support">Uliandikia msaada wa URnetwork</string>
     <string name="auto_approvals_failed">Imeshindwa kupakia idhini za kiotomatiki.</string>
-    <string name="auto_approvals_history">Zilizoidhinishwa kiotomatiki</string>
     <string name="auto_approvals_history_failed">Imeshindwa kupakia historia.</string>
     <string name="auto_approvals_history_partial">Kifaa hiki hakijasoma rekodi yote, huenda kuna zaidi.</string>
     <string name="auto_approvals_mark">Hili lilipaswa kuulizwa</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">Hilo halikuhifadhiwa. Jaribu tena.</string>
     <string name="auto_approvals_marked">Ulisema hili lilipaswa kuulizwa. Wakati ujao utaulizwa.</string>
     <string name="auto_approvals_network_refuses">Mtandao wako hauruhusu idhini za kiotomatiki. Utaulizwa kila wakati.</string>
-    <string name="auto_approvals_none">Hakuna kilichoidhinishwa kiotomatiki.</string>
     <string name="auto_approvals_none_decided">Ukaguzi haujaamua chochote.</string>
     <string name="auto_approvals_not_offered">Haipatikani kwenye mtandao huu.</string>
     <string name="auto_approvals_read_first">Kwanza soma na uthibitishe hili kwenye Taarifa.</string>
-    <string name="auto_approvals_today">Leo: %1$d</string>
     <string name="auto_approvals_today_approved">Zilizoidhinishwa leo: %1$d</string>
     <string name="auto_approvals_today_asked">Zilizoachiwa wewe leo: %1$d</string>
     <string name="auto_approvals_turn_on">Washa idhini za kiotomatiki</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">Haijaambatishwa</string>
     <string name="burner_attach_missing_help">Ili kutuma, ondoa kila faili ambayo haijaambatishwa au uiambatishe tena.</string>
     <string name="burner_attach_not_sent">Faili moja haikuweza kusomwa. Iondoe kisha uiambatishe tena.</string>
-    <string name="burner_attach_other_device">Ni %1$s pekee inayoweza kutuma faili.</string>
     <string name="burner_attach_too_large">%1$s haijaambatishwa. Faili zote pamoja zinaweza kuwa hadi %2$s.</string>
     <string name="burner_attach_too_many">%1$s haijaambatishwa. Idadi ya juu ya faili ni %2$d.</string>
     <string name="burner_attachment">Kiambatisho</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">%1$s kati ya 5,000 wamezuiwa</string>
     <string name="burner_cleanup_cleaned">Watumaji %1$s wamezuiwa</string>
     <string name="burner_cleanup_contacts">Ruka watu walio kwenye anwani zangu</string>
-    <string name="burner_cleanup_contacts_here">Anwani za barua pepe za watu unaowasiliana nao husomwa kwenye kifaa hiki na hazitoki kamwe.</string>
     <string name="burner_cleanup_contacts_line">Anwani za barua pepe za watu unaowasiliana nao husomwa kwenye simu hii na haziondoki humo.</string>
     <string name="burner_cleanup_count">Mwongozo wa kuzuia · watumaji %1$s wa kukagua</string>
     <string name="burner_cleanup_delivery">Ombi la kujiondoa halikufikishwa</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">Faili haikuhifadhiwa. Jaribu tena.</string>
     <string name="burner_file_saved">Imehifadhiwa</string>
     <string name="burner_files_not_copied">Baadhi ya faili zilizokuja nayo hazikuweza kunakiliwa.</string>
-    <string name="burner_files_stay">Faili zilizokuja nao bado hazitumwi pamoja.</string>
     <string name="burner_fill_passwords">Tumia Burner kujaza manenosiri</string>
     <string name="burner_fill_passwords_turn_on">Washa</string>
     <string name="burner_fill_passwords_unsupported">Haipatikani kwenye simu hii</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">Imetumwa kutoka %1$s. Anwani yako mwenyewe haionyeshwi.</string>
     <string name="burner_reply_category_ended">Anwani ya aina hii imeisha, hivyo huwezi kujibu kutoka kwake.</string>
     <string name="burner_reply_category_paused">Aina hii imesitishwa. Iendeleze ili kujibu.</string>
-    <string name="burner_reply_from_category">Bado huwezi kujibu kutoka anwani ya aina. Jibu kutoka anwani nyingine litaionyesha kwa mtumaji.</string>
     <string name="burner_rotate_address_line">Anwani ya zamani itaendelea kupokea kwa siku 30. Barua pepe zilizopo zitabaki.</string>
     <string name="burner_rotate_another">Nenosiri lingine</string>
     <string name="burner_rotate_password_line">Nenosiri la zamani litawekwa kwenye maelezo ya %1$s pamoja na tarehe ya leo.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/saa</string>
     <string name="compute_tier_plans">Angalia mipango</string>
     <string name="compute_tier_prorated">Ongezeko la %1$s kwa mwezi kwa uwiano</string>
-    <string name="compute_tier_raise">Ongeza kikomo kwenye wavuti</string>
     <string name="compute_tier_renews">Husasishwa %1$s</string>
     <string name="compute_tier_reserve">Tenga fedha za mwezi huu · %1$s kwa siku 30</string>
     <string name="compute_tier_reserved">Imetengwa hadi %1$s · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">Programu nyingine zinazoweza kuutumia</string>
     <string name="plans_gateway_warning">%1$s hutoa kuingia huku kwa programu moja tu, na inaweza kuzuia akaunti yako kikitumika katika programu nyingine.</string>
     <string name="plans_grok_notice">xAI huamua kama programu nyingine zinaweza kutumia usajili wako, na inaweza kukomesha hili wakati wowote.</string>
-    <string name="plans_limit_reached">Kikomo kimefikiwa</string>
     <string name="plans_limit_resets">Kikomo kimefikiwa. Kitawekwa upya %1$s</string>
     <string name="plans_limit_unknown">Kikomo kimefikiwa. %1$s haikusema kitawekwa upya lini.</string>
     <string name="plans_lost_device">Ikiwa uliingia kwenye ChatGPT au Grok kwenye kifaa hiki, ondoa pia URnetwork katika mipangilio ya akaunti hiyo.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">Anwani ya IP</string>
     <string name="private_extender_secret">Siri</string>
     <string name="private_flag_entry">Ingizo %1$s</string>
-    <string name="private_flag_erase">Ili kufuta ingizo hili, endesha amri hii kwenye terminal katika kompyuta yenye ur:</string>
     <string name="private_flag_fields">Katika %1$s</string>
     <string name="private_flag_others">Mmiliki au msimamizi wa timu anaweza kulifuta kwa ur.</string>
     <string name="private_flags_title">Yaliyowekewa alama kwenye kumbukumbu ya timu</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">Bado inashughulikiwa…</string>
     <string name="storage_act_check">Hakuna jibu lililokuja kwa badiliko hilo. Angalia kinachoonyeshwa hapa.</string>
     <string name="storage_act_refused">Mabadiliko hayo hayakufanikiwa.</string>
-    <string name="storage_apart_keeps_own">Kifaa hiki kina hifadhi yake chenyewe. Faili zake bado haziwezi kuhamia kwenye hifadhi ya mtandao wako, kwa hivyo vifaa vyako vingine havizionyeshi.</string>
-    <string name="storage_apart_outside">Kifaa hiki kina hifadhi yake chenyewe. Bado hakiwezi kujiunga na hifadhi ya mtandao wako, kwa hivyo vifaa vyako vingine havionyeshi unachohifadhi hapa.</string>
     <string name="storage_aside_delete_body">Ina kile ambacho kifaa hiki kilihifadhi hadi %1$s: faili, barua pepe, taarifa za kuingia zilizohifadhiwa na vipindi.</string>
     <string name="storage_aside_delete_final">Baada ya hapo, kifaa hiki hakiwezi kuirudia.</string>
     <string name="storage_aside_row">Hifadhi iliyotumiwa na kifaa hiki hapo awali</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">Ilitengenezwa %1$s</string>
     <string name="storage_back_made_on">Ilitengenezwa %1$s kwenye %2$s</string>
     <string name="storage_back_missing">Haimo katika hifadhi yako</string>
-    <string name="storage_back_pick">Chagua</string>
     <string name="storage_back_restore">Kifaa hiki hakina hifadhi. Irejeshe kutoka kwenye uhamishaji badala yake.</string>
     <string name="storage_back_room">Inahitaji %1$s. Nafasi iliyo wazi ni %2$s.</string>
     <string name="storage_back_same">Tayari imo katika hifadhi yako</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">Ruhusu %1$s kuingia kwenye mtandao wako kwanza, au ukiondoe.</string>
     <string name="storage_move_blocked_owner">Ni mmiliki wa mtandao huu pekee anayeweza kuhamisha hifadhi yake.</string>
     <string name="storage_move_blocked_refused">URnetwork haiwezi kupokea hifadhi hii. Hakuna kilichopotea, na inabaki ilipo.</string>
-    <string name="storage_move_blocked_repo_admin">%1$s lazima kwanza kiruhusu kifaa hiki kuhamisha baadhi ya faili zako.</string>
     <string name="storage_move_blocked_room">Achia %1$s kwenye kifaa hiki kwanza. Uhamisho unahitaji nafasi hiyo kwa muda mfupi.</string>
     <string name="storage_move_blocked_update">Sasisha URnetwork kwenye %1$s kwanza.</string>
     <string name="storage_move_cancel">Ghairi kuhamisha</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">Endelea kusubiri</string>
     <string name="storage_move_no_room">Hakuna nafasi ya kutosha inakoelekea</string>
     <string name="storage_move_none">Hakuna cha kuhamisha</string>
-    <string name="storage_move_not_here">Uhamisho huu hauwezi kufanywa kutoka kifaa hiki</string>
     <string name="storage_move_not_on_phone">Simu hii bado haiwezi kuhamisha hifadhi yake. Inabaki kwenye simu hii.</string>
     <string name="storage_move_now">Inahamisha %1$s</string>
     <string name="storage_move_offer_action">Hamisha na uendelee</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">Weka URnetwork wazi kwenye kifaa hiki hadi imalize. Ikifungwa, uhamisho utaendelea utakapoifungua tena.</string>
     <string name="storage_move_offer_let_in">%1$s kinapata ufikiaji kamili: kitaweza kusoma barua pepe, vipindi na faili zako zote. Ili kubatilisha hilo, unaondoa kifaa hicho.</string>
     <string name="storage_move_offer_no_charge">Hakuna kinachoenda kwa URnetwork hadi uchague “%1$s”, na hulipi chochote kabla ya mipangilio yako kufika. Ukiishia hapo, mipangilio itabaki kwa URnetwork, na barua pepe, vipindi na faili zako zitabaki kwenye kifaa hiki.</string>
-    <string name="storage_move_offer_no_way_back">Programu bado haziwezi kuirudisha kwenye vifaa vyako mwenyewe.</string>
     <string name="storage_move_offer_nothing_yet">Hakuna kinachoenda kwa URnetwork hadi uchague “%1$s”.</string>
     <string name="storage_move_offer_paired">Kiliunganishwa %1$s</string>
     <string name="storage_move_offer_plan_end">Mpango wako ukiisha, barua pepe na faili mpya zitahitaji salio. Bila salio, bado utaweza kusoma ulichohifadhi kwa siku 90, au kwa siku 30 ikiwa ulimaliza mpango mwenyewe. Baada ya hapo tutakifuta. Tutakutumia barua pepe kabla.</string>

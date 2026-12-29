@@ -35,6 +35,8 @@ internal data class BotThreadUi(
     val runNanoUsd: Long = 0,
     // what was sent that the agent has not been given yet
     val queued: List<BotQueuedMessage> = emptyList(),
+    // their texts alone, of a device from before that list
+    val waitingToGo: List<String> = emptyList(),
     // of a session elsewhere: the Bot's own run has them in BotRunUi
     val acts: BotRunActs = BotRunActs(),
     val olderUnavailable: Boolean = false,
@@ -338,6 +340,7 @@ internal class SdkBotThreadController(
             closed = snapshot.closed,
             runNanoUsd = snapshot.runNanoUsd,
             queued = botQueued(snapshot.queued),
+            waitingToGo = snapshot.steering?.values().orEmpty() + snapshot.followUp?.values().orEmpty(),
             acts = botRunActs(snapshot.acts),
             olderUnavailable = snapshot.olderUnavailable,
             incomplete = snapshot.incomplete,

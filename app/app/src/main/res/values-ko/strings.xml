@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">%1$s에서 무언가를 변경했습니다</string>
     <string name="auto_approvals_did_support">URnetwork 지원팀에 문의했습니다</string>
     <string name="auto_approvals_failed">자동 승인을 불러올 수 없습니다.</string>
-    <string name="auto_approvals_history">자동으로 승인됨</string>
     <string name="auto_approvals_history_failed">기록을 불러올 수 없습니다.</string>
     <string name="auto_approvals_history_partial">이 기기가 아직 전체 기록을 읽지 않아 더 있을 수 있습니다.</string>
     <string name="auto_approvals_mark">이것은 물어봤어야 합니다</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">저장되지 않았습니다. 다시 시도하세요.</string>
     <string name="auto_approvals_marked">이것을 물어봤어야 한다고 알렸습니다. 다음에는 확인을 요청합니다.</string>
     <string name="auto_approvals_network_refuses">네트워크에서 자동 승인을 허용하지 않습니다. 항상 직접 확인합니다.</string>
-    <string name="auto_approvals_none">자동으로 승인된 항목이 없습니다.</string>
     <string name="auto_approvals_none_decided">검사가 아직 아무것도 결정하지 않았습니다.</string>
     <string name="auto_approvals_not_offered">이 네트워크에서는 제공되지 않습니다.</string>
     <string name="auto_approvals_read_first">먼저 안내문에서 이 내용을 읽고 확인하세요.</string>
-    <string name="auto_approvals_today">오늘: %1$d</string>
     <string name="auto_approvals_today_approved">오늘 승인됨: %1$d</string>
     <string name="auto_approvals_today_asked">오늘 직접 결정하도록 남겨 둠: %1$d</string>
     <string name="auto_approvals_turn_on">자동 승인 켜기</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">첨부되지 않음</string>
     <string name="burner_attach_missing_help">보내려면 첨부되지 않은 파일을 삭제하거나 다시 첨부하세요.</string>
     <string name="burner_attach_not_sent">읽을 수 없는 파일이 있습니다. 삭제한 후 다시 첨부하세요.</string>
-    <string name="burner_attach_other_device">%1$s에서만 파일을 보낼 수 있습니다.</string>
     <string name="burner_attach_too_large">%1$s 파일이 첨부되지 않았습니다. 모든 파일의 합계는 최대 %2$s입니다.</string>
     <string name="burner_attach_too_many">%1$s 파일이 첨부되지 않았습니다. 최대 파일 수는 %2$d개입니다.</string>
     <string name="burner_attachment">첨부파일</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">5,000개 중 %1$s개 차단됨</string>
     <string name="burner_cleanup_cleaned">발신자 %1$s명 정리 완료</string>
     <string name="burner_cleanup_contacts">내 연락처에 있는 사람 제외</string>
-    <string name="burner_cleanup_contacts_here">연락처의 이메일 주소는 이 기기에서 읽히며 기기를 벗어나지 않습니다.</string>
     <string name="burner_cleanup_contacts_line">연락처의 이메일 주소는 이 휴대전화에서만 읽으며 밖으로 나가지 않습니다.</string>
     <string name="burner_cleanup_count">차단 도우미 · 검토할 발신자 %1$s명</string>
     <string name="burner_cleanup_delivery">구독 취소 요청을 전달하지 못했습니다</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">파일이 저장되지 않았습니다. 다시 시도하세요.</string>
     <string name="burner_file_saved">저장됨</string>
     <string name="burner_files_not_copied">함께 온 일부 파일을 복사하지 못했습니다.</string>
-    <string name="burner_files_stay">함께 온 파일은 아직 전달되지 않습니다.</string>
     <string name="burner_fill_passwords">Burner로 비밀번호 자동 입력</string>
     <string name="burner_fill_passwords_turn_on">켜기</string>
     <string name="burner_fill_passwords_unsupported">이 휴대전화에서 사용할 수 없음</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">%1$s에서 보냄. 내 주소는 표시되지 않습니다.</string>
     <string name="burner_reply_category_ended">이 카테고리의 주소가 종료되어 그 주소로 답장할 수 없습니다.</string>
     <string name="burner_reply_category_paused">이 카테고리는 일시 중지되었습니다. 답장하려면 다시 시작하세요.</string>
-    <string name="burner_reply_from_category">아직 카테고리 주소로는 답장할 수 없습니다. 다른 주소로 답장하면 그 주소가 보낸 사람에게 보입니다.</string>
     <string name="burner_rotate_address_line">이전 주소는 30일 동안 계속 수신합니다. 이미 받은 메일은 그대로 남습니다.</string>
     <string name="burner_rotate_another">다른 비밀번호</string>
     <string name="burner_rotate_password_line">이전 비밀번호는 오늘 날짜와 함께 %1$s의 메모에 저장됩니다.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/시간</string>
     <string name="compute_tier_plans">요금제 보기</string>
     <string name="compute_tier_prorated">월 %1$s 추가, 일할 계산</string>
-    <string name="compute_tier_raise">웹에서 한도 올리기</string>
     <string name="compute_tier_renews">갱신일 %1$s</string>
     <string name="compute_tier_reserve">이번 달 예약 · 30일에 %1$s</string>
     <string name="compute_tier_reserved">%1$s까지 예약됨 · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">이 요금제를 사용할 수 있는 다른 앱</string>
     <string name="plans_gateway_warning">%1$s는 이 로그인을 하나의 앱에만 제공하며, 다른 앱에서 사용하면 계정을 차단할 수 있습니다.</string>
     <string name="plans_grok_notice">다른 앱이 내 요금제를 사용할 수 있는지는 xAI가 결정하며, 언제든지 중단할 수 있습니다.</string>
-    <string name="plans_limit_reached">한도 도달</string>
     <string name="plans_limit_resets">한도 도달. %1$s에 초기화</string>
     <string name="plans_limit_unknown">한도에 도달했습니다. %1$s에서 언제 초기화되는지 알려 주지 않았습니다.</string>
     <string name="plans_lost_device">이 기기에서 ChatGPT나 Grok에 로그인했다면 그 계정의 설정에서도 URnetwork를 제거하세요.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">IP 주소</string>
     <string name="private_extender_secret">비밀 키</string>
     <string name="private_flag_entry">항목 %1$s</string>
-    <string name="private_flag_erase">이 항목을 지우려면 ur이 있는 컴퓨터의 터미널에서 이 명령을 실행하세요.</string>
     <string name="private_flag_fields">%1$s에 있음</string>
     <string name="private_flag_others">팀 소유자나 관리자가 ur로 지울 수 있습니다.</string>
     <string name="private_flags_title">팀 기록에 표시된 항목</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">아직 처리 중…</string>
     <string name="storage_act_check">변경에 대한 응답이 없습니다. 여기 표시된 내용을 확인하세요.</string>
     <string name="storage_act_refused">변경 사항이 적용되지 않았습니다.</string>
-    <string name="storage_apart_keeps_own">이 기기는 자체 저장 공간을 보관합니다. 파일을 아직 네트워크의 저장 공간으로 옮길 수 없어 다른 기기에는 표시되지 않습니다.</string>
-    <string name="storage_apart_outside">이 기기는 자체 저장 공간을 보관합니다. 아직 네트워크의 저장 공간에 참여할 수 없어 여기에 저장한 것이 다른 기기에는 표시되지 않습니다.</string>
     <string name="storage_aside_delete_body">이 기기가 %1$s까지 저장한 파일, 메일, 저장된 로그인 정보, 세션이 들어 있습니다.</string>
     <string name="storage_aside_delete_final">그 후에는 이 기기가 이 저장소로 돌아갈 수 없습니다.</string>
     <string name="storage_aside_row">이 기기가 이전에 사용한 저장 공간</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">%1$s에 만듦</string>
     <string name="storage_back_made_on">%1$s에 %2$s에서 만듦</string>
     <string name="storage_back_missing">저장 공간에 없음</string>
-    <string name="storage_back_pick">선택</string>
     <string name="storage_back_restore">이 기기에는 저장 공간이 없습니다. 대신 내보낸 파일에서 복원하세요.</string>
     <string name="storage_back_room">%1$s가 필요합니다. 남은 공간은 %2$s입니다.</string>
     <string name="storage_back_same">이미 저장 공간에 있음</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">먼저 %1$s을(를) 네트워크에 들이거나 제거하세요.</string>
     <string name="storage_move_blocked_owner">이 네트워크의 소유자만 저장 공간을 옮길 수 있습니다.</string>
     <string name="storage_move_blocked_refused">URnetwork가 이 저장 공간을 넘겨받을 수 없습니다. 잃은 것은 없으며 지금 있는 곳에 그대로 남습니다.</string>
-    <string name="storage_move_blocked_repo_admin">먼저 %1$s에서 이 기기가 일부 파일을 옮기도록 허용해야 합니다.</string>
     <string name="storage_move_blocked_room">먼저 이 기기에서 %1$s을(를) 비우세요. 옮기는 데 잠시 그 공간이 필요합니다.</string>
     <string name="storage_move_blocked_update">먼저 %1$s에서 URnetwork를 업데이트하세요.</string>
     <string name="storage_move_cancel">옮기기 취소</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">계속 기다리기</string>
     <string name="storage_move_no_room">대상에 공간이 충분하지 않습니다</string>
     <string name="storage_move_none">옮길 것이 없습니다</string>
-    <string name="storage_move_not_here">이 기기에서는 이 이동을 실행할 수 없습니다</string>
     <string name="storage_move_not_on_phone">이 휴대폰은 아직 저장 공간을 옮길 수 없습니다. 저장 공간은 이 휴대폰에 그대로 있습니다.</string>
     <string name="storage_move_now">%1$s 옮기는 중</string>
     <string name="storage_move_offer_action">옮기고 계속</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">끝날 때까지 이 기기에서 URnetwork를 열어 두세요. 닫히면 다시 열 때 이어서 진행됩니다.</string>
     <string name="storage_move_offer_let_in">%1$s에 전체 접근 권한이 생깁니다. 모든 메일, 세션, 파일을 읽을 수 있게 됩니다. 되돌리려면 그 기기를 제거해야 합니다.</string>
     <string name="storage_move_offer_no_charge">‘%1$s’을(를) 선택하기 전에는 아무것도 URnetwork로 가지 않으며, 설정이 도착하기 전에는 아무것도 지불하지 않습니다. 거기서 멈추면 설정은 URnetwork에 남고, 메일, 세션, 파일은 이 기기에 남습니다.</string>
-    <string name="storage_move_offer_no_way_back">아직 앱에서 내 기기로 다시 옮길 수 없습니다.</string>
     <string name="storage_move_offer_nothing_yet">‘%1$s’을(를) 선택하기 전에는 아무것도 URnetwork로 가지 않습니다.</string>
     <string name="storage_move_offer_paired">%1$s에 페어링됨</string>
     <string name="storage_move_offer_plan_end">요금제가 끝나면 새 메일과 파일에는 크레딧이 필요합니다. 크레딧이 없으면 저장한 것을 90일 동안, 직접 요금제를 끝낸 경우에는 30일 동안 계속 읽을 수 있습니다. 그 뒤에는 삭제합니다. 그 전에 이메일로 알려 드립니다.</string>

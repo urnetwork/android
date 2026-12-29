@@ -1052,7 +1052,6 @@
     <string name="auto_approvals_did_service">Changed something in %1$s</string>
     <string name="auto_approvals_did_support">Wrote to URnetwork support</string>
     <string name="auto_approvals_failed">Couldn’t load automatic approvals.</string>
-    <string name="auto_approvals_history">Approved automatically</string>
     <string name="auto_approvals_history_failed">Couldn’t load the history.</string>
     <string name="auto_approvals_history_partial">This device hasn’t read all of the record, so there may be more.</string>
     <string name="auto_approvals_mark">This should have been asked</string>
@@ -1060,11 +1059,9 @@
     <string name="auto_approvals_mark_failed">That wasn’t saved. Try again.</string>
     <string name="auto_approvals_marked">You said this should have been asked. You’ll be asked next time.</string>
     <string name="auto_approvals_network_refuses">Your network doesn’t allow automatic approvals. You are always asked.</string>
-    <string name="auto_approvals_none">Nothing was approved automatically.</string>
     <string name="auto_approvals_none_decided">The check hasn’t decided anything.</string>
     <string name="auto_approvals_not_offered">Not offered in this network.</string>
     <string name="auto_approvals_read_first">Read and acknowledge this under Disclosures first.</string>
-    <string name="auto_approvals_today">Today: %1$d</string>
     <string name="auto_approvals_today_approved">Approved today: %1$d</string>
     <string name="auto_approvals_today_asked">Left to you today: %1$d</string>
     <string name="auto_approvals_turn_on">Turn on automatic approvals</string>
@@ -1840,7 +1837,6 @@
     <string name="burner_attach_missing">Not attached</string>
     <string name="burner_attach_missing_help">To send, remove each file that isn’t attached, or attach it again.</string>
     <string name="burner_attach_not_sent">A file couldn’t be read. Remove it and attach it again.</string>
-    <string name="burner_attach_other_device">Only %1$s can send files.</string>
     <string name="burner_attach_too_large">%1$s isn’t attached. All files together can be up to %2$s.</string>
     <string name="burner_attach_too_many">%1$s isn’t attached. The maximum number of files is %2$d.</string>
     <string name="burner_attachment">Attachment</string>
@@ -1909,7 +1905,6 @@
     <string name="burner_cleanup_capacity">%1$s blocked of 5,000</string>
     <string name="burner_cleanup_cleaned">Cleaned up %1$s senders</string>
     <string name="burner_cleanup_contacts">Leave out people in my contacts</string>
-    <string name="burner_cleanup_contacts_here">Your contacts’ email addresses are read on this device and never leave it.</string>
     <string name="burner_cleanup_contacts_line">Your contacts’ email addresses are read on this phone and never leave it.</string>
     <string name="burner_cleanup_count">Block Wizard · %1$s senders to review</string>
     <string name="burner_cleanup_delivery">Couldn’t deliver the unsubscribe request</string>
@@ -1999,7 +1994,6 @@
     <string name="burner_file_save_failed">The file wasn’t saved. Try again.</string>
     <string name="burner_file_saved">Saved</string>
     <string name="burner_files_not_copied">Some files that came with it couldn’t be copied.</string>
-    <string name="burner_files_stay">The files that came with it don’t go along yet.</string>
     <string name="burner_fill_passwords">Use Burner to fill passwords</string>
     <string name="burner_fill_passwords_turn_on">Turn on</string>
     <string name="burner_fill_passwords_unsupported">Not available on this phone</string>
@@ -2340,7 +2334,6 @@
     <string name="burner_reply_as_category">Sent from %1$s. Your own address isn’t shown.</string>
     <string name="burner_reply_category_ended">This category’s address has ended, so you can’t reply from it.</string>
     <string name="burner_reply_category_paused">This category is paused. Resume it to reply.</string>
-    <string name="burner_reply_from_category">You can’t reply from a category’s address yet. A reply from another address would show it to the sender.</string>
     <string name="burner_rotate_address_line">The old address keeps receiving for 30 days. Mail already here stays.</string>
     <string name="burner_rotate_another">Another password</string>
     <string name="burner_rotate_password_line">The old password goes into %1$s’s notes, with today’s date.</string>
@@ -3033,7 +3026,6 @@
     <string name="compute_tier_per_hour">%1$s/h</string>
     <string name="compute_tier_plans">See plans</string>
     <string name="compute_tier_prorated">%1$s more per month, prorated</string>
-    <string name="compute_tier_raise">Raise your cap on the web</string>
     <string name="compute_tier_renews">Renews %1$s</string>
     <string name="compute_tier_reserve">Reserve this month · %1$s for 30 days</string>
     <string name="compute_tier_reserved">Reserved until %1$s · %2$s</string>
@@ -5352,7 +5344,6 @@
     <string name="plans_gateway_title">Other apps that may use it</string>
     <string name="plans_gateway_warning">%1$s gives this login to one app, and may block your account for using it in another.</string>
     <string name="plans_grok_notice">xAI decides whether other apps may use your plan, and can stop this at any time.</string>
-    <string name="plans_limit_reached">Limit reached</string>
     <string name="plans_limit_resets">Limit reached. Resets at %1$s</string>
     <string name="plans_limit_unknown">Limit reached. %1$s didn’t say when it resets.</string>
     <string name="plans_lost_device">If you signed in to ChatGPT or Grok on this device, also remove URnetwork in that account’s settings.</string>
@@ -5423,7 +5414,6 @@
     <string name="private_extender_ip">IP address</string>
     <string name="private_extender_secret">Secret</string>
     <string name="private_flag_entry">Entry %1$s</string>
-    <string name="private_flag_erase">To erase this entry, run this command in a terminal on a computer that has ur:</string>
     <string name="private_flag_fields">In %1$s</string>
     <string name="private_flag_others">An Owner or Admin of the Team can erase it with ur.</string>
     <string name="private_flags_title">Flagged in the Team’s record</string>
@@ -6903,8 +6893,6 @@
     <string name="still_working">Still working…</string>
     <string name="storage_act_check">No answer came for that change. Check what’s shown here.</string>
     <string name="storage_act_refused">That change didn’t go through.</string>
-    <string name="storage_apart_keeps_own">This device keeps its own storage. Its files can’t move to your network’s storage yet, so your other devices don’t show them.</string>
-    <string name="storage_apart_outside">This device keeps its own storage. It can’t join your network’s storage yet, so your other devices don’t show what you save here.</string>
     <string name="storage_aside_delete_body">It holds what this device stored until %1$s: files, mail, saved logins and sessions.</string>
     <string name="storage_aside_delete_final">After this, this device can’t go back to it.</string>
     <string name="storage_aside_row">Storage this device used before</string>
@@ -6932,7 +6920,6 @@
     <string name="storage_back_made">Made on %1$s</string>
     <string name="storage_back_made_on">Made on %1$s on %2$s</string>
     <string name="storage_back_missing">Not in your storage</string>
-    <string name="storage_back_pick">Choose</string>
     <string name="storage_back_restore">This device has no storage. Restore it from an export instead.</string>
     <string name="storage_back_room">Needs %1$s. %2$s is free.</string>
     <string name="storage_back_same">Already in your storage</string>
@@ -7129,7 +7116,6 @@
     <string name="storage_move_blocked_let_in">Let %1$s into your network first, or remove it.</string>
     <string name="storage_move_blocked_owner">Only an Owner of this network can move its storage.</string>
     <string name="storage_move_blocked_refused">URnetwork can’t take this storage over. Nothing is lost, and it stays where it is.</string>
-    <string name="storage_move_blocked_repo_admin">%1$s has to allow this device to move some of your files first.</string>
     <string name="storage_move_blocked_room">Free up %1$s on this device first. The move needs the space for a short time.</string>
     <string name="storage_move_blocked_update">Update URnetwork on %1$s first.</string>
     <string name="storage_move_cancel">Cancel the move</string>
@@ -7174,7 +7160,6 @@
     <string name="storage_move_lost_wait">Keep waiting</string>
     <string name="storage_move_no_room">There isn’t enough room where it goes</string>
     <string name="storage_move_none">Nothing to move</string>
-    <string name="storage_move_not_here">This move can’t be run from this device</string>
     <string name="storage_move_not_on_phone">This phone can’t move its storage yet. It stays on this phone.</string>
     <string name="storage_move_now">Moving %1$s</string>
     <string name="storage_move_offer_action">Move and continue</string>
@@ -7191,7 +7176,6 @@
     <string name="storage_move_offer_keep_open">Keep URnetwork open on this device until it’s done. If it closes, it goes on when you open it again.</string>
     <string name="storage_move_offer_let_in">%1$s gets full access: it can then read all your mail, sessions and files. To take that back, you remove the device.</string>
     <string name="storage_move_offer_no_charge">Nothing goes to URnetwork until you choose “%1$s”, and you pay nothing before your settings have arrived. If you stop there, they stay with URnetwork, and your mail, sessions and files stay on this device.</string>
-    <string name="storage_move_offer_no_way_back">The apps can’t move it back to your own devices yet.</string>
     <string name="storage_move_offer_nothing_yet">Nothing goes to URnetwork until you choose “%1$s”.</string>
     <string name="storage_move_offer_paired">Paired on %1$s</string>
     <string name="storage_move_offer_plan_end">When your plan ends, new mail and files need credit. Without credit, you can still read what you’ve stored for 90 days, or for 30 if you ended the plan yourself. Then we delete it. We’ll email you first.</string>

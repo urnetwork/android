@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">غيّر شيئًا في %1$s</string>
     <string name="auto_approvals_did_support">كتب إلى دعم URnetwork</string>
     <string name="auto_approvals_failed">تعذر تحميل الموافقات التلقائية.</string>
-    <string name="auto_approvals_history">تمت الموافقة تلقائيًا</string>
     <string name="auto_approvals_history_failed">تعذر تحميل السجل.</string>
     <string name="auto_approvals_history_partial">لم يقرأ هذا الجهاز السجل كاملًا بعد، فقد تنقص القائمة.</string>
     <string name="auto_approvals_mark">كان يجب أن أُسأل عن هذا</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">لم يُحفظ ذلك. حاول مرة أخرى.</string>
     <string name="auto_approvals_marked">قلت إنه كان يجب أن تُسأل عن هذا. في المرة القادمة ستُسأل.</string>
     <string name="auto_approvals_network_refuses">شبكتك لا تسمح بالموافقات التلقائية، لذا يصلك كل طلب.</string>
-    <string name="auto_approvals_none">لم يُوافق على أي شيء تلقائيًا.</string>
     <string name="auto_approvals_none_decided">لم يقرر التحقق أي شيء بعد.</string>
     <string name="auto_approvals_not_offered">غير متاح في هذه الشبكة.</string>
     <string name="auto_approvals_read_first">اقرأ هذا الإفصاح وأقرّ به في صفحة الإفصاحات أولًا.</string>
-    <string name="auto_approvals_today">اليوم: %1$d</string>
     <string name="auto_approvals_today_approved">تمت الموافقة عليها اليوم: %1$d</string>
     <string name="auto_approvals_today_asked">تُركت لك اليوم: %1$d</string>
     <string name="auto_approvals_turn_on">تفعيل الموافقات التلقائية</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">غير مرفق</string>
     <string name="burner_attach_missing_help">للإرسال، أزل كل ملف غير مرفق أو أرفقه مرة أخرى.</string>
     <string name="burner_attach_not_sent">تعذّرت قراءة ملف. أزله وأرفقه مرة أخرى.</string>
-    <string name="burner_attach_other_device">يمكن لـ %1$s فقط إرسال الملفات.</string>
     <string name="burner_attach_too_large">لم يُرفق %1$s. الحد الأقصى لجميع الملفات معًا هو %2$s.</string>
     <string name="burner_attach_too_many">لم يُرفق %1$s. الحد الأقصى لعدد الملفات هو %2$d.</string>
     <string name="burner_attachment">مرفق</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">تم حظر %1$s من خمسة آلاف</string>
     <string name="burner_cleanup_cleaned">عدد المرسلين المحظورين %1$s</string>
     <string name="burner_cleanup_contacts">تجاهل الأشخاص في جهات اتصالي</string>
-    <string name="burner_cleanup_contacts_here">تُقرأ عناوين البريد الإلكتروني لجهات اتصالك على هذا الجهاز ولا تغادره أبدًا.</string>
     <string name="burner_cleanup_contacts_line">تُقرأ عناوين البريد الإلكتروني في جهات اتصالك على هذا الهاتف فقط ولا تغادره.</string>
     <string name="burner_cleanup_count">معالج الحظر، %1$s من المرسلين للمراجعة</string>
     <string name="burner_cleanup_delivery">تعذّر إيصال طلب إلغاء الاشتراك</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">لم يُحفظ الملف. حاول مرة أخرى.</string>
     <string name="burner_file_saved">تم الحفظ</string>
     <string name="burner_files_not_copied">تعذر نسخ بعض الملفات المرفقة به.</string>
-    <string name="burner_files_stay">الملفات التي جاءت معها لا تُرسل معها بعد.</string>
     <string name="burner_fill_passwords">استخدم Burner لملء كلمات المرور</string>
     <string name="burner_fill_passwords_turn_on">تشغيل</string>
     <string name="burner_fill_passwords_unsupported">غير متاح على هذا الهاتف</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">أُرسل من %1$s. لا يظهر عنوانك الخاص.</string>
     <string name="burner_reply_category_ended">انتهى عنوان هذه الفئة، لذلك لا يمكنك الرد منه.</string>
     <string name="burner_reply_category_paused">هذه الفئة متوقفة مؤقتًا. استأنفها للرد.</string>
-    <string name="burner_reply_from_category">لا يمكنك الرد من عنوان فئة بعد. الرد من عنوان آخر سيكشفه للمرسل.</string>
     <string name="burner_rotate_address_line">يستمر العنوان القديم في الاستقبال ثلاثين يومًا. البريد الموجود هنا يبقى.</string>
     <string name="burner_rotate_another">كلمة مرور أخرى</string>
     <string name="burner_rotate_password_line">تُحفظ كلمة المرور القديمة في ملاحظات %1$s مع تاريخ اليوم.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/س</string>
     <string name="compute_tier_plans">عرض الخطط</string>
     <string name="compute_tier_prorated">زيادة %1$s شهريًا بالتناسب</string>
-    <string name="compute_tier_raise">ارفع الحد على الويب</string>
     <string name="compute_tier_renews">يتجدد في %1$s</string>
     <string name="compute_tier_reserve">احجز هذا الشهر، %1$s مقابل ثلاثين يومًا</string>
     <string name="compute_tier_reserved">محجوز حتى %1$s: %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">تطبيقات أخرى يمكنها استخدامها</string>
     <string name="plans_gateway_warning">تمنح %1$s تسجيل الدخول هذا لتطبيق واحد، وقد تحظر حسابك إذا استُخدم في تطبيق آخر.</string>
     <string name="plans_grok_notice">تقرر xAI ما إذا كان يجوز للتطبيقات الأخرى استخدام اشتراكك، ويمكنها إيقاف ذلك في أي وقت.</string>
-    <string name="plans_limit_reached">تم بلوغ الحد</string>
     <string name="plans_limit_resets">تم بلوغ الحد. يُعاد ضبطه في %1$s</string>
     <string name="plans_limit_unknown">تم بلوغ الحد. لم تذكر %1$s متى يُعاد ضبطه.</string>
     <string name="plans_lost_device">إذا سجّلت الدخول إلى ChatGPT أو Grok على هذا الجهاز، فأزل URnetwork أيضًا من إعدادات ذلك الحساب.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">عنوان IP</string>
     <string name="private_extender_secret">السر</string>
     <string name="private_flag_entry">الإدخال %1$s</string>
-    <string name="private_flag_erase">لمحو هذا الإدخال، شغّل هذا الأمر في نافذة طرفية على كمبيوتر يوجد عليه ur:</string>
     <string name="private_flag_fields">في %1$s</string>
     <string name="private_flag_others">يمكن لمالك الفريق أو مشرفه محوه باستخدام ur.</string>
     <string name="private_flags_title">المُعلَّمة في سجل الفريق</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">لا يزال العمل جاريًا…</string>
     <string name="storage_act_check">لم يصل رد على هذا التغيير. تحقّق مما هو معروض هنا.</string>
     <string name="storage_act_refused">لم يتم تطبيق هذا التغيير.</string>
-    <string name="storage_apart_keeps_own">يحتفظ هذا الجهاز بتخزينه الخاص. لا يمكن نقل ملفاته إلى تخزين شبكتك بعد، لذا لا تعرضها أجهزتك الأخرى.</string>
-    <string name="storage_apart_outside">يحتفظ هذا الجهاز بتخزينه الخاص. لا يمكنه الانضمام إلى تخزين شبكتك بعد، لذا لا تعرض أجهزتك الأخرى ما تحفظه هنا.</string>
     <string name="storage_aside_delete_body">تحتوي على ما خزّنه هذا الجهاز حتى %1$s: الملفات والبريد وبيانات الدخول المحفوظة والجلسات.</string>
     <string name="storage_aside_delete_final">بعد ذلك لا يمكن لهذا الجهاز العودة إليها.</string>
     <string name="storage_aside_row">مساحة تخزين استخدمها هذا الجهاز سابقًا</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">أُنشئت في %1$s</string>
     <string name="storage_back_made_on">أُنشئت في %1$s على %2$s</string>
     <string name="storage_back_missing">غير موجود في مساحة التخزين لديك</string>
-    <string name="storage_back_pick">اختيار</string>
     <string name="storage_back_restore">ليست لهذا الجهاز مساحة تخزين. استعدها من نسخة مصدّرة بدلًا من ذلك.</string>
     <string name="storage_back_room">المساحة المطلوبة %1$s. المتاح %2$s.</string>
     <string name="storage_back_same">موجود بالفعل في مساحة التخزين لديك</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">أدخل %1$s إلى شبكتك أولًا، أو أزِله.</string>
     <string name="storage_move_blocked_owner">لا يستطيع نقل مساحة تخزين هذه الشبكة إلا أحد مالكيها.</string>
     <string name="storage_move_blocked_refused">لا يستطيع URnetwork استلام مساحة التخزين هذه. لم يُفقد شيء، وتبقى حيث هي.</string>
-    <string name="storage_move_blocked_repo_admin">يجب أولًا أن يسمح %1$s لهذا الجهاز بنقل بعض ملفاتك.</string>
     <string name="storage_move_blocked_room">وفّر %1$s على هذا الجهاز أولًا. يحتاج النقل إلى هذه المساحة لوقت قصير.</string>
     <string name="storage_move_blocked_update">حدّث URnetwork على %1$s أولًا.</string>
     <string name="storage_move_cancel">إلغاء النقل</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">مواصلة الانتظار</string>
     <string name="storage_move_no_room">لا يوجد مكان كافٍ في الوجهة</string>
     <string name="storage_move_none">لا شيء لنقله</string>
-    <string name="storage_move_not_here">لا يمكن تشغيل هذا النقل من هذا الجهاز</string>
     <string name="storage_move_not_on_phone">لا يمكن لهذا الهاتف نقل تخزينه بعد. سيبقى على هذا الهاتف.</string>
     <string name="storage_move_now">نقل %1$s</string>
     <string name="storage_move_offer_action">النقل والمتابعة</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">أبقِ URnetwork مفتوحًا على هذا الجهاز حتى ينتهي النقل. إذا أُغلق، يُستأنف النقل عندما تفتحه مرة أخرى.</string>
     <string name="storage_move_offer_let_in">يحصل %1$s على وصول كامل: يمكنه بعدها قراءة كل بريدك وجلساتك وملفاتك. للتراجع عن ذلك، عليك إزالة الجهاز.</string>
     <string name="storage_move_offer_no_charge">لا يذهب شيء إلى URnetwork حتى تختار «%1$s»، ولا تدفع شيئًا قبل وصول إعداداتك. إذا توقفت عند ذلك، تبقى الإعدادات لدى URnetwork، ويبقى بريدك وجلساتك وملفاتك على هذا الجهاز.</string>
-    <string name="storage_move_offer_no_way_back">لا تستطيع التطبيقات بعد إعادتها إلى أجهزتك.</string>
     <string name="storage_move_offer_nothing_yet">لا يذهب شيء إلى URnetwork حتى تختار «%1$s».</string>
     <string name="storage_move_offer_paired">اقترن في %1$s</string>
     <string name="storage_move_offer_plan_end">عندما تنتهي خطتك، يحتاج البريد الجديد والملفات الجديدة إلى رصيد. ومن دون رصيد، يمكنك قراءة ما خزّنته لمدة 90 يومًا، أو 30 يومًا إذا أنهيت الخطة بنفسك. بعد ذلك نحذفه. سنراسلك بالبريد الإلكتروني قبل ذلك.</string>

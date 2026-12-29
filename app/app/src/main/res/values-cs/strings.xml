@@ -1050,7 +1050,6 @@
     <string name="auto_approvals_did_service">Něco změněno v %1$s</string>
     <string name="auto_approvals_did_support">Napsáno podpoře URnetwork</string>
     <string name="auto_approvals_failed">Automatická schválení se nepodařilo načíst.</string>
-    <string name="auto_approvals_history">Schváleno automaticky</string>
     <string name="auto_approvals_history_failed">Historii se nepodařilo načíst.</string>
     <string name="auto_approvals_history_partial">Toto zařízení ještě nenačetlo celý záznam. Seznam může být neúplný.</string>
     <string name="auto_approvals_mark">Na tohle jsem měl(a) být dotázán(a)</string>
@@ -1058,11 +1057,9 @@
     <string name="auto_approvals_mark_failed">Neuložilo se to. Zkuste to znovu.</string>
     <string name="auto_approvals_marked">Řekli jste, že jste na to měli být dotázáni. Příště budete.</string>
     <string name="auto_approvals_network_refuses">Vaše síť automatická schválení nepovoluje, proto rozhodujete o všem vy.</string>
-    <string name="auto_approvals_none">Nic nebylo schváleno automaticky.</string>
     <string name="auto_approvals_none_decided">Kontrola zatím o ničem nerozhodla.</string>
     <string name="auto_approvals_not_offered">V této síti není k dispozici.</string>
     <string name="auto_approvals_read_first">Nejprve si toto oznámení přečtěte a potvrďte na stránce Oznámení.</string>
-    <string name="auto_approvals_today">Dnes: %1$d</string>
     <string name="auto_approvals_today_approved">Dnes schváleno: %1$d</string>
     <string name="auto_approvals_today_asked">Dnes ponecháno na vás: %1$d</string>
     <string name="auto_approvals_turn_on">Zapnout automatická schválení</string>
@@ -1836,7 +1833,6 @@
     <string name="burner_attach_missing">Nepřipojeno</string>
     <string name="burner_attach_missing_help">Chcete-li e-mail odeslat, odeberte každý nepřipojený soubor nebo ho připojte znovu.</string>
     <string name="burner_attach_not_sent">Soubor se nepodařilo načíst. Odeberte ho a připojte znovu.</string>
-    <string name="burner_attach_other_device">Soubory může posílat jen %1$s.</string>
     <string name="burner_attach_too_large">Soubor %1$s není připojen. Všechny soubory dohromady mohou mít nejvýš %2$s.</string>
     <string name="burner_attach_too_many">Soubor %1$s není připojen. Nejvyšší počet souborů je %2$d.</string>
     <string name="burner_attachment">Příloha</string>
@@ -1905,7 +1901,6 @@
     <string name="burner_cleanup_capacity">Blokováno %1$s z 5 000</string>
     <string name="burner_cleanup_cleaned">Počet zablokovaných odesílatelů je %1$s</string>
     <string name="burner_cleanup_contacts">Vynechat lidi z mých kontaktů</string>
-    <string name="burner_cleanup_contacts_here">E-mailové adresy vašich kontaktů se čtou na tomto zařízení a nikdy ho neopustí.</string>
     <string name="burner_cleanup_contacts_line">E-mailové adresy vašich kontaktů se čtou jen v tomto telefonu a neopustí ho.</string>
     <string name="burner_cleanup_count">Průvodce blokováním · %1$s odesílatelů ke kontrole</string>
     <string name="burner_cleanup_delivery">Žádost o zrušení odběru se nepodařilo doručit</string>
@@ -1995,7 +1990,6 @@
     <string name="burner_file_save_failed">Soubor nebyl uložen. Zkuste to znovu.</string>
     <string name="burner_file_saved">Uloženo</string>
     <string name="burner_files_not_copied">Některé soubory, které s ním přišly, se nepodařilo zkopírovat.</string>
-    <string name="burner_files_stay">Soubory, které s ní přišly, se zatím neposílají.</string>
     <string name="burner_fill_passwords">Vyplňovat hesla pomocí Burner</string>
     <string name="burner_fill_passwords_turn_on">Zapnout</string>
     <string name="burner_fill_passwords_unsupported">Na tomto telefonu není k dispozici</string>
@@ -2336,7 +2330,6 @@
     <string name="burner_reply_as_category">Odesláno z %1$s. Vaše vlastní adresa se nezobrazuje.</string>
     <string name="burner_reply_category_ended">Adresa této kategorie skončila, takže z ní nemůžete odpovědět.</string>
     <string name="burner_reply_category_paused">Tato kategorie je pozastavená. Chcete-li odpovědět, obnovte ji.</string>
-    <string name="burner_reply_from_category">Z adresy kategorie zatím nejde odpovědět. Odpověď z jiné adresy by ji odesílateli prozradila.</string>
     <string name="burner_rotate_address_line">Stará adresa bude přijímat ještě 30 dní. Pošta, která tu už je, zůstane.</string>
     <string name="burner_rotate_another">Jiné heslo</string>
     <string name="burner_rotate_password_line">Staré heslo se uloží do poznámek %1$s s dnešním datem.</string>
@@ -3026,7 +3019,6 @@
     <string name="compute_tier_per_hour">%1$s/h</string>
     <string name="compute_tier_plans">Zobrazit tarify</string>
     <string name="compute_tier_prorated">O %1$s měsíčně více, poměrná část</string>
-    <string name="compute_tier_raise">Zvýšit limit na webu</string>
     <string name="compute_tier_renews">Obnovení %1$s</string>
     <string name="compute_tier_reserve">Rezervovat tento měsíc · %1$s na 30 dní</string>
     <string name="compute_tier_reserved">Rezervováno do %1$s · %2$s</string>
@@ -5332,7 +5324,6 @@
     <string name="plans_gateway_title">Další aplikace, které ho mohou používat</string>
     <string name="plans_gateway_warning">%1$s poskytuje toto přihlášení jedné aplikaci a může váš účet zablokovat, pokud ho použijete v jiné.</string>
     <string name="plans_grok_notice">xAI rozhoduje, zda smějí vaše předplatné používat jiné aplikace, a může to kdykoli zastavit.</string>
-    <string name="plans_limit_reached">Limit vyčerpán</string>
     <string name="plans_limit_resets">Limit vyčerpán. Obnoví se %1$s</string>
     <string name="plans_limit_unknown">Limit dosažen. %1$s neuvedla, kdy se obnoví.</string>
     <string name="plans_lost_device">Pokud jste se na tomto zařízení přihlásili k ChatGPT nebo Grok, odeberte URnetwork také v nastavení toho účtu.</string>
@@ -5403,7 +5394,6 @@
     <string name="private_extender_ip">IP adresa</string>
     <string name="private_extender_secret">Tajný klíč</string>
     <string name="private_flag_entry">Záznam %1$s</string>
-    <string name="private_flag_erase">Chcete-li tento záznam vymazat, spusťte tento příkaz v terminálu na počítači, který má ur:</string>
     <string name="private_flag_fields">V %1$s</string>
     <string name="private_flag_others">Vlastník nebo správce týmu ho může vymazat pomocí ur.</string>
     <string name="private_flags_title">Označené v protokolu týmu</string>
@@ -6879,8 +6869,6 @@
     <string name="still_working">Stále pracujeme…</string>
     <string name="storage_act_check">Na tuto změnu nepřišla odpověď. Zkontrolujte, co je zde uvedeno.</string>
     <string name="storage_act_refused">Tuto změnu se nepodařilo provést.</string>
-    <string name="storage_apart_keeps_own">Toto zařízení má vlastní úložiště. Jeho soubory se zatím nedají přesunout do úložiště vaší sítě, takže je ostatní zařízení neukazují.</string>
-    <string name="storage_apart_outside">Toto zařízení má vlastní úložiště. K úložišti vaší sítě se zatím nemůže připojit, takže ostatní zařízení neukazují, co tu uložíte.</string>
     <string name="storage_aside_delete_body">Je v něm to, co toto zařízení uložilo do %1$s: soubory, pošta, uložená přihlášení i relace.</string>
     <string name="storage_aside_delete_final">Potom se k němu toto zařízení už nemůže vrátit.</string>
     <string name="storage_aside_row">Úložiště, které toto zařízení používalo dřív</string>
@@ -6908,7 +6896,6 @@
     <string name="storage_back_made">Vytvořeno %1$s</string>
     <string name="storage_back_made_on">Vytvořeno %1$s na zařízení %2$s</string>
     <string name="storage_back_missing">Není ve vašem úložišti</string>
-    <string name="storage_back_pick">Vybrat</string>
     <string name="storage_back_restore">Toto zařízení nemá úložiště. Obnovte ho místo toho z exportu.</string>
     <string name="storage_back_room">Potřebuje %1$s. Volné je %2$s.</string>
     <string name="storage_back_same">Už ve vašem úložišti je</string>
@@ -7105,7 +7092,6 @@
     <string name="storage_move_blocked_let_in">Nejdřív pusťte zařízení %1$s do své sítě, nebo ho odeberte.</string>
     <string name="storage_move_blocked_owner">Úložiště této sítě může přesunout jen její vlastník.</string>
     <string name="storage_move_blocked_refused">URnetwork toto úložiště nemůže převzít. Nic se neztratilo a zůstává tam, kde je.</string>
-    <string name="storage_move_blocked_repo_admin">Zařízení %1$s musí nejdřív tomuto zařízení povolit přesun některých vašich souborů.</string>
     <string name="storage_move_blocked_room">Nejdřív na tomto zařízení uvolněte %1$s. Přesun to místo potřebuje jen na krátkou dobu.</string>
     <string name="storage_move_blocked_update">Nejdřív aktualizujte URnetwork na zařízení %1$s.</string>
     <string name="storage_move_cancel">Zrušit přesun</string>
@@ -7150,7 +7136,6 @@
     <string name="storage_move_lost_wait">Čekat dál</string>
     <string name="storage_move_no_room">V cíli není dost místa</string>
     <string name="storage_move_none">Není co přesouvat</string>
-    <string name="storage_move_not_here">Tento přesun nejde řídit z tohoto zařízení</string>
     <string name="storage_move_not_on_phone">Tento telefon zatím nemůže své úložiště přesunout. Zůstává v tomto telefonu.</string>
     <string name="storage_move_now">Přesouvá se %1$s</string>
     <string name="storage_move_offer_action">Přesunout a pokračovat</string>
@@ -7167,7 +7152,6 @@
     <string name="storage_move_offer_keep_open">Nechte URnetwork na tomto zařízení otevřené, dokud to nebude hotové. Pokud se zavře, přesun bude pokračovat, až ho znovu otevřete.</string>
     <string name="storage_move_offer_let_in">Zařízení %1$s dostane plný přístup: bude moci číst všechnu vaši poštu, relace a soubory. Chcete-li to vzít zpět, zařízení odeberete.</string>
     <string name="storage_move_offer_no_charge">Do URnetwork nic neodejde, dokud nezvolíte „%1$s“, a nic neplatíte, dokud vaše nastavení nedorazí. Pokud v tu chvíli přestanete, nastavení zůstanou u URnetwork a vaše pošta, relace a soubory zůstanou na tomto zařízení.</string>
-    <string name="storage_move_offer_no_way_back">Aplikace ho zatím neumějí přesunout zpět na vaše vlastní zařízení.</string>
     <string name="storage_move_offer_nothing_yet">Do URnetwork nic neodejde, dokud nezvolíte „%1$s“.</string>
     <string name="storage_move_offer_paired">Spárováno %1$s</string>
     <string name="storage_move_offer_plan_end">Až váš tarif skončí, nová pošta a nové soubory budou potřebovat kredit. Bez kreditu můžete uložená data číst ještě 90 dní, nebo 30 dní, pokud jste tarif ukončili sami. Potom je smažeme. Předem vám pošleme e-mail.</string>
