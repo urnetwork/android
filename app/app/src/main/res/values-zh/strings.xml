@@ -1468,6 +1468,7 @@
     <string name="reset_link_sent_to">重置链接已发送至</string>
     <string name="reset_password_email_sent">重置密码邮件已发送至 %1$s</string>
     <string name="resolvers">解析器</string>
+    <string name="restore_account_used_lately">此方案位于一个在过去 30 天内使用过的账户中。如果当时使用的手机已不在您手中，请从 %1$s 起再次点按“恢复购买”。</string>
     <string name="restore_default_transports">恢复默认传输方式</string>
     <string name="restore_purchases">恢复购买</string>
     <string name="retry">重试</string>

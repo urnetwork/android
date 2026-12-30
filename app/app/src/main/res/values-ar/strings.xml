@@ -1468,6 +1468,7 @@
     <string name="reset_link_sent_to">تم إرسال رابط إعادة التعيين إلى</string>
     <string name="reset_password_email_sent">تم إرسال بريد إعادة تعيين كلمة المرور إلى %1$s</string>
     <string name="resolvers">محلّلات DNS</string>
+    <string name="restore_account_used_lately">هذه الخطة على حساب استُخدم خلال آخر 30 يومًا. إذا كان ذلك على هاتف لم يعد معك، فاضغط على «استعادة المشتريات» مرة أخرى ابتداءً من %1$s.</string>
     <string name="restore_default_transports">استعادة بروتوكولات النقل الافتراضية</string>
     <string name="restore_purchases">استعادة المشتريات</string>
     <string name="retry">إعادة المحاولة</string>

@@ -1468,6 +1468,7 @@
     <string name="reset_link_sent_to">रीसेट लिंक भेजा गया</string>
     <string name="reset_password_email_sent">पासवर्ड रीसेट ईमेल %1$s पर भेजा गया है</string>
     <string name="resolvers">रिज़ॉल्वर</string>
+    <string name="restore_account_used_lately">यह प्लान ऐसे खाते पर है जिसका इस्तेमाल पिछले 30 दिनों में हुआ है। अगर वह ऐसे फ़ोन पर हुआ था जो अब आपके पास नहीं है, तो %1$s से “खरीदारियाँ बहाल करें” पर दोबारा टैप करें।</string>
     <string name="restore_default_transports">डिफ़ॉल्ट ट्रांसपोर्ट बहाल करें</string>
     <string name="restore_purchases">खरीदारियाँ बहाल करें</string>
     <string name="retry">पुनः प्रयास करें</string>

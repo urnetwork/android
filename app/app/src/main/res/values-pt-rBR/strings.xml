@@ -1468,6 +1468,7 @@
     <string name="reset_link_sent_to">Link de redefinição enviado para</string>
     <string name="reset_password_email_sent">E-mail de redefinição de senha enviado para %1$s</string>
     <string name="resolvers">Resolvedores</string>
+    <string name="restore_account_used_lately">Este plano está em uma conta que foi usada nos últimos 30 dias. Se foi em um telefone que você não tem mais, toque em “Restaurar compras” novamente a partir de %1$s.</string>
     <string name="restore_default_transports">Restaurar transportes padrão</string>
     <string name="restore_purchases">Restaurar compras</string>
     <string name="retry">Tentar novamente</string>

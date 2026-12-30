@@ -1468,6 +1468,7 @@
     <string name="reset_link_sent_to">Ο σύνδεσμος επαναφοράς στάλθηκε στο</string>
     <string name="reset_password_email_sent">Το email επαναφοράς κωδικού στάλθηκε στο %1$s</string>
     <string name="resolvers">Επιλυτές</string>
+    <string name="restore_account_used_lately">Αυτό το πρόγραμμα βρίσκεται σε λογαριασμό που χρησιμοποιήθηκε τις τελευταίες 30 ημέρες. Αν αυτό έγινε σε τηλέφωνο που δεν έχετε πια, πατήστε ξανά «Επαναφορά αγορών» από τις %1$s.</string>
     <string name="restore_default_transports">Επαναφορά προεπιλεγμένων μεταφορών</string>
     <string name="restore_purchases">Επαναφορά αγορών</string>
     <string name="retry">Προσπαθήστε ξανά</string>

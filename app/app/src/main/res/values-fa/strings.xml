@@ -1468,6 +1468,7 @@
     <string name="reset_link_sent_to">لینک بازنشانی ارسال شد به</string>
     <string name="reset_password_email_sent">ایمیل بازنشانی رمز عبور به %1$s ارسال شد</string>
     <string name="resolvers">حل‌کننده‌های DNS</string>
+    <string name="restore_account_used_lately">این طرح روی حسابی است که در ۳۰ روز گذشته استفاده شده است. اگر روی تلفنی بوده که دیگر ندارید، از %1$s دوباره روی «بازیابی خریدها» بزنید.</string>
     <string name="restore_default_transports">بازگردانی پروتکل‌های انتقال پیش‌فرض</string>
     <string name="restore_purchases">بازیابی خریدها</string>
     <string name="retry">تلاش دوباره</string>

@@ -1468,6 +1468,7 @@
     <string name="reset_link_sent_to">Enlace para restablecer enviado a</string>
     <string name="reset_password_email_sent">Correo de restablecimiento de contraseña enviado a %1$s</string>
     <string name="resolvers">Resolutores</string>
+    <string name="restore_account_used_lately">Este plan está en una cuenta que se usó en los últimos 30 días. Si fue en un teléfono que ya no tienes, vuelve a tocar “Restaurar compras” a partir del %1$s.</string>
     <string name="restore_default_transports">Restablecer los transportes predeterminados</string>
     <string name="restore_purchases">Restaurar compras</string>
     <string name="retry">Reintentar</string>

@@ -1,6 +1,7 @@
 package com.bringyour.network
 
 import com.bringyour.sdk.Sdk
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -157,5 +158,37 @@ class PurchaseReportPolicyTest {
         assertEquals(PurchaseReportPolicy.RestoreOutcome.AwaitingApproval, restored(notThisNetwork, hasPending = true))
         assertEquals(PurchaseReportPolicy.RestoreOutcome.NoneFound, restored(notThisNetwork))
         assertEquals(PurchaseReportPolicy.RestoreOutcome.NoneFound, restored())
+    }
+
+    /** Play that never answers ends the restore: the row takes taps again. */
+    @Test
+    fun aRestoreDoesNotWaitForPlayWithoutEnd() = runBlocking<Unit> {
+        assertNull(PurchaseReportPolicy.restorePlayAnswer<Boolean>(timeoutMillis = 1L) { awaitCancellation() })
+        assertEquals(true, PurchaseReportPolicy.restorePlayAnswer { true })
+    }
+
+    /**
+     * A purchase refused for now names its day in place of the line about a different
+     * account, also beside one that stays there, and a credited one still comes first.
+     */
+    @Test
+    fun aRestoreThatCanSucceedLaterSaysSo() {
+        val credited = PurchaseReportPolicy.Outcome.Credited
+        val wrongNetwork = PurchaseReportPolicy.Outcome.WrongNetwork
+        val deferred = PurchaseReportPolicy.Outcome.Deferred
+        val dayMillis = 1_900_000_000_000L
+
+        assertEquals(
+            PurchaseReportPolicy.RestoreOutcome.UsedLately,
+            PurchaseReportPolicy.restoreOutcomeOf(listOf(wrongNetwork, wrongNetwork, deferred), hasPending = true, dayMillis)
+        )
+        assertEquals(
+            PurchaseReportPolicy.RestoreOutcome.Restored,
+            PurchaseReportPolicy.restoreOutcomeOf(listOf(wrongNetwork, credited), hasPending = false, dayMillis)
+        )
+        assertEquals(
+            PurchaseReportPolicy.RestoreOutcome.WrongNetwork,
+            PurchaseReportPolicy.restoreOutcomeOf(listOf(wrongNetwork), hasPending = false, retryDayMillis = 0L)
+        )
     }
 }

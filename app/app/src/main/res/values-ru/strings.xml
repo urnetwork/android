@@ -1468,6 +1468,7 @@
     <string name="reset_link_sent_to">Ссылка для сброса отправлена на</string>
     <string name="reset_password_email_sent">Письмо для сброса пароля отправлено на %1$s</string>
     <string name="resolvers">Резолверы</string>
+    <string name="restore_account_used_lately">Этот тариф привязан к аккаунту, которым пользовались в последние 30 дней. Если это было на телефоне, которого у вас больше нет, нажмите «Восстановить покупки» ещё раз начиная с %1$s.</string>
     <string name="restore_default_transports">Восстановить транспорты по умолчанию</string>
     <string name="restore_purchases">Восстановить покупки</string>
     <string name="retry">Повторить попытку</string>
