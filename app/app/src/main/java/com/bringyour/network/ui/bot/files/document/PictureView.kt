@@ -276,8 +276,8 @@ internal fun pathOf(points: List<Offset>): Path = Path().apply {
     points.drop(1).forEach { lineTo(it.x, it.y) }
 }
 
-/** "#RRGGBB" as a color. */
-internal fun markColor(color: String): Color = Color(0xFF000000L or (color.removePrefix("#").toLongOrNull(16) ?: 0L))
+/** The "#RRGGBB" that the file has for a mark as a color, the same in both themes. */
+internal fun markColor(color: String): Color = Color((color.removePrefix("#").toLongOrNull(16) ?: 0L) or 0xFF000000L)
 
 @Composable
 internal fun PictureTools(picture: PictureUi, state: PictureState, actions: DocumentActions) {

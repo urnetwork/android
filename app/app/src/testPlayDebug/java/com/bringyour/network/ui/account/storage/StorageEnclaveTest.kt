@@ -74,6 +74,32 @@ class StorageEnclaveTest : ScreenshotTest() {
         set(locked.copy(stateId = Sdk.SidecarStorageEnclaveEnding))
         tap("Update")
         assertEquals("unlock", called())
+        // Unlock keeps its place while it is under way, and has none before it can be pressed
+        set(locked.copy(canUnlock = false, isUnlocking = true))
+        button("Unlock").assertExists()
+        set(locked.copy(canUnlock = false))
+        button("Unlock").assertDoesNotExist()
+    }
+
+    /** A sentence without its cloud or its day would say something else, and a state of next year has none. */
+    @Test
+    fun nothingIsSaidWhereTheSentenceMissesSomething() {
+        show(locked)
+        for (missing in listOf(
+            locked.copy(stateId = "a state of next year"),
+            locked.copy(cloudId = ""),
+            locked.copy(stateId = Sdk.SidecarStorageEnclaveMoveOut, cloudId = ""),
+            locked.copy(stateId = Sdk.SidecarStorageEnclaveMoveOut, endsAtMillis = 0),
+            locked.copy(stateId = Sdk.SidecarStorageEnclaveEnding, endsAtMillis = 0),
+            locked.copy(stateId = Sdk.SidecarStorageEnclaveEnded, endsAtMillis = 0),
+        )) {
+            set(missing)
+            compose.onNode(hasClickAction()).assertDoesNotExist()
+        }
+        // the day alone is missing: the state is said, without a line about no day
+        set(locked.copy(alsoMoveOut = true, endsAtMillis = 0))
+        says("has restarted and is locked.")
+        button("Move storage").assertDoesNotExist()
     }
 
     /** Whoever misses the day loses the storage, so it stands under every state, and nothing closes it. */

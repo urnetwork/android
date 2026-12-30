@@ -352,6 +352,13 @@ private fun BalanceParts(bar: ComputeBarUi, openStorage: (() -> Unit)?) {
             .padding(horizontal = KitSpace.edge, vertical = KitSpace.m)
             .clearAndSetSemantics { contentDescription = spoken },
     ) { ComputeBarParts(bar) }
+    if (bar.sinceDay.isNotEmpty()) {
+        val locale = planLocale()
+        KitRow(
+            stringResource(R.string.compute_used_since, balanceDay(bar.sinceDay, locale)),
+            end = KitEnd.Value(kitMoney(bar.usedNanoUsd, KitMoney.Balance, locale)),
+        )
+    }
     if (!bar.storageShown) return
     val amount = computeStorageAmount(context, bar.storageUsedByteCount, bar.storageIncludedByteCount)
     KitRow(

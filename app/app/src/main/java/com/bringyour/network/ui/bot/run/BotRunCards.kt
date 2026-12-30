@@ -144,6 +144,8 @@ internal fun dueWords(card: BotRunCard): String {
         Sdk.SidecarRunDueProposal -> R.string.plan_agent_proposal
         Sdk.SidecarRunDueDefault -> R.string.bot_deadline_default
         Sdk.SidecarRunDueProgram -> R.string.bot_agent_program
+        Sdk.SidecarRunDueParent -> R.string.bot_deadline_parent
+        Sdk.SidecarRunDueSpec -> R.string.bot_deadline_spec
         else -> null
     }
     return kitFacts(stringResource(R.string.bot_deadline_due, clockTime(card.dueMillis)), from?.let { stringResource(it) }).orEmpty()

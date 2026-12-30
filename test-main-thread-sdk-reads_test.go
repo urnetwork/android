@@ -494,8 +494,10 @@ const (
 )
 
 var (
-	mainReadsOffHeader      = regexp.MustCompile(`((launch|async|withContext)\s*\((?s:.*)Dispatchers\.(Default|IO)\b(?s:.*)\)|withContext\s*\(\s*readContext\s*\)|\b\w*[eE]xecutor\w*\s*(\.|\?\.)\s*(execute|submit)|\bcountryThread\.execute|\bthread\s*\((?s:.*)\)|\bThread)\s*$`)
-	mainReadsMainHeader     = regexp.MustCompile(`((launch|async|withContext)\s*\((?s:.*)Dispatchers\.Main\b(?s:.*)\)|\b\w*[hH]andler\b\s*(\((?s:.*)\))?\s*(\.|\?\.)\s*post(Delayed)?\s*(\((?s:.*)\))?|\brunOnUiThread|\b(LaunchedEffect|DisposableEffect)\s*\((?s:.*)\)|\bpublish\s*=|\bSideEffect)\s*$`)
+	mainReadsOffHeader  = regexp.MustCompile(`((launch|async|withContext)\s*\((?s:.*)Dispatchers\.(Default|IO)\b(?s:.*)\)|withContext\s*\(\s*readContext\s*\)|\b\w*[eE]xecutor\w*\s*(\.|\?\.)\s*(execute|submit)|\bcountryThread\.execute|\bthread\s*\((?s:.*)\)|\bThread)\s*$`)
+	mainReadsMainHeader = regexp.MustCompile(`((launch|async|withContext)\s*\((?s:.*)Dispatchers\.Main\b(?s:.*)\)|\b\w*[hH]andler\b\s*(\((?s:.*)\))?\s*(\.|\?\.)\s*post(Delayed)?\s*(\((?s:.*)\))?|\brunOnUiThread|\b(LaunchedEffect|DisposableEffect)\s*\((?s:.*)\)|\bpublish\s*=|\bSideEffect)\s*$`)
+	// the answer of the VPN start queue, which its executor's work hands back
+	mainReadsPosted         = regexp.MustCompile(`\bpostToMain\s*\(\s*Runnable\s*$`)
 	mainReadsScopeLaunch    = regexp.MustCompile(`\b(\w*[sS]cope)\s*(\.|\?\.)\s*(launch|async)\s*(\((?s:.*)\))?\s*$`)
 	mainReadsHandler        = regexp.MustCompile(`\b(\w*[hH]andler)\s*(?:\.|\?\.)\s*post`)
 	mainReadsObjectListener = regexp.MustCompile(`\bobject\s*:\s*[\w.]*(Listener|Callback)\s*$`)
@@ -542,6 +544,8 @@ func mainReadsKindOf(file *mainReadsFile, at int) mainReadsKind {
 	switch {
 	case mainReadsOffHeader.MatchString(block.header) || file.givenToReader(block.open):
 		return mainReadsOff
+	case mainReadsPosted.MatchString(file.code[max(0, block.open-80):block.open]):
+		return mainReadsMain
 	case mainReadsMainHeader.MatchString(block.header):
 		if match := mainReadsHandler.FindStringSubmatch(block.header); match != nil {
 			// a handler of a thread of the app's own
@@ -1263,9 +1267,13 @@ func (self *mainReadsFunctionDecl) runsParameterOff(index int, name string) bool
 		if use < body.body || body.close <= use {
 			continue
 		}
+		// the innermost that says a thread: a worker's block can hand its answer to the main thread
 		off := false
 		for k := self.file.blockAt(use); 0 <= k && k != self.block; k = self.file.blocks[k].parent {
-			off = off || self.file.blocks[k].kind == mainReadsOff
+			if kind := self.file.blocks[k].kind; kind == mainReadsOff || kind == mainReadsMain {
+				off = kind == mainReadsOff
+				break
+			}
 		}
 		if !off {
 			return false
@@ -3018,6 +3026,306 @@ internal fun TideScreen(controller: TideViewController) {
 			t.Errorf("%s: found %q, want %q", c.name, sites, c.want)
 		}
 	}
+}
+
+// The sidecar's pages: a controller's snapshot is read by the kit's holder, off
+// the main thread, through functions of the page's file and of others. That is
+// not found, and the same walks are where a page or an act of the same adapter
+// makes them.
+func TestMainReadsFindsWhatAPageReadsOutsideItsHolder(t *testing.T) {
+	page := func(adapter string, screen string) map[string]string {
+		return map[string]string{
+			"main/java/kit/KitHolder.kt": `
+package com.bringyour.network.ui.kit
+
+internal interface KitController<G : Any, S : Any> {
+    fun snapshotSince(version: Long): G?
+    fun version(snapshot: G): Long
+    fun read(snapshot: G, previous: S?): S
+}
+
+internal class KitHolder<G : Any, S : Any>(
+    scope: CoroutineScope,
+    private val controller: KitController<G, S>,
+    readContext: CoroutineContext = Dispatchers.Default,
+) {
+    private val readings = ConflatedSnapshot(
+        scope = scope,
+        readContext = readContext,
+        read = ::read,
+        publish = { values -> snapshot = values },
+    )
+
+    private fun read(): S? {
+        val next = controller.snapshotSince(0) ?: return null
+        return controller.read(next, snapshot)
+    }
+}
+`,
+			"main/java/tides/TidesUi.kt": `
+package app.tides
+
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.sdk.SidecarTidesViewController
+
+internal fun tidesController(controller: SidecarTidesViewController) =
+    object : KitController<SidecarTidesSnapshot, TidesUi> {
+        override val viewController = controller
+        override fun listen(changed: () -> Unit) = controller.addListener { changed() }
+        override fun snapshotSince(version: Long) = controller.getSnapshotSince(version)
+        override fun version(snapshot: SidecarTidesSnapshot) = snapshot.version
+        override fun read(snapshot: SidecarTidesSnapshot, previous: TidesUi?): TidesUi {
+            val held = previous?.harbors.orEmpty().associateBy { it.key }
+            fun harbor(of: SidecarHarbor) = held[of.key] ?: HarborUi(of.key, names(of.names))
+            return TidesUi(
+                harbors = sdkValues(snapshot.harbors.len(), snapshot.harbors::get, ::harbor),
+                boats = names(snapshot.boats),
+            )
+        }
+` + adapter + `
+        override fun close() = controller.close()
+    }
+
+internal fun names(list: StringList?): List<String> = list?.let { sdkValues(it.len(), it::get) { name -> name } }.orEmpty()
+`,
+			"main/java/tides/TidesScreen.kt": `
+package app.tides
+
+@Composable
+internal fun TidesPage(ui: TidesUi, page: SidecarPage<*, SidecarTidesViewController, TidesUi>) {
+` + screen + `
+}
+`,
+		}
+	}
+	mainReadsExpect(t, page("", "    Text(ui.boats.joinToString())"))
+	mainReadsExpect(t, page(`
+        override fun told() {
+            show(names(controller.snapshot.boats))
+        }
+`, "    Text(names(page.controller?.boats).joinToString())"),
+		"list main/java/tides/TidesScreen.kt TidesPage",
+		"list main/java/tides/TidesUi.kt told",
+	)
+}
+
+var mainReadsArgumentName = regexp.MustCompile(`^\s*(\w+)\s*=[^=]`)
+
+// How many arguments the brackets at the start of `call` hold, the names of
+// the ones given by name, and where the brackets end.
+func mainReadsArguments(call string) (int, []string, int) {
+	names := []string{}
+	count, depth, from := 0, 0, 1
+	for i := 0; i < len(call); i++ {
+		switch c := call[i]; {
+		case c == '(' || c == '[' || c == '{':
+			depth++
+		case c == ')' || c == ']' || c == '}' || c == ',' && depth == 1:
+			if c != ',' {
+				depth--
+			}
+			if c == ',' || depth == 0 {
+				if argument := call[from:i]; strings.TrimSpace(argument) != "" {
+					count++
+					if match := mainReadsArgumentName.FindStringSubmatch(argument); match != nil {
+						names = append(names, match[1])
+					}
+				}
+				from = i + 1
+			}
+			if depth == 0 {
+				return count, names, i + 1
+			}
+		}
+	}
+	return count, names, len(call)
+}
+
+// The kit's holder is what makes the reads of its controllers be off the main
+// thread: it calls them in its reading alone, which its ConflatedSnapshot runs
+// on a background dispatcher, and nobody gives it another or calls them past
+// it. The check above follows a page's reads to that reading by the names of
+// ConflatedSnapshot and readContext alone.
+func TestMainReadsTheKitReadsOffTheMainThread(t *testing.T) {
+	sources := mainReadsSources(t)
+	const holder = "main/java/com/bringyour/network/ui/kit/KitHolder.kt"
+	const page = "main/java/com/bringyour/network/ui/kit/SidecarPage.kt"
+	const conflated = "main/java/com/bringyour/network/ConflatedSnapshot.kt"
+	line := func(path string) string {
+		if sources[path] == "" {
+			t.Fatalf("no %s", path)
+		}
+		return strings.Join(strings.Fields(mainReadsBlank(sources[path])), " ")
+	}
+
+	kit := mainReadsParse(holder, sources[holder])
+	for _, name := range []string{"read", "snapshotSince", "version"} {
+		calls := regexp.MustCompile(`\bcontroller\s*\.\s*`+name+`\s*\(`).FindAllStringIndex(kit.code, -1)
+		if len(calls) != 1 {
+			t.Errorf("the holder calls the controller's %s %d times, not once", name, len(calls))
+			continue
+		}
+		if function, _ := kit.functionAt(calls[0][0]); function != "read" {
+			t.Errorf("the holder calls the controller's %s in %s, not in its reading", name, function)
+		}
+	}
+	code := line(holder)
+	for _, want := range []string{
+		"readContext: CoroutineContext = Dispatchers.Default,",
+		"private val readings = ConflatedSnapshot( scope = scope, readContext = readContext, read = ::read,",
+		"private fun read(): S? {",
+	} {
+		if !strings.Contains(code, want) {
+			t.Errorf("the holder has no %q", want)
+		}
+	}
+	if uses := regexp.MustCompile(`(^|[^.\w])read\s*\(\s*\)`).FindAllString(code, -1); len(uses) != 1 {
+		t.Errorf("the holder's reading is called outside its ConflatedSnapshot: %q", uses)
+	}
+	if want := "publish(withContext(readContext) { read() })"; !strings.Contains(line(conflated), want) {
+		t.Errorf("a ConflatedSnapshot has no %q", want)
+	}
+	if want := "private val workContext: CoroutineContext = Dispatchers.Default,"; !strings.Contains(line(page), want) {
+		t.Errorf("a page has no %q", want)
+	}
+
+	holders := 0
+	for path := range sources {
+		code := mainReadsBlank(sources[path])
+		if path != holder && regexp.MustCompile(`\.\s*snapshotSince\s*\(|\bcontroller\s*(\.|\?\.)\s*read\s*\(`).MatchString(code) {
+			t.Errorf("%s reads a kit controller past its holder", path)
+		}
+		for _, match := range regexp.MustCompile(`\b(KitHolder|SidecarPage)\(`).FindAllStringIndex(code, -1) {
+			if strings.HasSuffix(strings.TrimRight(code[:match[0]], " "), "class") {
+				continue
+			}
+			call := code[match[1]-1:]
+			count, names, end := mainReadsArguments(call)
+			switch {
+			case strings.HasPrefix(code[match[0]:], "KitHolder"):
+				holders++
+				if 2 < count && !(path == page && call[:end] == "(scope, taken, workContext)") {
+					t.Errorf("%s gives a holder a context of its own: %s", path, call[:end])
+				}
+			case slices.Contains(names, "workContext") || len(names) < count:
+				t.Errorf("%s gives a page a context of its own: %s", path, call[:end])
+			}
+		}
+	}
+	if holders == 0 {
+		t.Error("no holder is made: not the app's sources")
+	}
+}
+
+// A function at the top of a file is called where Kotlin has it, with what it
+// takes: in its package and by the files that import it. A page's own block of
+// the same name is not a call of it.
+func TestMainReadsFollowsAFunctionWhereItCanBeCalled(t *testing.T) {
+	app := func(pkg string, imports string, call string) map[string]string {
+		return map[string]string{
+			"main/java/tides/TideWords.kt": `
+package app.tides
+
+internal fun note(list: TideNoteList, short: Boolean = false): List<String> =
+    (0 until list.len()).map { list.get(it).text }
+`,
+			"main/java/pages/TidePage.kt": `
+    package ` + pkg + `
+
+` + imports + `
+
+@Composable
+fun TidePage(ui: TideUi, notes: TideNoteList) {
+    Column {
+        ` + call + `
+    }
+}
+`,
+		}
+	}
+	const site = "list main/java/pages/TidePage.kt TidePage"
+	for _, c := range []struct {
+		name    string
+		sources map[string]string
+		found   bool
+	}{
+		{"its package", app("app.tides", "", "Text(note(notes).first())"), true},
+		{"an import", app("app.pages", "import app.tides.note", "Text(note(notes, short = true).first())"), true},
+		{"its package imported whole", app("app.pages", "import app.tides.*", "Text(note(notes).first())"), true},
+		{"its whole name", app("app.pages", "", "Text(app.tides.note(notes).first())"), true},
+		{"passed on", app("app.pages", "import app.tides.note", "Notes(ui.lists.map(::note))"), true},
+		{"another package's", app("app.pages", "", "note(ui.text)"), false},
+		{"another name imported", app("app.pages", "import app.tides.notes", "note(ui.text)"), false},
+		{"a parameter it has not", app("app.tides", "", `note(ui.text, key = "tide")`), false},
+		{"more than it takes", app("app.tides", "", "note(ui.text, ui.short) { Dot() }"), false},
+	} {
+		want := []string{}
+		if c.found {
+			want = append(want, site)
+		}
+		if found := mainReadsFound(c.sources); !slices.Equal(found, want) {
+			t.Errorf("%s: found %q, want %q", c.name, found, want)
+		}
+	}
+}
+
+// The routes the VPN service has as it is bound: read as they were on the main
+// thread they are found, and on the queue that establishes they are not.
+func TestMainReadsFindsTheRoutesReadAsTheServiceStarts(t *testing.T) {
+	service := func(read string) map[string]string {
+		return map[string]string{
+			"main/java/VpnStartQueue.kt": `
+internal class VpnStartQueue(
+    private val executor: Executor,
+    private val postToMain: (Runnable) -> Unit,
+) {
+    fun <T> submit(work: () -> T, onAnswer: (Result<T>) -> Unit) {
+        executor.execute {
+            val answer = runCatching(work)
+            postToMain(Runnable { onAnswer(answer) })
+        }
+    }
+}
+`,
+			"main/java/MainApplication.kt": `
+class MainApplication : Application() {
+    internal val vpnStartQueue: VpnStartQueue by lazy { startQueue() }
+}
+`,
+			"main/java/MainService.kt": `
+class MainService : VpnService() {
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        attach(device)
+        return START_STICKY
+    }
+
+    private fun attach(device: DeviceLocal) {
+` + read + `
+        reconcile()
+    }
+
+    private fun prefixes(routes: BridgeRouteList?): List<String> =
+        if (routes == null) emptyList() else sdkValues(routes.len(), routes::get) { it.prefix }
+}
+`,
+		}
+	}
+	mainReadsExpect(t, service(`
+        routes = prefixes(device.bridgeRoutes)
+`), "list main/java/MainService.kt prefixes")
+	mainReadsExpect(t, service(`
+        val bound = device.bridgeRoutes
+        app.vpnStartQueue.submit({ prefixes(bound) }) { answer ->
+            routes = answer.getOrDefault(emptyList())
+            reconcile()
+        }
+`))
+	// the answer comes back on the main thread
+	mainReadsExpect(t, service(`
+        app.vpnStartQueue.submit({ device.bridgeRoutes }) { answer ->
+            routes = prefixes(answer.getOrNull())
+        }
+`), "list main/java/MainService.kt prefixes")
 }
 
 // The list of the allowed ones holds the test: a read that is not on it, an

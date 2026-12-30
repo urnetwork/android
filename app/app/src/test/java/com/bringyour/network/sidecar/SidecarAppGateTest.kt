@@ -190,6 +190,29 @@ class SidecarAppGateTest {
         assertFalse(gate.ui.value.tabs.single().working)
     }
 
+    /** What the sdk tells is read on its thread, and can come after a newer one that a sign-in's change read here. */
+    @Test
+    fun anOlderSnapshotIsNotShownAfterANewerOne() {
+        val posted = mutableListOf<() -> Unit>()
+        val gate = SidecarAppGate(
+            developerSwitchAllowed = false,
+            testChannel = false,
+            store = Store(),
+            openShell = { changed -> FakeSidecarShell(changed).also { shells += it } },
+            post = { posted += it },
+        )
+        gate.follow()
+        val shell = shells.single()
+        shell.working = true
+        shell.turn(open = true)
+        shell.working = false
+        shell.version = 2
+        gate.follow()
+        posted.forEach { it() }
+        assertTrue(gate.open.value)
+        assertFalse(gate.ui.value.tabs.single().working)
+    }
+
     @Test
     fun aChangeIsReadWhereItIsToldAndTheNewestShows() {
         val posted = mutableListOf<() -> Unit>()

@@ -42,8 +42,12 @@ class CreateNetworkFlowTest {
         val authenticateAnswers = ArrayDeque<LoginClientCompletion>()
         val discoveries = ArrayDeque<CreateNetworkDiscovery>()
 
+        // runs while a create is out, before its answer
+        var whileCreating: () -> Unit = {}
+
         override fun create(args: String, done: (CreateNetworkAnswer) -> Unit) {
             calls += "create:$args"
+            whileCreating()
             done(createAnswers.removeFirstOrNull() ?: CreateNetworkAnswer.NoAnswer)
         }
 
@@ -279,6 +283,50 @@ class CreateNetworkFlowTest {
         assertEquals(CreateNetworkLine.WalletSignInAgain, flow.line)
     }
 
+    // the sdk counts its window from the first request, and a lost answer is
+    // given up a minute after it: a retry just past the window is a new sign-up,
+    // refused for the person's own network
+    @Test
+    fun theWindowRunsFromTheRequestNotFromItsLostAnswer() {
+        val session = FakeSession()
+        val clock = Clock()
+        val flow = flow(session, clock)
+        session.whileCreating = { clock.nowMillis += 60_000 }
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+        session.createAnswers += nameTaken
+        session.discoveries += CreateNetworkDiscovery.PasswordSignIn("user@example.com")
+
+        flow.continueTapped { "args" }
+        assertEquals(CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS - 60_000, flow.detailsLockedMillis())
+
+        session.whileCreating = {}
+        clock.nowMillis += CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS - 60_000
+        flow.continueTapped { "args" }
+
+        assertEquals(CreateNetworkLine.AccountMayExist, flow.line)
+        assertEquals(listOf("create:args", "create:args", "discover:args"), session.calls)
+    }
+
+    // the sdk resumes the same request alone, byte for byte: a referral code
+    // whose check ended meanwhile must not make another
+    @Test
+    fun aResentSignUpIsTheRequestAsItWasSent() {
+        val session = FakeSession()
+        val clock = Clock()
+        val flow = flow(session, clock)
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+        session.createAnswers += CreateNetworkAnswer.CallFailed(outcomeUnknown)
+
+        flow.continueTapped { "with a code" }
+        flow.continueTapped { "without a code" }
+        assertEquals(listOf("create:with a code", "create:with a code"), session.calls)
+
+        // past the window the form is the person's again
+        clock.nowMillis += CreateNetworkFlow.SIGN_UP_RESUME_WINDOW_MILLIS
+        flow.continueTapped { "without a code" }
+        assertEquals("create:without a code", session.calls.last())
+    }
+
     // while the sdk resends the sign-up the form holds its details and the
     // password typed for it, so the resend is the same request
     @Test
@@ -385,5 +433,21 @@ class CreateNetworkFlowTest {
         flow.continueTapped { "args" }
         assertEquals(listOf("create:args", "discover:args"), session.calls)
         assertEquals(listOf("user@example.com"), passwordSignIns)
+    }
+
+    // another password makes another request, which is refused for the network
+    // that the waiting one may have made
+    @Test
+    fun aRefusalOfAWaitingSignUpIsCheckedWithinTheWindowToo() {
+        val session = FakeSession()
+        val flow = flow(session)
+        session.createAnswers += nameTaken
+        session.discoveries += CreateNetworkDiscovery.PasswordSignIn("user@example.com")
+
+        flow.waiting(60_000)
+        flow.continueTapped { "another password" }
+
+        assertEquals(CreateNetworkLine.AccountMayExist, flow.line)
+        assertEquals(listOf("create:another password", "discover:another password"), session.calls)
     }
 }

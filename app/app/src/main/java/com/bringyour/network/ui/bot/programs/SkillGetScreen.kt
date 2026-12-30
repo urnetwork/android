@@ -134,7 +134,8 @@ private fun KitColumnScope.skill(skill: Skill, text: SkillText, priced: Boolean)
     group("skill") {
         SentenceRow(skill.summary, skill.detail)
         SentenceRow(skill.repository, kitFacts(skill.commit, isoDate(skill.date)))
-        if (priced) KitRow(title = perHour(skill.pricePerHourNanoUsd), supporting = stringResource(R.string.skills_hour))
+        // 0 is no price to tell, not one of nothing: a review tells it, or says what is wrong
+        if (priced && skill.pricePerHourNanoUsd != 0L) KitRow(title = perHour(skill.pricePerHourNanoUsd), supporting = stringResource(R.string.skills_hour))
         if (skill.sites.isNotEmpty()) KitRow(title = stringResource(R.string.skills_runtime), supporting = skill.sites.joinToString())
     }
     facts(text.commands, skill.commands, "command")

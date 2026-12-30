@@ -112,6 +112,19 @@ class BotRunActsTest {
     }
 
     @Test
+    fun aDeviceFromBeforeTheListTellsTheTextsAlone() {
+        open()
+        assertEquals(0, compose.onAllNodesWithText("The docs too.", substring = true).fetchSemanticsNodes().size)
+        show(ui.copy(waitingToGo = listOf("The docs too.")))
+        // said by the list already
+        assertEquals(0, compose.onAllNodesWithText("The docs too.", substring = true).fetchSemanticsNodes().size)
+        show(ui.copy(queued = emptyList()))
+        compose.onNodeWithText("The docs too.", substring = true).assertExists()
+        assertEquals(0, count(R.string.run_act_queued))
+        assertEquals(0, count(R.string.run_act_take_back))
+    }
+
+    @Test
     fun anActThatDidNothingSaysWhy() {
         open()
         show(ui.copy(acts = BotRunActs(failed = Sdk.SidecarRunActTakeBack, failedId = Sdk.SidecarRunActTaken)))

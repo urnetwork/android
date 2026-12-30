@@ -52,6 +52,7 @@ class StorageMoveTest : ScreenshotTest() {
     }
 
     private val enclaveActions = object : StorageEnclaveActions {
+        override fun refresh() { calls += "read" }
         override fun unlock() { calls += "unlock" }
         override fun signIn() { calls += "sign in" }
     }
@@ -225,6 +226,48 @@ class StorageMoveTest : ScreenshotTest() {
         set(StorageMoveSamples.done.copy(buttons = listOf(StorageButton("an act of next year", "done"), StorageButton(Sdk.SidecarStorageActionPause, "a word of next year"))))
         button("Done").assertDoesNotExist()
         saysNot("next year")
+    }
+
+    // each lessens what a lost device costs
+    @Test
+    fun aSecondDeviceAndFullCopiesHaveTheirPages() {
+        show(StorageMoveSamples.toUs.copy(buttons = listOf(StorageButton(Sdk.SidecarStorageActionOpenDevices, "storage_device_offer_enclave_add_device"))))
+        tap("Add a second device")
+        assertEquals("devices", called())
+        set(StorageMoveSamples.moving.copy(buttons = listOf(StorageButton(Sdk.SidecarStorageActionOpenCopies, "storage_copy_title"))))
+        tap("Full copies")
+        assertEquals("copies", called())
+    }
+
+    // the sdk's button opens nothing until the enclave says that it can be unlocked, and is there once
+    @Test
+    fun anEnclaveThatRestartedIsUnlockedFromItsMove() {
+        val locked = StorageEnclaveUi(Sdk.SidecarStorageEnclaveLocked, Sdk.SidecarCloudAmazon, machineKey = "a", canUnlock = true)
+        show(StorageMoveSamples.waitsForEnclave)
+        button("Unlock").assertIsNotEnabled()
+        // the enclave is read at once: its last reading can be from before it started again
+        assertEquals("read", called())
+        compose.runOnIdle { enclave = locked }
+        says("The computer in AWS that holds your storage has restarted and is locked.")
+        tap("Unlock")
+        assertEquals("unlock", called())
+        // where this phone has to sign in first, that is the button to press
+        compose.runOnIdle { enclave = locked.copy(canUnlock = false, needsSignIn = true) }
+        button("Unlock").assertIsNotEnabled()
+        tapInList("Sign in to AWS")
+        assertEquals("sign in", called())
+        tapInList("Cloud machines")
+        assertEquals("machine a", called())
+        // under another button of the move it has its own
+        compose.runOnIdle { enclave = locked }
+        set(StorageMoveSamples.waitsForCredit)
+        tapInList("Unlock")
+        assertEquals("unlock", called())
+        // nothing is said of a cloud that isn't known, or in a state of next year
+        compose.runOnIdle { enclave = locked.copy(cloudId = "") }
+        button("Unlock").assertDoesNotExist()
+        compose.runOnIdle { enclave = locked.copy(stateId = "a state of next year") }
+        button("Unlock").assertDoesNotExist()
     }
 
     // nothing is asked of the sdk before the person said yes to what is lost
@@ -421,6 +464,7 @@ class StorageMoveTest : ScreenshotTest() {
         compose.runOnIdle { enclave = StorageEnclaveUi(Sdk.SidecarStorageEnclaveReady, Sdk.SidecarCloudAmazon, "k", canUnlock = true, errorId = Sdk.SidecarStorageEnclaveErrorOther) }
         says("has proved what runs on it.")
         says("so it stays locked. Nothing was opened or deleted.")
+        assertEquals("read", called())
         // one button, and not the sdk's press
         tap("Unlock")
         assertEquals("unlock", called())

@@ -603,15 +603,6 @@ import com.bringyour.sdk.BridgeRouteList
         }
         transportDelaySub = currentDevice.addTransportDelayChangeListener { transportDelayUpdate.request() }
         bridgeRoutes = null
-        // each is a call into the sdk, and a bridge can have one for every
-        // peer: read on the start queue, before the establish that takes them
-        // (reconcilePfd)
-        (application as MainApplication).vpnStartQueue.submit({ bridgeRoutePrefixes(currentDevice.bridgeRoutes) }) { answer ->
-            // the listener told newer ones, or another device is bound
-            if (boundDevice !== currentDevice || bridgeRoutes != null) return@submit
-            bridgeRoutes = answer.getOrDefault(emptyList())
-            reconcilePfd()
-        }
         // told only when the list is another one, so a network without
         // Sidecar never rebuilds for it
         bridgeRoutesSub = currentDevice.addBridgeRoutesChangeListener { routes ->
@@ -621,6 +612,16 @@ import com.bringyour.sdk.BridgeRouteList
                 bridgeRoutes = prefixes
                 reconcilePfd()
             }
+        }
+        // each is a call into the sdk, and a bridge can have one for every
+        // peer: read on the start queue, before the establish that takes them
+        // (reconcilePfd). After the listener is there, so none told between is
+        // missed
+        (application as MainApplication).vpnStartQueue.submit({ bridgeRoutePrefixes(currentDevice.bridgeRoutes) }) { answer ->
+            // the listener told newer ones, or another device is bound
+            if (boundDevice !== currentDevice || bridgeRoutes != null) return@submit
+            bridgeRoutes = answer.getOrDefault(emptyList())
+            reconcilePfd()
         }
         // the tunnel first, as above
         reconcilePfd()

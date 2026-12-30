@@ -23,6 +23,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.bot.programs.untrusted
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitRow
@@ -90,10 +91,15 @@ internal fun BotJobStopRow(tool: BotThreadTool, links: BotThreadLinks) {
     if (job.stopping) KitRow(stringResource(R.string.run_act_stopping)) else KitRow(stringResource(R.string.run_act_stop_job), onClick = job.stop)
 }
 
-/** What waits for the agent to read it, over the composer. One that isn't the person's own has no button. */
+/** What waits for the agent to read it, over the composer. One that isn't the person's own has no button; a device from before the list tells the [texts] alone. */
 @Composable
-internal fun BotQueuedMessages(queued: List<BotQueuedMessage>, acts: BotRunActs, onTakeBack: ((String) -> Unit)?) {
-    if (queued.isEmpty()) return
+internal fun BotQueuedMessages(queued: List<BotQueuedMessage>, texts: List<String>, acts: BotRunActs, onTakeBack: ((String) -> Unit)?) {
+    if (queued.isEmpty()) {
+        for (text in texts) {
+            Text(stringResource(R.string.bot_run_waiting_to_go, untrusted(text)), style = KitType.detail, color = TextMuted, maxLines = QUEUED_LINES, overflow = TextOverflow.Ellipsis)
+        }
+        return
+    }
     Column(Modifier.fillMaxWidth().heightIn(max = QUEUE_ROOM).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         Text(stringResource(R.string.run_act_queued), Modifier.semantics { heading() }, style = KitType.detail, color = TextMuted)
         for (message in queued) {

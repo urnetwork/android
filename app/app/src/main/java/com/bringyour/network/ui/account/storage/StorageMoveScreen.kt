@@ -165,11 +165,10 @@ internal fun StorageMoveScreen(viewModel: StorageMoveViewModel, onBack: () -> Un
         }
     }
     // the sdk's press does nothing for the enclave's unlock: it is that one's own controller's
-    val enclave = if (ui?.move?.waitsForId == Sdk.SidecarStorageMoveWaitsForEnclave) viewModel.enclave else null
     StorageMoveFrame(
         ui, host, actions, onBack, links,
-        enclave = enclave?.shown(),
-        enclaveActions = enclave?.let { rememberEnclaveActions(it) } ?: noEnclaveActions,
+        enclave = viewModel.enclave.shown(),
+        enclaveActions = rememberEnclaveActions(viewModel.enclave),
     )
 }
 
@@ -210,7 +209,7 @@ internal fun StorageMoveFrame(
     actions: StorageMoveActions,
     onBack: () -> Unit,
     links: StorageMoveLinks = StorageMoveLinks(),
-    // the enclave that it goes into, while the move waits for its unlock
+    // the enclave that it goes into or comes out of, null until something is known of it
     enclave: StorageEnclaveUi? = null,
     enclaveActions: StorageEnclaveActions = noEnclaveActions,
 ) {
@@ -245,10 +244,15 @@ internal fun StorageMoveFrame(
     val offered = move?.buttons.orEmpty().map {
         when {
             // the enclave's own controller says when it can be unlocked
-            it.unlocksEnclave -> it.copy(enabled = enclave?.unlocks == true)
+            it.unlocksEnclave -> it.copy(enabled = it.enabled && enclave?.unlocks == true)
             it === start -> it.copy(enabled = it.enabled && asked?.read == true)
             else -> it
         }
+    }
+    val unlocks = offered.any { it.unlocksEnclave }
+    // its last reading can be a minute old, from before it started again, and Unlock would stay off until the next one
+    LaunchedEffect(unlocks) {
+        if (unlocks) enclaveActions.refresh()
     }
     val buttons = if (move == null) emptyList() else shownButtons(offered, links, move.planId, support, onLeave = onBack) { button ->
         if (button.unlocksEnclave) {
@@ -321,10 +325,10 @@ internal fun StorageMoveFrame(
                             return@read
                         }
                         storageLines(move.lines, move.from, move.to, barWordId = "storage_move_title")
-                        if (enclave != null && enclave.stateId.isNotEmpty()) {
+                        // whatever the move waits for: one that it comes out of can be locked too, and the move then waits for that device
+                        if (enclave != null && enclave.says) {
                             block("enclave") {
-                                // Unlock is the page's own button
-                                StorageEnclaveLine(enclave, enclaveActions, onMove = null, onMachine = links.cloudMachine, unlocksHere = false)
+                                StorageEnclaveLine(enclave, enclaveActions, onMove = null, onMachine = links.cloudMachine, unlocksHere = !unlocks)
                             }
                         }
                         buttons.filter { !it.atFoot }.forEach { shown ->

@@ -304,6 +304,7 @@ internal val storageLineWords = mapOf(
     "storage_part_done_urnetwork" to LineWord(R.string.storage_part_done_urnetwork),
     "storage_part_moving" to LineWord(R.string.storage_part_moving, LinePlace.Name),
     "storage_part_moving_urnetwork" to LineWord(R.string.storage_part_moving_urnetwork),
+    "storage_ready" to LineWord(R.string.storage_ready, LinePlace.Size, LinePlace.Name),
     "storage_stays_devices" to LineWord(R.string.storage_stays_devices, LinePlace.Names),
     "storage_stays_devices_device" to LineWord(R.string.storage_stays_devices_device, LinePlace.Name, LinePlace.Names),
     "storage_stays_devices_unnamed" to LineWord(R.string.storage_stays_devices_unnamed),

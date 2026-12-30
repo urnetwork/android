@@ -31,6 +31,9 @@ internal data class BotFileUi(
     val deletedCount: Int = 0,
     // where was looked, or could not be
     val coverage: List<String> = emptyList(),
+    // how many repositories were not looked in because this phone put their names away, and the line of `coverage` that says so
+    val awayCount: Int = 0,
+    val awayLine: String = "",
     val file: BotFile? = null,
     val conflict: BotFileConflict? = null,
     // rises when the text is not what the person typed
@@ -52,6 +55,8 @@ internal data class BotFileUi(
     val canDiscard: Boolean = false,
     val canExport: Boolean = false,
     val canSearch: Boolean = false,
+    // those of awayCount too
+    val canSearchMore: Boolean = false,
     val canAdvance: Boolean = false,
     // the file where it is more than plain text
     val document: DocumentUi? = null,
@@ -131,6 +136,8 @@ internal fun FileEditorView.toUi() = BotFileUi(
     deletedCards = deletedCards?.let { found -> sdkValues(found.len(), found::get, FileEditorCard::toUi) }.orEmpty(),
     deletedCount = deletedCount.toInt(),
     coverage = coverage?.strings().orEmpty(),
+    awayCount = awayCount.toInt(),
+    awayLine = awayLine,
     file = file?.let { BotFile(it.path, it.readOnly, it.state, BotFileChange(it.changedById, it.writer, it.writerDevice, it.changedAtMillis, it.changedNow), it.editByteCount) },
     conflict = conflict?.let { BotFileConflict(BotFileChange(it.changedById, it.writer, it.writerDevice, it.changedAtMillis), it.changes.toUi(), it.canResolve) },
     textRevision = textRevision,
@@ -149,6 +156,7 @@ internal fun FileEditorView.toUi() = BotFileUi(
     canDiscard = canDiscard,
     canExport = canExport,
     canSearch = canSearch,
+    canSearchMore = canSearchMore,
     canAdvance = canAdvance,
     document = document?.toUi(),
 )

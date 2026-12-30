@@ -329,4 +329,5 @@ internal object StorageMoveSamples {
     val movingHome = StoragePlanEnd(listOf(ended, StorageLine("storage_end_moving")), emptyList())
     val deleted = StoragePlanEnd(listOf(ended, StorageLine("storage_end_deleted")), emptyList())
     val barLines = listOf(ended, StorageLine("storage_end_kept", CAUTION, atMillis = AT))
+    val offerLines = listOf(StorageLine("storage_ready", byteCount = 41_000_000_000, name = "nas"))
 }

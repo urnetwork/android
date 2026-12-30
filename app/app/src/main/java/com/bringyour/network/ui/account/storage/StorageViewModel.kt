@@ -100,8 +100,8 @@ internal class StorageMoveViewModel @Inject constructor(private val host: Sideca
         host, access, { sidecar, api -> sidecar.openStorageMoveViewController(api) }, ::storageMoveController, isLoading = { it.read.isLoading },
     )
 
-    // the enclave that the storage moves into, once the move waits for its unlock
-    val enclave by lazy { storageEnclavePage(host, access) }
+    // the enclave that the storage moves into or out of, while it is locked or has to be left
+    val enclave = storageEnclavePage(host, access)
 }
 
 @HiltViewModel

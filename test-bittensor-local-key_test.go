@@ -546,11 +546,19 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 	)
 	// The reminder lands where the sdk's shell says, under both tab sets (sdk sidecar_shell_rules_test.go).
 	nav := bittensorKeyCode(bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/MainNavHost.kt"))
+	// Only the compute balance's tap waits until it is known which tabs show:
+	// the reminder's is taken once, at once.
 	widget := bittensorKeyBlock(t, nav, "LaunchedEffect(widgetRoute, shell.settled) {")
-	bittensorKeyContainsAll(t, "the widget route", widget,
+	bittensorKeySequence(t, "the widget route", widget,
 		"val route = widgetRoute ?: return@LaunchedEffect",
+		"val toComputeBalance = route == com.bringyour.network.QuickConnectActivity.ROUTE_COMPUTE_BALANCE",
+		"if (toComputeBalance && !shell.settled) return@LaunchedEffect",
+		"widgetApp?.widgetRoute?.value = null",
 		"mainNavViewModel.landing(route)?.let(openLanding)",
 	)
+	if waits := strings.Count(widget, "!shell.settled"); waits != 1 {
+		t.Errorf("the widget route waits for the shell in %d places, not only for the compute balance", waits)
+	}
 	bittensorKeyContainsAll(t, "the key landing", bittensorKeyBlock(t, nav, "private fun NavController.openShellScreen("),
 		`"earnings_key" -> BittensorKeyScreenRequests.openReminder()`,
 	)

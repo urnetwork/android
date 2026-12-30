@@ -535,10 +535,10 @@ private fun ManageDevicesRows(
                         ManageDevicesFailed(stringResource(id = R.string.manage_devices_load_failed), actions::refresh)
                     }
                 }
-                if (ui.removeFailed) {
+                if (ui.removeFailed || ui.removeUnsigned) {
                     item(key = "remove-failed") {
                         Text(
-                            stringResource(id = R.string.manage_devices_remove_failed),
+                            stringResource(id = if (ui.removeUnsigned) R.string.manage_devices_remove_unsigned else R.string.manage_devices_remove_failed),
                             style = MaterialTheme.typography.bodySmall,
                             color = Red,
                             modifier = Modifier

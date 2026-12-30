@@ -20,6 +20,7 @@ internal fun gitRefusalWords(refusalId: String): Int = when (refusalId) {
     Sdk.SidecarGitRefusedCantRead -> R.string.git_refused_cant_read
     Sdk.SidecarGitRefusedDevice -> R.string.git_refused_device
     Sdk.SidecarGitRefusedHostChanged -> 0
+    Sdk.SidecarGitRefusedHostKnown -> R.string.git_refused_host_known
     Sdk.SidecarGitRefusedHostUnknown -> R.string.git_refused_host_unknown
     Sdk.SidecarGitRefusedKeyNotPrivate -> R.string.git_refused_key_not_private
     Sdk.SidecarGitRefusedKeyPassphrase -> R.string.git_refused_key_passphrase
@@ -35,6 +36,7 @@ internal fun gitRefusalWords(refusalId: String): Int = when (refusalId) {
     Sdk.SidecarGitRefusedOff -> R.string.git_refused_off
     Sdk.SidecarGitRefusedOwnConnection -> R.string.git_refused_own_connection
     Sdk.SidecarGitRefusedOwnOff -> R.string.git_refused_own_off
+    Sdk.SidecarGitRefusedOwnUnneeded -> R.string.git_refused_own_unneeded
     Sdk.SidecarGitRefusedPolicyUnread -> R.string.git_refused_policy_unread
     Sdk.SidecarGitRefusedUnavailable -> R.string.git_refused_unavailable
     Sdk.SidecarGitRefusedUnreachable -> R.string.git_refused_unreachable

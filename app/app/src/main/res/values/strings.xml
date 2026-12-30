@@ -111,12 +111,7 @@
     <string name="agent_access_cant">For you it can\'t run shell commands, open web pages, read mail or calendars, use other sessions, or change what others in the team can read. %1$s reads its answer first and decides whether you get it.</string>
     <string name="agent_access_cant_yours">For them it can\'t run shell commands, open web pages, read your mail or calendar, use your other sessions, or change what others in the team can read. It can read and change the files it works with, also ones that you or your sessions run later. You read its answer first and decide whether they get it.</string>
     <string name="agent_access_copy_asked">Their tasks are worked on by URnetwork\'s harness, on a copy of your session in %1$s. Your session and your files stay as they are.</string>
-    <string name="agent_access_copy_files">Copied files: %1$d</string>
-    <string name="agent_access_copy_folder">The files that git tracks in %1$s are copied too.</string>
-    <string name="agent_access_copy_left_out">Files left out because of their size, their number, or a secret in them: %1$d</string>
-    <string name="agent_access_copy_no_folder">No files are copied: this device knows no folder of the session.</string>
     <string name="agent_access_copy_theirs">What you ask for is worked on by URnetwork\'s harness, on a copy of this session. It doesn\'t know what %1$s did in %2$s after the copy was made.</string>
-    <string name="agent_access_copy_yours">What teammates ask for is worked on by URnetwork\'s harness, on a copy that is made when you show this session: the conversation so far, which it can quote in an answer. It doesn\'t use %1$s, and your session and your files stay as they are.</string>
     <string name="agent_access_empty">Nobody shares a session yet</string>
     <string name="agent_access_empty_line">To share one of yours, open it and turn on “Show this session to the team”.</string>
     <string name="agent_access_end_done">%1$s can\'t use this session any more</string>
@@ -193,7 +188,6 @@
     <string name="agent_prefs_standing">Finish without asking</string>
     <string name="agent_prefs_unavailable">These settings couldn’t be verified. Reload them before making changes.</string>
     <string name="agent_prefs_update">Update the app to change this.</string>
-    <string name="allow_local_connections">Allow local connections</string>
     <string name="allow_providing_cell">Allow providing on cellular network</string>
     <string name="allowed">Allowed</string>
     <string name="allowed_blocked_counts">%1$d allowed · %2$d blocked</string>
@@ -501,6 +495,7 @@
     <string name="approval_field_public_name_also">Also opens at</string>
     <string name="approval_field_query">Added to the address</string>
     <string name="approval_field_raised">Requested</string>
+    <string name="approval_field_rating">Rating (1–5)</string>
     <string name="approval_field_reaches">Can reach</string>
     <string name="approval_field_read_by">Read by</string>
     <string name="approval_field_read_only">Reads only</string>
@@ -532,7 +527,7 @@
     <string name="approval_field_service">Service</string>
     <string name="approval_field_session">Session</string>
     <string name="approval_field_setting">Setting</string>
-    <string name="approval_field_setup_minutes">Setup may take (minutes)</string>
+    <string name="approval_field_setup_minutes">Setup time limit in minutes</string>
     <string name="approval_field_setup_sites">Sites it needs for setup</string>
     <string name="approval_field_severity">How serious it is</string>
     <string name="approval_field_shares">What is shared</string>
@@ -543,8 +538,6 @@
     <string name="approval_field_strangers">Strangers can reach it</string>
     <string name="approval_field_support_item">Continues</string>
     <string name="approval_field_support_kind">About</string>
-    <string name="approval_field_support_rating">Stars</string>
-    <string name="approval_field_support_worked">The fix works</string>
     <string name="approval_field_tag">Tag</string>
     <string name="approval_field_tainted">Read outside content</string>
     <string name="approval_field_takes">What it’s for</string>
@@ -576,6 +569,7 @@
     <string name="approval_field_when_busy">If the session is busy</string>
     <string name="approval_field_why">Why it asks</string>
     <string name="approval_field_widens">New in this approval</string>
+    <string name="approval_field_worked">The fix works</string>
     <string name="approval_file_again">Open again</string>
     <string name="approval_file_failed">This file can’t be shown, so you can’t approve the message here.</string>
     <string name="approval_file_open">Open</string>
@@ -663,15 +657,16 @@
     <string name="approval_note_does_assistants_open">Claude, ChatGPT and other assistants can then ask to use your network through this cloud computer. You approve each one by itself.</string>
     <string name="approval_note_does_assistants_provider">If this computer runs on Cathedral, URnetwork’s account key and Cathedral’s staff can run commands on it, so they could read what an assistant reads there.</string>
     <string name="approval_note_does_attached_task">The whole task goes to a session on that device. It runs on your plan, with that device’s permissions.</string>
+    <string name="approval_note_does_calendar_session">If every switch is on, your yes also holds for the rest of this session on this calendar account. An event with other people in it still waits for you each time.</string>
     <string name="approval_note_does_call_service">This goes to a service you connected, as your account.</string>
     <string name="approval_note_does_create_address">Approving creates this address.</string>
     <string name="approval_note_does_create_enclave">This creates a private machine in the cloud.</string>
     <string name="approval_note_does_delete_enclave">The machine is destroyed with everything on it, and its settings are erased.</string>
     <string name="approval_note_does_delete_record">This deletes every record that has this name and type.</string>
     <string name="approval_note_does_delete_ref">This push deletes a branch or a tag on the git host.</string>
-    <string name="approval_note_does_expose_addresses">Devices that your network’s policy allows can reach the addresses named here through this device after this.</string>
-    <string name="approval_note_does_expose_internet">Devices that your network’s policy allows can use the internet through this device after this.</string>
-    <string name="approval_note_does_expose_port">Devices that your network’s policy allows can reach the port named here through this device after this.</string>
+    <string name="approval_note_does_expose">The devices your network’s policy allows can reach what is named here, through the device named here.</string>
+    <string name="approval_note_does_expose_internet">The devices your network’s policy allows can reach the internet through the device named here.</string>
+    <string name="approval_note_does_expose_unnamed">The request doesn’t say which machine this port is on. It can be any machine that the device named here reaches.</string>
     <string name="approval_note_does_finish_work">Approving merges and pushes this work as the plan here says.</string>
     <string name="approval_note_does_git_away">A cloud computer needs this repository now. Your SSH key stays on your devices, and none of them answered. Keep the app open after you approve.</string>
     <string name="approval_note_does_git_cloud">Agents on your cloud computers can read this repository from now on. What they read there can reach the internet.</string>
@@ -766,7 +761,7 @@
     <string name="approval_note_signs_out_browser">This also signs out %1$s, last used on %2$s.</string>
     <string name="approval_note_signs_out_their_browser">This also signs out their browser %1$s, last used on %2$s.</string>
     <string name="approval_note_support_files">The files in this message can’t be shown here.</string>
-    <string name="approval_note_support_image">A file in this message is an image. What it carries beside its picture, like a comment, is sent too and isn’t shown here.</string>
+    <string name="approval_note_support_image">An image in this message can hold more than you see, such as a comment. That is sent too, and isn’t shown here.</string>
     <string name="approval_note_support_readers">URnetwork’s support, and the companies its disclosure names, will read this message.</string>
     <string name="approval_note_support_readers_own">A person on URnetwork’s support team and an AI agent on our own machines will read this message.</string>
     <string name="approval_note_support_readers_person">A person on URnetwork’s support team will read this message.</string>
@@ -802,6 +797,7 @@
     <string name="approval_word_every_day">Every day</string>
     <string name="approval_word_everyone">Public</string>
     <string name="approval_word_feature">Idea</string>
+    <string name="approval_word_fix_check">Check of a fix</string>
     <string name="approval_word_friday">Friday</string>
     <string name="approval_word_from_assistant">An assistant outside URnetwork asks</string>
     <string name="approval_word_from_container">It comes from a container in an enclave</string>
@@ -821,11 +817,11 @@
     <string name="approval_word_major">Major issue</string>
     <string name="approval_word_may_answer">Answer connections to this name</string>
     <string name="approval_word_may_connect">Connect to it</string>
-    <string name="approval_word_may_prompt_agent">Give one session tasks and stop them</string>
+    <string name="approval_word_may_prompt_agent">Give the session tasks and stop them</string>
     <string name="approval_word_may_publish">Publish at this address</string>
     <string name="approval_word_may_route">Carry traffic to these addresses</string>
     <string name="approval_word_may_run_agents">Start and answer agents there</string>
-    <string name="approval_word_may_see_agent">See whether one session works or waits</string>
+    <string name="approval_word_may_see_agent">See whether the session works or waits</string>
     <string name="approval_word_merge_push">Merge and push</string>
     <string name="approval_word_monday">Monday</string>
     <string name="approval_word_network_members">Members of your network</string>
@@ -870,6 +866,7 @@
     <string name="approval_word_ref_moves">Moved to another commit</string>
     <string name="approval_word_ref_new">New there</string>
     <string name="approval_word_ref_replaces">Commits there are replaced</string>
+    <string name="approval_word_review">Review</string>
     <string name="approval_word_runs_agents">Running agents</string>
     <string name="approval_word_runs_search">Searching your network’s data, of which it holds a copy</string>
     <string name="approval_word_same_family">Same family as the worker: no other is allowed here</string>
@@ -941,7 +938,6 @@
     <string name="approvals_lasting_unsure">No answer came. This may or may not have ended.</string>
     <string name="approvals_lasting_uses">Uses left: %1$d of %2$d</string>
     <string name="apps">Apps</string>
-    <string name="are_you_sure_delete_account">Are you sure you want to delete your account?</string>
     <string name="are_you_sure_you_want_to_remove">Are you sure you want to remove %1$s as a sign-in method?</string>
     <string name="asset_statements" translatable="false">[{ \"include\": \"https://ur.io/.well-known/assetlinks.json\" }]</string>
     <string name="assistants_address">Address</string>
@@ -1016,7 +1012,6 @@
     <string name="auth_code_login_button_text">Log in with Auth Code</string>
     <string name="auth_code_login_sheet_header">Auth code login</string>
     <string name="auth_code_outcome_unknown">We couldn\'t confirm the sign-in. The code may have been used: get a new code and try again.</string>
-    <string name="authentication">Authentication</string>
     <string name="authentication_code">Authentication code</string>
     <string name="authentication_code_input_placeholder">Enter your one-time auth code</string>
     <string name="auto">Auto</string>
@@ -1053,7 +1048,6 @@
     <string name="auto_approvals_did_service">Changed something in %1$s</string>
     <string name="auto_approvals_did_support">Wrote to URnetwork support</string>
     <string name="auto_approvals_failed">Couldn’t load automatic approvals.</string>
-    <string name="auto_approvals_history">Approved automatically</string>
     <string name="auto_approvals_history_failed">Couldn’t load the history.</string>
     <string name="auto_approvals_history_partial">This device hasn’t read all of the record, so there may be more.</string>
     <string name="auto_approvals_mark">This should have been asked</string>
@@ -1061,11 +1055,9 @@
     <string name="auto_approvals_mark_failed">That wasn’t saved. Try again.</string>
     <string name="auto_approvals_marked">You said this should have been asked. You’ll be asked next time.</string>
     <string name="auto_approvals_network_refuses">Your network doesn’t allow automatic approvals. You are always asked.</string>
-    <string name="auto_approvals_none">Nothing was approved automatically.</string>
     <string name="auto_approvals_none_decided">The check hasn’t decided anything.</string>
     <string name="auto_approvals_not_offered">Not offered in this network.</string>
     <string name="auto_approvals_read_first">Read and acknowledge this under Disclosures first.</string>
-    <string name="auto_approvals_today">Today: %1$d</string>
     <string name="auto_approvals_today_approved">Approved today: %1$d</string>
     <string name="auto_approvals_today_asked">Left to you today: %1$d</string>
     <string name="auto_approvals_turn_on">Turn on automatic approvals</string>
@@ -1091,7 +1083,6 @@
     <string name="best_available_provider">Best available provider</string>
     <string name="bittensor" translatable="false">Bittensor</string>
     <string name="bittensor_choose_wallet">Choose your Bittensor wallet</string>
-    <string name="bittensor_continue_in_browser">Continue in your browser and approve the request in the %1$s extension.</string>
     <string name="bittensor_convert_action">Convert to TAO</string>
     <string name="bittensor_convert_balance">On this key</string>
     <string name="bittensor_convert_body">The TAO lands on this same key. To send it, use a Bittensor wallet with your recovery phrase.</string>
@@ -1238,7 +1229,6 @@
     <string name="blocked_locations">Blocked Locations</string>
     <string name="blocked_locations_load_failed">Couldn\'t load your blocked locations. Pull down to try again.</string>
     <string name="blocks">Blocks</string>
-    <string name="bonus_referral_code_label">Bonus referral code</string>
     <string name="bot_agent_addresses">Addresses</string>
     <string name="bot_agent_end">End</string>
     <string name="bot_agent_end_body">This can’t be undone. Its work on this device stops, and it leaves your lists. What it wrote stays. A session in another program, such as Claude Code, goes on without it.</string>
@@ -1314,10 +1304,12 @@
     <string name="bot_deadline_none">No deadline</string>
     <string name="bot_deadline_notify">Tell me when the first pass is ready</string>
     <string name="bot_deadline_overdue">Overdue %1$s</string>
+    <string name="bot_deadline_parent">The agent that started it</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">First pass ready</string>
     <string name="bot_deadline_reviewed">Reviewed</string>
     <string name="bot_deadline_skeleton">Skeleton working</string>
+    <string name="bot_deadline_spec">Set at the start</string>
     <string name="bot_deadline_stop">Stop now</string>
     <string name="bot_deadline_storage">Storage %1$s / %2$s</string>
     <string name="bot_deadline_tried">Tried, not kept</string>
@@ -1352,6 +1344,7 @@
     <string name="bot_file_save_failed">Not saved. Your changes are kept here.</string>
     <string name="bot_file_save_now">Save now</string>
     <string name="bot_file_save_offline">Not saved: that device can’t be reached. Your changes are kept here.</string>
+    <string name="bot_file_search_more">Search more</string>
     <string name="bot_file_take">Take theirs</string>
     <string name="bot_file_take_line">Your changes are deleted.</string>
     <string name="bot_file_theirs">Theirs</string>
@@ -1384,7 +1377,6 @@
     <string name="bot_harnesses_search">Search harnesses and sessions</string>
     <string name="bot_harnesses_title">Harnesses</string>
     <string name="bot_harnesses_working">Working</string>
-    <string name="bot_programs_line">Every program your agents run, with where it came from, its schedule, its progress and its spend.</string>
     <string name="bot_programs_title">Programs</string>
     <string name="bot_question_answer_by">Answer by %1$s</string>
     <string name="bot_run_agents_active">Active sessions: %1$d</string>
@@ -1438,6 +1430,7 @@
     <string name="bot_run_failed_credit">The balance or a budget doesn’t cover this.</string>
     <string name="bot_run_failed_disclosure">First accept who sees what is sent to this model.</string>
     <string name="bot_run_failed_engine">The model stopped or couldn’t be reached. Try again.</string>
+    <string name="bot_run_failed_limited">This session read a Google calendar, which this model may not get. Use a model on this device, or one that may get it: with your own API key, or from a seller.</string>
     <string name="bot_run_failed_long">The session is too long for this model. Compact it or choose another model.</string>
     <string name="bot_run_failed_model">This model can’t be used here. Choose another one.</string>
     <string name="bot_run_failed_paused">Paid model calls are paused for everyone right now.</string>
@@ -1641,7 +1634,6 @@
     <string name="bot_thr_recommended">Use recommendation</string>
     <string name="bot_thr_refused">This couldn’t be done. Read it again.</string>
     <string name="bot_thr_reply">Reply</string>
-    <string name="bot_thr_reports">Runs reporting this problem · %1$d</string>
     <string name="bot_thr_restore">Restore</string>
     <string name="bot_thr_review">Review</string>
     <string name="bot_thr_review_search">Search this review</string>
@@ -1697,6 +1689,26 @@
     <string name="bot_work_unavailable">The plan isn’t available right now</string>
     <string name="bot_work_waiting">Waiting</string>
     <string name="bot_work_working">Working</string>
+    <string name="bridge_access_admin_too">An owner or admin has to approve too</string>
+    <string name="bridge_access_approved">Approved. It opens in a moment.</string>
+    <string name="bridge_access_ask">Request access</string>
+    <string name="bridge_access_cancel">Take back</string>
+    <string name="bridge_access_changed">Not sent. Other people decide now. Look at the names and ask again.</string>
+    <string name="bridge_access_deciders">Who decides</string>
+    <string name="bridge_access_failed">Not sent. Try again.</string>
+    <string name="bridge_access_for">How long</string>
+    <string name="bridge_access_granted">You have access until %1$s.</string>
+    <string name="bridge_access_more">%1$d more</string>
+    <string name="bridge_access_no_rule">Your Team’s rules let nobody ask for this port. Ask an owner or admin to change them.</string>
+    <string name="bridge_access_owner">Owns the device</string>
+    <string name="bridge_access_reason">Why you need it (they read it)</string>
+    <string name="bridge_access_refused">Refused. You can ask again %1$s.</string>
+    <string name="bridge_access_refused_plain">Refused.</string>
+    <string name="bridge_access_role">Any %1$s</string>
+    <string name="bridge_access_sponsor">Answers for the device</string>
+    <string name="bridge_access_title">Request access</string>
+    <string name="bridge_access_too_many">Not sent. Too many of your requests wait already.</string>
+    <string name="bridge_access_waiting">Asked %1$s. It waits for their answer.</string>
     <string name="bridge_address_uncertain">This address may belong to another device.</string>
     <string name="bridge_all_endpoints">All endpoints on this device</string>
     <string name="bridge_confirm">Confirm ports</string>
@@ -1746,7 +1758,6 @@
     <string name="bridge_list_truncated">Some endpoints aren’t shown</string>
     <string name="bridge_list_unavailable">Device list unavailable</string>
     <string name="bridge_listed">Listed</string>
-    <string name="bridge_live_updates">Live updates</string>
     <string name="bridge_member_device">Member’s device</string>
     <string name="bridge_named_socket">Named socket</string>
     <string name="bridge_new_enclave">New enclave</string>
@@ -1841,7 +1852,6 @@
     <string name="burner_attach_missing">Not attached</string>
     <string name="burner_attach_missing_help">To send, remove each file that isn’t attached, or attach it again.</string>
     <string name="burner_attach_not_sent">A file couldn’t be read. Remove it and attach it again.</string>
-    <string name="burner_attach_other_device">Only %1$s can send files.</string>
     <string name="burner_attach_too_large">%1$s isn’t attached. All files together can be up to %2$s.</string>
     <string name="burner_attach_too_many">%1$s isn’t attached. The maximum number of files is %2$d.</string>
     <string name="burner_attachment">Attachment</string>
@@ -1857,7 +1867,6 @@
     <string name="burner_autofill_unavailable">Burner can’t fill right now. Open URnetwork and try again.</string>
     <string name="burner_bad_address">Check this address: %1$s</string>
     <string name="burner_bcc">Bcc</string>
-    <string name="burner_bot_audit_line">Burner and Bot are new and haven’t been audited yet. Cure53’s November 2026 audit covered URnetwork’s connect protocol, data plane, session encryption and peer identity, with 9 findings fixed and verified.</string>
     <string name="burner_cancel_send">Cancel sending</string>
     <string name="burner_cancel_send_late">It isn’t waiting any more, so it can’t be canceled.</string>
     <string name="burner_categories">Categories</string>
@@ -1910,7 +1919,6 @@
     <string name="burner_cleanup_capacity">%1$s blocked of 5,000</string>
     <string name="burner_cleanup_cleaned">Cleaned up %1$s senders</string>
     <string name="burner_cleanup_contacts">Leave out people in my contacts</string>
-    <string name="burner_cleanup_contacts_here">Your contacts’ email addresses are read on this device and never leave it.</string>
     <string name="burner_cleanup_contacts_line">Your contacts’ email addresses are read on this phone and never leave it.</string>
     <string name="burner_cleanup_count">Block Wizard · %1$s senders to review</string>
     <string name="burner_cleanup_delivery">Couldn’t deliver the unsubscribe request</string>
@@ -2000,7 +2008,6 @@
     <string name="burner_file_save_failed">The file wasn’t saved. Try again.</string>
     <string name="burner_file_saved">Saved</string>
     <string name="burner_files_not_copied">Some files that came with it couldn’t be copied.</string>
-    <string name="burner_files_stay">The files that came with it don’t go along yet.</string>
     <string name="burner_fill_passwords">Use Burner to fill passwords</string>
     <string name="burner_fill_passwords_turn_on">Turn on</string>
     <string name="burner_fill_passwords_unsupported">Not available on this phone</string>
@@ -2341,7 +2348,6 @@
     <string name="burner_reply_as_category">Sent from %1$s. Your own address isn’t shown.</string>
     <string name="burner_reply_category_ended">This category’s address has ended, so you can’t reply from it.</string>
     <string name="burner_reply_category_paused">This category is paused. Resume it to reply.</string>
-    <string name="burner_reply_from_category">You can’t reply from a category’s address yet. A reply from another address would show it to the sender.</string>
     <string name="burner_rotate_address_line">The old address keeps receiving for 30 days. Mail already here stays.</string>
     <string name="burner_rotate_another">Another password</string>
     <string name="burner_rotate_password_line">The old password goes into %1$s’s notes, with today’s date.</string>
@@ -2535,6 +2541,15 @@
     <string name="calendar_add_name_invalid">Use only the letters a to z, digits and dashes.</string>
     <string name="calendar_add_name_note">Your agents see this name. It can have the letters a to z, digits and dashes.</string>
     <string name="calendar_add_name_taken">Another calendar has this name.</string>
+    <string name="calendar_add_over_device">Use this device’s own connection</string>
+    <string name="calendar_add_over_device_note">The calendar’s server then sees this device’s IP address.</string>
+    <string name="calendar_add_over_is_device">Reached over this device’s own connection. The calendar’s server sees its IP address.</string>
+    <string name="calendar_add_over_network">Through URnetwork</string>
+    <string name="calendar_add_over_network_note">The calendar’s server sees an exit’s IP address, not yours.</string>
+    <string name="calendar_add_over_private">This server is in your own network, and is reached there.</string>
+    <string name="calendar_add_over_rule_device">Your network’s rules send it over this device’s own connection. The calendar’s server sees its IP address.</string>
+    <string name="calendar_add_over_rule_network">Your network’s rules send it through URnetwork, so this device’s own connection isn’t used.</string>
+    <string name="calendar_add_over_title">How to reach it</string>
     <string name="calendar_add_password">App password</string>
     <string name="calendar_add_password_note">Make one in your account at the calendar’s provider. Don’t use the password you sign in with.</string>
     <string name="calendar_add_reach_fastmail">A Fastmail app password also opens your mail and contacts, unless you limited it to calendars. You can end it in Fastmail’s settings, under Privacy &amp; Security.</string>
@@ -2559,7 +2574,6 @@
     <string name="calendar_links_default">Default calendar</string>
     <string name="calendar_links_empty">No linked calendars</string>
     <string name="calendar_links_failed">Couldn’t load calendars</string>
-    <string name="calendar_links_loading">Loading calendars</string>
     <string name="calendar_links_read_only">Read only</string>
     <string name="calendar_links_refused">This device can’t read calendar links</string>
     <string name="calendar_links_title">Calendars</string>
@@ -2581,6 +2595,7 @@
     <string name="calendar_remove_note_password">Its app password still works until you end it at %1$s.</string>
     <string name="calendar_remove_title">Remove %1$s?</string>
     <string name="calendar_row_connection">The connection doesn’t work on this device</string>
+    <string name="calendar_row_own_connection">Over each device’s own connection</string>
     <string name="calendar_row_rejected">The server no longer accepts the password</string>
     <string name="calendar_row_set_again">Set up again</string>
     <string name="calendar_row_unreached">Couldn’t be reached</string>
@@ -2591,7 +2606,6 @@
     <string name="change">Change</string>
     <string name="change_network_api">Change Network API</string>
     <string name="change_network_api_title">Change Network API</string>
-    <string name="change_network_name_hint">Tap the edit icon to change your network name</string>
     <string name="change_password">Change Password</string>
     <string name="check_internet">Check your internet connection</string>
     <string name="check_ip">Check my IP</string>
@@ -2604,7 +2618,6 @@
     <string name="checkout_error_trial_used_account">This account already had a free trial, so nothing was charged. Try again to subscribe without the free days.</string>
     <string name="checkout_error_trial_used_card">This card already had a free trial, so nothing was charged. Try again to subscribe without the free days.</string>
     <string name="choose_file">Choose file</string>
-    <string name="choose_image_file">Choose image file</string>
     <string name="choose_photo">Choose photo</string>
     <string name="cities">Cities</string>
     <string name="claim">Claim</string>
@@ -2769,10 +2782,7 @@
     <string name="code">Code</string>
     <string name="collapsed">Collapsed</string>
     <string name="coming_soon">Coming soon</string>
-    <string name="commitment_issues">Commitment issues?</string>
     <string name="community_edition">Community Edition</string>
-    <string name="community_edition_details">Get free access to the community edition.</string>
-    <string name="companion">Companion</string>
     <string name="compute_activity_unread">The charges couldn’t be read.</string>
     <string name="compute_add_credit">Add credit</string>
     <string name="compute_auto_renew_turn_on">Turn on</string>
@@ -2815,7 +2825,6 @@
     <string name="compute_charge_asked">%1$s was asked for</string>
     <string name="compute_charge_overrun">%1$s over the reservation</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
-    <string name="compute_checkout_threshold">Turn on auto-renew with this purchase</string>
     <string name="compute_cloud_checked">Your devices check everything it boots.</string>
     <string name="compute_cloud_partly_checked">Your devices check its chip’s report and its firmware. Google vouches for the rest of what it boots.</string>
     <string name="compute_credit_adjustment">Added by support</string>
@@ -2855,7 +2864,6 @@
     <string name="compute_launch_no_room">This network’s settings and files are on your own devices. So you can’t rent an enclave here.</string>
     <string name="compute_launch_no_sellers">No seller offers this machine right now.</string>
     <string name="compute_launch_price">Price</string>
-    <string name="compute_launch_read_first">Read the text above first.</string>
     <string name="compute_launch_reserve">Reserve this month</string>
     <string name="compute_launch_seller">Choose a seller first.</string>
     <string name="compute_launch_sellers">Seller</string>
@@ -2877,7 +2885,6 @@
     <string name="compute_no_charges">Nothing spent yet.</string>
     <string name="compute_other_off">%1$s won’t renew. Its paid days are added to %2$s.</string>
     <string name="compute_other_renews">%1$s still renews on %2$s</string>
-    <string name="compute_pay_added">Paid. %1$s of credit was added.</string>
     <string name="compute_pay_adding">Paid. Adding it can take a few minutes.</string>
     <string name="compute_pay_again">Pay again</string>
     <string name="compute_pay_again_from">You can pay again from %1$s.</string>
@@ -3006,7 +3013,6 @@
     <string name="compute_state_suspended">Compute is suspended: remote models are refused and enclaves stopped until credit is added.</string>
     <string name="compute_storage_first">This is used first. Your balance pays only for what’s stored above it.</string>
     <string name="compute_storage_included">Included storage</string>
-    <string name="compute_storage_move_files">These files are read-only. To move them to local storage islands, run %1$s on your computer.</string>
     <string name="compute_storage_reserve">Reserved for storage retention</string>
     <string name="compute_storage_used_of">%1$s of %2$s</string>
     <string name="compute_takes_over_app_store">%1$s’s days until %2$s are added to this plan. After you buy, end its renewal in the App Store.</string>
@@ -3034,7 +3040,6 @@
     <string name="compute_tier_per_hour">%1$s/h</string>
     <string name="compute_tier_plans">See plans</string>
     <string name="compute_tier_prorated">%1$s more per month, prorated</string>
-    <string name="compute_tier_raise">Raise your cap on the web</string>
     <string name="compute_tier_renews">Renews %1$s</string>
     <string name="compute_tier_reserve">Reserve this month · %1$s for 30 days</string>
     <string name="compute_tier_reserved">Reserved until %1$s · %2$s</string>
@@ -3063,7 +3068,6 @@
     <string name="connect_optimize_hint">Tests the connected providers and removes slow ones.</string>
     <string name="connect_optimize_none">No slow providers to remove</string>
     <string name="connect_optimizing">Optimizing…</string>
-    <string name="connect_options">Connect options</string>
     <string name="connect_pill_auto_accessibility">Connection mode Auto, using Quality providers. Switch to Speed.</string>
     <string name="connect_pill_post_quantum">Post-quantum</string>
     <string name="connect_pill_quality">Quality</string>
@@ -3092,7 +3096,6 @@
     <string name="connected_apps_wrong_network">The sign-in is for another network</string>
     <string name="connecting_from">Connecting from</string>
     <string name="connecting_status_indicator">Connecting to providers</string>
-    <string name="connection_mode">Connection Mode</string>
     <string name="connection_region">Connection region</string>
     <string name="connection_region_default_resolvers">Default resolvers</string>
     <string name="connection_region_description">Only affects how the app reaches URnetwork, not your traffic.</string>
@@ -3133,10 +3136,8 @@
     <string name="connections_suspended">Suspended</string>
     <string name="connections_suspended_detail">The service has stopped accepting URnetwork. There is nothing you need to do.</string>
     <string name="connections_use_here">Use on this device</string>
-    <string name="connectivity_label">Connectivity</string>
     <string name="continue_txt">Continue</string>
     <string name="continue_with_free_plan">Continue with the free plan</string>
-    <string name="contract">Contract</string>
     <string name="contract_stack_max">max %1$s</string>
     <string name="contracts_appear_connected">Contracts appear here while connected.</string>
     <string name="contracts_appear_providing">Contracts appear here while providing.</string>
@@ -3147,7 +3148,6 @@
     <string name="control_doh_urls">Bootstrap DNS-over-HTTPS servers</string>
     <string name="control_doh_urls_description">URnetwork looks up the names of its own servers over DNS-over-HTTPS. If the built-in servers are blocked on your network, add servers that work there. URnetwork tries them first, and they can see these lookups.</string>
     <string name="control_doh_urls_hint">One URL per line, starting with https:// and an IP address, such as https://223.5.5.5/dns-query.</string>
-    <string name="control_doh_urls_next_connect">The VPN uses the new bootstrap servers the next time it connects.</string>
     <string name="control_doh_urls_reset">Use built-in servers only</string>
     <string name="control_doh_urls_saved">Bootstrap DNS-over-HTTPS servers saved</string>
     <string name="control_doh_use_china">Use China resolvers</string>
@@ -3178,7 +3178,6 @@
     <string name="create_network_waiting">Your account may already be created. To finish, enter the same password and continue.</string>
     <string name="create_network_wallet_sign_in_again">Your account may already have been created. Sign in with your wallet again to continue.</string>
     <string name="crypto_does_not_renew">Does not renew. Pay again when it ends.</string>
-    <string name="crypto_fine_print_data">A one-time payment. The data stays valid for a year.</string>
     <string name="crypto_fine_print_yearly">A one-time payment for a year of Pro. It doesn\'t renew, and there\'s no free trial.</string>
     <string name="crypto_invoice_bitcoin_awaiting_confirmation">This quote expired. A payment you sent before it expired is credited at this price once it confirms, which can take up to 3 hours. If you didn\'t send one, pay another way.</string>
     <string name="crypto_invoice_bitcoin_confirmation_time">Bitcoin payments can take up to 3 hours to confirm. A payment sent before the quote expires is credited at this price.</string>
@@ -3228,7 +3227,6 @@
     <string name="custom_dns">Custom DNS</string>
     <string name="daily_data_balance_label">Daily Data Balance:</string>
     <string name="data">Data</string>
-    <string name="data_bar_explanation">This bar in the app shows you how much free data you are earning from your provider. You can check in any time and adjust your settings to maximize your earnings.</string>
     <string name="data_info_available">Data you can still use.</string>
     <string name="data_info_pending">Data reserved for your open connections. What they don\'t use is returned when they close.</string>
     <string name="data_info_refresh_at">Free data refreshes daily at 00:00 UTC (in %1$s).</string>
@@ -3240,11 +3238,9 @@
     <string name="data_low_body">%1$s left. Free data refreshes in %2$s. UR Pro adds 10 TiB a month.</string>
     <string name="data_low_notification_body">%1$s left. Free data refreshes in %2$s.</string>
     <string name="data_low_title">Most of today\'s free data is used</string>
-    <string name="data_usage">Data usage</string>
     <string name="default_daily_data">By default, you get %1$s every day.</string>
     <string name="default_option">Default</string>
     <string name="delete">Delete</string>
-    <string name="delete_account">Delete Account</string>
     <string name="delete_account_action">Delete my account</string>
     <string name="delete_account_connections">Deleting your account also ends these sign-ins:</string>
     <string name="delete_account_connections_anyway">Delete anyway</string>
@@ -3255,7 +3251,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">You’ll lose your sign-in, your membership in every Team and your personal network if you have one. The Teams will remain.</string>
     <string name="delete_account_last_owner">Open %1$s (%2$s) and make another member an Owner before deleting your account.</string>
-    <string name="delete_account_save_first">Save what you want to keep first. An exported copy stays encrypted, and nothing can open it once the account is gone.</string>
     <string name="delete_account_storage_either">If your personal network has mail, saved logins, bot sessions or files, you lose them for good: what URnetwork stores and what is on this device is deleted, and the app can’t open what is on your other devices any more.</string>
     <string name="delete_account_storage_hosted">Your mail, saved logins, bot sessions and files on URnetwork are deleted for good. Nobody can bring them back.</string>
     <string name="delete_account_storage_own_devices">Your mail, saved logins, bot sessions and files are on your own devices, and URnetwork has no copy. Deleting the account erases them on this device for good. Your other devices keep theirs until you erase them there, but the app can’t open them any more.</string>
@@ -3301,7 +3296,6 @@
     <string name="delivery_review_scope">The reviewer sees only the task, the result and the evidence. It never sees the conversation. While this is on, the mentor skips delivery review.</string>
     <string name="delivery_review_send_anyway">Send anyway</string>
     <string name="delivery_review_title">Independent review before delivery</string>
-    <string name="dev_behaviour">Behaviour</string>
     <string name="dev_blast_radius">Blast radius</string>
     <string name="dev_blast_radius_detail">Connections lost per provider failure. Lower is better</string>
     <string name="dev_blast_radius_value">%1$s per failure</string>
@@ -3385,7 +3379,6 @@
     <string name="dev_state_proven">proven</string>
     <string name="dev_state_tier">tier %1$s</string>
     <string name="dev_state_warned">warned</string>
-    <string name="dev_timing">Timing</string>
     <string name="dev_verdicts_held">Verdicts held</string>
     <string name="dev_verdicts_held_detail">Convictions withheld because the phone\'s own uplink, not the provider, was silent (uplink / transport)</string>
     <string name="dev_verdicts_held_value">%1$d / %2$d</string>
@@ -3537,12 +3530,10 @@
     <string name="done">Done</string>
     <string name="dont_see_it">Don\'t see it?</string>
     <string name="dont_send">Don\'t send</string>
-    <string name="earn_more_bullet_stay_connected">Stay connected daily = Earn up to %1$s GiB/Day</string>
     <string name="earning_multipliers">Earning multipliers</string>
     <string name="earnings">Earnings</string>
     <string name="earnings_address_placeholder">Enter a Bittensor address</string>
     <string name="earnings_copy_address">Copy address</string>
-    <string name="earnings_email_support">Questions about earlier payouts? Email support@ur.io.</string>
     <string name="earnings_emails_setting">Send me earnings emails</string>
     <string name="earnings_top200_body">Ranked like the SN25 validator\'s Top 200, by the distinct IP prefixes your devices provide from. Head miners earn SN25α every tempo.</string>
     <string name="earnings_top200_claiming_soon">Claiming opens soon</string>
@@ -3553,7 +3544,6 @@
     <string name="edit_device_name">Edit device name</string>
     <string name="edit_emoji">Edit emoji</string>
     <string name="edit_network_name">Edit network name</string>
-    <string name="edit_profile">Edit Profile</string>
     <string name="edit_split_rule">Edit split rule</string>
     <string name="email_change">Change email</string>
     <string name="email_change_body">Enter your new email. We\'ll send a code to your current email and another to the new one. Your email changes when you enter both. Your password stays the same.</string>
@@ -3627,7 +3617,6 @@
     <string name="error_deleting_account">Sorry, there was an error deleting your account.</string>
     <string name="error_loading_account_plan">Error loading your account plan.</string>
     <string name="error_logging_in_please_try_again">Error logging in, please try again.</string>
-    <string name="error_redeeming_transfer_balance_code">Error redeeming transfer balance code</string>
     <string name="error_sending_password_reset_link">Error sending password reset link</string>
     <string name="error_sending_verification_code">There was an error sending the verification code.</string>
     <string name="error_signing_in_with_google">Error signing in with Google</string>
@@ -3642,7 +3631,6 @@
     <string name="excluded_exit_locations_description">Connections won\'t use exits in these places, unless you pick one of them directly.</string>
     <string name="expanded">Expanded</string>
     <string name="expires">Expires</string>
-    <string name="expiry_time">Expiry time</string>
     <string name="export_logs">Export Logs</string>
     <string name="extender_address_copied">Extender address copied</string>
     <string name="extender_address_label">Extender %1$s</string>
@@ -3651,11 +3639,9 @@
     <string name="extender_hosts">Extender hosts</string>
     <string name="extender_hosts_hint">One hostname or IP address per line. These are added to the discovered extenders.</string>
     <string name="extender_settings">Extender settings</string>
-    <string name="extender_settings_next_connect">The tunnel uses new extender settings the next time it connects.</string>
     <string name="extender_settings_saved">Extender settings saved</string>
     <string name="extenders">Extenders</string>
     <string name="extenders_active_of_reserve">%1$d of %2$d</string>
-    <string name="extenders_no_session">Sign in and connect to manage extenders.</string>
     <string name="extenders_reset_done">Extenders reset</string>
     <string name="fast_dns_on_connect">Fast DNS on connect</string>
     <string name="fast_dns_on_connect_description">Answers DNS over the local network while the tunnel\'s DNS starts. This can reveal your lookups to the local network and return answers that don\'t match your exit location. When off, DNS only resolves through the tunnel.</string>
@@ -3825,10 +3811,8 @@
     <string name="finish_signing_in_notice">This device hasn\'t finished signing in to your account.</string>
     <string name="fixed_ip">Fixed IP</string>
     <string name="fixed_ip_subtitle">Keeps one exit for the session; changes only if that provider goes offline.</string>
-    <string name="forget_password">Forget your password?</string>
     <string name="forgot_password">Forgot your password?</string>
     <string name="free">Free</string>
-    <string name="friends_save_too">Your friends save too -- everyone wins.</string>
     <string name="gas_key">Gas key</string>
     <string name="general">General</string>
     <string name="generate">Generate</string>
@@ -3837,7 +3821,6 @@
     <string name="get_connected">Get connected</string>
     <string name="get_pro">Get Pro</string>
     <string name="get_started">Get started</string>
-    <string name="get_urnetwork_free_for_life_by_participating">Get URnetwork free for life by participating</string>
     <string name="gift_does_not_renew">A gift. It doesn\'t renew.</string>
     <string name="gift_pro_redeemed">A year of Pro is yours.</string>
     <string name="gift_pro_redeemed_queued">Your gift year of Pro starts on %1$s, after your current Pro period.</string>
@@ -3911,6 +3894,7 @@
     <string name="git_refused_cant_read">This version can’t read what is stored here. Update URnetwork.</string>
     <string name="git_refused_device">SSH keys can be changed only in the app on one of your own devices.</string>
     <string name="git_refused_host_changed">%1$s shows another key than the one you confirmed. Ask who runs it before you remove the old one.</string>
+    <string name="git_refused_host_known">This host’s key comes with URnetwork, so there is nothing to confirm or remove.</string>
     <string name="git_refused_host_unknown">Confirm this host’s key first.</string>
     <string name="git_refused_key_not_private">That isn’t a private SSH key.</string>
     <string name="git_refused_key_passphrase">This key needs its passphrase.</string>
@@ -3926,6 +3910,7 @@
     <string name="git_refused_off">Your team has turned off git hosts outside URnetwork.</string>
     <string name="git_refused_own_connection">Only this device’s own connection reaches this host. Add the host again to allow it.</string>
     <string name="git_refused_own_off">Your team sends git through its own exit, which can’t reach this host.</string>
+    <string name="git_refused_own_unneeded">URnetwork reaches this host without this device’s own connection.</string>
     <string name="git_refused_policy_unread">This device hasn’t read the network’s settings yet. Try again in a moment.</string>
     <string name="git_refused_unavailable">Git hosts outside URnetwork can’t be used on this device.</string>
     <string name="git_refused_unreachable">The host can’t be reached.</string>
@@ -4000,7 +3985,6 @@
     <string name="go_app_built_at">Built</string>
     <string name="go_app_built_by">Built by %1$s</string>
     <string name="go_app_cannot_build_engine">This device’s software is too old for Go apps. Update it, or use another device.</string>
-    <string name="go_app_cannot_build_play">This version of the app can’t build Go apps. The version from Google Play can, and so can URnetwork on a computer.</string>
     <string name="go_app_cannot_build_tools">This app came without the Go compiler. You can build this in URnetwork on another device of yours.</string>
     <string name="go_app_changed">Changed</string>
     <string name="go_app_changes">What changed in the source</string>
@@ -4106,7 +4090,6 @@
     <string name="go_apps_title">Go apps</string>
     <string name="go_back">Go Back</string>
     <string name="google">Google</string>
-    <string name="google_auth_btn_text">Log in with Google</string>
     <string name="google_sign_in_method_added">Google sign-in method added</string>
     <string name="gossip_connecting">Connecting</string>
     <string name="gossip_network">Gossip network</string>
@@ -4124,6 +4107,22 @@
     <string name="help_pending_title">What is Pending?</string>
     <string name="help_provide_body">Providing shares some of your internet with other URnetwork members: their traffic can go out through your connection. Providers can earn rewards for the data they share. Provide mode sets when this device provides, and you can stop at any time.</string>
     <string name="help_provide_title">What is providing?</string>
+    <string name="hidden_texts_changed">This changed, and nothing was done. Check it again.</string>
+    <string name="hidden_texts_erase">Erase</string>
+    <string name="hidden_texts_erase_body">What’s hidden here is erased on all your devices. This can’t be undone.</string>
+    <string name="hidden_texts_erase_title">Erase this for good?</string>
+    <string name="hidden_texts_erased">Erased for good.</string>
+    <string name="hidden_texts_failed">Couldn’t check what removed devices had erased.</string>
+    <string name="hidden_texts_intro">Devices you removed erased parts of your conversations with agents. URnetwork can’t tell whether you wanted that, so they’re hidden, not deleted.</string>
+    <string name="hidden_texts_keep_erased">Keep them erased</string>
+    <string name="hidden_texts_keep_erased_one">Keep it erased</string>
+    <string name="hidden_texts_notes">Hidden notes of your agents</string>
+    <string name="hidden_texts_other_device">This device can’t bring them back. Use one that you approve requests on.</string>
+    <string name="hidden_texts_show">Show them again</string>
+    <string name="hidden_texts_show_one">Show it again</string>
+    <string name="hidden_texts_shown">Shown again, on all your devices.</string>
+    <string name="hidden_texts_shown_later">Saved. What was hidden comes back once this device is online.</string>
+    <string name="hidden_texts_title">Erased conversations to check</string>
     <string name="hosted_proxies">Hosted proxies</string>
     <string name="hosted_proxies_grace">Your hosted proxies work until %1$s. Keep them with UR Pro.</string>
     <string name="hosted_proxies_pro_required">Get hosted proxies with UR Pro.</string>
@@ -4188,7 +4187,6 @@
     <string name="includes_free_trial_days">Includes %1$d day free trial</string>
     <string name="instant_account_failed">Could not create the account. Please try again.</string>
     <string name="instant_account_no_email_password">No email or password needed. Your account is secured by a seedphrase.</string>
-    <string name="insufficient_balance">Insufficient balance</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">To upgrade, press Disconnect first, and turn off the kill switch if it\'s on. Payment can\'t get through until you do.</string>
     <string name="insufficient_balance_exhausted">You\'re out of data until the free refresh or an upgrade.</string>
     <string name="insufficient_balance_held_notice">Your traffic is held in the tunnel until you upgrade or disconnect.</string>
@@ -4196,7 +4194,6 @@
     <string name="insufficient_balance_refreshes_in">Free data refreshes in %1$s.</string>
     <string name="insufficient_balance_reserved">%1$s is reserved for your open connections. What they don\'t use is returned as they close.</string>
     <string name="insufficient_balance_will_reconnect">You\'ll be reconnected when data is available again.</string>
-    <string name="insufficient_funds">Insufficient funds</string>
     <string name="intro_quick_connect_details">Turn URnetwork on and off from Quick Settings, and keep an eye on it from your home screen.</string>
     <string name="intro_quick_connect_title">Connect in one tap</string>
     <string name="intro_quick_tile_added">Added to Quick Settings</string>
@@ -4216,7 +4213,6 @@
     <string name="ipv4">IPv4</string>
     <string name="ipv6">IPv6</string>
     <string name="join_community_discord">Join the community on</string>
-    <string name="join_solana_wallet">Join with Solana Wallet</string>
     <string name="join_urnetwork">Join URnetwork</string>
     <string name="kept_busy">In use now</string>
     <string name="kept_delete_ask">Delete this folder?</string>
@@ -4302,10 +4298,8 @@
     <string name="leaderboard_tab_protocol">Protocol</string>
     <string name="leaderboard_tier_rest">Everyone else</string>
     <string name="leaderboard_tier_top">Top %1$s%%</string>
-    <string name="learn_at_ur_xyz">Learn how it works at ur.xyz</string>
     <string name="learn_more">Learn more</string>
     <string name="learn_more_about_multiplier">Learn more about the multiplier</string>
-    <string name="learn_more_protocol_page">Learn more at the protocol page</string>
     <string name="left_data_body">This erases the mail, saved logins, sessions and files that earlier sign-ins left here, and their keys. What is only on this device is lost for good, also for other devices that use it. The account still lists this device until you remove it on another one.</string>
     <string name="left_data_erase">Erase this device’s data</string>
     <string name="left_data_title">Erase this device’s data?</string>
@@ -4368,7 +4362,6 @@
     <string name="local_dns_servers">Local DNS servers</string>
     <string name="local_doh_urls">Local DoH URLs</string>
     <string name="local_lowercase">local</string>
-    <string name="local_provider_safety_description">A local provider will run when you are connected to the network. There are over 30k providers today, and we have zero known security or ISP incidents. We value the ability for people to participate without issues, and have built the protocol to put safety first.</string>
     <string name="local_statistics">Local statistics</string>
     <string name="login_client_error">Something went wrong authenticating the client. Try again.</string>
     <string name="login_client_outcome_unknown">We couldn\'t confirm this device was signed in. Try again.</string>
@@ -4395,7 +4388,6 @@
     <string name="lost_keys_open_failed">That didn’t work. Try again.</string>
     <string name="lost_keys_start">Start new</string>
     <string name="lost_keys_start_back">You can go back to the old device with your recovery code until another device lets this one in. After that, what it kept here is gone. The old device stays in your list until you revoke it.</string>
-    <string name="lost_keys_start_back_pass">You can go back to the old device with your old passphrase until another device lets this one in. After that, what it kept here is gone. The old device stays in your list until you revoke it.</string>
     <string name="lost_keys_start_body">What it kept for this network is lost. If this is your only device, so is everything only it could open. The old device stays in your list until you revoke it.</string>
     <string name="lost_keys_start_changed">Who can let this device in has changed. Check above, then try again.</string>
     <string name="lost_keys_start_failed">Nothing was changed. Try again.</string>
@@ -4406,6 +4398,8 @@
     <string name="low_data_warning_byte_count">Only %1$s of data is left.</string>
     <string name="low_data_warning_percent">Only %1$d%% of your data is left (%2$s).</string>
     <string name="low_data_warning_title">Running low on data</string>
+    <string name="mail_send_again_anyway">Send again</string>
+    <string name="mail_sent_before">Not sent now. This same message was sent on %1$s.</string>
     <string name="manage_devices">Manage devices</string>
     <string name="manage_devices_connecting">Connecting this device…</string>
     <string name="manage_devices_filter_all">All (%1$d)</string>
@@ -4422,12 +4416,12 @@
     <string name="manage_devices_proxy">Hosted proxy</string>
     <string name="manage_devices_remove_failed">Couldn\'t remove the device. Try again.</string>
     <string name="manage_devices_remove_title">Remove this device?</string>
+    <string name="manage_devices_remove_unsigned">The device wasn’t removed. It isn’t yours, and this device couldn’t confirm the removal. Try again, or ask an Owner or Admin.</string>
     <string name="manage_devices_search">Search devices</string>
     <string name="manage_devices_sign_in_required">Sign in again to manage devices.</string>
     <string name="manage_devices_this_device">This device</string>
     <string name="manage_subscription">Manage subscription</string>
     <string name="member">Member</string>
-    <string name="method">Method</string>
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Microsoft sign-in method added</string>
     <string name="microsoft_sign_in_unavailable">Sign in with Microsoft isn\'t available yet. Try another way to sign in.</string>
@@ -4534,7 +4528,6 @@
     <string name="models_exits_title">Where calls leave from</string>
     <string name="models_exits_unknown">A way this app can’t show yet</string>
     <string name="models_harnesses">In your harnesses</string>
-    <string name="models_harnesses_coming">The models your harnesses use show here once this app can list them.</string>
     <string name="models_holder">anonymous holder</string>
     <string name="models_local_none">AI models can’t run on this device.</string>
     <string name="models_local_none_unread">Couldn’t check whether AI models can run on this device.</string>
@@ -4571,14 +4564,11 @@
     <string name="models_team_tee_floor">Your team allows models in a TEE or on your device</string>
     <string name="models_team_unsupported_harness">Your team doesn’t allow %1$s</string>
     <string name="models_tee_only">TEE only</string>
-    <string name="models_tee_only_active">TEE only is on</string>
-    <string name="models_tee_only_scope">Only models on your devices and in verified hardware read your work through URnetwork. Your plans aren’t used, no task goes to your own harnesses, your harnesses get your files and mail through ur only when their model calls go through ur, and your agents ask before they write to support.</string>
     <string name="models_title">Models</string>
     <string name="models_unread">The models couldn’t be read.</string>
     <string name="models_unreadable">These settings couldn’t be read, so no model is allowed.</string>
     <string name="models_unsigned">Not vouched for by a signed source</string>
     <string name="monthly">Monthly</string>
-    <string name="multiple_ips">Multiple IPs</string>
     <string name="multiplier">Multiplier</string>
     <string name="name_address_end">Stop using this address</string>
     <string name="name_address_end_line">It works for 90 more days. After that you can’t have it back.</string>
@@ -4660,7 +4650,6 @@
     <string name="name_case_withdraw_line">The case closes and the name stays where it is.</string>
     <string name="name_case_withdraw_title">Take back your claim on %1$s?</string>
     <string name="name_cases">Cases</string>
-    <string name="name_changed_hands">This name changed hands on %1$s.</string>
     <string name="name_claim_cancel">Cancel claim</string>
     <string name="name_claim_cancel_line">You can claim a name that someone has again in 30 days.</string>
     <string name="name_claim_cancel_title">Cancel your claim on %1$s?</string>
@@ -4754,7 +4743,6 @@
     <string name="name_offer_person">A person decides about %1$s.</string>
     <string name="name_open_case">Open the case</string>
     <string name="name_owner_only">Only an Owner or Admin can change the name.</string>
-    <string name="name_placeholder">Your name</string>
     <string name="name_reason_brand">It is the name of a known brand.</string>
     <string name="name_reason_claim_open">You have a claim open already.</string>
     <string name="name_reason_decided">A person decided about this name before.</string>
@@ -4831,7 +4819,6 @@
     <string name="name_x_open_again">Open X again</string>
     <string name="name_x_posts">X asks to let us read posts because it requires that for this. We never read them, and we keep no access.</string>
     <string name="name_x_title">Before you go to X</string>
-    <string name="need_more_data_faster">Need more data, faster?</string>
     <string name="net_provided">Net Provided</string>
     <string name="netshare_accept">Accept</string>
     <string name="netshare_accept_line">Every admin and device of yours sees the share. %1$s sees your network’s name. Nothing of yours is shared.</string>
@@ -4862,6 +4849,7 @@
     <string name="netshare_make_code">Make the code</string>
     <string name="netshare_network_id">Network ID %1$s</string>
     <string name="netshare_no_code">This code doesn’t work. Ask for a new one.</string>
+    <string name="netshare_none">There is nothing to share yet. Open Bridge on a computer of yours and let your other devices see it.</string>
     <string name="netshare_notice_accepted">Accepted. The other network turns it on.</string>
     <string name="netshare_notice_changed">It changed since you saw it. Look again.</string>
     <string name="netshare_notice_ended">Sharing ended</string>
@@ -4931,19 +4919,16 @@
     <string name="network_api_domain_help">Example: bringyour.com or your custom domain.</string>
     <string name="network_api_domain_label">Network domain</string>
     <string name="network_api_enter_domain">Enter a network domain</string>
-    <string name="network_api_failed">Failed: %1$s</string>
     <string name="network_api_insecure_warning">Warning: one or more custom endpoints are not using HTTPS/WSS. Traffic may be unencrypted.</string>
     <string name="network_api_manager_unavailable">Network manager unavailable</string>
     <string name="network_api_switched_to">Switched to %1$s</string>
     <string name="network_api_use_default">Use default network</string>
-    <string name="network_create_bonus_message">"Someone invited you to join 🥳 \nClaim your bonus by creating a network!"</string>
     <string name="network_disclosures_ack">Acknowledge for this network</string>
     <string name="network_menu_badge_no_address">No address</string>
     <string name="network_menu_badge_not_from_here">Not from here</string>
     <string name="network_menu_badge_shared_port">Shared port</string>
     <string name="network_menu_badge_waiting">Waiting</string>
     <string name="network_menu_offline">Offline</string>
-    <string name="network_name_check_error">Not available. Must be at least 3 characters different than an existing network. Make it unique or longer.</string>
     <string name="network_name_check_failed">Couldn\'t check availability. You can still continue.</string>
     <string name="network_name_label">Network name</string>
     <string name="network_name_length_error">Network names must be 6 characters or more</string>
@@ -4959,7 +4944,6 @@
     <string name="no">No</string>
     <string name="no_apps_found">No apps found</string>
     <string name="no_blocked_locations">No blocked locations</string>
-    <string name="no_compatible_wallet_app_found">No compatible wallet app found on this device.</string>
     <string name="no_excluded_exit_locations">No excluded locations yet. Search for a country, region or city to exclude it.</string>
     <string name="no_extender_reachable">No extender reachable</string>
     <string name="no_locations_found">No locations found</string>
@@ -4970,7 +4954,6 @@
     <string name="no_previous_purchases_were_found">No previous purchases were found.</string>
     <string name="no_providers_found">We could not find any providers.</string>
     <string name="no_redeemed_balance_codes_found">No redeemed balance codes found</string>
-    <string name="no_solana_wallet_found">No wallet app found to handle the Solana payment.</string>
     <string name="no_solana_wallets_found">No Solana Wallets Found</string>
     <string name="no_wallets_found_alert_content">No Solana wallets were found installed on this device. Please install a wallet and try again.</string>
     <string name="none">None</string>
@@ -4995,7 +4978,6 @@
     <string name="offer_timeline_reminder">Reminder before the charge</string>
     <string name="offer_timeline_today">Today</string>
     <string name="offer_timeline_trial_starts">Free trial starts</string>
-    <string name="old_passphrase">Old passphrase</string>
     <string name="old_versions_check_dates">From %1$s to %2$s</string>
     <string name="old_versions_check_title">Delete old versions of</string>
     <string name="old_versions_checking">Checking what this deletes. Nothing is deleted yet.</string>
@@ -5045,7 +5027,7 @@
     <string name="old_versions_state_unsure">Its time has passed. We can’t tell yet whether it ran.</string>
     <string name="old_versions_stays">What stays</string>
     <string name="old_versions_stays_full_copies">Your full copies still have this content until they catch up.</string>
-    <string name="old_versions_stays_may_full_copies">If one of your devices keeps full copies, it keeps this content for now.</string>
+    <string name="old_versions_stays_may_full_copies">If one of your devices keeps full copies, it still has this content until it catches up.</string>
     <string name="old_versions_stays_offline_devices">A device that is offline can still open old versions it opened before.</string>
     <string name="old_versions_stays_small_files">Small files (up to about 16 KB) aren’t deleted. They stay encrypted in storage, but can’t be opened from there. If one held a password or a key, change it.</string>
     <string name="old_versions_stays_undo_copies">Copies this device made for undoing an agent’s changes stay on it too.</string>
@@ -5065,7 +5047,6 @@
     <string name="old_versions_when_week">In 7 days. You can stop it until then.</string>
     <string name="on">On</string>
     <string name="onboarding_step_of">Step %1$d of %2$d</string>
-    <string name="one_gib_per_day">1 GiB/Day</string>
     <string name="only_device_enclave">Your storage is in an enclave that only this device can unlock. If you lose this device, everything in it can be lost, and a recovery code doesn’t help. Add a second device.</string>
     <string name="only_device_hosted">If you lose this device, you can’t use Burner and Bot on this account again. Create a recovery code.</string>
     <string name="only_device_store">If you lose this device or delete the app, its mail and sessions are lost.</string>
@@ -5073,7 +5054,6 @@
     <string name="opens_ur_io_in_browser">Opens ur.io in your browser.</string>
     <string name="or">or</string>
     <string name="other_device_admin_approval">Another admin must approve. Until then the device would be paused and receive nothing new.</string>
-    <string name="other_device_compromise">Someone may have used it</string>
     <string name="other_device_compromise_effect">What it did since you last had it no longer counts.</string>
     <string name="other_device_confirm">Revoke %1$s?</string>
     <string name="other_device_confirm_body">This can’t be undone. To use the device again, it has to be added anew.</string>
@@ -5109,7 +5089,6 @@
     <string name="other_device_last_held">When did you last have this device?</string>
     <string name="other_device_live">Active</string>
     <string name="other_device_lose">May be lost with this device</string>
-    <string name="other_device_lost">It’s lost</string>
     <string name="other_device_lost_effect">The device will receive nothing new and cannot act for you. It keeps what it already downloaded.</string>
     <string name="other_device_moving">Your storage is still moving from %1$s. What hasn’t arrived yet is only there, so it can’t be removed now.</string>
     <string name="other_device_no_key_here">This needs a presence check, and this device has no key for it. Use another device.</string>
@@ -5198,9 +5177,6 @@
     <string name="overrun_title_member">%1$s charged past your budget</string>
     <string name="overrun_total">Last 30 days · %1$d over budget · %2$s total excess</string>
     <string name="overrun_unread">The providers couldn’t be read.</string>
-    <string name="paid_in_usdc_on_solana">Paid in USDC on Solana.</string>
-    <string name="participate">Participate</string>
-    <string name="participate_intro">Participate in the network and get free access to the community edition.</string>
     <string name="password_label">Password</string>
     <string name="password_reset_outcome_unknown">We couldn\'t confirm the reset link was sent. Check your inbox before asking for another.</string>
     <string name="password_support_txt">Password must be at least 12 characters</string>
@@ -5216,11 +5192,8 @@
     <string name="pay_method_sol" translatable="false">SOL</string>
     <string name="pay_method_tao" translatable="false">TAO</string>
     <string name="pay_method_unavailable">Temporarily unavailable</string>
-    <string name="pay_method_usdc" translatable="false">USDC</string>
     <string name="pay_method_usdc_solana">USDC on Solana</string>
     <string name="pay_method_zcash" translatable="false">Zcash</string>
-    <string name="pay_with_solana_wallet">Pay with Solana Wallet</string>
-    <string name="pay_with_stripe">Join with Stripe</string>
     <string name="payment_confirmation_delayed">Confirmation is taking longer than expected. Your plan will update automatically once it\'s confirmed — there\'s no need to buy again.</string>
     <string name="payment_confirmation_processing">We\'re confirming your payment now. Your plan will update automatically — you don\'t need to do anything.</string>
     <string name="payment_failed_not_charged">Your payment didn\'t go through, and nothing was charged. Try again, or pay another way.</string>
@@ -5358,7 +5331,6 @@
     <string name="plans_gateway_title">Other apps that may use it</string>
     <string name="plans_gateway_warning">%1$s gives this login to one app, and may block your account for using it in another.</string>
     <string name="plans_grok_notice">xAI decides whether other apps may use your plan, and can stop this at any time.</string>
-    <string name="plans_limit_reached">Limit reached</string>
     <string name="plans_limit_resets">Limit reached. Resets at %1$s</string>
     <string name="plans_limit_unknown">Limit reached. %1$s didn’t say when it resets.</string>
     <string name="plans_lost_device">If you signed in to ChatGPT or Grok on this device, also remove URnetwork in that account’s settings.</string>
@@ -5381,7 +5353,6 @@
     <string name="plans_wait_limit">Wait for the limit to reset</string>
     <string name="plans_waiting_for_copy">Waiting for another of your devices</string>
     <string name="please_try_again">Please try again.</string>
-    <string name="please_wait">Please wait a few minutes and try again.</string>
     <string name="points">Points</string>
     <string name="points_earned">Points earned</string>
     <string name="points_leaderboard_description">All-time points. A block is one week; the streak counts consecutive blocks with points, and a week whose points couldn\'t be awarded, or are still being awarded, doesn\'t break it.</string>
@@ -5429,7 +5400,6 @@
     <string name="private_extender_ip">IP address</string>
     <string name="private_extender_secret">Secret</string>
     <string name="private_flag_entry">Entry %1$s</string>
-    <string name="private_flag_erase">To erase this entry, run this command in a terminal on a computer that has ur:</string>
     <string name="private_flag_fields">In %1$s</string>
     <string name="private_flag_others">An Owner or Admin of the Team can erase it with ur.</string>
     <string name="private_flags_title">Flagged in the Team’s record</string>
@@ -5457,6 +5427,19 @@
     <string name="private_repository">Also in a file’s name in %1$s. The name will stay the same.</string>
     <string name="private_rescan">Checking older history on this device.</string>
     <string name="private_save">Save to my vault</string>
+    <string name="private_save_failed">Not saved. Try again.</string>
+    <string name="private_save_intro">An agent can use it for the service you choose. You’re asked in each run.</string>
+    <string name="private_save_name_characters">Use up to %1$d letters, digits, spaces, dots, hyphens and underscores.</string>
+    <string name="private_save_name_line">Tell your agent this name, never the secret itself.</string>
+    <string name="private_save_name_taken">You already saved a secret with this name. Choose another name, or erase the saved one first.</string>
+    <string name="private_save_no_place">Connect a service first. A secret is saved for a service you connected.</string>
+    <string name="private_save_place">Where it can be sent</string>
+    <string name="private_save_place_gone">Not saved. This service isn’t connected any more. Choose another one.</string>
+    <string name="private_save_redacted">This device redacts the secret in your history from now on, also after you erase it here.</string>
+    <string name="private_save_title">Save a secret</string>
+    <string name="private_save_unsure">No answer came, so it may be saved. Look under Saved secrets before you try again.</string>
+    <string name="private_save_value_line">Don’t save one-time codes: they work only once.</string>
+    <string name="private_save_value_wrong">Not saved. This is too long, or isn’t text.</string>
     <string name="private_saved">Saved secrets</string>
     <string name="private_saved_at">Saved %1$s</string>
     <string name="private_saved_check">Use this saved secret for this run?</string>
@@ -5472,7 +5455,6 @@
     <string name="private_unverified">Not confirmed. Nothing was sent. Try again.</string>
     <string name="private_use_run">Use for this run</string>
     <string name="private_used_at">Last used %1$s</string>
-    <string name="pro_benefits_simple">The best version of URnetwork.</string>
     <string name="pro_benefits_tooltip">UR Pro adds 10 TiB a month, the quality tier of providers, WireGuard, OpenVPN and SOCKS profiles, and more hosted proxies.</string>
     <string name="pro_benefits_with_extension">UR Pro adds 10 TiB a month, the quality tier of providers, the browser extension, and hosted proxies: HTTPS, SOCKS, WireGuard and OpenVPN.</string>
     <string name="pro_ending_body">It doesn\'t renew on its own. Renew to keep Pro.</string>
@@ -5591,6 +5573,11 @@
     <string name="programs_input_date">Enter a date as 2026-12-31.</string>
     <string name="programs_input_unfit">This can’t be used.</string>
     <string name="programs_inputs">Inputs</string>
+    <string name="programs_keep">Keep this text</string>
+    <string name="programs_keep_body">It becomes yours, on all your devices. Its schedule stays off until you approve it again.</string>
+    <string name="programs_keep_failed">Not kept. Try again.</string>
+    <string name="programs_keep_plan">%1$s uses %2$s, on your own plan</string>
+    <string name="programs_keep_title">Go on with this text?</string>
     <string name="programs_left_out">Left out</string>
     <string name="programs_link_warning">Anyone with the link sees the program’s name, its description and your network’s name. Only members of your network who sign in can see its agents and import it, while a verified device serves the link.</string>
     <string name="programs_link_warning_accounts">Anyone with the link sees the program’s name, its description and your network’s name. Anyone who signs in with a URnetwork account, in any network, can see its agents and import it, while a verified device serves the link.</string>
@@ -5609,6 +5596,10 @@
     <string name="programs_node_launches">launches %1$s</string>
     <string name="programs_node_messages">messages %1$s</string>
     <string name="programs_none_found">No programs match “%1$s”.</string>
+    <string name="programs_not_checked">Off until you keep a text</string>
+    <string name="programs_not_checked_body">%1$s wrote its newest text and was removed since. Choose the text it goes on with.</string>
+    <string name="programs_not_checked_elsewhere">Choose the text on another of your devices.</string>
+    <string name="programs_not_checked_title">This program is off</string>
     <string name="programs_notify_finish">Tell me when it finishes</string>
     <string name="programs_on_time">On time</string>
     <string name="programs_once">Once</string>
@@ -5647,6 +5638,7 @@
     <string name="programs_refine_scheduled">A scheduled run waits for your approval.</string>
     <string name="programs_remote">Remote</string>
     <string name="programs_removed">Secrets removed</string>
+    <string name="programs_removed_device">A device that was removed</string>
     <string name="programs_repository">Repository</string>
     <string name="programs_review_hold">Two checks reserve %1$s</string>
     <string name="programs_review_same_family">Same family as the worker: no other is allowed here</string>
@@ -5695,6 +5687,7 @@
     <string name="programs_schedule_notice">Actions beyond this approval or after untrusted input pause the run and notify you.</string>
     <string name="programs_schedule_notice_failed">A scheduled run failed. The schedule goes on.</string>
     <string name="programs_schedule_notice_paused">The schedule is paused. Open the program to see what to do.</string>
+    <string name="programs_schedule_off_removed">Off. %1$s set it up and was removed since. Approve the schedule again to turn it on.</string>
     <string name="programs_schedule_paused_approval">Paused: your approval no longer covers this program, for example because the program has changed. Open the schedule and confirm it again.</string>
     <string name="programs_schedule_paused_balance">Paused: there is no compute balance left. Add to it, then open the schedule and confirm it again.</string>
     <string name="programs_schedule_paused_budget">Paused: this schedule’s budget is used up. Open the schedule, raise the budget and confirm it again.</string>
@@ -5720,6 +5713,7 @@
     <string name="programs_share_narrow_title">Leave this link to your network’s members only?</string>
     <string name="programs_share_none">No device can serve the link now, so it doesn’t answer yet.</string>
     <string name="programs_share_not_always">The link answers only while one of these devices is online.</string>
+    <string name="programs_share_off_removed">Closed to everyone since %1$s changed it, which was removed. Share the program again for a new link.</string>
     <string name="programs_share_unproved">The name of the device that serves the link isn’t proved yet.</string>
     <string name="programs_share_until_indexer">Once a public index has a copy, the link works without your devices.</string>
     <string name="programs_sites">Sites</string>
@@ -5733,6 +5727,8 @@
     <string name="programs_target">Target branch</string>
     <string name="programs_template">Each pull request needs a tap. No direct push to main.</string>
     <string name="programs_template_name">Template</string>
+    <string name="programs_text_not_checked">Not checked: you read and trust it again before it runs</string>
+    <string name="programs_text_saved">Saved %1$s on %2$s</string>
     <string name="programs_time">Time</string>
     <string name="programs_time_other">Another time, set elsewhere. Pick one above to replace it.</string>
     <string name="programs_tools">Tools</string>
@@ -6095,7 +6091,6 @@
     <string name="recovery_code_wrong">This isn’t the recovery code for this device’s keys.</string>
     <string name="redeem">Redeem</string>
     <string name="redeem_balance_code">Redeem Balance Code</string>
-    <string name="redeem_time">Redeem Time</string>
     <string name="redeemed">Redeemed</string>
     <string name="reengage_auto_connect_android">Android can keep URnetwork connected, even after a restart. Turn on Always-on VPN for URnetwork in the VPN settings.</string>
     <string name="reengage_auto_connect_android_action">Open VPN settings</string>
@@ -6113,16 +6108,12 @@
     <string name="reengage_welcome_back_thanks">Thanks for telling us.</string>
     <string name="reengage_welcome_back_title">Welcome back</string>
     <string name="refer_and_earn">Invite friends</string>
-    <string name="refer_friends_code_hint">Share your code. Friends enter it when they sign up.</string>
-    <string name="refer_friends_detail">Invite a friend: you each get 3 GiB more a day once they\'ve used the app on 2 days.</string>
     <string name="refer_friends_header">Refer friends</string>
-    <string name="refer_friends_increase_free_data">Refer some friends and watch your free data go up.</string>
     <string name="refer_friends_perks">You get +%1$s GiB/day for life</string>
     <string name="refer_friends_they_get_data">Your friend gets +%1$s GiB/day for life</string>
     <string name="referral">Referral</string>
     <string name="referral_bonus">+%1$d GiB/Day</string>
     <string name="referral_bonus_applied">Referral bonus applied</string>
-    <string name="referral_code">Referral code</string>
     <string name="referral_code_capped">This code has been used up</string>
     <string name="referral_code_check_failed">Couldn\'t check this code. It will be checked when you create your network.</string>
     <string name="referral_code_optional">Referral code (optional)</string>
@@ -6144,11 +6135,9 @@
     <string name="regions">Regions</string>
     <string name="release_notes">Release notes</string>
     <string name="reliability">Reliability</string>
-    <string name="reliability_bonus">+%1$.3f GiB/Day</string>
     <string name="reliability_network_event_not_counted">Network-wide event, not counted</string>
     <string name="reliability_settings">Contribute bandwidth</string>
     <string name="reliability_weight">Reliability Weight</string>
-    <string name="reliability_with_value">Reliability: %1$.3f</string>
     <string name="remote">Remote</string>
     <string name="remote_dns_servers">Remote DNS servers</string>
     <string name="remote_doh_urls">Remote DoH URLs</string>
@@ -6367,7 +6356,6 @@
     <string name="review_refused">This can’t be done as it is. Check what you entered.</string>
     <string name="review_text_unread">Couldn’t load this text. It can’t be accepted before you’ve read it.</string>
     <string name="route_internet">Internet</string>
-    <string name="route_local">Allow local traffic when disconnected</string>
     <string name="route_you">You</string>
     <string name="rules">Rules</string>
     <string name="run_act_failed_not_sent">The other device wasn’t reached. Nothing changed.</string>
@@ -6474,6 +6462,12 @@
     <string name="sessions_limit_reached">Too many active sessions. Sign out sessions you no longer use in Account &gt; Sessions, then try again.</string>
     <string name="sessions_limit_reached_sign_in">Too many active sessions. On a device that\'s signed in to this account, go to Account &gt; Sessions and sign out sessions you no longer use, then try again.</string>
     <string name="sessions_load_failed">Couldn\'t load sessions.</string>
+    <string name="sessions_not_checked">Not checked</string>
+    <string name="sessions_not_checked_body">%1$s wrote its last part and was removed before any of your devices had checked it. You can read and copy it.</string>
+    <string name="sessions_not_checked_last">The last part that was checked is from %1$s. A new session can start there. What came after it stays here to read.</string>
+    <string name="sessions_not_checked_none">No part of it was checked, so nothing of it can go on.</string>
+    <string name="sessions_not_checked_start">Continue from %1$s</string>
+    <string name="sessions_not_checked_title">This session can’t go on from here</string>
     <string name="sessions_refresh_failed">Couldn\'t refresh. Showing the last list.</string>
     <string name="sessions_show_more">Show more</string>
     <string name="sessions_sign_in_required">Sign in again to manage sessions.</string>
@@ -6507,9 +6501,7 @@
     <string name="set_up_wrote_down">I wrote them down</string>
     <string name="settings">Settings</string>
     <string name="settings_add_quick_tile">Add quick connect tile</string>
-    <string name="settings_add_quick_tile_description">Connect and disconnect from the Quick Settings panel and the lock screen.</string>
     <string name="settings_add_widgets">Add Home Screen widgets</string>
-    <string name="settings_add_widgets_description">Quick connect, transfer balance, providers on the globe and your top contracts.</string>
     <string name="settings_approval_admission">Let a device in</string>
     <string name="settings_approval_id">Approval ID</string>
     <string name="settings_approval_proposal">Proposal ID</string>
@@ -6520,7 +6512,6 @@
     <string name="settings_approvals_recorded">Decision recorded</string>
     <string name="settings_auto_approval_ask">Ask every time</string>
     <string name="settings_auto_approval_check_result">Check the current preference to see whether the change was saved.</string>
-    <string name="settings_auto_approval_read_only">This preference is read-only.</string>
     <string name="settings_auto_approval_review">Review disclosures</string>
     <string name="settings_auto_approval_review_changed">Review the current preference again. Its value or disclosure may have changed.</string>
     <string name="settings_auto_approval_revision">%1$s, revision %2$s</string>
@@ -6589,7 +6580,6 @@
     <string name="share_text_copied">Share text copied</string>
     <string name="shortcut_connect_long">Connect to URnetwork</string>
     <string name="shortcut_disconnect_long">Disconnect from URnetwork</string>
-    <string name="show_icon_when_connected">Show UR icon when connected</string>
     <string name="show_kill_switch_exception">Show kill switch exception</string>
     <string name="show_on_points_leaderboard">Show my network name</string>
     <string name="sidecar_add_sign_in_first">Add a sign-in to this account first, so you can get back to it.</string>
@@ -6653,7 +6643,6 @@
     <string name="sidecar_thread_link_stopped_credit">%1$s is stopped until credit is added.</string>
     <string name="sidecar_update_required">This network needs a newer version of URnetwork</string>
     <string name="sign_in">Sign in</string>
-    <string name="sign_in_dgen1">Sign in with dGEN1</string>
     <string name="sign_in_link_details">Sign in only if you opened this link yourself: a link from someone else signs you in to their network.</string>
     <string name="sign_in_link_title">Sign in to %1$s?</string>
     <string name="sign_in_method_add_failed">We couldn\'t add the sign-in method. Try again.</string>
@@ -6821,10 +6810,7 @@
     <string name="skills_withdrawn">Removed from Featured skills</string>
     <string name="skip">Skip</string>
     <string name="slow_internet">Slow internet</string>
-    <string name="slow_internet_body">Your network is delaying traffic. URnetwork is still connected.</string>
     <string name="slow_internet_download_delay">Download delay</string>
-    <string name="slow_internet_fallback">Fallback connection</string>
-    <string name="slow_internet_fallback_body">URnetwork is using a slower fallback connection because its usual connection isn\'t available on this network.</string>
     <string name="slow_internet_fallback_short">Fallback</string>
     <string name="slow_internet_fallback_title">Using a slower fallback connection</string>
     <string name="slow_internet_poor_signal">Poor signal</string>
@@ -6832,7 +6818,6 @@
     <string name="slow_internet_recovered_detail">Delays cleared</string>
     <string name="slow_internet_still_connected">URnetwork is still connected</string>
     <string name="slow_internet_upload_delay">Upload delay</string>
-    <string name="sn_alpha_symbol" translatable="false">SN25α</string>
     <string name="sn_claim_now_failed">The claim couldn\'t be asked for. Try again later.</string>
     <string name="sn_claim_now_outcome_unknown">We couldn\'t confirm the claim. Checking its status.</string>
     <string name="sn_claim_relay_again_on">Your next Claim now opens on %1$s.</string>
@@ -6881,10 +6866,8 @@
     <string name="sn_ledger_unavailable">Unavailable</string>
     <string name="sn_payout_schedule">Earnings settle every epoch and are paid in SN25α to your Bittensor coldkey when you claim them.</string>
     <string name="sn_payout_schedule_times">This epoch ends %1$s. Claim your share from %2$s until %3$s.</string>
-    <string name="sn_protocol_note">SN25α are your earnings on the UR protocol. The UR protocol is an open source protocol from URnetwork. Connect a Bittensor wallet to settle them as SN25α through the UR protocol.</string>
     <string name="sn_status_not_finalized">No payout published</string>
     <string name="solana" translatable="false">Solana</string>
-    <string name="solana_one_time_payment">Paying with USDC on Solana is a one-time yearly payment, with no free trial.</string>
     <string name="solana_payment_still_checking">Still checking for your Solana payment. Confirmation on the network can take a minute or two.</string>
     <string name="solana_sign_in">Sign in with Solana</string>
     <string name="solana_wallet">Solana wallet</string>
@@ -6909,11 +6892,9 @@
     <string name="split_rule_preset_microsoft_teams_calls">Microsoft Teams calls</string>
     <string name="split_rules">Split rules</string>
     <string name="split_rules_activity_hint">Routing activity appears here while connected.</string>
-    <string name="split_rules_hint">Tap traffic below to route it locally, bypassing the tunnel.</string>
     <string name="split_rules_host_hint">Add a host above, or tap traffic below to route it locally, bypassing the tunnel.</string>
     <string name="split_rules_info_note_block_cluster">A block covers the whole co-associated network cluster, so related traffic is caught together. Other rules apply only to the hosts and addresses they name.</string>
     <string name="split_rules_start_from_preset">Start from a preset</string>
-    <string name="start_earning_join">To start earning, join the network</string>
     <string name="start_free_trial">Start free trial</string>
     <string name="stay">Stay</string>
     <string name="stay_in_touch">Stay in touch</string>
@@ -6926,20 +6907,16 @@
     <string name="staying_on_this_exit_through_extender">Staying on this exit through extender %1$s. If either goes offline, choose another location.</string>
     <string name="step_in">Step into the internet as it should be.</string>
     <string name="step_into_the_internet">Step into the internet\nas it should be.</string>
-    <string name="step_one">Step 1</string>
-    <string name="step_two">Step 2</string>
     <string name="still_working">Still working…</string>
     <string name="storage_act_check">No answer came for that change. Check what’s shown here.</string>
     <string name="storage_act_refused">That change didn’t go through.</string>
     <string name="storage_apart_further">Another device keeps your network’s storage now. It doesn’t have everything this one has read, so this device stays with what it has. To use the storage there, first save elsewhere what only this device has, then sign out and sign in again.</string>
-    <string name="storage_apart_keeps_own">This device keeps its own storage. Its files can’t move to your network’s storage yet, so your other devices don’t show them.</string>
-    <string name="storage_apart_outside">This device keeps its own storage. It can’t join your network’s storage yet, so your other devices don’t show what you save here.</string>
     <string name="storage_apart_signed_out">This device was signed out of your network. If another device went on with your storage, it doesn’t have what was saved only here. That is still on this device, and you can export it.</string>
     <string name="storage_apart_some_left">Not everything from this device could be added to your network’s storage. It’s still on this device:</string>
     <string name="storage_aside_delete_body">It holds what this device stored until %1$s: files, mail, saved logins and sessions.</string>
     <string name="storage_aside_delete_final">After this, this device can’t go back to it.</string>
     <string name="storage_aside_row">Storage this device used before</string>
-    <string name="storage_back_about">Choose an export or a takeout. Nothing in your storage is overwritten.</string>
+    <string name="storage_back_about">Choose an export, or a copy made with “Take everything out”. Nothing in your storage is overwritten.</string>
     <string name="storage_back_as">Comes in as %1$s</string>
     <string name="storage_back_bring">Bring back %1$s</string>
     <string name="storage_back_bringing">Bringing files back</string>
@@ -6950,7 +6927,7 @@
     <string name="storage_back_copy">Use the copy on this device</string>
     <string name="storage_back_done">The files are back.</string>
     <string name="storage_back_erased">Deleted for good since then</string>
-    <string name="storage_back_error_files">This isn’t an export or a takeout, or files are missing.</string>
+    <string name="storage_back_error_files">This isn’t an export or a copy made with “Take everything out”, or files are missing.</string>
     <string name="storage_back_error_folder">The files can’t be read. Choose them again.</string>
     <string name="storage_back_error_network">This is another network’s export.</string>
     <string name="storage_back_error_retry">That didn’t work. Try again.</string>
@@ -6963,7 +6940,6 @@
     <string name="storage_back_made">Made on %1$s</string>
     <string name="storage_back_made_on">Made on %1$s on %2$s</string>
     <string name="storage_back_missing">Not in your storage</string>
-    <string name="storage_back_pick">Choose</string>
     <string name="storage_back_restore">This device has no storage. Restore it from an export instead.</string>
     <string name="storage_back_room">Needs %1$s. %2$s is free.</string>
     <string name="storage_back_same">Already in your storage</string>
@@ -7003,8 +6979,8 @@
     <string name="storage_clash_name">The name is taken where it goes</string>
     <string name="storage_clash_no_admin">This device may not move it</string>
     <string name="storage_clash_singleton">Your network keeps only one of these</string>
-    <string name="storage_clash_skip_means">It stays only on %1$s until you move or delete it there</string>
-    <string name="storage_clash_skip_means_here">It stays only on this device until you move or delete it here</string>
+    <string name="storage_clash_skip_means">It stays only on %1$s until you move or delete it there, or until a member who also manages it brings it along</string>
+    <string name="storage_clash_skip_means_here">It stays only on this device until you move or delete it here, or until a member who also manages it brings it along</string>
     <string name="storage_cloud_vm_memory_aws">AWS can read that VM’s memory, as any rented server’s, while what it stores stays sealed.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud can read that VM’s memory, as any rented server’s, while what it stores stays sealed.</string>
     <string name="storage_copy_about">A full copy on another device keeps your files if %1$s is lost.</string>
@@ -7072,7 +7048,6 @@
     <string name="storage_end_today">The last day has come. URnetwork can delete what you stored at any moment.</string>
     <string name="storage_end_what">That’s your files and mail, your agents’ sessions and notes, and the passwords and keys you saved. Your account, devices and settings stay.</string>
     <string name="storage_ends_on">This storage ends on %1$s unless you move it.</string>
-    <string name="storage_export">Export</string>
     <string name="storage_export_about">A sealed copy of all your network’s storage in a folder you choose. It stays encrypted, so only your network’s keys open it. You can restore it only while your network’s storage is on your own devices, not once it is on our servers.</string>
     <string name="storage_export_choose">Choose a folder</string>
     <string name="storage_export_copying">Copying</string>
@@ -7082,6 +7057,7 @@
     <string name="storage_export_waits">Waiting for %1$s</string>
     <string name="storage_exporting">Copying · %1$s</string>
     <string name="storage_finish_first_device">Open URnetwork on the device you set up first. It finishes setting up your private storage.</string>
+    <string name="storage_finishing_writes">Your storage is moving. The last upload is being finished.</string>
     <string name="storage_full_body">New files, mail and history aren’t saved there until there’s room. Reading and deleting still work, and incoming mail waits with its senders.</string>
     <string name="storage_full_on_holder">Storage full on %1$s</string>
     <string name="storage_home_blocked_device">Open URnetwork on the phone or computer that should hold your storage, and move it there.</string>
@@ -7161,7 +7137,6 @@
     <string name="storage_move_blocked_let_in">Let %1$s into your network first, or remove it.</string>
     <string name="storage_move_blocked_owner">Only an Owner of this network can move its storage.</string>
     <string name="storage_move_blocked_refused">URnetwork can’t take this storage over. Nothing is lost, and it stays where it is.</string>
-    <string name="storage_move_blocked_repo_admin">%1$s has to allow this device to move some of your files first.</string>
     <string name="storage_move_blocked_room">Free up %1$s on this device first. The move needs the space for a short time.</string>
     <string name="storage_move_blocked_update">Update URnetwork on %1$s first.</string>
     <string name="storage_move_cancel">Cancel the move</string>
@@ -7206,8 +7181,6 @@
     <string name="storage_move_lost_wait">Keep waiting</string>
     <string name="storage_move_no_room">There isn’t enough room where it goes</string>
     <string name="storage_move_none">Nothing to move</string>
-    <string name="storage_move_not_here">This move can’t be run from this device</string>
-    <string name="storage_move_not_on_phone">This phone can’t move its storage yet. It stays on this phone.</string>
     <string name="storage_move_now">Moving %1$s</string>
     <string name="storage_move_offer_action">Move and continue</string>
     <string name="storage_move_offer_cost">What’s above that is paid from your credit: about %1$s a month.</string>
@@ -7223,7 +7196,6 @@
     <string name="storage_move_offer_keep_open">Keep URnetwork open on this device until it’s done. If it closes, it goes on when you open it again.</string>
     <string name="storage_move_offer_let_in">%1$s gets full access: it can then read all your mail, sessions and files. To take that back, you remove the device.</string>
     <string name="storage_move_offer_no_charge">Nothing goes to URnetwork until you choose “%1$s”, and you pay nothing before your settings have arrived. If you stop there, they stay with URnetwork, and your mail, sessions and files stay on this device.</string>
-    <string name="storage_move_offer_no_way_back">The apps can’t move it back to your own devices yet.</string>
     <string name="storage_move_offer_nothing_yet">Nothing goes to URnetwork until you choose “%1$s”.</string>
     <string name="storage_move_offer_paired">Paired on %1$s</string>
     <string name="storage_move_offer_plan_end">When your plan ends, new mail and files need credit. Without credit, you can still read what you’ve stored for 90 days, or for 30 if you ended the plan yourself. Then we delete it. We’ll email you first.</string>
@@ -7336,6 +7308,7 @@
     <string name="storage_part_moving_urnetwork">Your own passwords, mail and sessions are moving to URnetwork, where the network’s storage is now.</string>
     <string name="storage_part_store">Stored on this device</string>
     <string name="storage_part_unread">Part of your storage couldn’t be read.</string>
+    <string name="storage_ready">Your hosted storage is ready. Move %1$s from %2$s.</string>
     <string name="storage_repo_checked">Checked</string>
     <string name="storage_repo_elsewhere">From another device</string>
     <string name="storage_repo_moved">Moved</string>
@@ -7379,7 +7352,6 @@
     <string name="storage_restore_device">Let in on %1$s</string>
     <string name="storage_restore_devices">Devices in this export</string>
     <string name="storage_restore_elsewhere_app">Another device has your storage online, with everything newer than this export. Open the app there and let this one in. If you don’t have that device any more, remove it from your devices at ur.io, then try again.</string>
-    <string name="storage_restore_enter">Enter your 12 words</string>
     <string name="storage_restore_erased">What was erased since then comes back.</string>
     <string name="storage_restore_files_app">This isn’t a whole export of your network. Choose the folder it’s in, with all its files.</string>
     <string name="storage_restore_folder">Choose the export’s folder</string>
@@ -7547,13 +7519,11 @@
     <string name="support_unreached">Couldn’t reach support. What you send now waits on this device.</string>
     <string name="support_unreadable">The answer couldn’t be read. Check the conversation before you send again.</string>
     <string name="support_urnetwork">URnetwork support</string>
-    <string name="support_us">Support us in building a new kind of network that gives instead of takes.</string>
     <string name="support_write">Write to support</string>
     <string name="supporter">Pro</string>
     <string name="svc_start_action">Start</string>
     <string name="switch_account">Switch Account</string>
     <string name="switch_account_details">Do you want to disconnect from %1$s and switch accounts?</string>
-    <string name="sync_device_location_with_oldest_provider">Sync device location with oldest provider</string>
     <string name="sync_device_location_with_provider">Sync device location with provider</string>
     <string name="system_stop_notice">VPN stopped by Android</string>
     <string name="tab_bot" translatable="false">Bot</string>
@@ -7566,7 +7536,6 @@
     <string name="take_back_stays">What this device has stored since %1$s stays here too. The two storages aren’t put together. You choose which one this device uses.</string>
     <string name="take_back_title">Go back to the old device</string>
     <string name="take_back_unchecked">This has to be checked online. Connect, then try again.</string>
-    <string name="take_back_wrong_pass">That isn’t the passphrase the old device had.</string>
     <string name="takeout_about">Copies your files, repositories, mail, sessions and programs into files that open with ordinary programs. Nothing here is changed or deleted.</string>
     <string name="takeout_before_delete">Take everything out first</string>
     <string name="takeout_before_delete_personal">If you have a personal network, switch to it first and take everything out there: a copy made here has nothing from it.</string>
@@ -7642,7 +7611,7 @@
     <string name="team_ask_other_team">This invitation is for another team.</string>
     <string name="team_ask_part">The end of this invitation is missing. Paste the whole link.</string>
     <string name="team_ask_waits">Waiting for somebody to let this device in</string>
-    <string name="team_audit_access_suspended">Device or person suspended</string>
+    <string name="team_audit_access_suspended">Access suspended</string>
     <string name="team_audit_api_key_created">API key created</string>
     <string name="team_audit_api_key_deleted">API key deleted</string>
     <string name="team_audit_app_disconnected">A person’s app was disconnected</string>
@@ -7657,6 +7626,18 @@
     <string name="team_audit_charges_off">Paying for data on other sites turned off</string>
     <string name="team_audit_charges_on">Paying for data on other sites turned on</string>
     <string name="team_audit_checkout_opened">Payment page for the plan opened</string>
+    <string name="team_audit_decided_add_device">Add %1$s</string>
+    <string name="team_audit_decided_confirm_device">Confirm %1$s</string>
+    <string name="team_audit_decided_line">This device joined a log that had been shortened. For these signed changes it can’t check whether they took effect, so the log’s own list decides. None of them gives anybody a role.</string>
+    <string name="team_audit_decided_list">The list: %1$s, %2$s</string>
+    <string name="team_audit_decided_not">Didn’t take effect</string>
+    <string name="team_audit_decided_other">Another change</string>
+    <string name="team_audit_decided_recovery">Signed with a recovery key</string>
+    <string name="team_audit_decided_remove_device">Remove %1$s</string>
+    <string name="team_audit_decided_remove_person">Remove %1$s</string>
+    <string name="team_audit_decided_signed">Signed by %1$s</string>
+    <string name="team_audit_decided_title">Decided by the shortened log</string>
+    <string name="team_audit_decided_took">Took effect</string>
     <string name="team_audit_device_access_ended">Device’s access ended</string>
     <string name="team_audit_device_owner_changed">Device’s owner changed</string>
     <string name="team_audit_device_refused">Waiting device refused</string>
@@ -7666,7 +7647,7 @@
     <string name="team_audit_domain_verified">Domain verified</string>
     <string name="team_audit_event">Event</string>
     <string name="team_audit_group_changed">Directory group changed</string>
-    <string name="team_audit_indexer_restarted">Indexer started again on a new computer</string>
+    <string name="team_audit_indexer_restarted">Indexer restarted</string>
     <string name="team_audit_invite_revoked">Invite taken back</string>
     <string name="team_audit_log">Audit log</string>
     <string name="team_audit_mail_off">Mail turned off for the network</string>
@@ -7675,12 +7656,12 @@
     <string name="team_audit_mail_records_changed">Mail records changed</string>
     <string name="team_audit_mail_records_fault">Mail records need a fix</string>
     <string name="team_audit_mail_records_fixed">Mail records fixed</string>
-    <string name="team_audit_name_case_answered">Answered a claim to the name</string>
+    <string name="team_audit_name_case_answered">Replied in a case about a name</string>
     <string name="team_audit_name_case_appealed">Appealed a decision about a name</string>
-    <string name="team_audit_name_claim_objected">Objected to a claim to the name</string>
-    <string name="team_audit_name_claim_withdrawn">Claim to a name taken back</string>
-    <string name="team_audit_name_claimed">Name of another network claimed</string>
-    <string name="team_audit_name_moved">Name moved from one network to another</string>
+    <string name="team_audit_name_claim_objected">Objected to a claim on the network’s name</string>
+    <string name="team_audit_name_claim_withdrawn">Claim on a name taken back</string>
+    <string name="team_audit_name_claimed">Network name claimed</string>
+    <string name="team_audit_name_moved">Network name changed by a claim or decision</string>
     <string name="team_audit_network_alias_changed">Network alias changed</string>
     <string name="team_audit_network_name_returned">Network name restored</string>
     <string name="team_audit_network_renamed">Network renamed</string>
@@ -7690,6 +7671,7 @@
     <string name="team_audit_person_added">Person added</string>
     <string name="team_audit_person_approved">Person approved</string>
     <string name="team_audit_person_asked">Person requested</string>
+    <string name="team_audit_person_deadline_cleared">Person’s sign-in deadline removed</string>
     <string name="team_audit_person_invited">Person invited</string>
     <string name="team_audit_person_left">Person left</string>
     <string name="team_audit_person_let_back_in">Person let back in</string>
@@ -7719,7 +7701,6 @@
     <string name="team_audit_roles_changed">Roles changed</string>
     <string name="team_audit_seats_added">Seats added</string>
     <string name="team_audit_seats_removed">Seats removed</string>
-    <string name="team_audit_sign_in_deadline_lifted">Deadline to sign in again lifted</string>
     <string name="team_audit_sign_in_not_required">Other ways to sign in allowed</string>
     <string name="team_audit_sign_in_repaired">Owner opened the repair of the sign-in</string>
     <string name="team_audit_sign_in_required">Provider’s sign-in required</string>
@@ -7780,10 +7761,7 @@
     <string name="team_charges_off_title">Stop paying for other people’s sites?</string>
     <string name="team_charges_who">An Owner, Admin or Billing admin can change this.</string>
     <string name="team_create_continuity">Upgrade a personal network in place. Its devices, addresses and mail stay with it, and you become the first Owner.</string>
-    <string name="team_create_credit">Unused days on Pro are credited when a personal network upgrades.</string>
     <string name="team_create_features">Add people and devices, give each role its own address range, and use your own sign-in and domain. Each seat increases the team’s limits by about one Pro plan.</string>
-    <string name="team_create_seats">The Google Play subscription includes three seats. Additional seats are sold on ur.io.</string>
-    <string name="team_create_storage">On Community, each device keeps using its own storage until its move to hosted Team storage finishes.</string>
     <string name="team_custom_domain">Custom domain</string>
     <string name="team_delete_action">Delete Team</string>
     <string name="team_delete_effect">Deleting %1$s removes its data and ends access for every member. Everyone keeps their own account.</string>
@@ -8050,10 +8028,8 @@
     <string name="team_removals_owed">Removals to sign</string>
     <string name="team_remove">Remove from the team</string>
     <string name="team_remove_agents">Agents that stay with the team</string>
-    <string name="team_remove_agents_count">Agents of theirs that stay: %1$s</string>
     <string name="team_remove_anyway">I read this. Remove them anyway.</string>
     <string name="team_remove_devices">Devices that lose access</string>
-    <string name="team_remove_devices_count">Devices that lose access: %1$s</string>
     <string name="team_remove_effect">They lose access to this team on all their devices. They keep their own account.</string>
     <string name="team_remove_invites">Open invites they sent or received end too.</string>
     <string name="team_remove_keeps">Their devices get nothing new from this network. They keep what they already downloaded.</string>
@@ -8143,7 +8119,6 @@
     <string name="team_roles_policy_groups">Groups and tags in the policy</string>
     <string name="team_roles_range">Address range</string>
     <string name="team_roles_range_none">Not set up</string>
-    <string name="team_roles_rules">Roles and access rules</string>
     <string name="team_roles_search">Search roles, groups and tags</string>
     <string name="team_roles_upgrade">The team’s policy has rules that this version of the app can’t read. Update the app.</string>
     <string name="team_rule_added">Added</string>
@@ -8293,6 +8268,15 @@
     <string name="team_rules_search">Search rules</string>
     <string name="team_rules_start">Give the team its own policy</string>
     <string name="team_rules_start_about">The rules stay the same. After that they can be changed.</string>
+    <string name="team_rules_taken_body">It was offline for long, so it couldn’t check every change since %1$s.</string>
+    <string name="team_rules_taken_body_unknown">It was offline for long, so it couldn’t check every change.</string>
+    <string name="team_rules_taken_failed">Not saved. Try again.</string>
+    <string name="team_rules_taken_more">They allow more than the rules it had before:</string>
+    <string name="team_rules_taken_same">They allow nothing more than the rules it had before.</string>
+    <string name="team_rules_taken_seen">I’ve looked at it</string>
+    <string name="team_rules_taken_signed">Signed by %1$s, %2$s</string>
+    <string name="team_rules_taken_title">This device took over the access rules</string>
+    <string name="team_rules_taken_unknown">It can’t tell whether they allow more than before. Read the rules below.</string>
     <string name="team_rules_test_allow">A test wants this allowed: %1$s, %2$s</string>
     <string name="team_rules_test_refuse">A test wants this refused: %1$s, %2$s</string>
     <string name="team_rules_test_remove">Remove the test</string>
@@ -8327,7 +8311,6 @@
     <string name="team_scope_policy">Access rules</string>
     <string name="team_seat_waiting">Waiting for a seat</string>
     <string name="team_seat_waiting_self">Every seat in the team is taken. You get access once one is free or added.</string>
-    <string name="team_seat_waiting_since">Since %1$s</string>
     <string name="team_seats_add">Add seats</string>
     <string name="team_seats_after">Seats after this: %1$d</string>
     <string name="team_seats_busy">Another change of the seats is still running. Try again in a moment.</string>
@@ -8401,7 +8384,6 @@
     <string name="team_wait_confirm_own">Each person confirms the new device on one of their own before it can read their personal projects.</string>
     <string name="team_wait_empty">No device admissions were verified for this sign-in.</string>
     <string name="team_wait_gone">This device is no longer waiting.</string>
-    <string name="team_wait_leave">You can’t refuse a device yet. If you don’t know this one, leave it. It gets no access until someone approves it.</string>
     <string name="team_wait_matches">It matches. Approve</string>
     <string name="team_wait_no_match">It doesn’t match</string>
     <string name="team_wait_no_match_warning">Don’t approve it. Somebody else may be trying to get in.</string>
@@ -8529,6 +8511,8 @@
     <string name="templates_teach_proposal">If it helps, a pull request adds the skill and waits for you.</string>
     <string name="templates_teach_split">Written from %1$d tasks, measured on %2$d</string>
     <string name="templates_teach_tasks">%1$d tasks from merged pull requests that use it, %2$d of your own</string>
+    <string name="templates_teach_unread">Not counted, because they can’t be read as a task:</string>
+    <string name="templates_teach_unread_how">A task is a YAML file with a task and a check.</string>
     <string name="templates_unavailable">Unavailable</string>
     <string name="templates_unsupported">Unsupported</string>
     <string name="templates_verdict_none">No detectable difference: it may help or hurt by up to %1$d points</string>
@@ -8538,10 +8522,13 @@
     <string name="templates_without_rule">Without the rule</string>
     <string name="templates_without_skill">Without the skill</string>
     <string name="templates_wordings">With and without the rule</string>
-    <string name="test_animation">Test animation</string>
     <string name="thanks_for_building_the_new_internet_with_us">Thanks for building the new internet with us</string>
     <string name="thanks_for_the_feedback">Thanks for the feedback!</string>
     <string name="this_region">this region</string>
+    <string name="thread_gone_hidden">Erased by %1$s, not checked. The text is hidden, not deleted.</string>
+    <string name="thread_gone_hidden_review">Review</string>
+    <string name="thread_not_checked">Not checked: %1$s was removed before any of your devices had read this. You can read and copy it, and it can’t go on from here.</string>
+    <string name="thread_not_checked_part">Not checked</string>
     <string name="thread_search_passed_busy">%1$s had too many searches at once, so %2$s answered this one. %1$s may have read it too.</string>
     <string name="thread_search_passed_closed">Searches with %1$s are turned off, so %2$s answered this one. %1$s may have read it too.</string>
     <string name="thread_search_passed_payment">%1$s asked for a payment that isn\'t allowed, so nothing was paid to it and %2$s answered. %1$s may have read the search too.</string>
@@ -8549,10 +8536,8 @@
     <string name="thread_search_passed_unavailable">%1$s didn\'t answer, so %2$s did. %1$s may have read the search too.</string>
     <string name="tile_status_connected">Connected</string>
     <string name="tile_status_disconnected">Disconnected</string>
-    <string name="title_login">Login</string>
     <string name="top200">Top 200</string>
     <string name="top200_bound_detail">Emission is paid to your coldkey directly. A binding lasts up to 12 epochs, then it has to be renewed.</string>
-    <string name="top200_bound_status">UID %1$d · rank #%2$d</string>
     <string name="top200_claim_again_body">Another miner\'s registration replaced yours. Claiming again pays the registration cost again, and it isn\'t refunded.</string>
     <string name="top200_claim_again_title">You lost your spot</string>
     <string name="top200_claim_choosing_body">This takes about 12 hours after you claim. Your devices check in, then URnetwork picks one for each IP prefix. Open the app again after that to finish.</string>
@@ -8624,7 +8609,6 @@
     <string name="top200_claim_window_title">Registering opens later</string>
     <string name="top200_copy_address">Copy address</string>
     <string name="top200_demotion_warning">Your score is close to the eviction floor. Add routable IPs to keep the spot.</string>
-    <string name="top200_detail">Your network\'s routable IP breadth ranks about #%1$d of %2$d head spots. Head miners earn SN25α natively, every tempo.</string>
     <string name="top200_sign_action">Sign with this device</string>
     <string name="top200_sign_binding">Sign fleet binding</string>
     <string name="top200_sign_binding_label">Binding to sign</string>
@@ -8645,15 +8629,10 @@
     <string name="top200_sign_paste">Paste</string>
     <string name="top200_sign_review">Check that the fleet ID, hotkey and epochs match the Top 200 page before you sign.</string>
     <string name="top200_sign_this_device">This device</string>
-    <string name="top200_you_qualify">You qualify</string>
     <string name="top_matches">Top Matches</string>
-    <string name="total_account_points">Total account points</string>
-    <string name="total_clients">Total Clients</string>
     <string name="total_referrals">Total referrals</string>
     <string name="traffic_dns">Traffic DNS</string>
     <string name="transaction">Transaction</string>
-    <string name="transfer">Transfer</string>
-    <string name="transfer_funds">Transfer Funds</string>
     <string name="transfer_submitted">Transfer Submitted</string>
     <string name="transfer_submitted_details">Your transfer has been initiated and will complete once the transaction is processed on chain.</string>
     <string name="transport">Transport</string>
@@ -8688,7 +8667,6 @@
     <string name="trial_used_card_body">This card already had a free trial, so we didn\'t start a new one. Nothing was charged. Do you want to subscribe now?</string>
     <string name="trial_used_title">Free trial already used</string>
     <string name="try_again">Try again</string>
-    <string name="try_guest_mode">Try Guest Mode</string>
     <string name="tuning_about">About %1$s</string>
     <string name="tuning_about_most">About %1$s, at most %2$s</string>
     <string name="tuning_again">Tune again</string>
@@ -8774,6 +8752,8 @@
     <string name="tuning_start">Tune this model</string>
     <string name="tuning_start_title">Tune %1$s</string>
     <string name="tuning_title">Tuning</string>
+    <string name="tuning_unfinished">What it measured until then is kept, and you can send it.</string>
+    <string name="tuning_updated_app">The app was updated since. The runs already done still count.</string>
     <string name="tuning_use">Use these settings</string>
     <string name="tuning_used">Used %1$s of %2$s</string>
     <string name="tuning_why_price">Nobody knows what its calls cost</string>
@@ -8846,12 +8826,10 @@
     <string name="unsent_there_unread">The other version can’t be read now.</string>
     <string name="unsent_title">Changes that aren’t in your storage</string>
     <string name="unstable_connection">Unstable connection</string>
-    <string name="unstable_providers_warning">* (may be unstable)</string>
     <string name="update">Update</string>
     <string name="update_notification_settings">Update notifications permissions in your Android Settings</string>
     <string name="update_referral_network">Update referral network</string>
     <string name="upgrade_now">Upgrade now</string>
-    <string name="upgrade_subscription">Upgrade Subscription</string>
     <string name="usdc_solana_network_only">Send USDC on the Solana network only. USDC sent on any other network will not arrive.</string>
     <string name="use_extender_settings">Use extender settings</string>
     <string name="use_most_stable_provider">Use most stable provider</string>
@@ -8866,9 +8844,6 @@
     <string name="verified_project_on">Verified project on %1$s</string>
     <string name="verify_error">Something went wrong. Try again.</string>
     <string name="verify_input_invalid">There was a problem authenticating your verification code.</string>
-    <string name="verify_seeker">Verify Seeker</string>
-    <string name="verify_seeker_token_btn">Verify Seeker Pre-Order Token</string>
-    <string name="verify_send_error">Error</string>
     <string name="verify_send_outcome_unknown">We couldn\'t confirm the code was sent. Check your inbox before asking for another.</string>
     <string name="version_info">Version and build info</string>
     <string name="via_exit">via %1$s</string>
@@ -8910,7 +8885,6 @@
     <string name="vless_server_address">Server address</string>
     <string name="vless_server_name">Server name (SNI)</string>
     <string name="vless_settings_description">Connect to URnetwork through your own VLESS server when direct connections are blocked. Your traffic to URnetwork stays encrypted end to end.</string>
-    <string name="vless_settings_next_connect">The VPN uses the new VLESS settings the next time it connects.</string>
     <string name="vless_settings_saved">VLESS settings saved</string>
     <string name="vless_short_id">Short ID</string>
     <string name="vless_user_id">User ID (UUID)</string>
@@ -8975,13 +8949,11 @@
     <string name="widget_connect_once">Connect once to see your traffic here</string>
     <string name="widget_connect_to_see_contracts">Connect to see your contracts</string>
     <string name="widget_contracts_description">Your top client contracts, flowing as they come and go.</string>
-    <string name="widget_control_description">Connect or disconnect the URnetwork VPN.</string>
     <string name="widget_dashboard_description">Transfer balance, connected location and traffic, with quick connect.</string>
     <string name="widget_globe_description">Your connected providers on the globe.</string>
     <string name="widget_more_providers">+%1$d more</string>
     <string name="widget_no_contracts">No contracts</string>
     <string name="widget_no_providers">No providers</string>
-    <string name="widget_not_providing">Not providing</string>
     <string name="widget_not_signed_in">Not signed in</string>
     <string name="widget_open">Open</string>
     <string name="widget_open_to_set_up">Open URnetwork to set up</string>
@@ -8991,7 +8963,6 @@
     <string name="widget_provider_mode_title">Provider · %1$s</string>
     <string name="widget_provider_stats_when_enabled">Provider stats will appear when the provider is enabled.</string>
     <string name="widget_quick_tile_added">Quick connect tile added</string>
-    <string name="widget_toggle_intent_title">Toggle URnetwork VPN</string>
     <string name="widget_traffic_today">Traffic today</string>
     <string name="widget_updated_ago">Updated %1$s</string>
     <string name="widget_updated_just_now">Updated just now</string>
@@ -9070,6 +9041,10 @@
         <item quantity="one">%1$d more from deleted mail</item>
         <item quantity="other">%1$d more from deleted mail</item>
     </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">%1$d repo not searched on this device</item>
+        <item quantity="other">%1$d repos not searched on this device</item>
+    </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>
         <item quantity="other">%1$d agents</item>
@@ -9118,17 +9093,13 @@
         <item quantity="one">%1$d failed</item>
         <item quantity="other">%1$d failed</item>
     </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">about %1$d h left</item>
-        <item quantity="other">about %1$d h left</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">about %1$d min left</item>
-        <item quantity="other">about %1$d min left</item>
-    </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d skipped</item>
         <item quantity="other">%1$d skipped</item>
+    </plurals>
+    <plurals name="bridge_access_count">
+        <item quantity="one">%1$d of them has to approve</item>
+        <item quantity="other">%1$d of them have to approve</item>
     </plurals>
     <plurals name="bridge_holds_more">
         <item quantity="one">%1$d more</item>
@@ -9214,10 +9185,6 @@
         <item quantity="one">Connected to %1$d provider</item>
         <item quantity="other">Connected to %1$d providers</item>
     </plurals>
-    <plurals name="contract_count">
-        <item quantity="one">%1$d contract</item>
-        <item quantity="other">%1$d contracts</item>
-    </plurals>
     <plurals name="deleted_network_unread">
         <item quantity="one">%1$d session here couldn’t be checked for unsaved work. If it has any, it goes too.</item>
         <item quantity="other">%1$d sessions here couldn’t be checked for unsaved work. If they have any, it goes too.</item>
@@ -9258,9 +9225,9 @@
         <item quantity="one">%1$d event/min</item>
         <item quantity="other">%1$d events/min</item>
     </plurals>
-    <plurals name="host_count">
-        <item quantity="one">%1$d host</item>
-        <item quantity="other">%1$d hosts</item>
+    <plurals name="hidden_texts_conversations">
+        <item quantity="one">Hidden parts of %1$d conversation</item>
+        <item quantity="other">Hidden parts of %1$d conversations</item>
     </plurals>
     <plurals name="import_extenders_imported">
         <item quantity="one">Imported %1$d extender</item>

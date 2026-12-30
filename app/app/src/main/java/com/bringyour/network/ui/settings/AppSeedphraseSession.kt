@@ -14,9 +14,12 @@ import com.bringyour.sdk.RegenerateSeedphraseArgs
  */
 class AppSeedphraseSession(
     private val apiOf: () -> Api?,
+    private val networkIdOf: () -> String?,
     private val post: (() -> Unit) -> Unit,
 ) : SeedphraseSession {
     override fun hasNetworkCredential(): Boolean = apiOf()?.hasNetworkCredential() == true
+
+    override fun networkId(): String? = networkIdOf()
 
     override fun generate(done: (SeedphraseAnswer) -> Unit) {
         val api = apiOf() ?: return done(SeedphraseAnswer.NoApi)

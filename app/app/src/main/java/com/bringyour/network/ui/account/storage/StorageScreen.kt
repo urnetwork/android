@@ -300,7 +300,7 @@ private fun StorageList(
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
             // over the page's own read too: it can fail for this very reason
-            if (enclave != null && enclave.stateId.isNotEmpty()) {
+            if (enclave != null && enclave.says) {
                 block("enclave") { StorageEnclaveLine(enclave, enclaveActions, onMove = links.moveToDevice, onMachine = links.cloudMachine) }
             }
             ui?.planEnd?.let { end -> block("plan-end") { StoragePlanEndCard(end, links.planEnd) } }
@@ -414,11 +414,13 @@ private fun StorageList(
 private fun TakeoutRow(takeout: TakeoutUi?, onOpen: () -> Unit) =
     KitRow(stringResource(R.string.takeout_title), titleLines = KIT_WHOLE, supporting = takeoutLine(takeout), end = KitEnd.Go(), onClick = onOpen)
 
-/** Why this device is apart from its network's storage. A reason that this app doesn't know says nothing. */
+/**
+ * Why this device is apart from its network's storage. One that keeps a storage
+ * of its own has the row that brings its files in, and no sentence that it
+ * can't (owner decision 1593). A reason that this app doesn't know says nothing.
+ */
 private fun KitColumnScope.apart(ui: StorageUi) {
     val words = when (ui.apartId) {
-        Sdk.SidecarStorageApartKeeps -> R.string.storage_apart_keeps_own
-        Sdk.SidecarStorageApartOutside -> R.string.storage_apart_outside
         Sdk.SidecarStorageApartSignedOut -> R.string.storage_apart_signed_out
         Sdk.SidecarStorageApartFurther -> R.string.storage_apart_further
         Sdk.SidecarStorageApartSomeLeft -> R.string.storage_apart_some_left
@@ -528,6 +530,7 @@ internal fun storageSyncLine(sync: StorageSync): String {
 /** Until this phone uses the network's store its reads and saves fail, and none is lost. */
 @Composable
 internal fun storageMovingLine(moving: StorageMoving): String = when (moving.stateId) {
+    Sdk.SidecarStorageMovingFinishes -> stringResource(R.string.storage_finishing_writes)
     Sdk.SidecarStorageMovingWaits -> stringResource(R.string.storage_moving_waits, pageName(moving.holderName))
     Sdk.SidecarStorageMovingWaitsUnnamed -> stringResource(R.string.storage_moving_waits_unnamed)
     else -> stringResource(R.string.storage_moving)

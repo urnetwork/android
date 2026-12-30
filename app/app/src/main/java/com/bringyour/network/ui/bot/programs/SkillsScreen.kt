@@ -123,7 +123,8 @@ private fun SkillRow(skill: Skill, notYet: Boolean, onOpen: () -> Unit) {
         end = when {
             skill.hasUpdate -> KitEnd.Chip(stringResource(R.string.skills_update_available), KitTone.Info)
             skill.imported -> KitEnd.Go(stringResource(R.string.programs_imported))
-            notYet -> KitEnd.Go()
+            // 0 is no price to tell, not one of nothing
+            notYet || skill.pricePerHourNanoUsd == 0L -> KitEnd.Go()
             else -> KitEnd.Go(perHour(skill.pricePerHourNanoUsd))
         },
         onClick = onOpen,

@@ -58,6 +58,8 @@ internal data class BridgeSignInUi(
     val read: PageRead,
     val host: String,
     val canEditRules: Boolean,
+    // an Sdk.SidecarBridgeRules*: why the paths and invites may not be changed here, "" where they may
+    val rulesReasonId: String,
     // Sdk.SidecarBridgeFixed*: why who gets in can't be changed here, "" where it can
     val fixedId: String,
     val signInOn: Boolean,
@@ -106,6 +108,7 @@ internal fun bridgeSignInController(controller: SidecarBridgeSignInViewControlle
             read = snapshot.read.toPage(),
             host = snapshot.host,
             canEditRules = snapshot.canEditRules,
+            rulesReasonId = snapshot.rulesReasonId,
             fixedId = snapshot.fixedId,
             signInOn = snapshot.signInOn,
             audienceId = snapshot.audienceId,
@@ -228,7 +231,7 @@ internal fun BridgeSignInFrame(ui: BridgeSignInUi?, host: SidecarHostState, acti
     val pays = stringResource(R.string.bridge_visitor_pays)
     val routes = stringResource(R.string.bridge_visitor_routes)
     val invited = stringResource(R.string.bridge_visitor_invited)
-    val writer = stringResource(R.string.bridge_visitor_writer)
+    val rulesReason = stringResource(bridgeRulesReason(ui?.rulesReasonId.orEmpty()))
     val dropped = stringResource(R.string.team_error_changed)
     val ending = stringResource(R.string.bridge_visitor_pending)
     val links = LocalUriHandler.current
@@ -289,7 +292,7 @@ internal fun BridgeSignInFrame(ui: BridgeSignInUi?, host: SidecarHostState, acti
                         }
                     }
                 }
-                if (!ui.canEditRules) note(writer, key = "writer")
+                if (!ui.canEditRules) note(rulesReason, key = "writer")
                 if (ui.signInOn) {
                     group("token") {
                         KitRow(
@@ -456,6 +459,12 @@ private fun bridgeRoute(id: String): Int? = when (id) {
     Sdk.SidecarBridgeRouteOptional -> R.string.bridge_visitor_optional
     Sdk.SidecarBridgeRoutePublic -> R.string.bridge_visitor_public
     else -> null
+}
+
+@StringRes
+internal fun bridgeRulesReason(id: String): Int = when (id) {
+    Sdk.SidecarBridgeRulesRole -> R.string.team_reason_role
+    else -> R.string.bridge_visitor_writer
 }
 
 @StringRes

@@ -311,7 +311,7 @@ private fun RemotePrompt(session: BotRemoteSessionRoute, ui: BotThreadUi, action
     }
     val can = ui.can.prompt
     if (ui.follow == Sdk.SidecarThreadReconnecting) KitStaleLine(stringResource(R.string.sidecar_state_offline))
-    BotQueuedMessages(ui.queued, ui.acts, if (ui.can.takeBack) actions::takeBack else null)
+    BotQueuedMessages(ui.queued, ui.waitingToGo, ui.acts, if (ui.can.takeBack) actions::takeBack else null)
     BotActFailed(ui.acts)
     if (!can && draft.text.isEmpty() && ui.linkErrorId.isNotEmpty()) return
     if (ui.told.failed == Sdk.SidecarThreadToldSay) {
