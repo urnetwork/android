@@ -43,6 +43,25 @@ internal data class SkillsUi(
     val imports: List<SkillImport> = emptyList(),
     // nothing can be imported yet: the skills are read, and no more
     val notYet: Boolean = false,
+    // what the search finds in SkillHub's library on this device, null for no search
+    val libraryRead: PageRead? = null,
+    val library: List<LibrarySkill> = emptyList(),
+)
+
+/** One of SkillHub's skills, in its author's own words: all of them are untrusted, the repository too, which is no link. */
+@Immutable
+internal data class LibrarySkill(
+    val key: String,
+    val name: String,
+    val description: String,
+    val repository: String,
+    val licence: String,
+    // the person has one of this name
+    val owned: Boolean = false,
+    val getting: Boolean = false,
+    // why the last try to get it copied nothing, as BotAgentLibrary's
+    val errorId: String = "",
+    val errorText: String = "",
 )
 
 @Immutable
@@ -291,6 +310,10 @@ internal fun skillsController(controller: SidecarSkillsViewController) = object 
         importsRead = snapshot.importsRead.toPage(),
         imports = sdkValues(snapshot.imports.len(), snapshot.imports::get, SidecarSkillImport::toUi),
         notYet = snapshot.installState == Sdk.SidecarInstallNotYet,
+        libraryRead = snapshot.libraryRead?.toPage(),
+        library = sdkValues(snapshot.librarySkills.len(), snapshot.librarySkills::get) {
+            LibrarySkill(it.key, it.name, it.description, it.repository, it.license, it.isOwned, it.getting, it.errorId, it.errorText)
+        },
     )
 }
 

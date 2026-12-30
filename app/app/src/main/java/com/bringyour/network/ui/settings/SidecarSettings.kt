@@ -40,6 +40,7 @@ enum class SidecarSetting(val id: String, @StringRes val nameId: Int) {
     Agents("agents", R.string.bot_harness_title),
     Models("models", R.string.models_title),
     Memory("memory", R.string.amp_memory),
+    Skills("skills", R.string.skills_kind_skills),
     DefaultMentor("default_mentor", R.string.amp_default),
     Widgets("widgets", R.string.widgets),
     Extenders("extenders", R.string.extenders),

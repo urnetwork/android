@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s bado haipo kwenye hifadhi ya sasa ya mtandao wako</string>
     <string name="migration_bar_review">Kagua</string>
     <string name="migration_bar_skipped">%1$s bado ipo kwenye %2$s pekee</string>
+    <string name="missing_commands">Amri zinazokosekana</string>
+    <string name="missing_commands_failed">Ripoti ya amri zinazokosekana haikuweza kusomwa.</string>
+    <string name="missing_commands_line">Hati ya msimbo inapoomba amri ambayo hatuna, iambie URnetwork jina la amri hiyo na mara ngapi. Hati yenyewe haitumwi kamwe.</string>
+    <string name="missing_commands_other">Nyingine, bila majina yake</string>
+    <string name="missing_commands_sent">Ilitumwa %1$s</string>
+    <string name="missing_commands_waiting">Inasubiri kutumwa</string>
     <string name="mock_location_active">Inasawazisha na %1$s</string>
     <string name="mock_location_disclosure_detectable">Programu zinaweza kutambua kuwa mahali ni pa kuigwa. Programu za benki, usafiri, uwasilishaji na baadhi ya michezo zinaweza kukataa kufanya kazi wakati kipengele hiki kimewashwa.</string>
     <string name="mock_location_disclosure_device_wide">Hii hubadilisha mahali panaporipotiwa kwa kila programu kwenye kifaa chako, siyo URnetwork pekee.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">Itaisha %1$s</string>
     <string name="site_sub_past_due_title">Malipo yako hayakufanikiwa</string>
     <string name="site_sub_renews_on">Itasasishwa %1$s</string>
+    <string name="skill_library_alone_unread">Maktaba ya ujuzi haikuweza kusomwa.</string>
+    <string name="skill_library_coming">Inapakua</string>
+    <string name="skill_library_delete_body">Vipindi vipya havitaitumia, na unaweza kuipakua tena. Ujuzi wako mwenyewe unabaki.</string>
+    <string name="skill_library_delete_title">Ungependa kufuta maktaba ya ujuzi?</string>
+    <string name="skill_library_error_agent">Wakala alianzisha programu hii, kwa hiyo hili haliwezi kubadilishwa hapa. Funga programu na uifungue mwenyewe, kisha ujaribu tena.</string>
+    <string name="skill_library_failed_download">Imeshindwa kupakua</string>
+    <string name="skill_library_from">Kutoka SkillHub, haujasomwa na URnetwork</string>
+    <string name="skill_library_line_unknown">Vipindi vipya vinaweza kutumia miongozo kutoka SkillHub, ambayo mawakala huifungua kazi yao inapohitaji mmoja. Utafutaji hufanyika kwenye kifaa hiki, na hakuna mtu wa URnetwork aliyeisoma.</string>
+    <string name="skill_library_not_here">Haipo kwenye kifaa hiki</string>
+    <string name="skill_library_owned">Unao tayari</string>
+    <string name="skill_library_title">Maktaba ya ujuzi</string>
+    <string name="skill_library_waiting">Inasubiri Wi-Fi</string>
     <string name="skills_an_hour">%1$s kwa saa</string>
     <string name="skills_before">ilikuwa %1$s</string>
     <string name="skills_binary">Faili ya jozi</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">Vipengee ulivyoleta</string>
     <string name="skills_model_price">Ingizo %1$s, tokeo %2$s kwa tokeni milioni moja</string>
     <string name="skills_none">Hakuna ujuzi ulioangaziwa katika toleo hili</string>
+    <string name="skills_none_found">Hakuna ujuzi ulioangaziwa unaolingana na “%1$s”.</string>
     <string name="skills_open">Fungua kipengee kilicholetwa</string>
+    <string name="skills_own">Ujuzi wako</string>
+    <string name="skills_own_failed">Ujuzi wako haukuweza kusomwa.</string>
+    <string name="skills_own_none">Bado huna ujuzi wako mwenyewe</string>
+    <string name="skills_own_remove_body">Utaondoka kwenye vifaa vyako vyote, na mawakala wako hawataupata tena. Hatua hii haiwezi kutenduliwa.</string>
+    <string name="skills_own_remove_failed">Ujuzi haukuondolewa. Jaribu tena.</string>
     <string name="skills_paste">Bandika hazina, kiunganishi au jalada</string>
     <string name="skills_phase_fetch">Inasoma faili zake</string>
     <string name="skills_phase_setup">Inasanidi</string>
@@ -9487,6 +9511,10 @@
     <plurals name="sign_out_unsaved_changes">
         <item quantity="one">Badiliko %1$d halimo kwenye hifadhi yako. Kutoka kunalifuta.</item>
         <item quantity="other">Mabadiliko %1$d hayamo kwenye hifadhi yako. Kutoka kunayafuta.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">Vipindi vipya vinaweza kutumia mwongozo %1$d kutoka SkillHub, ambao mawakala huufungua kazi yao inapouhitaji. Utafutaji hufanyika kwenye kifaa hiki, na hakuna mtu wa URnetwork aliyeusoma.</item>
+        <item quantity="other">Vipindi vipya vinaweza kutumia miongozo %1$d kutoka SkillHub, ambayo mawakala huifungua kazi yao inapohitaji mmoja. Utafutaji hufanyika kwenye kifaa hiki, na hakuna mtu wa URnetwork aliyeisoma.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">“Dai sasa” linalipiwa na URnetwork, mara moja kila siku.</item>

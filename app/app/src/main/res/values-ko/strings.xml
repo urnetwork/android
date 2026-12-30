@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s가 아직 네트워크의 현재 저장 공간에 없습니다</string>
     <string name="migration_bar_review">검토</string>
     <string name="migration_bar_skipped">%1$s은(는) 아직 %2$s에만 있습니다</string>
+    <string name="missing_commands">없는 명령어</string>
+    <string name="missing_commands_failed">없는 명령어 보고서를 읽을 수 없습니다.</string>
+    <string name="missing_commands_line">스크립트가 URnetwork에 없는 명령어를 요청하면 그 이름과 횟수를 URnetwork에 알립니다. 스크립트는 절대 보내지 않습니다.</string>
+    <string name="missing_commands_other">기타, 이름 없음</string>
+    <string name="missing_commands_sent">%1$s에 보냄</string>
+    <string name="missing_commands_waiting">전송 대기 중</string>
     <string name="mock_location_active">%1$s와(과) 동기화 중</string>
     <string name="mock_location_disclosure_detectable">앱은 위치가 모의 위치임을 감지할 수 있습니다. 은행, 차량 호출, 배달 및 일부 게임 앱은 이 기능이 켜져 있는 동안 작동을 거부할 수 있습니다.</string>
     <string name="mock_location_disclosure_device_wide">이 설정은 URnetwork뿐만 아니라 기기의 모든 앱에 보고되는 위치를 변경합니다.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">%1$s에 종료</string>
     <string name="site_sub_past_due_title">결제가 처리되지 않았습니다</string>
     <string name="site_sub_renews_on">%1$s에 갱신</string>
+    <string name="skill_library_alone_unread">스킬 라이브러리를 읽을 수 없습니다.</string>
+    <string name="skill_library_coming">다운로드 중</string>
+    <string name="skill_library_delete_body">새 세션에서는 사용하지 않으며, 다시 다운로드할 수 있습니다. 내 스킬은 그대로 남습니다.</string>
+    <string name="skill_library_delete_title">스킬 라이브러리를 삭제할까요?</string>
+    <string name="skill_library_error_agent">에이전트가 이 앱을 시작했기 때문에 여기에서 변경할 수 없습니다. 앱을 닫고 직접 연 다음 다시 시도하세요.</string>
+    <string name="skill_library_failed_download">다운로드하지 못했습니다</string>
+    <string name="skill_library_from">SkillHub에서 제공, URnetwork가 읽지 않음</string>
+    <string name="skill_library_line_unknown">새 세션에서 SkillHub의 가이드를 사용할 수 있으며, 에이전트는 작업에 필요할 때 가이드를 엽니다. 검색은 이 기기에서 이루어지고, URnetwork에서는 아무도 가이드를 읽지 않았습니다.</string>
+    <string name="skill_library_not_here">이 기기에 없음</string>
+    <string name="skill_library_owned">보유 중</string>
+    <string name="skill_library_title">스킬 라이브러리</string>
+    <string name="skill_library_waiting">Wi-Fi 대기 중</string>
     <string name="skills_an_hour">시간당 %1$s</string>
     <string name="skills_before">이전 %1$s</string>
     <string name="skills_binary">바이너리 파일</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">내가 가져온 항목</string>
     <string name="skills_model_price">입력 %1$s, 출력 %2$s(100만 토큰당)</string>
     <string name="skills_none">이 릴리스에는 추천 스킬이 없습니다</string>
+    <string name="skills_none_found">‘%1$s’에 해당하는 추천 스킬이 없습니다.</string>
     <string name="skills_open">가져온 항목 열기</string>
+    <string name="skills_own">내 스킬</string>
+    <string name="skills_own_failed">내 스킬을 읽을 수 없습니다.</string>
+    <string name="skills_own_none">아직 내 스킬이 없습니다</string>
+    <string name="skills_own_remove_body">모든 기기에서 사라지며 에이전트가 더 이상 찾을 수 없습니다. 되돌릴 수 없습니다.</string>
+    <string name="skills_own_remove_failed">스킬을 삭제하지 못했습니다. 다시 시도하세요.</string>
     <string name="skills_paste">저장소, 링크 또는 압축 파일 붙여넣기</string>
     <string name="skills_phase_fetch">파일을 읽는 중</string>
     <string name="skills_phase_setup">설정하는 중</string>
@@ -9350,6 +9374,9 @@
     </plurals>
     <plurals name="sign_out_unsaved_changes">
         <item quantity="other">변경 %1$d개가 저장 공간에 없습니다. 로그아웃하면 삭제됩니다.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="other">새 세션에서 SkillHub의 가이드 %1$d개를 사용할 수 있으며, 에이전트는 작업에 필요할 때 가이드를 엽니다. 검색은 이 기기에서 이루어지고, URnetwork에서는 아무도 가이드를 읽지 않았습니다.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="other">“지금 받기”는 URnetwork가 비용을 부담하며, %1$d일에 한 번 사용할 수 있습니다.</item>

@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s nie ma jeszcze w bieżącym magazynie Twojej sieci</string>
     <string name="migration_bar_review">Przejrzyj</string>
     <string name="migration_bar_skipped">%1$s jest nadal tylko na %2$s</string>
+    <string name="missing_commands">Brakujące polecenia</string>
+    <string name="missing_commands_failed">Nie udało się odczytać raportu o brakujących poleceniach.</string>
+    <string name="missing_commands_line">Gdy skrypt poprosi o polecenie, którego nie mamy, przekaż URnetwork jego nazwę i liczbę prób. Nigdy skrypt.</string>
+    <string name="missing_commands_other">Inne, bez nazw</string>
+    <string name="missing_commands_sent">Wysłano %1$s</string>
+    <string name="missing_commands_waiting">Czeka na wysłanie</string>
     <string name="mock_location_active">Synchronizacja z: %1$s</string>
     <string name="mock_location_disclosure_detectable">Aplikacje mogą wykryć, że lokalizacja jest symulowana. Aplikacje bankowe, przewozowe, dostawcze i niektóre gry mogą odmówić działania, gdy ta opcja jest włączona.</string>
     <string name="mock_location_disclosure_device_wide">Zmienia to lokalizację przekazywaną wszystkim aplikacjom na Twoim urządzeniu, nie tylko URnetwork.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">Kończy się %1$s</string>
     <string name="site_sub_past_due_title">Płatność nie powiodła się</string>
     <string name="site_sub_renews_on">Odnowi się %1$s</string>
+    <string name="skill_library_alone_unread">Nie udało się odczytać biblioteki umiejętności.</string>
+    <string name="skill_library_coming">Pobieranie</string>
+    <string name="skill_library_delete_body">Nowe sesje nie będą z niej korzystać, a możesz pobrać ją ponownie. Twoje własne umiejętności zostają.</string>
+    <string name="skill_library_delete_title">Usunąć bibliotekę umiejętności?</string>
+    <string name="skill_library_error_agent">Tę aplikację uruchomił agent, więc nie można tu tego zmienić. Zamknij aplikację, otwórz ją samodzielnie i spróbuj ponownie.</string>
+    <string name="skill_library_failed_download">Nie udało się pobrać</string>
+    <string name="skill_library_from">Ze SkillHub, nieczytane przez URnetwork</string>
+    <string name="skill_library_line_unknown">Nowe sesje mogą korzystać z poradników ze SkillHub, które agenci otwierają, gdy któregoś wymaga ich praca. Przeszukuje je to urządzenie, a nikt w URnetwork ich nie czytał.</string>
+    <string name="skill_library_not_here">Nie ma na tym urządzeniu</string>
+    <string name="skill_library_owned">Już masz</string>
+    <string name="skill_library_title">Biblioteka umiejętności</string>
+    <string name="skill_library_waiting">Oczekiwanie na Wi-Fi</string>
     <string name="skills_an_hour">%1$s za godzinę</string>
     <string name="skills_before">wcześniej %1$s</string>
     <string name="skills_binary">Plik binarny</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">Twoje importy</string>
     <string name="skills_model_price">%1$s za wejście, %2$s za wyjście na milion tokenów</string>
     <string name="skills_none">Brak polecanych umiejętności w tym wydaniu</string>
+    <string name="skills_none_found">Żadna polecana umiejętność nie pasuje do „%1$s”.</string>
     <string name="skills_open">Otwórz import</string>
+    <string name="skills_own">Twoje umiejętności</string>
+    <string name="skills_own_failed">Nie udało się odczytać Twoich umiejętności.</string>
+    <string name="skills_own_none">Nie masz jeszcze własnych umiejętności</string>
+    <string name="skills_own_remove_body">Zniknie ze wszystkich Twoich urządzeń, a Twoi agenci już jej nie znajdą. Tego nie można cofnąć.</string>
+    <string name="skills_own_remove_failed">Umiejętność nie została usunięta. Spróbuj ponownie.</string>
     <string name="skills_paste">Wklej repozytorium, łącze lub archiwum</string>
     <string name="skills_phase_fetch">Odczytywanie plików</string>
     <string name="skills_phase_setup">Konfigurowanie</string>
@@ -9761,6 +9785,12 @@
         <item quantity="few">%1$d zmiany nie są w Twojej przestrzeni. Wylogowanie je usunie.</item>
         <item quantity="many">%1$d zmian nie ma w Twojej przestrzeni. Wylogowanie je usunie.</item>
         <item quantity="other">%1$d zmiany nie ma w Twojej przestrzeni. Wylogowanie je usunie.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">Nowe sesje mogą korzystać z %1$d poradnika ze SkillHub, który agenci otwierają, gdy wymaga go ich praca. Przeszukuje go to urządzenie, a nikt w URnetwork go nie czytał.</item>
+        <item quantity="few">Nowe sesje mogą korzystać z %1$d poradników ze SkillHub, które agenci otwierają, gdy któregoś wymaga ich praca. Przeszukuje je to urządzenie, a nikt w URnetwork ich nie czytał.</item>
+        <item quantity="many">Nowe sesje mogą korzystać z %1$d poradników ze SkillHub, które agenci otwierają, gdy któregoś wymaga ich praca. Przeszukuje je to urządzenie, a nikt w URnetwork ich nie czytał.</item>
+        <item quantity="other">Nowe sesje mogą korzystać z %1$d poradnika ze SkillHub, które agenci otwierają, gdy któregoś wymaga ich praca. Przeszukuje je to urządzenie, a nikt w URnetwork ich nie czytał.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">Za „Odbierz teraz” płaci URnetwork, raz dziennie.</item>

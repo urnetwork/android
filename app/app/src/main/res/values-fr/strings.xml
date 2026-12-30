@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s ne sont pas encore dans le stockage actuel de votre réseau</string>
     <string name="migration_bar_review">Vérifier</string>
     <string name="migration_bar_skipped">%1$s est toujours uniquement sur %2$s</string>
+    <string name="missing_commands">Commandes manquantes</string>
+    <string name="missing_commands_failed">Impossible de lire le rapport des commandes manquantes.</string>
+    <string name="missing_commands_line">Quand un script demande une commande que nous n’avons pas, indiquer à URnetwork son nom et le nombre de fois. Jamais le script.</string>
+    <string name="missing_commands_other">Autres, sans leur nom</string>
+    <string name="missing_commands_sent">Envoyé le %1$s</string>
+    <string name="missing_commands_waiting">En attente d’envoi</string>
     <string name="mock_location_active">Synchronisation avec %1$s</string>
     <string name="mock_location_disclosure_detectable">Les applications peuvent détecter que la position est fictive. Les applications bancaires, de VTC, de livraison et certains jeux peuvent refuser de fonctionner tant que cette option est activée.</string>
     <string name="mock_location_disclosure_device_wide">Cela modifie la position communiquée à toutes les applications de votre appareil, pas seulement à URnetwork.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">Se termine le %1$s</string>
     <string name="site_sub_past_due_title">Votre paiement n’a pas abouti</string>
     <string name="site_sub_renews_on">Renouvellement le %1$s</string>
+    <string name="skill_library_alone_unread">Impossible de lire la bibliothèque de compétences.</string>
+    <string name="skill_library_coming">Téléchargement</string>
+    <string name="skill_library_delete_body">Les nouvelles sessions ne l’utiliseront pas, et vous pouvez la télécharger à nouveau. Vos propres compétences restent.</string>
+    <string name="skill_library_delete_title">Supprimer la bibliothèque de compétences ?</string>
+    <string name="skill_library_error_agent">Un agent a lancé cette application, elle ne peut donc pas modifier ce réglage. Fermez-la, ouvrez-la vous-même, puis réessayez.</string>
+    <string name="skill_library_failed_download">Échec du téléchargement</string>
+    <string name="skill_library_from">De SkillHub, non lues par URnetwork</string>
+    <string name="skill_library_line_unknown">Les nouvelles sessions peuvent utiliser des guides de SkillHub, que les agents ouvrent quand leur travail en demande un. La recherche se fait sur cet appareil, et personne chez URnetwork ne les a lus.</string>
+    <string name="skill_library_not_here">Pas sur cet appareil</string>
+    <string name="skill_library_owned">Déjà à vous</string>
+    <string name="skill_library_title">Bibliothèque de compétences</string>
+    <string name="skill_library_waiting">En attente du Wi-Fi</string>
     <string name="skills_an_hour">%1$s par heure</string>
     <string name="skills_before">avant : %1$s</string>
     <string name="skills_binary">Fichier binaire</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">Vos importations</string>
     <string name="skills_model_price">%1$s en entrée, %2$s en sortie par million de jetons</string>
     <string name="skills_none">Aucune compétence à la une dans cette version</string>
+    <string name="skills_none_found">Aucune compétence à la une ne correspond à « %1$s ».</string>
     <string name="skills_open">Ouvrir l’importation</string>
+    <string name="skills_own">Vos compétences</string>
+    <string name="skills_own_failed">Impossible de lire vos compétences.</string>
+    <string name="skills_own_none">Pas encore de compétences à vous</string>
+    <string name="skills_own_remove_body">Elle disparaît de tous vos appareils, et vos agents ne la trouvent plus. Cette action est irréversible.</string>
+    <string name="skills_own_remove_failed">La compétence n’a pas été supprimée. Réessayez.</string>
     <string name="skills_paste">Collez un dépôt, un lien ou une archive</string>
     <string name="skills_phase_fetch">Lecture de ses fichiers</string>
     <string name="skills_phase_setup">Installation en cours</string>
@@ -9487,6 +9511,10 @@
     <plurals name="sign_out_unsaved_changes">
         <item quantity="one">%1$d modification n’est pas dans votre stockage. La déconnexion la supprime.</item>
         <item quantity="other">%1$d modifications ne sont pas dans votre stockage. La déconnexion les supprime.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">Les nouvelles sessions peuvent utiliser %1$d guide de SkillHub, que les agents ouvrent quand leur travail le demande. La recherche se fait sur cet appareil, et personne chez URnetwork ne l’a lu.</item>
+        <item quantity="other">Les nouvelles sessions peuvent utiliser %1$d guides de SkillHub, que les agents ouvrent quand leur travail en demande un. La recherche se fait sur cet appareil, et personne chez URnetwork ne les a lus.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">« Réclamer maintenant » est payé par URnetwork, une fois par jour.</item>

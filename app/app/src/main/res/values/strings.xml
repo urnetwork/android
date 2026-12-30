@@ -4433,6 +4433,12 @@
     <string name="migration_bar_outside">%1$s isn’t in your network’s current store yet</string>
     <string name="migration_bar_review">Review</string>
     <string name="migration_bar_skipped">%1$s is still only on %2$s</string>
+    <string name="missing_commands">Missing commands</string>
+    <string name="missing_commands_failed">The report of missing commands couldn’t be read.</string>
+    <string name="missing_commands_line">When a script asks for a command we don’t have, tell URnetwork its name and how often. Never the script.</string>
+    <string name="missing_commands_other">Others, without their names</string>
+    <string name="missing_commands_sent">Sent %1$s</string>
+    <string name="missing_commands_waiting">Waiting to be sent</string>
     <string name="mock_location_active">Syncing with %1$s</string>
     <string name="mock_location_disclosure_detectable">Apps can tell the location is simulated. Banking, ride-hailing, delivery and some game apps may refuse to work while this is on.</string>
     <string name="mock_location_disclosure_device_wide">This changes the location reported to every app on your device, not just URnetwork.</string>
@@ -6714,6 +6720,18 @@
     <string name="site_sub_ends_on">Ends on %1$s</string>
     <string name="site_sub_past_due_title">Your payment didn\'t go through</string>
     <string name="site_sub_renews_on">Renews on %1$s</string>
+    <string name="skill_library_alone_unread">The skill library couldn’t be read.</string>
+    <string name="skill_library_coming">Downloading</string>
+    <string name="skill_library_delete_body">New sessions won’t use it, and you can download it again. Your own skills stay.</string>
+    <string name="skill_library_delete_title">Delete the skill library?</string>
+    <string name="skill_library_error_agent">An agent started this app, so it can’t change this. Close the app and open it yourself, then try again.</string>
+    <string name="skill_library_failed_download">Couldn’t download</string>
+    <string name="skill_library_from">From SkillHub, not read by URnetwork</string>
+    <string name="skill_library_line_unknown">New sessions can use guides from SkillHub, which agents open when their work needs one. This device searches them, and nobody at URnetwork read them.</string>
+    <string name="skill_library_not_here">Not on this device</string>
+    <string name="skill_library_owned">Yours</string>
+    <string name="skill_library_title">Skill library</string>
+    <string name="skill_library_waiting">Waiting for Wi-Fi</string>
     <string name="skills_an_hour">%1$s an hour</string>
     <string name="skills_before">was %1$s</string>
     <string name="skills_binary">Binary file</string>
@@ -6757,7 +6775,13 @@
     <string name="skills_mine">Your imports</string>
     <string name="skills_model_price">%1$s in, %2$s out per million tokens</string>
     <string name="skills_none">No featured skills in this release</string>
+    <string name="skills_none_found">No featured skill matches “%1$s”.</string>
     <string name="skills_open">Open the import</string>
+    <string name="skills_own">Your skills</string>
+    <string name="skills_own_failed">Your skills couldn’t be read.</string>
+    <string name="skills_own_none">No skills of your own yet</string>
+    <string name="skills_own_remove_body">It goes from all your devices, and your agents no longer find it. This can’t be undone.</string>
+    <string name="skills_own_remove_failed">The skill wasn’t removed. Try again.</string>
     <string name="skills_paste">Paste a repo, a link or an archive</string>
     <string name="skills_phase_fetch">Reading its files</string>
     <string name="skills_phase_setup">Setting up</string>
@@ -9516,6 +9540,10 @@
     <plurals name="sign_out_unsaved_changes">
         <item quantity="one">%1$d change isn’t in your storage. Signing out deletes it.</item>
         <item quantity="other">%1$d changes aren’t in your storage. Signing out deletes them.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">New sessions can use %1$d guide from SkillHub, which agents open when their work needs it. This device searches it, and nobody at URnetwork read it.</item>
+        <item quantity="other">New sessions can use %1$d guides from SkillHub, which agents open when their work needs one. This device searches them, and nobody at URnetwork read them.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">Claim now is paid by URnetwork, once a day.</item>

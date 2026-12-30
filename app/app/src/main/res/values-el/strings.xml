@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s δεν βρίσκονται ακόμη στον τρέχοντα χώρο αποθήκευσης του δικτύου σας</string>
     <string name="migration_bar_review">Έλεγχος</string>
     <string name="migration_bar_skipped">Το %1$s βρίσκεται ακόμη μόνο στο %2$s</string>
+    <string name="missing_commands">Εντολές που λείπουν</string>
+    <string name="missing_commands_failed">Δεν ήταν δυνατή η ανάγνωση της αναφοράς για τις εντολές που λείπουν.</string>
+    <string name="missing_commands_line">Όταν ένα σενάριο ζητά μια εντολή που δεν έχουμε, να μαθαίνει το URnetwork το όνομά της και πόσο συχνά. Ποτέ το σενάριο.</string>
+    <string name="missing_commands_other">Άλλες, χωρίς τα ονόματά τους</string>
+    <string name="missing_commands_sent">Στάλθηκε %1$s</string>
+    <string name="missing_commands_waiting">Αναμονή για αποστολή</string>
     <string name="mock_location_active">Συγχρονισμός με %1$s</string>
     <string name="mock_location_disclosure_detectable">Οι εφαρμογές μπορούν να αντιληφθούν ότι η τοποθεσία είναι εικονική. Εφαρμογές τραπεζών, μεταφορών, παράδοσης και ορισμένα παιχνίδια ενδέχεται να αρνηθούν να λειτουργήσουν όσο αυτό είναι ενεργό.</string>
     <string name="mock_location_disclosure_device_wide">Αυτό αλλάζει την τοποθεσία που αναφέρεται σε κάθε εφαρμογή στη συσκευή σας, όχι μόνο στο URnetwork.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">Λήγει στις %1$s</string>
     <string name="site_sub_past_due_title">Η πληρωμή σας δεν ολοκληρώθηκε</string>
     <string name="site_sub_renews_on">Ανανεώνεται στις %1$s</string>
+    <string name="skill_library_alone_unread">Δεν ήταν δυνατή η ανάγνωση της βιβλιοθήκης δεξιοτήτων.</string>
+    <string name="skill_library_coming">Λήψη</string>
+    <string name="skill_library_delete_body">Οι νέες συνεδρίες δεν θα τη χρησιμοποιούν και μπορείτε να την κατεβάσετε ξανά. Οι δικές σας δεξιότητες μένουν.</string>
+    <string name="skill_library_delete_title">Διαγραφή της βιβλιοθήκης δεξιοτήτων;</string>
+    <string name="skill_library_error_agent">Ένας πράκτορας άνοιξε αυτή την εφαρμογή, οπότε αυτό δεν αλλάζει εδώ. Κλείστε την εφαρμογή, ανοίξτε την εσείς και δοκιμάστε ξανά.</string>
+    <string name="skill_library_failed_download">Η λήψη απέτυχε</string>
+    <string name="skill_library_from">Από το SkillHub, δεν τις έχει διαβάσει το URnetwork</string>
+    <string name="skill_library_line_unknown">Οι νέες συνεδρίες μπορούν να χρησιμοποιούν οδηγούς από το SkillHub, που οι πράκτορες ανοίγουν όταν η δουλειά τους χρειάζεται κάποιον. Η αναζήτηση γίνεται σε αυτή τη συσκευή και κανείς στο URnetwork δεν τους έχει διαβάσει.</string>
+    <string name="skill_library_not_here">Όχι σε αυτή τη συσκευή</string>
+    <string name="skill_library_owned">Την έχετε</string>
+    <string name="skill_library_title">Βιβλιοθήκη δεξιοτήτων</string>
+    <string name="skill_library_waiting">Αναμονή για Wi-Fi</string>
     <string name="skills_an_hour">%1$s ανά ώρα</string>
     <string name="skills_before">ήταν %1$s</string>
     <string name="skills_binary">Δυαδικό αρχείο</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">Οι εισαγωγές σας</string>
     <string name="skills_model_price">%1$s είσοδος, %2$s έξοδος ανά εκατομμύριο tokens</string>
     <string name="skills_none">Δεν υπάρχουν επιλεγμένες δεξιότητες σε αυτή την έκδοση</string>
+    <string name="skills_none_found">Καμία επιλεγμένη δεξιότητα δεν ταιριάζει με «%1$s».</string>
     <string name="skills_open">Άνοιγμα της εισαγωγής</string>
+    <string name="skills_own">Οι δεξιότητές σας</string>
+    <string name="skills_own_failed">Δεν ήταν δυνατή η ανάγνωση των δεξιοτήτων σας.</string>
+    <string name="skills_own_none">Δεν έχετε ακόμα δικές σας δεξιότητες</string>
+    <string name="skills_own_remove_body">Φεύγει από όλες τις συσκευές σας και οι πράκτορές σας δεν τη βρίσκουν πια. Αυτό δεν αναιρείται.</string>
+    <string name="skills_own_remove_failed">Η δεξιότητα δεν αφαιρέθηκε. Δοκιμάστε ξανά.</string>
     <string name="skills_paste">Επικολλήστε αποθετήριο, σύνδεσμο ή αρχείο</string>
     <string name="skills_phase_fetch">Ανάγνωση των αρχείων της</string>
     <string name="skills_phase_setup">Εγκατάσταση σε εξέλιξη</string>
@@ -9487,6 +9511,10 @@
     <plurals name="sign_out_unsaved_changes">
         <item quantity="one">%1$d αλλαγή δεν είναι στον χώρο αποθήκευσής σας. Η αποσύνδεση τη διαγράφει.</item>
         <item quantity="other">%1$d αλλαγές δεν είναι στον χώρο αποθήκευσής σας. Η αποσύνδεση τις διαγράφει.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">Οι νέες συνεδρίες μπορούν να χρησιμοποιούν %1$d οδηγό από το SkillHub, που οι πράκτορες ανοίγουν όταν τον χρειάζεται η δουλειά τους. Η αναζήτηση γίνεται σε αυτή τη συσκευή και κανείς στο URnetwork δεν τον έχει διαβάσει.</item>
+        <item quantity="other">Οι νέες συνεδρίες μπορούν να χρησιμοποιούν %1$d οδηγούς από το SkillHub, που οι πράκτορες ανοίγουν όταν η δουλειά τους χρειάζεται κάποιον. Η αναζήτηση γίνεται σε αυτή τη συσκευή και κανείς στο URnetwork δεν τους έχει διαβάσει.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">Το «Διεκδίκηση τώρα» πληρώνεται από το URnetwork, μία φορά την ημέρα.</item>

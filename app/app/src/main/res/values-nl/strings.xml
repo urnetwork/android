@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s staat nog niet in de huidige opslag van je netwerk</string>
     <string name="migration_bar_review">Bekijken</string>
     <string name="migration_bar_skipped">%1$s staat nog steeds alleen op %2$s</string>
+    <string name="missing_commands">Ontbrekende opdrachten</string>
+    <string name="missing_commands_failed">Het rapport over ontbrekende opdrachten kon niet worden gelezen.</string>
+    <string name="missing_commands_line">Als een script om een opdracht vraagt die we niet hebben, krijgt URnetwork de naam ervan en hoe vaak. Nooit het script.</string>
+    <string name="missing_commands_other">Andere, zonder hun naam</string>
+    <string name="missing_commands_sent">Verstuurd op %1$s</string>
+    <string name="missing_commands_waiting">Wacht op verzending</string>
     <string name="mock_location_active">Synchroniseren met %1$s</string>
     <string name="mock_location_disclosure_detectable">Apps kunnen merken dat de locatie gesimuleerd is. Bank-, taxi-, bezorg- en sommige game-apps werken mogelijk niet zolang dit aanstaat.</string>
     <string name="mock_location_disclosure_device_wide">Dit verandert de locatie die aan elke app op je apparaat wordt doorgegeven, niet alleen aan URnetwork.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">Eindigt op %1$s</string>
     <string name="site_sub_past_due_title">Je betaling is niet gelukt</string>
     <string name="site_sub_renews_on">Wordt verlengd op %1$s</string>
+    <string name="skill_library_alone_unread">De vaardighedenbibliotheek kon niet worden gelezen.</string>
+    <string name="skill_library_coming">Downloaden</string>
+    <string name="skill_library_delete_body">Nieuwe sessies gebruiken hem niet meer en je kunt hem opnieuw downloaden. Je eigen vaardigheden blijven.</string>
+    <string name="skill_library_delete_title">De vaardighedenbibliotheek verwijderen?</string>
+    <string name="skill_library_error_agent">Een agent heeft deze app gestart, dus hier kun je dit niet wijzigen. Sluit de app, open hem zelf en probeer het opnieuw.</string>
+    <string name="skill_library_failed_download">Downloaden mislukt</string>
+    <string name="skill_library_from">Van SkillHub, niet gelezen door URnetwork</string>
+    <string name="skill_library_line_unknown">Nieuwe sessies kunnen handleidingen van SkillHub gebruiken, die agents openen als hun werk er een nodig heeft. Dit apparaat doorzoekt ze en niemand bij URnetwork heeft ze gelezen.</string>
+    <string name="skill_library_not_here">Niet op dit apparaat</string>
+    <string name="skill_library_owned">Al van jou</string>
+    <string name="skill_library_title">Vaardighedenbibliotheek</string>
+    <string name="skill_library_waiting">Wacht op wifi</string>
     <string name="skills_an_hour">%1$s per uur</string>
     <string name="skills_before">was %1$s</string>
     <string name="skills_binary">Binair bestand</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">Je imports</string>
     <string name="skills_model_price">%1$s invoer, %2$s uitvoer per miljoen tokens</string>
     <string name="skills_none">Geen uitgelichte vaardigheden in deze versie</string>
+    <string name="skills_none_found">Geen uitgelichte vaardigheid komt overeen met “%1$s”.</string>
     <string name="skills_open">Import openen</string>
+    <string name="skills_own">Je vaardigheden</string>
+    <string name="skills_own_failed">Je vaardigheden konden niet worden gelezen.</string>
+    <string name="skills_own_none">Nog geen eigen vaardigheden</string>
+    <string name="skills_own_remove_body">De vaardigheid verdwijnt van al je apparaten en je agents vinden haar niet meer. Dit kan niet ongedaan worden gemaakt.</string>
+    <string name="skills_own_remove_failed">De vaardigheid is niet verwijderd. Probeer het opnieuw.</string>
     <string name="skills_paste">Plak een repository, link of archief</string>
     <string name="skills_phase_fetch">Bestanden worden gelezen</string>
     <string name="skills_phase_setup">Wordt ingesteld</string>
@@ -9487,6 +9511,10 @@
     <plurals name="sign_out_unsaved_changes">
         <item quantity="one">%1$d wijziging staat niet in je opslag. Als je uitlogt, wordt die verwijderd.</item>
         <item quantity="other">%1$d wijzigingen staan niet in je opslag. Als je uitlogt, worden ze verwijderd.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">Nieuwe sessies kunnen %1$d handleiding van SkillHub gebruiken, die agents openen als hun werk die nodig heeft. Dit apparaat doorzoekt haar en niemand bij URnetwork heeft haar gelezen.</item>
+        <item quantity="other">Nieuwe sessies kunnen %1$d handleidingen van SkillHub gebruiken, die agents openen als hun werk er een nodig heeft. Dit apparaat doorzoekt ze en niemand bij URnetwork heeft ze gelezen.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">‘Nu opeisen’ wordt betaald door URnetwork, één keer per dag.</item>

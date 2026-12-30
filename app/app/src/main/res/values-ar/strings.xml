@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s ليست في مخزن شبكتك الحالي بعد</string>
     <string name="migration_bar_review">مراجعة</string>
     <string name="migration_bar_skipped">%1$s لا يزال على %2$s فقط</string>
+    <string name="missing_commands">أوامر غير متوفرة</string>
+    <string name="missing_commands_failed">تعذّرت قراءة تقرير الأوامر غير المتوفرة.</string>
+    <string name="missing_commands_line">عندما يطلب نص برمجي أمرًا ليس لدينا، أخبر URnetwork باسمه وعدد المرات. ولا يُرسل النص البرمجي أبدًا.</string>
+    <string name="missing_commands_other">أوامر أخرى، من دون أسمائها</string>
+    <string name="missing_commands_sent">أُرسل في %1$s</string>
+    <string name="missing_commands_waiting">في انتظار الإرسال</string>
     <string name="mock_location_active">تتم المزامنة مع %1$s</string>
     <string name="mock_location_disclosure_detectable">يمكن للتطبيقات معرفة أن الموقع وهمي. قد ترفض تطبيقات البنوك وطلب سيارات الأجرة والتوصيل وبعض الألعاب العمل أثناء تفعيل هذه الميزة.</string>
     <string name="mock_location_disclosure_device_wide">يؤدي هذا إلى تغيير الموقع الذي يظهر لجميع التطبيقات على جهازك، وليس URnetwork فقط.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">ينتهي في %1$s</string>
     <string name="site_sub_past_due_title">لم تنجح عملية الدفع</string>
     <string name="site_sub_renews_on">يتجدد في %1$s</string>
+    <string name="skill_library_alone_unread">تعذّرت قراءة مكتبة المهارات.</string>
+    <string name="skill_library_coming">جارٍ التنزيل</string>
+    <string name="skill_library_delete_body">لن تستخدمها الجلسات الجديدة، ويمكنك تنزيلها مرة أخرى. تبقى مهاراتك الخاصة.</string>
+    <string name="skill_library_delete_title">هل تريد حذف مكتبة المهارات؟</string>
+    <string name="skill_library_error_agent">شغّل وكيل هذا التطبيق، لذلك لا يمكن تغيير هذا هنا. أغلق التطبيق وافتحه بنفسك، ثم حاول مرة أخرى.</string>
+    <string name="skill_library_failed_download">تعذّر التنزيل</string>
+    <string name="skill_library_from">من SkillHub، ولم تقرأها URnetwork</string>
+    <string name="skill_library_line_unknown">يمكن للجلسات الجديدة استخدام أدلة من SkillHub، يفتحها الوكلاء عندما يحتاج عملهم إلى أحدها. يجري البحث فيها على هذا الجهاز، ولم يقرأها أحد في URnetwork.</string>
+    <string name="skill_library_not_here">ليست على هذا الجهاز</string>
+    <string name="skill_library_owned">لديك</string>
+    <string name="skill_library_title">مكتبة المهارات</string>
+    <string name="skill_library_waiting">في انتظار Wi-Fi</string>
     <string name="skills_an_hour">%1$s في الساعة</string>
     <string name="skills_before">كان %1$s</string>
     <string name="skills_binary">ملف ثنائي</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">العناصر التي استوردتها</string>
     <string name="skills_model_price">إدخال %1$s، إخراج %2$s لكل مليون رمز</string>
     <string name="skills_none">لا توجد مهارات مميزة في هذا الإصدار</string>
+    <string name="skills_none_found">لا توجد مهارة مميزة تطابق «%1$s».</string>
     <string name="skills_open">فتح العنصر المستورد</string>
+    <string name="skills_own">مهاراتك</string>
+    <string name="skills_own_failed">تعذّرت قراءة مهاراتك.</string>
+    <string name="skills_own_none">لا توجد مهارات خاصة بك بعد</string>
+    <string name="skills_own_remove_body">تُزال من جميع أجهزتك، ولن يجدها وكلاؤك بعد ذلك. لا يمكن التراجع عن ذلك.</string>
+    <string name="skills_own_remove_failed">لم تتم إزالة المهارة. حاول مرة أخرى.</string>
     <string name="skills_paste">ألصق مستودعًا أو رابطًا أو أرشيفًا</string>
     <string name="skills_phase_fetch">جارٍ قراءة الملفات</string>
     <string name="skills_phase_setup">جارٍ الإعداد</string>
@@ -10035,6 +10059,14 @@
         <item quantity="few">%1$d تغييرات ليست في تخزينك. يؤدي تسجيل الخروج إلى حذفها.</item>
         <item quantity="many">%1$d تغييرًا ليست في تخزينك. يؤدي تسجيل الخروج إلى حذفها.</item>
         <item quantity="other">%1$d تغيير ليست في تخزينك. يؤدي تسجيل الخروج إلى حذفها.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="zero">يمكن للجلسات الجديدة استخدام %1$d دليل من SkillHub، يفتحها الوكلاء عندما يحتاج عملهم إلى أحدها. يجري البحث فيها على هذا الجهاز، ولم يقرأها أحد في URnetwork.</item>
+        <item quantity="one">يمكن للجلسات الجديدة استخدام دليل واحد من SkillHub، يفتحه الوكلاء عندما يحتاج عملهم إليه. يجري البحث فيه على هذا الجهاز، ولم يقرأه أحد في URnetwork.</item>
+        <item quantity="two">يمكن للجلسات الجديدة استخدام دليلين من SkillHub، يفتحهما الوكلاء عندما يحتاج عملهم إلى أحدهما. يجري البحث فيهما على هذا الجهاز، ولم يقرأهما أحد في URnetwork.</item>
+        <item quantity="few">يمكن للجلسات الجديدة استخدام %1$d أدلة من SkillHub، يفتحها الوكلاء عندما يحتاج عملهم إلى أحدها. يجري البحث فيها على هذا الجهاز، ولم يقرأها أحد في URnetwork.</item>
+        <item quantity="many">يمكن للجلسات الجديدة استخدام %1$d دليلًا من SkillHub، يفتحها الوكلاء عندما يحتاج عملهم إلى أحدها. يجري البحث فيها على هذا الجهاز، ولم يقرأها أحد في URnetwork.</item>
+        <item quantity="other">يمكن للجلسات الجديدة استخدام %1$d دليل من SkillHub، يفتحها الوكلاء عندما يحتاج عملهم إلى أحدها. يجري البحث فيها على هذا الجهاز، ولم يقرأها أحد في URnetwork.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="zero">«المطالبة الآن» على حساب URnetwork، مرة كل %1$d يوم.</item>

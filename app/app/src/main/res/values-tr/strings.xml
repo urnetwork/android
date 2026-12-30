@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s henüz ağınızın geçerli deposunda değil</string>
     <string name="migration_bar_review">İncele</string>
     <string name="migration_bar_skipped">%1$s hâlâ yalnızca %2$s üzerinde</string>
+    <string name="missing_commands">Eksik komutlar</string>
+    <string name="missing_commands_failed">Eksik komut raporu okunamadı.</string>
+    <string name="missing_commands_line">Bir betik bizde olmayan bir komut istediğinde, komutun adını ve kaç kez istendiğini URnetwork’e bildir. Betiğin kendisini asla.</string>
+    <string name="missing_commands_other">Diğerleri, adları olmadan</string>
+    <string name="missing_commands_sent">Gönderildi: %1$s</string>
+    <string name="missing_commands_waiting">Gönderilmeyi bekliyor</string>
     <string name="mock_location_active">%1$s ile senkronize ediliyor</string>
     <string name="mock_location_disclosure_detectable">Uygulamalar konumun simüle edildiğini anlayabilir. Bu özellik açıkken bankacılık, araç çağırma, teslimat ve bazı oyun uygulamaları çalışmayı reddedebilir.</string>
     <string name="mock_location_disclosure_device_wide">Bu, yalnızca URnetwork\'e değil, cihazınızdaki tüm uygulamalara bildirilen konumu değiştirir.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">%1$s tarihinde sona erecek</string>
     <string name="site_sub_past_due_title">Ödemeniz başarısız oldu</string>
     <string name="site_sub_renews_on">%1$s tarihinde yenilenecek</string>
+    <string name="skill_library_alone_unread">Beceri kitaplığı okunamadı.</string>
+    <string name="skill_library_coming">İndiriliyor</string>
+    <string name="skill_library_delete_body">Yeni oturumlar onu kullanmaz ve yeniden indirebilirsiniz. Kendi becerileriniz kalır.</string>
+    <string name="skill_library_delete_title">Beceri kitaplığı silinsin mi?</string>
+    <string name="skill_library_error_agent">Bu uygulamayı bir ajan başlattı, bu yüzden bu ayar burada değiştirilemez. Uygulamayı kapatıp kendiniz açın, sonra tekrar deneyin.</string>
+    <string name="skill_library_failed_download">İndirilemedi</string>
+    <string name="skill_library_from">SkillHub’dan, URnetwork tarafından okunmadı</string>
+    <string name="skill_library_line_unknown">Yeni oturumlar SkillHub’daki kılavuzları kullanabilir; ajanlar bunları işleri gerektirdiğinde açar. Arama bu cihazda yapılır ve URnetwork’te kimse bunları okumadı.</string>
+    <string name="skill_library_not_here">Bu cihazda değil</string>
+    <string name="skill_library_owned">Sizde var</string>
+    <string name="skill_library_title">Beceri kitaplığı</string>
+    <string name="skill_library_waiting">Wi-Fi bekleniyor</string>
     <string name="skills_an_hour">Saat başına %1$s</string>
     <string name="skills_before">önceki %1$s</string>
     <string name="skills_binary">İkili dosya</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">İçe aktardıklarınız</string>
     <string name="skills_model_price">Milyon token başına %1$s girdi, %2$s çıktı</string>
     <string name="skills_none">Bu sürümde öne çıkan beceri yok</string>
+    <string name="skills_none_found">“%1$s” ile eşleşen öne çıkan beceri yok.</string>
     <string name="skills_open">İçe aktarılanı aç</string>
+    <string name="skills_own">Becerileriniz</string>
+    <string name="skills_own_failed">Becerileriniz okunamadı.</string>
+    <string name="skills_own_none">Henüz kendi beceriniz yok</string>
+    <string name="skills_own_remove_body">Tüm cihazlarınızdan kaldırılır ve ajanlarınız onu artık bulamaz. Bu işlem geri alınamaz.</string>
+    <string name="skills_own_remove_failed">Beceri kaldırılamadı. Tekrar deneyin.</string>
     <string name="skills_paste">Depo, bağlantı veya arşiv yapıştırın</string>
     <string name="skills_phase_fetch">Dosyaları okunuyor</string>
     <string name="skills_phase_setup">Kuruluyor</string>
@@ -9487,6 +9511,10 @@
     <plurals name="sign_out_unsaved_changes">
         <item quantity="one">%1$d değişiklik depolama alanınızda değil. Çıkış yapmak onu siler.</item>
         <item quantity="other">%1$d değişiklik depolama alanınızda değil. Çıkış yapmak onları siler.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">Yeni oturumlar SkillHub’daki %1$d kılavuzu kullanabilir; ajanlar onu işleri gerektirdiğinde açar. Arama bu cihazda yapılır ve URnetwork’te kimse onu okumadı.</item>
+        <item quantity="other">Yeni oturumlar SkillHub’daki %1$d kılavuzu kullanabilir; ajanlar bunları işleri gerektirdiğinde açar. Arama bu cihazda yapılır ve URnetwork’te kimse bunları okumadı.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">“Şimdi talep et” işleminin ücretini URnetwork öder; günde bir kez kullanılabilir.</item>

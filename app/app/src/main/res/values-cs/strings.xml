@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s ještě není v aktuálním úložišti vaší sítě</string>
     <string name="migration_bar_review">Zkontrolovat</string>
     <string name="migration_bar_skipped">%1$s je stále jen na %2$s</string>
+    <string name="missing_commands">Chybějící příkazy</string>
+    <string name="missing_commands_failed">Hlášení o chybějících příkazech se nepodařilo načíst.</string>
+    <string name="missing_commands_line">Když skript požádá o příkaz, který nemáme, sdělit URnetwork jeho název a jak často. Skript nikdy.</string>
+    <string name="missing_commands_other">Ostatní, bez názvů</string>
+    <string name="missing_commands_sent">Odesláno %1$s</string>
+    <string name="missing_commands_waiting">Čeká na odeslání</string>
     <string name="mock_location_active">Synchronizace: %1$s</string>
     <string name="mock_location_disclosure_detectable">Aplikace dokážou poznat, že jde o simulovanou polohu. Bankovní aplikace, aplikace pro objednávání jízd a rozvoz i některé hry mohou při zapnutí této funkce odmítnout fungovat.</string>
     <string name="mock_location_disclosure_device_wide">Tím se změní poloha hlášená všem aplikacím ve vašem zařízení, nejen aplikaci URnetwork.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">Končí %1$s</string>
     <string name="site_sub_past_due_title">Vaše platba neproběhla</string>
     <string name="site_sub_renews_on">Obnoví se %1$s</string>
+    <string name="skill_library_alone_unread">Knihovnu dovedností se nepodařilo načíst.</string>
+    <string name="skill_library_coming">Stahování</string>
+    <string name="skill_library_delete_body">Nové relace ji nebudou používat a můžete ji stáhnout znovu. Vaše vlastní dovednosti zůstanou.</string>
+    <string name="skill_library_delete_title">Smazat knihovnu dovedností?</string>
+    <string name="skill_library_error_agent">Tuto aplikaci spustil agent, takže to tu nelze změnit. Zavřete ji, otevřete ji sami a zkuste to znovu.</string>
+    <string name="skill_library_failed_download">Stažení se nezdařilo</string>
+    <string name="skill_library_from">Ze SkillHubu, URnetwork je nečetl</string>
+    <string name="skill_library_line_unknown">Nové relace mohou používat návody ze SkillHubu, které agenti otevřou, když některý při práci potřebují. Prohledává je toto zařízení a nikdo z URnetwork je nečetl.</string>
+    <string name="skill_library_not_here">Není na tomto zařízení</string>
+    <string name="skill_library_owned">Už máte</string>
+    <string name="skill_library_title">Knihovna dovedností</string>
+    <string name="skill_library_waiting">Čeká se na Wi-Fi</string>
     <string name="skills_an_hour">%1$s za hodinu</string>
     <string name="skills_before">dříve %1$s</string>
     <string name="skills_binary">Binární soubor</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">Vaše importy</string>
     <string name="skills_model_price">%1$s vstup, %2$s výstup za milion tokenů</string>
     <string name="skills_none">V tomto vydání nejsou žádné vybrané dovednosti</string>
+    <string name="skills_none_found">Výrazu „%1$s“ neodpovídá žádná vybraná dovednost.</string>
     <string name="skills_open">Otevřít import</string>
+    <string name="skills_own">Vaše dovednosti</string>
+    <string name="skills_own_failed">Vaše dovednosti se nepodařilo načíst.</string>
+    <string name="skills_own_none">Zatím nemáte žádné vlastní dovednosti</string>
+    <string name="skills_own_remove_body">Zmizí ze všech vašich zařízení a vaši agenti ji už nenajdou. Tuto akci nelze vrátit zpět.</string>
+    <string name="skills_own_remove_failed">Dovednost nebyla odebrána. Zkuste to znovu.</string>
     <string name="skills_paste">Vložte repozitář, odkaz nebo archiv</string>
     <string name="skills_phase_fetch">Čtení souborů</string>
     <string name="skills_phase_setup">Probíhá nastavení</string>
@@ -9761,6 +9785,12 @@
         <item quantity="few">%1$d změny nejsou ve vašem úložišti. Odhlášením se smažou.</item>
         <item quantity="many">%1$d změny není ve vašem úložišti. Odhlášením se smaže.</item>
         <item quantity="other">%1$d změn není ve vašem úložišti. Odhlášením se smažou.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">Nové relace mohou používat %1$d návod ze SkillHubu, který agenti otevřou, když ho při práci potřebují. Prohledává ho toto zařízení a nikdo z URnetwork ho nečetl.</item>
+        <item quantity="few">Nové relace mohou používat %1$d návody ze SkillHubu, které agenti otevřou, když některý při práci potřebují. Prohledává je toto zařízení a nikdo z URnetwork je nečetl.</item>
+        <item quantity="many">Nové relace mohou používat %1$d návodu ze SkillHubu, které agenti otevřou, když některý při práci potřebují. Prohledává je toto zařízení a nikdo z URnetwork je nečetl.</item>
+        <item quantity="other">Nové relace mohou používat %1$d návodů ze SkillHubu, které agenti otevřou, když některý při práci potřebují. Prohledává je toto zařízení a nikdo z URnetwork je nečetl.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">„Vyzvednout hned“ hradí URnetwork, jednou denně.</item>

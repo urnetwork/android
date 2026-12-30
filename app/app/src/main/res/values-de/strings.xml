@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s sind noch nicht im aktuellen Speicher deines Netzwerks</string>
     <string name="migration_bar_review">Prüfen</string>
     <string name="migration_bar_skipped">%1$s ist noch immer nur auf %2$s</string>
+    <string name="missing_commands">Fehlende Befehle</string>
+    <string name="missing_commands_failed">Der Bericht über fehlende Befehle konnte nicht gelesen werden.</string>
+    <string name="missing_commands_line">Wenn ein Skript einen Befehl braucht, den wir nicht haben, erfährt URnetwork seinen Namen und wie oft. Niemals das Skript.</string>
+    <string name="missing_commands_other">Andere, ohne ihre Namen</string>
+    <string name="missing_commands_sent">Gesendet am %1$s</string>
+    <string name="missing_commands_waiting">Wird noch gesendet</string>
     <string name="mock_location_active">Wird mit %1$s synchronisiert</string>
     <string name="mock_location_disclosure_detectable">Apps können erkennen, dass der Standort simuliert ist. Banking-, Fahrdienst-, Liefer- und manche Spiele-Apps funktionieren möglicherweise nicht, solange dies aktiviert ist.</string>
     <string name="mock_location_disclosure_device_wide">Dies ändert den Standort, der jeder App auf deinem Gerät gemeldet wird, nicht nur URnetwork.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">Endet am %1$s</string>
     <string name="site_sub_past_due_title">Deine Zahlung ist fehlgeschlagen</string>
     <string name="site_sub_renews_on">Verlängert sich am %1$s</string>
+    <string name="skill_library_alone_unread">Die Fähigkeitenbibliothek konnte nicht gelesen werden.</string>
+    <string name="skill_library_coming">Wird heruntergeladen</string>
+    <string name="skill_library_delete_body">Neue Sitzungen verwenden sie nicht mehr, und du kannst sie erneut herunterladen. Deine eigenen Fähigkeiten bleiben.</string>
+    <string name="skill_library_delete_title">Fähigkeitenbibliothek löschen?</string>
+    <string name="skill_library_error_agent">Ein Agent hat diese App gestartet, deshalb lässt sich das hier nicht ändern. Schließe die App, öffne sie selbst und versuche es dann erneut.</string>
+    <string name="skill_library_failed_download">Download fehlgeschlagen</string>
+    <string name="skill_library_from">Von SkillHub, nicht von URnetwork gelesen</string>
+    <string name="skill_library_line_unknown">Neue Sitzungen können Anleitungen von SkillHub verwenden. Agenten öffnen sie, wenn ihre Arbeit eine braucht. Dieses Gerät durchsucht sie, und niemand bei URnetwork hat sie gelesen.</string>
+    <string name="skill_library_not_here">Nicht auf diesem Gerät</string>
+    <string name="skill_library_owned">Hast du schon</string>
+    <string name="skill_library_title">Fähigkeitenbibliothek</string>
+    <string name="skill_library_waiting">Warten auf WLAN</string>
     <string name="skills_an_hour">%1$s pro Stunde</string>
     <string name="skills_before">vorher %1$s</string>
     <string name="skills_binary">Binärdatei</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">Deine Importe</string>
     <string name="skills_model_price">%1$s Eingabe, %2$s Ausgabe pro Million Tokens</string>
     <string name="skills_none">Keine ausgewählten Fähigkeiten in dieser Version</string>
+    <string name="skills_none_found">Keine ausgewählte Fähigkeit passt zu „%1$s“.</string>
     <string name="skills_open">Import öffnen</string>
+    <string name="skills_own">Deine Fähigkeiten</string>
+    <string name="skills_own_failed">Deine Fähigkeiten konnten nicht gelesen werden.</string>
+    <string name="skills_own_none">Noch keine eigenen Fähigkeiten</string>
+    <string name="skills_own_remove_body">Sie verschwindet von allen deinen Geräten, und deine Agenten finden sie nicht mehr. Das lässt sich nicht rückgängig machen.</string>
+    <string name="skills_own_remove_failed">Die Fähigkeit wurde nicht entfernt. Versuche es erneut.</string>
     <string name="skills_paste">Repository, Link oder Archiv einfügen</string>
     <string name="skills_phase_fetch">Dateien werden gelesen</string>
     <string name="skills_phase_setup">Wird eingerichtet</string>
@@ -9487,6 +9511,10 @@
     <plurals name="sign_out_unsaved_changes">
         <item quantity="one">%1$d Änderung ist nicht in deinem Speicher. Beim Abmelden wird sie gelöscht.</item>
         <item quantity="other">%1$d Änderungen sind nicht in deinem Speicher. Beim Abmelden werden sie gelöscht.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">Neue Sitzungen können %1$d Anleitung von SkillHub verwenden. Agenten öffnen sie, wenn ihre Arbeit sie braucht. Dieses Gerät durchsucht sie, und niemand bei URnetwork hat sie gelesen.</item>
+        <item quantity="other">Neue Sitzungen können %1$d Anleitungen von SkillHub verwenden. Agenten öffnen sie, wenn ihre Arbeit eine braucht. Dieses Gerät durchsucht sie, und niemand bei URnetwork hat sie gelesen.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">„Jetzt einlösen“ wird von URnetwork bezahlt, einmal täglich.</item>

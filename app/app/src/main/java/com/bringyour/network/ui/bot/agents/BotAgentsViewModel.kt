@@ -117,6 +117,9 @@ internal interface BotAgentActions {
 
     /** Ends the agent for good, once the person confirmed it. */
     fun end() = Unit
+
+    /** Whether its session may use the skill library, from its next search on. */
+    fun setLibraryOn(on: Boolean) = Unit
 }
 
 /** One agent (T8), by the name in its route: the sdk's controller, for the person signed in. */
@@ -144,6 +147,7 @@ class BotAgentViewModel @Inject constructor(host: SidecarHost, access: SidecarSd
         override fun openThread(key: String) = controller?.openThread(key) ?: Unit
         override fun closeThread() = controller?.closeThread() ?: Unit
         override fun end() = controller?.end() ?: Unit
+        override fun setLibraryOn(on: Boolean) = controller?.setSkillLibraryOn(on) ?: Unit
     }
 
     /** Its email address in the network, where the network has mail. */
