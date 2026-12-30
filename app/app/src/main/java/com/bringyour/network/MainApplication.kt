@@ -4486,6 +4486,15 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     /**
+     * Whether a start that reached a stopping service is still wanted: a stop
+     * since then withdrew it (stopVpnService). Main thread.
+     */
+    fun vpnServiceStartStillWanted(): Boolean = vpnStartStillWanted(
+        startPending = vpnStartPending,
+        vpnRequired = systemAlwaysOnVpn || restoredVpnServiceRequired(),
+    )
+
+    /**
      * Commit the service instance Android actually delivered. This is also the
      * cold-process redelivery adoption path: in-memory optimistic state is gone,
      * but the restored SDK device has already proven the VPN is still desired.
