@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">معلوم نیست این اجرا چگونه پایان یافت</string>
     <string name="bot_work_needs_you">به شما نیاز دارد (%1$d)</string>
     <string name="bot_work_new_goal">هدف جدید</string>
-    <string name="bot_work_no_goal_reported">هدفی گزارش نشده است</string>
+    <string name="bot_work_no_goal_reported">این اجرا طرحی گزارش نکرده است</string>
     <string name="bot_work_not_here">این اجرا در این دستگاه نیست یا پایان یافته است. برای دنبال کردن طرح آن، نشستش را اینجا باز کنید.</string>
     <string name="bot_work_not_known">این اجرا هنوز طرحی نفرستاده است. بار بعد که عامل آن را تغییر دهد، اینجا نشان داده می‌شود.</string>
     <string name="bot_work_of">%1$d از %2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">در حال بارگیری وضعیت برنامه</string>
     <string name="program_status_needs_you">به توجه شما نیاز دارد (%1$s)</string>
     <string name="program_status_no_end">پایانی تعیین نشده است</string>
-    <string name="program_status_no_goal">بدون هدف</string>
     <string name="program_status_no_runs">هنوز اجرایی انجام نشده است</string>
     <string name="program_status_offline">آفلاین</string>
     <string name="program_status_open_steps">باز: %1$s</string>
@@ -9459,6 +9458,42 @@
     <plurals name="reset_link_rate_limited">
         <item quantity="one">تعداد تلاش‌ها بیش از حد مجاز است. می‌توانید %1$d دقیقهٔ دیگر لینک بازنشانی جدیدی درخواست کنید.</item>
         <item quantity="other">تعداد تلاش‌ها بیش از حد مجاز است. می‌توانید %1$d دقیقهٔ دیگر لینک بازنشانی جدیدی درخواست کنید.</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="one">%1$d تأیید داده شد</item>
+        <item quantity="other">%1$d تأیید داده شد</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="one">%1$d تأیید رد شد</item>
+        <item quantity="other">%1$d تأیید رد شد</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="one">%1$d تأیید در انتظار</item>
+        <item quantity="other">%1$d تأیید در انتظار</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="one">%1$d فایل اکنون باز است</item>
+        <item quantity="other">%1$d فایل اکنون باز است</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="one">%1$d فایل خوانده شد</item>
+        <item quantity="other">%1$d فایل خوانده شد</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="one">%1$d فایل نوشته شد</item>
+        <item quantity="other">%1$d فایل نوشته شد</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="one">%1$d اکنون باز است</item>
+        <item quantity="other">%1$d اکنون باز است</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="one">%1$d فراخوانی ابزار</item>
+        <item quantity="other">%1$d فراخوانی ابزار</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="one">%1$d نوشته شد</item>
+        <item quantity="other">%1$d نوشته شد</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d گسترش‌دهنده</item>

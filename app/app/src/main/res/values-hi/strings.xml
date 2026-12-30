@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">पता नहीं कि यह रन कैसे समाप्त हुआ</string>
     <string name="bot_work_needs_you">आपकी ज़रूरत है (%1$d)</string>
     <string name="bot_work_new_goal">नया लक्ष्य</string>
-    <string name="bot_work_no_goal_reported">कोई लक्ष्य नहीं बताया गया</string>
+    <string name="bot_work_no_goal_reported">इस रन ने कोई योजना नहीं बताई</string>
     <string name="bot_work_not_here">यह रन इस डिवाइस पर नहीं है, या समाप्त हो चुका है। इसकी योजना देखते रहने के लिए इसका सत्र यहाँ खोलें।</string>
     <string name="bot_work_not_known">इस रन ने अभी तक कोई योजना नहीं भेजी है। एजेंट जब अगली बार इसे बदलेगा, यह यहाँ दिखेगी।</string>
     <string name="bot_work_of">%2$d में से %1$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">प्रोग्राम की स्थिति लोड हो रही है</string>
     <string name="program_status_needs_you">आपका ध्यान चाहिए (%1$s)</string>
     <string name="program_status_no_end">कोई समाप्ति निर्धारित नहीं है</string>
-    <string name="program_status_no_goal">कोई लक्ष्य नहीं</string>
     <string name="program_status_no_runs">अभी तक कोई रन नहीं</string>
     <string name="program_status_offline">ऑफ़लाइन</string>
     <string name="program_status_open_steps">खुले: %1$s</string>
@@ -9459,6 +9458,42 @@
     <plurals name="reset_link_rate_limited">
         <item quantity="one">बहुत अधिक प्रयास। आप %1$d मिनट में नया रीसेट लिंक मांग सकते हैं।</item>
         <item quantity="other">बहुत अधिक प्रयास। आप %1$d मिनट में नया रीसेट लिंक मांग सकते हैं।</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="one">%1$d मंज़ूरी दी गई</item>
+        <item quantity="other">%1$d मंज़ूरियाँ दी गईं</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="one">%1$d मंज़ूरी अस्वीकार की गई</item>
+        <item quantity="other">%1$d मंज़ूरियाँ अस्वीकार की गईं</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="one">%1$d मंज़ूरी लंबित</item>
+        <item quantity="other">%1$d मंज़ूरियाँ लंबित</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="one">%1$d फ़ाइल अभी खुली है</item>
+        <item quantity="other">%1$d फ़ाइलें अभी खुली हैं</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="one">%1$d फ़ाइल पढ़ी गई</item>
+        <item quantity="other">%1$d फ़ाइलें पढ़ी गईं</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="one">%1$d फ़ाइल लिखी गई</item>
+        <item quantity="other">%1$d फ़ाइलें लिखी गईं</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="one">%1$d अभी खुली है</item>
+        <item quantity="other">%1$d अभी खुली हैं</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="one">%1$d टूल कॉल</item>
+        <item quantity="other">%1$d टूल कॉल</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="one">%1$d लिखी गई</item>
+        <item quantity="other">%1$d लिखी गईं</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d एक्सटेंडर</item>

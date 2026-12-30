@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">ไม่ทราบว่าการทำงานรอบนี้จบลงอย่างไร</string>
     <string name="bot_work_needs_you">ต้องการคุณ (%1$d)</string>
     <string name="bot_work_new_goal">เป้าหมายใหม่</string>
-    <string name="bot_work_no_goal_reported">ไม่มีการรายงานเป้าหมาย</string>
+    <string name="bot_work_no_goal_reported">การทำงานนี้ไม่ได้รายงานแผน</string>
     <string name="bot_work_not_here">การทำงานนี้ไม่อยู่ในอุปกรณ์นี้ หรือจบลงแล้ว เปิดเซสชันของการทำงานนี้ที่นี่เพื่อติดตามแผน</string>
     <string name="bot_work_not_known">การทำงานนี้ยังไม่ได้ส่งแผนมา แผนจะแสดงที่นี่เมื่อเอเจนต์เปลี่ยนแผนครั้งถัดไป</string>
     <string name="bot_work_of">%1$d จาก %2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">กำลังโหลดสถานะโปรแกรม</string>
     <string name="program_status_needs_you">ต้องการให้คุณดำเนินการ (%1$s)</string>
     <string name="program_status_no_end">ไม่ได้กำหนดจุดสิ้นสุด</string>
-    <string name="program_status_no_goal">ไม่มีเป้าหมาย</string>
     <string name="program_status_no_runs">ยังไม่เคยทำงาน</string>
     <string name="program_status_offline">ออฟไลน์</string>
     <string name="program_status_open_steps">ยังไม่เสร็จ: %1$s</string>
@@ -9335,6 +9334,33 @@
     </plurals>
     <plurals name="reset_link_rate_limited">
         <item quantity="other">พยายามหลายครั้งเกินไป คุณสามารถขอลิงก์รีเซ็ตใหม่ได้ในอีก %1$d นาที</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="other">อนุมัติแล้ว %1$d รายการ</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="other">ปฏิเสธแล้ว %1$d รายการ</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="other">รอการอนุมัติ %1$d รายการ</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="other">เปิดไฟล์อยู่ %1$d ไฟล์</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="other">อ่านไฟล์แล้ว %1$d ไฟล์</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="other">เขียนไฟล์แล้ว %1$d ไฟล์</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="other">เปิดอยู่ %1$d ไฟล์</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="other">การเรียกเครื่องมือ %1$d ครั้ง</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="other">เขียนแล้ว %1$d ไฟล์</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="other">ตัวขยาย %1$d รายการ</item>

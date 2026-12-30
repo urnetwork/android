@@ -6,6 +6,7 @@ import com.bringyour.network.ui.kit.KitPart
 import com.bringyour.network.ui.kit.KitProgress
 import com.bringyour.network.ui.kit.sdkValues
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarWorkCounts
 import com.bringyour.sdk.SidecarWorkStatus
 
 /**
@@ -29,6 +30,8 @@ internal data class WorkStatus(
     val open: Long? = null,
     val doneInDay: Long? = null,
     val agentsRunning: Long? = null,
+    // what the run did so far, null where its device doesn't say
+    val counts: WorkCounts? = null,
     val timeLeftSeconds: Long = 0,
     // null for no bar
     val progress: KitProgress? = null,
@@ -46,6 +49,9 @@ internal data class WorkStatus(
 ) {
     val isRun: Boolean get() = stateId == Sdk.SidecarWorkRun
     val over: Boolean get() = outcomeId != Sdk.SidecarWorkOutcomeNone
+
+    /** It reports no plan: what it did stands in the place of the plan's words. */
+    val noPlan: Boolean get() = isRun && kindId == Sdk.SidecarWorkKindNoGoal
 }
 
 /** Something the work has waited on for a minute or more. */
@@ -64,6 +70,7 @@ internal fun SidecarWorkStatus.toWork() = WorkStatus(
     open = if (hasOpen) open else null,
     doneInDay = if (hasDone24h) done24h else null,
     agentsRunning = if (hasAgentsRunning) agentsRunning else null,
+    counts = counts?.toWork(),
     timeLeftSeconds = timeLeftSeconds,
     progress = when (bar) {
         Sdk.SidecarWorkBarFilled -> KitProgress.Filled(KitPart(fraction.toFloat(), failedFraction.toFloat()))
@@ -85,6 +92,17 @@ internal fun SidecarWorkStatus.toWork() = WorkStatus(
     needsYou = needsYou,
     devicesOffline = devicesOffline,
     extraRuns = extraRuns,
+)
+
+internal fun SidecarWorkCounts.toWork() = WorkCounts(
+    hasFiles = hasFiles,
+    filesRead = filesRead,
+    filesWritten = filesWritten,
+    filesOpen = filesOpen,
+    toolCalls = toolCalls,
+    approvalsWaiting = approvalsWaiting,
+    approvalsGiven = approvalsGiven,
+    approvalsRefused = approvalsRefused,
 )
 
 /** The mark of what it does now, null where that isn't known, which is neither idle nor offline. */

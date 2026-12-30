@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">この実行がどう終わったかは不明です</string>
     <string name="bot_work_needs_you">対応が必要 (%1$d)</string>
     <string name="bot_work_new_goal">新しい目標</string>
-    <string name="bot_work_no_goal_reported">目標の報告はありません</string>
+    <string name="bot_work_no_goal_reported">この実行は計画を報告していません</string>
     <string name="bot_work_not_here">この実行はこのデバイスにないか、すでに終了しています。計画を追うには、ここでそのセッションを開いてください。</string>
     <string name="bot_work_not_known">この実行からはまだ計画が届いていません。エージェントが次に計画を変更すると、ここに表示されます。</string>
     <string name="bot_work_of">%1$d/%2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">プログラムの状態を読み込み中</string>
     <string name="program_status_needs_you">対応が必要（%1$s）</string>
     <string name="program_status_no_end">終了条件なし</string>
-    <string name="program_status_no_goal">目標なし</string>
     <string name="program_status_no_runs">まだ実行されていません</string>
     <string name="program_status_offline">オフライン</string>
     <string name="program_status_open_steps">未完了: %1$s</string>
@@ -9335,6 +9334,33 @@
     </plurals>
     <plurals name="reset_link_rate_limited">
         <item quantity="other">試行回数が多すぎます。%1$d 分後に新しいリセット用リンクをリクエストできます。</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="other">%1$d 件を承認</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="other">%1$d 件を拒否</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="other">%1$d 件の承認待ち</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="other">%1$d 件のファイルを開いています</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="other">%1$d 件のファイルを読み取り</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="other">%1$d 件のファイルを書き込み</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="other">%1$d 件を開いています</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="other">%1$d 件のツール呼び出し</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="other">%1$d 件を書き込み</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="other">%1$d 件のエクステンダー</item>

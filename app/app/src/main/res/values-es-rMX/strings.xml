@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">No se sabe cómo terminó esta ejecución</string>
     <string name="bot_work_needs_you">Te necesita (%1$d)</string>
     <string name="bot_work_new_goal">Nuevo objetivo</string>
-    <string name="bot_work_no_goal_reported">No se informó ningún objetivo</string>
+    <string name="bot_work_no_goal_reported">Esta ejecución no informó ningún plan</string>
     <string name="bot_work_not_here">Esta ejecución no está en este dispositivo o ya terminó. Abre aquí su sesión para seguir su plan.</string>
     <string name="bot_work_not_known">Esta ejecución aún no ha enviado un plan. Aparecerá aquí la próxima vez que el agente lo cambie.</string>
     <string name="bot_work_of">%1$d de %2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">Cargando el estado del programa</string>
     <string name="program_status_needs_you">Requiere tu atención (%1$s)</string>
     <string name="program_status_no_end">sin final definido</string>
-    <string name="program_status_no_goal">Sin objetivo</string>
     <string name="program_status_no_runs">Aún no hay ejecuciones</string>
     <string name="program_status_offline">Sin conexión</string>
     <string name="program_status_open_steps">Pendientes: %1$s</string>
@@ -9459,6 +9458,42 @@
     <plurals name="reset_link_rate_limited">
         <item quantity="one">Demasiados intentos. Puedes solicitar un nuevo enlace de restablecimiento en %1$d minuto.</item>
         <item quantity="other">Demasiados intentos. Puedes solicitar un nuevo enlace de restablecimiento en %1$d minutos.</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="one">%1$d aprobación concedida</item>
+        <item quantity="other">%1$d aprobaciones concedidas</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="one">%1$d aprobación denegada</item>
+        <item quantity="other">%1$d aprobaciones denegadas</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="one">%1$d aprobación pendiente</item>
+        <item quantity="other">%1$d aprobaciones pendientes</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="one">%1$d archivo abierto ahora</item>
+        <item quantity="other">%1$d archivos abiertos ahora</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="one">%1$d archivo leído</item>
+        <item quantity="other">%1$d archivos leídos</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="one">%1$d archivo escrito</item>
+        <item quantity="other">%1$d archivos escritos</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="one">%1$d abierto ahora</item>
+        <item quantity="other">%1$d abiertos ahora</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="one">%1$d llamada a una herramienta</item>
+        <item quantity="other">%1$d llamadas a herramientas</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="one">%1$d escrito</item>
+        <item quantity="other">%1$d escritos</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d extensor</item>

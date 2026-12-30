@@ -291,4 +291,12 @@ class KitRulesTest {
         assertEquals("exactly full", listOf(0, 50, 110), places(170, 2, 50, 60, 60))
         assertEquals("nothing", listOf<Int>(), places(600, 0))
     }
+
+    // in no shared vector: Compose has no layout of its own that leaves a whole part out
+    @Test
+    fun aLineOfFactsLeavesWholeOnesOutAtItsEnd() {
+        assertEquals(3, kitFactsThatFit(listOf(60f, 120f, 200f), 200f))
+        assertEquals(2, kitFactsThatFit(listOf(60f, 120f, 200f), 199f))
+        assertEquals("the first stays, cut by the line's end", 1, kitFactsThatFit(listOf(60f, 120f), 40f))
+    }
 }

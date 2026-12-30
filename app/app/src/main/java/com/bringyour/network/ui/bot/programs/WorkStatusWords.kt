@@ -9,15 +9,22 @@ import android.text.BidiFormatter
 import android.text.TextDirectionHeuristics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitCutFacts
+import com.bringyour.network.ui.kit.KitDotMark
+import com.bringyour.network.ui.kit.KitFactsLine
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitProgressBar
 import com.bringyour.network.ui.kit.KitProgressLines
 import com.bringyour.network.ui.kit.KitSpace
@@ -36,27 +43,94 @@ import java.util.Locale
 /**
  * A run's progress, then whether anything works on it now: the bar and its
  * words, and the dot and its words. One that has no run, or could not be
- * read, says so in one line.
+ * read, says so in one line. One without a plan has what it did so far in
+ * place of the plan's words. [page] is the run's own page, which says all of
+ * that, also beside a plan.
  */
 @Composable
-internal fun WorkStatusLines(status: WorkStatus, modifier: Modifier = Modifier, short: Boolean = false) {
-    val words = workProgressWords(status)
+internal fun WorkStatusLines(status: WorkStatus, modifier: Modifier = Modifier, short: Boolean = false, page: Boolean = false) {
+    val words = workProgressWords(status, page)
     val dot = workDot(status.activityId)
     val activity = workActivityWords(status)
+    // a bar beside no words is called what it stands for
+    val bar = words.ifEmpty { stringResource(R.string.bot_work_no_goal_reported) }
+    // in a list one line, which keeps what matters most where there is no room for all
+    val facts = if (status.noPlan && !page) KitCutFacts(workNoPlanFacts(status), workNoPlanFacts(status, narrow = true)) else null
     when {
-        dot != null && !status.over -> KitProgressLines(status.progress, dot, words, modifier, activity, short)
-        status.progress == null -> Text(words, modifier, style = KitType.detail, color = TextMuted)
+        dot != null && !status.over -> KitProgressLines(status.progress, dot, words, modifier, activity, short, bar, facts)
+        status.progress == null -> if (words.isNotEmpty()) Text(words, modifier, style = KitType.detail, color = TextMuted)
         // how it ended, or an activity that isn't known: no dot says either
         else -> Column(modifier, verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
-            KitProgressBar(status.progress, words, Modifier.padding(vertical = KitSpace.xs))
-            Text(words, style = KitType.detail, color = TextMuted, modifier = Modifier.clearAndSetSemantics {})
+            KitProgressBar(status.progress, bar, Modifier.padding(vertical = KitSpace.xs))
+            when {
+                words.isEmpty() -> Unit
+                facts != null -> KitFactsLine(facts, Modifier.clearAndSetSemantics {})
+                else -> Text(words, style = KitType.detail, color = TextMuted, modifier = Modifier.clearAndSetSemantics {})
+            }
         }
+    }
+    if (page && !status.noPlan) kitFacts(workCountWords(status.counts, page = true))?.let { KitNote(it) }
+}
+
+/**
+ * Over a run without a plan (T1), one line alone and no bar: "Working · 12
+ * files read · 3 written · 41 tool calls". A screen reader hears it whole and
+ * as one sentence, and isn't told each time that it changes.
+ */
+@Composable
+internal fun WorkNoPlanLine(status: WorkStatus, modifier: Modifier = Modifier) {
+    val state = if (status.over) null else workActivityWord(status.activityId)
+    val whole = listOfNotNull(state, if (state == null) null else workSinceWords(status)) + workNoPlanFacts(status)
+    val facts = KitCutFacts(whole, listOfNotNull(state) + workNoPlanFacts(status, narrow = true))
+    Row(
+        modifier.semantics(mergeDescendants = true) {},
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (state != null) workDot(status.activityId)?.let { KitDotMark(it) }
+        KitFactsLine(facts)
     }
 }
 
-/** "12 of 20 · 1 failed · about 10 min left", "5 open · 14 done in 24 h", "Stopped at 9 of 20", "No runs yet". */
+/** Whether the line over a run without a plan says anything of it: it works or waits, or it did something. */
+internal fun workNoPlanShows(status: WorkStatus): Boolean =
+    status.activityId == Sdk.SidecarWorkActivityWorking || status.activityId == Sdk.SidecarWorkActivityWaiting || workCountParts(status.counts).isNotEmpty()
+
+/** "12 files read", "3 written", "41 tool calls", "1 approval waiting": none where the run's device says nothing. */
 @Composable
-internal fun workProgressWords(status: WorkStatus): String {
+internal fun workCountWords(counts: WorkCounts?, page: Boolean = false, narrow: Boolean = false): List<String> =
+    workCountParts(counts, page, narrow).map { (counted, value) ->
+        val count = value.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+        pluralStringResource(
+            when (counted) {
+                WorkCounted.FilesRead -> R.plurals.run_counts_files_read
+                WorkCounted.FilesWritten -> R.plurals.run_counts_files_written
+                WorkCounted.Written -> R.plurals.run_counts_written
+                WorkCounted.FilesOpen -> R.plurals.run_counts_files_open
+                WorkCounted.Open -> R.plurals.run_counts_open
+                WorkCounted.ToolCalls -> R.plurals.run_counts_tool_calls
+                WorkCounted.ApprovalsWaiting -> R.plurals.run_counts_approvals_waiting
+                WorkCounted.ApprovalsGiven -> R.plurals.run_counts_approvals_given
+                WorkCounted.ApprovalsRefused -> R.plurals.run_counts_approvals_refused
+            },
+            count, count,
+        )
+    }
+
+/** What stands for a run without a plan: how it ended once it is over, what it did, and its agents at work. */
+@Composable
+private fun workNoPlanFacts(status: WorkStatus, page: Boolean = false, narrow: Boolean = false): List<String> = listOfNotNull(
+    workOutcomeWord(status.outcomeId),
+    *workCountWords(status.counts, page, narrow).toTypedArray(),
+    status.agentsRunning?.takeIf { 0 < it && !status.over }?.let { pluralStringResource(R.plurals.program_status_agents_running, it.toInt(), it.toInt()) },
+)
+
+/**
+ * "12 of 20 · 1 failed · about 10 min left", "5 open · 14 done in 24 h", "Stopped at 9 of 20", "No runs yet", and
+ * without a plan "12 files read · 3 written", empty before it did anything. [page] is the run's own page.
+ */
+@Composable
+internal fun workProgressWords(status: WorkStatus, page: Boolean = false): String {
     val locale = LocalConfiguration.current.locales[0]
     when (status.stateId) {
         Sdk.SidecarWorkLoading -> return stringResource(R.string.program_status_loading)
@@ -89,10 +163,7 @@ internal fun workProgressWords(status: WorkStatus): String {
             status.open?.let { stringResource(R.string.program_status_open_steps, locale.count(it)) },
             status.doneInDay?.let { stringResource(R.string.program_status_recent_steps, locale.count(it), locale.count(24)) },
         ) ?: stringResource(R.string.program_status_no_end)
-        Sdk.SidecarWorkKindNoGoal -> outcome ?: kitFacts(
-            stringResource(R.string.program_status_no_goal),
-            status.agentsRunning?.let { pluralStringResource(R.plurals.program_status_agents_running, it.toInt(), it.toInt()) },
-        ).orEmpty()
+        Sdk.SidecarWorkKindNoGoal -> kitFacts(workNoPlanFacts(status, page)).orEmpty()
         else -> outcome ?: stringResource(R.string.program_status_progress_unavailable)
     }
 }
@@ -137,20 +208,25 @@ internal fun waitedWords(causeId: String, time: String): String = stringResource
 @Composable
 internal fun workActivityWords(status: WorkStatus): String? {
     val word = workActivityWord(status.activityId) ?: return null
-    // since when it does nothing, or isn't seen: at work, the last thing it did is now
-    val sinceId = when (status.activityId) {
-        Sdk.SidecarWorkActivityIdle -> R.string.program_status_active_time
-        Sdk.SidecarWorkActivityOffline -> R.string.bot_work_seen_ago
-        else -> null
-    }
     return kitFacts(
         word,
         untrusted(status.activityText),
-        if (sinceId == null || status.lastActiveAtMillis == 0L) null else stringResource(sinceId, pageTime(status.lastActiveAtMillis)),
+        workSinceWords(status),
         if (status.extraRuns == 0L) null else {
             pluralStringResource(R.plurals.program_status_extra_runs, status.extraRuns.toInt(), status.extraRuns.toInt())
         },
     )
+}
+
+/** Since when it does nothing, or isn't seen: at work, the last thing it did is now. */
+@Composable
+private fun workSinceWords(status: WorkStatus): String? {
+    val sinceId = when (status.activityId) {
+        Sdk.SidecarWorkActivityIdle -> R.string.program_status_active_time
+        Sdk.SidecarWorkActivityOffline -> R.string.bot_work_seen_ago
+        else -> return null
+    }
+    return if (status.lastActiveAtMillis == 0L) null else stringResource(sinceId, pageTime(status.lastActiveAtMillis))
 }
 
 @Composable

@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.bot.agents
 
 import androidx.compose.runtime.Immutable
+import com.bringyour.network.ui.bot.programs.WorkCounts
+import com.bringyour.network.ui.bot.programs.toWork
 import com.bringyour.network.ui.bot.review.ApprovalFiles
 import com.bringyour.network.ui.bot.review.approvalFiles
 import com.bringyour.network.ui.kit.KitController
@@ -258,6 +260,8 @@ internal data class BotAgentFacts(
     val openAgentId: String = "",
     val state: String,
     val activity: String = "",
+    // what its run did so far, null where that reports a plan or its device doesn't say
+    val counts: WorkCounts? = null,
     val task: String = "",
     val runId: String = "",
     // "" for the person
@@ -324,6 +328,7 @@ internal class SdkBotAgentController(
                     openAgentId = it.openAgentId,
                     state = it.state,
                     activity = it.activity,
+                    counts = it.counts?.toWork(),
                     task = it.task,
                     runId = it.runId,
                     parentName = it.parentName,

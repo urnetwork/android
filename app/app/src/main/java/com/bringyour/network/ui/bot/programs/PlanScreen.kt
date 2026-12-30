@@ -168,7 +168,7 @@ private fun PlanNow(ui: PlanUi, status: WorkStatus, onNeedsYou: (() -> Unit)?) {
             Text(untrusted(status.goal), style = KitType.body, color = TextPrimary)
             KitNote(stringResource(R.string.bot_work_reported))
         }
-        WorkStatusLines(status)
+        WorkStatusLines(status, page = true)
         if (ui.endUnknown) KitNote(stringResource(R.string.bot_work_final_unknown))
         status.waits.forEach { KitNote(workWaitWords(it)) }
         ui.holds.forEach { hold ->

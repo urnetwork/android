@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">Haijulikani jinsi uendeshaji huu ulivyoisha</string>
     <string name="bot_work_needs_you">Inakuhitaji (%1$d)</string>
     <string name="bot_work_new_goal">Lengo jipya</string>
-    <string name="bot_work_no_goal_reported">Hakuna lengo lililoripotiwa</string>
+    <string name="bot_work_no_goal_reported">Uendeshaji huu haukuripoti mpango</string>
     <string name="bot_work_not_here">Uendeshaji huu haupo kwenye kifaa hiki, au umeisha. Fungua kipindi chake hapa ili kufuatilia mpango wake.</string>
     <string name="bot_work_not_known">Uendeshaji huu bado haujatuma mpango. Utaonekana hapa wakala atakapoubadilisha tena.</string>
     <string name="bot_work_of">%1$d kati ya %2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">Inapakia hali ya programu</string>
     <string name="program_status_needs_you">Inahitaji umakini wako (%1$s)</string>
     <string name="program_status_no_end">mwisho haujawekwa</string>
-    <string name="program_status_no_goal">Hakuna lengo</string>
     <string name="program_status_no_runs">Bado haijaendeshwa</string>
     <string name="program_status_offline">Nje ya mtandao</string>
     <string name="program_status_open_steps">Zilizo wazi: %1$s</string>
@@ -9459,6 +9458,42 @@
     <plurals name="reset_link_rate_limited">
         <item quantity="one">Majaribio mengi mno. Unaweza kuomba kiungo kipya cha kuweka upya baada ya dakika %1$d.</item>
         <item quantity="other">Majaribio mengi mno. Unaweza kuomba kiungo kipya cha kuweka upya baada ya dakika %1$d.</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="one">idhini %1$d imetolewa</item>
+        <item quantity="other">idhini %1$d zimetolewa</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="one">idhini %1$d imekataliwa</item>
+        <item quantity="other">idhini %1$d zimekataliwa</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="one">idhini %1$d inasubiri</item>
+        <item quantity="other">idhini %1$d zinasubiri</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="one">faili %1$d iko wazi sasa</item>
+        <item quantity="other">faili %1$d ziko wazi sasa</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="one">faili %1$d imesomwa</item>
+        <item quantity="other">faili %1$d zimesomwa</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="one">faili %1$d imeandikwa</item>
+        <item quantity="other">faili %1$d zimeandikwa</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="one">%1$d iko wazi sasa</item>
+        <item quantity="other">%1$d ziko wazi sasa</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="one">ombi %1$d la zana</item>
+        <item quantity="other">maombi %1$d ya zana</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="one">%1$d imeandikwa</item>
+        <item quantity="other">%1$d zimeandikwa</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="one">Kipanuzi %1$d</item>

@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">Không rõ lần chạy này đã kết thúc thế nào</string>
     <string name="bot_work_needs_you">Cần bạn (%1$d)</string>
     <string name="bot_work_new_goal">Mục tiêu mới</string>
-    <string name="bot_work_no_goal_reported">Không có mục tiêu nào được báo cáo</string>
+    <string name="bot_work_no_goal_reported">Lần chạy này không báo cáo kế hoạch nào</string>
     <string name="bot_work_not_here">Lần chạy này không có trên thiết bị này hoặc đã kết thúc. Mở phiên của nó tại đây để theo dõi kế hoạch.</string>
     <string name="bot_work_not_known">Lần chạy này chưa gửi kế hoạch nào. Kế hoạch sẽ hiện ở đây khi tác nhân thay đổi nó lần tới.</string>
     <string name="bot_work_of">%1$d/%2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">Đang tải trạng thái chương trình</string>
     <string name="program_status_needs_you">Cần bạn xử lý (%1$s)</string>
     <string name="program_status_no_end">chưa đặt điểm kết thúc</string>
-    <string name="program_status_no_goal">Không có mục tiêu</string>
     <string name="program_status_no_runs">Chưa có lần chạy nào</string>
     <string name="program_status_offline">Ngoại tuyến</string>
     <string name="program_status_open_steps">Đang mở: %1$s</string>
@@ -9335,6 +9334,33 @@
     </plurals>
     <plurals name="reset_link_rate_limited">
         <item quantity="other">Quá nhiều lần thử. Bạn có thể yêu cầu liên kết đặt lại mới sau %1$d phút.</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="other">%1$d yêu cầu đã phê duyệt</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="other">%1$d yêu cầu đã từ chối</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="other">%1$d yêu cầu chờ phê duyệt</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="other">%1$d tệp đang mở</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="other">%1$d tệp đã đọc</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="other">%1$d tệp đã ghi</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="other">%1$d đang mở</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="other">%1$d lượt gọi công cụ</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="other">%1$d đã ghi</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="other">%1$d bộ mở rộng</item>

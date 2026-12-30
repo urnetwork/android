@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">不清楚这次运行是如何结束的</string>
     <string name="bot_work_needs_you">需要你处理（%1$d）</string>
     <string name="bot_work_new_goal">新目标</string>
-    <string name="bot_work_no_goal_reported">未报告目标</string>
+    <string name="bot_work_no_goal_reported">这次运行没有报告计划</string>
     <string name="bot_work_not_here">这次运行不在这台设备上，或已经结束。在这里打开它的会话即可跟进计划。</string>
     <string name="bot_work_not_known">这次运行还没有发来计划。智能体下次更改计划时，它会显示在这里。</string>
     <string name="bot_work_of">%1$d/%2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">正在加载程序状态</string>
     <string name="program_status_needs_you">需要你处理（%1$s）</string>
     <string name="program_status_no_end">没有设定结束条件</string>
-    <string name="program_status_no_goal">无目标</string>
     <string name="program_status_no_runs">尚未运行</string>
     <string name="program_status_offline">离线</string>
     <string name="program_status_open_steps">未完成：%1$s</string>
@@ -9335,6 +9334,33 @@
     </plurals>
     <plurals name="reset_link_rate_limited">
         <item quantity="other">尝试次数过多。%1$d 分钟后可以重新获取重置链接。</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="other">已批准 %1$d 项</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="other">已拒绝 %1$d 项</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="other">%1$d 项待批准</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="other">当前打开 %1$d 个文件</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="other">已读取 %1$d 个文件</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="other">已写入 %1$d 个文件</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="other">当前打开 %1$d 个</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="other">%1$d 次工具调用</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="other">已写入 %1$d 个</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="other">%1$d 个扩展器</item>

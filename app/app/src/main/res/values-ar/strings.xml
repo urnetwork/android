@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">لا يُعرف كيف انتهى هذا التشغيل</string>
     <string name="bot_work_needs_you">يحتاج إليك (%1$d)</string>
     <string name="bot_work_new_goal">هدف جديد</string>
-    <string name="bot_work_no_goal_reported">لم يُبلَّغ عن هدف</string>
+    <string name="bot_work_no_goal_reported">لم يُبلغ هذا التشغيل عن خطة</string>
     <string name="bot_work_not_here">هذا التشغيل ليس على هذا الجهاز، أو أنه انتهى. افتح جلسته هنا لمتابعة خطته.</string>
     <string name="bot_work_not_known">لم يرسل هذا التشغيل خطة بعد. ستظهر هنا عندما يغيّرها الوكيل في المرة القادمة.</string>
     <string name="bot_work_of">%1$d من %2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">جارٍ تحميل حالة البرنامج</string>
     <string name="program_status_needs_you">يحتاج إلى تدخلك (%1$s)</string>
     <string name="program_status_no_end">بلا نهاية محددة</string>
-    <string name="program_status_no_goal">بلا هدف</string>
     <string name="program_status_no_runs">لم يُشغَّل بعد</string>
     <string name="program_status_offline">غير متصل</string>
     <string name="program_status_open_steps">المفتوحة: %1$s</string>
@@ -9955,6 +9954,78 @@
         <item quantity="few">محاولات كثيرة جدًا. يمكنك طلب رابط إعادة تعيين جديد بعد %1$d دقائق.</item>
         <item quantity="many">محاولات كثيرة جدًا. يمكنك طلب رابط إعادة تعيين جديد بعد %1$d دقيقة.</item>
         <item quantity="other">محاولات كثيرة جدًا. يمكنك طلب رابط إعادة تعيين جديد بعد %1$d دقيقة.</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="zero">%1$d موافقة ممنوحة</item>
+        <item quantity="one">موافقة واحدة ممنوحة</item>
+        <item quantity="two">موافقتان ممنوحتان</item>
+        <item quantity="few">%1$d موافقات ممنوحة</item>
+        <item quantity="many">%1$d موافقة ممنوحة</item>
+        <item quantity="other">%1$d موافقة ممنوحة</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="zero">%1$d موافقة مرفوضة</item>
+        <item quantity="one">موافقة واحدة مرفوضة</item>
+        <item quantity="two">موافقتان مرفوضتان</item>
+        <item quantity="few">%1$d موافقات مرفوضة</item>
+        <item quantity="many">%1$d موافقة مرفوضة</item>
+        <item quantity="other">%1$d موافقة مرفوضة</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="zero">%1$d موافقة معلقة</item>
+        <item quantity="one">موافقة واحدة معلقة</item>
+        <item quantity="two">موافقتان معلقتان</item>
+        <item quantity="few">%1$d موافقات معلقة</item>
+        <item quantity="many">%1$d موافقة معلقة</item>
+        <item quantity="other">%1$d موافقة معلقة</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="zero">%1$d ملف مفتوح الآن</item>
+        <item quantity="one">ملف واحد مفتوح الآن</item>
+        <item quantity="two">ملفان مفتوحان الآن</item>
+        <item quantity="few">%1$d ملفات مفتوحة الآن</item>
+        <item quantity="many">%1$d ملفًا مفتوحًا الآن</item>
+        <item quantity="other">%1$d ملف مفتوح الآن</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="zero">%1$d ملف مقروء</item>
+        <item quantity="one">ملف واحد مقروء</item>
+        <item quantity="two">ملفان مقروءان</item>
+        <item quantity="few">%1$d ملفات مقروءة</item>
+        <item quantity="many">%1$d ملفًا مقروءًا</item>
+        <item quantity="other">%1$d ملف مقروء</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="zero">%1$d ملف مكتوب</item>
+        <item quantity="one">ملف واحد مكتوب</item>
+        <item quantity="two">ملفان مكتوبان</item>
+        <item quantity="few">%1$d ملفات مكتوبة</item>
+        <item quantity="many">%1$d ملفًا مكتوبًا</item>
+        <item quantity="other">%1$d ملف مكتوب</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="zero">مفتوحة الآن: %1$d</item>
+        <item quantity="one">مفتوحة الآن: %1$d</item>
+        <item quantity="two">مفتوحة الآن: %1$d</item>
+        <item quantity="few">مفتوحة الآن: %1$d</item>
+        <item quantity="many">مفتوحة الآن: %1$d</item>
+        <item quantity="other">مفتوحة الآن: %1$d</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="zero">%1$d استدعاء أداة</item>
+        <item quantity="one">استدعاء أداة واحد</item>
+        <item quantity="two">استدعاءا أداة</item>
+        <item quantity="few">%1$d استدعاءات أدوات</item>
+        <item quantity="many">%1$d استدعاءً للأدوات</item>
+        <item quantity="other">%1$d استدعاء أداة</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="zero">مكتوبة: %1$d</item>
+        <item quantity="one">مكتوبة: %1$d</item>
+        <item quantity="two">مكتوبة: %1$d</item>
+        <item quantity="few">مكتوبة: %1$d</item>
+        <item quantity="many">مكتوبة: %1$d</item>
+        <item quantity="other">مكتوبة: %1$d</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="zero">%1$d موسّع</item>

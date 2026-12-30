@@ -289,7 +289,7 @@ private fun KitColumnScope.now(page: ProgramPageUi, links: ProgramLinks) {
                 verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
             ) {
                 if (status.goal.isNotEmpty()) Text(untrusted(status.goal), style = KitType.body, color = TextPrimary)
-                WorkStatusLines(status)
+                WorkStatusLines(status, page = true)
                 status.waits.forEach { KitNote(workWaitWords(it)) }
                 if (0 < status.devicesOffline) {
                     val count = status.devicesOffline.toInt()
@@ -395,7 +395,7 @@ private fun RunRow(run: ProgramRun, onOpen: () -> Unit) {
     KitRow(
         title = kitFacts(untrusted(run.entry), pageTime(run.startedAtMillis)).orEmpty(),
         supporting = kitFacts(
-            workProgressWords(run.status),
+            workProgressWords(run.status, page = true),
             run.spendNanoUsd?.let { kitMoney(it, KitMoney.Balance, locale) },
             run.refinedNanoUsd?.let { stringResource(R.string.programs_refine_runs) + " " + kitMoney(it, KitMoney.Balance, locale) },
             if (run.plainNanoUsd == 0L) null else {

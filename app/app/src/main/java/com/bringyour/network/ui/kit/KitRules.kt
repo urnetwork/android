@@ -425,6 +425,9 @@ internal fun kitFacts(facts: List<String?>): String? {
     }.ifEmpty { null }
 }
 
+/** How many of [widths], the widths of a line of its first part, its first two and so on, fit into [room]: one at the least. */
+internal fun kitFactsThatFit(widths: List<Float>, room: Float): Int = widths.indexOfLast { it <= room }.coerceAtLeast(0) + 1
+
 private val RIGHT_TO_LEFT = setOf("ar", "fa", "he", "iw")
 
 /** The Arabic-Indic and the Persian zero. */

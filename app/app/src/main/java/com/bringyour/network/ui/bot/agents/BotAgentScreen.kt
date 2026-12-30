@@ -22,6 +22,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.sidecarStateWords
 import com.bringyour.network.ui.account.team.TeamAgentsUi
+import com.bringyour.network.ui.bot.programs.workCountWords
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
@@ -316,7 +317,7 @@ private fun counted(title: String, count: Int, shown: Int): String =
 
 @Composable
 private fun agentFacts(facts: BotAgentFacts): List<KitFact> = buildList {
-    val state = stringResource(botAgentStateWords(facts.state, facts.retired, facts.stopped))
+    val state = kitFacts(listOf(stringResource(botAgentStateWords(facts.state, facts.retired, facts.stopped))) + workCountWords(facts.counts)).orEmpty()
     if (facts.trusted) {
         add(KitFact(stringResource(R.string.bot_agent_status), state))
     } else {

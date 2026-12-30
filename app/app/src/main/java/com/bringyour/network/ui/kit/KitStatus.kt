@@ -7,6 +7,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -16,7 +17,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -32,6 +35,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.FaintMark
@@ -115,6 +120,25 @@ internal fun KitStatus(dot: KitDot, words: String, modifier: Modifier = Modifier
     }
 }
 
+/** The parts of a line that is never cut in the middle of one: [whole] where all of them fit, else as many of [narrow] as do. */
+@Immutable
+internal data class KitCutFacts(val whole: List<String>, val narrow: List<String>)
+
+/** [facts] on one line. A screen reader hears all of them, as one sentence. */
+@Composable
+internal fun KitFactsLine(facts: KitCutFacts, modifier: Modifier = Modifier) {
+    val spoken = kitFacts(facts.whole).orEmpty()
+    BoxWithConstraints(modifier.semantics { contentDescription = spoken }) {
+        val measurer = rememberTextMeasurer()
+        val room = constraints.maxWidth.toFloat()
+        fun widthOf(parts: List<String>) = measurer.measure(kitFacts(parts).orEmpty(), KitType.detail, maxLines = 1).size.width.toFloat()
+        val shown = remember(facts, room, measurer) {
+            if (widthOf(facts.whole) <= room) facts.whole else facts.narrow.take(kitFactsThatFit(facts.narrow.indices.map { widthOf(facts.narrow.take(it + 1)) }, room))
+        }
+        Text(kitFacts(shown).orEmpty(), Modifier.clearAndSetSemantics {}, color = TextMuted, style = KitType.detail, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    }
+}
+
 /** One or two words that mark a thing: the one in use, what needs the person, a tag. Not a button. */
 @Composable
 internal fun KitChip(text: String, tone: KitTone = KitTone.Neutral, modifier: Modifier = Modifier) {
@@ -193,7 +217,9 @@ private fun DrawScope.fill(color: Color, start: Float, width: Float) {
  * its [words]) and whether anything works right now ([dot], and [activity],
  * what it does or waits for). One thing to a screen reader. A progress that
  * isn't known shows no bar, never an empty one. [short] leaves one line under
- * the bar, what it does now or else how far it is, and says both.
+ * the bar, what it does now or else how far it is, and says both. [spoken] is
+ * what the bar is called, and [facts] the words' parts where they stand on one
+ * line alone. Without words there is no line for them.
  */
 @Composable
 internal fun KitProgressLines(
@@ -205,18 +231,24 @@ internal fun KitProgressLines(
     // "Working · running go test"
     activity: String? = null,
     short: Boolean = false,
+    spoken: String = words,
+    facts: KitCutFacts? = null,
 ) {
     Column(
         modifier.fillMaxWidth().semantics(mergeDescendants = true) { if (activity != null) stateDescription = activity },
         verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
     ) {
-        if (progress != null) KitProgressBar(progress, words, Modifier.padding(vertical = KitSpace.xs))
+        if (progress != null) KitProgressBar(progress, spoken, Modifier.padding(vertical = KitSpace.xs))
         // the bar says its words to a screen reader, and the state says the activity
         val said = if (progress != null) Modifier.clearAndSetSemantics {} else Modifier
         if (activity == null) {
             KitStatus(dot, words, said)
         } else {
-            if (!short) KitText(words, KitType.detail, TextMuted, said)
+            when {
+                short || words.isEmpty() -> Unit
+                facts != null -> KitFactsLine(facts, said)
+                else -> KitText(words, KitType.detail, TextMuted, said)
+            }
             KitStatus(dot, activity, Modifier.clearAndSetSemantics { if (short && progress == null) contentDescription = words })
         }
     }

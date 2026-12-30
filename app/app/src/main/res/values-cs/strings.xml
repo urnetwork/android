@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">Není známo, jak tento běh skončil</string>
     <string name="bot_work_needs_you">Potřebuje vás (%1$d)</string>
     <string name="bot_work_new_goal">Nový cíl</string>
-    <string name="bot_work_no_goal_reported">Nebyl nahlášen žádný cíl</string>
+    <string name="bot_work_no_goal_reported">Tento běh nenahlásil žádný plán</string>
     <string name="bot_work_not_here">Tento běh není v tomto zařízení, nebo už skončil. Pokud chcete sledovat jeho plán, otevřete tady jeho relaci.</string>
     <string name="bot_work_not_known">Tento běh zatím neposlal žádný plán. Zobrazí se tady, až ho agent příště změní.</string>
     <string name="bot_work_of">%1$d z %2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">Načítá se stav programu</string>
     <string name="program_status_needs_you">Vyžaduje vaši pozornost (%1$s)</string>
     <string name="program_status_no_end">bez určeného konce</string>
-    <string name="program_status_no_goal">Bez cíle</string>
     <string name="program_status_no_runs">Zatím bez spuštění</string>
     <string name="program_status_offline">Offline</string>
     <string name="program_status_open_steps">Otevřeno: %1$s</string>
@@ -9707,6 +9706,60 @@
         <item quantity="few">Příliš mnoho pokusů. Nový odkaz pro obnovení si můžete vyžádat za %1$d minuty.</item>
         <item quantity="many">Příliš mnoho pokusů. Nový odkaz pro obnovení si můžete vyžádat za %1$d minuty.</item>
         <item quantity="other">Příliš mnoho pokusů. Nový odkaz pro obnovení si můžete vyžádat za %1$d minut.</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="one">%1$d udělené schválení</item>
+        <item quantity="few">%1$d udělená schválení</item>
+        <item quantity="many">%1$d uděleného schválení</item>
+        <item quantity="other">%1$d udělených schválení</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="one">%1$d zamítnuté schválení</item>
+        <item quantity="few">%1$d zamítnutá schválení</item>
+        <item quantity="many">%1$d zamítnutého schválení</item>
+        <item quantity="other">%1$d zamítnutých schválení</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="one">%1$d čekající schválení</item>
+        <item quantity="few">%1$d čekající schválení</item>
+        <item quantity="many">%1$d čekajícího schválení</item>
+        <item quantity="other">%1$d čekajících schválení</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="one">%1$d právě otevřený soubor</item>
+        <item quantity="few">%1$d právě otevřené soubory</item>
+        <item quantity="many">%1$d právě otevřeného souboru</item>
+        <item quantity="other">%1$d právě otevřených souborů</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="one">%1$d přečtený soubor</item>
+        <item quantity="few">%1$d přečtené soubory</item>
+        <item quantity="many">%1$d přečteného souboru</item>
+        <item quantity="other">%1$d přečtených souborů</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="one">%1$d zapsaný soubor</item>
+        <item quantity="few">%1$d zapsané soubory</item>
+        <item quantity="many">%1$d zapsaného souboru</item>
+        <item quantity="other">%1$d zapsaných souborů</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="one">%1$d právě otevřený</item>
+        <item quantity="few">%1$d právě otevřené</item>
+        <item quantity="many">%1$d právě otevřeného</item>
+        <item quantity="other">%1$d právě otevřených</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="one">%1$d volání nástroje</item>
+        <item quantity="few">%1$d volání nástrojů</item>
+        <item quantity="many">%1$d volání nástroje</item>
+        <item quantity="other">%1$d volání nástrojů</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="one">%1$d zapsaný</item>
+        <item quantity="few">%1$d zapsané</item>
+        <item quantity="many">%1$d zapsaného</item>
+        <item quantity="other">%1$d zapsaných</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d extender</item>

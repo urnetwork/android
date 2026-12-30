@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">Nie wiadomo, jak zakończyło się to uruchomienie</string>
     <string name="bot_work_needs_you">Czeka na ciebie (%1$d)</string>
     <string name="bot_work_new_goal">Nowy cel</string>
-    <string name="bot_work_no_goal_reported">Nie zgłoszono celu</string>
+    <string name="bot_work_no_goal_reported">To uruchomienie nie zgłosiło planu</string>
     <string name="bot_work_not_here">Tego uruchomienia nie ma na tym urządzeniu albo już się zakończyło. Otwórz tutaj jego sesję, aby śledzić plan.</string>
     <string name="bot_work_not_known">To uruchomienie nie wysłało jeszcze planu. Pojawi się tutaj, gdy agent następnym razem go zmieni.</string>
     <string name="bot_work_of">%1$d z %2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">Wczytywanie stanu programu</string>
     <string name="program_status_needs_you">Wymaga Twojej uwagi (%1$s)</string>
     <string name="program_status_no_end">nie określono końca</string>
-    <string name="program_status_no_goal">Brak celu</string>
     <string name="program_status_no_runs">Brak uruchomień</string>
     <string name="program_status_offline">Offline</string>
     <string name="program_status_open_steps">Otwarte: %1$s</string>
@@ -9707,6 +9706,60 @@
         <item quantity="few">Zbyt wiele prób. Nowy link do resetowania możesz poprosić za %1$d minuty.</item>
         <item quantity="many">Zbyt wiele prób. Nowy link do resetowania możesz poprosić za %1$d minut.</item>
         <item quantity="other">Zbyt wiele prób. Nowy link do resetowania możesz poprosić za %1$d minuty.</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="one">%1$d udzielone zatwierdzenie</item>
+        <item quantity="few">%1$d udzielone zatwierdzenia</item>
+        <item quantity="many">%1$d udzielonych zatwierdzeń</item>
+        <item quantity="other">%1$d udzielonego zatwierdzenia</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="one">%1$d odrzucone zatwierdzenie</item>
+        <item quantity="few">%1$d odrzucone zatwierdzenia</item>
+        <item quantity="many">%1$d odrzuconych zatwierdzeń</item>
+        <item quantity="other">%1$d odrzuconego zatwierdzenia</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="one">%1$d oczekujące zatwierdzenie</item>
+        <item quantity="few">%1$d oczekujące zatwierdzenia</item>
+        <item quantity="many">%1$d oczekujących zatwierdzeń</item>
+        <item quantity="other">%1$d oczekującego zatwierdzenia</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="one">%1$d plik otwarty teraz</item>
+        <item quantity="few">%1$d pliki otwarte teraz</item>
+        <item quantity="many">%1$d plików otwartych teraz</item>
+        <item quantity="other">%1$d pliku otwartego teraz</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="one">%1$d odczytany plik</item>
+        <item quantity="few">%1$d odczytane pliki</item>
+        <item quantity="many">%1$d odczytanych plików</item>
+        <item quantity="other">%1$d odczytanego pliku</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="one">%1$d zapisany plik</item>
+        <item quantity="few">%1$d zapisane pliki</item>
+        <item quantity="many">%1$d zapisanych plików</item>
+        <item quantity="other">%1$d zapisanego pliku</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="one">%1$d otwarty teraz</item>
+        <item quantity="few">%1$d otwarte teraz</item>
+        <item quantity="many">%1$d otwartych teraz</item>
+        <item quantity="other">%1$d otwartego teraz</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="one">%1$d wywołanie narzędzia</item>
+        <item quantity="few">%1$d wywołania narzędzi</item>
+        <item quantity="many">%1$d wywołań narzędzi</item>
+        <item quantity="other">%1$d wywołania narzędzi</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="one">%1$d zapisany</item>
+        <item quantity="few">%1$d zapisane</item>
+        <item quantity="many">%1$d zapisanych</item>
+        <item quantity="other">%1$d zapisanego</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d extender</item>

@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">이 실행이 어떻게 끝났는지 알 수 없습니다</string>
     <string name="bot_work_needs_you">확인 필요 (%1$d)</string>
     <string name="bot_work_new_goal">새 목표</string>
-    <string name="bot_work_no_goal_reported">보고된 목표 없음</string>
+    <string name="bot_work_no_goal_reported">이 실행은 계획을 보고하지 않았습니다</string>
     <string name="bot_work_not_here">이 실행은 이 기기에 없거나 이미 끝났습니다. 계획을 따라가려면 여기에서 해당 세션을 여세요.</string>
     <string name="bot_work_not_known">이 실행에서 아직 계획을 보내지 않았습니다. 에이전트가 다음에 계획을 바꾸면 여기에 표시됩니다.</string>
     <string name="bot_work_of">%1$d/%2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">프로그램 상태를 불러오는 중</string>
     <string name="program_status_needs_you">확인이 필요합니다(%1$s)</string>
     <string name="program_status_no_end">종료 조건 없음</string>
-    <string name="program_status_no_goal">목표 없음</string>
     <string name="program_status_no_runs">아직 실행 기록이 없습니다</string>
     <string name="program_status_offline">오프라인</string>
     <string name="program_status_open_steps">미완료: %1$s</string>
@@ -9335,6 +9334,33 @@
     </plurals>
     <plurals name="reset_link_rate_limited">
         <item quantity="other">시도 횟수가 너무 많습니다. %1$d분 후에 새 재설정 링크를 요청할 수 있습니다.</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="other">승인됨 %1$d건</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="other">거부됨 %1$d건</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="other">승인 대기 %1$d건</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="other">파일 %1$d개 열려 있음</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="other">파일 %1$d개 읽음</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="other">파일 %1$d개 씀</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="other">%1$d개 열려 있음</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="other">도구 호출 %1$d회</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="other">%1$d개 씀</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="other">익스텐더 %1$d개</item>

@@ -26,6 +26,7 @@ import com.bringyour.network.ui.bot.agents.BotApprovalsUi
 import com.bringyour.network.ui.bot.agents.BotFeedComposer
 import com.bringyour.network.ui.bot.agents.BotFeedItem
 import com.bringyour.network.ui.bot.agents.BotFeedReply
+import com.bringyour.network.ui.bot.programs.WorkCounts
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitRowValue
@@ -195,7 +196,8 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
         name = "limiter-fix",
         facts = BotAgentFacts(
             hostName = "build1", harness = "ur-harness 1.4", model = "chutes-qwen3.8-27b", strength = "weak", state = "working",
-            activity = "Running go test ./limiter -count 20", task = limiter.task, startedAtMillis = ago(140), openAgentId = "a1",
+            activity = "Running go test ./limiter -count 20", counts = WorkCounts(hasFiles = true, filesRead = 12, filesWritten = 3, toolCalls = 41),
+            task = limiter.task, startedAtMillis = ago(140), openAgentId = "a1",
         ),
         summaries = listOf(
             BotAgentSummary("Found the flake: the test slept on the wall clock. It uses the fake clock now, and 20 runs pass.", ago(11)),

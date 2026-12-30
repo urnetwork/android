@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">Bu çalıştırmanın nasıl bittiği bilinmiyor</string>
     <string name="bot_work_needs_you">Sizi bekliyor (%1$d)</string>
     <string name="bot_work_new_goal">Yeni hedef</string>
-    <string name="bot_work_no_goal_reported">Bildirilen hedef yok</string>
+    <string name="bot_work_no_goal_reported">Bu çalıştırma bir plan bildirmedi</string>
     <string name="bot_work_not_here">Bu çalıştırma bu cihazda değil ya da sona erdi. Planını izlemek için oturumunu burada açın.</string>
     <string name="bot_work_not_known">Bu çalıştırma henüz bir plan göndermedi. Ajan planı bir sonraki kez değiştirdiğinde burada görünür.</string>
     <string name="bot_work_of">%1$d/%2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">Program durumu yükleniyor</string>
     <string name="program_status_needs_you">İlginiz gerekiyor (%1$s)</string>
     <string name="program_status_no_end">bitiş belirlenmemiş</string>
-    <string name="program_status_no_goal">Hedef yok</string>
     <string name="program_status_no_runs">Henüz çalıştırılmadı</string>
     <string name="program_status_offline">Çevrimdışı</string>
     <string name="program_status_open_steps">Açık: %1$s</string>
@@ -9459,6 +9458,42 @@
     <plurals name="reset_link_rate_limited">
         <item quantity="one">Çok fazla deneme yapıldı. %1$d dakika sonra yeni bir sıfırlama bağlantısı isteyebilirsiniz.</item>
         <item quantity="other">Çok fazla deneme yapıldı. %1$d dakika sonra yeni bir sıfırlama bağlantısı isteyebilirsiniz.</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="one">%1$d onay verildi</item>
+        <item quantity="other">%1$d onay verildi</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="one">%1$d onay reddedildi</item>
+        <item quantity="other">%1$d onay reddedildi</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="one">%1$d onay bekliyor</item>
+        <item quantity="other">%1$d onay bekliyor</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="one">%1$d dosya şu an açık</item>
+        <item quantity="other">%1$d dosya şu an açık</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="one">%1$d dosya okundu</item>
+        <item quantity="other">%1$d dosya okundu</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="one">%1$d dosya yazıldı</item>
+        <item quantity="other">%1$d dosya yazıldı</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="one">%1$d şu an açık</item>
+        <item quantity="other">%1$d şu an açık</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="one">%1$d araç çağrısı</item>
+        <item quantity="other">%1$d araç çağrısı</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="one">%1$d yazıldı</item>
+        <item quantity="other">%1$d yazıldı</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d genişletici</item>

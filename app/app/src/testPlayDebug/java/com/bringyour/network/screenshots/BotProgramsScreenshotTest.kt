@@ -79,6 +79,7 @@ import com.bringyour.network.ui.bot.programs.ScheduleRunner
 import com.bringyour.network.ui.bot.programs.ScheduleTerms
 import com.bringyour.network.ui.bot.programs.ScheduleTime
 import com.bringyour.network.ui.bot.programs.ScheduleUi
+import com.bringyour.network.ui.bot.programs.WorkCounts
 import com.bringyour.network.ui.bot.programs.WorkStatus
 import com.bringyour.network.ui.bot.programs.WorkWait
 import com.bringyour.network.ui.bot.review.ReviewerActions
@@ -166,6 +167,29 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
             SidecarHostState.Online, object : ProgramsActions {}, object : ProgramsLinks {}, onBack = {},
         )
     }
+
+    // a run without a plan says what it did so far: on one line in the list, all of it on its page
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun listWithoutAPlan() = page("bot-programs-no-plan-compact") {
+        ProgramsFrame(
+            programs.copy(rows = KitWindow(listOf(asks, limiter.copy(status = noPlan)), KitNewest.First)),
+            SidecarHostState.Online, object : ProgramsActions {}, object : ProgramsLinks {}, onBack = {},
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun programWithoutAPlan() = page("bot-program-no-plan-compact") {
+        ProgramFrame(
+            program.copy(
+                page = program.page?.copy(item = limiter.copy(status = noPlan)),
+                runs = KitWindow(program.runs.rows.map { it.copy(status = noPlan.copy(outcomeId = it.status.outcomeId)) }, KitNewest.First),
+            ),
+            SidecarHostState.Online, object : ProgramActions {}, object : ProgramLinks {}, onBack = {},
+        )
+    }
+
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun planWithoutAPlan() = page("bot-plan-no-plan-compact") { Plan(planned.copy(status = noPlan, hasPlan = false, steps = emptyList())) }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun program() = page("bot-program-compact") { ProgramPage() }
@@ -371,6 +395,14 @@ class BotProgramsScreenshotTest : ScreenshotTest() {
     private fun run(goal: String, finished: Long, total: Long, unit: String, progress: KitProgress?) = WorkStatus(
         stateId = Sdk.SidecarWorkRun, goal = goal, kindId = Sdk.SidecarWorkKindSteps, finished = finished, total = total, unit = unit,
         progress = progress, activityId = Sdk.SidecarWorkActivityWorking, lastActiveAtMillis = now, runningCount = 1, timeLeftSeconds = 2_400,
+    )
+
+    private val noPlan = WorkStatus(
+        stateId = Sdk.SidecarWorkRun, kindId = Sdk.SidecarWorkKindNoGoal, progress = KitProgress.Indefinite, agentsRunning = 2,
+        counts = WorkCounts(
+            hasFiles = true, filesRead = 12, filesWritten = 3, filesOpen = 1, toolCalls = 41, approvalsWaiting = 1, approvalsGiven = 2, approvalsRefused = 1,
+        ),
+        activityId = Sdk.SidecarWorkActivityWorking, activityText = "running go test", lastActiveAtMillis = now, runningCount = 2,
     )
 
     private val limiter = ProgramItem(

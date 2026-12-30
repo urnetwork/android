@@ -1667,7 +1667,7 @@
     <string name="bot_work_final_unknown">Неизвестно, чем закончился этот запуск</string>
     <string name="bot_work_needs_you">Ждёт вас (%1$d)</string>
     <string name="bot_work_new_goal">Новая цель</string>
-    <string name="bot_work_no_goal_reported">Цель не указана</string>
+    <string name="bot_work_no_goal_reported">Этот запуск не сообщил о плане</string>
     <string name="bot_work_not_here">Этого запуска нет на этом устройстве, или он завершён. Откройте здесь его сеанс, чтобы следить за планом.</string>
     <string name="bot_work_not_known">Этот запуск ещё не прислал план. Он появится здесь, когда агент изменит его в следующий раз.</string>
     <string name="bot_work_of">%1$d из %2$d</string>
@@ -5472,7 +5472,6 @@
     <string name="program_status_loading">Загрузка состояния программы</string>
     <string name="program_status_needs_you">Требуется ваше участие (%1$s)</string>
     <string name="program_status_no_end">конец не задан</string>
-    <string name="program_status_no_goal">Нет цели</string>
     <string name="program_status_no_runs">Запусков ещё не было</string>
     <string name="program_status_offline">Не в сети</string>
     <string name="program_status_open_steps">Открыто: %1$s</string>
@@ -9707,6 +9706,60 @@
         <item quantity="few">Слишком много попыток. Новую ссылку для сброса можно запросить через %1$d минуты.</item>
         <item quantity="many">Слишком много попыток. Новую ссылку для сброса можно запросить через %1$d минут.</item>
         <item quantity="other">Слишком много попыток. Новую ссылку для сброса можно запросить через %1$d минуты.</item>
+    </plurals>
+    <plurals name="run_counts_approvals_given">
+        <item quantity="one">%1$d запрос одобрен</item>
+        <item quantity="few">%1$d запроса одобрено</item>
+        <item quantity="many">%1$d запросов одобрено</item>
+        <item quantity="other">%1$d запроса одобрено</item>
+    </plurals>
+    <plurals name="run_counts_approvals_refused">
+        <item quantity="one">%1$d запрос отклонён</item>
+        <item quantity="few">%1$d запроса отклонено</item>
+        <item quantity="many">%1$d запросов отклонено</item>
+        <item quantity="other">%1$d запроса отклонено</item>
+    </plurals>
+    <plurals name="run_counts_approvals_waiting">
+        <item quantity="one">%1$d запрос ждёт одобрения</item>
+        <item quantity="few">%1$d запроса ждут одобрения</item>
+        <item quantity="many">%1$d запросов ждут одобрения</item>
+        <item quantity="other">%1$d запроса ждут одобрения</item>
+    </plurals>
+    <plurals name="run_counts_files_open">
+        <item quantity="one">%1$d файл сейчас открыт</item>
+        <item quantity="few">%1$d файла сейчас открыто</item>
+        <item quantity="many">%1$d файлов сейчас открыто</item>
+        <item quantity="other">%1$d файла сейчас открыто</item>
+    </plurals>
+    <plurals name="run_counts_files_read">
+        <item quantity="one">%1$d файл прочитан</item>
+        <item quantity="few">%1$d файла прочитано</item>
+        <item quantity="many">%1$d файлов прочитано</item>
+        <item quantity="other">%1$d файла прочитано</item>
+    </plurals>
+    <plurals name="run_counts_files_written">
+        <item quantity="one">%1$d файл записан</item>
+        <item quantity="few">%1$d файла записано</item>
+        <item quantity="many">%1$d файлов записано</item>
+        <item quantity="other">%1$d файла записано</item>
+    </plurals>
+    <plurals name="run_counts_open">
+        <item quantity="one">сейчас открыто: %1$d</item>
+        <item quantity="few">сейчас открыто: %1$d</item>
+        <item quantity="many">сейчас открыто: %1$d</item>
+        <item quantity="other">сейчас открыто: %1$d</item>
+    </plurals>
+    <plurals name="run_counts_tool_calls">
+        <item quantity="one">%1$d вызов инструмента</item>
+        <item quantity="few">%1$d вызова инструментов</item>
+        <item quantity="many">%1$d вызовов инструментов</item>
+        <item quantity="other">%1$d вызова инструментов</item>
+    </plurals>
+    <plurals name="run_counts_written">
+        <item quantity="one">записано: %1$d</item>
+        <item quantity="few">записано: %1$d</item>
+        <item quantity="many">записано: %1$d</item>
+        <item quantity="other">записано: %1$d</item>
     </plurals>
     <plurals name="share_extenders_count">
         <item quantity="one">%1$d экстендер</item>
