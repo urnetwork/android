@@ -37,14 +37,13 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.Pink
@@ -107,7 +106,7 @@ fun TransferChart(
     val peakLabelPaint = remember(density, peakLabelColor) {
         android.graphics.Paint().apply {
             color = peakLabelColor.toArgb()
-            textSize = with(density) { 9.sp.toPx() }
+            textSize = with(density) { KitType.caption.fontSize.toPx() }
             textAlign = android.graphics.Paint.Align.CENTER
             isAntiAlias = true
         }
@@ -208,7 +207,7 @@ fun TransferChart(
             if (title != null) {
                 Text(
                     title,
-                    style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+                    style = KitType.caption,
                     color = TextMuted
                 )
             }
@@ -225,7 +224,7 @@ fun TransferChart(
                     byteColor = byteColor,
                     packetColor = packetColor,
                 )
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
                 DirectionLabel(
                     pointsUp = false,
                     byteValue = avgIngressBytes,
@@ -294,7 +293,7 @@ private fun DirectionLabel(
     byteColor: Color,
     packetColor: Color,
 ) {
-    val labelStyle = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Medium)
+    val labelStyle = KitType.caption
     // the triangle is last so it aligns at the trailing edge across the
     // egress and ingress rows
     Row(
@@ -303,15 +302,15 @@ private fun DirectionLabel(
         Text(
             formatByteRate(byteValue),
             style = labelStyle,
-            color = byteColor.copy(alpha = if (0 < byteValue) 1f else 0.4f)
+            color = if (0 < byteValue) byteColor else TextMuted
         )
-        Spacer(modifier = Modifier.width(6.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Text(
             formatPacketRate(packetValue),
             style = labelStyle,
-            color = packetColor.copy(alpha = if (0 < packetValue) 1f else 0.4f)
+            color = if (0 < packetValue) packetColor else TextMuted
         )
-        Spacer(modifier = Modifier.width(5.dp))
+        Spacer(modifier = Modifier.width(KitSpace.xs))
         // the arrow lights up in brand white when this direction has
         // activity, like a link light
         DirectionTriangle(
@@ -381,7 +380,7 @@ private fun DrawScope.drawTransferChart(
     // label, and a band at the bottom for the sliding peak label, so the peak
     // labels never overlap the stats or leave the component
     val statsBand = 30.dp.toPx()
-    val peakBand = 13.dp.toPx()
+    val peakBand = 16.dp.toPx()
     val plotTop = statsBand + peakBand
     val plotBottom = size.height - peakBand
     val centerY = (plotTop + plotBottom) / 2f

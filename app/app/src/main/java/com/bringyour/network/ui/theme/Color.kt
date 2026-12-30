@@ -3,7 +3,6 @@ package com.bringyour.network.ui.theme
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.graphics.Color
-import com.bringyour.network.utils.lighten
 
 // URNetwork Color Pallets
 //
@@ -57,6 +56,9 @@ val Green400 = Color(0xFF53F12A)
 val Green500 = Color(0xFF31D70B)
 val Green600 = Color(0xFF21AC04)
 val Green700 = Color(0xFF1B8308)
+
+/** What is left of the storage in the compute bar: a darker tone of its green, 3:1 on both themes' pages and cards. */
+val ComputeStorageLeft = Green700
 val Green800 = Color(0xFF185710)
 val Green900 = Color(0xFF063102)
 
@@ -82,9 +84,9 @@ private val DarkTinted = Color(0xFF1C1C1C)
 private val DarkMuted = Color(0xFF989898)
 private val DarkFaint = Color(0xFF5A5A5A)
 
-// a muted coral, used for the blocked packet series (maroon reads as
-// near-black against the dark background)
-private val DarkMutedCoral = Color(0xFFC8604F)
+// sheets and dialogs, and a panel in a card (mmm/DESIGNSTYLE.md "Surfaces")
+private val DarkSheet = Color(0xFF151515)
+private val DarkPanel = Color(0xFF2A2A2A)
 
 // idle/none status (0 network peers); runtime constraint warnings
 private val DarkAmber = Color(0xFFF5C242)
@@ -103,7 +105,6 @@ private val LightInfoBlue = Color(0xFF245785)
 private val LightAmber = Color(0xFF734A00)
 private val LightGold = Color(0xFF6A5100)
 private val LightConnecting = Color(0xFF9C7000)
-private val LightBlocked = Color(0xFFA04030)
 private val LightBlueHover = Color(0xFF2152E6)
 private val LightBluePressed = Color(0xFF1A47CC)
 
@@ -117,17 +118,12 @@ val OnAccent = Color.White
 val InkOnBright = Color(0xFF101010)
 // pure black text on white sign-in buttons (the providers' own style)
 val InkBlack = Color.Black
-// white fills: the secondary button, the sign-in buttons, a checklist step
+// white fills: the sign-in buttons, a checklist step
 val WhiteFill = Color.White
 // the celebration overlays' fills
 val OverlayPink = Pink300
 val OverlayYellow = Yellow200
 val OverlayGreen = Green100
-// the compute balance bar's storage that is left, in the app and its widgets:
-// a tone of the used part's green, 3:1 on both themes' pages and cards
-val StorageLeftGreen = Green700
-// the destructive button's coral fill, under dark ink
-val CoralFill = Red400
 // shadows: the dialog's three layers
 val ShadowKey = Color(0x33000000)
 val ShadowPenumbra = Color(0x24000000)
@@ -184,6 +180,12 @@ class URColors(
     val pageBackground: Color,
     // modal sheets and the connect drawer
     val sheetBackground: Color,
+    // a panel (code, a quote, a result) in a card on the page, and in a card
+    // on a sheet or a dialog
+    val panelBackground: Color,
+    val sheetPanelBackground: Color,
+    // over what a sheet covers
+    val scrim: Color,
     // cards, fields and panels on the page
     val tintedBackground: Color,
     // a card on a sheet: the connect drawer's cards. Raised over the page in
@@ -283,15 +285,10 @@ class URColors(
     val switchHighlight: Color,
     // the Advanced row's chips (design, Drawer.dc.html)
     val chipBackground: Color,
-    // a quieter primary: the Advanced editor's section headings and row
-    // values (design, AdvancedEditor.dc.html); its chevrons are textFaint
-    val textSubtle: Color,
     // the Advanced editor's steppers
     val stepperOutline: Color,
     // the text field's cursor
     val cursor: Color,
-    // a field's typed text
-    val fieldText: Color,
     // text over a dark image or illustration (the sign-in carousel's
     // paintings): white in the dark theme, the dark theme's pink in the light
     // one, never the light theme's ink (OnImage.kt)
@@ -317,11 +314,6 @@ class URColors(
     val buttonBluePressed: Color,
     // the keyboard's focus ring: 2dp with a 2dp gap
     val focusRing: Color,
-    // the app's own secondary button: white with no edge in the dark theme,
-    // the ladder's top with a hairline in the light one (white belongs to
-    // other brands: the sign-in buttons keep it)
-    val secondaryButtonFill: Color,
-    val secondaryButtonBorder: Color,
     // a caution chip's text and tint: the safety rule's
     val cautionChip: Color,
     // the edge of a floating surface (the drawer, sheets, dialogs, menus, the
@@ -352,7 +344,10 @@ class URColors(
 val DarkURColors = URColors(
     isDark = true,
     pageBackground = DarkPage,
-    sheetBackground = DarkPage.lighten(0.03f),
+    sheetBackground = DarkSheet,
+    panelBackground = DarkPanel,
+    sheetPanelBackground = DarkPanel,
+    scrim = Color.Black.copy(alpha = 0.6f),
     tintedBackground = DarkTinted,
     sheetCardBackground = DarkTinted,
     barBackground = DarkPage,
@@ -364,7 +359,7 @@ val DarkURColors = URColors(
     border = Color(0x1FFFFFFF),
     sunken = Color.Black.copy(alpha = 0.25f),
     codePillBackground = Color(0x59000000),
-    dialogBackground = DarkPage.lighten(0.03f),
+    dialogBackground = DarkSheet,
     dialogOverlay = Color.Transparent,
     dragHandle = Color(0xFFC8C8C8),
     noticeBackground = Color.Black,
@@ -390,7 +385,7 @@ val DarkURColors = URColors(
     yellow = Yellow200,
     yellowStrong = Yellow400,
     amber = DarkAmber,
-    mutedCoral = DarkMutedCoral,
+    mutedCoral = Red400,
     blueDeep = Blue500,
     statusBlue = Blue500,
     statusGreen = Green300,
@@ -402,10 +397,8 @@ val DarkURColors = URColors(
     referralGoldStrongText = ReferralGold,
     switchHighlight = Blue300,
     chipBackground = Color(0xFF2B2B2B),
-    textSubtle = Color(0xFFBDBDBD),
     stepperOutline = Color(0x59FFFFFF),
     cursor = Blue500,
-    fieldText = Color(0xFFD3D3D3),
     onImageText = Color.White,
     onImageHalo = Color.Transparent,
     connectGridNotAdded = Color(0xFF6B7280),
@@ -416,8 +409,6 @@ val DarkURColors = URColors(
     buttonBlueHover = Color(0xFF5C81E9),
     buttonBluePressed = Color(0xFF597CE0),
     focusRing = Blue200,
-    secondaryButtonFill = Color.White,
-    secondaryButtonBorder = Color.Transparent,
     cautionChip = Yellow400,
     floatingHairline = Color(0x1FFFFFFF),
     floatingShadow = Color.Transparent,
@@ -437,6 +428,9 @@ val LightURColors = URColors(
     isDark = false,
     pageBackground = Dim200,
     sheetBackground = Dim100,
+    panelBackground = Dim200,
+    sheetPanelBackground = Dim100,
+    scrim = Color(0x52101010),
     tintedBackground = Dim100,
     sheetCardBackground = Dim200,
     barBackground = Dim100,
@@ -479,7 +473,7 @@ val LightURColors = URColors(
     yellow = LightAmber,
     yellowStrong = Yellow800,
     amber = LightAmber,
-    mutedCoral = LightBlocked,
+    mutedCoral = Red600,
     blueDeep = Blue600,
     statusBlue = Blue500,
     statusGreen = Green700,
@@ -491,10 +485,8 @@ val LightURColors = URColors(
     referralGoldStrongText = LightGold,
     switchHighlight = Blue600,
     chipBackground = Dim100,
-    textSubtle = Dim700,
     stepperOutline = Color(0x59101010),
     cursor = Blue500,
-    fieldText = LightInk,
     onImageText = Pink300,
     onImageHalo = Color(0xE6101010),
     connectGridNotAdded = Dim400,
@@ -505,8 +497,6 @@ val LightURColors = URColors(
     buttonBlueHover = LightBlueHover,
     buttonBluePressed = LightBluePressed,
     focusRing = Blue600,
-    secondaryButtonFill = Dim50,
-    secondaryButtonBorder = Color(0x29101010),
     cautionChip = LightAmber,
     floatingHairline = Color(0x29101010),
     floatingShadow = Color(0x24101010),
@@ -542,6 +532,9 @@ object URTheme {
 
 val PageBackground: Color get() = URTheme.colors.pageBackground
 val SheetBackground: Color get() = URTheme.colors.sheetBackground
+val PanelBackground: Color get() = URTheme.colors.panelBackground
+val SheetPanelBackground: Color get() = URTheme.colors.sheetPanelBackground
+val Scrim: Color get() = URTheme.colors.scrim
 val MainTintedBackgroundBase: Color get() = URTheme.colors.tintedBackground
 val SheetCardBackground: Color get() = URTheme.colors.sheetCardBackground
 val BarBackground: Color get() = URTheme.colors.barBackground
@@ -596,7 +589,6 @@ val ReferralGoldStrongText: Color get() = URTheme.colors.referralGoldStrongText
 
 val SwitchHighlight: Color get() = URTheme.colors.switchHighlight
 val ChipBackground: Color get() = URTheme.colors.chipBackground
-val TextSubtle: Color get() = URTheme.colors.textSubtle
 val StepperOutline: Color get() = URTheme.colors.stepperOutline
 val CursorColor: Color get() = URTheme.colors.cursor
 val OnImageText: Color get() = URTheme.colors.onImageText
@@ -609,8 +601,6 @@ val ConnectShapeHover: Color get() = URTheme.colors.connectShapeHover
 val ButtonBlueHover: Color get() = URTheme.colors.buttonBlueHover
 val ButtonBluePressed: Color get() = URTheme.colors.buttonBluePressed
 val FocusRing: Color get() = URTheme.colors.focusRing
-val SecondaryButtonFill: Color get() = URTheme.colors.secondaryButtonFill
-val SecondaryButtonBorder: Color get() = URTheme.colors.secondaryButtonBorder
 val CautionChip: Color get() = URTheme.colors.cautionChip
 val FloatingHairline: Color get() = URTheme.colors.floatingHairline
 val FloatingShadow: Color get() = URTheme.colors.floatingShadow
@@ -618,4 +608,3 @@ val HoverLighten: Color get() = URTheme.colors.hoverLighten
 val FaintMark: Color get() = URTheme.colors.faintMark
 val ControlOutline: Color get() = URTheme.colors.controlOutline
 val ConnectShapeEdge: Color get() = URTheme.colors.connectShapeEdge
-val FieldText: Color get() = URTheme.colors.fieldText

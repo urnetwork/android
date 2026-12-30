@@ -25,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.navigation.NavController
@@ -38,6 +37,7 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.rememberFreeRefreshCountdown
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.navigateToUpgradeForLowData
 import com.bringyour.network.ui.theme.TextMuted
@@ -142,7 +142,7 @@ private fun AlertBanner(
     tag: String,
 ) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Row(
             modifier = Modifier.fillMaxWidth(),
             // a title that wraps keeps the close at its first line
@@ -153,7 +153,7 @@ private fun AlertBanner(
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = 4.dp)
+                    .padding(horizontal = KitSpace.xs)
                     .testTag("acceptance.${tag}_title")
             )
             // small; Compose still gives it a 48 dp touch target
@@ -171,21 +171,21 @@ private fun AlertBanner(
                 )
             }
         }
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             body,
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp)
+                .padding(horizontal = KitSpace.xs)
                 .testTag("acceptance.${tag}_notice")
         )
         if (action != null) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URButton(
                 onClick = onAction,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("acceptance.${tag}_action")
@@ -193,9 +193,7 @@ private fun AlertBanner(
                 Text(
                     action,
                     style = buttonTextStyle,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.padding(horizontal = KitSpace.xs)
                 )
             }
         }

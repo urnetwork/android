@@ -349,7 +349,7 @@ private fun lineValue(place: LinePlace, line: StorageLine, from: MovePlace?, to:
         LinePlace.Amount -> kitMoney(line.nanoUsd, KitMoney.Balance, locale)
         LinePlace.Button -> storageWord(line.buttonWordId).let { if (it == 0) null else stringResource(it) }
         LinePlace.From -> from?.let { placeName(it) }
-        LinePlace.Place -> to?.let { placeName(it) } ?: stringResource(R.string.storage_hosted)
+        LinePlace.Place -> to?.let { placeName(it) } ?: stringResource(R.string.app_name)
     }
 }
 
@@ -409,13 +409,7 @@ private fun StorageLineView(line: StorageLine, from: MovePlace? = null, to: Move
         Sdk.SidecarStorageLineToneGood -> TitleLine(text, KitDot.Good)
         Sdk.SidecarStorageLineToneWaiting -> TitleLine(text, KitDot.Waiting)
         Sdk.SidecarStorageLineToneQuiet -> KitText(text, KitType.detail, TextMuted)
-        Sdk.SidecarStorageLineToneCaution -> Row(
-            Modifier.semantics(mergeDescendants = true) {},
-            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
-        ) {
-            Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = KitTone.Caution.text, modifier = Modifier.size(KitSpace.xl))
-            KitText(text, KitType.body, TextPrimary, Modifier.weight(1f))
-        }
+        Sdk.SidecarStorageLineToneCaution -> StorageCaution(text)
         Sdk.SidecarStorageLineToneProgress -> Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
             KitProgressBar(kitProgress(line.byteCount, 0, line.totalByteCount), text)
             KitText(text, KitType.detail, TextMuted)
@@ -423,6 +417,20 @@ private fun StorageLineView(line: StorageLine, from: MovePlace? = null, to: Move
         else -> KitText(text, KitType.body, TextPrimary)
     }
 }
+
+/** A sentence with the warning mark. */
+@Composable
+private fun StorageCaution(text: String, modifier: Modifier = Modifier) = Row(
+    modifier.semantics(mergeDescendants = true) {},
+    horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+) {
+    Icon(Icons.Outlined.WarningAmber, contentDescription = null, tint = KitTone.Caution.text, modifier = Modifier.size(KitSpace.xl))
+    KitText(text, KitType.body, TextPrimary, Modifier.weight(1f))
+}
+
+/** Where a copy, an export or what is brought back lacks what couldn't be read where it was kept. */
+@Composable
+internal fun StorageLeftOut(modifier: Modifier = Modifier) = StorageCaution(stringResource(R.string.storage_left_out), modifier)
 
 @Composable
 private fun TitleLine(text: String, dot: KitDot? = null) = Row(
@@ -439,6 +447,8 @@ private val sdkActions = setOf(
     Sdk.SidecarStorageActionStart, Sdk.SidecarStorageActionPause, Sdk.SidecarStorageActionResume, Sdk.SidecarStorageActionCancel,
     Sdk.SidecarStorageActionRefresh, Sdk.SidecarStorageActionMobileData, Sdk.SidecarStorageActionPauseSession, Sdk.SidecarStorageActionRemoveDevice,
     Sdk.SidecarStorageActionKeepDevice, Sdk.SidecarStorageActionGoOnWithout,
+    // of the enclave's own controller, which the move's page sends it to
+    Sdk.SidecarStorageActionUnlockEnclave,
 )
 
 /** The pages that a storage's buttons open, null where the page they stand on has no way there. */
@@ -455,12 +465,12 @@ internal class StorageMoveLinks(
     val export: (() -> Unit)? = null,
     // Support, with this text for the person to read and send
     val support: ((String) -> Unit)? = null,
-    // the person's other devices, where one is added or removed
+    // the person's other devices, where one is removed or another one is let in
     val devices: (() -> Unit)? = null,
     // the devices that keep a full copy
     val copies: (() -> Unit)? = null,
-    // a computer's page among the person's cloud machines, by its key
-    val machine: ((key: String) -> Unit)? = null,
+    // a machine in the person's own cloud, by its key
+    val cloudMachine: ((key: String) -> Unit)? = null,
 )
 
 /**
@@ -474,11 +484,9 @@ private fun buttonAct(
     planId: String,
     supportText: String,
     onLeave: (() -> Unit)?,
-    unlock: (() -> Unit)?,
     press: (() -> Unit)?,
 ): (() -> Unit)? = when (actionId) {
     in sdkActions -> press
-    Sdk.SidecarStorageActionUnlockEnclave -> unlock
     Sdk.SidecarStorageActionOpenPlan -> links.plan
     Sdk.SidecarStorageActionOpenPayment -> links.pay?.let { pay -> { pay(planId) } }
     Sdk.SidecarStorageActionOpenCredit -> links.balance
@@ -496,7 +504,7 @@ private fun buttonAct(
 @Immutable
 internal class ShownButton(val button: StorageButton, val label: String, val act: () -> Unit)
 
-/** Those of [buttons] that this page can draw, in their order. One whose question it can't ask whole isn't offered. [unlock] opens the storage's enclave. */
+/** Those of [buttons] that this page can draw, in their order. One whose question it can't ask whole isn't offered. */
 @Composable
 internal fun shownButtons(
     buttons: List<StorageButton>,
@@ -504,11 +512,10 @@ internal fun shownButtons(
     planId: String = "",
     supportText: String = "",
     onLeave: (() -> Unit)? = null,
-    unlock: (() -> Unit)? = null,
     press: ((StorageButton) -> Unit)? = null,
 ): List<ShownButton> = buttons.mapNotNull { button ->
     val word = storageWord(button.wordId)
-    val act = buttonAct(button.actionId, links, planId, supportText, onLeave, unlock, press?.let { { it(button) } })
+    val act = buttonAct(button.actionId, links, planId, supportText, onLeave, press?.let { { it(button) } })
     if (word == 0 || act == null || button.confirmLines.any { it.wordId !in storageLineWords }) null else ShownButton(button, stringResource(word), act)
 }
 

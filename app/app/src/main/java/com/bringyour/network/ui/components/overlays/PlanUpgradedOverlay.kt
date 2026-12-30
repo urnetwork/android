@@ -17,6 +17,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.PlanAccountNameLine
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.InkOnBright
 import com.bringyour.network.ui.theme.OverlayGreen
@@ -59,11 +60,11 @@ fun PlanUpgradedOverlay(
                 )
                 PlanAccountNameLine(
                     name = planAccountName,
-                    modifier = Modifier.padding(top = 8.dp),
+                    modifier = Modifier.padding(top = KitSpace.s),
                     style = MaterialTheme.typography.bodyLarge,
                     color = InkOnBright,
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.thanks_for_building_the_new_internet_with_us),
@@ -78,11 +79,11 @@ fun PlanUpgradedOverlay(
                 )
                 PlanAccountNameLine(
                     name = planAccountName,
-                    modifier = Modifier.padding(top = 8.dp),
+                    modifier = Modifier.padding(top = KitSpace.s),
                     style = MaterialTheme.typography.bodyLarge,
                     color = InkOnBright,
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.payment_confirmation_processing),
@@ -97,7 +98,7 @@ fun PlanUpgradedOverlay(
                 onClick = {
                     onDismiss()
                 },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 borderColor = InkOnBright
             ) { buttonTextStyle ->
                 Row(

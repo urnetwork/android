@@ -8,6 +8,7 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.ui.shell.ShellLanding
 import com.bringyour.network.ui.shell.ShellUi
 import dagger.hilt.android.qualifiers.ApplicationContext
+import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -71,8 +72,8 @@ class SidecarAppGate internal constructor(
     // the store's test build, for the plans' pages
     internal val testChannel: Boolean,
     private val store: SidecarGateStore,
-    // the shell over the Api in use, null before there is one; changed is called on any thread, with what it read there
-    private val openShell: (changed: (ShellUi) -> Unit) -> SidecarShell?,
+    // the shell over the Api in use, null before there is one; changed is called on any thread
+    private val openShell: (changed: () -> Unit) -> SidecarShell?,
     private val post: (() -> Unit) -> Unit,
 ) {
     @Inject
@@ -129,22 +130,33 @@ class SidecarAppGate internal constructor(
         if (held?.isCurrent == true) {
             held.refreshAvailability()
         } else {
-            var opened: SidecarShell? = null
-            opened = openShell { next -> post { if (opened != null && shell === opened) publish(next) } }
+            // empty until the shell is there: a change told before that is in the snapshot read below
+            val telling = AtomicReference<SidecarShell?>()
+            val opened = openShell {
+                telling.get()?.let { own ->
+                    // read where it is told, on the sdk's thread: a session that works tells many
+                    val shown = own.read()
+                    post { if (shell === own) show(shown) }
+                }
+            }
+            telling.set(opened)
             shell = opened
             opened?.setDeveloperShell(developerShellState.value)
             opened?.setForeground(foreground)
             onShell(opened)
             held?.close()
         }
-        // the tabs and what may run change together, so this one is read here
+        publish()
+    }
+
+    private fun publish() {
         uiState.value = shell?.read() ?: ShellUi.CLOSED
         openState.value = opensNow
     }
 
-    // one read before the last follow is not shown after it
-    private fun publish(next: ShellUi) {
-        if (uiState.value.version <= next.version) uiState.value = next
+    private fun show(shown: ShellUi) {
+        // two changes can be read at once and come in either order
+        if (uiState.value.version <= shown.version) uiState.value = shown
         openState.value = opensNow
     }
 

@@ -60,7 +60,6 @@ import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Constraints
@@ -90,8 +89,8 @@ private const val ROWS_STEP = 25
 
 // a page is no wider than this, in the middle of a wide window
 private val PAGE_WIDTH = 760.dp
-private val INDENT = 24.dp
-private val QUOTE = 12.dp
+private val INDENT = KitSpace.xl
+private val QUOTE = KitSpace.m
 private val QUOTE_LINE = 3.dp
 
 // the highest a picture in a line of text stands
@@ -315,7 +314,7 @@ internal fun rowStyle(row: PageRow): TextStyle {
     return when (row.kindId) {
         Sdk.FileRowHeading -> {
             val size = HEADING_SIZES[(row.level - 1).coerceIn(0, HEADING_SIZES.lastIndex)]
-            KitType.body.copy(fontSize = size.sp, lineHeight = (size * 5 / 4).sp, fontWeight = FontWeight.Bold, color = TextPrimary, textAlign = align, textDirection = TextDirection.Content)
+            KitType.body.copy(fontSize = size.sp, lineHeight = (size * 5 / 4).sp, fontWeight = KitType.strong, color = TextPrimary, textAlign = align, textDirection = TextDirection.Content)
         }
         Sdk.FileRowCode -> KitType.code.copy(color = TextPrimary, textDirection = TextDirection.Ltr)
         Sdk.FileRowSource -> KitType.code.copy(color = TextMuted, textDirection = TextDirection.Ltr)

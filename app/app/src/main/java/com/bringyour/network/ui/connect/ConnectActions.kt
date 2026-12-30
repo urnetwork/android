@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.connect
 
+import com.bringyour.network.ui.components.URSegmented
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -15,7 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
@@ -23,11 +23,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,13 +40,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.components.URTextButton
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.stats.NetworkPeersListOff
 import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.SegmentLabel
@@ -211,14 +210,14 @@ internal fun ConnectActions(
                 .fillMaxWidth()
                 .background(
                     SheetCardBackground,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = KitShape.group
                 )
                 .padding(
                     start = cardPadding,
                     top = cardPadding,
                     end = cardPadding,
                     // the last option switch's 48 dp touch target fills the rest
-                    bottom = 2.dp,
+                    bottom = KitSpace.xs,
                 )
         ) {
 
@@ -253,7 +252,7 @@ internal fun ConnectActions(
                 )
 
                 if (showActions) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
 
                     ConnectActionButtonRow(
                         actionButtons = actionButtons,
@@ -306,6 +305,8 @@ internal fun ConnectActions(
                 // the account's sign-in ended while this device stays signed
                 // in: no sign-out, no disconnect, only this until it is closed
                 AccountSignInNotice()
+                // the sign-up's password ended with its code
+                SignUpPasswordRetiredNotice()
                 // little of today's free data left, or a year of Pro that
                 // will not renew ending soon (DataPlanAlerts)
                 DataPlanAlertNotices(navController = navController, openManageSubscription = openManageSubscription)
@@ -328,7 +329,7 @@ internal fun ConnectActions(
                 // only appears once the drawer is opened (iOS parity).
                 Spacer(modifier = Modifier.height(belowFoldGap))
             } else {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
 
             /**
@@ -343,14 +344,14 @@ internal fun ConnectActions(
                 onClick = { presentSelectProvider(true) }
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             DeviceDiscoverableLine(
                 providerDiscoverable = providerDiscoverable,
                 deviceName = deviceName,
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             ConnectOptions(
                 fixedIpSize = fixedIpSize,
@@ -369,7 +370,7 @@ internal fun ConnectActions(
 
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         /**
          * Statistics and dns sections
@@ -383,7 +384,7 @@ internal fun ConnectActions(
             ipFamilyPoints = ipFamilyPoints,
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         ConnectPlanCard(
             navController = navController,
@@ -427,7 +428,7 @@ internal fun ConnectActionButtonRow(
         val disconnectButton: @Composable (Modifier) -> Unit = { buttonModifier ->
             URButton(
                 onClick = disconnect,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = buttonModifier.testTag("acceptance.disconnect")
             ) { buttonTextStyle ->
                 Row(
@@ -438,9 +439,7 @@ internal fun ConnectActionButtonRow(
                     Text(
                         stringResource(id = R.string.disconnect),
                         style = buttonTextStyle,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = 16.dp)
+                        modifier = Modifier.padding(horizontal = KitSpace.l)
                     )
 
                 }
@@ -452,13 +451,13 @@ internal fun ConnectActionButtonRow(
             // connection always keeps its way out
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
             ) {
                 URButton(
                     onClick = {
                         navController.navigateToUpgradeForBalanceBlock()
                     },
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .testTag("acceptance.insufficient_balance_upgrade")
@@ -475,9 +474,7 @@ internal fun ConnectActionButtonRow(
                         Text(
                             stringResource(id = R.string.get_pro),
                             style = buttonTextStyle,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.padding(horizontal = 4.dp)
+                            modifier = Modifier.padding(horizontal = KitSpace.xs)
                         )
                     }
                 }
@@ -496,7 +493,7 @@ internal fun ConnectActionButtonRow(
                     Text(
                         stringResource(id = R.string.connect),
                         style = buttonTextStyle,
-                        modifier = Modifier.padding(horizontal = 16.dp)
+                        modifier = Modifier.padding(horizontal = KitSpace.l)
                     )
                 }
             }
@@ -506,7 +503,7 @@ internal fun ConnectActionButtonRow(
                 // location again, and disconnect stays the way out
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
                 ) {
                     URButton(
                         onClick = connect,
@@ -521,9 +518,7 @@ internal fun ConnectActionButtonRow(
                             Text(
                                 stringResource(id = R.string.retry),
                                 style = buttonTextStyle,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = Modifier.padding(horizontal = 4.dp)
+                                modifier = Modifier.padding(horizontal = KitSpace.xs)
                             )
                         }
                     }
@@ -540,12 +535,12 @@ internal fun ConnectActionButtonRow(
     //                    application?.startVpnService()
                         reconnectTunnel()
                     },
-                    style = ButtonStyle.OUTLINE
+                    style = ButtonStyle.SECONDARY
                 ) { buttonTextStyle ->
                     Text(
                         stringResource(id = R.string.reconnect),
                         style = buttonTextStyle,
-                        modifier = Modifier.padding(horizontal = 16.dp)
+                        modifier = Modifier.padding(horizontal = KitSpace.l)
                     )
                 }
             }
@@ -589,11 +584,11 @@ internal fun ConnectActionNotices(
         )
 
         if (outOfBalanceNotice.refresh) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 4.dp),
+                    .padding(horizontal = KitSpace.xs),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -608,7 +603,7 @@ internal fun ConnectActionNotices(
                     color = Pink,
                     modifier = Modifier
                         .clickable(role = Role.Button) { showDataInfo() }
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
+                        .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
                         .testTag("acceptance.insufficient_balance_why")
                 )
             }
@@ -618,27 +613,27 @@ internal fun ConnectActionNotices(
         // used up waits for the refresh or an upgrade
         val outOfBalanceKindText = outOfBalanceKindText(outOfBalanceNotice.kind, reservedBytes)
         if (outOfBalanceKindText != null) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 outOfBalanceKindText,
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 4.dp)
+                    .padding(horizontal = KitSpace.xs)
                     .testTag("acceptance.insufficient_balance_kind")
             )
         }
 
         refusedTrafficTextId(dataLimit = false, traffic = outOfBalanceNotice.traffic)?.let { line ->
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = line),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 4.dp)
+                    .padding(horizontal = KitSpace.xs)
                     .testTag("acceptance.insufficient_balance_notice")
             )
         }
@@ -648,14 +643,14 @@ internal fun ConnectActionNotices(
         // that is on keeps the VPN service up after it (vpnServiceRequired), so the
         // line names that too
         if (outOfBalanceNotice.disconnectFirst) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.insufficient_balance_disconnect_first_kill_switch),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 4.dp)
+                    .padding(horizontal = KitSpace.xs)
                     .testTag("acceptance.insufficient_balance_disconnect_first")
             )
         }
@@ -671,14 +666,14 @@ internal fun ConnectActionNotices(
                     tunnelStarted = tunnelStarted,
                 ),
             )?.let { line ->
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = line),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 4.dp)
+                        .padding(horizontal = KitSpace.xs)
                         .testTag("acceptance.data_limit_notice")
                 )
             }
@@ -691,11 +686,11 @@ internal fun ConnectActionNotices(
         }
 
         if (outOfBalanceNotice.willReconnect) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 4.dp),
+                    .padding(horizontal = KitSpace.xs),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
@@ -713,7 +708,7 @@ internal fun ConnectActionNotices(
                         color = Pink,
                         modifier = Modifier
                             .clickable(role = Role.Button) { cancelBalanceRecovery() }
-                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
                             .testTag("acceptance.insufficient_balance_cancel_reconnect")
                     )
                 }
@@ -726,30 +721,30 @@ internal fun ConnectActionNotices(
         // button opens the wireless settings screen.
         if (privateDnsStrictHost != null) {
             val context = LocalContext.current
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.private_dns_strict_notice, privateDnsStrictHost),
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 4.dp)
+                    .padding(horizontal = KitSpace.xs)
                     .testTag("acceptance.private_dns_strict_notice")
             )
             // the DNS preset the user picked does not apply either (connect
             // ADBLOCK3RD F2)
             if (privateDnsPresetName != null) {
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
                 Text(
                     stringResource(id = R.string.dns_private_dns_overrides_preset, privateDnsPresetName),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 4.dp)
+                        .padding(horizontal = KitSpace.xs)
                 )
             }
-            TextButton(
+            URTextButton(
                 onClick = {
                     runCatching {
                         context.startActivity(
@@ -761,7 +756,6 @@ internal fun ConnectActionNotices(
             ) {
                 Text(
                     stringResource(id = R.string.private_dns_open_settings),
-                    color = Pink
                 )
             }
         }
@@ -790,7 +784,7 @@ internal fun DeviceDiscoverableLine(
         color = TextMuted,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 16.dp)
+            .padding(start = KitSpace.l)
     )
 }
 
@@ -813,27 +807,14 @@ internal fun ConnectOptions(
         /**
          * Window Type Segmented Button
          */
-        SingleChoiceSegmentedButtonRow(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            WindowType.entries.forEachIndexed { index, windowType ->
-                SegmentedButton(
-                    shape = SegmentedButtonDefaults.itemShape(
-                        index = index,
-                        count = WindowType.entries.size
-                    ),
-                    onClick = {
-                        setSelectedWindowType(windowType)
-                    },
-                    selected = selectedWindowType == windowType,
-                    label = {
-                        WindowTypeButtonText(windowType)
-                    }
-                )
-            }
-        }
+        URSegmented(
+            count = WindowType.entries.size,
+            selected = WindowType.entries.indexOf(selectedWindowType),
+            onSelect = { setSelectedWindowType(WindowType.entries[it]) },
+            modifier = Modifier.fillMaxWidth(),
+        ) { WindowTypeButtonText(WindowType.entries[it]) }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         Row(
             modifier = Modifier
@@ -845,7 +826,7 @@ internal fun ConnectOptions(
                 modifier = Modifier
                     .weight(1f)
                     // the switch's touch target adds 6 dp of its own
-                    .padding(end = 6.dp)
+                    .padding(end = KitSpace.s)
             ) {
                 Text(
                     stringResource(id = R.string.fixed_ip),
@@ -877,7 +858,7 @@ internal fun ConnectOptions(
         }
 
         // the next switch's 48 dp touch target fills the rest
-        Spacer(modifier = Modifier.height(2.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
 
         Row(
             modifier = Modifier
@@ -938,9 +919,9 @@ internal fun ConnectPlanCard(
             .fillMaxWidth()
             .background(
                 SheetCardBackground,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
-            .padding(16.dp)
+            .padding(KitSpace.l)
     ) {
 
 
@@ -948,9 +929,7 @@ internal fun ConnectPlanCard(
         Column {
             Text(
                 stringResource(id = R.string.plan),
-                style = TextStyle(
-                    color = TextMuted
-                )
+                style = KitType.body.copy(color = TextMuted)
             )
 
             Row(
@@ -976,7 +955,7 @@ internal fun ConnectPlanCard(
                             strokeWidth = 2.dp
                         )
 
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.s))
 
                         Text(stringResource(id = R.string.checking_payment),
                             style = MaterialTheme.typography.bodyLarge,
@@ -994,16 +973,14 @@ internal fun ConnectPlanCard(
 
                 if (shownPlan.sellsPro) {
 
-                    TextButton(onClick = {
+                    URTextButton(onClick = {
                         // the same upgrade flow Account's "Change" opens; this used to
                         // launch the onboarding funnel instead of the plan picker
                         navController.navigateToUpgrade(Sdk.PaywallEntryPointGetPro)
                     }) {
                         Text(
                             stringResource(id = R.string.get_pro),
-                            style = TextStyle(
-                                color = Pink
-                            )
+                            style = KitType.body
                         )
                     }
 
@@ -1016,7 +993,7 @@ internal fun ConnectPlanCard(
             planNotices()
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         UsageBar(
             usedBytes = usedBytes,
@@ -1087,9 +1064,9 @@ fun OpenProviderListButton(
 
     Row(
         modifier = modifier
-            .padding(vertical = 4.dp)
+            .padding(vertical = KitSpace.xs)
             .fillMaxWidth()
-            .focusRing(shape = RoundedCornerShape(8.dp))
+            .focusRing(shape = KitShape.small)
             .pointerHoverIcon(PointerIcon.Hand)
             .clickable {
                 onClick()
@@ -1111,7 +1088,7 @@ fun OpenProviderListButton(
                 modifier = Modifier.size(36.dp)
             )
 
-            Spacer(modifier = Modifier.width(12.dp))
+            Spacer(modifier = Modifier.width(KitSpace.m))
 
             Column() {
 
@@ -1142,7 +1119,7 @@ fun OpenProviderListButton(
                 }
 
             }
-            Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(KitSpace.xs))
 
         }
 
@@ -1165,13 +1142,12 @@ fun OpenProviderListButton(
 
             // the row's own click does the same, so the keyboard stops on the
             // row once rather than twice
-            TextButton(
+            URTextButton(
                 onClick = onClick,
                 modifier = Modifier.focusProperties { canFocus = false },
             ) {
                 Text(
                     stringResource(id = R.string.change),
-                    color = Pink
                 )
             }
         }
@@ -1211,7 +1187,7 @@ fun NetworkPeersStatusLine(
                 )
         )
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
 
         Text(
             pluralStringResource(

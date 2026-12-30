@@ -149,6 +149,19 @@ class StoragePagesScreenshotTest : ScreenshotTest() {
         Copies(copies.copy(holderRemoved = true, rows = copies.rows.map { if (it.key == "a") it.copy(actionId = Sdk.SidecarStorageCopyActionTakeOver, canRemove = true) else it }))
     }
 
+    /** The enclave that has the storage may only be locked: no copy takes its place. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun aHolderThatMayBeLocked() = draw("storage-copies-locked-compact") {
+        Copies(copies.copy(holderName = "build server", awaySinceMillis = AT, holderLocked = true, rows = copies.rows.map { it.copy(actionId = "") }))
+    }
+
+    /** A move lost its new place: where the storage was before can go on with it. */
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun whereItWasBefore() = draw("storage-copies-left-compact") {
+        val left = StorageCopyRow("l", Sdk.SidecarStorageCopyGroupCopies, "desk", stateId = Sdk.SidecarStorageCopyLeft, actionId = Sdk.SidecarStorageCopyActionTakeOver)
+        Copies(copies.copy(holderName = "build server", holderRemoved = true, rows = listOf(left) + copies.rows.drop(1)))
+    }
+
     /** What it lacks stands over the yes. */
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun aCopyLacksSomething() = draw("storage-copies-question-compact") {

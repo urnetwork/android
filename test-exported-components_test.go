@@ -314,6 +314,20 @@ var exportedAllowed = map[string]exportedAllowance{
 		actions: []string{"android.intent.action.VIEW"},
 		reason:  "the hotspot proxy's devices links only open a screen",
 	},
+	".sidecar.SidecarConnectRedirectActivity": {
+		actions: []string{"android.intent.action.VIEW"},
+		reason:  "a service's link back after a sign-in (RFC 8252 7.1): it hands the address to the page that waits for it, or only opens the app",
+	},
+	".autofill.BurnerAutofillService": {
+		actions:    []string{"android.service.autofill.AutofillService"},
+		permission: "android.permission.BIND_AUTOFILL_SERVICE",
+		reason:     "only the system binds the autofill service",
+	},
+	".credential.BurnerCredentialService": {
+		actions:    []string{"android.service.credentials.CredentialProviderService"},
+		permission: "android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE",
+		reason:     "only the system binds the credential provider",
+	},
 	".widgets.DashboardWidgetReceiver":     {actions: []string{"android.appwidget.action.APPWIDGET_UPDATE"}, reason: exportedWidgetReason},
 	".widgets.ProviderGlobeWidgetReceiver": {actions: []string{"android.appwidget.action.APPWIDGET_UPDATE"}, reason: exportedWidgetReason},
 	".widgets.ContractsWidgetReceiver":     {actions: []string{"android.appwidget.action.APPWIDGET_UPDATE"}, reason: exportedWidgetReason},
@@ -328,21 +342,6 @@ var exportedAllowed = map[string]exportedAllowance{
 		actions:    []string{"android.service.quicksettings.action.QS_TILE"},
 		permission: "android.permission.BIND_QUICK_SETTINGS_TILE",
 		reason:     "only the system binds the tile",
-	},
-	".sidecar.SidecarConnectRedirectActivity": {
-		actions: []string{"android.intent.action.VIEW"},
-		reason: "the browser hands back the link that ends a sign-in to another service by the app's own scheme (RFC 8252 section 7.1), so it must be exported; " +
-			"it only answers the page that waits for that very address, whose state the sidecar compares, and any other link opens the app as the launcher does",
-	},
-	".autofill.BurnerAutofillService": {
-		actions:    []string{"android.service.autofill.AutofillService"},
-		permission: "android.permission.BIND_AUTOFILL_SERVICE",
-		reason:     "only the system binds the autofill service, and only one that the person chose in its settings",
-	},
-	".credential.BurnerCredentialService": {
-		actions:    []string{"android.service.credentials.CredentialProviderService"},
-		permission: "android.permission.BIND_CREDENTIAL_PROVIDER_SERVICE",
-		reason:     "only the system binds the credential provider, and only one that the person chose in its settings",
 	},
 	".StartReceiver": {
 		actions: []string{

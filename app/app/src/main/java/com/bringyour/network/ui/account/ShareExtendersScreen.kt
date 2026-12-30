@@ -42,10 +42,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
@@ -53,6 +50,8 @@ import com.bringyour.network.ui.components.ShareButton
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -60,6 +59,7 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.WhiteFill
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.bringyour.network.ui.kit.kitIconColors
 
 // the drawn side of the share code
 private val QR_SIZE = 240.dp
@@ -115,7 +115,7 @@ fun ShareExtendersScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                         Icon(
                             Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                             contentDescription = stringResource(id = R.string.back)
@@ -136,14 +136,14 @@ fun ShareExtendersScreen(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(PaddingValues(horizontal = 16.dp)),
+                .padding(PaddingValues(horizontal = KitSpace.l)),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
 
             if (isTooLarge) {
                 Text(stringResource(id = R.string.share_extenders_too_large))
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
 
             drawn?.qr?.let { bitmap ->
@@ -155,7 +155,7 @@ fun ShareExtendersScreen(
                         .background(WhiteFill),
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
 
             Text(
@@ -166,16 +166,16 @@ fun ShareExtendersScreen(
                 ),
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 stringResource(id = R.string.share_extenders_hint),
-                style = TextStyle(fontSize = 12.sp),
+                style = KitType.caption,
                 color = TextMuted,
             )
 
             // the switch's 48 dp touch target fills the rest, above and below
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             /**
              * The operator settings ride along only when asked for. An
@@ -189,24 +189,24 @@ fun ShareExtendersScreen(
             ) {
                 Text(stringResource(id = R.string.include_extender_settings))
                 // the switch's touch target adds 6 dp of its own
-                Spacer(modifier = Modifier.width(10.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 URSwitch(
                     checked = includeSettings,
                     toggle = { includeSettings = !includeSettings },
                 )
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             // the payload as text, for a channel that cannot carry a code
             Text(
                 share.text,
-                style = TextStyle(fontSize = 11.sp, fontFamily = FontFamily.Monospace),
+                style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                 color = TextFaint,
                 modifier = Modifier.fillMaxWidth(),
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             URButton(
                 onClick = {
@@ -218,13 +218,13 @@ fun ShareExtendersScreen(
                 Text(stringResource(id = R.string.copy_share_text), style = style)
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             if (share.present) {
                 ShareButton(text = share.text)
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
         }
     }
 }

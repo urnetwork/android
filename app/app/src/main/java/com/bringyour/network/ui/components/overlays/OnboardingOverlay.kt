@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.InkOnBright
 import com.bringyour.network.ui.theme.OverlayYellow
@@ -49,7 +50,7 @@ fun OnboardingOverlay() {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .padding(KitSpace.l),
             contentAlignment = Alignment.BottomCenter,
         ) {
 
@@ -62,7 +63,7 @@ fun OnboardingOverlay() {
                     color = InkOnBright
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.step_in),
@@ -77,7 +78,7 @@ fun OnboardingOverlay() {
                         // todo - login
                         // todo - animate out
                     },
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     borderColor = InkOnBright
                 ) { buttonTextStyle ->
                     Row(

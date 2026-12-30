@@ -55,6 +55,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.kit.KIT_DISABLED
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitButtonPair
@@ -64,6 +65,7 @@ import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitIconColors
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.FloatingEdgeBorder
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
@@ -87,8 +89,8 @@ internal fun ToolLine(modifier: Modifier = Modifier, content: @Composable RowSco
 /** A tool that does something at once. */
 @Composable
 internal fun Tool(icon: ImageVector, label: String, enabled: Boolean = true, onClick: () -> Unit) {
-    IconButton(onClick, Modifier.focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand), enabled) {
-        Icon(icon, label, tint = if (enabled) TextPrimary else TextMuted)
+    IconButton(onClick, Modifier.focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand), enabled, colors = kitIconColors()) {
+        Icon(icon, label)
     }
 }
 
@@ -102,8 +104,8 @@ internal fun ToolSwitch(icon: ImageVector, label: String, on: Boolean, enabled: 
         modifier = Modifier.focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand),
         colors = IconButtonDefaults.iconToggleButtonColors(
             containerColor = Color.Transparent,
-            contentColor = TextPrimary,
-            disabledContentColor = TextMuted,
+            contentColor = TextMuted,
+            disabledContentColor = TextMuted.copy(alpha = KIT_DISABLED),
             checkedContainerColor = ButtonBlue,
             checkedContentColor = OnHueFill,
         ),
@@ -133,7 +135,7 @@ internal fun ToolMenu(label: String, actions: List<KitAction>, icon: ImageVector
                 Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = color)
             }
         }
-        DropdownMenu(open, onDismissRequest = { open = false }, containerColor = MainTintedBackgroundBase, border = FloatingEdgeBorder) {
+        DropdownMenu(open, onDismissRequest = { open = false }, shape = KitShape.small, containerColor = MainTintedBackgroundBase, border = FloatingEdgeBorder) {
             KitMenuContent(actions) { open = false }
         }
     }

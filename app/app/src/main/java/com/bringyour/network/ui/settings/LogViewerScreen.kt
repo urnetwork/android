@@ -27,16 +27,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
@@ -175,11 +173,7 @@ private fun LogViewerScreen(
     }
 }
 
-private val logLineStyle = TextStyle(
-    fontFamily = FontFamily.Monospace,
-    fontSize = 11.sp,
-    lineHeight = 15.sp,
-)
+private val logLineStyle = KitType.caption.copy(fontFamily = KitType.code.fontFamily)
 
 /**
  * Each log under its process and file name, oldest line first, opened at the
@@ -211,7 +205,7 @@ private fun LogTailLines(
         modifier = modifier
             .tabletReadableColumn()
             .fillMaxSize(),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
+        contentPadding = PaddingValues(horizontal = KitSpace.l, vertical = KitSpace.s)
     ) {
         logTails.forEachIndexed { tailIndex, logTail ->
             item(key = "header:$tailIndex") {
@@ -219,7 +213,7 @@ private fun LogTailLines(
                     "${logTail.source}/${logTail.name}",
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted,
-                    modifier = Modifier.padding(top = if (tailIndex == 0) 0.dp else 16.dp, bottom = 4.dp),
+                    modifier = Modifier.padding(top = if (tailIndex == 0) KitSpace.none else KitSpace.l, bottom = KitSpace.xs),
                 )
             }
             if (logTail.truncated) {

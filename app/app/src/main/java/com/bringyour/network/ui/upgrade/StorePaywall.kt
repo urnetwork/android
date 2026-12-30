@@ -13,13 +13,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.AuthCodeCreateArgs
 import com.bringyour.sdk.Sdk
@@ -55,16 +55,16 @@ fun StorePaywallNotice(
                 stringResource(id = R.string.store_paywall_russia),
                 style = MaterialTheme.typography.bodyLarge,
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             URButton(
                 onClick = { StorePaywall.openCryptoCheckout(context) },
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.store_paywall_pay_crypto), style = buttonTextStyle)
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URButton(
                 onClick = onRedeemGiftCode,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.store_paywall_redeem_gift_code), style = buttonTextStyle)
             }

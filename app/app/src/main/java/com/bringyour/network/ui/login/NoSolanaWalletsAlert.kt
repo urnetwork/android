@@ -4,11 +4,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 
 /**
  * No Solana wallet app on the device answered the Mobile Wallet Adapter request: none is
@@ -33,7 +33,7 @@ fun NoSolanaWalletsAlert(
             onDismiss()
         },
         confirmButton = {
-            TextButton(
+            URTextButton(
                 onClick = {
                     onDismiss()
                 }

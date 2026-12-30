@@ -28,7 +28,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -59,6 +58,8 @@ import androidx.navigation.NavController
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.URTextButton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
@@ -80,6 +81,9 @@ import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.utils.relativeTime
 import kotlinx.coroutines.delay
+import com.bringyour.network.ui.kit.kitIconColors
+import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.theme.TextDanger
 
 // how often "Last seen" moves on while the list shows
 private const val MANAGE_DEVICES_CLOCK_MILLIS = 30_000L
@@ -118,7 +122,7 @@ fun ManageDevicesScreen(navController: NavController) {
 
     ManageDevicesScaffold(
         navigationIcon = {
-            IconButton(onClick = { navController.popBackStack() }) {
+            IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                 Icon(
                     Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                     contentDescription = stringResource(id = R.string.back)
@@ -178,7 +182,7 @@ fun SignInManageDevicesDialog(
     ) {
         ManageDevicesScaffold(
             navigationIcon = {
-                IconButton(onClick = onDismiss) {
+                IconButton(onClick = onDismiss, colors = kitIconColors()) {
                     Icon(
                         Icons.Filled.Close,
                         contentDescription = stringResource(id = R.string.close)
@@ -251,24 +255,24 @@ fun SignInClientLimitDialog(
 ) {
     val cancelFocus = remember { FocusRequester() }
     FoldSafeBasicAlertDialog(onDismissRequest = onDismiss) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
             Text(
                 stringResource(id = R.string.client_limit_reached),
                 style = MaterialTheme.typography.headlineSmall
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 message,
                 style = MaterialTheme.typography.bodyLarge
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(cancelFocus)
@@ -287,8 +291,6 @@ fun SignInClientLimitDialog(
                     Text(
                         stringResource(id = R.string.manage_devices),
                         style = buttonTextStyle,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
@@ -374,8 +376,8 @@ private fun ManageDevicesSearch(ui: ManageDevicesUi, actions: ManageDevicesActio
     Column(
         Modifier
             .tabletReadableColumn()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.s),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.s),
     ) {
         KitListSearch(ui.search, stringResource(id = R.string.manage_devices_search), actions::search)
         KitChoice(
@@ -436,20 +438,20 @@ private fun ManageDevicesRows(
     LazyColumn(
         modifier = modifier.tabletReadableColumn(),
         state = listState,
-        contentPadding = PaddingValues(bottom = 24.dp)
+        contentPadding = PaddingValues(bottom = KitSpace.xl)
     ) {
         item(key = "help") {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 12.dp)
+                    .padding(horizontal = KitSpace.l, vertical = KitSpace.m)
             ) {
                 message?.let {
                     Text(
                         it,
                         style = MaterialTheme.typography.bodyLarge,
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                 }
                 Text(
                     stringResource(id = R.string.manage_devices_help),
@@ -478,17 +480,17 @@ private fun ManageDevicesRows(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
+                        .padding(horizontal = KitSpace.l, vertical = KitSpace.s)
                         .testTag("acceptance.manage_devices_connecting"),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     CircularProgressIndicator(
                         color = TextMuted,
                         trackColor = FaintMark,
-                        strokeWidth = 2.dp,
+                        strokeWidth = KitSpace.segment,
                         modifier = Modifier.size(16.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                     Text(
                         stringResource(id = R.string.manage_devices_connecting),
                         style = MaterialTheme.typography.bodyMedium,
@@ -505,7 +507,7 @@ private fun ManageDevicesRows(
 
             !ui.loaded && ui.loadFailed && !ui.loading -> item(key = "load-failed") {
                 ManageDevicesMessage(stringResource(id = R.string.manage_devices_load_failed)) {
-                    TextButton(onClick = actions::refresh) {
+                    URTextButton(onClick = actions::refresh) {
                         Text(stringResource(id = R.string.try_again))
                     }
                 }
@@ -516,7 +518,7 @@ private fun ManageDevicesRows(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 48.dp)
+                        .padding(vertical = KitSpace.xxl)
                         .semantics { contentDescription = loadingLabel },
                     contentAlignment = Alignment.Center
                 ) {
@@ -541,7 +543,7 @@ private fun ManageDevicesRows(
                             color = Red,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                                .padding(horizontal = KitSpace.l, vertical = KitSpace.s)
                         )
                     }
                 }
@@ -557,7 +559,7 @@ private fun ManageDevicesRows(
                             color = TextMuted,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                                .padding(horizontal = KitSpace.l, vertical = KitSpace.s)
                                 .semantics { liveRegion = LiveRegionMode.Polite },
                         )
                     }
@@ -582,14 +584,14 @@ private fun ManageDevicesRows(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 16.dp)
+                                .padding(vertical = KitSpace.l)
                                 .semantics { contentDescription = loadingLabel },
                             contentAlignment = Alignment.Center
                         ) {
                             CircularProgressIndicator(
                                 color = TextMuted,
                                 trackColor = FaintMark,
-                                strokeWidth = 2.dp,
+                                strokeWidth = KitSpace.segment,
                                 modifier = Modifier.size(20.dp)
                             )
                         }
@@ -632,7 +634,7 @@ private fun ManageDevicesFailed(message: String, onRetry: () -> Unit) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp),
+            .padding(horizontal = KitSpace.l),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -641,7 +643,7 @@ private fun ManageDevicesFailed(message: String, onRetry: () -> Unit) {
             color = Red,
             modifier = Modifier.weight(1f)
         )
-        TextButton(onClick = onRetry) {
+        URTextButton(onClick = onRetry) {
             Text(stringResource(id = R.string.try_again))
         }
     }
@@ -657,14 +659,14 @@ private fun ManageDevicesProFeaturesNotice(prompt: ProFeaturesPromptUi, onUpgrad
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.s)
     ) {
         Text(
             stringResource(id = proFeaturesTitleId(prompt.prompt)),
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.testTag("acceptance.manage_devices_pro_features_title")
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             proFeaturesMessage(prompt),
             style = MaterialTheme.typography.bodyMedium,
@@ -672,10 +674,10 @@ private fun ManageDevicesProFeaturesNotice(prompt: ProFeaturesPromptUi, onUpgrad
             modifier = Modifier.testTag("acceptance.manage_devices_pro_features_notice")
         )
         onUpgrade?.let { upgrade ->
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URButton(
                 onClick = upgrade,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("acceptance.manage_devices_pro_features_upgrade")
@@ -683,8 +685,6 @@ private fun ManageDevicesProFeaturesNotice(prompt: ProFeaturesPromptUi, onUpgrad
                 Text(
                     stringResource(id = R.string.get_pro),
                     style = buttonTextStyle,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
                 )
             }
         }
@@ -705,21 +705,21 @@ private fun ManageDevicesSmtpWarningNotice(warning: HostedSmtpWarningUi) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.s)
     ) {
         Text(
             stringResource(id = R.string.hosted_proxy_smtp_warning_title),
             style = MaterialTheme.typography.bodyLarge,
             modifier = Modifier.testTag("acceptance.manage_devices_smtp_warning_title")
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             stringResource(id = R.string.hosted_proxy_smtp_warning_message, warn, start),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
             modifier = Modifier.testTag("acceptance.manage_devices_smtp_warning_notice")
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             stringResource(id = R.string.hosted_proxy_smtp_warning_repeat, start, end),
             style = MaterialTheme.typography.bodyMedium,
@@ -773,7 +773,7 @@ private fun ManagedDeviceRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -795,23 +795,23 @@ private fun ManagedDeviceRow(
             }
         }
         if (!device.thisDevice) {
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             if (removing == device.clientId) {
                 CircularProgressIndicator(
                     color = TextMuted,
                     trackColor = FaintMark,
-                    strokeWidth = 2.dp,
+                    strokeWidth = KitSpace.segment,
                     modifier = Modifier.size(20.dp)
                 )
             } else {
-                TextButton(
+                URTextButton(
                     onClick = onRemove,
                     enabled = removing == null,
                     modifier = Modifier.testTag("acceptance.manage_devices_remove")
                 ) {
                     Text(
                         stringResource(id = R.string.remove),
-                        color = if (removing == null) Red else TextMuted,
+                        color = if (removing == null) TextDanger else TextMuted,
                     )
                 }
             }
@@ -828,7 +828,7 @@ private fun ManageDevicesMessage(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 48.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.xxl),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -852,24 +852,24 @@ private fun ManageDevicesConfirmDialog(
 ) {
     val cancelFocus = remember { FocusRequester() }
     FoldSafeBasicAlertDialog(onDismissRequest = onDismiss) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
             Text(
                 stringResource(id = R.string.manage_devices_remove_title),
                 style = MaterialTheme.typography.headlineSmall
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 body,
                 style = MaterialTheme.typography.bodyLarge
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(cancelFocus)

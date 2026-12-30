@@ -7213,7 +7213,6 @@
     <string name="storage_restore_give_up_title">Vzdát toto obnovení?</string>
     <string name="storage_restore_giving_up">Odstraňuje se, co bylo obnoveno</string>
     <string name="storage_restore_in_use_app">Na tomto zařízení už úložiště je, nebo ho má otevřené jiný program. Nic se nezměnilo.</string>
-    <string name="storage_restore_indexer_app">Tento export pochází z indexeru úložiště. Na toto zařízení ho nelze obnovit.</string>
     <string name="storage_restore_known_app">Toto zařízení už v tomto exportu je, proto ho zde nelze obnovit.</string>
     <string name="storage_restore_lapsed">Platnost této žádosti vypršela. Zadáním svých 12 slov požádáte znovu. Tři dny začnou běžet od začátku.</string>
     <string name="storage_restore_made">Tento export byl vytvořen %1$s. Vše novější bude ztraceno.</string>

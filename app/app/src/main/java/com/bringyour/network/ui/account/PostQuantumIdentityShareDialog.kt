@@ -22,18 +22,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
 import androidx.core.content.FileProvider
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.Identicon
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
 import com.bringyour.network.ui.shared.viewmodels.ProviderIdentityRowUi
 import com.bringyour.network.ui.theme.TextMuted
@@ -82,7 +80,7 @@ fun PostQuantumIdentityShareDialog(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.post_quantum_identity),
@@ -90,43 +88,36 @@ fun PostQuantumIdentityShareDialog(
                     color = TextMuted
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
                 Identicon(
                     image = shareIdenticon,
                     size = identiconSize
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
                 // the full grouped hash: the share dialog is for reading and
                 // screenshots, so nothing is truncated
                 Text(
                     row.groupedHash,
-                    style = TextStyle(
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Medium,
-                        fontFamily = FontFamily.Monospace
-                    ),
+                    style = KitType.detail.copy(fontFamily = KitType.code.fontFamily),
                     color = TextPrimary,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
 
                 Text(
                     row.clientId,
-                    style = TextStyle(
-                        fontSize = 12.sp,
-                        fontFamily = FontFamily.Monospace
-                    ),
+                    style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                     color = TextMuted,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
                 URButton(
                     onClick = {
@@ -146,7 +137,7 @@ fun PostQuantumIdentityShareDialog(
                             tint = labelOnButtonBlue(buttonTextStyle),
                             modifier = Modifier.size(18.dp)
                         )
-                        Spacer(modifier = Modifier.width(8.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.s))
                         Text(
                             stringResource(id = R.string.share),
                             style = buttonTextStyle

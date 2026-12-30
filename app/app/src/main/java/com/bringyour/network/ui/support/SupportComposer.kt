@@ -64,11 +64,12 @@ import com.bringyour.network.ui.kit.KitStaleLine
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitCardColor
+import com.bringyour.network.ui.kit.kitIconColors
 import com.bringyour.network.ui.kit.writtenText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.OnHueFill
-import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -182,7 +183,7 @@ private fun SupportTag(text: String, enabled: Boolean, onRemove: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(text, style = KitType.detail, color = TextPrimary, modifier = Modifier.weight(1f, fill = false))
-        IconButton(onClick = onRemove, enabled = enabled, modifier = Modifier.focusRing(CircleShape)) {
+        IconButton(onClick = onRemove, enabled = enabled, colors = kitIconColors(), modifier = Modifier.focusRing(CircleShape)) {
             Icon(Icons.Filled.Close, stringResource(R.string.remove), Modifier.size(KitSpace.l), tint = TextMuted)
         }
     }
@@ -216,7 +217,7 @@ internal fun SupportInput(
             IconButton(
                 onClick = onAttach,
                 enabled = !sending,
-                colors = IconButtonDefaults.iconButtonColors(containerColor = kitCardColor(), contentColor = TextPrimary),
+                colors = kitIconColors(),
                 modifier = Modifier.focusRing(CircleShape),
             ) {
                 Icon(Icons.Filled.AttachFile, stringResource(R.string.support_attach_title))
@@ -234,7 +235,7 @@ internal fun SupportInput(
                 onClick = onSend,
                 enabled = canSend,
                 colors = IconButtonDefaults.iconButtonColors(
-                    containerColor = Pink, contentColor = OnHueFill,
+                    containerColor = ButtonBlue, contentColor = OnHueFill,
                     disabledContainerColor = kitCardColor(), disabledContentColor = TextFaint,
                 ),
                 modifier = Modifier.focusRing(CircleShape),
@@ -296,5 +297,5 @@ private fun SupportText(replyEntry: String, sending: Boolean, field: TextFieldVa
 private fun Modifier.fieldShape(fill: Color): Modifier = this
     .fillMaxWidth()
     .defaultMinSize(minHeight = KitSpace.target)
-    .clip(KitShape.group)
+    .clip(KitShape.small)
     .background(fill)

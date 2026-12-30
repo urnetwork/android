@@ -9,6 +9,7 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.theme.TextMuted
 import java.text.DateFormat
@@ -29,7 +30,7 @@ internal fun computeBalanceRowValue(state: ComputeBalanceState): (@Composable ()
                 // laid out unseen: the size of an amount in the reader's language
                 SkeletonText(
                     sample = computeBalanceMoney(SIZING_SAMPLE_NANO_USD, locale),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = KitType.detail,
                 )
             }
         }
@@ -40,7 +41,7 @@ internal fun computeBalanceRowValue(state: ComputeBalanceState): (@Composable ()
             Column {
                 Text(
                     computeBalanceMoney(state.amounts.balanceNanoUsd, locale),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = KitType.detail,
                     color = TextMuted,
                     maxLines = 1,
                 )
@@ -48,7 +49,7 @@ internal fun computeBalanceRowValue(state: ComputeBalanceState): (@Composable ()
                     val date = DateFormat.getDateInstance(DateFormat.MEDIUM, locale).format(Date.from(it))
                     Text(
                         kitFacts(stringResource(R.string.expires), date).orEmpty(),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = KitType.caption,
                         color = TextMuted,
                     )
                 }

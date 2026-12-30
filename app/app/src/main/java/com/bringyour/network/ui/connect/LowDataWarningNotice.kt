@@ -2,7 +2,6 @@ package com.bringyour.network.ui.connect
 
 import android.content.Context
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -13,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.utils.formatBalanceBytes
 import com.bringyour.sdk.LowDataWarning
 import com.bringyour.sdk.Sdk
@@ -65,11 +65,11 @@ fun LowDataWarningAlert(isPro: Boolean, onUpgrade: () -> Unit) {
         text = { Text(message) },
         confirmButton = {
             if (isPro) {
-                TextButton(onClick = { application.dismissLowDataWarning() }) {
+                URTextButton(onClick = { application.dismissLowDataWarning() }) {
                     Text(stringResource(id = R.string.got_it))
                 }
             } else {
-                TextButton(
+                URTextButton(
                     onClick = {
                         application.dismissLowDataWarning()
                         onUpgrade()
@@ -82,7 +82,7 @@ fun LowDataWarningAlert(isPro: Boolean, onUpgrade: () -> Unit) {
         dismissButton = {
             // on Pro, Got it is the only button
             if (!isPro) {
-                TextButton(onClick = { application.dismissLowDataWarning() }) {
+                URTextButton(onClick = { application.dismissLowDataWarning() }) {
                     Text(stringResource(id = R.string.got_it))
                 }
             }

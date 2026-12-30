@@ -240,7 +240,7 @@ enum class SessionClientGroup(@get:StringRes val headerRes: Int, @get:StringRes 
 internal const val SESSION_SHORT_ID_LENGTH = 8
 
 // the palette's unknown-country blue, as on the provider globe and the widgets
-internal const val SESSION_UNKNOWN_COUNTRY_ARGB = 0xFF0099FF.toInt()
+internal const val SESSION_UNKNOWN_COUNTRY_ARGB = 0xFF2A60FF.toInt()
 
 /**
  * The country circle's color: the sdk's color for the code ([colorHex] is

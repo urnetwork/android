@@ -104,8 +104,7 @@ private fun NavHostController.runDestinations(openPrivacy: (() -> Unit)?, onMode
     attachedRuns = { navigate(it) },
     plan = { navigate(it) },
     cloudMachine = { key -> navigate(Route.CloudMachines(key)) },
-    // off a computer that soon can't hold it: no move stands yet
-    storageMove = { navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
+    moveStorage = { navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
     mail = { messageId -> navigate(BurnerRoute.Message(messageId)) },
     build = { path -> navigate(BotProgramsPage.GoAppBuild(path)) },
     settingsToConfirm = { navigate(Route.SettingsToConfirm) },

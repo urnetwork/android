@@ -1,13 +1,13 @@
 package com.bringyour.network.ui.account
 
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 
 /**
  * A guest that has paid is asked to add a sign-in (owner, 2026-12-22: "Pay
@@ -23,12 +23,12 @@ fun GuestPaidSignInAlert(addSignIn: () -> Unit, putOff: () -> Unit) {
         title = { Text(stringResource(id = R.string.add_a_sign_in_method)) },
         text = { Text(stringResource(id = R.string.guest_paid_add_sign_in_body)) },
         confirmButton = {
-            TextButton(onClick = addSignIn, modifier = Modifier.testTag("acceptance.guest_paid_add_sign_in")) {
+            URTextButton(onClick = addSignIn, modifier = Modifier.testTag("acceptance.guest_paid_add_sign_in")) {
                 Text(stringResource(id = R.string.add_a_sign_in_method))
             }
         },
         dismissButton = {
-            TextButton(onClick = putOff) {
+            URTextButton(onClick = putOff) {
                 Text(stringResource(id = R.string.not_now))
             }
         },

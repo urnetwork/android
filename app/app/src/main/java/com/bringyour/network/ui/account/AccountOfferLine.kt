@@ -10,8 +10,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.ProGoldText
 import com.bringyour.network.ui.upgrade.OfferPresentation
@@ -34,7 +34,7 @@ fun AccountOfferLine(
             .fillMaxWidth()
             .clickable { openGetPro() }
     ) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.offer_percent_off_first_year, offer.percentOff) + " · " +
                 offer.firstYearPrice,
@@ -67,7 +67,7 @@ fun AccountWinbackLine(
             .fillMaxWidth()
             .clickable { openGetPro() }
     ) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.offer_percent_off_first_month, winback.percentOff),
             style = MaterialTheme.typography.bodyMedium,

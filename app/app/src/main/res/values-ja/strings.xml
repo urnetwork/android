@@ -992,7 +992,7 @@
     <string name="attached_queued">待機中</string>
     <string name="attached_switch_now">今すぐ開始に変更</string>
     <string name="attached_switch_queue">待ち行列に変更</string>
-    <string name="attached_title">接続中のハーネス</string>
+    <string name="attached_title">接続したハーネス</string>
     <string name="attached_turn">このターンの後に送信</string>
     <string name="attached_wait">%1$s で入力待ち</string>
     <string name="attached_withdraw">取り下げる</string>
@@ -7213,7 +7213,6 @@
     <string name="storage_restore_give_up_title">この復元を取りやめますか？</string>
     <string name="storage_restore_giving_up">復元した分を削除しています</string>
     <string name="storage_restore_in_use_app">このデバイスにはすでにストレージがあるか、別のプログラムが開いています。何も変更されていません。</string>
-    <string name="storage_restore_indexer_app">この書き出しはストレージインデクサーのものです。このデバイスには復元できません。</string>
     <string name="storage_restore_known_app">このデバイスはすでにこの書き出しに含まれているため、ここには復元できません。</string>
     <string name="storage_restore_lapsed">このリクエストは期限切れです。もう一度リクエストするには 12 個の単語を入力してください。3 日間は最初から数え直します。</string>
     <string name="storage_restore_made">この書き出しは %1$s に作成されました。それより新しいものはすべて失われます。</string>

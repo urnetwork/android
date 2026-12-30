@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -31,7 +30,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -42,7 +40,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.tooling.preview.Preview
@@ -56,7 +53,10 @@ import com.bringyour.network.DeviceManager
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
@@ -69,6 +69,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import com.bringyour.network.ui.kit.kitIconColors
+import com.bringyour.network.ui.kit.KitType
 
 /** The sdk device behind the sign screen: the device's id, its public client key, its signer. */
 private class SdkTop200SignDevice(private val device: DeviceLocal) : Top200SignDevice {
@@ -170,7 +172,7 @@ fun Top200SignContent(
     onSign: () -> Unit,
 ) {
     val context = LocalContext.current
-    val monospace = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace)
+    val monospace = MaterialTheme.typography.bodyMedium.copy(fontFamily = KitType.code.fontFamily)
 
     Scaffold(
         topBar = {
@@ -182,7 +184,7 @@ fun Top200SignContent(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBack, colors = kitIconColors()) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(id = R.string.back))
                     }
                 },
@@ -198,7 +200,7 @@ fun Top200SignContent(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .tabletReadableColumn()
-                .padding(horizontal = 16.dp, vertical = 8.dp)
+                .padding(horizontal = KitSpace.l, vertical = KitSpace.s)
         ) {
             Text(
                 stringResource(id = R.string.top200_sign_intro),
@@ -206,22 +208,22 @@ fun Top200SignContent(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             // ---- this device
 
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-                    .padding(16.dp)
+                    .background(MainTintedBackgroundBase, KitShape.group)
+                    .padding(KitSpace.l)
             ) {
                 Text(
                     stringResource(id = R.string.top200_sign_this_device),
                     style = MaterialTheme.typography.bodyLarge,
                     color = TextPrimary
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 val clientIdLabel = stringResource(id = R.string.client_id)
                 ValueRow(
                     label = clientIdLabel,
@@ -239,32 +241,32 @@ fun Top200SignContent(
                     onCopy = { copyText(context, clientKeyLabel, it) }
                 )
                 if (state.clientKey.isEmpty()) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.top200_sign_error_no_key),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Red
                     )
                 }
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.top200_sign_member_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextMuted
                 )
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
                 val memberEntry = state.memberEntry
                 val copyMemberLabel = stringResource(id = R.string.top200_sign_copy_member)
                 URButton(
                     onClick = { memberEntry?.let { copyText(context, copyMemberLabel, it) } },
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     enabled = memberEntry != null,
                 ) { buttonTextStyle ->
                     Text(copyMemberLabel, style = buttonTextStyle)
                 }
             }
 
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             // ---- the binding
 
@@ -281,21 +283,22 @@ fun Top200SignContent(
                 singleLine = false,
                 minLines = 4,
                 maxLines = 10,
+                shape = KitShape.small,
                 isError = state.check.errorMessageId() != null,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 120.dp)
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URButton(
                 onClick = { pasteText(context)?.let(onTextChange) },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.top200_sign_paste), style = buttonTextStyle)
             }
 
             state.check.errorMessageId()?.let { messageId ->
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = messageId),
                     style = MaterialTheme.typography.bodyMedium,
@@ -303,7 +306,7 @@ fun Top200SignContent(
                 )
             }
             (state.result as? Top200SignResult.Failed)?.let { failed ->
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.top200_sign_error_failed, failed.detail),
                     style = MaterialTheme.typography.bodyMedium,
@@ -316,19 +319,19 @@ fun Top200SignContent(
             val check = state.check
             if (check is Top200BindingCheck.Valid) {
                 val binding = check.binding
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-                        .padding(16.dp)
+                        .background(MainTintedBackgroundBase, KitShape.group)
+                        .padding(KitSpace.l)
                 ) {
                     Text(
                         stringResource(id = R.string.top200_sign_review),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextPrimary
                     )
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.m))
                     ReviewRow(
                         label = stringResource(id = R.string.top200_sign_fleet_id),
                         value = Top200Bindings.shortHex(binding.fleetId),
@@ -340,7 +343,7 @@ fun Top200SignContent(
                         value = binding.hotkey,
                         monospace = monospace
                     )
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     Text(
                         stringResource(id = R.string.top200_sign_chain, binding.chainId, binding.netuid),
                         style = MaterialTheme.typography.bodyMedium,
@@ -353,7 +356,7 @@ fun Top200SignContent(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 URButton(
                     onClick = onSign,
                     enabled = state.canSign,
@@ -366,13 +369,13 @@ fun Top200SignContent(
             // ---- the signed payload
 
             (state.result as? Top200SignResult.Signed)?.let { signed ->
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 Text(
                     stringResource(id = R.string.top200_sign_done),
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextPrimary
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 SelectionContainer {
                     Text(
                         signed.payload,
@@ -380,11 +383,11 @@ fun Top200SignContent(
                         color = TextPrimary,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .background(MainTintedBackgroundBase, RoundedCornerShape(8.dp))
-                            .padding(12.dp)
+                            .background(MainTintedBackgroundBase, KitShape.small)
+                            .padding(KitSpace.m)
                     )
                 }
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 val copyPayloadLabel = stringResource(id = R.string.top200_sign_copy_payload)
                 URButton(
                     onClick = { copyText(context, copyPayloadLabel, signed.payload) },
@@ -393,7 +396,7 @@ fun Top200SignContent(
                 }
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
         }
     }
 }
@@ -422,8 +425,8 @@ private fun ValueRow(
             Text(label, style = MaterialTheme.typography.bodySmall, color = TextMuted)
             Text(display ?: "-", style = monospace, color = TextPrimary)
         }
-        Spacer(modifier = Modifier.width(8.dp))
-        TextButton(
+        Spacer(modifier = Modifier.width(KitSpace.s))
+        URTextButton(
             onClick = { value?.let(onCopy) },
             enabled = value != null
         ) {
@@ -438,7 +441,7 @@ private fun ReviewRow(
     value: String,
     monospace: androidx.compose.ui.text.TextStyle,
 ) {
-    Column(modifier = Modifier.padding(bottom = 6.dp)) {
+    Column(modifier = Modifier.padding(bottom = KitSpace.s)) {
         Text(label, style = MaterialTheme.typography.bodySmall, color = TextMuted)
         Text(value, style = monospace, color = TextPrimary)
     }

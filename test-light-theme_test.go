@@ -635,6 +635,11 @@ func TestLightThemeScreensUseTheThemesColors(t *testing.T) {
 			if strings.HasPrefix(strings.TrimSpace(line), "import ") || strings.Contains(line, "FontWeight.Black") {
 				continue
 			}
+			// a mark's ink is the person's pick among the sdk's colors, data and no color of the screen
+			if filepath.ToSlash(rel) == "app/app/src/main/java/com/bringyour/network/ui/bot/files/document/PictureView.kt" &&
+				strings.HasPrefix(line, "internal fun markColor(color: String): Color = Color(0xFF000000L or ") {
+				continue
+			}
 			if m := lightThemeLiteralPattern.FindStringSubmatch(line); m != nil {
 				t.Errorf("%s:%d draws with %s, not a theme color", rel, n+1, strings.TrimSpace(m[1]))
 			}

@@ -3,20 +3,25 @@ package com.bringyour.network.ui.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FaintMark
 
 @Composable
@@ -27,6 +32,8 @@ fun AuthCodeCreateDialog(
     // the line when no code came, in place of the spinner; null while one may
     errorText: String? = null,
 ) {
+    // a new code is shown only here: a stray tap or Back keeps it until it was copied. Dismiss closes it either way
+    var copied by remember(authCode) { mutableStateOf(false) }
 
     FoldSafeAlertDialog(
         icon = {
@@ -45,9 +52,9 @@ fun AuthCodeCreateDialog(
                     modifier = Modifier
                         .background(
                             FaintMark,
-                            shape = RoundedCornerShape(12.dp)
+                            shape = KitShape.group
                         )
-                        .padding(horizontal = 8.dp)
+                        .padding(horizontal = KitSpace.s)
                 )
             } else if (errorText != null) {
                 Text(text = errorText)
@@ -59,12 +66,13 @@ fun AuthCodeCreateDialog(
             }
         },
         onDismissRequest = {
-            onDismissRequest()
+            if (authCode == null || copied) onDismissRequest()
         },
         confirmButton = {
-            TextButton(
+            URTextButton(
                 onClick = {
                     copyAuthCode()
+                    copied = true
                 },
                 enabled = (authCode != null)
             ) {
@@ -72,7 +80,7 @@ fun AuthCodeCreateDialog(
             }
         },
         dismissButton = {
-            TextButton(
+            URTextButton(
                 onClick = {
                     onDismissRequest()
                 }

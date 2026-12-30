@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.stats
 
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,7 +20,6 @@ import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -33,7 +33,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -53,13 +52,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -72,6 +68,9 @@ import com.bringyour.network.ui.components.URLearnMoreText
 import com.bringyour.network.ui.connection_region.ConnectionRegionSettingsRow
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.Green
@@ -225,7 +224,7 @@ fun DnsSettingsScreen(
                     .weight(1f)
                     .tabletReadableColumn()
                     .verticalScroll(pageScroll)
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = KitSpace.l)
             ) {
 
                 /**
@@ -236,7 +235,7 @@ fun DnsSettingsScreen(
                 if (sections.connectionRegion) {
                     ConnectionRegionSettingsRow()
 
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xl))
                 }
 
                 if (!sections.trafficDns || currentDraft == null) {
@@ -249,7 +248,7 @@ fun DnsSettingsScreen(
                     color = TextPrimary
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 /**
                  * The selection in force, with the notice of a preset this
@@ -268,7 +267,7 @@ fun DnsSettingsScreen(
                         },
                     )
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
 
                     if (selection.dropped) {
                         DnsDroppedNotice(
@@ -282,7 +281,7 @@ fun DnsSettingsScreen(
                             dismiss = { selectPick(DNS_PRESET_ID_DEFAULT) },
                         )
 
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
                     }
                 }
 
@@ -298,7 +297,7 @@ fun DnsSettingsScreen(
                     countryName = dnsSettingsViewModel::countryName,
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 /**
                  * The picks, in the sdk's order and groups. No pick is
@@ -378,7 +377,7 @@ fun DnsSettingsScreen(
                             }
                         }
 
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
 
                         if (customVisible && section.picks.any { it.kind == DNS_PICK_KIND_CUSTOM }) {
                             DnsCustomEditor(
@@ -423,7 +422,7 @@ fun DnsSettingsScreen(
                     )
                     val presetName = dnsSettingsViewModel.selectedPresetName?.let { dnsPresetName(it) }
                     if (presetName != null) {
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         Text(
                             stringResource(id = R.string.dns_preset_fast_dns_note, presetName),
                             style = MaterialTheme.typography.bodySmall,
@@ -432,7 +431,7 @@ fun DnsSettingsScreen(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 /**
                  * URnetwork's own blocker, beside any dns choice; it answers
@@ -445,7 +444,7 @@ fun DnsSettingsScreen(
                     }
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 URLearnMoreText(
                     text = stringResource(id = R.string.dns_preset_apply_note),
@@ -453,7 +452,7 @@ fun DnsSettingsScreen(
                     url = DNS_PROVIDERS_HELP_URL,
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
             }
 
@@ -463,7 +462,7 @@ fun DnsSettingsScreen(
             if (sections.trafficDns && customVisible) Column(
                 modifier = Modifier
                     .tabletReadableColumn()
-                    .padding(16.dp)
+                    .padding(KitSpace.l)
             ) {
                 URButton(
                     onClick = {
@@ -529,9 +528,9 @@ private fun DnsSelectionPanel(
             .fillMaxWidth()
             .background(
                 MainTintedBackgroundBase,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
-            .padding(16.dp)
+            .padding(KitSpace.l)
     ) {
 
         DnsRecommendationPill(dnsSettingsViewModel)
@@ -546,7 +545,7 @@ private fun DnsSelectionPanel(
         }
 
         if (detail != null) {
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
             Text(
                 detail,
                 style = MaterialTheme.typography.bodySmall,
@@ -555,7 +554,7 @@ private fun DnsSelectionPanel(
         }
 
         if (verification != null) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 verification,
                 style = MaterialTheme.typography.bodyMedium,
@@ -565,30 +564,27 @@ private fun DnsSelectionPanel(
 
         if (status.showUseDefault || status.showChangeLocation || dashboardLink != null) {
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 if (status.showUseDefault) {
-                    TextButton(onClick = useDefault) {
+                    URTextButton(onClick = useDefault) {
                         Text(
                             stringResource(id = R.string.dns_status_use_default),
-                            color = Pink
                         )
                     }
                 }
                 if (status.showChangeLocation) {
-                    TextButton(onClick = changeLocation) {
+                    URTextButton(onClick = changeLocation) {
                         Text(
                             stringResource(id = R.string.dns_status_change_location),
-                            color = Pink
                         )
                     }
                 }
                 if (dashboardLink != null) {
-                    TextButton(onClick = { runCatching { uriHandler.openUri(status.verificationUrl) } }) {
+                    URTextButton(onClick = { runCatching { uriHandler.openUri(status.verificationUrl) } }) {
                         Text(
                             dashboardLink,
-                            color = Pink
                         )
                     }
                 }
@@ -598,7 +594,7 @@ private fun DnsSelectionPanel(
         // none while the status describes another preset, or without a device
         val blockedCount = status.blockedCount
         if (blockedCount != null) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 pluralStringResource(
                     id = R.plurals.dns_blocked_count,
@@ -617,7 +613,7 @@ private fun DnsSelectionPanel(
         }
 
         if (selection.kind == DNS_PICK_KIND_PRESET) {
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
             Text(
                 stringResource(id = R.string.dns_preset_disclosure, selection.providerName),
                 style = MaterialTheme.typography.bodySmall,
@@ -625,22 +621,20 @@ private fun DnsSelectionPanel(
             )
             if (preset != null) {
                 FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                     itemVerticalAlignment = Alignment.CenterVertically,
                 ) {
                     if (preset.privacyUrl.isNotEmpty()) {
-                        TextButton(onClick = { runCatching { uriHandler.openUri(preset.privacyUrl) } }) {
+                        URTextButton(onClick = { runCatching { uriHandler.openUri(preset.privacyUrl) } }) {
                             Text(
                                 stringResource(id = R.string.dns_preset_privacy_link),
-                                color = Pink
                             )
                         }
                     }
                     if (preset.helpUrl.isNotEmpty()) {
-                        TextButton(onClick = { runCatching { uriHandler.openUri(preset.helpUrl) } }) {
+                        URTextButton(onClick = { runCatching { uriHandler.openUri(preset.helpUrl) } }) {
                             Text(
                                 stringResource(id = R.string.dns_preset_help_link),
-                                color = Pink
                             )
                         }
                     }
@@ -670,9 +664,9 @@ private fun DnsDroppedNotice(
             .fillMaxWidth()
             .background(
                 MainTintedBackgroundBase,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
-            .padding(16.dp)
+            .padding(KitSpace.l)
     ) {
         Text(
             if (name.key.isNotEmpty()) {
@@ -684,25 +678,22 @@ private fun DnsDroppedNotice(
             color = Amber
         )
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(onClick = choose) {
+            URTextButton(onClick = choose) {
                 Text(
                     stringResource(id = R.string.dns_preset_dropped_choose),
-                    color = Pink
                 )
             }
-            TextButton(onClick = enterCustom) {
+            URTextButton(onClick = enterCustom) {
                 Text(
                     stringResource(id = R.string.dns_preset_dropped_custom),
-                    color = Pink
                 )
             }
-            TextButton(onClick = dismiss) {
+            URTextButton(onClick = dismiss) {
                 Text(
                     stringResource(id = R.string.got_it),
-                    color = Pink
                 )
             }
         }
@@ -721,18 +712,18 @@ private fun DnsPickerCard(
         if (title != null) {
             Text(
                 title,
-                style = TextStyle(color = TextMuted)
+                style = KitType.body.copy(color = TextMuted)
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
         }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
                     MainTintedBackgroundBase,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = KitShape.group
                 )
-                .padding(horizontal = 4.dp, vertical = 4.dp)
+                .padding(horizontal = KitSpace.xs, vertical = KitSpace.xs)
         ) {
             content()
         }
@@ -768,7 +759,7 @@ private fun DnsPickRow(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(top = 8.dp, bottom = 8.dp, end = 8.dp)
+                .padding(top = KitSpace.s, bottom = KitSpace.s, end = KitSpace.s)
         ) {
             Text(
                 label,
@@ -859,7 +850,7 @@ private fun DnsPersonalIdField(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(start = 12.dp, end = 12.dp, bottom = 12.dp)
+            .padding(start = KitSpace.m, end = KitSpace.m, bottom = KitSpace.m)
     ) {
         URTextInput(
             value = input,
@@ -884,7 +875,7 @@ private fun DnsPersonalIdField(
             )
         }
         if (errorMessage != null || formatMessage != null) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
         }
 
         if (where != null) {
@@ -895,10 +886,9 @@ private fun DnsPersonalIdField(
             )
         }
         if (preset.personalIdHelpUrl.isNotEmpty()) {
-            TextButton(onClick = { runCatching { uriHandler.openUri(preset.personalIdHelpUrl) } }) {
+            URTextButton(onClick = { runCatching { uriHandler.openUri(preset.personalIdHelpUrl) } }) {
                 Text(
                     stringResource(id = R.string.dns_personal_id_dashboard_link, providerName),
-                    color = Pink
                 )
             }
         }
@@ -909,21 +899,21 @@ private fun DnsPersonalIdField(
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
         }
         Text(
             stringResource(id = R.string.dns_personal_id_block_response, providerName),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             stringResource(id = R.string.dns_personal_id_linked_ip_note),
             style = MaterialTheme.typography.bodySmall,
             color = TextFaint
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         URButton(
             onClick = save,
@@ -962,7 +952,7 @@ private fun DnsCustomEditor(
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         /**
          * Resolver toggles
@@ -995,7 +985,7 @@ private fun DnsCustomEditor(
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         /**
          * Suggested regional servers
@@ -1037,7 +1027,7 @@ private fun DnsCustomEditor(
                 }
 
                 // the switch's 48 dp touch target fills the rest
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
 
                 Text(
                     stringResource(id = R.string.suggested_remote_dns_servers_description),
@@ -1046,7 +1036,7 @@ private fun DnsCustomEditor(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
         }
 
         /**
@@ -1064,7 +1054,7 @@ private fun DnsCustomEditor(
             note = { dnsResolverPostQuantumLabel(it) },
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         ServerListGroup(
             title = stringResource(id = R.string.local_doh_urls),
@@ -1078,7 +1068,7 @@ private fun DnsCustomEditor(
             note = { dnsResolverPostQuantumLabel(it) },
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         ServerListGroup(
             title = stringResource(id = R.string.remote_dns_servers),
@@ -1091,7 +1081,7 @@ private fun DnsCustomEditor(
             }
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         ServerListGroup(
             title = stringResource(id = R.string.local_dns_servers),
@@ -1104,7 +1094,7 @@ private fun DnsCustomEditor(
             }
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
     }
 }
 
@@ -1120,18 +1110,18 @@ private fun SettingsGroup(
         if (title != null) {
             Text(
                 title,
-                style = TextStyle(color = TextMuted)
+                style = KitType.body.copy(color = TextMuted)
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
         }
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(
                     MainTintedBackgroundBase,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = KitShape.group
                 )
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
             content()
         }
@@ -1159,7 +1149,7 @@ private fun DnsToggleRow(
                 color = TextPrimary
             )
             if (detail != null) {
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 Text(
                     detail,
                     style = MaterialTheme.typography.bodySmall,
@@ -1201,7 +1191,7 @@ private fun RegionalServerRow(
                             shape = CircleShape
                         )
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
             }
 
             Column {
@@ -1213,16 +1203,16 @@ private fun RegionalServerRow(
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextPrimary
                     )
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                     Text(
                         server.countryCode.uppercase(),
-                        style = TextStyle(fontSize = 10.sp),
+                        style = KitType.caption,
                         color = TextFaint
                     )
                 }
                 Text(
                     server.ipv4,
-                    style = TextStyle(fontSize = 12.sp, fontFamily = FontFamily.Monospace),
+                    style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                     color = TextMuted
                 )
             }
@@ -1267,7 +1257,7 @@ private fun ServerListGroup(
             note = note,
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         EditableValueList(
             label = stringResource(id = R.string.ipv6),
@@ -1315,14 +1305,14 @@ private fun EditableValueList(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 2.dp),
+                    .padding(vertical = KitSpace.xs),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         value,
-                        style = TextStyle(fontSize = 13.sp, fontFamily = FontFamily.Monospace),
+                        style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                         color = TextPrimary,
                     )
                     val valueNote = note(value)

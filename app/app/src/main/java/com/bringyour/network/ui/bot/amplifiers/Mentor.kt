@@ -36,6 +36,8 @@ internal data class MentorUi(
     // the choice that waits for its disclosure
     val terms: MentorTerms? = null,
     val review: ReviewUi = ReviewUi(),
+    // what no check shows of the machines the mentor in force runs on, "" for nothing to say
+    val note: String = "",
 )
 
 /** A pair the core's signed picker suggests, with its figures; [projected] where nobody measured it. */
@@ -70,6 +72,7 @@ internal fun mentorController(controller: SidecarMentorViewController) = object 
         suggestion = snapshot.suggestion?.let { MentorSuggestion(it.model, it.tag, it.projected, it.reason, it.tests, it.price, it.tierId) },
         terms = snapshot.terms?.let { MentorTerms(it.model, it.price, it.label, it.workerLabel, it.tierId, it.workerTierId) },
         review = snapshot.review.toUi(),
+        note = snapshot.mentorNote,
     )
 }
 
@@ -96,6 +99,7 @@ internal fun KitColumnScope.mentor(ui: MentorUi, actions: MentorActions) {
             supporting = listOfNotNull(
                 stringResource(R.string.amp_mentor_line),
                 if (ui.mentor.isEmpty() && ui.agent.isNotEmpty()) stringResource(R.string.programs_follows_default) else null,
+                ui.note.ifEmpty { null },
             ).joinToString("\n"),
             end = if (acting) {
                 KitEnd.Busy(stringResource(R.string.amp_mentor))

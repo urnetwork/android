@@ -1305,6 +1305,13 @@ class MainApplication : Application(), Configuration.Provider {
     val accountSignInNotices = AccountSignInNotices()
 
     /**
+     * The sign-up that just signed in lost its password at its code, so the main
+     * screen says to set a new one (SignUpPasswordRetiredNotice). Set by the code
+     * step once the app is signed in, and ended by the user's close or a sign-out.
+     */
+    val signUpPasswordRetired = kotlinx.coroutines.flow.MutableStateFlow(false)
+
+    /**
      * The user closed the account sign-in notice. The sdk keeps the notice in
      * the device's local state, and reports it again after a restart, until
      * this ends it there (Api.dismissAccountSignInNotice); its storage write
@@ -3734,6 +3741,8 @@ class MainApplication : Application(), Configuration.Provider {
         // signed out, by the user or by the sdk: the account's sign-in notice
         // ends with the sign-in it was about
         accountSignInNotices.clear()
+        // and so does what was said of its password
+        signUpPasswordRetired.value = false
         com.bringyour.network.ui.account.team.TeamInviteLinks.signedOut()
         com.bringyour.network.ui.wallet.BittensorKeyScreenRequests.clear()
         androidx.core.app.NotificationManagerCompat.from(this).cancel(

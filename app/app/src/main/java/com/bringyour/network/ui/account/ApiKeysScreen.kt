@@ -1,6 +1,9 @@
 package com.bringyour.network.ui.account
 
 import com.bringyour.network.ui.components.StillWorkingText
+import com.bringyour.network.ui.components.URTextButton
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.sdk.Sdk
 import android.annotation.SuppressLint
 import android.content.ClipData
@@ -8,7 +11,6 @@ import android.content.ClipDescription
 import android.content.Context
 import android.os.PersistableBundle
 import android.text.format.DateUtils
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -24,7 +26,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -42,7 +43,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -72,8 +72,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
@@ -95,15 +93,19 @@ import com.bringyour.network.ui.components.apiKeyRemoveControls
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
-import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
-import com.bringyour.network.ui.theme.Yellow
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.bringyour.network.ui.kit.kitIconColors
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.theme.SheetCardBackground
+import com.bringyour.network.ui.theme.Amber
+import androidx.compose.foundation.background
+import com.bringyour.network.ui.components.LocalWindowLayout
 
 /**
  * Account -> API keys: the network's keys, newest first, each with its name,
@@ -197,7 +199,7 @@ private fun ApiKeysContent(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBack, colors = kitIconColors()) {
                         Icon(
                             Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                             contentDescription = stringResource(id = R.string.back)
@@ -224,10 +226,10 @@ private fun ApiKeysContent(
                 modifier = Modifier
                     .tabletReadableColumn()
                     .fillMaxSize(),
-                contentPadding = PaddingValues(bottom = 24.dp)
+                contentPadding = PaddingValues(bottom = KitSpace.xl)
             ) {
                 item(key = "intro") {
-                    Column(modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp)) {
+                    Column(modifier = Modifier.padding(start = KitSpace.l, end = KitSpace.l, top = KitSpace.m)) {
                         Text(
                             stringResource(id = R.string.api_keys_intro),
                             style = MaterialTheme.typography.bodyMedium,
@@ -235,20 +237,17 @@ private fun ApiKeysContent(
                         )
                         // under the explanation, the api reference in the
                         // browser, as a full-size target
-                        TextButton(
+                        URTextButton(
                             onClick = { uriHandler.openUri(API_KEYS_DOCS_URL) },
-                            contentPadding = PaddingValues(horizontal = 0.dp, vertical = 8.dp)
+                            contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.s)
                         ) {
                             Text(
-                                stringResource(id = R.string.api_keys_docs_link),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = Pink
+                                stringResource(id = R.string.api_keys_docs_link)
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
+                            Spacer(modifier = Modifier.width(KitSpace.xs))
                             Icon(
                                 Icons.Filled.ArrowOutward,
                                 contentDescription = null,
-                                tint = Pink,
                                 modifier = Modifier.size(16.dp)
                             )
                         }
@@ -258,7 +257,7 @@ private fun ApiKeysContent(
                 item(key = "create") {
                     URButton(
                         onClick = onCreate,
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                        modifier = Modifier.padding(horizontal = KitSpace.l, vertical = KitSpace.s)
                     ) { buttonTextStyle ->
                         Text(
                             stringResource(id = R.string.api_keys_create),
@@ -273,7 +272,7 @@ private fun ApiKeysContent(
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(start = 16.dp, end = 8.dp, top = 4.dp),
+                                .padding(start = KitSpace.l, end = KitSpace.s, top = KitSpace.xs),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
@@ -282,7 +281,7 @@ private fun ApiKeysContent(
                                 color = Red,
                                 modifier = Modifier.weight(1f)
                             )
-                            TextButton(onClick = onRefresh) {
+                            URTextButton(onClick = onRefresh) {
                                 Text(stringResource(id = R.string.retry))
                             }
                         }
@@ -295,7 +294,7 @@ private fun ApiKeysContent(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(vertical = 48.dp)
+                                .padding(vertical = KitSpace.xxl)
                                 .semantics { contentDescription = loadingLabel },
                             contentAlignment = Alignment.Center
                         ) {
@@ -308,7 +307,7 @@ private fun ApiKeysContent(
 
                     ApiKeysBody.LoadFailed -> item(key = "load-failed") {
                         ApiKeysBodyMessage(ui.body) {
-                            TextButton(onClick = onRefresh) {
+                            URTextButton(onClick = onRefresh) {
                                 Text(stringResource(id = R.string.retry))
                             }
                         }
@@ -382,11 +381,11 @@ private fun ApiKeyRow(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, end = 4.dp, top = 12.dp, bottom = 12.dp),
+                .padding(start = KitSpace.l, end = KitSpace.xs, top = KitSpace.m, bottom = KitSpace.m),
             verticalAlignment = Alignment.CenterVertically
         ) {
             CircleImage(
-                size = 40.dp,
+                size = KitSpace.avatar,
                 backgroundColor = MainTintedBackgroundBase,
             ) {
                 Icon(
@@ -397,7 +396,7 @@ private fun ApiKeyRow(
                 )
             }
 
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(KitSpace.l))
 
             Column(
                 modifier = Modifier
@@ -411,21 +410,21 @@ private fun ApiKeyRow(
                     color = TextPrimary
                 )
                 rowText.created?.let { created ->
-                    Spacer(modifier = Modifier.height(2.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     Text(
                         created,
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted
                     )
                 }
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
                 Text(
                     rowText.id,
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
                 if (row.deleteFailed) {
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         deleteFailedLabel,
                         style = MaterialTheme.typography.bodySmall,
@@ -445,10 +444,10 @@ private fun ApiKeyRow(
                             modifier = Modifier.size(20.dp),
                             color = TextMuted,
                             trackColor = FaintMark,
-                            strokeWidth = 2.dp
+                            strokeWidth = KitSpace.segment
                         )
                     } else {
-                        IconButton(onClick = onDelete) {
+                        IconButton(onClick = onDelete, colors = kitIconColors()) {
                             Icon(
                                 Icons.Outlined.Delete,
                                 contentDescription = deleteLabel,
@@ -485,7 +484,7 @@ private fun ApiKeysBodyMessage(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 48.dp),
+                .padding(horizontal = KitSpace.l, vertical = KitSpace.xxl),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
@@ -531,7 +530,7 @@ private fun ApiKeysCreateDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp)
+                .padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))
         ) {
 
             Text(
@@ -539,7 +538,7 @@ private fun ApiKeysCreateDialog(
                 style = MaterialTheme.typography.headlineSmall
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             URTextInput(
                 value = name,
@@ -569,18 +568,18 @@ private fun ApiKeysCreateDialog(
                         }
                     )
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
             // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
             StillWorkingText(active = form.creating)
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     enabled = !form.creating,
                     modifier = Modifier.weight(1f)
                 ) { buttonTextStyle ->
@@ -668,7 +667,7 @@ private fun ApiKeysCreatedDialog(
         Column(
             modifier = Modifier
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp)
+                .padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))
         ) {
 
             Text(
@@ -676,7 +675,7 @@ private fun ApiKeysCreatedDialog(
                 style = MaterialTheme.typography.headlineSmall
             )
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             Text(
                 created.name,
@@ -684,31 +683,27 @@ private fun ApiKeysCreatedDialog(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             Text(
                 created.apiKey,
-                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
+                style = MaterialTheme.typography.bodyMedium.copy(fontFamily = KitType.code.fontFamily),
                 color = TextPrimary,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .border(
-                        width = 1.dp,
-                        color = TextMuted.copy(alpha = 0.3f),
-                        shape = RoundedCornerShape(8.dp)
-                    )
-                    .padding(12.dp)
+                    .background(SheetCardBackground, KitShape.group)
+                    .padding(KitSpace.m)
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             Text(
                 stringResource(id = R.string.api_keys_created_warning),
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-                color = Yellow
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = KitType.strong),
+                color = Amber
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             URButton(
                 onClick = {
@@ -719,7 +714,7 @@ private fun ApiKeysCreatedDialog(
                     copyCount += 1
                 },
                 // the one primary button is Done
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.fillMaxWidth()
             ) { buttonTextStyle ->
                 if (copiedShown) {
@@ -735,7 +730,7 @@ private fun ApiKeysCreatedDialog(
                         modifier = Modifier.size(20.dp)
                     )
                 }
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 Text(
                     stringResource(id = if (copiedShown) R.string.api_keys_copied else R.string.api_keys_copy),
                     style = buttonTextStyle,
@@ -745,7 +740,7 @@ private fun ApiKeysCreatedDialog(
                 )
             }
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             URButton(
                 onClick = onDone,
@@ -776,29 +771,29 @@ private fun ApiKeysConfirmDeleteDialog(
     FoldSafeBasicAlertDialog(
         onDismissRequest = onDismiss,
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
 
             Text(
                 stringResource(id = R.string.api_keys_delete_confirm_title),
                 style = MaterialTheme.typography.headlineSmall
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 body,
                 style = MaterialTheme.typography.bodyLarge
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(cancelFocus)

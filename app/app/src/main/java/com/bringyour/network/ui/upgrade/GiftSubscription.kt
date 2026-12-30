@@ -11,8 +11,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.Sdk
@@ -67,7 +67,7 @@ fun GiftDoesNotRenewLine() {
         style = MaterialTheme.typography.bodySmall,
         color = TextMuted,
         textAlign = TextAlign.End,
-        modifier = Modifier.padding(start = 16.dp)
+        modifier = Modifier.padding(start = KitSpace.l)
     )
 }
 
@@ -80,7 +80,7 @@ fun GiftDoesNotRenewLine() {
 fun GiftPlanNotice(subscriptionBalanceViewModel: SubscriptionBalanceViewModel) {
     val currentStore by subscriptionBalanceViewModel.currentStore.collectAsState()
     if (isGiftStore(currentStore)) {
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             stringResource(id = R.string.gift_does_not_renew),
             style = MaterialTheme.typography.bodySmall,

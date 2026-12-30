@@ -16,12 +16,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.LoginRequest
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.kit.KitSpace
 
 /**
  * "Sign in to <network>?" for a sign-in a link brought from outside the app
@@ -52,7 +52,7 @@ fun SignInLinkScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .padding(16.dp),
+                .padding(KitSpace.l),
             verticalArrangement = Arrangement.Center
         ) {
             Text(
@@ -66,7 +66,7 @@ fun SignInLinkScreen(
             )
 
             Spacer(
-                modifier = Modifier.height(16.dp)
+                modifier = Modifier.height(KitSpace.l)
             )
 
             URButton(
@@ -79,12 +79,12 @@ fun SignInLinkScreen(
             }
 
             Spacer(
-                modifier = Modifier.height(16.dp)
+                modifier = Modifier.height(KitSpace.l)
             )
 
             URButton(
                 onClick = onDecline,
-                style = ButtonStyle.OUTLINE
+                style = ButtonStyle.SECONDARY
             ) { textStyle ->
                 Row(
                     modifier = Modifier.fillMaxWidth(),

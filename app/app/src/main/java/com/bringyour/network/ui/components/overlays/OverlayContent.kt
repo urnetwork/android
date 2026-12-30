@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -19,6 +18,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.InkOnBright
 
 @Composable
@@ -41,9 +42,9 @@ fun OverlayContent(
                 .verticalScroll(rememberScrollState())
                 .background(
                     backgroundColor,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = KitShape.group
                 )
-                .padding(24.dp)
+                .padding(KitSpace.xl)
         ) {
 
             Icon(
@@ -52,7 +53,7 @@ fun OverlayContent(
                 tint = InkOnBright
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
 
             content()
         }

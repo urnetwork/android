@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -34,7 +33,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
@@ -50,7 +48,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -60,6 +57,9 @@ import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.Route
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.URNavListItem
 import com.bringyour.network.ui.components.HelpTopic
@@ -198,7 +198,7 @@ fun AccountScreen(
                         .fillMaxSize()
                         .verticalScroll(scrollState)
                         .background(PageBackground)
-                        // .padding(16.dp),
+                        // .padding(KitSpace.l),
                 ) {
 
                     AccountScreenContent(
@@ -345,14 +345,14 @@ fun AccountScreenContent(
         modifier = Modifier
             .fillMaxSize()
             .background(PageBackground)
-            .padding(vertical = 16.dp),
+            .padding(vertical = KitSpace.l),
         verticalArrangement = Arrangement.Top
     ) {
 
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp),
+                .padding(horizontal = KitSpace.l),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -367,17 +367,17 @@ fun AccountScreenContent(
             )
         }
 
-        Spacer(modifier = Modifier.height(28.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xl))
 
         Box(
             modifier = Modifier
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = KitSpace.l)
                 .background(
                     MainTintedBackgroundBase,
-                    RoundedCornerShape(12.dp)
+                    KitShape.group
                 )
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
             Column() {
 
@@ -418,7 +418,7 @@ fun AccountScreenContent(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 UsageBar(
                     usedBytes = usedBytes,
@@ -454,9 +454,9 @@ fun AccountScreenContent(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(KitShape.small)
                         .clickable { launchRedeemTransferBalanceCodeSheet() }
-                        .padding(vertical = 14.dp, horizontal = 4.dp),
+                        .padding(vertical = KitSpace.m, horizontal = KitSpace.xs),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -473,11 +473,11 @@ fun AccountScreenContent(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 HorizontalDivider()
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 // earnings area: points first; the Earnings screen has the protocol layer
                 Box(
@@ -494,9 +494,7 @@ fun AccountScreenContent(
                     Column {
                         Text(
                             stringResource(id = R.string.earnings),
-                            style = TextStyle(
-                                color = TextMuted
-                            )
+                            style = KitType.body.copy(color = TextMuted)
                         )
                         if (accountPointsFailed) {
                             // a failed fetch is an error, not "0 points"
@@ -519,13 +517,11 @@ fun AccountScreenContent(
                                         EarningsFormat.points(totalAccountPoints),
                                         style = MaterialTheme.typography.headlineMedium
                                     )
-                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Spacer(modifier = Modifier.width(KitSpace.s))
                                     Text(
                                         stringResource(id = R.string.points_earned),
                                         modifier = Modifier.offset(y = -8.dp),
-                                        style = TextStyle(
-                                            color = TextMuted
-                                        )
+                                        style = KitType.body.copy(color = TextMuted)
                                     )
                                 }
                                 Icon(
@@ -546,7 +542,7 @@ fun AccountScreenContent(
                                         .height(16.dp),
                                     color = TextMuted,
                                     trackColor = FaintMark,
-                                    strokeWidth = 2.dp
+                                    strokeWidth = KitSpace.segment
                                 )
                             }
                         }
@@ -555,11 +551,11 @@ fun AccountScreenContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         if (nameNotice != null) {
-            NameNoticeBanner(nameNotice, Modifier.padding(horizontal = 16.dp)) { navigate(Route.NetworkName) }
-            Spacer(modifier = Modifier.height(16.dp))
+            NameNoticeBanner(nameNotice, Modifier.padding(horizontal = KitSpace.l)) { navigate(Route.NetworkName) }
+            Spacer(modifier = Modifier.height(KitSpace.l))
         }
 
         if (sidecarRows != null) {
@@ -694,7 +690,7 @@ fun AccountScreenContent(
                     .clickable {
                         uriHandler.openUri("https://ur.io/ip")
                     }
-                    .padding(vertical = 12.dp, horizontal = 16.dp),
+                    .padding(vertical = KitSpace.m, horizontal = KitSpace.l),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -704,7 +700,7 @@ fun AccountScreenContent(
                         contentDescription = null,
                         tint = TextMuted
                     )
-                    Spacer(modifier = Modifier.width(16.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.l))
                     Text(stringResource(id = R.string.check_ip))
                 }
                 Row {
@@ -716,13 +712,13 @@ fun AccountScreenContent(
                             .size(18.dp)
                     )
 
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.xs))
                 }
             }
             HorizontalDivider()
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         /**
          * Post Quantum Identity
@@ -734,7 +730,7 @@ fun AccountScreenContent(
             }
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
     }
 }
@@ -754,7 +750,7 @@ private fun AccountSupporterAuthenticatedPreview() {
             Column(
                 modifier = Modifier
                     .padding(innerPadding)
-                    .padding(16.dp)
+                    .padding(KitSpace.l)
             ) {
 
                 AccountScreenContent(
@@ -799,7 +795,7 @@ private fun AccountBasicAuthenticatedPreview() {
             Column(
                 modifier = Modifier
                     .padding(innerPadding)
-                    .padding(16.dp)
+                    .padding(KitSpace.l)
             ) {
 
                 AccountScreenContent(
@@ -843,7 +839,7 @@ private fun AccountGuestPreview() {
             Column(
                 modifier = Modifier
                     .padding(innerPadding)
-                    .padding(16.dp)
+                    .padding(KitSpace.l)
             ) {
 
                 AccountScreenContent(
@@ -887,7 +883,7 @@ private fun AccountGuestNoWalletPreview() {
             Column(
                 modifier = Modifier
                     .padding(innerPadding)
-                    .padding(16.dp)
+                    .padding(KitSpace.l)
             ) {
                 AccountScreenContent(
                     loginMode = LoginMode.Guest,

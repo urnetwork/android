@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -20,7 +19,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -32,17 +30,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.bringyour.network.NetworkSpaceManagerProvider
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.device_clock.DeviceClockMessage
 import com.bringyour.network.ui.device_clock.DeviceClockPrompt
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -134,7 +133,7 @@ fun ConnectionRegionLoginControl(
                 model.refresh()
                 showPicker = true
             }
-            .padding(vertical = 8.dp),
+            .padding(vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -168,18 +167,18 @@ fun ConnectionRegionSettingsRow(
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             stringResource(id = R.string.connection_region),
-            style = TextStyle(color = TextMuted)
+            style = KitType.body.copy(color = TextMuted)
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MainTintedBackgroundBase, shape = RoundedCornerShape(12.dp))
+                .background(MainTintedBackgroundBase, shape = KitShape.group)
                 .clickable {
                     model.refresh()
                     showPicker = true
                 }
-                .padding(16.dp),
+                .padding(KitSpace.l),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -190,7 +189,7 @@ fun ConnectionRegionSettingsRow(
             )
             Icon(Icons.Filled.ArrowDropDown, contentDescription = null, tint = TextMuted)
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.connection_region_description),
             style = MaterialTheme.typography.bodySmall,
@@ -229,7 +228,7 @@ fun CantReachRegionPrompt(
             onDismissRequest = { prompt.close() },
             text = { Text(stringResource(id = R.string.cant_reach_urnetwork_choose_region)) },
             confirmButton = {
-                TextButton(onClick = {
+                URTextButton(onClick = {
                     prompt.dismiss()
                     viewModel.model.refresh()
                     showPicker = true
@@ -238,7 +237,7 @@ fun CantReachRegionPrompt(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { prompt.close() }) {
+                URTextButton(onClick = { prompt.close() }) {
                     Text(stringResource(id = R.string.close))
                 }
             }
@@ -284,13 +283,13 @@ fun ConnectionRegionPicker(
                         )
                     }
                 }
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
                 Text(
                     stringResource(id = R.string.connection_region_description),
                     style = MaterialTheme.typography.bodySmall,
                     color = TextFaint
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 if (resolvers.usesDefaults) {
                     Text(
                         stringResource(id = R.string.connection_region_default_resolvers),
@@ -310,7 +309,7 @@ fun ConnectionRegionPicker(
             }
         },
         confirmButton = {
-            TextButton(onClick = dismiss) {
+            URTextButton(onClick = dismiss) {
                 Text(stringResource(id = R.string.close))
             }
         }
@@ -325,13 +324,13 @@ private fun ResolverList(title: String, values: List<String>) {
     Text(title, style = MaterialTheme.typography.bodySmall, color = TextMuted)
     for (value in values) {
         Row {
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             Text(
                 value,
-                style = TextStyle(fontSize = 12.sp, fontFamily = FontFamily.Monospace),
+                style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                 color = TextFaint
             )
         }
     }
-    Spacer(modifier = Modifier.height(6.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
 }

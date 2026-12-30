@@ -10,7 +10,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.HourglassEmpty
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
@@ -42,6 +41,7 @@ import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitFacts
+import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.URNetworkTheme
 
 /** Who the sheet fills for, as it names them. */
@@ -202,7 +202,7 @@ private fun AutofillProgress(modifier: Modifier = Modifier) {
         Icon(
             Icons.Outlined.HourglassEmpty,
             contentDescription = null,
-            tint = MaterialTheme.colorScheme.primary,
+            tint = BlueMedium,
             modifier = modifier
                 .size(40.dp)
                 .semantics { progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate },

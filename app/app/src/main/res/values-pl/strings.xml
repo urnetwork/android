@@ -7213,7 +7213,6 @@
     <string name="storage_restore_give_up_title">Zrezygnować z tego przywracania?</string>
     <string name="storage_restore_giving_up">Usuwanie tego, co przywrócono</string>
     <string name="storage_restore_in_use_app">Na tym urządzeniu jest już pamięć albo ma ją otwartą inny program. Nic się nie zmieniło.</string>
-    <string name="storage_restore_indexer_app">Ten eksport pochodzi z indeksera pamięci. Nie można go przywrócić na tym urządzeniu.</string>
     <string name="storage_restore_known_app">To urządzenie jest już w tym eksporcie, więc nie można go tu przywrócić.</string>
     <string name="storage_restore_lapsed">Ta prośba wygasła. Wpisz swoje 12 słów, aby poprosić ponownie. Trzy dni liczą się od nowa.</string>
     <string name="storage_restore_made">Ten eksport powstał %1$s. Wszystko, co nowsze, przepadnie.</string>

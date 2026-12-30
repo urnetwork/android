@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.connect
 
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.animation.Animatable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -45,17 +46,16 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.ConnectShapeEdge
 import com.bringyour.network.ui.theme.ConnectShapeHover
 import androidx.compose.material3.ripple
@@ -72,7 +72,6 @@ import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.ppNeueBitBold
 import com.bringyour.network.ui.theme.ConnectShape
 import com.bringyour.network.ui.theme.ConnectRingGap
 import com.bringyour.network.ui.theme.TextPrimary
@@ -797,15 +796,9 @@ private fun DisconnectedButtonContent() {
 
         Text(
             stringResource(id = R.string.tap_to_connect),
-            style = TextStyle(
-                fontSize = 20.sp,
-                lineHeight = 20.sp,
-                fontFamily = ppNeueBitBold,
-                fontWeight = FontWeight(700),
-                color = TextPrimary
-            )
+            style = KitType.title.copy(color = TextPrimary, textAlign = TextAlign.Center)
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         TapToConnectAnimation()
     }

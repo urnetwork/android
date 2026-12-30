@@ -17,6 +17,7 @@ import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
@@ -41,7 +42,6 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.theme.Amber
-import com.bringyour.network.ui.theme.MediumOverlay
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import kotlinx.coroutines.launch
@@ -194,8 +194,10 @@ internal fun KitAttention(
         words = {
             KitText(title, KitType.body, Amber, Modifier.semantics { heading() })
             if (body != null) KitText(body, KitType.detail, TextPrimary)
-            if (command != null) KitCode(command)
-            if (details != null) details()
+            CompositionLocalProvider(LocalKitInCard provides true) {
+                if (command != null) KitCode(command)
+                if (details != null) details()
+            }
         },
         modifier = modifier
             .clip(KitShape.group)
@@ -244,7 +246,7 @@ internal fun KitCode(text: String, modifier: Modifier = Modifier, words: Boolean
         modifier
             .fillMaxWidth()
             .clip(KitShape.small)
-            .background(MediumOverlay)
+            .background(kitPanelColor())
             .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
     ) {
         KitCodeText(text, style = if (words) KitType.code else KitType.command)

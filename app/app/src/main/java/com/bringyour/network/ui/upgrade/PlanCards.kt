@@ -14,9 +14,9 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.PlanOptionContainer
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -108,7 +108,7 @@ fun PlanCards(
             return@Column
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         PlanOptionContainer(
             isSelected = !yearlySelected,

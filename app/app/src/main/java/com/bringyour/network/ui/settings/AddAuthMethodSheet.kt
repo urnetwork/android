@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
@@ -34,7 +35,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
@@ -461,7 +461,7 @@ fun AddAuthMethodSheet(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
             if (verifying) {
                 AddedSignInVerifyStep(
@@ -484,7 +484,7 @@ fun AddAuthMethodSheet(
                     style = MaterialTheme.typography.headlineSmall
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
 
                 Text(
                     stringResource(id = R.string.link_another_way_to_sign_in_to),
@@ -492,13 +492,13 @@ fun AddAuthMethodSheet(
                     color = TextMuted
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 methods.chunked(ADD_AUTH_METHODS_PER_ROW).forEachIndexed { rowIndex, rowMethods ->
-                    if (rowIndex > 0) Spacer(modifier = Modifier.height(8.dp))
+                    if (rowIndex > 0) Spacer(modifier = Modifier.height(KitSpace.s))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
                     ) {
                         rowMethods.forEach { method ->
                             // URButton has no `modifier` parameter (checked against its
@@ -529,7 +529,7 @@ fun AddAuthMethodSheet(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 when (selectedMethod) {
                     AddAuthMethod.GOOGLE -> {
@@ -589,16 +589,16 @@ fun AddAuthMethodSheet(
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextMuted
                         )
-                        Spacer(modifier = Modifier.height(4.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.xs))
                         Text(
                             stringResource(id = R.string.connect_bittensor_wallet_to_add_sign_in_method),
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextMuted
                         )
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.m))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
                         ) {
                             addAuthWalletChains.forEach { chain ->
                                 androidx.compose.foundation.layout.Box(modifier = Modifier.weight(1f)) {
@@ -665,7 +665,7 @@ fun AddAuthMethodSheet(
                             placeholder = stringResource(id = R.string.your_email_com),
                             keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(keyboardType = KeyboardType.Email)
                         )
-                        Spacer(modifier = Modifier.height(12.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.m))
                         URTextInput(
                             value = password,
                             onValueChange = { password = it },
@@ -673,7 +673,7 @@ fun AddAuthMethodSheet(
                             placeholder = stringResource(id = R.string.enter_a_password),
                             isPassword = true
                         )
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         Text(
                             stringResource(id = R.string.password_support_txt),
                             style = MaterialTheme.typography.bodySmall,
@@ -683,12 +683,12 @@ fun AddAuthMethodSheet(
                 }
 
                 if (addError != null) {
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.m))
                     URInlineErrorText(addError)
                 }
 
                 if (selectedMethod == AddAuthMethod.EMAIL) {
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     URButton(
                         onClick = onAddClick,
                         enabled = !isAddingAuth && formValid,
@@ -699,7 +699,7 @@ fun AddAuthMethodSheet(
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
         }
     }
 
@@ -729,7 +729,7 @@ fun SsoAddSignInOption(
         style = MaterialTheme.typography.bodyMedium,
         color = TextMuted
     )
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(KitSpace.m))
     SsoSignInButton(
         provider = provider,
         onClick = onClick,
@@ -768,13 +768,13 @@ private fun AddedSignInVerifyStep(
             stringResource(id = if (isEmail) R.string.login_verify_header else R.string.login_verify_check_phone),
             style = MaterialTheme.typography.headlineSmall
         )
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             stringResource(id = R.string.login_verify_details),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted
         )
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
     }
 
     URCodeInput(
@@ -784,10 +784,10 @@ private fun AddedSignInVerifyStep(
         enabled = !flow.busy,
     )
 
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     URInlineErrorText(flow.verifyError)
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     ResendCode(
         resendCode = onResend,

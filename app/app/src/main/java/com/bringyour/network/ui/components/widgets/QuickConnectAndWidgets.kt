@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -42,18 +41,18 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.QuickConnectTileService
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.NeueBitLargeTextStyle
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -133,24 +132,24 @@ fun QuickConnectAndWidgets(
 
         Text(
             stringResource(id = R.string.intro_quick_connect_details),
-            style = NeueBitLargeTextStyle,
+            style = KitType.title,
             textAlign = TextAlign.Start
         )
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xxl))
 
         /**
          * The quick connect tile: both states, then the way to add it
          */
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(28.dp)
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.xl)
         ) {
             QuickTilePreview(connected = true)
             QuickTilePreview(connected = false)
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         when {
             tileAdded -> {
@@ -176,7 +175,7 @@ fun QuickConnectAndWidgets(
             }
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xxl))
 
         /**
          * The widgets: tap a preview to pin it
@@ -186,7 +185,7 @@ fun QuickConnectAndWidgets(
             style = TopBarTitleTextStyle
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         WidgetPreviewCard(
             onAdd = { requestPinWidget(context, DashboardWidgetReceiver::class.java) },
@@ -195,11 +194,11 @@ fun QuickConnectAndWidgets(
             DashboardPreview(entry)
         }
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
         ) {
             WidgetPreviewCard(
                 onAdd = { requestPinWidget(context, ProviderGlobeWidgetReceiver::class.java) },
@@ -215,7 +214,7 @@ fun QuickConnectAndWidgets(
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         Text(
             stringResource(
@@ -256,7 +255,7 @@ private fun QuickTilePreview(
                 modifier = Modifier.size(30.dp)
             )
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = if (connected) R.string.tile_status_connected else R.string.tile_status_disconnected),
             style = MaterialTheme.typography.bodySmall,
@@ -270,8 +269,8 @@ private fun QuickTilePreview(
 private fun AddedChip(text: String) {
     Row(
         modifier = Modifier
-            .background(Green.copy(alpha = 0.14f), RoundedCornerShape(100))
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .background(Green.copy(alpha = 0.14f), KitShape.full)
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
@@ -280,7 +279,7 @@ private fun AddedChip(text: String) {
                 .clip(CircleShape)
                 .background(Green)
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Text(
             text,
             style = MaterialTheme.typography.bodyMedium,
@@ -298,10 +297,10 @@ private fun WidgetPreviewCard(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(20.dp))
+            .clip(KitShape.group)
             .background(DarkURColors.tintedBackground)
             .clickable { onAdd() }
-            .padding(14.dp)
+            .padding(KitSpace.m)
     ) {
         content()
     }
@@ -320,11 +319,11 @@ private fun DashboardPreview(entry: WidgetEntry) {
                 .clip(CircleShape)
                 .background(Color(locationMarkColor(entry)))
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 locationTitle(context, entry),
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
                 color = DarkURColors.textPrimary,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -344,14 +343,14 @@ private fun DashboardPreview(entry: WidgetEntry) {
         )
     }
 
-    Spacer(modifier = Modifier.height(10.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
 
     Text(
         stringResource(id = R.string.balance),
         style = MaterialTheme.typography.bodySmall,
         color = DarkURColors.textMuted
     )
-    Spacer(modifier = Modifier.height(4.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xs))
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
         val widthPx = (maxWidth.value * density).toInt()
         val heightPx = (10 * density).toInt()
@@ -373,17 +372,17 @@ private fun DashboardPreview(entry: WidgetEntry) {
     }
     entry.compute?.let { PreviewComputeBar(it) }
 
-    Spacer(modifier = Modifier.height(10.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
 
     // the tall dashboard's two blocks: the client chart, then the provider
     // chart titled by the provide mode (or the widget's disabled message)
     PreviewThroughputChart(entry, provider = false)
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     PreviewThroughputChart(entry, provider = true)
 
     // and under it the unpaid data provided line, while there is some
     entry.tunnel.unpaid?.let { unpaid ->
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 stringResource(id = R.string.unpaid_data_provided),
@@ -408,7 +407,7 @@ private fun PreviewComputeBar(compute: WidgetComputeSnapshot) {
     val density = LocalDensity.current.density
     val words = computeWords(LocalContext.current, compute)
     Column(Modifier.clearAndSetSemantics { contentDescription = words.spoken }) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Row(modifier = Modifier.fillMaxWidth()) {
             Text(
                 stringResource(id = R.string.account_compute_balance),
@@ -418,7 +417,7 @@ private fun PreviewComputeBar(compute: WidgetComputeSnapshot) {
             )
             Text(words.amount, style = MaterialTheme.typography.bodySmall, color = DarkURColors.textMuted)
         }
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             val widthPx = (maxWidth.value * density).toInt()
             val bar = remember(widthPx, compute) {
@@ -472,7 +471,7 @@ private fun PreviewThroughputChart(entry: WidgetEntry, provider: Boolean) {
             )
         }
     }
-    Spacer(modifier = Modifier.height(4.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xs))
     if (off) {
         Box(
             modifier = Modifier
@@ -518,7 +517,7 @@ private fun GlobePreview(entry: WidgetEntry) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(
             stringResource(id = R.string.site_app_providers),
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
             color = DarkURColors.textPrimary
         )
         Text(
@@ -527,7 +526,7 @@ private fun GlobePreview(entry: WidgetEntry) {
             color = DarkURColors.textMuted
         )
     }
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
         val widthPx = (maxWidth.value * density).toInt()
         val heightPx = (110 * density).toInt()
@@ -553,10 +552,10 @@ private fun ContractsPreview(entry: WidgetEntry) {
 
     Text(
         stringResource(id = R.string.site_app_contracts),
-        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
         color = DarkURColors.textPrimary
     )
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     if (peers.isEmpty()) {
         // the widget's own words for an empty stack list
         Text(
@@ -571,21 +570,21 @@ private fun ContractsPreview(entry: WidgetEntry) {
             color = DarkURColors.textMuted
         )
     }
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         peers.forEach { peer ->
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(DarkURColors.pageBackground, RoundedCornerShape(8.dp))
-                    .padding(horizontal = 7.dp, vertical = 5.dp)
+                    .background(DarkURColors.pageBackground, KitShape.small)
+                    .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
             ) {
                 Text(
                     peer.id.take(8),
-                    style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace, fontSize = 11.sp),
+                    style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                     color = DarkURColors.textPrimary,
                     maxLines = 1
                 )
-                Spacer(modifier = Modifier.height(3.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val send = remember(peer) {
                         ContractStackRenderer.render(peer.send, WidgetTheme.sendStackArgb, pointsRight = true, style = style).asImageBitmap()
@@ -594,7 +593,7 @@ private fun ContractsPreview(entry: WidgetEntry) {
                         ContractStackRenderer.render(peer.receive, WidgetTheme.receiveStackArgb, pointsRight = false, style = style).asImageBitmap()
                     }
                     Image(bitmap = send, contentDescription = null, filterQuality = androidx.compose.ui.graphics.FilterQuality.High)
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                     Image(bitmap = receive, contentDescription = null)
                 }
             }

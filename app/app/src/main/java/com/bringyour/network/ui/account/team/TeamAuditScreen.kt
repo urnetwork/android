@@ -425,9 +425,11 @@ internal fun TeamWebhookStep(change: TeamWebhookChangeUi, actions: TeamAuditActi
     }
     val done = change.stateId == Sdk.SidecarTeamStepDone
     val over = done || change.stateId == Sdk.SidecarTeamStepFailed && change.error?.id == Sdk.SidecarTeamErrorUnknown
+    // the new key is shown only once: a stray tap or Back keeps it until it was copied. Done closes it either way
+    var taken by remember(change.id) { mutableStateOf(false) }
     KitSheet(
         title = stringResource(R.string.team_webhook_add),
-        onDismiss = { actions.close(change.id) },
+        onDismiss = { if (!done || taken) actions.close(change.id) },
         foot = {
             if (over) {
                 KitButton(KitAction(stringResource(R.string.done), onClick = { actions.close(change.id) }), KitWeight.Primary, fill = true)
@@ -457,7 +459,7 @@ internal fun TeamWebhookStep(change: TeamWebhookChangeUi, actions: TeamAuditActi
             val name = stringResource(R.string.private_extender_secret)
             KitNote(stringResource(R.string.team_secret_once))
             KitGroup {
-                KitRow(name, end = KitEnd.Act(KitAction(stringResource(R.string.copy), onClick = { copy(name, change.secret, true) })))
+                KitRow(name, end = KitEnd.Act(KitAction(stringResource(R.string.copy), onClick = { copy(name, change.secret, true) { taken = true } })))
             }
             return@KitSheet
         }

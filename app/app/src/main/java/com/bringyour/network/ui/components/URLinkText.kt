@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.components
 
+import com.bringyour.network.ui.kit.KitType
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.appendInlineContent
@@ -22,7 +23,6 @@ import androidx.compose.ui.text.withLink
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Pink
 import androidx.compose.ui.text.TextLinkStyles
@@ -33,7 +33,7 @@ import com.bringyour.network.ui.theme.URNetworkTheme
 fun URLinkText(
     text: String,
     url: String,
-    fontSize: TextUnit = 16.sp
+    fontSize: TextUnit = KitType.body.fontSize
 ) {
     val linkColor = BlueMedium
     val annotatedString = remember(text, url, fontSize, linkColor) {
@@ -68,7 +68,7 @@ fun URLearnMoreText(
     linkText: String,
     url: String,
     color: Color = TextMuted,
-    fontSize: TextUnit = 14.sp
+    fontSize: TextUnit = KitType.detail.fontSize
 ) {
     val iconId = "external-link"
     val linkStyle = SpanStyle(color = Pink, textDecoration = TextDecoration.None)

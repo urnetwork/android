@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -111,8 +112,36 @@ fun AccountSignInNotice() {
     // the catalog's words for the configuration's locale
     val message = remember(current, context, configuration) { current.message(context::getString) }
 
+    MainScreenNotice(
+        message = message,
+        onClick = { application.dismissAccountSignInNotice() },
+        tag = "acceptance.account_sign_in_notice",
+    )
+}
+
+/**
+ * The notice on the main screen after a sign-up whose password the server ended:
+ * the code was entered on another network, and the app no longer had the password
+ * to send with it (the sdk's AuthVerifyResult.PasswordRetired). The next password
+ * sign-in would fail without a word otherwise. Until the user closes it or signs out.
+ */
+@Composable
+fun SignUpPasswordRetiredNotice() {
+    val application = LocalContext.current.applicationContext as? MainApplication ?: return
+    val retired by application.signUpPasswordRetired.collectAsState()
+    if (!retired) return
+    MainScreenNotice(
+        message = stringResource(id = R.string.sign_up_password_retired),
+        onClick = { application.signUpPasswordRetired.value = false },
+        tag = "acceptance.sign_up_password_retired",
+    )
+}
+
+/** A notice's words with a close, [onClick]. The close's test tag is [tag] with "_close". */
+@Composable
+private fun MainScreenNotice(message: String, onClick: () -> Unit, tag: String) {
     Column(modifier = Modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Row(
             modifier = Modifier.fillMaxWidth(),
             // a message that wraps keeps the close at its first line
@@ -123,15 +152,15 @@ fun AccountSignInNotice() {
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier
                     .weight(1f)
-                    .padding(horizontal = 4.dp)
-                    .testTag("acceptance.account_sign_in_notice")
+                    .padding(horizontal = KitSpace.xs)
+                    .testTag(tag)
             )
             // small; Compose still gives it a 48 dp touch target
             IconButton(
-                onClick = { application.dismissAccountSignInNotice() },
+                onClick = onClick,
                 modifier = Modifier
                     .size(24.dp)
-                    .testTag("acceptance.account_sign_in_notice_close")
+                    .testTag("${tag}_close")
             ) {
                 Icon(
                     Icons.Filled.Close,

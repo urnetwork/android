@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.connect.providerlocations
 
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.components.isTabletWidth
 import com.bringyour.network.ui.components.TabletLayout
@@ -8,12 +9,13 @@ import android.widget.Toast
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.text.font.FontWeight
 import com.bringyour.network.ui.connect.EXTENDER_RING_GAP_DP
 import com.bringyour.network.ui.connect.EXTENDER_RING_STROKE_DP
 import com.bringyour.network.ui.connect.ExtenderRingGeometry
 import com.bringyour.network.ui.connect.drawExtenderDot
 import com.bringyour.network.ui.connect.extenderRingGeometry
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.stats.ExtenderRing
 import com.bringyour.network.ui.stats.IpFamilyColumn
 import com.bringyour.network.ui.stats.tagResId
@@ -45,7 +47,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -68,12 +69,9 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
@@ -83,7 +81,6 @@ import com.bringyour.network.ui.components.providerLocationRemoveControls
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.shared.viewmodels.PostQuantumIdentityViewModel
-import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -207,12 +204,12 @@ fun ProviderLocationsScreen(
         ) {
             mockLocationSection?.let {
                 // the toggle sits in the same column as the globe and the rows
-                Column(modifier = Modifier.tabletReadableColumn().padding(horizontal = 16.dp)) {
+                Column(modifier = Modifier.tabletReadableColumn().padding(horizontal = KitSpace.l)) {
                     it()
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             // On a phone the globe spans the screen width, outside the
             // horizontal padding the rows use; on a tablet it is capped to the
@@ -230,7 +227,7 @@ fun ProviderLocationsScreen(
                     .align(Alignment.CenterHorizontally),
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             if (rows.isEmpty()) {
                 // a stay pinned to an extender waits for the exit through it
@@ -246,7 +243,7 @@ fun ProviderLocationsScreen(
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(24.dp),
+                        .padding(KitSpace.xl),
                 )
             }
 
@@ -298,7 +295,7 @@ fun ProviderLocationsScreen(
                 }
 
                 item {
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xxl))
                 }
             }
         }
@@ -333,7 +330,7 @@ private fun ProviderLocationRowItem(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onSelect() }
-            .padding(horizontal = PROVIDER_ROW_PADDING, vertical = 12.dp),
+            .padding(horizontal = PROVIDER_ROW_PADDING, vertical = KitSpace.m),
         verticalAlignment = Alignment.Top,
     ) {
         // fixed-size column so rows stay aligned whether or not the provider
@@ -358,7 +355,7 @@ private fun ProviderLocationRowItem(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
                     row.clientId,
-                    style = TextStyle(fontSize = 11.sp, fontFamily = FontFamily.Monospace),
+                    style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
                     color = if (selected) TextPrimary else TextFaint,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -373,7 +370,7 @@ private fun ProviderLocationRowItem(
                         },
                 )
                 pqIdenticon?.let { image ->
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                     val pqDescription = stringResource(R.string.post_quantum_encryption)
                     Identicon(
                         image = image,
@@ -383,7 +380,7 @@ private fun ProviderLocationRowItem(
                 }
             }
 
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             // the place, with the IP versions the provider carries as a small
             // tag after it (both / v4 / v6)
@@ -395,11 +392,11 @@ private fun ProviderLocationRowItem(
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 IpFamilyTag(row)
             }
 
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             Text(
                 coordinatesLabel(row),
@@ -408,7 +405,7 @@ private fun ProviderLocationRowItem(
                 maxLines = 1,
             )
 
-            Spacer(modifier = Modifier.height(2.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             Text(
                 formatConnectedDuration(context, row.connectedSinceMillis, nowMillis),
@@ -422,7 +419,7 @@ private fun ProviderLocationRowItem(
             // through an extender, briefly two across a transport migration
             row.extenders.forEach { extender ->
                 key(extender.ip) {
-                    Spacer(modifier = Modifier.height(2.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     ProviderExtenderLine(
                         extender = extender,
                         selected = selected,
@@ -437,7 +434,7 @@ private fun ProviderLocationRowItem(
 
             when (stayState) {
                 Sdk.StayOnExitOffer -> {
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(
                             if (stayExtenderIp.isEmpty()) R.string.stay_on_this_exit_note
@@ -446,18 +443,17 @@ private fun ProviderLocationRowItem(
                         style = MaterialTheme.typography.bodySmall,
                         color = TextMuted,
                     )
-                    TextButton(
+                    URTextButton(
                         onClick = onStay,
-                        contentPadding = PaddingValues(horizontal = 0.dp),
+                        contentPadding = PaddingValues(horizontal = KitSpace.none),
                     ) {
                         Text(
                             stringResource(R.string.stay_on_this_exit),
-                            color = Pink,
                         )
                     }
                 }
                 Sdk.StayOnExitStaying -> {
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         if (stayExtenderIp.isEmpty()) {
                             stringResource(R.string.staying_on_this_exit)
@@ -569,10 +565,10 @@ private fun ProviderExtenderLine(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         ExtenderRing(colorHex = extender.colorHex, diameter = PROVIDER_EXTENDER_RING_SIZE)
-        Spacer(modifier = Modifier.width(6.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Text(
             extender.ip,
-            style = TextStyle(fontSize = 11.sp, fontFamily = FontFamily.Monospace),
+            style = KitType.caption.copy(fontFamily = KitType.code.fontFamily),
             color = if (selected) TextPrimary else TextFaint,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -588,12 +584,12 @@ private fun ProviderExtenderLine(
 private fun IpFamilyTag(row: ProviderLocationRow) {
     Text(
         stringResource(ipFamilyTagResId(row)),
-        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+        style = KitType.caption,
         color = TextMuted,
         maxLines = 1,
         modifier = Modifier
             .background(MainBorderBase, RoundedCornerShape(4.dp))
-            .padding(horizontal = 5.dp, vertical = 1.dp),
+            .padding(horizontal = KitSpace.xs, vertical = KitSpace.hairline),
     )
 }
 

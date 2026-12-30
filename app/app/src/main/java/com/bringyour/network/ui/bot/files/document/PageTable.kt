@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitMenuContent
+import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.FloatingEdgeBorder
@@ -109,7 +110,7 @@ private fun TableCell(
             modifier = Modifier.fillMaxSize(),
             found = found?.let { it.start..it.end },
         )
-        DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = MainTintedBackgroundBase, border = FloatingEdgeBorder) {
+        DropdownMenu(menu, onDismissRequest = { menu = false }, shape = KitShape.small, containerColor = MainTintedBackgroundBase, border = FloatingEdgeBorder) {
             KitMenuContent(tableActions(row, cell, state, actions)) { menu = false }
         }
     }

@@ -45,7 +45,7 @@ fun OnboardingCarousel() {
             ) {
                 OnImageText(
                     stringResource(id = R.string.see_world_content),
-                    style = MaterialTheme.typography.headlineLarge.copy(textAlign = TextAlign.Center)
+                    style = MaterialTheme.typography.headlineSmall.copy(textAlign = TextAlign.Center)
                 )
                 OnImageText(stringResource(id = R.string.with_urnetwork), style = MaterialTheme.typography.headlineMedium)
             }
@@ -60,7 +60,7 @@ fun OnboardingCarousel() {
             ) {
                 OnImageText(
                     stringResource(id = R.string.stay_private),
-                    style = MaterialTheme.typography.headlineLarge.copy(textAlign = TextAlign.Center)
+                    style = MaterialTheme.typography.headlineSmall.copy(textAlign = TextAlign.Center)
                 )
                 OnImageText(stringResource(id = R.string.with_urnetwork), style = MaterialTheme.typography.headlineMedium)
             }
@@ -75,7 +75,7 @@ fun OnboardingCarousel() {
             ) {
                 OnImageText(
                     stringResource(R.string.build_right),
-                    style = MaterialTheme.typography.headlineLarge.copy(textAlign = TextAlign.Center)
+                    style = MaterialTheme.typography.headlineSmall.copy(textAlign = TextAlign.Center)
                 )
                 OnImageText(stringResource(id = R.string.with_urnetwork), style = MaterialTheme.typography.headlineMedium)
             }

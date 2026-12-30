@@ -41,7 +41,6 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.TermsCheckbox
@@ -50,8 +49,10 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.referral.ReferralAppliedChip
 import com.bringyour.network.ui.components.referral.ReferralCodeInput
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.PageBackground
 import kotlinx.coroutines.delay
+import com.bringyour.network.ui.kit.kitIconColors
 
 internal const val ACCEPTANCE_INSTANT_TERMS_TAG = "acceptance.instant.terms"
 internal const val ACCEPTANCE_INSTANT_CREATE_TAG = "acceptance.instant.create"
@@ -163,7 +164,7 @@ internal fun CreateNetworkInstantContent(
             CenterAlignedTopAppBar(
                 title = {},
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBack, colors = kitIconColors()) {
                         Icon(
                             Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                             contentDescription = stringResource(id = R.string.back)
@@ -182,7 +183,7 @@ internal fun CreateNetworkInstantContent(
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(innerPadding)
-                .padding(16.dp)
+                .padding(KitSpace.l)
                 .imePadding(),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
@@ -192,12 +193,12 @@ internal fun CreateNetworkInstantContent(
             ) {
                 Text(
                     stringResource(id = R.string.create_instant_account),
-                    style = MaterialTheme.typography.headlineLarge,
+                    style = MaterialTheme.typography.headlineSmall,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.instant_account_no_email_password),
@@ -206,7 +207,7 @@ internal fun CreateNetworkInstantContent(
                     modifier = Modifier.fillMaxWidth()
                 )
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 TermsCheckbox(
                     checked = termsAgreed,
@@ -215,7 +216,7 @@ internal fun CreateNetworkInstantContent(
                     checkboxModifier = Modifier.testTag(ACCEPTANCE_INSTANT_TERMS_TAG),
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 ProductUpdatesOptOutRow(
                     checked = productUpdates,
@@ -224,7 +225,7 @@ internal fun CreateNetworkInstantContent(
                 )
 
                 // the switch's 48 dp touch target fills the rest
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
 
                 ReferralCodeInput(
                     referralCode = referralCode,
@@ -245,7 +246,7 @@ internal fun CreateNetworkInstantContent(
                         ReferralAppliedChip()
                     }
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
 
                 URButton(
@@ -260,7 +261,7 @@ internal fun CreateNetworkInstantContent(
                 StillWorkingText(active = inProgress)
 
                 error?.let { refusal ->
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     CreateNetworkInstantError(refusal)
                 }
             }

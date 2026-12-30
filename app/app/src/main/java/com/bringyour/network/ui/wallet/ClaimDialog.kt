@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
@@ -37,25 +36,24 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.theme.PanelBackground
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.gravityCondensedFamily
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.delay
@@ -86,10 +84,10 @@ fun ClaimDialog(
         Column(modifier = Modifier.fillMaxWidth()) {
             Text(
                 stringResource(id = R.string.claim_alpha_title),
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.headlineSmall
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             when (state) {
                 null -> {}
@@ -105,7 +103,7 @@ fun ClaimDialog(
                             modifier = Modifier.size(20.dp),
                             color = TextMuted,
                             trackColor = FaintMark,
-                            strokeWidth = 2.dp
+                            strokeWidth = KitSpace.segment
                         )
                     }
                 }
@@ -115,7 +113,7 @@ fun ClaimDialog(
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     DialogButtons(primary = stringResource(id = R.string.close), onPrimary = onDismiss)
                 }
                 is ClaimDialogState.Ready -> ReadyContent(
@@ -155,7 +153,7 @@ fun ClaimDialog(
                         style = MaterialTheme.typography.bodyMedium,
                         color = Red
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     DialogButtons(
                         primary = stringResource(id = R.string.retry),
                         onPrimary = onRetry,
@@ -184,19 +182,14 @@ private fun ReadyContent(
                 style = MaterialTheme.typography.bodyMedium,
                 color = TextMuted
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             DialogButtons(primary = stringResource(id = R.string.close), onPrimary = onDismiss)
             return@Column
         }
 
         Text(
             formatAlpha(state.totalRao),
-            style = TextStyle(
-                fontFamily = gravityCondensedFamily,
-                fontWeight = FontWeight(900),
-                fontSize = 40.sp,
-                color = TextPrimary
-            )
+            style = KitType.figure.copy(color = TextPrimary)
         )
         Text(
             stringResource(id = R.string.claim_across_epochs, state.claims.size),
@@ -204,13 +197,13 @@ private fun ReadyContent(
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         state.claims.forEach { claim ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 4.dp),
+                    .padding(vertical = KitSpace.xs),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
@@ -225,9 +218,9 @@ private fun ReadyContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
-        HorizontalDivider(color = FaintMark)
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
+        HorizontalDivider()
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         state.gasKey?.let { gasKey ->
             Row(
@@ -247,7 +240,7 @@ private fun ReadyContent(
                     style = MaterialTheme.typography.bodyMedium
                 )
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
         }
 
         Text(
@@ -256,7 +249,7 @@ private fun ReadyContent(
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         DialogButtons(
             primary = stringResource(id = R.string.claim_amount_button, formatAlpha(state.totalRao)),
@@ -284,7 +277,7 @@ internal fun NeedsGasContent(
             color = Amber
         )
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         val mirror = state.gasKey?.mirrorSs58 ?: ""
         Text(
@@ -297,11 +290,11 @@ internal fun NeedsGasContent(
         )
 
         if (mirror.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
             CopyRow(value = mirror)
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -336,7 +329,7 @@ internal fun NeedsGasContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         Text(
             stringResource(id = R.string.claim_sends_from_device),
@@ -344,7 +337,7 @@ internal fun NeedsGasContent(
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         DialogButtons(
             primary = stringResource(id = R.string.retry),
@@ -371,20 +364,15 @@ private fun ProgressContent(
         if (!finished && 0 < movingRao) {
             Text(
                 formatAlpha(movingRao),
-                style = TextStyle(
-                    fontFamily = gravityCondensedFamily,
-                    fontWeight = FontWeight(900),
-                    fontSize = 40.sp,
-                    color = TextPrimary
-                )
+                style = KitType.figure.copy(color = TextPrimary)
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
         }
         progress.forEach { p ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -412,9 +400,9 @@ private fun ProgressContent(
         }
 
         if (finished) {
-            Spacer(modifier = Modifier.height(8.dp))
-            HorizontalDivider(color = FaintMark)
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
+            HorizontalDivider()
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -432,7 +420,7 @@ private fun ProgressContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         DialogButtons(
             primary = stringResource(id = R.string.close),
@@ -456,7 +444,7 @@ internal fun ClaimStatusTrailing(
                 modifier = Modifier.size(16.dp),
                 color = TextMuted,
                 trackColor = FaintMark,
-                strokeWidth = 2.dp
+                strokeWidth = KitSpace.segment
             )
             ClaimProgressStatus.SENT -> {
                 Text(
@@ -464,17 +452,17 @@ internal fun ClaimStatusTrailing(
                     style = MaterialTheme.typography.bodyMedium,
                     color = BlueMedium
                 )
-                Spacer(modifier = Modifier.width(6.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 CircularProgressIndicator(
                     modifier = Modifier.size(14.dp),
                     color = BlueMedium,
                     trackColor = FaintMark,
-                    strokeWidth = 2.dp
+                    strokeWidth = KitSpace.segment
                 )
             }
             ClaimProgressStatus.CONFIRMED -> {
                 Icon(Icons.Filled.Check, contentDescription = null, tint = Green, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(KitSpace.xs))
                 Text(
                     stringResource(id = R.string.claim_confirmed),
                     style = MaterialTheme.typography.bodyMedium,
@@ -483,7 +471,7 @@ internal fun ClaimStatusTrailing(
             }
             ClaimProgressStatus.FAILED -> {
                 Icon(Icons.Filled.Close, contentDescription = null, tint = Red, modifier = Modifier.size(16.dp))
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(KitSpace.xs))
                 Text(
                     stringResource(id = R.string.claim_failed),
                     style = MaterialTheme.typography.bodyMedium,
@@ -492,7 +480,7 @@ internal fun ClaimStatusTrailing(
             }
         }
         txHash?.let { txHash ->
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             Icon(
                 Icons.Filled.OpenInNew,
                 contentDescription = txHash,
@@ -542,12 +530,12 @@ private fun CopyRow(value: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MainTintedBackgroundBase, RoundedCornerShape(8.dp))
+            .background(PanelBackground, KitShape.small)
             .clickable {
                 clipboard.setText(AnnotatedString(value))
                 copied = true
             }
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -556,7 +544,7 @@ private fun CopyRow(value: String) {
             style = MaterialTheme.typography.bodySmall,
             modifier = Modifier.weight(1f)
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 if (copied) Icons.Filled.Check else Icons.Filled.ContentCopy,
@@ -564,7 +552,7 @@ private fun CopyRow(value: String) {
                 tint = if (copied) Green else BlueMedium,
                 modifier = Modifier.size(14.dp)
             )
-            Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(KitSpace.xs))
             Text(
                 stringResource(id = if (copied) R.string.copied else R.string.copy),
                 style = MaterialTheme.typography.bodySmall,
@@ -587,8 +575,8 @@ internal fun DialogButtons(
             Text(primary, style = buttonTextStyle)
         }
         if (secondary != null) {
-            Spacer(modifier = Modifier.height(8.dp))
-            URButton(onClick = onSecondary, style = ButtonStyle.OUTLINE) { buttonTextStyle ->
+            Spacer(modifier = Modifier.height(KitSpace.s))
+            URButton(onClick = onSecondary, style = ButtonStyle.SECONDARY) { buttonTextStyle ->
                 Text(secondary, style = buttonTextStyle)
             }
         }

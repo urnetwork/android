@@ -25,13 +25,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.ppNeueBitBold
 import com.bringyour.network.ui.theme.TextPrimary
 
 /**
@@ -237,11 +235,11 @@ fun IpFamilyStatusRow(
 ) {
     val statuses = ipFamilyColumnStatuses(points)
     val tiers = ipFamilyColumnTiers(statuses)
-    // the pixel face of the labels, at the smallest size the design sets it
-    val labelStyle = TextStyle(fontFamily = ppNeueBitBold, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+    // each column's name, as a section's
+    val labelStyle = KitType.detail
     // the status lines, in the face of the neighboring panels' rows, with
     // tabular digits so a rolling count does not jitter
-    val statusStyle = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, fontFeatureSettings = "tnum")
+    val statusStyle = KitType.caption.copy(fontFeatureSettings = "tnum")
     val description = ipFamilyRowDescription(statuses)
 
     Box(

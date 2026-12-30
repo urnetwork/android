@@ -100,7 +100,7 @@ internal fun RunPrivacy(
     }
     val reading by model.reading.collectAsStateWithLifecycle()
     // what is still there of the run before it doesn't show
-    val displayed = reading?.takeIf { run.isNotEmpty() && it.privacy?.run == run }
+    val displayed = reading?.takeIf { run.isNotEmpty() && it.run == run }
     val ui = displayed?.page
     val preview = displayed?.preview
     val decide: (PrivacyEntry, Boolean, Boolean) -> Unit = { entry, keep, all ->

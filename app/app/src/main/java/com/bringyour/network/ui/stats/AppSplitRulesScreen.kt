@@ -1,11 +1,11 @@
 package com.bringyour.network.ui.stats
 
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,7 +31,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,13 +46,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.background
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.bringyour.network.MainApplication
@@ -63,6 +63,7 @@ import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSearchInput
+import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Red
@@ -213,7 +214,7 @@ fun AppSplitRulesScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     // the search field keeps 6 dp of its own above and below
-                                    .padding(horizontal = 16.dp, vertical = 2.dp)
+                                    .padding(horizontal = KitSpace.l, vertical = KitSpace.xs)
                             ) {
                                 URSearchInput(
                                     value = searchQuery,
@@ -234,7 +235,7 @@ fun AppSplitRulesScreen(
                                     stringResource(id = R.string.rules),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = TextMuted,
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                                    modifier = Modifier.padding(horizontal = KitSpace.l, vertical = KitSpace.m)
                                 )
                             }
 
@@ -264,7 +265,7 @@ fun AppSplitRulesScreen(
                                                     color = TextMuted,
                                                     highlighted = false
                                                 )
-                                                Spacer(modifier = Modifier.width(6.dp))
+                                                Spacer(modifier = Modifier.width(KitSpace.s))
                                             }
                                             // a bypassing app routes locally: the same Local
                                             // language as the split rules screen. A pinned app
@@ -299,7 +300,7 @@ fun AppSplitRulesScreen(
                                     stringResource(id = R.string.apps),
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = TextMuted,
-                                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                                    modifier = Modifier.padding(horizontal = KitSpace.l, vertical = KitSpace.m)
                                 )
                             }
 
@@ -334,7 +335,7 @@ fun AppSplitRulesScreen(
                                 Box(
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .padding(32.dp),
+                                        .padding(KitSpace.xxl),
                                     contentAlignment = Alignment.Center
                                 ) {
                                     Text(
@@ -431,12 +432,12 @@ private fun AppSplitSummary(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.m)
             .background(
                 MainTintedBackgroundBase,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
-            .padding(16.dp)
+            .padding(KitSpace.l)
     ) {
 
         Row(
@@ -447,7 +448,7 @@ private fun AppSplitSummary(
                     .size(8.dp)
                     .background(color = statusColor, shape = CircleShape)
             )
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             Text(
                 statusText,
                 style = MaterialTheme.typography.bodyLarge,
@@ -455,7 +456,7 @@ private fun AppSplitSummary(
             )
         }
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Text(
             stringResource(id = R.string.app_split_precedence_note),
@@ -464,7 +465,7 @@ private fun AppSplitSummary(
         )
 
         if (systemLockdown) {
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.app_split_lockdown_note),
                 style = MaterialTheme.typography.bodySmall,
@@ -486,7 +487,7 @@ private fun AppRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
 
@@ -500,7 +501,7 @@ private fun AppRow(
             Box(modifier = Modifier.size(32.dp))
         }
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(KitSpace.m))
 
         Column(
             modifier = Modifier.weight(1f)
@@ -512,12 +513,12 @@ private fun AppRow(
             )
             Text(
                 packageName,
-                style = TextStyle(fontSize = 11.sp),
+                style = KitType.caption,
                 color = TextFaint
             )
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
 
         trailing()
 
@@ -555,15 +556,15 @@ private fun AppRuleDialog(
                 color = TextPrimary
             )
 
-            Spacer(modifier = Modifier.padding(4.dp))
+            Spacer(modifier = Modifier.padding(KitSpace.xs))
 
             Text(
                 target.packageName,
-                style = TextStyle(fontSize = 11.sp),
+                style = KitType.caption,
                 color = TextFaint
             )
 
-            Spacer(modifier = Modifier.padding(8.dp))
+            Spacer(modifier = Modifier.padding(KitSpace.s))
 
             // the modes in the order Android always showed them
             for (option in listOf(Sdk.SplitModeBypass, Sdk.SplitModePin, Sdk.SplitModeInclude)) {
@@ -605,10 +606,10 @@ private fun AppRuleDialog(
                         )
                     }
                 }
-                Spacer(modifier = Modifier.padding(4.dp))
+                Spacer(modifier = Modifier.padding(KitSpace.xs))
             }
 
-            Spacer(modifier = Modifier.padding(8.dp))
+            Spacer(modifier = Modifier.padding(KitSpace.s))
 
             URButton(
                 onClick = { onSave(mode) },
@@ -621,15 +622,15 @@ private fun AppRuleDialog(
             }
 
             if (isEditing) {
-                Spacer(modifier = Modifier.padding(4.dp))
+                Spacer(modifier = Modifier.padding(KitSpace.xs))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.Center
                 ) {
-                    TextButton(onClick = onRemove) {
+                    URTextButton(onClick = onRemove) {
                         Text(
                             stringResource(id = R.string.remove_rule),
-                            color = Red
+                            color = TextDanger
                         )
                     }
                 }

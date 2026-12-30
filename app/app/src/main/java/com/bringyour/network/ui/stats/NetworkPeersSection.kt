@@ -17,7 +17,6 @@ import androidx.compose.material.icons.filled.SettingsInputAntenna
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -27,11 +26,13 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.components.CircleImage
 import com.bringyour.network.ui.components.ContextMenuBox
 import com.bringyour.network.ui.components.ContextMenuItem
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -54,7 +55,7 @@ internal fun NetworkPeersListOff(
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
         )
-        TextButton(onClick = onManageDevices) {
+        URTextButton(onClick = onManageDevices) {
             Text(stringResource(id = R.string.manage_devices))
         }
     }
@@ -79,7 +80,7 @@ fun LazyListScope.networkPeersSection(
 ) {
     if (onListOff != null) {
         item(key = "peers-off") {
-            NetworkPeersListOff(onListOff, Modifier.padding(horizontal = 16.dp, vertical = 12.dp))
+            NetworkPeersListOff(onListOff, Modifier.padding(horizontal = KitSpace.l, vertical = KitSpace.m))
         }
         return
     }
@@ -95,7 +96,7 @@ fun LazyListScope.networkPeersSection(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
             horizontalArrangement = Arrangement.Start
         ) {
             Text(stringResource(id = R.string.network_peers))
@@ -134,7 +135,7 @@ private fun NetworkPeerRow(
                 .focusRing()
                 .pointerHoverIcon(PointerIcon.Hand)
                 .clickable { onClick() }
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = KitSpace.l, vertical = KitSpace.s),
             verticalAlignment = Alignment.CenterVertically
         ) {
 
@@ -143,7 +144,7 @@ private fun NetworkPeerRow(
                 backgroundColor = color,
             )
 
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(KitSpace.l))
 
             Column(
                 modifier = Modifier.weight(1f)
@@ -162,7 +163,7 @@ private fun NetworkPeerRow(
                 }
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             // providing indicator. The radio-signal antenna matches the ios peer
             // rows (`antenna.radiowaves.left.and.right`) — "calling the other

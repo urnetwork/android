@@ -368,6 +368,8 @@ private fun TeamChangeItemText(item: TeamChangeItem) {
     if (item.after.isNotEmpty()) {
         if (item.before.isNotEmpty() && !moved) KitNote(stringResource(R.string.team_rules_after))
         KitCode(item.after)
+        // a role that is taken out follows no group any more
+        TeamFollowsGroupNote(pageName(item.group), item.followsGroup)
     }
 }
 

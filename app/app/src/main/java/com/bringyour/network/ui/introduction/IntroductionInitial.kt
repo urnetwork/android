@@ -1,8 +1,7 @@
 package com.bringyour.network.ui.introduction
 
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,21 +26,21 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.bringyour.network.R
 import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.IntroRoute
 import com.bringyour.network.ui.components.redeemTransferBalanceCode.RedeemTransferBalanceCodeSheet
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.sdk.Sdk
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import com.bringyour.network.ui.theme.NeueBitLargeTextStyle
-import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.upgrade.StorePaywallNotice
 import com.bringyour.network.ui.upgrade.SubscriptionOptions
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.theme.TextPrimary
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -111,7 +110,7 @@ fun IntroductionInitial(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(KitSpace.l),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
 
@@ -119,23 +118,23 @@ fun IntroductionInitial(
 
                 IntroTraveller()
 
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.welcome_to_urnetwork),
-                    style = MaterialTheme.typography.headlineLarge
+                    style = MaterialTheme.typography.headlineSmall
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 Text(
                     stringResource(id = R.string.intro_verifiable_encryption),
-                    style = NeueBitLargeTextStyle,
+                    style = KitType.title.copy(color = TextPrimary),
                     textAlign = TextAlign.Start
                 )
 
                 // room for the plan box's halo and pill, and air between it and the tagline
-                Spacer(modifier = Modifier.height(52.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 if (sells) {
                     SubscriptionOptions(
@@ -161,32 +160,24 @@ fun IntroductionInitial(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
-                TextButton(
+                URTextButton(
                     onClick = {
                         navController.navigate(IntroRoute.IntroductionUsageBar)
-                    },
-                    colors = ButtonDefaults.textButtonColors(contentColor = TextMuted)
+                    }
                 ) {
-                    Text(
-                        stringResource(id = R.string.community_edition),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                    Text(stringResource(id = R.string.community_edition))
                 }
 
                 // the Russia notice has its own gift code button
                 if (storePaywall != Sdk.StorePaywallRussia) {
-                    TextButton(
+                    URTextButton(
                         onClick = {
                             isPresentingRedeemTransferBalanceSheet = true
-                        },
-                        colors = ButtonDefaults.textButtonColors(contentColor = TextMuted)
+                        }
                     ) {
-                        Text(
-                            stringResource(id = R.string.redeem_balance_code),
-                            style = MaterialTheme.typography.bodyMedium
-                        )
+                        Text(stringResource(id = R.string.redeem_balance_code))
                     }
                 }
             }

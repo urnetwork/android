@@ -229,7 +229,7 @@ private fun ApprovalPicture(bitmap: Bitmap, name: String) {
     val image = remember(bitmap) { bitmap.asImageBitmap() }
     val tap = Modifier.clickable(role = Role.Image) { whole = !whole }
     if (whole) {
-        Image(image, name, tap.fillMaxWidth().heightIn(min = 48.dp), contentScale = ContentScale.Fit)
+        Image(image, name, tap.fillMaxWidth().heightIn(min = KitSpace.target), contentScale = ContentScale.Fit)
     } else {
         Column(Modifier.horizontalScroll(rememberScrollState())) {
             Image(image, name, tap, contentScale = ContentScale.None)

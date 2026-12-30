@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.leaderboard
 
+import com.bringyour.network.ui.components.URSegmented
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,7 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.CircularProgressIndicator
@@ -26,12 +27,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
 import androidx.compose.runtime.Composable
@@ -54,7 +51,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.ui.account.name.ReportableName
@@ -62,8 +58,10 @@ import com.bringyour.network.ui.components.SegmentLabel
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.indexedLazyListKey
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.GreenStrong
-import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextFaint
@@ -361,7 +359,7 @@ fun PointsLeaderboardTab(
                 modifier = Modifier
                     .align(Alignment.CenterEnd)
                     .fillMaxHeight()
-                    .padding(vertical = 8.dp),
+                    .padding(vertical = KitSpace.s),
             )
         }
     }
@@ -381,15 +379,15 @@ internal fun PointsHeader(
     val emojiTag = viewModel.emojiTag
 
     Column(
-        modifier = Modifier.padding(horizontal = 16.dp),
+        modifier = Modifier.padding(horizontal = KitSpace.l),
     ) {
         Box(
             modifier = Modifier
                 .background(
                     color = MainTintedBackgroundBase,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = KitShape.group
                 )
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
 
@@ -421,15 +419,15 @@ internal fun PointsHeader(
                     }
                 }
                 if (emojiTag.isNotEmpty()) {
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     Text(
                         emojiTag,
-                        fontSize = 28.sp,
+                        fontSize = KitType.heading.fontSize,
                         maxLines = 1,
                     )
                 }
                 if (viewModel.totalRanked > 0) {
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     Text(
                         stringResource(
                             id = R.string.ranked_networks_count,
@@ -440,7 +438,7 @@ internal fun PointsHeader(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 // the three dimensions, each with its own rank
                 Row(modifier = Modifier.fillMaxWidth()) {
@@ -468,7 +466,7 @@ internal fun PointsHeader(
                 }
 
                 if (ownRow != null) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         "${stringResource(id = R.string.longest_streak)}: ${ownRow.longestStreakText}",
                         style = MaterialTheme.typography.bodySmall,
@@ -476,12 +474,12 @@ internal fun PointsHeader(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 HorizontalDivider(color = MainBorderBase)
 
                 // the switch's 48 dp touch target fills the rest
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -496,7 +494,7 @@ internal fun PointsHeader(
                     )
 
                     // the switch's touch target adds 6 dp of its own
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
 
                     URSwitch(
                         checked = viewModel.isPointsPublic,
@@ -515,7 +513,7 @@ internal fun PointsHeader(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         Text(
             stringResource(id = R.string.points_leaderboard_description),
@@ -523,7 +521,7 @@ internal fun PointsHeader(
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
     }
 }
 
@@ -543,7 +541,7 @@ private fun PointsStatTile(
         )
         Text(
             value,
-            style = HeadingLargeCondensed,
+            style = KitType.figure,
             color = TextPrimary,
             maxLines = 1,
         )
@@ -551,9 +549,9 @@ private fun PointsStatTile(
             modifier = Modifier
                 .background(
                     color = if (emphasized) GreenStrong.copy(alpha = 0.18f) else MainBorderBase,
-                    shape = RoundedCornerShape(6.dp)
+                    shape = KitShape.small
                 )
-                .padding(horizontal = 8.dp, vertical = 2.dp)
+                .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
         ) {
             Text(
                 rank,
@@ -577,26 +575,15 @@ private fun PointsSortChips(
         Sdk.PointsLeaderboardSortStreak to stringResource(id = R.string.streak),
     )
 
-    SingleChoiceSegmentedButtonRow(
+    URSegmented(
+        count = options.size,
+        selected = options.indexOfFirst { it.first == sort },
+        onSelect = { setSort(options[it].first) },
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 16.dp)
-    ) {
-        options.forEachIndexed { index, (id, label) ->
-            SegmentedButton(
-                shape = SegmentedButtonDefaults.itemShape(
-                    index = index,
-                    count = options.size
-                ),
-                onClick = { setSort(id) },
-                selected = sort == id,
-                label = {
-                    SegmentLabel(label)
-                }
-            )
-        }
-    }
+            .padding(horizontal = KitSpace.l)
+            .padding(bottom = KitSpace.l),
+    ) { SegmentLabel(options[it].second) }
 }
 
 @Composable
@@ -629,13 +616,13 @@ private fun PointsRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
             rank,
             style = MaterialTheme.typography.bodyLarge,
-            fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
+            fontWeight = if (isNetworkRow) FontWeight.Bold else FontWeight.Normal,
             color = if (isNetworkRow) GreenStrong else TextMuted,
             modifier = Modifier.width(56.dp),
             textAlign = TextAlign.Start,
@@ -654,13 +641,13 @@ private fun PointsRow(
             Text(
                 text = name,
                 style = MaterialTheme.typography.bodyLarge,
-                fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
+                fontWeight = if (isNetworkRow) FontWeight.Bold else FontWeight.Normal,
                 color = nameColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
             if (row.emojiTag.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
                 Text(
                     row.emojiTag,
                     style = MaterialTheme.typography.bodyLarge,
@@ -669,7 +656,7 @@ private fun PointsRow(
             }
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
 
         // the three values, the sorted one emphasized
         PointsRowValue(
@@ -703,7 +690,7 @@ private fun PointsRowValue(
     Text(
         value,
         style = if (emphasized) MaterialTheme.typography.bodyLarge else MaterialTheme.typography.bodySmall,
-        fontWeight = if (isNetworkRow || emphasized) FontWeight.ExtraBold else FontWeight.Normal,
+        fontWeight = if (isNetworkRow || emphasized) FontWeight.Bold else FontWeight.Normal,
         color = when {
             isNetworkRow -> GreenStrong
             emphasized -> TextPrimary
@@ -726,7 +713,7 @@ private fun PointsFooter(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp),
+            .padding(KitSpace.l),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         when {
@@ -740,7 +727,7 @@ private fun PointsFooter(
                     color = TextMuted,
                     textAlign = TextAlign.Center
                 )
-                TextButton(onClick = retry) {
+                URTextButton(onClick = retry) {
                     Text(stringResource(id = R.string.try_again))
                 }
             }
@@ -753,7 +740,7 @@ private fun PointsFooter(
                 )
             }
             else -> {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
             }
         }
     }

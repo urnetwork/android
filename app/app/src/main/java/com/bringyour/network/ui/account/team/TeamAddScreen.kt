@@ -322,11 +322,14 @@ private fun teamNewButton(ui: TeamAddUi?, wayId: String, actions: TeamAddActions
 
 @Composable
 private fun TeamAddSheet(form: TeamAddFormUi, actions: TeamAddActions) {
+    // what was made is given only once: a stray tap or Back keeps it until it was copied. Done closes it either way
+    var taken by remember(form.id) { mutableStateOf(false) }
+    val holds = form.stateId == Sdk.SidecarTeamStepDone && form.secret.isNotEmpty() && !taken
     KitSheet(
         title = stringResource(teamWayTitle(form.wayId)),
-        onDismiss = { actions.closeForm(form.id) },
+        onDismiss = { if (!holds) actions.closeForm(form.id) },
         foot = { TeamAddFoot(form, actions) },
-        content = { TeamAddContent(form, actions) },
+        content = { TeamAddContent(form, actions) { taken = true } },
     )
 }
 
@@ -356,10 +359,10 @@ internal fun TeamAddFoot(form: TeamAddFormUi, actions: TeamAddActions) {
 }
 
 @Composable
-internal fun TeamAddContent(form: TeamAddFormUi, actions: TeamAddActions) {
+internal fun TeamAddContent(form: TeamAddFormUi, actions: TeamAddActions, onTaken: () -> Unit = {}) {
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(KitSpace.m)) {
         if (form.stateId == Sdk.SidecarTeamStepDone) {
-            TeamMade(form)
+            TeamMade(form, onTaken)
             return@Column
         }
         val enabled = form.stateId != Sdk.SidecarTeamStepSending
@@ -527,7 +530,7 @@ private fun teamKeyReason(id: String): String? = when (id) {
 
 /** What was made, given once: a code to read, or a thing to copy. The text itself is not drawn. */
 @Composable
-private fun ColumnScope.TeamMade(form: TeamAddFormUi) {
+private fun ColumnScope.TeamMade(form: TeamAddFormUi, onTaken: () -> Unit) {
     val copy = rememberKitCopy()
     val name = stringResource(teamWayTitle(form.wayId))
     if (form.key.preApproved) KitNote(stringResource(R.string.team_key_lets_in_done), tone = KitTone.Caution)
@@ -543,7 +546,7 @@ private fun ColumnScope.TeamMade(form: TeamAddFormUi) {
         }
     }
     KitButton(
-        KitAction(stringResource(R.string.copy), onClick = { copy(name, form.secret, true) }),
+        KitAction(stringResource(R.string.copy), onClick = { copy(name, form.secret, true, onTaken) }),
         KitWeight.Secondary,
         fill = true,
     )

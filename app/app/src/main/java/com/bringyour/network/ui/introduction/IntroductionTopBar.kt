@@ -10,19 +10,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronLeft
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.CenterAlignedTopAppBar
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,10 +34,13 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.POST_LOGIN_INTRO_CLOSE_TAG
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FaintMark
-import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.kit.kitIconColors
+import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.kit.KitShape
 
 /** The pages of the post-login onboarding flow, in order (welcome, data, providing, referral, quick connect). */
 const val INTRO_STEP_COUNT = 6
@@ -83,31 +83,27 @@ fun IntroductionTopBar(
                             IntroConnectorMark(modifier = Modifier.size(HEADER_CONNECTOR_SIZE_DP.dp))
                         }
                     }
-                    Spacer(modifier = Modifier.width(10.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                 }
                 OnboardingStepBubbles(step = step, totalSteps = totalSteps)
             }
         },
         navigationIcon = {
             if (onBack != null) {
-                IconButton(onClick = onBack) {
+                IconButton(onClick = onBack, colors = kitIconColors()) {
                     Icon(
-                        Icons.Filled.ChevronLeft,
+                        Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                         contentDescription = stringResource(id = R.string.back)
                     )
                 }
             }
         },
         actions = {
-            TextButton(
+            URTextButton(
                 onClick = onSkip,
-                modifier = Modifier.testTag(POST_LOGIN_INTRO_CLOSE_TAG),
-                colors = ButtonDefaults.textButtonColors(contentColor = TextMuted)
+                modifier = Modifier.testTag(POST_LOGIN_INTRO_CLOSE_TAG)
             ) {
-                Text(
-                    stringResource(id = R.string.skip),
-                    style = MaterialTheme.typography.bodyMedium
-                )
+                Text(stringResource(id = R.string.skip))
             }
         },
         colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
@@ -132,7 +128,7 @@ fun OnboardingStepBubbles(
 
     Row(
         modifier = modifier.clearAndSetSemantics { contentDescription = description },
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         for (index in 1..totalSteps) {
@@ -144,7 +140,7 @@ fun OnboardingStepBubbles(
             val color by animateColorAsState(
                 targetValue = when {
                     current -> TextPrimary
-                    index < step -> TextPrimary.copy(alpha = 0.55f)
+                    index < step -> TextMuted
                     else -> FaintMark
                 },
                 label = "step-bubble-color"
@@ -152,8 +148,8 @@ fun OnboardingStepBubbles(
             Box(
                 modifier = Modifier
                     .width(width)
-                    .height(8.dp)
-                    .clip(CircleShape)
+                    .height(KitSpace.dot)
+                    .clip(KitShape.full)
                     .background(color)
             )
         }

@@ -35,7 +35,6 @@ import androidx.compose.material3.NavigationDrawerItemDefaults
 import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteDefaults
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
@@ -210,6 +209,7 @@ import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.NavigationLayout
 import com.bringyour.network.ui.components.ProSunglassesFlight
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.connectArrangementFor
 import com.bringyour.network.ui.components.navigationLayoutFor
 import com.bringyour.network.ui.components.nestedLinkBottomSheet.NestedLinkBottomSheet
@@ -255,11 +255,13 @@ import com.bringyour.network.ui.introduction.IntroductionReferral
 import com.bringyour.network.ui.introduction.IntroductionSettings
 import com.bringyour.network.ui.introduction.IntroductionUsageBar
 import com.bringyour.network.ui.introduction.LocalIntroConnector
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTabMark
 import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.LocalLostKeys
 import com.bringyour.network.ui.kit.LocalRestoreExport
 import com.bringyour.network.ui.kit.LocalSetUp
+import com.bringyour.network.ui.kit.LocalSignedOutStorage
 import com.bringyour.network.ui.kit.LocalTeamPlan
 import com.bringyour.network.ui.kit.LocalWaiting
 import com.bringyour.network.ui.kit.shown
@@ -728,11 +730,16 @@ private fun MainNavHostContent(
             recoveryCode = setUp,
             devices = { navController.navigate(Route.OtherDevices) { launchSingleTop = true } },
             unsavedWork = { navController.navigate(KeptRoute) { launchSingleTop = true } },
+            storage = { navController.navigate(Route.Storage) { launchSingleTop = true } },
         )
     }
 
     // the readable copy of everything, from where a plan, an account or a Team ends
     val openTakeout: (() -> Unit)? = if (sidecarShell) ({ navController.navigate(Route.Takeout) { launchSingleTop = true } }) else null
+    // out of the network with its storage still here: what says so has the way to Storage
+    val keepsSignedOutStorage by mainNavViewModel.signedOutStorage.collectAsState()
+    val signedOutStorage: (() -> Unit)? =
+        if (sidecarShell && keepsSignedOutStorage) ({ navController.navigate(Route.Storage) { launchSingleTop = true } }) else null
 
     // the feedback survey: its own tab, or a page of Settings once the
     // conversation took the tab (Q-UI-16)
@@ -1064,7 +1071,7 @@ private fun MainNavHostContent(
             text = { Text(changePlanError) },
             confirmButton = {
                 val retryUpgrade = planViewModel.retryUpgrade
-                TextButton(
+                URTextButton(
                     onClick = {
                         planViewModel.setChangePlanError(null)
                         retryUpgrade?.invoke()
@@ -1080,7 +1087,7 @@ private fun MainNavHostContent(
             dismissButton = {
                 // only a second button when there is actually something to retry
                 if (planViewModel.retryUpgrade != null) {
-                    TextButton(onClick = { planViewModel.setChangePlanError(null) }) {
+                    URTextButton(onClick = { planViewModel.setChangePlanError(null) }) {
                         Text(stringResource(id = R.string.close))
                     }
                 }
@@ -1158,7 +1165,7 @@ private fun MainNavHostContent(
             onDismissRequest = { showSolanaCheckDelayedDialog = false },
             text = { Text(stringResource(id = R.string.payment_confirmation_delayed)) },
             confirmButton = {
-                TextButton(onClick = { showSolanaCheckDelayedDialog = false }) {
+                URTextButton(onClick = { showSolanaCheckDelayedDialog = false }) {
                     Text(stringResource(id = R.string.close))
                 }
             }
@@ -1174,7 +1181,7 @@ private fun MainNavHostContent(
             title = { Text(stringResource(id = R.string.payment_received_title)) },
             text = { Text(stringResource(id = R.string.payment_confirmation_delayed)) },
             confirmButton = {
-                TextButton(onClick = { showConfirmationDelayedDialog = false }) {
+                URTextButton(onClick = { showConfirmationDelayedDialog = false }) {
                     Text(stringResource(id = R.string.close))
                 }
             }
@@ -1210,7 +1217,7 @@ private fun MainNavHostContent(
                 Text(CheckoutRefusal.refusedMessage(refusal.code, refusal.words, outcomeUnknown) { id -> refusalContext.getString(id) })
             },
             confirmButton = {
-                TextButton(
+                URTextButton(
                     onClick = {
                         subscriptionBalanceViewModel.dismissPurchaseRefusal()
                         if (navController.currentDestination?.hasRoute<Route.Upgrade>() != true) {
@@ -1222,7 +1229,7 @@ private fun MainNavHostContent(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { subscriptionBalanceViewModel.dismissPurchaseRefusal() }) {
+                URTextButton(onClick = { subscriptionBalanceViewModel.dismissPurchaseRefusal() }) {
                     Text(stringResource(id = R.string.close))
                 }
             }
@@ -1253,7 +1260,7 @@ private fun MainNavHostContent(
             onDismissRequest = { showPurchaseWrongNetworkDialog = false },
             text = { Text(stringResource(id = R.string.subscription_purchased_under_different_account)) },
             confirmButton = {
-                TextButton(onClick = { showPurchaseWrongNetworkDialog = false }) {
+                URTextButton(onClick = { showPurchaseWrongNetworkDialog = false }) {
                     Text(stringResource(id = R.string.close))
                 }
             }
@@ -1460,7 +1467,7 @@ private fun MainNavHostContent(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(PageBackground)
-                    // .padding(top = 36.dp)
+                    // .padding(top = KitSpace.xxl)
                     // .systemBarsPadding()
                     // .windowInsetsPadding(WindowInsets.systemBars)
                 ) {
@@ -1538,7 +1545,7 @@ private fun MainNavHostContent(
                         // beside the rail, a gap above the bar
                         Row(
                             modifier = Modifier.padding(
-                                bottom = if (navigationLayout == NavigationLayout.BottomBar) 1.dp else 0.dp
+                                bottom = if (navigationLayout == NavigationLayout.BottomBar) KitSpace.hairline else KitSpace.none
                             )
                         ) {
                             if (navigationLayout == NavigationLayout.Rail) {
@@ -1564,12 +1571,12 @@ private fun MainNavHostContent(
                                 if (shell.bar?.kindId == "offer") navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) { launchSingleTop = true }
                                 else navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
-                            if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp, onDevices = { navController.navigate(Route.OtherDevices) { launchSingleTop = true } })
+                            if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp) { navController.navigate(Route.OtherDevices) { launchSingleTop = true } }
                             planSheets {
                             val computeBarPlace = computeBar?.let { bar ->
                                 ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
                             }
-                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalSellsBiggerPlan provides sellsBiggerPlan, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout, LocalDeviceClockSaid provides (deviceClock != null)) {
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalSellsBiggerPlan provides sellsBiggerPlan, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout, LocalDeviceClockSaid provides (deviceClock != null), LocalSignedOutStorage provides signedOutStorage) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,
@@ -3346,14 +3353,15 @@ fun MainNavContent(
                     val wantsRepository by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_REPOSITORY, false) }.collectAsState()
                     val wantsExport by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_EXPORT, false) }.collectAsState()
                     val wantedPage by remember(entry) { entry.savedStateHandle.getStateFlow(WANTED_REPOSITORY_PAGE, "") }.collectAsState()
-                    if (sidecarShell) {
+                    // the page itself has no row to itself
+                    if (sidecarShell) CompositionLocalProvider(LocalSignedOutStorage provides null) {
                         StorageScreen(
                             viewModel = hiltViewModel(),
                             links = StorageLinks(
                                 pair = { navController.navigate(Route.StoragePairing) },
                                 chooseIndexer = burnerStoreAction(),
                                 cloudMachines = { navController.navigate(Route.CloudMachines()) },
-                                cloudMachine = { navController.navigate(Route.CloudMachines(it)) },
+                                cloudMachine = { key -> navController.navigate(Route.CloudMachines(key)) },
                                 moveToHosted = { navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) },
                                 moveHome = { navController.navigate(Route.StorageMove(MOVE_HOME)) },
                                 moveToDevice = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
@@ -3886,7 +3894,7 @@ private fun NavController.storageLinks(
     support = { text -> if (shows()) openSupport(text) },
     devices = { if (shows()) navigate(Route.OtherDevices) },
     copies = { if (shows()) navigate(Route.StorageCopies) },
-    machine = { key -> if (shows()) navigate(Route.CloudMachines(key)) },
+    cloudMachine = { key -> if (shows()) navigate(Route.CloudMachines(key)) },
 )
 
 private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: Boolean) {

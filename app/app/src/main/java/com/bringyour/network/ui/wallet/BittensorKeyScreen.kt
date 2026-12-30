@@ -7,7 +7,6 @@ import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.EditText
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -23,7 +22,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -65,8 +63,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -79,6 +75,8 @@ import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeDialog
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
@@ -95,6 +93,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
 import kotlin.math.ceil
+import com.bringyour.network.ui.kit.kitIconColors
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.theme.PanelBackground
 
 /*
  * The Key screen, the same for both flows (apple/BTEASY.md, and the approved
@@ -177,7 +178,7 @@ fun BittensorKeyScreenDialog(
                         )
                     },
                     navigationIcon = {
-                        IconButton(onClick = onBack, enabled = !screen.busy) {
+                        IconButton(onClick = onBack, enabled = !screen.busy, colors = kitIconColors()) {
                             Icon(
                                 Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                                 contentDescription = stringResource(id = R.string.back)
@@ -198,7 +199,7 @@ fun BittensorKeyScreenDialog(
                     .fillMaxSize()
                     .imePadding()
                     .verticalScroll(rememberScrollState())
-                    .padding(16.dp)
+                    .padding(KitSpace.l)
             ) {
                 // one at a time, so the disclaimer shows once
                 when {
@@ -255,7 +256,7 @@ private fun BittensorKeyMainContent(
         style = MaterialTheme.typography.bodyMedium,
     )
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     if (screen.address.isNotEmpty()) {
         Text(
@@ -263,27 +264,27 @@ private fun BittensorKeyMainContent(
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted,
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
     }
 
     if (screen.revealed) {
         BittensorKeyWordGrid(words = words)
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         BittensorKeyHideCountdown(untilMillis = screen.revealedUntilMillis)
-        Spacer(modifier = Modifier.height(8.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Spacer(modifier = Modifier.height(KitSpace.s))
+        Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
             URButton(
                 onClick = { model.hide() },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.weight(1f),
             ) { buttonTextStyle ->
                 Icon(Icons.Filled.VisibilityOff, contentDescription = null, modifier = Modifier.size(20.dp))
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 Text(stringResource(id = R.string.bittensor_key_hide), style = buttonTextStyle)
             }
             URButton(
                 onClick = { model.copy(pasteboard) },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.weight(1f),
             ) { buttonTextStyle ->
                 Icon(
@@ -291,11 +292,11 @@ private fun BittensorKeyMainContent(
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 Text(stringResource(id = if (copied) R.string.copied else R.string.copy), style = buttonTextStyle)
             }
         }
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.bittensor_key_copy_warning_2),
             style = MaterialTheme.typography.bodySmall,
@@ -311,7 +312,7 @@ private fun BittensorKeyMainContent(
         )
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     BittensorKeyNotice(icon = Icons.Filled.Warning, tint = Amber) {
         Text(
@@ -320,7 +321,7 @@ private fun BittensorKeyMainContent(
         )
     }
 
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(KitSpace.m))
 
     Text(
         stringResource(id = R.string.bittensor_key_not_seed_2),
@@ -329,13 +330,13 @@ private fun BittensorKeyMainContent(
     )
 
     if (!screen.offersRetry) {
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
         Text(
             stringResource(id = R.string.bittensor_key_saved_question),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted,
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         if (screen.offersKeep) {
             URButton(
                 onClick = { model.confirmKeep() },
@@ -345,7 +346,7 @@ private fun BittensorKeyMainContent(
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.bittensor_key_keep_action), style = buttonTextStyle)
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
         }
         // the one destructive action, a coral outline beside the safe choice
         URButton(
@@ -358,10 +359,10 @@ private fun BittensorKeyMainContent(
         }
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     BittensorFundsDisclaimerText(disclaimer = screen.fundsDisclaimer, boxed = true)
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     BittensorKeyTextAction(
         text = stringResource(id = if (screen.saveNow) R.string.cancel else R.string.close),
         enabled = !screen.busy,
@@ -378,19 +379,19 @@ private fun BittensorKeyScreenBanner(model: BittensorKeyModel, screen: Bittensor
             BittensorKeyNotice(progress = true) {
                 Text(stringResource(id = R.string.bittensor_key_signing), style = MaterialTheme.typography.bodyMedium)
             }
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
         }
         screen.offersRetry -> {
             BittensorKeyNotice(icon = Icons.Filled.Warning, tint = Red) {
                 Column {
                     if (failure != null) {
                         Text(failure, style = MaterialTheme.typography.bodyMedium)
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                     }
                     URButton(onClick = { model.retry() }, isProcessing = screen.busy) { buttonTextStyle ->
                         Text(stringResource(id = R.string.retry), style = buttonTextStyle)
                     }
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.bittensor_key_save_now_retry),
                         style = MaterialTheme.typography.bodySmall,
@@ -398,18 +399,18 @@ private fun BittensorKeyScreenBanner(model: BittensorKeyModel, screen: Bittensor
                     )
                 }
             }
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
         }
         else -> {
             if (screen.saveNow) {
                 BittensorKeyNotice(icon = Icons.Filled.Info, tint = BlueMedium) {
                     Text(stringResource(id = R.string.bittensor_key_save_now_banner), style = MaterialTheme.typography.bodyMedium)
                 }
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
             if (failure != null) {
                 Text(failure, style = MaterialTheme.typography.bodyMedium, color = Red)
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
             }
         }
     }
@@ -427,9 +428,8 @@ private fun BittensorKeyRevealCover(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 180.dp)
-            .clip(RoundedCornerShape(8.dp))
+            .clip(KitShape.group)
             .background(MainTintedBackgroundBase)
-            .border(1.dp, TextMuted.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
             .clickable(enabled = enabled, onClick = onReveal)
             .testTag(EARNINGS_KEY_REVEAL_TAG),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -441,10 +441,10 @@ private fun BittensorKeyRevealCover(
             tint = TextMuted,
             modifier = Modifier.size(28.dp),
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.bittensor_key_reveal),
-            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold),
+            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = KitType.strong),
         )
     }
 }
@@ -455,31 +455,31 @@ private fun BittensorKeyWordGrid(words: List<String>) {
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .border(1.dp, TextMuted.copy(alpha = 0.3f), RoundedCornerShape(8.dp))
-            .padding(12.dp)
+            .background(MainTintedBackgroundBase, KitShape.group)
+            .padding(KitSpace.m)
             .testTag(EARNINGS_KEY_WORDS_TAG)
     ) {
         val columns = if (480.dp <= maxWidth) 3 else 2
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
             words.withIndex().chunked(columns).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.s)) {
                     row.forEach { (index, word) ->
                         Row(
                             modifier = Modifier
                                 .weight(1f)
-                                .background(MainTintedBackgroundBase, RoundedCornerShape(6.dp))
-                                .padding(horizontal = 8.dp, vertical = 6.dp),
+                                .background(PanelBackground, KitShape.small)
+                                .padding(horizontal = KitSpace.s, vertical = KitSpace.s),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
                                 "${index + 1}.",
                                 modifier = Modifier.width(28.dp),
-                                style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace),
+                                style = MaterialTheme.typography.bodySmall.copy(fontFamily = KitType.code.fontFamily),
                                 color = TextMuted,
                             )
                             Text(
                                 word,
-                                style = MaterialTheme.typography.bodyLarge.copy(fontFamily = FontFamily.Monospace),
+                                style = MaterialTheme.typography.bodyLarge.copy(fontFamily = KitType.code.fontFamily),
                                 maxLines = 1,
                             )
                         }
@@ -534,7 +534,7 @@ private fun BittensorKeyDeleteExplanation(
         stringResource(id = if (screen.saveNow) R.string.bittensor_key_delete_save_now_title else R.string.bittensor_key_delete_title_2),
         style = MaterialTheme.typography.headlineSmall,
     )
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     if (screen.saveNow) {
         BittensorKeyBullet(stringResource(id = R.string.bittensor_key_save_now_bullet_address, address))
         BittensorKeyBullet(stringResource(id = R.string.bittensor_key_delete_bullet_no_recovery))
@@ -548,19 +548,19 @@ private fun BittensorKeyDeleteExplanation(
     }
 
     if (screen.warnsTop200) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         BittensorKeyNotice(icon = Icons.Filled.WorkspacePremium, tint = ReferralGoldStrongText) {
             Text(stringResource(id = R.string.bittensor_key_confirm_top200), style = MaterialTheme.typography.bodyMedium)
         }
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     BittensorKeyWording()
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     BittensorFundsDisclaimerText(disclaimer = screen.fundsDisclaimer, boxed = true)
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     URButton(
         onClick = { model.confirmDelete() },
         style = ButtonStyle.DESTRUCTIVE,
@@ -568,7 +568,7 @@ private fun BittensorKeyDeleteExplanation(
     ) { buttonTextStyle ->
         Text(stringResource(id = R.string.continue_txt), style = buttonTextStyle)
     }
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     BittensorKeyTextAction(
         text = stringResource(id = R.string.cancel),
         enabled = true,
@@ -605,19 +605,19 @@ private fun BittensorKeyConfirmation(
         stringResource(id = if (keeps) R.string.bittensor_key_keep_title_2 else R.string.bittensor_key_enter_two_words),
         style = MaterialTheme.typography.headlineSmall,
     )
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(KitSpace.m))
     if (keeps) {
         Text(
             stringResource(id = if (screen.saveNow) R.string.bittensor_key_keep_save_now_body else R.string.bittensor_key_keep_body),
             style = MaterialTheme.typography.bodyMedium,
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(stringResource(id = R.string.bittensor_key_keep_prompt), style = MaterialTheme.typography.bodyMedium)
     } else {
         Text(stringResource(id = R.string.bittensor_key_enter_two_words_body), style = MaterialTheme.typography.bodyMedium)
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     BittensorKeyWordEntry(
         position = screen.firstWordPosition,
         value = firstWord,
@@ -625,7 +625,7 @@ private fun BittensorKeyConfirmation(
         state = check.first,
         testTag = EARNINGS_KEY_WORD_1_TAG,
     )
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(KitSpace.m))
     BittensorKeyWordEntry(
         position = screen.secondWordPosition,
         value = secondWord,
@@ -635,18 +635,18 @@ private fun BittensorKeyConfirmation(
     )
 
     if (screen.wordsRejected) {
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
         Text(stringResource(id = R.string.bittensor_key_words_rejected), style = MaterialTheme.typography.bodyMedium, color = Red)
     }
     bittensorKeyFailureText(screen.failureCode, screen.failureMessage)?.let { failure ->
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
         Text(failure, style = MaterialTheme.typography.bodyMedium, color = Red)
     }
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     BittensorFundsDisclaimerText(disclaimer = screen.fundsDisclaimer, boxed = true)
 
-    Spacer(modifier = Modifier.height(16.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
     if (keeps) {
         URButton(
             onClick = submit,
@@ -666,7 +666,7 @@ private fun BittensorKeyConfirmation(
         ) { buttonTextStyle ->
             if (screen.confirmNeedsAuthentication) {
                 Icon(authenticationIcon, contentDescription = null, modifier = Modifier.size(20.dp))
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
             }
             Text(
                 stringResource(id = if (screen.saveNow) R.string.bittensor_key_save_now_delete_confirm else R.string.bittensor_key_delete_confirm),
@@ -674,7 +674,7 @@ private fun BittensorKeyConfirmation(
             )
         }
     }
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     BittensorKeyTextAction(
         text = stringResource(id = R.string.cancel),
         enabled = !screen.busy,
@@ -694,10 +694,10 @@ private fun BittensorKeyWordEntry(
 ) {
     val label = stringResource(id = R.string.bittensor_key_word_number, position)
     Text(label, style = MaterialTheme.typography.bodySmall, color = TextMuted)
-    Spacer(modifier = Modifier.height(4.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xs))
     BittensorKeyWordField(label = label, value = value, onValueChange = onValueChange, testTag = testTag)
     if (state == Sdk.BittensorLocalKeyWordWrong) {
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             stringResource(id = R.string.bittensor_key_word_wrong, position),
             style = MaterialTheme.typography.bodySmall,
@@ -772,15 +772,15 @@ private fun BittensorKeyWordField(
 @Composable
 private fun BittensorKeyWording() {
     Text(stringResource(id = R.string.bittensor_key_wording_not_wallet), style = MaterialTheme.typography.bodyMedium)
-    Spacer(modifier = Modifier.height(12.dp))
+    Spacer(modifier = Modifier.height(KitSpace.m))
     Text(stringResource(id = R.string.bittensor_key_wording_control), style = MaterialTheme.typography.bodyMedium)
 }
 
 @Composable
 private fun BittensorKeyBullet(text: String) {
-    Row(modifier = Modifier.padding(vertical = 4.dp)) {
+    Row(modifier = Modifier.padding(vertical = KitSpace.xs)) {
         Text("•", style = MaterialTheme.typography.bodyMedium)
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Text(text, style = MaterialTheme.typography.bodyMedium)
     }
 }
@@ -796,8 +796,8 @@ internal fun BittensorKeyNotice(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(tint.copy(alpha = 0.12f), RoundedCornerShape(8.dp))
-            .padding(12.dp),
+            .background(tint.copy(alpha = 0.14f), KitShape.small)
+            .padding(KitSpace.m),
         verticalAlignment = Alignment.Top,
     ) {
         if (progress) {
@@ -805,12 +805,12 @@ internal fun BittensorKeyNotice(
                 modifier = Modifier.size(18.dp),
                 color = TextMuted,
                 trackColor = FaintMark,
-                strokeWidth = 2.dp,
+                strokeWidth = KitSpace.segment,
             )
         } else if (icon != null) {
             Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(20.dp))
         }
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Column(modifier = Modifier.weight(1f)) {
             content()
         }
@@ -825,7 +825,7 @@ private fun BittensorKeyTextAction(text: String, enabled: Boolean, onClick: () -
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(vertical = 12.dp),
+            .padding(vertical = KitSpace.m),
         style = MaterialTheme.typography.bodyMedium.copy(textAlign = TextAlign.Center),
         color = TextMuted,
     )

@@ -1,37 +1,46 @@
 package com.bringyour.network.ui.kit
 
+import com.bringyour.network.ui.components.URSegmented
 import android.content.ClipData
 import android.os.Build
 import android.os.PersistableBundle
 import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -43,8 +52,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.Layout
@@ -62,16 +73,23 @@ import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
-import com.bringyour.network.ui.components.ButtonStyle
-import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.FilledRippleConfiguration
+import com.bringyour.network.ui.components.FocusRingOutset
 import com.bringyour.network.ui.components.URSearchInput
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.theme.BlueMedium
+import com.bringyour.network.ui.theme.ButtonBlue
+import com.bringyour.network.ui.theme.ButtonBlueHover
+import com.bringyour.network.ui.theme.ButtonBluePressed
+import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.FloatingEdgeBorder
+import com.bringyour.network.ui.theme.InkOnBright
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -92,10 +110,11 @@ internal enum class KitWeight {
 }
 
 /**
- * The one button, in three weights. Primary and Secondary are the shipped
- * app's button (URButton), as wide as its label or, with [fill], as its
- * column. Text is a label with a 48dp touch target, after its icon where the
- * action has one. [busy] keeps the
+ * The one button, in three weights (mmm/DESIGNSTYLE.md "Buttons"): primary is
+ * filled blue, secondary is an outline with no fill, both with the app's
+ * button words and 16dp sides; text is blue words with 8dp sides. All are 48dp at least, as
+ * wide as their label or, with [fill], as their column. A dangerous one is
+ * filled in the danger color, or says its words in it. [busy] keeps the
  * button's size and place while its change is on its way, and takes no
  * second tap.
  */
@@ -111,21 +130,56 @@ internal fun KitButton(
         KitTextButton(action, modifier, busy)
         return
     }
-    URButton(
-        onClick = action.onClick,
-        style = when {
-            weight == KitWeight.Primary -> if (action.danger) ButtonStyle.DESTRUCTIVE else ButtonStyle.PRIMARY
-            action.danger -> ButtonStyle.WARNING
-            else -> ButtonStyle.OUTLINE
-        },
-        enabled = action.enabled,
-        isProcessing = busy,
-        modifier = modifier
-            .then(if (fill) Modifier.fillMaxWidth() else Modifier.width(IntrinsicSize.Max))
-            .pointerHoverIcon(PointerIcon.Hand),
-    ) { labelStyle ->
-        val outlined = weight == KitWeight.Secondary && !action.danger && action.enabled
-        Text(action.label, style = labelStyle, color = if (outlined) TextPrimary else Color.Unspecified)
+    val primary = weight == KitWeight.Primary
+    val interaction = remember { MutableInteractionSource() }
+    val hovered by interaction.collectIsHoveredAsState()
+    val pressed by interaction.collectIsPressedAsState()
+    // a filled button darkens one step under the pointer and two pressed, in both themes
+    val container = when {
+        !primary -> Color.Transparent
+        action.danger && (pressed || hovered) -> InkOnBright.copy(alpha = if (pressed) 0.12f else 0.08f).compositeOver(TextDanger)
+        action.danger -> TextDanger
+        pressed -> ButtonBluePressed
+        hovered -> ButtonBlueHover
+        else -> ButtonBlue
+    }
+    val words = when {
+        primary -> OnHueFill
+        action.danger -> TextDanger
+        else -> TextPrimary
+    }
+    CompositionLocalProvider(LocalRippleConfiguration provides if (primary) FilledRippleConfiguration else LocalRippleConfiguration.current) {
+        Button(
+            onClick = action.onClick,
+            enabled = action.enabled && !busy,
+            interactionSource = interaction,
+            shape = KitShape.group,
+            border = if (primary) null else BorderStroke(KitSpace.hairline, ControlOutline),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = container,
+                contentColor = words,
+                disabledContainerColor = container,
+                disabledContentColor = words,
+            ),
+            contentPadding = PaddingValues(horizontal = KitSpace.l, vertical = KitSpace.s),
+            modifier = modifier
+                .then(if (fill) Modifier.fillMaxWidth() else Modifier.width(IntrinsicSize.Max))
+                .pointerHoverIcon(PointerIcon.Hand)
+                .alpha(if (!action.enabled && !busy) KIT_DISABLED else 1f)
+                .heightIn(min = KitSpace.target)
+                .focusRing(shape = KitShape.ring, outset = FocusRingOutset),
+        ) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Text(action.label, style = KitType.button, textAlign = TextAlign.Center)
+                if (busy) {
+                    CircularProgressIndicator(
+                        Modifier.align(Alignment.CenterEnd).size(KitSpace.l),
+                        color = words,
+                        strokeWidth = KitSpace.segment,
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -133,12 +187,12 @@ internal fun KitButton(
 private fun KitTextButton(action: KitAction, modifier: Modifier, busy: Boolean) {
     val enabled = action.enabled && !busy
     val color = when {
-        !enabled -> TextMuted
         action.danger -> TextDanger
         else -> BlueMedium
     }
     Row(
         modifier = modifier
+            .alpha(if (action.enabled) 1f else KIT_DISABLED)
             .focusRing(KitShape.group)
             .clip(KitShape.group)
             .pointerHoverIcon(PointerIcon.Hand)
@@ -261,12 +315,14 @@ internal fun KitMenuButton(actions: List<KitAction>, label: String, modifier: Mo
         IconButton(
             onClick = { open = true },
             modifier = Modifier.focusRing(CircleShape).pointerHoverIcon(PointerIcon.Hand),
+            colors = kitIconColors(),
         ) {
             Icon(Icons.Filled.MoreVert, contentDescription = label, tint = TextMuted)
         }
         DropdownMenu(
             expanded = open,
             onDismissRequest = { open = false },
+            shape = KitShape.small,
             containerColor = MainTintedBackgroundBase,
             border = FloatingEdgeBorder,
         ) {
@@ -424,25 +480,20 @@ internal fun <T> KitChoice(
         val measurer = rememberTextMeasurer()
         val density = LocalDensity.current
         val widths = remember(options, density) {
-            // the segment's own padding on both sides, and the check before the chosen one's words
-            val chrome = with(density) { (KitSpace.m + SegmentedButtonDefaults.IconSize + KitSpace.s + KitSpace.m).toPx() }
-            options.map { measurer.measure(it.label, KitType.body, maxLines = 1).size.width + chrome }
+            // the segment's own padding on both sides, the check before the chosen one's words and the gap to the next
+            val chrome = with(density) { (KitSpace.s + KitSpace.l + KitSpace.xs + KitSpace.s + KitSpace.xs).toPx() }
+            options.map { measurer.measure(it.label, KitType.detail, maxLines = 1).size.width + chrome }
         }
         val segments = options.all { it.detail == null } &&
             kitChoiceFits(widths, with(density) { maxWidth.toPx() })
         if (segments) {
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                options.forEachIndexed { index, option ->
-                    SegmentedButton(
-                        selected = option.key == selected,
-                        onClick = { onSelect(option.key) },
-                        shape = SegmentedButtonDefaults.itemShape(index, options.size),
-                        enabled = option.enabled,
-                        modifier = Modifier.pointerHoverIcon(PointerIcon.Hand),
-                        label = { Text(option.label, style = KitType.body, maxLines = 1) },
-                    )
-                }
-            }
+            URSegmented(
+                count = options.size,
+                selected = options.indexOfFirst { it.key == selected },
+                onSelect = { onSelect(options[it].key) },
+                modifier = Modifier.fillMaxWidth(),
+                enabled = { options[it].enabled },
+            ) { Text(options[it].label, maxLines = 1) }
         } else {
             KitGroup {
                 options.forEach { option ->

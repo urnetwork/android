@@ -28,9 +28,10 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.referral.rememberReducedMotion
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.TextPrimary
 
@@ -102,8 +103,8 @@ fun SkeletonText(
         Box(
             modifier = Modifier
                 .matchParentSize()
-                .padding(vertical = 2.dp)
-                .clip(RoundedCornerShape(50))
+                .padding(vertical = KitSpace.xs)
+                .clip(KitShape.full)
                 .background(MainBorderBase)
                 .skeletonShimmer()
         )

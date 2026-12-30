@@ -3,7 +3,6 @@ package com.bringyour.network.ui
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -13,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 
 /**
  * Says why a connect went back to Disconnected at once: Android declined the
@@ -34,7 +34,7 @@ internal fun VpnBlockedByAndroidPrompt() {
         text = { Text(stringResource(id = R.string.vpn_blocked_by_android)) },
         confirmButton = {
             if (settingsOpen) {
-                TextButton(
+                URTextButton(
                     onClick = {
                         app.vpnBlockedNoticeClosed()
                         runCatching { context.startActivity(vpnSettings) }
@@ -45,7 +45,7 @@ internal fun VpnBlockedByAndroidPrompt() {
             }
         },
         dismissButton = {
-            TextButton(onClick = { app.vpnBlockedNoticeClosed() }) {
+            URTextButton(onClick = { app.vpnBlockedNoticeClosed() }) {
                 Text(stringResource(id = R.string.close))
             }
         },

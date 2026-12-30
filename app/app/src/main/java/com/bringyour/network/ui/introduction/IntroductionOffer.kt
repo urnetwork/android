@@ -12,11 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,7 +29,9 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.ProGoldText
@@ -127,7 +127,7 @@ fun IntroductionOffer(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(16.dp),
+                .padding(KitSpace.l),
             verticalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
@@ -137,7 +137,7 @@ fun IntroductionOffer(
                         style = MaterialTheme.typography.bodyMedium,
                         color = ProGoldStrongText
                     )
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                 }
                 // the headline states the offer itself, 25% off the first year
                 // (it read "3 months of Pro, free", which sounds like a longer trial)
@@ -147,15 +147,15 @@ fun IntroductionOffer(
                     } else {
                         stringResource(id = R.string.get_pro)
                     },
-                    style = MaterialTheme.typography.headlineLarge
+                    style = MaterialTheme.typography.headlineSmall
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
                 if (alternative == null && trialOffered) {
                     TrialTimeline(presentation = presentation, freeTrialDays = freeTrialDays)
 
-                    Spacer(modifier = Modifier.height(24.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xl))
                 }
 
                 PlanCards(
@@ -172,11 +172,11 @@ fun IntroductionOffer(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
                 if (methodSlot != null) {
                     methodSlot.row()
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
 
                 URButton(
@@ -202,26 +202,22 @@ fun IntroductionOffer(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
 
                 if (alternative != null) {
                     PlanFinePrintLine(alternative.finePrint)
                 } else {
                     PlanTermsLine(presentation = presentation, selectedPlan = PlanType.YEARLY, freeTrialDays = freeTrialDays)
-                    Spacer(modifier = Modifier.height(4.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     PlanLegalLine()
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
 
-                TextButton(
-                    onClick = { decline(Sdk.OfferDeclineControlFreePlanLink) },
-                    colors = ButtonDefaults.textButtonColors(contentColor = TextMuted)
+                URTextButton(
+                    onClick = { decline(Sdk.OfferDeclineControlFreePlanLink) }
                 ) {
-                    Text(
-                        stringResource(id = R.string.continue_with_free_plan),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
+                    Text(stringResource(id = R.string.continue_with_free_plan))
                 }
             }
         }
@@ -244,13 +240,13 @@ fun TrialTimeline(
             detail = stringResource(id = R.string.offer_timeline_trial_starts),
             highlight = true
         )
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         TimelineRow(
             label = stringResource(id = R.string.offer_timeline_day, freeTrialDays - 2),
             detail = stringResource(id = R.string.offer_timeline_reminder),
             highlight = false
         )
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         TimelineRow(
             label = stringResource(id = R.string.offer_timeline_day, freeTrialDays),
             detail = stringResource(id = R.string.offer_timeline_first_charge, chargeAmount),

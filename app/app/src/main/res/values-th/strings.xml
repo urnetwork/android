@@ -992,7 +992,7 @@
     <string name="attached_queued">อยู่ในคิว</string>
     <string name="attached_switch_now">เปลี่ยนเป็นเริ่มทันที</string>
     <string name="attached_switch_queue">เปลี่ยนเป็นเข้าคิว</string>
-    <string name="attached_title">Harness ที่เชื่อมต่อ</string>
+    <string name="attached_title">harness ที่เชื่อมต่อ</string>
     <string name="attached_turn">ส่งหลังจบรอบนี้</string>
     <string name="attached_wait">รอคำตอบที่ %1$s</string>
     <string name="attached_withdraw">ถอนคำขอ</string>
@@ -7213,7 +7213,6 @@
     <string name="storage_restore_give_up_title">ล้มเลิกการกู้คืนนี้ไหม</string>
     <string name="storage_restore_giving_up">กำลังลบสิ่งที่กู้คืนไว้</string>
     <string name="storage_restore_in_use_app">อุปกรณ์นี้มีพื้นที่จัดเก็บอยู่แล้ว หรือโปรแกรมอื่นกำลังเปิดอยู่ ไม่มีอะไรเปลี่ยนแปลง</string>
-    <string name="storage_restore_indexer_app">ข้อมูลนี้ส่งออกจากตัวทำดัชนีพื้นที่จัดเก็บ จึงกู้คืนลงในอุปกรณ์นี้ไม่ได้</string>
     <string name="storage_restore_known_app">อุปกรณ์นี้อยู่ในข้อมูลที่ส่งออกชุดนี้อยู่แล้ว จึงกู้คืนที่นี่ไม่ได้</string>
     <string name="storage_restore_lapsed">คำขอนี้หมดอายุแล้ว ป้อนคำ 12 คำของคุณเพื่อขออีกครั้ง โดยจะเริ่มนับสามวันใหม่</string>
     <string name="storage_restore_made">ข้อมูลนี้ส่งออกเมื่อ %1$s ทุกอย่างที่ใหม่กว่านั้นจะหายไป</string>

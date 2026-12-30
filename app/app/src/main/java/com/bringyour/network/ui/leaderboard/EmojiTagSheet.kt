@@ -1,6 +1,10 @@
 package com.bringyour.network.ui.leaderboard
 
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import android.content.Context
 import android.content.res.Configuration
@@ -17,17 +21,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Backspace
 import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,16 +39,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.emoji2.emojipicker.EmojiPickerView
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.ppNeueBitBold
 import com.bringyour.network.ui.theme.SheetCardBackground
 import com.bringyour.network.ui.theme.URTheme
 import com.bringyour.sdk.Sdk
@@ -115,18 +116,15 @@ fun EmojiTagSheet(
     ) {
         Column(
             modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 24.dp)
+                .padding(horizontal = KitSpace.l)
+                .padding(bottom = KitSpace.xl)
         ) {
             Text(
                 stringResource(id = R.string.emoji_tag),
-                style = TextStyle(
-                    fontFamily = ppNeueBitBold,
-                    fontSize = 24.sp
-                )
+                style = KitType.heading
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 stringResource(id = R.string.emoji_tag_hint, maxCount),
@@ -134,7 +132,7 @@ fun EmojiTagSheet(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             // the draft: read-only, edited only through the keys below
             Row(
@@ -147,19 +145,19 @@ fun EmojiTagSheet(
                         .heightIn(min = 56.dp)
                         .background(
                             color = SheetCardBackground,
-                            shape = RoundedCornerShape(12.dp)
+                            shape = KitShape.group
                         )
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
+                        .padding(horizontal = KitSpace.l, vertical = KitSpace.s),
                     contentAlignment = Alignment.CenterStart
                 ) {
                     Text(
                         draft,
-                        fontSize = 28.sp,
+                        fontSize = KitType.heading.fontSize,
                         maxLines = 1,
                     )
                 }
 
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(KitSpace.xs))
 
                 IconButton(
                     onClick = { draft = EmojiTagEditor.dropLastEmoji(draft) },
@@ -182,7 +180,7 @@ fun EmojiTagSheet(
                 }
             }
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 supportingText,
@@ -190,7 +188,7 @@ fun EmojiTagSheet(
                 color = if (showsError || saveError != null) TextDanger else TextMuted
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             // the keyboard: emoji only. The picker takes its colors from the
             // night or day resources, so it is built on the configuration of
@@ -225,11 +223,11 @@ fun EmojiTagSheet(
                     .height(320.dp)
                     .background(
                         color = MainBorderBase,
-                        shape = RoundedCornerShape(12.dp)
+                        shape = KitShape.group
                     )
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -237,30 +235,26 @@ fun EmojiTagSheet(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (currentTag.isNotEmpty()) {
-                    TextButton(
+                    URTextButton(
                         onClick = onClear,
                         enabled = !isSaving
                     ) {
                         Text(stringResource(id = R.string.clear))
                     }
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                 }
 
-                TextButton(
-                    onClick = onDismiss,
-                    enabled = !isSaving
-                ) {
-                    Text(stringResource(id = R.string.cancel))
-                }
+                KitButton(
+                    KitAction(stringResource(id = R.string.cancel), enabled = !isSaving, onClick = onDismiss),
+                    KitWeight.Secondary,
+                )
 
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
 
-                Button(
-                    onClick = { if (canSave) onSave(normalized) },
-                    enabled = canSave
-                ) {
-                    Text(stringResource(id = R.string.save))
-                }
+                KitButton(
+                    KitAction(stringResource(id = R.string.save), enabled = canSave, onClick = { onSave(normalized) }),
+                    KitWeight.Primary,
+                )
             }
         }
     }

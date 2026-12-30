@@ -23,7 +23,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -35,6 +34,7 @@ import com.bringyour.network.location.MockLocationStatus
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.InfoIconWithOverlay
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -94,11 +94,11 @@ fun MockLocationSection(
                 InfoIconWithOverlay {
                     Column {
                         Text(stringResource(id = R.string.mock_location_guide_intro))
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         Text(stringResource(id = R.string.mock_location_disclosure_device_wide))
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         Text(stringResource(id = R.string.mock_location_disclosure_detectable))
-                        Spacer(modifier = Modifier.height(8.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.s))
                         Text(
                             stringResource(id = R.string.mock_location_guide_title),
                             color = BlueMedium,
@@ -159,12 +159,12 @@ fun MockLocationSection(
         )
 
         if (state.status == MockLocationStatus.ORPHANED) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clickable { navController.navigate(Route.MockLocationGuide) }
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -175,7 +175,7 @@ fun MockLocationSection(
                     // chevron below measures to zero width
                     modifier = Modifier.weight(1f),
                 )
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(KitSpace.xs))
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,

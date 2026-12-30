@@ -34,6 +34,13 @@ interface SidecarHost {
      */
     val help: StateFlow<SidecarHelp> get() = NoSidecarHelp
 
+    /**
+     * Whether this device is out of its network and still keeps the network's
+     * storage (SidecarAppHostSnapshot.signedOutStorage): the person can get to
+     * Storage, to export it, and to nothing else of the Sidecar.
+     */
+    val signedOutStorage: StateFlow<Boolean> get() = NoSignedOutStorage
+
     val events: SharedFlow<SidecarHostEvent>
 
     /** What the Developer screen shows beside the state. */
@@ -170,6 +177,8 @@ sealed interface SidecarHostState {
 data class SidecarHelp(val reasonId: String = "", val offline: Boolean = false)
 
 private val NoSidecarHelp: StateFlow<SidecarHelp> = MutableStateFlow(SidecarHelp())
+
+private val NoSignedOutStorage: StateFlow<Boolean> = MutableStateFlow(false)
 
 /**
  * The state the sdk's host names (sidecar_app_host.go's SidecarAppHost*). A

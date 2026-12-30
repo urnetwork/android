@@ -29,6 +29,7 @@ import androidx.glance.layout.padding
 import androidx.glance.layout.width
 import androidx.glance.text.Text
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.utils.formatBitRate
 import com.bringyour.network.widgets.render.ContractStackRenderer
 
@@ -104,7 +105,7 @@ internal fun ContractsContent(entry: WidgetEntry) {
                     )
                 }
             }
-            Spacer(GlanceModifier.height(6.dp))
+            Spacer(GlanceModifier.height(KitSpace.s))
             if (peers.isEmpty()) {
                 Box(modifier = GlanceModifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(
@@ -151,8 +152,8 @@ private val ratePaint by lazy { Paint(Paint.ANTI_ALIAS_FLAG).apply { typeface = 
 
 private fun layout(peer: WidgetContractPeerSnapshot, style: ContractStackRenderer.Style, compact: Boolean): CardLayout {
     val density = style.density
-    idPaint.textSize = 11f * density
-    ratePaint.textSize = 10f * density
+    idPaint.textSize = 12f * density
+    ratePaint.textSize = 12f * density
     val rate = if (0 < peer.bitRate) formatBitRate(peer.bitRate) else ""
     val headerWidth = idPaint.measureText(peer.id.take(ID_LENGTH)) / density +
         (if (rate.isEmpty()) 0f else 6f + ratePaint.measureText(rate) / density)
@@ -220,7 +221,7 @@ private fun PeerCard(card: CardLayout, style: ContractStackRenderer.Style) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(peer.id.take(ID_LENGTH), style = WidgetTheme.mono, maxLines = 1)
             if (card.rate.isNotEmpty()) {
-                Spacer(GlanceModifier.width(6.dp))
+                Spacer(GlanceModifier.width(KitSpace.s))
                 Text(card.rate, style = WidgetTheme.label, maxLines = 1)
             }
         }

@@ -42,11 +42,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
@@ -57,11 +54,15 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.kit.kitIconColors
+import com.bringyour.network.ui.components.LocalWindowLayout
 
 /**
  * The Extenders section of the account screen (EXTENDER.md K6): the three
@@ -156,7 +157,7 @@ fun ExtendersScreen(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = { navController.popBackStack() }) {
+                    IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                         Icon(
                             Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                             contentDescription = stringResource(id = R.string.back)
@@ -177,15 +178,15 @@ fun ExtendersScreen(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(PaddingValues(horizontal = 16.dp)),
+                .padding(PaddingValues(horizontal = KitSpace.l)),
         ) {
 
             Text(
                 stringResource(id = R.string.extender_settings),
-                style = TextStyle(fontSize = 16.sp, fontWeight = FontWeight.Medium),
+                style = KitType.body,
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             ExtenderSettingField(
                 label = stringResource(id = R.string.extender_dns_name),
@@ -195,7 +196,7 @@ fun ExtendersScreen(
                 enabled = viewModel.editable && changing == null,
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             ExtenderSettingField(
                 label = stringResource(id = R.string.gossip_url),
@@ -205,7 +206,7 @@ fun ExtendersScreen(
                 enabled = viewModel.editable && changing == null,
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             ExtenderSettingField(
                 label = stringResource(id = R.string.extender_hosts),
@@ -217,7 +218,7 @@ fun ExtendersScreen(
                 maxLines = 5,
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
 
             URButton(
                 onClick = {
@@ -235,7 +236,7 @@ fun ExtendersScreen(
                 Text(stringResource(id = R.string.save), style = style)
             }
 
-            Spacer(modifier = Modifier.height(32.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
             /**
              * The servers the space resolves its own names through ahead of
@@ -247,7 +248,7 @@ fun ExtendersScreen(
                 enabled = viewModel.editable && controlDohViewModel.editable && changing == null,
             )
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
 
             /**
              * Advanced: the legacy single private extender with its secret,
@@ -258,7 +259,7 @@ fun ExtendersScreen(
                     .fillMaxWidth()
                     .clickable { advancedExpanded = !advancedExpanded }
                     .expandableRow(expanded = advancedExpanded) { advancedExpanded = !advancedExpanded }
-                    .padding(vertical = 12.dp),
+                    .padding(vertical = KitSpace.m),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -278,18 +279,18 @@ fun ExtendersScreen(
 
                 Text(
                     stringResource(id = R.string.private_extender),
-                    style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Medium),
+                    style = KitType.detail,
                 )
 
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
 
                 Text(
                     stringResource(id = R.string.private_extender_hint),
-                    style = TextStyle(fontSize = 12.sp),
+                    style = KitType.caption,
                     color = TextFaint,
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 ExtenderSettingField(
                     label = stringResource(id = R.string.private_extender_ip),
@@ -299,7 +300,7 @@ fun ExtendersScreen(
                     enabled = changing == null,
                 )
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
                 ExtenderSettingField(
                     label = stringResource(id = R.string.private_extender_secret),
@@ -309,7 +310,7 @@ fun ExtendersScreen(
                     enabled = changing == null,
                 )
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
 
                 URButton(
                     onClick = {
@@ -326,7 +327,7 @@ fun ExtendersScreen(
                     Text(stringResource(id = R.string.save), style = style)
                 }
 
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
             }
 
             HorizontalDivider()
@@ -360,7 +361,7 @@ fun ExtendersScreen(
 
             HorizontalDivider()
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
         }
     }
 
@@ -396,29 +397,29 @@ private fun ResetExtendersDialog(
     FoldSafeBasicAlertDialog(
         onDismissRequest = onDismiss,
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
 
             Text(
                 stringResource(id = R.string.reset_extenders),
                 style = MaterialTheme.typography.headlineSmall
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 stringResource(id = R.string.reset_extenders_confirm),
                 style = MaterialTheme.typography.bodyLarge
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier.weight(1f)
                 ) { buttonTextStyle ->
                     Text(
@@ -486,7 +487,7 @@ private fun ExtenderActionRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = enabled && !processing, onClick = onClick)
-            .padding(vertical = 16.dp),
+            .padding(vertical = KitSpace.l),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -494,7 +495,7 @@ private fun ExtenderActionRow(
             text,
             color = if (enabled && !processing) Color.Unspecified else FaintMark,
         )
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(KitSpace.l))
         if (processing) {
             CircularProgressIndicator(
                 // the arrow's size, so the row keeps its height

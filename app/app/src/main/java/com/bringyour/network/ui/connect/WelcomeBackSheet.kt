@@ -13,7 +13,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -31,12 +30,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.SheetBackground
@@ -159,14 +159,14 @@ private fun WelcomeBackContent(
 ) {
     val highlightTextIds = highlights.mapNotNull { welcomeBackHighlightTextId(it) }
     val reasonTextIds = reasons.mapNotNull { reason -> welcomeBackReasonTextId(reason)?.let { reason to it } }
-    val headingStyle = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.SemiBold)
+    val headingStyle = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Bold)
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 32.dp)
+            .padding(horizontal = KitSpace.l)
+            .padding(bottom = KitSpace.xxl)
     ) {
         Text(
             stringResource(id = R.string.reengage_welcome_back_title),
@@ -174,7 +174,7 @@ private fun WelcomeBackContent(
             modifier = Modifier.semantics { heading() },
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         if (highlightTextIds.isEmpty()) {
             Text(
@@ -190,7 +190,7 @@ private fun WelcomeBackContent(
                 modifier = Modifier.semantics { heading() },
             )
             for (textId in highlightTextIds) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = textId),
                     style = MaterialTheme.typography.bodyMedium,
@@ -199,13 +199,13 @@ private fun WelcomeBackContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xl))
 
         URButton(onClick = onConnect) { buttonTextStyle ->
             Text(stringResource(id = R.string.connect), style = buttonTextStyle)
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xxl))
 
         Text(
             stringResource(id = R.string.reengage_welcome_back_reasons_title),
@@ -214,7 +214,7 @@ private fun WelcomeBackContent(
             modifier = Modifier.semantics { heading() },
         )
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
 
         Text(
             stringResource(id = R.string.reengage_welcome_back_reasons_hint),
@@ -222,7 +222,7 @@ private fun WelcomeBackContent(
             color = TextMuted,
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         if (answered) {
             Text(
@@ -231,13 +231,13 @@ private fun WelcomeBackContent(
                 color = TextPrimary,
             )
         } else {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
                 for ((reason, textId) in reasonTextIds) {
                     // an answer is a sentence: the body type, which wraps
                     // in any language, rather than the buttons' display face
                     URButton(
                         onClick = { onReason(reason) },
-                        style = ButtonStyle.OUTLINE,
+                        style = ButtonStyle.SECONDARY,
                         modifier = Modifier.fillMaxWidth(),
                     ) { _ ->
                         Text(
@@ -250,9 +250,9 @@ private fun WelcomeBackContent(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
-        TextButton(
+        URTextButton(
             onClick = onNotNow,
             modifier = Modifier.align(Alignment.CenterHorizontally),
         ) {

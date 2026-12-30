@@ -33,11 +33,11 @@ func storageMoveEnclaveRead(t *testing.T, name string) string {
 
 func TestStorageMoveReadsItsEnclaveWhenUnlockComes(t *testing.T) {
 	for _, one := range []struct{ file, what, want string }{
-		{"StorageMoveScreen.kt", "whether the move offers Unlock", `val unlocks = offered.any { it.unlocks }`},
+		{"StorageMoveScreen.kt", "whether the move offers Unlock", `val unlocks = offered.any { it.unlocksEnclave }`},
 		{"StorageMoveScreen.kt", "one reading for each time that Unlock comes", `LaunchedEffect(unlocks) { if (unlocks) enclaveActions.refresh() }`},
-		{"StorageMoveScreen.kt", "what Unlock waits for", `if (it.unlocks) it.copy(enabled = it.enabled && enclave?.canUnlock == true) else it`},
-		{"StorageMoveScreen.kt", "the page's own enclave", `StorageMoveFrame(ui, host, actions, onBack, links, enclave.shownEnclave(), enclave)`},
-		{"StorageEnclave.kt", "the reading on its way to the sdk", `override fun refresh() { enclave.controller?.refresh() }`},
+		{"StorageMoveScreen.kt", "what Unlock waits for", `it.unlocksEnclave -> it.copy(enabled = it.enabled && enclave?.unlocks == true)`},
+		{"StorageMoveScreen.kt", "the page's own enclave", `enclave = viewModel.enclave.shown(), enclaveActions = rememberEnclaveActions(viewModel.enclave),`},
+		{"StorageEnclave.kt", "the reading on its way to the sdk", `override fun refresh() { page.controller?.refresh() }`},
 	} {
 		if !strings.Contains(storageMoveEnclaveRead(t, one.file), one.want) {
 			t.Errorf("%s doesn't have %s: %s", one.file, one.what, one.want)
@@ -45,16 +45,16 @@ func TestStorageMoveReadsItsEnclaveWhenUnlockComes(t *testing.T) {
 	}
 }
 
-// Move storage stands where the storage has to leave a computer: on the card of an enclave that soon can't hold it, over
+// Move storage stands where the storage has to leave a computer: on the line of an enclave that soon can't hold it, over
 // Storage and over a session, and in the Delete sheet of a cloud machine that holds it. No move stands there yet, so the
 // move's page has to look for a device that can take it (DESIGN-UI ST13, ST15, D-UI-11). Opened for nothing, it said
 // "Nothing to move". A move that runs already is shown all the same.
 func TestMoveStorageOffersTheDevicesThatCanTakeIt(t *testing.T) {
 	for _, one := range []struct{ file, what, want string }{
-		{"StorageScreen.kt", "the enclave's card over Storage", `storageEnclaveNotice(enclave, links.cloudMachine, links.moveToDevice)`},
+		{"StorageScreen.kt", "the enclave's line over Storage", `StorageEnclaveLine(enclave, enclaveActions, onMove = links.moveToDevice, onMachine = links.cloudMachine)`},
 		{"../../MainNavHost.kt", "Storage's way to another device", `moveToDevice = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },`},
 		{"../../MainNavHost.kt", "the Delete sheet of a cloud machine", `navController.navigate(Route.CloudSetup(CloudEntry.of(kindId).name, key)) }, moveStorage = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },`},
-		{"../../bot/run/BotRunNavigation.kt", "the enclave's card over a session", `storageMove = { navigate(Route.StorageMove(MOVE_TO_DEVICE)) },`},
+		{"../../bot/run/BotRunNavigation.kt", "the enclave's line over a session", `moveStorage = { navigate(Route.StorageMove(MOVE_TO_DEVICE)) },`},
 		{"StorageMoveScreen.kt", "the search for a device", `MOVE_TO_DEVICE -> controller?.lookForDevice()`},
 	} {
 		if !strings.Contains(storageMoveEnclaveRead(t, one.file), one.want) {

@@ -27,10 +27,13 @@ internal fun ViewModel.takeoutPage(
     host: SidecarHost,
     access: SidecarSdkAccess,
     resolver: ContentResolver,
+    // false where a page shows nothing of it: it opens nothing then
+    wanted: Boolean = true,
 ): SidecarPage<*, SidecarTakeoutViewController, TakeoutUi> = sidecarPage(
     host,
     access,
     { sidecar, api ->
+        if (!wanted) return@sidecarPage null
         sidecar.storage()?.setFolders(DocumentFolders(resolver))
         sidecar.openTakeoutViewController(api)
     },

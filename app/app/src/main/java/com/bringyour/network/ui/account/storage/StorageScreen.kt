@@ -7,6 +7,7 @@ import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.bot.balance.StorageKept
@@ -34,11 +34,13 @@ import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitDot
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
+import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitPanes
 import com.bringyour.network.ui.kit.KitProgress
 import com.bringyour.network.ui.kit.KitProgressLines
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitStaleLine
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
@@ -73,7 +75,7 @@ internal class StorageLinks(
     val chooseIndexer: (() -> Unit)? = null,
     // CL10, for storage on a machine in the person's own cloud
     val cloudMachines: () -> Unit = {},
-    // one of those machines, by its key
+    // the page of one of them, by its key
     val cloudMachine: (key: String) -> Unit = {},
     // moves this network's storage to URnetwork, as Pro includes it
     val moveToHosted: () -> Unit = {},
@@ -113,7 +115,6 @@ internal fun StorageScreen(
     // the key of the repository whose page another page leads to, "" for none
     wantedPage: String = "",
     onPageOpened: () -> Unit = {},
-    enclave: StorageEnclaveViewModel = hiltViewModel(),
 ) {
     val page = viewModel.storage
     val host by viewModel.hostState.collectAsState()
@@ -160,18 +161,25 @@ internal fun StorageScreen(
             }
         }
     }
+    val shown = page.shown()
+    // the sdk ends that page once the storage is gone, the person has signed out or the device is in a network again
+    val ended = viewModel.signedOut && shown?.read?.shown?.body == KitBody.NotAllowed
+    LaunchedEffect(ended) {
+        if (ended) onBack()
+    }
     StorageFrame(
-        page.shown(), host, actions, links, onBack,
+        shown, host, actions, links, onBack,
         left = viewModel.left.shown().orEmpty(),
         takeout = viewModel.takeout.shown(),
         compiler = viewModel.compiler.shown(),
+        enclave = viewModel.enclave.shown(),
+        enclaveActions = rememberEnclaveActions(viewModel.enclave),
         wantsRepository = wantsRepository,
         onRepositoryOpened = onRepositoryOpened,
         wantsExport = wantsExport,
         onExportOpened = onExportOpened,
         wantedPage = wantedPage,
         onPageOpened = onPageOpened,
-        enclave = storageEnclaveNotice(enclave, links.cloudMachine, links.moveToDevice),
     ) { row, new, close -> RepositoryPage(viewModel, row, new, close) }
 }
 
@@ -192,6 +200,9 @@ internal fun StorageFrame(
     // the readable copy, null until it is known: its row is there all the same
     takeout: TakeoutUi? = null,
     compiler: GoCompilerUi? = null,
+    // the storage's enclave, null until something is known of it
+    enclave: StorageEnclaveUi? = null,
+    enclaveActions: StorageEnclaveActions = object : StorageEnclaveActions {},
     // another page leads to "New repository"
     wantsRepository: Boolean = false,
     onRepositoryOpened: () -> Unit = {},
@@ -201,8 +212,6 @@ internal fun StorageFrame(
     // another page leads to a repository's, by its key
     wantedPage: String = "",
     onPageOpened: () -> Unit = {},
-    // what is said of a storage in an enclave, null for nothing
-    enclave: (@Composable () -> Unit)? = null,
     // the page of one repository, which the Team's part belongs to
     repositoryPage: @Composable (row: Repository, onNew: () -> Unit, onClose: () -> Unit) -> Unit = { row, _, close ->
         RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
@@ -245,7 +254,7 @@ internal fun StorageFrame(
             else -> null
         },
         onCloseDetail = { open = "" },
-        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }, enclave = enclave) { open = it } },
+        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }, enclave = enclave, enclaveActions = enclaveActions) { open = it } },
     )
     val repositories = ui?.repositories
     form?.let { begins -> if (repositories != null) RepositorySheet(repositories, begins, actions) { form = null } }
@@ -265,7 +274,8 @@ private fun StorageList(
     takeout: TakeoutUi?,
     // null where none was downloaded
     compiler: GoCompilerUi?,
-    enclave: (@Composable () -> Unit)?,
+    enclave: StorageEnclaveUi?,
+    enclaveActions: StorageEnclaveActions,
     onOpen: (String) -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -278,13 +288,17 @@ private fun StorageList(
     val thisDevice = stringResource(R.string.manage_devices_this_device)
     val leftWords = leftStorageWords()
     // what this page can't show at all is said once
-    val repositories = ui?.repositories?.takeIf { read.shown.body == KitBody.Content || read.shown.body == KitBody.Failed }
+    // out of the network the page is where the storage is, why, and the export: nothing on it leads to another page
+    val signedOut = ui?.apartId == Sdk.SidecarStorageApartSignedOut
+    val repositories = ui?.repositories?.takeIf { !signedOut && (read.shown.body == KitBody.Content || read.shown.body == KitBody.Failed) }
     val repositoryWords = repositories?.let { repositoriesWords(it, host) }
     KitScreen(title = stringResource(R.string.account_storage), onBack = onBack) {
         KitColumn {
+            // over the page's own read too: it can fail for this very reason
+            if (enclave != null && enclave.says) {
+                block("enclave") { StorageEnclaveLine(enclave, enclaveActions, onMove = links.moveToDevice, onMachine = links.cloudMachine) }
+            }
             ui?.planEnd?.let { end -> block("plan-end") { StoragePlanEndCard(end, links.planEnd) } }
-            // over the read, which fails while the enclave is locked
-            if (enclave != null) block("enclave") { enclave() }
             // it is tried again by itself, so there is nothing to press
             if (notOpen != null) block("not-open") { KitMessage(notOpen, inCard = true) }
             if (notice != null) {
@@ -304,7 +318,7 @@ private fun StorageList(
                 } else if (ui.where == null) {
                     block("where") { KitMessage(unread, action = KitAction(stringResource(R.string.retry), onClick = actions::refresh)) }
                 } else {
-                    group("where") { WhereRow(ui.where, ui.sync, links.cloudMachines) }
+                    group("where") { WhereRow(ui.where, ui.sync, links.cloudMachines.takeUnless { signedOut }) }
                 }
                 if (ui.joinStateId.isNotEmpty()) {
                     group("join") {
@@ -318,6 +332,7 @@ private fun StorageList(
                     }
                 }
                 about.forEach { note(it) }
+                apart(ui)
                 if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
                 if (ui.part != null || ui.backup != null || compiler != null) {
                     title(thisDevice, key = "part-title")
@@ -328,7 +343,7 @@ private fun StorageList(
                     }
                 }
                 if (0 < ui.unsentCount) unsent(ui.unsentCount, links.unsent)
-                oldVersions(links.oldVersions)
+                if (!signedOut) oldVersions(links.oldVersions)
                 val choose = links.chooseIndexer.takeIf { ui.canChooseIndexer }
                 group("more") {
                     if (ui.canPair) {
@@ -361,7 +376,7 @@ private fun StorageList(
                     if (ui.canMoveToHosted) KitRow(stringResource(R.string.storage_move_to_urnetwork), end = KitEnd.Go(), onClick = links.moveToHosted)
                     if (ui.canMoveHome) KitRow(stringResource(R.string.storage_home_row), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = links.moveHome)
                     if (ui.canMoveToDevice) KitRow(stringResource(R.string.storage_device_row), titleLines = KIT_WHOLE, end = KitEnd.Go(), onClick = links.moveToDevice)
-                    TakeoutRow(takeout, links.takeout)
+                    if (!signedOut) TakeoutRow(takeout, links.takeout)
                     if (ui.canExport) {
                         KitRow(
                             title = stringResource(R.string.programs_export),
@@ -375,7 +390,7 @@ private fun StorageList(
                 }
             }
             // these are there also while the rest of the page can't be read
-            if (read.shown.body != KitBody.Content && !read.isLoading) {
+            if (!signedOut && read.shown.body != KitBody.Content && !read.isLoading) {
                 oldVersions(links.oldVersions)
                 group("takeout") { TakeoutRow(takeout, links.takeout) }
                 if (compiler != null) group("compiler") { GoCompilerRow(compiler, actions::removeCompiler) }
@@ -393,6 +408,31 @@ private fun StorageList(
 @Composable
 private fun TakeoutRow(takeout: TakeoutUi?, onOpen: () -> Unit) =
     KitRow(stringResource(R.string.takeout_title), titleLines = KIT_WHOLE, supporting = takeoutLine(takeout), end = KitEnd.Go(), onClick = onOpen)
+
+/**
+ * Why this device is apart from its network's storage. One that keeps a storage
+ * of its own has the row that brings its files in, and no sentence that it
+ * can't (owner decision 1593). A reason that this app doesn't know says nothing.
+ */
+private fun KitColumnScope.apart(ui: StorageUi) {
+    val words = when (ui.apartId) {
+        Sdk.SidecarStorageApartSignedOut -> R.string.storage_apart_signed_out
+        Sdk.SidecarStorageApartFurther -> R.string.storage_apart_further
+        Sdk.SidecarStorageApartSomeLeft -> R.string.storage_apart_some_left
+        else -> return
+    }
+    block("apart") {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
+            KitNote(stringResource(words))
+            if (ui.apartId != Sdk.SidecarStorageApartSomeLeft) return@Column
+            for (name in ui.apartNames) KitNote(pageName(name))
+            if (0 < ui.apartMoreCount) {
+                val count = ui.apartMoreCount.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
+                KitNote(pluralStringResource(R.plurals.storage_copy_take_over_missing_more, count, count))
+            }
+        }
+    }
+}
 
 private fun KitColumnScope.unsent(count: Long, onOpen: () -> Unit) = group("unsent") {
     val shown = count.coerceAtMost(Int.MAX_VALUE.toLong()).toInt()
@@ -444,8 +484,9 @@ internal fun storageNotice(noticeId: String, text: String): String? = when (noti
 }
 
 @Composable
-private fun WhereRow(where: StoragePlace, sync: StorageSync?, onCloudMachines: () -> Unit) {
+private fun WhereRow(where: StoragePlace, sync: StorageSync?, onCloudMachines: (() -> Unit)?) {
     val inCloud = where.id == Sdk.SidecarStorageWhereCloudVm || where.id == Sdk.SidecarStorageWhereCloudEnclave
+    val opens = onCloudMachines.takeIf { inCloud }
     KitRow(
         title = when (where.id) {
             Sdk.SidecarStorageWhereHosted -> stringResource(R.string.storage_hosted)
@@ -462,8 +503,8 @@ private fun WhereRow(where: StoragePlace, sync: StorageSync?, onCloudMachines: (
             ),
             sync?.let { storageSyncLine(it) },
         ),
-        end = if (inCloud) KitEnd.Go() else KitEnd.None,
-        onClick = if (inCloud) onCloudMachines else null,
+        end = if (opens != null) KitEnd.Go() else KitEnd.None,
+        onClick = opens,
     )
 }
 
@@ -652,6 +693,7 @@ private fun ExportPane(ui: StorageUi, actions: StorageActions, onClose: () -> Un
                     }
                 }
             }
+            if (export != null && !running && !failed && 0 < export.leftOutCount) block("left-out") { StorageLeftOut() }
             if (running) note(open, key = "open")
         }
     }

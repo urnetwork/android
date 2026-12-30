@@ -67,6 +67,7 @@ import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.account.storage.storageLineText
+import com.bringyour.sdk.Sdk
 
 /**
  * The migration bar (ST1): one line above every tab's content while something
@@ -130,18 +131,16 @@ internal fun ShellLine(words: String, act: KitAction?, color: Color = Color.Unsp
 
 /**
  * On top of Burner and Storage, what is lost with this device alone. Where a
- * recovery code would help, the line leads to the page that makes one, and
- * where a second device would, to the person's devices. It can't be dismissed,
- * and goes once something else could bring the person back.
+ * recovery code or another device would help, the line leads there. It can't
+ * be dismissed, and goes once something else could bring the person back.
  */
 @Composable
-internal fun ShellWarningLine(warningId: String, onCreateCode: () -> Unit, onDevices: () -> Unit) {
-    val words = shellWarningWord(warningId)
-    if (words == 0) return
-    val open = when (warningId) {
-        "only_device" -> onCreateCode
-        "only_enclave" -> onDevices
-        else -> null
+internal fun ShellWarningLine(warningId: String, onCreateCode: () -> Unit, onAddDevice: () -> Unit = {}) {
+    val (words, act) = when (warningId) {
+        Sdk.SidecarShellWarningOnlyDevice -> R.string.only_device_hosted to onCreateCode
+        Sdk.SidecarShellWarningOnlyEnclave -> R.string.only_device_enclave to onAddDevice
+        Sdk.SidecarShellWarningOnlyStore -> R.string.only_device_store to null
+        else -> return
     }
     KitFrame(KitSurface.Page) {
         Surface(color = kitCardColor(), modifier = Modifier.fillMaxWidth()) {
@@ -149,20 +148,11 @@ internal fun ShellWarningLine(warningId: String, onCreateCode: () -> Unit, onDev
                 title = stringResource(words),
                 titleLines = KIT_WHOLE,
                 titleStyle = KitType.detail,
-                end = if (open != null) KitEnd.Go() else KitEnd.None,
-                onClick = open,
+                end = if (act != null) KitEnd.Go() else KitEnd.None,
+                onClick = act,
             )
         }
     }
-}
-
-/** The sentence of a warning, 0 for one that this app doesn't know. */
-@StringRes
-internal fun shellWarningWord(warningId: String): Int = when (warningId) {
-    "only_device" -> R.string.only_device_hosted
-    "only_store" -> R.string.only_device_store
-    "only_enclave" -> R.string.only_device_enclave
-    else -> 0
 }
 
 @StringRes
@@ -240,6 +230,7 @@ internal fun ShellTabName(name: String, spoken: String = name) {
 internal const val SHELL_TAB_DOT = "shell-tab-dot"
 
 private const val TAB_NAME_MAX_FONT_SCALE = 1.3f
+// under the guide's smallest text only where a long name meets the largest text: whole is better than cut
 private val TAB_NAME_MIN_FONT_SIZE = 8.sp
 
 /** The top-level tabs in this window: at its side or below, and how each is drawn. */
@@ -291,10 +282,10 @@ internal fun shellNavigationFor(window: WindowLayout, titled: Boolean, tabs: Int
     }
 }
 
-private val SMALL_TAB_ICON = 24.dp
+private val SMALL_TAB_ICON = KitSpace.icon
 
 /** The least height that Material gives a rail's tab by itself. */
-private val RAIL_TAB = 56.dp
+private val RAIL_TAB = KitSpace.row
 
 /**
  * [tab]'s [name] as a screen reader says it: with the busy dot's word while its area works, and the word of the dot of

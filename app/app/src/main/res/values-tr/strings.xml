@@ -7213,7 +7213,6 @@
     <string name="storage_restore_give_up_title">Bu geri yüklemeden vazgeçilsin mi?</string>
     <string name="storage_restore_giving_up">Geri yüklenenler kaldırılıyor</string>
     <string name="storage_restore_in_use_app">Bu cihazda zaten depolama var ya da başka bir program onu açık tutuyor. Hiçbir şey değişmedi.</string>
-    <string name="storage_restore_indexer_app">Bu dışa aktarım bir depolama dizinleyicisinden geliyor. Bu cihaza geri yüklenemez.</string>
     <string name="storage_restore_known_app">Bu cihaz zaten bu dışa aktarımda, bu yüzden burada geri yüklenemez.</string>
     <string name="storage_restore_lapsed">Bu isteğin süresi doldu. Yeniden istemek için 12 kelimenizi girin. Üç gün baştan başlar.</string>
     <string name="storage_restore_made">Bu dışa aktarım %1$s tarihinde yapıldı. Daha yeni olan her şey kaybolacak.</string>

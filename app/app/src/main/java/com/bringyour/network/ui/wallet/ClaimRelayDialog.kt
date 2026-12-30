@@ -2,7 +2,6 @@ package com.bringyour.network.ui.wallet
 
 import android.content.Intent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -13,7 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
@@ -32,21 +30,20 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.gravityCondensedFamily
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
 import java.time.Instant
@@ -93,17 +90,17 @@ fun SnClaimRelaySection(
                     tint = BlueMedium,
                     modifier = Modifier.size(18.dp),
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 Text(
                     stringResource(id = R.string.sn_claim_relay_for_you),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = KitType.strong),
                 )
             }
         }
         if (!inDialog && status.showsClaimed) {
             // nothing is left to claim: what URnetwork's claim paid, where it
             // landed, its transaction, and when Claim now is back
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
             SnClaimRelayClaimed(
                 status = status,
                 shortSs58 = shortSs58,
@@ -113,7 +110,7 @@ fun SnClaimRelaySection(
             return@Column
         }
         if (0 < status.claimableRao) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Row(verticalAlignment = Alignment.Top) {
                 if (inDialog) {
                     // the dialog's rows carry the Pending pill
@@ -126,12 +123,12 @@ fun SnClaimRelaySection(
                 } else {
                     SnClaimRelayPill(stringResource(id = R.string.pending_data_key))
                 }
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 SnClaimRelayReason(status = status, modifier = Modifier.weight(1f))
             }
         }
         if (!inDialog) {
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             if (status.relayClaims) {
                 URButton(
                     onClick = onClaimNow,
@@ -271,7 +268,7 @@ private fun snClaimNowDate(millis: Long): String {
 
 @Composable
 private fun SnClaimRelayNote(text: String, centered: Boolean = false) {
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     if (centered) {
         Text(
             text,
@@ -293,13 +290,13 @@ private fun SnClaimRelayNote(text: String, centered: Boolean = false) {
 private fun SnClaimRelayReasonTitle(text: String) {
     Text(
         text,
-        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = KitType.strong),
     )
 }
 
 @Composable
 private fun SnClaimRelayReasonDetail(text: String) {
-    Spacer(modifier = Modifier.height(2.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xs))
     Text(
         text,
         style = MaterialTheme.typography.bodyMedium,
@@ -313,9 +310,9 @@ internal fun SnClaimRelayPill(text: String, color: Color = TextMuted) {
     Text(
         text,
         modifier = Modifier
-            .background(color.copy(alpha = 0.2f), RoundedCornerShape(50))
-            .padding(horizontal = 8.dp, vertical = 2.dp),
-        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+            .background(color.copy(alpha = 0.14f), KitShape.full)
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs),
+        style = MaterialTheme.typography.bodySmall.copy(fontWeight = KitType.strong),
         color = if (color == TextMuted) Color.Unspecified else color,
     )
 }
@@ -329,7 +326,7 @@ private fun SnClaimRelayTransactionLink(url: String) {
             .clickable {
                 runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri())) }
             }
-            .padding(vertical = 4.dp)
+            .padding(vertical = KitSpace.xs)
             .testTag(EARNINGS_CLAIM_RELAY_TRANSACTION_TAG),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -338,7 +335,7 @@ private fun SnClaimRelayTransactionLink(url: String) {
             style = MaterialTheme.typography.bodyMedium,
             color = BlueMedium,
         )
-        Spacer(modifier = Modifier.width(4.dp))
+        Spacer(modifier = Modifier.width(KitSpace.xs))
         Icon(
             Icons.AutoMirrored.Filled.OpenInNew,
             contentDescription = null,
@@ -366,9 +363,8 @@ private fun SnClaimRelayClaimed(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Green.copy(alpha = 0.08f), RoundedCornerShape(8.dp))
-            .border(1.dp, Green.copy(alpha = 0.6f), RoundedCornerShape(8.dp))
-            .padding(12.dp)
+            .background(Green.copy(alpha = 0.14f), KitShape.small)
+            .padding(KitSpace.m)
             .testTag(EARNINGS_CLAIM_RELAY_CLAIMED_TAG),
         verticalAlignment = Alignment.Top,
     ) {
@@ -378,7 +374,7 @@ private fun SnClaimRelayClaimed(
             tint = Green,
             modifier = Modifier.size(18.dp),
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Column(modifier = Modifier.weight(1f)) {
             if (0 < status.claimAmountRao && status.coldkeySs58.isNotEmpty()) {
                 Text(
@@ -392,7 +388,7 @@ private fun SnClaimRelayClaimed(
             } else {
                 Text(
                     stringResource(id = R.string.claim_confirmed),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = KitType.strong),
                     color = Green,
                 )
             }
@@ -430,7 +426,7 @@ private fun SnClaimRelayRows(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 val pool = snLedgerPoolNameText(snLedgerPoolName(row.pool, pools))
@@ -445,7 +441,7 @@ private fun SnClaimRelayRows(
                         formatAlpha(amountRao),
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                 }
                 when (snClaimRelayRowStatus(row, transferFloorRao)) {
                     SnClaimRelayRowStatus.CLAIMED ->
@@ -465,7 +461,7 @@ private fun SnClaimRelayRows(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(vertical = 6.dp),
+                    .padding(vertical = KitSpace.s),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
@@ -473,7 +469,7 @@ private fun SnClaimRelayRows(
                     modifier = Modifier.weight(1f),
                     style = MaterialTheme.typography.bodyMedium,
                 )
-                Spacer(modifier = Modifier.width(8.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
                 Text(
                     stringResource(id = R.string.sn_ledger_pool_unavailable),
                     style = MaterialTheme.typography.bodyMedium,
@@ -500,7 +496,7 @@ internal fun SnClaimRelayTilePools(
     if (rows.isEmpty() && status.unavailablePools.isEmpty()) {
         return
     }
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     SnClaimRelayRows(
         rows = rows,
         formatAlpha = formatAlpha,
@@ -545,7 +541,7 @@ fun ClaimRelayDialog(
         ) {
             Text(
                 stringResource(id = R.string.claim_alpha_title),
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.headlineSmall
             )
             Text(
                 stringResource(id = R.string.sn_ledger_title),
@@ -553,7 +549,7 @@ fun ClaimRelayDialog(
                 color = TextMuted
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             if (status != null && !status.unavailable) {
                 // with none of the coldkey's pools read there is no total, only the unavailable rows
@@ -565,16 +561,11 @@ fun ClaimRelayDialog(
                     )
                     Text(
                         formatAlpha(status.claimableRao),
-                        style = TextStyle(
-                            fontFamily = gravityCondensedFamily,
-                            fontWeight = FontWeight(900),
-                            fontSize = 40.sp,
-                            color = TextPrimary
-                        )
+                        style = KitType.figure.copy(color = TextPrimary)
                     )
                 }
                 if (status.coldkeySs58.isNotEmpty()) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.sn_claim_relay_lands_on, shortSs58(status.coldkeySs58)),
                         style = MaterialTheme.typography.bodyMedium,
@@ -582,7 +573,7 @@ fun ClaimRelayDialog(
                 }
                 val rows = snClaimRelayRows(status)
                 if (rows.isNotEmpty() || status.unavailablePools.isNotEmpty()) {
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.m))
                     SnClaimRelayRows(
                         rows = rows,
                         formatAlpha = formatAlpha,
@@ -595,19 +586,19 @@ fun ClaimRelayDialog(
                 if (claimed) {
                     // 4d: the claimed banner, its transaction where no row
                     // links it, then Done, and when Claim now is back
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.m))
                     SnClaimRelayClaimed(
                         status = status,
                         shortSs58 = shortSs58,
                         txUrl = if (rows.any { it.showsClaimed && it.claimTxUrl.isNotEmpty() }) "" else status.claimTxUrl,
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     URButton(onClick = onDismiss) { buttonTextStyle ->
                         Text(stringResource(id = R.string.done), style = buttonTextStyle)
                     }
                     SnClaimRelayAgainOn(status = status, centered = true)
                 } else {
-                    Spacer(modifier = Modifier.height(12.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.m))
                     SnClaimRelaySection(
                         status = status,
                         onClaimNow = {},
@@ -616,14 +607,14 @@ fun ClaimRelayDialog(
                         shortSs58 = shortSs58,
                         inDialog = true,
                     )
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                     when (outcome) {
                         SnClaimNowOutcome.Requested -> {
                             Text(
                                 snClaimNowQueuedText(status),
                                 style = MaterialTheme.typography.bodyMedium,
                             )
-                            Spacer(modifier = Modifier.height(12.dp))
+                            Spacer(modifier = Modifier.height(KitSpace.m))
                             URButton(onClick = {}, enabled = false) { buttonTextStyle ->
                                 Text(stringResource(id = R.string.sn_claim_relay_queued_button), style = buttonTextStyle)
                             }
@@ -672,12 +663,12 @@ fun ClaimRelayDialog(
                 )
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             BittensorFundsDisclaimerText(disclaimer = fundsDisclaimer, boxed = true)
             // the claimed state's Done closes it
             if (!claimed) {
-                Spacer(modifier = Modifier.height(16.dp))
-                URButton(onClick = onDismiss, style = ButtonStyle.OUTLINE) { buttonTextStyle ->
+                Spacer(modifier = Modifier.height(KitSpace.l))
+                URButton(onClick = onDismiss, style = ButtonStyle.SECONDARY) { buttonTextStyle ->
                     Text(stringResource(id = R.string.close), style = buttonTextStyle)
                 }
             }

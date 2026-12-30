@@ -59,9 +59,21 @@ sealed class VerifySendNotice {
     }
 }
 
+/** How every route of the verify screen begins. */
+internal const val VERIFY_ROUTE_PREFIX = "verify/"
+
+/**
+ * Whether the person left the verify step for good, by [currentRoute], the route the
+ * sign-in screens show as the step goes away: they went back, or [closing] the app.
+ * The step still stands where the system only makes the activity anew (a rotation,
+ * or its memory taken back while the person reads the code in another app).
+ */
+internal fun leftVerifyStep(currentRoute: String?, closing: Boolean): Boolean =
+    closing || currentRoute?.startsWith(VERIFY_ROUTE_PREFIX) != true
+
 /** The verify screen route, carrying the send error of the login or sign-up that opened it. */
 fun verifyRoute(userAuth: String, sendError: VerifySendError?): String {
-    val route = "verify/${Uri.encode(userAuth)}"
+    val route = "$VERIFY_ROUTE_PREFIX${Uri.encode(userAuth)}"
     if (sendError == null) {
         return route
     }

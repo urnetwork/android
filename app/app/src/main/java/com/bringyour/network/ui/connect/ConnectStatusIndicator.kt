@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.AnimatedEllipsis
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.ConnectDisplayState
 import com.bringyour.network.ui.shared.models.ConnectDotTone
 import com.bringyour.network.ui.shared.models.ConnectStatus
@@ -228,7 +229,7 @@ fun ConnectStatusIndicator(
                 ),
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             Text(text)
 
@@ -238,7 +239,7 @@ fun ConnectStatusIndicator(
 
             // the caret says the provider count opens the provider details
             if (showProviderLocations != null) {
-                Spacer(modifier = Modifier.width(2.dp))
+                Spacer(modifier = Modifier.width(KitSpace.xs))
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
                     contentDescription = null,

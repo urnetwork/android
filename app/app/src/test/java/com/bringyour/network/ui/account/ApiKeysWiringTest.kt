@@ -152,7 +152,7 @@ class ApiKeysWiringTest {
         val row = between(screen, "private fun ApiKeyRow(", "\n}\n")
         // deleting has no other path, so the row shows a button besides the swipe
         assertTrue(row.contains("RowRemoveControl.Button in apiKeyRemoveControls"))
-        assertTrue(row.contains("IconButton(onClick = onDelete)"))
+        assertTrue(row.contains("IconButton(onClick = onDelete, colors = kitIconColors())"))
         assertTrue(row.contains("contentDescription = deleteLabel,"))
         val swipe = between(row, "SwipeToRevealRow(", "content = content,")
         assertTrue(swipe.contains("onAction = onDelete,"))

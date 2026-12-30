@@ -3,6 +3,7 @@ package com.bringyour.network.ui.bot.goapps
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -13,6 +14,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.bytes
 import com.bringyour.network.ui.components.DialogColor
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
+import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAskedWords
 import com.bringyour.network.ui.kit.KitButton
@@ -45,7 +47,7 @@ internal fun ToolsQuestion(build: GoAppBuild, actions: GoAppActions) {
     val body = stringResource(if (build.toolsOutsideStore) R.string.go_app_tools_outside else R.string.go_app_tools_first, size)
     val asked = rememberKitAsked(title + "\n" + body)
     KitFrame(KitSurface.Sheet) {
-        Column(Modifier.fillMaxWidth().padding(KitSpace.edge)) {
+        Column(Modifier.widthIn(max = KitSpace.dialogWidth).fillMaxWidth().padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
             KitAskedWords(asked, DialogColor, Modifier.weight(1f, fill = false), gap = 0.dp) {
                 KitText(title, KitType.heading, TextPrimary, Modifier.semantics { heading() })
                 KitText(body, KitType.body, TextPrimary, Modifier.padding(vertical = KitSpace.s))

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +27,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.ReferralGold
 import com.bringyour.network.ui.theme.ReferralGoldInk
 import com.bringyour.network.ui.theme.ReferralGoldPale
@@ -56,7 +57,7 @@ fun ReferralRoyalToast(
         modifier = Modifier
             .fillMaxWidth()
             .statusBarsPadding()
-            .padding(top = 12.dp),
+            .padding(top = KitSpace.m),
         contentAlignment = Alignment.TopCenter
     ) {
         AnimatedVisibility(
@@ -66,22 +67,22 @@ fun ReferralRoyalToast(
         ) {
             Row(
                 modifier = Modifier
-                    .padding(horizontal = 16.dp)
+                    .padding(horizontal = KitSpace.l)
                     .widthIn(max = 480.dp)
-                    .shadow(8.dp, RoundedCornerShape(100), ambientColor = ReferralGold, spotColor = ReferralGold)
+                    .shadow(8.dp, KitShape.full, ambientColor = ReferralGold, spotColor = ReferralGold)
                     .background(
                         Brush.verticalGradient(
                             colors = listOf(ReferralGoldPale, ReferralGold)
                         ),
-                        shape = RoundedCornerShape(100)
+                        shape = KitShape.full
                     )
                     .clickable { onClick() }
-                    .padding(horizontal = 16.dp, vertical = 10.dp),
+                    .padding(horizontal = KitSpace.l, vertical = KitSpace.s),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 ReferralFrog(size = 28.dp, bob = false)
 
-                Spacer(modifier = Modifier.width(10.dp))
+                Spacer(modifier = Modifier.width(KitSpace.s))
 
                 Text(
                     text,

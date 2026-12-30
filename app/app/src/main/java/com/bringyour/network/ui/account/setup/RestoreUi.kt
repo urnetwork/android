@@ -15,6 +15,8 @@ import androidx.lifecycle.viewModelScope
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarSdkAccess
 import com.bringyour.network.ui.account.storage.DocumentFolders
+import com.bringyour.network.ui.account.storage.OtherHolder
+import com.bringyour.network.ui.account.storage.otherHolder
 import com.bringyour.network.ui.kit.KitController
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.sdkValues
@@ -58,6 +60,8 @@ internal data class RestoreUi(
     val stoppedExportMillis: Long = 0,
     val stoppedByteCount: Long = 0,
     val canGiveUp: Boolean = false,
+    // asked after the words at the end, null while nothing is asked
+    val otherHolder: OtherHolder? = null,
 ) {
     val takesExport: Boolean get() = stateId == Sdk.SidecarStorageRestoreReady || stateId == Sdk.SidecarStorageRestoreStopped
 
@@ -120,13 +124,15 @@ internal fun restoreController(controller: SidecarStorageRestoreViewController) 
         admitsAtMillis = snapshot.admitsAtMillis,
         lapsesAtMillis = snapshot.lapsesAtMillis,
         actId = snapshot.actId,
-        errorId = snapshot.errorId,
+        // its line is said once the dialog is closed
+        errorId = if (snapshot.errorId == Sdk.SidecarStorageRestoreErrorOtherHolder && snapshot.otherHolder != null) "" else snapshot.errorId,
         doneByteCount = snapshot.doneByteCount,
         totalByteCount = snapshot.totalByteCount,
         canCancel = snapshot.canCancel,
         stoppedExportMillis = snapshot.stoppedExportMillis,
         stoppedByteCount = snapshot.stoppedByteCount,
         canGiveUp = snapshot.canGiveUp,
+        otherHolder = otherHolder(snapshot.otherHolder),
     )
 }
 
@@ -206,6 +212,14 @@ internal class RestoreViewModel @Inject constructor(
 
     override fun giveUp() {
         page.controller?.giveUp()
+    }
+
+    override fun cancelHolderLost() {
+        page.controller?.cancelHolderLost()
+    }
+
+    override fun confirmHolderLost(key: String) {
+        page.controller?.confirmHolderLost(key)
     }
 
     override fun refresh() {

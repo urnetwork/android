@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.HorizontalDivider
@@ -65,6 +64,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import com.bringyour.network.ui.account.GuestPaidSignOutAlert
 import com.bringyour.network.ui.account.rememberGuestPaidSignOutGate
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.settings.AppearanceToggle
 import com.bringyour.network.ui.theme.FloatingShadowDrawn
 import com.bringyour.network.ui.theme.ProGold
@@ -271,13 +272,13 @@ fun AccountSwitcherPopup(
                         // hairline; the dark theme's own shadow, and its hairline
                         if (FloatingShadowDrawn) {
                             Modifier
-                                .floatingEdge(RoundedCornerShape(6.dp))
-                                .clip(RoundedCornerShape(6.dp))
+                                .floatingEdge(KitShape.small)
+                                .clip(KitShape.small)
                         } else {
                             Modifier
-                                .clip(RoundedCornerShape(6.dp))
+                                .clip(KitShape.small)
                                 .shadow(6.dp)
-                                .floatingEdge(RoundedCornerShape(6.dp))
+                                .floatingEdge(KitShape.small)
                         }
                     )
             ) {
@@ -398,7 +399,7 @@ fun PopupAppearanceRow() {
         modifier = Modifier
             .fillMaxWidth()
             .background(MainBorderBase)
-            .padding(horizontal = 12.dp, vertical = 12.dp)
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.m)
             .testTag("acceptance.account.appearance")
     )
 }
@@ -440,7 +441,7 @@ fun PopupActionRow(
             .clickable { onClick() }
             // the check mark shows the current network or guest mode; screen readers hear it
             .semantics { if (isSelected) selected = true }
-            .padding(16.dp),
+            .padding(KitSpace.l),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Row {
@@ -449,7 +450,7 @@ fun PopupActionRow(
                 contentDescription = null,
                 modifier = Modifier.width(16.dp)
             )
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(KitSpace.l))
             Text(text, style = MaterialTheme.typography.bodySmall)
         }
 

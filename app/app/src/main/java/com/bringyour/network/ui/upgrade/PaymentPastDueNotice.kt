@@ -10,18 +10,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.account.storage.LocalTakeout
+import com.bringyour.network.ui.components.URTextButton
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
-import com.bringyour.network.ui.theme.BlueMedium
 
 /**
  * The payment failed notice under the plan (owner 2026-11-30, "Card check +
@@ -64,14 +62,14 @@ fun PaymentPastDueNotice(
     // no payment: what the person has can be taken out whatever becomes of the plan
     val takeOut = LocalTakeout.current
 
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
     Column(modifier = Modifier.fillMaxWidth()) {
         Text(
             stringResource(id = SubscriptionStateText.paymentFailedMessage(current.messageKey)),
             style = MaterialTheme.typography.bodyMedium
         )
         if (retry != null || updatePayment != null || crypto != null || takeOut != null) {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(KitSpace.l)) {
                 if (retry != null) {
                     NoticeAction(labelId = R.string.payment_failed_retry, leads = true, onClick = retry)
                 }
@@ -104,15 +102,13 @@ internal fun NoticeAction(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    TextButton(
+    URTextButton(
         onClick = onClick,
         enabled = enabled,
-        contentPadding = PaddingValues(0.dp)
+        contentPadding = PaddingValues(KitSpace.none)
     ) {
         Text(
             stringResource(id = labelId),
-            color = BlueMedium,
-            fontWeight = if (leads) FontWeight.SemiBold else FontWeight.Normal
         )
     }
 }

@@ -1,6 +1,8 @@
 package com.bringyour.network.ui.referrals
 
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.components.URSnackbarHost
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
@@ -16,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -31,7 +32,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -58,13 +58,13 @@ import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.referral.ReferralGoldPanel
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.SectionLoad
 import com.bringyour.network.ui.shared.viewmodels.ReferralCodeViewModel
 import com.bringyour.network.ui.shared.models.referralStatLoads
 import com.bringyour.network.ui.settings.updateReferralNetworkBottomSheet.UpdateReferralNetworkBottomSheet
 import com.bringyour.network.ui.theme.FaintMark
-import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -242,7 +242,7 @@ fun ReferralsScreenContent(
                 .tabletReadableColumn()
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = KitSpace.l)
         ) {
 
             /**
@@ -257,7 +257,7 @@ fun ReferralsScreenContent(
                 onRetryCode = retryReferralCode,
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             /**
              * 2. Stats: friends joined, and the points they earned this network.
@@ -265,8 +265,8 @@ fun ReferralsScreenContent(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-                    .padding(16.dp)
+                    .background(MainTintedBackgroundBase, KitShape.group)
+                    .padding(KitSpace.l)
             ) {
                 ReferralStatColumn(
                     label = stringResource(id = R.string.total_referrals),
@@ -284,9 +284,9 @@ fun ReferralsScreenContent(
                 )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
             HorizontalDivider(color = FaintMark)
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             /**
              * 4. The referral network this network signed up with. With none
@@ -296,7 +296,7 @@ fun ReferralsScreenContent(
             URTextInputLabel(stringResource(id = R.string.referral_network))
             when (val action = referralNetworkAction) {
                 ReferralNetworkAction.Loading -> {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     CircularProgressIndicator(
                         modifier = Modifier.size(16.dp),
                         color = TextMuted,
@@ -308,7 +308,7 @@ fun ReferralsScreenContent(
                     SectionLoadError(onRetry = onRetryReferralNetwork)
                 }
                 ReferralNetworkAction.AddCode -> {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     URButton(
                         onClick = onUpdateReferralNetwork,
                         modifier = Modifier.testTag(ACCEPTANCE_REFERRALS_ADD_CODE_TAG)
@@ -328,10 +328,9 @@ fun ReferralsScreenContent(
                             color = TextPrimary
                         )
 
-                        TextButton(onClick = onUpdateReferralNetwork) {
+                        URTextButton(onClick = onUpdateReferralNetwork) {
                             Text(
                                 stringResource(id = R.string.update),
-                                color = BlueMedium
                             )
                         }
                     }
@@ -358,27 +357,26 @@ private fun ReferralStatColumn(
             color = TextMuted
         )
         if (load == SectionLoad.Loaded) {
-            Text(value, style = HeadingLargeCondensed)
+            Text(value, style = KitType.figure)
         } else if (load == SectionLoad.Failed) {
             // a failed fetch is not "0": no value, and Try again
             val loadFailed = stringResource(id = R.string.load_failed)
             Text(
                 "\u2014",
-                style = HeadingLargeCondensed,
+                style = KitType.figure,
                 color = TextMuted,
                 modifier = Modifier.semantics { contentDescription = loadFailed }
             )
-            TextButton(
+            URTextButton(
                 onClick = onRetry,
-                contentPadding = PaddingValues(0.dp),
+                contentPadding = PaddingValues(KitSpace.none),
             ) {
                 Text(
                     stringResource(id = R.string.try_again),
-                    color = BlueMedium
                 )
             }
         } else {
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             CircularProgressIndicator(
                 modifier = Modifier.size(16.dp),
                 color = TextMuted,

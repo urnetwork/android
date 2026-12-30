@@ -149,8 +149,8 @@ import com.bringyour.sdk.BridgeRouteList
     /** Says in the notification when the connection is slow (apple/DELAY.md §7.2). */
     private var transportDelaySub: Sub? = null
 
-    // the routes to the network's own devices, as the bound device last told
-    // them. Null while the ones it has as it is bound are read off the main thread
+    // the routes to the network's own devices, as the bound device last told them
+    // null while a device's first ones are read on the start queue
     private var bridgeRoutes: List<String>? = emptyList()
     private var bridgeRoutesSub: Sub? = null
     /**
@@ -602,9 +602,10 @@ import com.bringyour.sdk.BridgeRouteList
             if (boundDevice === currentDevice) updateSlowInternetNotice()
         }
         transportDelaySub = currentDevice.addTransportDelayChangeListener { transportDelayUpdate.request() }
+        bridgeRoutes = null
         // told only when the list is another one, so a network without
         // Sidecar never rebuilds for it
-        val routesSub = currentDevice.addBridgeRoutesChangeListener { routes ->
+        bridgeRoutesSub = currentDevice.addBridgeRoutesChangeListener { routes ->
             val prefixes = bridgeRoutePrefixes(routes)
             mainHandler.post {
                 if (boundDevice !== currentDevice || bridgeRoutes == prefixes) return@post
@@ -612,21 +613,15 @@ import com.bringyour.sdk.BridgeRouteList
                 reconcilePfd()
             }
         }
-        bridgeRoutesSub = routesSub
-        // there can be one for each device of the network, so they are read on
-        // the queue that establishes, and the tunnel waits for them. Where
-        // there are none it waits for nothing
-        val boundRoutes = currentDevice.bridgeRoutes
-        if (boundRoutes == null || boundRoutes.len() == 0L) {
-            bridgeRoutes = emptyList()
-        } else {
-            bridgeRoutes = null
-            app.vpnStartQueue.submit({ bridgeRoutePrefixes(boundRoutes) }) { answer ->
-                // the listener's are newer
-                if (bridgeRoutesSub !== routesSub || bridgeRoutes != null) return@submit
-                bridgeRoutes = answer.getOrDefault(emptyList())
-                reconcilePfd()
-            }
+        // each is a call into the sdk, and a bridge can have one for every
+        // peer: read on the start queue, before the establish that takes them
+        // (reconcilePfd). After the listener is there, so none told between is
+        // missed
+        (application as MainApplication).vpnStartQueue.submit({ bridgeRoutePrefixes(currentDevice.bridgeRoutes) }) { answer ->
+            // the listener told newer ones, or another device is bound
+            if (boundDevice !== currentDevice || bridgeRoutes != null) return@submit
+            bridgeRoutes = answer.getOrDefault(emptyList())
+            reconcilePfd()
         }
         // the tunnel first, as above
         reconcilePfd()
@@ -772,11 +767,8 @@ import com.bringyour.sdk.BridgeRouteList
             // or leave out the wrong apps
             return
         }
-        if (bridgeRoutes == null) {
-            // so are the routes to the network's own devices, whose answer
-            // reconciles again
-            return
-        }
+        // and the bridges' routes the same way: the answer reconciles again
+        if (bridgeRoutes == null) return
         if (
             tunnelRetryKind == TunnelRetryKind.CONFIGURATION &&
             tunnelRetryConfiguration != desired
@@ -900,7 +892,7 @@ import com.bringyour.sdk.BridgeRouteList
                     // the app starts the tunnel again on its own, after the
                     // stop or failure that scheduled this retry
                     app.noteTunnelStart()
-                    if (boundDevice !== retryDevice || configuration == null || tunnelApps.apps == null) {
+                    if (boundDevice !== retryDevice || configuration == null || tunnelApps.apps == null || bridgeRoutes == null) {
                         cancelTunnelRetry()
                         reconcilePfd()
                         return@Runnable

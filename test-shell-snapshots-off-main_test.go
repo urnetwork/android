@@ -12,7 +12,7 @@ import (
 // A change of the sdk's shell is read on the sdk's thread. The snapshot holds
 // lists, and an sdk list is walked with a call for each item, so the main
 // thread gets the values instead (factury crash/android A12). The test of the
-// main thread's reads doesn't see one behind SidecarShell, an interface.
+// main thread's reads allows the shell's, which a sign-in's change needs at once.
 //
 // It reads the Kotlin, which can't run here, without its comments.
 //
@@ -60,20 +60,26 @@ func shellSnapshotBlock(t *testing.T, code string, start string) string {
 }
 
 func TestShellSnapshotsAreReadOnTheSdksThread(t *testing.T) {
-	// what the sdk calls hands on what it read
+	// what the sdk calls tells the gate on the sdk's thread
 	listener := shellSnapshotBlock(t, shellSnapshotKotlin(t, "SdkSidecarShell.kt"), "controller.addListener {")
-	if !strings.Contains(listener, "changed(read())") {
-		t.Errorf("the sdk's thread hands on no snapshot: %s", listener)
+	if !strings.Contains(listener, "changed()") || strings.Contains(listener, "post") {
+		t.Errorf("the sdk's thread doesn't tell of a change itself: %s", listener)
 	}
 	gate := shellSnapshotKotlin(t, "SidecarAppGate.kt")
+	// and the gate reads it there, before it posts what it read
+	told := shellSnapshotBlock(t, gate, "opened = openShell {")
+	posted := shellSnapshotBlock(t, told, "post {")
+	if read := strings.Index(told, "own.read()"); read < 0 || strings.Index(told, posted) < read {
+		t.Errorf("the gate posts a change before it read it: %s", told)
+	}
 	// neither what it posts to the main thread nor what runs there reads one
-	for _, start := range []string{"opened = openShell {", "private fun publish("} {
-		if block := shellSnapshotBlock(t, gate, start); strings.Contains(block, "read()") {
+	for _, block := range []string{posted, shellSnapshotBlock(t, gate, "private fun show(")} {
+		if strings.Contains(block, "read()") {
 			t.Errorf("the main thread reads the shell's snapshot at a change: %s", block)
 		}
 	}
-	// the one read left follows the Api in use, with what may run
-	if count := strings.Count(gate, ".read()"); count != 1 {
-		t.Errorf("the gate reads the shell's snapshot in %d places, want 1", count)
+	// the other read follows the Api in use, with what may run
+	if count := strings.Count(gate, ".read()"); count != 2 {
+		t.Errorf("the gate reads the shell's snapshot in %d places, want 2", count)
 	}
 }

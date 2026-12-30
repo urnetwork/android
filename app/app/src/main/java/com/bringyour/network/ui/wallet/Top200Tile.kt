@@ -2,7 +2,6 @@ package com.bringyour.network.ui.wallet
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,13 +13,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -32,11 +29,13 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.URTextButton
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.leaderboard.ProtocolFleet
 import com.bringyour.network.ui.leaderboard.ProtocolLabel
 import com.bringyour.network.ui.leaderboard.ProtocolLabelChip
@@ -49,18 +48,17 @@ import com.bringyour.network.ui.leaderboard.rememberProtocolText
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.HeadingLargeCondensed
-import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.ReferralGold
-import com.bringyour.network.ui.theme.ReferralGoldInk
-import com.bringyour.network.ui.theme.ReferralGoldPale
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.ReferralGoldText
 import com.bringyour.network.ui.theme.ReferralGoldStrongText
 import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.ButtonStyle
+import com.bringyour.network.ui.theme.PanelBackground
 
 /**
  * The Top 200 tile (apple/LEADERTOP.md §8) for a network projected inside the
@@ -82,7 +80,7 @@ fun Top200Tile(
     onSeeBoard: () -> Unit = {},
 ) {
     val text = rememberProtocolText()
-    val shape = RoundedCornerShape(16.dp)
+    val shape = KitShape.group
 
     Box(
         modifier = modifier
@@ -108,44 +106,44 @@ fun Top200Tile(
                     )
                 )
             }
-            .border(1.dp, ReferralGold.copy(alpha = 0.6f), shape)
-            .padding(horizontal = 18.dp, vertical = 18.dp)
+            .border(KitSpace.hairline, ReferralGold.copy(alpha = 0.6f), shape)
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.l)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             Top200Heading(label = state.label)
 
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Top200Position(position = state.position, margin = state.margin, text = text)
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 stringResource(id = R.string.earnings_top200_body),
                 style = MaterialTheme.typography.bodyMedium,
-                color = TextPrimary.copy(alpha = 0.85f)
+                color = TextPrimary
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             if (state.bindingOpen) {
                 // read before the tap that starts it; without them the button only opens the screen
                 if (claim.tileTaps) {
                     Top200ClaimTexts(claim = claim)
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
 
-                GoldPill(
+                ClaimSpotButton(
                     text = stringResource(id = R.string.claim_your_spot),
                     onClick = onClaimSpot,
                 )
 
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
 
                 SignFleetBindingButton(onClick = onSignFleetBinding)
 
                 if (state.borderline) {
-                    Spacer(modifier = Modifier.height(10.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.leaderboard_protocol_claim_borderline),
                         style = MaterialTheme.typography.bodySmall,
@@ -155,7 +153,7 @@ fun Top200Tile(
 
                 // once: the claim's own texts carry it above the button
                 if (!claim.tileTaps || claim.warningId.isEmpty()) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         stringResource(id = R.string.leaderboard_protocol_claim_warning),
                         style = MaterialTheme.typography.bodySmall,
@@ -166,7 +164,7 @@ fun Top200Tile(
                 ClaimingSoonNote()
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             SeeBoardLink(onClick = onSeeBoard)
         }
@@ -193,41 +191,41 @@ fun Top200BoundRow(
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-            .padding(16.dp)
+            .background(MainTintedBackgroundBase, KitShape.group)
+            .padding(KitSpace.l)
     ) {
         Top200Heading(label = state.label)
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Top200Position(position = state.position, margin = state.margin, text = text)
 
         state.fleets.forEach { fleet ->
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Top200FleetLine(fleet = fleet, text = text)
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.top200_bound_detail),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted
         )
         if (state.nearLine) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.top200_demotion_warning),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Amber
             )
         }
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         TileLink(text = stringResource(id = R.string.top200_claim_open), onClick = onOpenSpot)
         if (state.bindingOpen) {
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
             SignFleetBindingButton(onClick = onSignFleetBinding)
         }
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         SeeBoardLink(onClick = onSeeBoard)
     }
 }
@@ -246,7 +244,7 @@ private fun Top200Heading(
             stringResource(id = R.string.top200).uppercase(),
             style = MaterialTheme.typography.labelSmall.copy(
                 letterSpacing = 1.5.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = KitType.strong
             ),
             color = ReferralGoldStrongText
         )
@@ -262,13 +260,13 @@ private fun Top200Position(
     text: ProtocolText,
 ) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
         itemVerticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.semantics(mergeDescendants = true) {},
     ) {
         Text(
             protocolPositionText(position, text),
-            style = HeadingLargeCondensed,
+            style = KitType.figure,
             color = TextPrimary
         )
         Text(
@@ -286,20 +284,20 @@ private fun Top200FleetLine(
     text: ProtocolText,
 ) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
         itemVerticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.semantics(mergeDescendants = true) {},
     ) {
         Box(
             modifier = Modifier
-                .background(BlueMedium.copy(alpha = 0.22f), RoundedCornerShape(6.dp))
-                .padding(horizontal = 7.dp, vertical = 2.dp)
+                .background(BlueMedium.copy(alpha = 0.14f), KitShape.small)
+                .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
         ) {
             Text(
                 protocolUidText(fleet.uid, text),
                 style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.Bold,
+                fontWeight = KitType.strong,
                 color = BlueLight,
             )
         }
@@ -322,11 +320,10 @@ private fun ClaimingSoonNote() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(PageBackground.copy(alpha = 0.4f), RoundedCornerShape(10.dp))
-            .border(1.dp, MainBorderBase, RoundedCornerShape(10.dp))
-            .padding(12.dp)
+            .background(PanelBackground, KitShape.small)
+            .padding(KitSpace.m)
             .semantics(mergeDescendants = true) {},
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
         verticalAlignment = Alignment.Top,
     ) {
         Icon(
@@ -335,11 +332,11 @@ private fun ClaimingSoonNote() {
             tint = BlueMedium,
             modifier = Modifier.size(18.dp),
         )
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(KitSpace.xs)) {
             Text(
                 stringResource(id = R.string.earnings_top200_claiming_soon),
                 style = MaterialTheme.typography.bodyMedium,
-                fontWeight = FontWeight.Bold,
+                fontWeight = KitType.strong,
                 color = TextPrimary,
             )
             Text(
@@ -354,7 +351,7 @@ private fun ClaimingSoonNote() {
 /** What the claim does and costs, and its warning, as the Top 200 screen says them. */
 @Composable
 private fun Top200ClaimTexts(claim: Top200ClaimUi) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
         for ((id, color) in listOf(claim.bodyId to TextPrimary, claim.detailId to TextPrimary, claim.warningId to Amber)) {
             top200ClaimText(id, claim)?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = color)
@@ -374,15 +371,11 @@ private fun TileLink(
     text: String,
     onClick: () -> Unit,
 ) {
-    TextButton(
+    URTextButton(
         onClick = onClick,
-        modifier = Modifier.heightIn(min = 48.dp),
+        modifier = Modifier.heightIn(min = KitSpace.target),
     ) {
-        Text(
-            text,
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-            color = BlueMedium,
-        )
+        Text(text)
     }
 }
 
@@ -391,44 +384,19 @@ private fun TileLink(
 private fun SignFleetBindingButton(
     onClick: () -> Unit,
 ) {
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(100))
-            .border(1.dp, ReferralGold.copy(alpha = 0.6f), RoundedCornerShape(100))
-            .clickable(onClick = onClick)
-            .heightIn(min = 48.dp)
-            .padding(horizontal = 18.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            stringResource(id = R.string.top200_sign_binding),
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-            color = ReferralGoldText
-        )
+    URButton(onClick = onClick, style = ButtonStyle.SECONDARY) { buttonTextStyle ->
+        Text(stringResource(id = R.string.top200_sign_binding), style = buttonTextStyle)
     }
 }
 
+/** The tile's one act that goes on, "Claim your spot". */
 @Composable
-private fun GoldPill(
+private fun ClaimSpotButton(
     text: String,
     onClick: () -> Unit,
 ) {
-    Box(
-        modifier = Modifier
-            .clip(RoundedCornerShape(100))
-            .background(
-                Brush.verticalGradient(listOf(ReferralGoldPale, ReferralGold))
-            )
-            .clickable(onClick = onClick)
-            .heightIn(min = 48.dp)
-            .padding(horizontal = 18.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text,
-            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Bold),
-            color = ReferralGoldInk
-        )
+    URButton(onClick = onClick) { buttonTextStyle ->
+        Text(text, style = buttonTextStyle)
     }
 }
 
@@ -436,7 +404,7 @@ private fun GoldPill(
 @Composable
 private fun Top200TilePreview() {
     URNetworkTheme {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(KitSpace.l)) {
             Top200Tile(
                 state = Top200TileState.Projected(
                     position = 143,
@@ -446,7 +414,7 @@ private fun Top200TilePreview() {
                     borderline = false,
                 )
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             Top200BoundRow(
                 state = Top200TileState.Claimed(
                     position = 180,

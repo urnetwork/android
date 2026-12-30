@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
 import androidx.compose.material3.Icon
@@ -33,16 +32,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Popup
 import androidx.compose.ui.window.PopupProperties
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.BlueDark
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.TextMuted
@@ -112,8 +111,8 @@ fun InfoPopup(
         ) {
             Box(
                 modifier = Modifier
-                    .background(BlueDark, shape = RoundedCornerShape(12.dp))
-                    .padding(16.dp)
+                    .background(BlueDark, shape = KitShape.group)
+                    .padding(KitSpace.l)
                     .pointerInput(Unit) {
                         detectTapGestures(onTap = {
                             // Prevent closing when tapping inside the overlay
@@ -158,7 +157,7 @@ private fun InfoPopupPreview() {
                                 color = BlueLight
                             )
                         }
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween
@@ -167,12 +166,7 @@ private fun InfoPopupPreview() {
                                 // the Pro naming every plan surface uses (store key get_pro);
                                 // this was a literal "Become a supporter"
                                 stringResource(id = R.string.get_pro),
-                                style = TextStyle(
-                                    fontSize = 12.sp,
-                                    lineHeight = 20.sp,
-                                    fontWeight = FontWeight(700),
-                                    color = BlueLight,
-                                )
+                                style = KitType.caption.copy(fontWeight = KitType.strong, color = BlueLight)
                             )
                             Icon(imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = null,

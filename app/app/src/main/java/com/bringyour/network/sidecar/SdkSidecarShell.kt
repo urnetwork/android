@@ -16,15 +16,15 @@ import com.bringyour.sdk.SidecarShellSnapshot
 import com.bringyour.sdk.StringList
 import com.bringyour.sdk.Sub
 
-/** [SidecarShell] over the sdk's controller for [api], which runs until [close]. [changed] is on an sdk thread, which reads what it gets. */
+/** [SidecarShell] over the sdk's controller for [api], which runs until [close]. [changed] is on an sdk thread. */
 internal class SdkSidecarShell private constructor(
     api: Api,
     private val apiInUse: () -> Api?,
     developerSwitchAllowed: Boolean,
-    changed: (ShellUi) -> Unit,
+    changed: () -> Unit,
 ) : SidecarShell {
     internal val controller = api.openSidecarShellViewController()
-    private val sub: Sub? = controller.addListener { changed(read()) }
+    private val sub: Sub? = controller.addListener { changed() }
 
     init {
         controller.setBuild(developerSwitchAllowed)
@@ -58,7 +58,7 @@ internal class SdkSidecarShell private constructor(
     }
 
     companion object {
-        fun open(apiInUse: () -> Api?, developerSwitchAllowed: Boolean, changed: (ShellUi) -> Unit): SidecarShell? =
+        fun open(apiInUse: () -> Api?, developerSwitchAllowed: Boolean, changed: () -> Unit): SidecarShell? =
             apiInUse()?.let { SdkSidecarShell(it, apiInUse, developerSwitchAllowed, changed) }
     }
 }

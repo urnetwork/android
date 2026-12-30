@@ -63,6 +63,7 @@ import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitIconColors
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
@@ -95,13 +96,13 @@ internal fun SecretField(
         Row(
             Modifier
                 .fillMaxWidth()
-                .background(MainTintedBackgroundBase, KitShape.group)
-                .border(KitSpace.hairline, MainBorderBase, KitShape.group),
+                .background(MainTintedBackgroundBase, KitShape.small)
+                .border(KitSpace.hairline, MainBorderBase, KitShape.small),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             SecretEdit(label, begins, onEdit, enabled, kind, inset = KitSpace.l, Modifier.weight(1f), shows = shows)
             if (eye) {
-                IconButton(onClick = { shows = !shows }) {
+                IconButton(onClick = { shows = !shows }, colors = kitIconColors()) {
                     Icon(
                         if (shows) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
                         contentDescription = stringResource(if (shows) R.string.bittensor_key_hide else R.string.burner_category_show),
@@ -146,7 +147,7 @@ internal fun SecretSearch(label: String, begins: String, onEdit: (String) -> Uni
             }
         }
         if (!empty) {
-            IconButton(onClick = {
+            IconButton(colors = kitIconColors(), onClick = {
                 clears += 1
                 empty = true
                 onEdit("")

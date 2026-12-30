@@ -37,6 +37,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.connect.FetchLocationsError
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
@@ -97,7 +98,7 @@ fun AddBlockedLocationSheet(
                     Row (
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp)
+                            .padding(horizontal = KitSpace.l)
                     ) {
                         URSearchInput(
                             value = searchTextField,
@@ -121,7 +122,7 @@ fun AddBlockedLocationSheet(
                     }
 
                     // the search field keeps 6 dp of its own below
-                    Spacer(modifier = Modifier.height(18.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
 
                 }
 
@@ -132,13 +133,13 @@ fun AddBlockedLocationSheet(
             item {
                 when (candidatesNotice) {
                     Sdk.LocationsFeedNoticeLoading -> Box(
-                        modifier = Modifier.fillMaxWidth().padding(16.dp),
+                        modifier = Modifier.fillMaxWidth().padding(KitSpace.l),
                         contentAlignment = Alignment.Center,
                     ) {
                         CircularProgressIndicator()
                     }
                     Sdk.LocationsFeedNoticeFailed -> Column(
-                        modifier = Modifier.padding(horizontal = 16.dp)
+                        modifier = Modifier.padding(horizontal = KitSpace.l)
                     ) {
                         FetchLocationsError(onRefresh = retry)
                     }
@@ -146,7 +147,7 @@ fun AddBlockedLocationSheet(
                         stringResource(id = R.string.no_locations_found),
                         style = MaterialTheme.typography.bodyLarge,
                         color = TextMuted,
-                        modifier = Modifier.padding(horizontal = 16.dp),
+                        modifier = Modifier.padding(horizontal = KitSpace.l),
                     )
                     else -> {}
                 }
@@ -174,7 +175,7 @@ fun AddBlockedLocationSheet(
                                 dismiss()
                                 updateSearch(TextFieldValue(""))
                             }
-                            .padding(horizontal = 16.dp),
+                            .padding(horizontal = KitSpace.l),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
 
@@ -183,7 +184,7 @@ fun AddBlockedLocationSheet(
                             imageResourceId = null,
                             backgroundColor = getLocationColor(location.countryCode),
                         )
-                        Spacer(modifier = Modifier.width(16.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.l))
 
                         Text(
                             location.name,

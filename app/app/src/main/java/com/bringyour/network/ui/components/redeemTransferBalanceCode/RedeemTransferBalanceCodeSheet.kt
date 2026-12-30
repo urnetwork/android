@@ -16,15 +16,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.upgrade.WhereDataCodesAreSold
-import com.bringyour.network.ui.theme.ppNeueBitBold
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,17 +63,14 @@ fun RedeemTransferBalanceCodeSheet(
     ) {
         Column(
             modifier = Modifier
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
 
             Text(
                 stringResource(id = R.string.redeem_balance_code),
-                style = TextStyle(
-                    fontFamily = ppNeueBitBold,
-                    fontSize = 24.sp
-                )
+                style = KitType.heading
             )
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             URTextInput(
                 value = viewModel.code,
@@ -84,7 +79,7 @@ fun RedeemTransferBalanceCodeSheet(
                 placeholder = stringResource(id = R.string.enter_balance_code)
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             WhereDataCodesAreSold()
 

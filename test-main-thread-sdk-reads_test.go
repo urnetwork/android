@@ -27,7 +27,7 @@ import (
 //     it, whose fields are read inside a main thread dispatch in that
 //     callback, there or in a function the value is passed to;
 //   - list: a walk of an sdk list (its len()) that some path from the main
-//     thread reaches, by the callers' names;
+//     thread reaches, by its callers;
 //   - composition: a composable's body that reads a field of a field of an sdk
 //     object, or a field of each item of a list of them, at each
 //     recomposition.
@@ -38,7 +38,16 @@ import (
 // a lock are the sdk's to make free of it (A11, A15).
 //
 // Off the main thread is Dispatchers.Default or IO, a ConflatedSnapshot's
-// read, or the callback's own thread.
+// read, the callback's own thread, what a call on a value of the sdk's calls
+// back, and a function of the app's that runs what it is given on one of
+// these.
+//
+// A caller is a call that can be one of the function: it is in sight there
+// (its package or an import), it takes those arguments, and what it is called
+// on is of its type as far as the source tells (a declared type, a property of
+// a class, a constructor). Where the source doesn't tell, it counts. So a
+// screen's note(...) is not the note() of an sdk list, and what a KitHolder
+// reads by KitController is followed to where the holder calls it.
 //
 // When this fails: read the value where the sdk hands it over, or in a
 // ConflatedSnapshot's read (openLiveReadings), and give the main thread plain
@@ -58,10 +67,13 @@ type mainReadsFile struct {
 	code   string
 	blocks []mainReadsBlock
 	// where each identifier is used
-	idents map[string][]int
-	// its package, and the names and packages (`a.b.*`) it imports
+	idents  map[string][]int
 	pkg     string
-	imports []string
+	imports []mainReadsImported
+	// the functions whose bodies are blocks, by the block
+	decls map[int]*mainReadsFunctionDecl
+	// what is declared where a type's body opens, a type with no name too
+	bodies map[int]*mainReadsType
 }
 
 // One `{ ... }`: the offsets of its braces, the block it is in (-1 for none),
@@ -81,6 +93,13 @@ type mainReadsApp struct {
 	files []*mainReadsFile
 	// the app's functions and lambda values, by name
 	targets map[string][]mainReadsTarget
+	// the app's types and its functions, the ones without a body too
+	types          map[string][]*mainReadsType
+	functionsNamed map[string][]*mainReadsFunctionDecl
+	// the names whose value can be of a type, by the type (reaches)
+	givers map[string][]string
+	// the calls of an interface's function (interfaceCalls)
+	called map[string][]mainReadsPlace
 }
 
 // Blanks comments and string text; the code of a string's templates stays.
@@ -235,25 +254,16 @@ func mainReadsParse(path string, source string) *mainReadsFile {
 	if match := mainReadsPackage.FindStringSubmatch(file.code); match != nil {
 		file.pkg = match[1]
 	}
-	for _, match := range mainReadsImported.FindAllStringSubmatch(file.code, -1) {
-		file.imports = append(file.imports, match[1])
+	for _, match := range mainReadsImports.FindAllStringSubmatch(file.code, -1) {
+		file.imports = append(file.imports, mainReadsImported{path: match[1], whole: match[2] != "", alias: match[3]})
+	}
+	file.decls = map[int]*mainReadsFunctionDecl{}
+	for i := range file.blocks {
+		if decl := mainReadsDeclOf(file, i); decl != nil {
+			file.decls[i] = decl
+		}
 	}
 	return file
-}
-
-var (
-	mainReadsPackage  = regexp.MustCompile(`(?m)^\s*package\s+([\w.]+)`)
-	mainReadsImported = regexp.MustCompile(`(?m)^\s*import\s+([\w.]*\w(?:\.\*)?)`)
-)
-
-// Whether a function at the top of `file` can be called by its name in
-// `other`: Kotlin has it in the files of its package and in those that import
-// it, and nowhere else. A row builder named `note` in one package is not the
-// function `note` of another that walks a list.
-func (self *mainReadsFile) visibleIn(other *mainReadsFile, name string) bool {
-	return other == self || other.pkg == self.pkg ||
-		slices.Contains(other.imports, self.pkg+"."+name) || slices.Contains(other.imports, self.pkg+".*") ||
-		strings.Contains(other.code, self.pkg+"."+name+"(")
 }
 
 func mainReadsWord(c byte) bool {
@@ -262,7 +272,7 @@ func mainReadsWord(c byte) bool {
 
 var (
 	mainReadsExpression  = regexp.MustCompile(`\bfun\s+(<[^\n]*?>\s*)?([\w.<>?]+\.)?\w+\s*\(|\bget\s*\(\s*\)\s*=`)
-	mainReadsDeclaration = regexp.MustCompile(`^\s*(@|\}|\)|(return|private|internal|public|protected|override|suspend|inline|operator|infix|tailrec|lateinit|const|data|sealed|enum|abstract|open|companion|fun|val|var|class|object|interface|typealias|init|constructor|get|set)\b)`)
+	mainReadsDeclaration = regexp.MustCompile(`^\s*(@|\}|\)|(private|internal|public|protected|override|suspend|inline|operator|infix|tailrec|lateinit|const|data|sealed|enum|abstract|open|companion|fun|val|var|class|object|interface|typealias|init|constructor|get|set|return|for|while)\b)`)
 )
 
 // Adds the functions whose body is an expression (`fun f() = ...`) as blocks
@@ -318,18 +328,14 @@ func (self *mainReadsFile) expressions() {
 		self.blocks[i].parent = -1
 		if 0 < len(stack) {
 			self.blocks[i].parent = stack[len(stack)-1]
+			if around := self.blocks[stack[len(stack)-1]]; self.code[around.open] == '=' {
+				// a lambda in the expression, not the function's own body
+				if header := strings.TrimSpace(self.code[around.open+1 : block.open]); len(header) < len(block.header) {
+					self.blocks[i].header = header
+				}
+			}
 		}
 		stack = append(stack, i)
-	}
-	// a lambda in such a body is not the function: `fun f(a: A?) = a?.let { ... }`
-	for i, block := range self.blocks {
-		if block.parent < 0 || self.code[block.open] != '{' {
-			continue
-		}
-		around := self.blocks[block.parent]
-		if self.code[around.open] == '=' && around.header != "" && strings.HasPrefix(block.header, around.header) {
-			self.blocks[i].header = strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(block.header[len(around.header):]), "="))
-		}
 	}
 }
 
@@ -358,10 +364,17 @@ func mainReadsHeader(code string, open int) string {
 			// between the type arguments of a return type
 			continue
 		}
+		if c == ',' && mainReadsExtends(code, i) {
+			// between the types a type extends
+			continue
+		}
 		if c == '{' || c == '}' || c == ';' || c == ',' {
 			break
 		}
 		if c == '\n' {
+			if last := strings.TrimRight(code[:i], " \n\t"); strings.HasSuffix(last, ",") && mainReadsExtends(code, len(last)-1) {
+				continue
+			}
 			// a statement goes on over the line when the next starts with a dot, a brace or a return type
 			next := strings.TrimLeft(code[i:open], " \n\t")
 			if next != "" && !strings.HasPrefix(next, ".") && !strings.HasPrefix(next, "?") && !strings.HasPrefix(next, ":") {
@@ -371,6 +384,45 @@ func mainReadsHeader(code string, open int) string {
 	}
 	return strings.TrimSpace(code[i+1 : open])
 }
+
+// Whether the comma at `comma` is between the types that a type's declaration
+// says it extends: `class Tides : ViewModel(), Closeable {`.
+func mainReadsExtends(code string, comma int) bool {
+	depth := 0
+	for i := comma - 1; 0 <= i; i-- {
+		switch c := code[i]; {
+		case c == ')' || c == ']':
+			depth++
+		case c == '(' || c == '[':
+			if depth == 0 {
+				return false
+			}
+			depth--
+		case 0 < depth:
+		case c == '{' || c == '}' || c == ';' || c == '=':
+			return false
+		case c == ':':
+			// the declaration this `:` belongs to
+			before := strings.TrimRight(code[:i], " \n\t")
+			if strings.HasSuffix(before, ")") {
+				for brackets := 0; 0 < len(before); before = before[:len(before)-1] {
+					if last := before[len(before)-1]; last == ')' {
+						brackets++
+					} else if last == '(' {
+						if brackets--; brackets == 0 {
+							before = before[:len(before)-1]
+							break
+						}
+					}
+				}
+			}
+			return mainReadsExtending.MatchString(before[max(0, len(before)-200):])
+		}
+	}
+	return false
+}
+
+var mainReadsExtending = regexp.MustCompile(`\b((class|interface|object)\s+\w+\s*(<[^{}()=]*>)?(\s*(@\w+\s+)*((private|internal)\s+)?constructor)?|object)\s*$`)
 
 // The `>` of `text` with no `<` before them in it, but for the arrows'.
 func mainReadsOpenTypes(text string) int {
@@ -383,13 +435,10 @@ func (self *mainReadsFile) line(at int) int {
 
 // The innermost block around `at`, -1 for none.
 func (self *mainReadsFile) blockAt(at int) int {
-	found := -1
-	for i, block := range self.blocks {
-		if block.open < at && at < block.close {
-			found = i
-		}
+	i, _ := slices.BinarySearchFunc(self.blocks, at, func(block mainReadsBlock, at int) int { return block.open - at })
+	for i--; 0 <= i && self.blocks[i].close <= at; i = self.blocks[i].parent {
 	}
-	return found
+	return i
 }
 
 type mainReadsKind int
@@ -398,6 +447,38 @@ type mainReadsKind int
 var mainReadsAppOffMain = []string{
 	// ReengageInAppOwner's thread
 	"runForSession",
+	// an ExecutorService's own thread
+	"executeOrDrop",
+}
+
+// The app's own that run what they are given as `read` off the main thread: on
+// their readContext, their executor or their queue, or in a reading of one of
+// these (BlockActionsProjection).
+var mainReadsAppReaders = []string{
+	"ConflatedSnapshot", "openLiveReadings", "ConflatedReadCache", "TunnelAppsReader", "BlockActionsProjection", "establish",
+}
+
+var mainReadsReadArgument = regexp.MustCompile(`\b(read\w*|establish)\s*=$`)
+
+// Whether what is at `at` is given to one of the app's readers as its `read`.
+func (self *mainReadsFile) givenToReader(at int) bool {
+	before := strings.TrimRight(self.code[max(0, at-60):at], " \n\t")
+	if !mainReadsReadArgument.MatchString(before) {
+		return false
+	}
+	brackets := 0
+	for i := at - 1; 0 <= i; i-- {
+		switch self.code[i] {
+		case ')', '}', ']':
+			brackets++
+		case '(', '{', '[':
+			if brackets == 0 {
+				return self.code[i] == '(' && slices.Contains(mainReadsAppReaders, mainReadsCalleeOf(regexp.MustCompile(`<[\w\s,.?<>*]*>\s*$`).ReplaceAllString(self.code[max(0, i-120):i], "")))
+			}
+			brackets--
+		}
+	}
+	return false
 }
 
 // The app's own listeners by a name like the sdk's: what they hand over is
@@ -413,10 +494,10 @@ const (
 )
 
 var (
-	mainReadsOffHeader = regexp.MustCompile(`((launch|async|withContext)\s*\((?s:.*)Dispatchers\.(Default|IO)\b(?s:.*)\)|withContext\s*\(\s*readContext\s*\)|\b(read\w*|establish)\s*=|\b\w*[eE]xecutor\w*\s*(\.|\?\.)\s*(execute|submit)|\bcountryThread\.execute|\bthread\s*\((?s:.*)\)|\bThread)\s*$`)
-	// the work handed to the VPN start queue, whose answer comes back on the main thread
-	mainReadsQueued         = regexp.MustCompile(`\bvpnStartQueue\s*\.\s*submit\s*\(\s*$`)
-	mainReadsMainHeader     = regexp.MustCompile(`((launch|async|withContext)\s*\((?s:.*)Dispatchers\.Main\b(?s:.*)\)|\b\w*[hH]andler\b\s*(\((?s:.*)\))?\s*(\.|\?\.)\s*post(Delayed)?\s*(\((?s:.*)\))?|\brunOnUiThread|\b(LaunchedEffect|DisposableEffect)\s*\((?s:.*)\)|\bpublish\s*=|\bSideEffect)\s*$`)
+	mainReadsOffHeader  = regexp.MustCompile(`((launch|async|withContext)\s*\((?s:.*)Dispatchers\.(Default|IO)\b(?s:.*)\)|withContext\s*\(\s*readContext\s*\)|\b\w*[eE]xecutor\w*\s*(\.|\?\.)\s*(execute|submit)|\bcountryThread\.execute|\bthread\s*\((?s:.*)\)|\bThread)\s*$`)
+	mainReadsMainHeader = regexp.MustCompile(`((launch|async|withContext)\s*\((?s:.*)Dispatchers\.Main\b(?s:.*)\)|\b\w*[hH]andler\b\s*(\((?s:.*)\))?\s*(\.|\?\.)\s*post(Delayed)?\s*(\((?s:.*)\))?|\brunOnUiThread|\b(LaunchedEffect|DisposableEffect)\s*\((?s:.*)\)|\bpublish\s*=|\bSideEffect)\s*$`)
+	// the answer of the VPN start queue, which its executor's work hands back
+	mainReadsPosted         = regexp.MustCompile(`\bpostToMain\s*\(\s*Runnable\s*$`)
 	mainReadsScopeLaunch    = regexp.MustCompile(`\b(\w*[sS]cope)\s*(\.|\?\.)\s*(launch|async)\s*(\((?s:.*)\))?\s*$`)
 	mainReadsHandler        = regexp.MustCompile(`\b(\w*[hH]andler)\s*(?:\.|\?\.)\s*post`)
 	mainReadsObjectListener = regexp.MustCompile(`\bobject\s*:\s*[\w.]*(Listener|Callback)\s*$`)
@@ -461,10 +542,10 @@ func mainReadsCalleeOf(header string) string {
 func mainReadsKindOf(file *mainReadsFile, at int) mainReadsKind {
 	block := file.blocks[at]
 	switch {
-	case mainReadsQueued.MatchString(file.code[max(0, block.open-80):block.open]):
+	case mainReadsOffHeader.MatchString(block.header) || file.givenToReader(block.open):
 		return mainReadsOff
-	case mainReadsOffHeader.MatchString(block.header):
-		return mainReadsOff
+	case mainReadsPosted.MatchString(file.code[max(0, block.open-80):block.open]):
+		return mainReadsMain
 	case mainReadsMainHeader.MatchString(block.header):
 		if match := mainReadsHandler.FindStringSubmatch(block.header); match != nil {
 			// a handler of a thread of the app's own
@@ -673,22 +754,8 @@ func (self *mainReadsApp) passed(file *mainReadsFile, at int, name string, deliv
 		param = match[1]
 	}
 	// the call the value is an argument of
-	index, brackets := 0, 0
-	i := at - 1
-	for ; 0 <= i; i-- {
-		c := file.code[i]
-		if c == ')' || c == '}' || c == ']' {
-			brackets++
-		} else if c == '(' || c == '{' || c == '[' {
-			if brackets == 0 {
-				break
-			}
-			brackets--
-		} else if c == ',' && brackets == 0 {
-			index++
-		}
-	}
-	if i < 0 || file.code[i] != '(' {
+	i, index := file.argumentAt(at)
+	if i < 0 {
 		return nil
 	}
 	callee := mainReadsCalleeOf(file.code[max(0, i-80):i])
@@ -768,14 +835,7 @@ func (self *mainReadsApp) functions(file *mainReadsFile, name string) []mainRead
 	if 0 < len(own) {
 		return own
 	}
-	seen := []mainReadsTarget{}
-	for _, target := range self.targets[name] {
-		if target.file.blocks[target.block].parent < 0 && !target.file.visibleIn(file, name) {
-			continue
-		}
-		seen = append(seen, target)
-	}
-	return seen
+	return self.targets[name]
 }
 
 // A parameter list up to its closing bracket, with what is in brackets in it
@@ -801,6 +861,945 @@ func mainReadsTop(list string) string {
 	return top.String()
 }
 
+// A function of the app's as a call names it.
+type mainReadsFunctionDecl struct {
+	file  *mainReadsFile
+	block int
+	name  string
+	// the type it extends as an extension, "" for none
+	receiver string
+	// the type it is a member of, "" for one at the top of its file or in a function
+	owner    string
+	params   []mainReadsParameter
+	private  bool
+	override bool
+	// it is in a function's body, not in a type or at the top
+	local bool
+	// the type it says it returns, "" where it says none
+	returns string
+}
+
+type mainReadsParameter struct {
+	name     string
+	typeText string
+	// a call may leave it out
+	optional bool
+	vararg   bool
+}
+
+// A type of the app's: what it extends, and the types of its properties where
+// the source names them.
+type mainReadsType struct {
+	file   *mainReadsFile
+	name   string
+	supers []string
+	fields map[string]string
+	// its constructor's
+	params []mainReadsParameter
+	// what its body is between, 0 and 0 for none
+	open, close int
+}
+
+var (
+	mainReadsPackage     = regexp.MustCompile(`(?m)^[ \t]*package\s+([\w.]+)`)
+	mainReadsImports     = regexp.MustCompile(`(?m)^[ \t]*import\s+([\w.]+?)(\.\*)?(?:\s+as\s+(\w+))?[ \t]*$`)
+	mainReadsTypeDecl    = regexp.MustCompile(`\b(?:class|interface|object)\s+(\w+)|\bobject\s*:`)
+	mainReadsObjectDecl  = regexp.MustCompile(`\bobject\s*:`)
+	mainReadsField       = regexp.MustCompile(`\bva[lr]\s+(\w+)\s*:\s*`)
+	mainReadsOneParam    = regexp.MustCompile(`^\s*(?:@\w+(?:\([^)]*\))?\s+)*((?:(?:private|internal|protected|public|override|crossinline|noinline|vararg|va[lr])\s+)*)(\w+)\s*:\s*(?s:(.*))$`)
+	mainReadsNamed       = regexp.MustCompile(`^\s*(\w+)\s*=(?:[^=]|$)`)
+	mainReadsTypeArgs    = regexp.MustCompile(`^<[\w\s,.?<>*]+>\s*\(`)
+	mainReadsLabelled    = regexp.MustCompile(`^\w+@\s*\{`)
+	mainReadsAnyReceiver = regexp.MustCompile(`^(Any|[A-Z][A-Z0-9]?)$`)
+	mainReadsConstructed = regexp.MustCompile(`^\s*((?:\w+\.)*[A-Z]\w*)\s*(?:<[\w\s,.?<>*]+>)?\s*\(`)
+	mainReadsPath        = regexp.MustCompile(`^\s*(\w+(?:\([^()]*\))?(?:\s*(?:\?\.|!!\s*\.|\.)\s*\w+(?:\([^()]*\))?)*)(?:!!)?\s*(?:\?:\s*(?:return|continue|break|throw)\b[^\n]*)?(?:\n|;|$)`)
+)
+
+// The end of the brackets that open at `open`.
+func mainReadsClose(code string, open int) int {
+	depth := 0
+	for i := open; i < len(code); i++ {
+		switch code[i] {
+		case '(', '[', '{':
+			depth++
+		case ')', ']', '}':
+			depth--
+			if depth == 0 {
+				return i
+			}
+		}
+	}
+	return len(code)
+}
+
+// `list` in the parts its top commas make. The `<` and `>` count as brackets
+// in a list of types.
+func mainReadsSplit(list string, types bool) []string {
+	parts := []string{}
+	depth, from := 0, 0
+	for i := 0; i < len(list); i++ {
+		switch c := list[i]; {
+		case c == '(' || c == '[' || c == '{' || types && c == '<':
+			depth++
+		case c == ')' || c == ']' || c == '}' || types && c == '>' && 0 < i && list[i-1] != '-':
+			depth--
+		case !types && c == '<':
+			if match := mainReadsTypeArgs.FindStringIndex(list[i:]); match != nil {
+				// type arguments hold commas, but no brackets that open
+				i += match[1] - 2
+			}
+		case c == ',' && depth == 0:
+			parts = append(parts, list[from:i])
+			from = i + 1
+		}
+	}
+	if strings.TrimSpace(list[from:]) != "" {
+		parts = append(parts, list[from:])
+	}
+	return parts
+}
+
+// The name of the type a type's text begins with, without its package, its
+// type arguments and its `?`.
+func mainReadsSimple(typeText string) string {
+	typeText = strings.TrimSpace(typeText)
+	if at := strings.IndexAny(typeText, "<?("); 0 <= at {
+		typeText = typeText[:at]
+	}
+	typeText = strings.TrimSpace(typeText)
+	return typeText[strings.LastIndex(typeText, ".")+1:]
+}
+
+func mainReadsParameters(list string) []mainReadsParameter {
+	params := []mainReadsParameter{}
+	for _, part := range mainReadsSplit(list, true) {
+		match := mainReadsOneParam.FindStringSubmatch(part)
+		if match == nil {
+			continue
+		}
+		param := mainReadsParameter{name: match[2], typeText: match[3], vararg: strings.Contains(match[1], "vararg")}
+		// the default, past the `->` and the brackets of the type
+		depth := 0
+		for i := 0; i < len(match[3]); i++ {
+			c := match[3][i]
+			if c == '(' || c == '<' {
+				depth++
+			} else if c == ')' || c == '>' && match[3][i-1] != '-' {
+				depth--
+			} else if c == '=' && depth == 0 {
+				param.typeText, param.optional = match[3][:i], true
+				break
+			}
+		}
+		params = append(params, param)
+	}
+	return params
+}
+
+// The declaration of a block that is a named function's body, nil for others.
+func mainReadsDeclOf(file *mainReadsFile, at int) *mainReadsFunctionDecl {
+	block := file.blocks[at]
+	all := mainReadsFun.FindAllStringSubmatchIndex(block.header, -1)
+	if block.kind != mainReadsFunction || all == nil {
+		return nil
+	}
+	match := all[len(all)-1]
+	decl := &mainReadsFunctionDecl{file: file, block: at, name: block.header[match[6]:match[7]]}
+	if 0 <= match[4] {
+		decl.receiver = mainReadsSimple(strings.TrimSuffix(strings.TrimSpace(block.header[match[4]:match[5]]), "."))
+	}
+	end := mainReadsClose(block.header, match[1]-1)
+	decl.params = mainReadsParameters(block.header[match[1]:end])
+	if end < len(block.header) {
+		if returns := strings.TrimSpace(block.header[end+1:]); strings.HasPrefix(returns, ":") {
+			decl.returns = strings.TrimSpace(returns[1:])
+		}
+	}
+	before := block.header[:match[0]]
+	decl.private = regexp.MustCompile(`\bprivate\b`).MatchString(before)
+	decl.override = regexp.MustCompile(`\boverride\b`).MatchString(before)
+	if 0 <= block.parent {
+		if parent := file.blocks[block.parent].header; mainReadsTypeBlock.MatchString(parent) || mainReadsObjectDecl.MatchString(parent) {
+			decl.owner = file.typeAt(block.parent)
+		} else {
+			decl.local = true
+		}
+	}
+	return decl
+}
+
+// The app's types by their names, and its functions.
+func (self *mainReadsApp) indexTypes() {
+	self.types = map[string][]*mainReadsType{}
+	self.functionsNamed = map[string][]*mainReadsFunctionDecl{}
+	self.givers, self.called = map[string][]string{}, map[string][]mainReadsPlace{}
+	for _, file := range self.files {
+		file.bodies = map[int]*mainReadsType{}
+		for _, decl := range file.decls {
+			self.functionsNamed[decl.name] = append(self.functionsNamed[decl.name], decl)
+		}
+		for _, match := range mainReadsTypeDecl.FindAllStringSubmatchIndex(file.code, -1) {
+			name, at := "", match[1]-1
+			if 0 <= match[2] {
+				name, at = file.code[match[2]:match[3]], match[3]
+			}
+			declared := &mainReadsType{file: file, name: name, fields: map[string]string{}}
+			if args := regexp.MustCompile(`^\s*<[^(){}=]*>`).FindString(file.code[at:]); args != "" {
+				at += len(args)
+			}
+			if constructor := regexp.MustCompile(`^\s*(?:@\w+\s*)*(?:(?:internal|private)\s+)?(?:constructor\s*)?\(`).FindString(file.code[at:]); constructor != "" {
+				open := at + len(constructor) - 1
+				end := mainReadsClose(file.code, open)
+				if end == len(file.code) {
+					continue
+				}
+				declared.params = mainReadsParameters(file.code[open+1 : end])
+				for _, part := range mainReadsSplit(file.code[open+1:end], true) {
+					if field := mainReadsField.FindStringSubmatch(part); field != nil {
+						for _, param := range mainReadsParameters(part) {
+							declared.fields[param.name] = param.typeText
+						}
+					}
+				}
+				at = end + 1
+			}
+			// what it extends, up to its body
+			body := at
+			for depth := 0; body < len(file.code); body++ {
+				c := file.code[body]
+				if c == '(' {
+					depth++
+				} else if c == ')' {
+					depth--
+				} else if depth == 0 && (c == '{' || c == '}' || c == '\n' && mainReadsDeclaration.MatchString(file.code[body:])) {
+					break
+				}
+			}
+			declared.supers = mainReadsSupers(file.code[at:body])
+			if body < len(file.code) && file.code[body] == '{' {
+				declared.open, declared.close = body, mainReadsClose(file.code, body)
+				self.bodyFields(file, declared)
+				file.bodies[body] = declared
+			}
+			if name != "" {
+				self.types[name] = append(self.types[name], declared)
+			}
+		}
+	}
+}
+
+// The names of the types after the `:` of a type's declaration.
+func mainReadsSupers(text string) []string {
+	text = strings.TrimSpace(text)
+	if !strings.HasPrefix(text, ":") {
+		return nil
+	}
+	supers := []string{}
+	for _, part := range mainReadsSplit(text[1:], true) {
+		part, _, _ = strings.Cut(strings.TrimSpace(part), " by ")
+		if name := mainReadsSimple(part); name != "" {
+			supers = append(supers, name)
+		}
+	}
+	return supers
+}
+
+// The properties a type's body gives a type or a constructor's value, but for
+// the ones in its functions.
+func (self *mainReadsApp) bodyFields(file *mainReadsFile, declared *mainReadsType) {
+	for _, match := range mainReadsProperty.FindAllStringSubmatchIndex(file.code[declared.open:declared.close], -1) {
+		at := declared.open + match[0]
+		if i := file.blockAt(at); i < 0 || file.blocks[i].open != declared.open {
+			continue
+		}
+		if typeText := mainReadsValueType(file.code[declared.open+match[3] : declared.close]); typeText != "" {
+			declared.fields[file.code[declared.open+match[2]:declared.open+match[3]]] = typeText
+		}
+	}
+}
+
+var (
+	mainReadsLambdaArgument = regexp.MustCompile(`(?:^|[(,\n])\s*(\w+)\s*=\s*$`)
+	mainReadsWithContext    = regexp.MustCompile(`\bwithContext\s*\(\s*(\w+)\s*\)\s*$`)
+	mainReadsAnonymous      = regexp.MustCompile(`\bobject\s*:\s*(?:[\w.]+\.)?(\w+)`)
+)
+
+// Marks the lambdas and the objects whose thread only the app's own code
+// tells: what is handed to a call on a value of the sdk's, or is of a type of
+// its, runs where the sdk calls it, and what is handed to a function of the
+// app's that runs it off the main thread runs there.
+func (self *mainReadsApp) indexThreads() {
+	for _, file := range self.files {
+		for i := range file.blocks {
+			block := &file.blocks[i]
+			if block.kind != mainReadsThrough && block.kind != mainReadsFunction {
+				continue
+			}
+			if match := mainReadsAnonymous.FindStringSubmatch(block.header); match != nil {
+				if file.fromSdk(match[1]) {
+					block.kind = mainReadsCallback
+				}
+				continue
+			}
+			if block.kind != mainReadsThrough {
+				continue
+			}
+			if match := mainReadsWithContext.FindStringSubmatch(block.header); match != nil {
+				if regexp.MustCompile(`\bva[lr]\s+` + match[1] + `\b[^\n]*=[^\n]*(\blimitedParallelism\(|\bDispatchers\.(Default|IO)\b)`).MatchString(file.code) {
+					block.kind = mainReadsOff
+				}
+				continue
+			}
+			if at, name := file.calleeOf(i); 0 <= at && !slices.Contains(mainReadsScoping, name) && !slices.Contains(mainReadsEach, name) && name != "use" {
+				before := strings.TrimRight(file.code[:at], " \n\t")
+				if strings.HasSuffix(before, ".") && file.fromSdk(mainReadsSimple(self.valueType(file, len(strings.TrimSuffix(strings.TrimSuffix(before, "."), "?")), 0))) {
+					block.kind = mainReadsCallback
+				}
+			}
+		}
+	}
+	// a function that hands its lambda on is known once the one it hands it to is
+	for changed, rounds := true, 0; changed && rounds < 4; rounds++ {
+		changed = false
+		for _, file := range self.files {
+			for i := range file.blocks {
+				if file.blocks[i].kind == mainReadsThrough && self.runsOff(file, i) {
+					file.blocks[i].kind = mainReadsOff
+					changed = true
+				}
+			}
+		}
+	}
+}
+
+// Whether a file has a type of the sdk's by this name.
+func (self *mainReadsFile) fromSdk(name string) bool {
+	return name != "" && slices.ContainsFunc(self.imports, func(imported mainReadsImported) bool {
+		return imported.path == "com.bringyour.sdk."+name
+	})
+}
+
+// Where the name of the call is whose lambda a block is, after its arguments,
+// and the name: -1 for a block that is none.
+func (self *mainReadsFile) calleeOf(i int) (int, string) {
+	name := mainReadsCalleeOf(self.blocks[i].header)
+	if name == "" || name[0] == '`' || self.code[self.blocks[i].open] != '{' {
+		return -1, ""
+	}
+	at := self.blocks[i].open - 1
+	for 0 <= at && (self.code[at] == ' ' || self.code[at] == '\n' || self.code[at] == '\t') {
+		at--
+	}
+	if at < 0 {
+		return -1, ""
+	}
+	if self.code[at] == ')' {
+		for brackets := 0; 0 <= at; at-- {
+			if c := self.code[at]; c == ')' || c == '}' || c == ']' {
+				brackets++
+			} else if c == '(' || c == '{' || c == '[' {
+				if brackets--; brackets == 0 {
+					break
+				}
+			}
+		}
+	}
+	from := strings.LastIndex(self.code[:max(0, at)+1], name)
+	if from < 0 || at+1 < from+len(name) || 80 < at-from-len(name) {
+		return -1, ""
+	}
+	return from, name
+}
+
+// Whether a block is a lambda given to a function of the app's that runs it
+// off the main thread, wherever it runs it: the one after the call, or one of
+// its arguments.
+func (self *mainReadsApp) runsOff(file *mainReadsFile, i int) bool {
+	index, param := -1, ""
+	at, name := file.calleeOf(i)
+	if at < 0 {
+		open := 0
+		if open, index = file.argumentAt(file.blocks[i].open); open < 0 {
+			return false
+		}
+		name = mainReadsCalleeOf(file.code[max(0, open-80):open])
+		if at = strings.LastIndex(file.code[:open], name); name == "" || at < 0 {
+			return false
+		}
+		if match := mainReadsLambdaArgument.FindStringSubmatch(strings.TrimRight(file.code[max(0, file.blocks[i].open-80):file.blocks[i].open], " \n\t")); match != nil {
+			param = match[1]
+		} else if strings.TrimSpace(file.blocks[i].header) != "" {
+			// part of an argument, not the whole of it
+			return false
+		}
+	}
+	runs := func(decl *mainReadsFunctionDecl) bool { return decl.runsParameterOff(index, param) }
+	if !slices.ContainsFunc(self.functionsNamed[name], runs) {
+		return false
+	}
+	found := false
+	for _, decl := range self.functionsNamed[name] {
+		if self.calls(decl, file, at, name) {
+			if !runs(decl) {
+				return false
+			}
+			found = true
+		}
+	}
+	return found
+}
+
+// Whether a function runs the lambda it takes as its parameter `name`, or else
+// the one at `index`, or else its last, off the main thread at every place it
+// names it.
+func (self *mainReadsFunctionDecl) runsParameterOff(index int, name string) bool {
+	if name != "" {
+		index = slices.IndexFunc(self.params, func(param mainReadsParameter) bool { return param.name == name })
+	} else if index < 0 {
+		index = len(self.params) - 1
+	}
+	if index < 0 || len(self.params) <= index || !strings.Contains(self.params[index].typeText, "->") {
+		return false
+	}
+	body := self.file.blocks[self.block]
+	used := false
+	for _, use := range self.file.idents[self.params[index].name] {
+		if use < body.body || body.close <= use {
+			continue
+		}
+		// the innermost that says a thread: a worker's block can hand its answer to the main thread
+		off := false
+		for k := self.file.blockAt(use); 0 <= k && k != self.block; k = self.file.blocks[k].parent {
+			if kind := self.file.blocks[k].kind; kind == mainReadsOff || kind == mainReadsMain {
+				off = kind == mainReadsOff
+				break
+			}
+		}
+		if !off {
+			return false
+		}
+		used = true
+	}
+	return used
+}
+
+// The function a type of the app's declares by this name, with a body or
+// without, that takes as many values as `like` does: nil for none.
+func (self *mainReadsType) function(like *mainReadsFunctionDecl) *mainReadsFunctionDecl {
+	for _, match := range mainReadsFun.FindAllStringSubmatchIndex(self.file.code[self.open:self.close], -1) {
+		from, open := self.open+match[0], self.open+match[1]-1
+		if i := self.file.blockAt(from); self.file.code[self.open+match[6]:self.open+match[7]] != like.name || i < 0 || self.file.blocks[i].open != self.open {
+			continue
+		}
+		decl := &mainReadsFunctionDecl{
+			file: self.file, block: -1, name: like.name, owner: self.name,
+			params: mainReadsParameters(self.file.code[open+1 : mainReadsClose(self.file.code, open)]),
+		}
+		if len(decl.params) != len(like.params) {
+			continue
+		}
+		line := self.file.code[strings.LastIndex(self.file.code[:from], "\n")+1 : from]
+		decl.override = regexp.MustCompile(`\boverride\b`).MatchString(line)
+		return decl
+	}
+	return nil
+}
+
+// The functions of the app's types that `decl` overrides, for the callers that
+// have its type by one of those: none where the platform's or the sdk's type
+// calls it.
+func (self *mainReadsApp) overridden(decl *mainReadsFunctionDecl) []*mainReadsFunctionDecl {
+	found := []*mainReadsFunctionDecl{}
+	seen := map[*mainReadsType]bool{}
+	var visit func(declared *mainReadsType)
+	visit = func(declared *mainReadsType) {
+		if seen[declared] {
+			return
+		}
+		seen[declared] = true
+		for _, super := range declared.supers {
+			above := self.typeNamed(declared.file, super)
+			if above == nil {
+				continue
+			}
+			if over := above.function(decl); over != nil && !over.override {
+				found = append(found, over)
+			}
+			visit(above)
+		}
+	}
+	if parent := decl.file.blocks[decl.block].parent; 0 <= parent {
+		if declared := decl.file.bodies[decl.file.blocks[parent].open]; declared != nil {
+			visit(declared)
+		}
+	}
+	return found
+}
+
+// The type a value's declaration names after its name: `: T`, or `= T(...)`.
+func mainReadsValueType(code string) string {
+	line, _, _ := strings.Cut(code, "\n")
+	line = strings.TrimSpace(line)
+	if strings.HasPrefix(line, ":") {
+		text := line[1:]
+		depth := 0
+		for i := 0; i < len(text); i++ {
+			c := text[i]
+			if c == '(' || c == '<' {
+				depth++
+			} else if c == ')' || c == '>' && 0 < i && text[i-1] != '-' {
+				depth--
+			} else if depth == 0 && (c == '=' || c == '{' || strings.HasPrefix(text[i:], " by ")) {
+				text = text[:i]
+				break
+			}
+		}
+		return strings.TrimSpace(text)
+	}
+	if strings.HasPrefix(line, "=") {
+		if match := mainReadsConstructed.FindStringSubmatch(line[1:]); match != nil {
+			return match[1]
+		}
+	}
+	return ""
+}
+
+// The arguments of a call: how many are given by their place, the names of the
+// others, and whether a lambda follows them.
+type mainReadsCall struct {
+	placed   int
+	named    []string
+	trailing bool
+}
+
+// The call of the name that ends at `end`; false where it is none.
+func mainReadsCallAt(code string, end int) (mainReadsCall, bool) {
+	call := mainReadsCall{}
+	rest := code[end:]
+	at := len(rest) - len(strings.TrimLeft(rest, " \t"))
+	if args := mainReadsTypeArgs.FindStringIndex(rest[at:]); args != nil {
+		at += args[1] - 1
+	}
+	if at < len(rest) && rest[at] == '(' {
+		close := mainReadsClose(rest, at)
+		if len(rest) <= close {
+			return call, false
+		}
+		for _, arg := range mainReadsSplit(rest[at+1:close], false) {
+			if match := mainReadsNamed.FindStringSubmatch(arg); match != nil {
+				call.named = append(call.named, match[1])
+			} else {
+				call.placed++
+			}
+		}
+		at = close + 1
+	} else if at == len(rest) || rest[at] != '{' {
+		return call, false
+	}
+	after := strings.TrimLeft(rest[at:], " \t")
+	call.trailing = strings.HasPrefix(after, "{") || mainReadsLabelled.MatchString(after)
+	return call, true
+}
+
+// Whether a call's arguments fit the function's parameters.
+func (self *mainReadsFunctionDecl) takes(call mainReadsCall) bool {
+	given := make([]bool, len(self.params))
+	vararg := slices.ContainsFunc(self.params, func(param mainReadsParameter) bool { return param.vararg })
+	for i := range call.placed {
+		if i < len(given) {
+			given[i] = true
+		} else if !vararg {
+			return false
+		}
+	}
+	for _, name := range call.named {
+		i := slices.IndexFunc(self.params, func(param mainReadsParameter) bool { return param.name == name })
+		if i < 0 || given[i] && !vararg {
+			return false
+		}
+		given[i] = true
+	}
+	if call.trailing {
+		last := len(given) - 1
+		if last < 0 || given[last] {
+			return false
+		}
+		given[last] = true
+	}
+	for i, param := range self.params {
+		if !given[i] && !param.optional && !param.vararg {
+			return false
+		}
+	}
+	return true
+}
+
+// Whether `file` can name what is at the top of `other` as `name`: they are
+// of one package, or `file` imports it.
+func (self *mainReadsFile) sees(other *mainReadsFile, name string) bool {
+	if self == other || self.pkg == other.pkg {
+		return true
+	}
+	for _, imported := range self.imports {
+		if imported.path == other.pkg+"."+name || imported.whole && imported.path == other.pkg {
+			return true
+		}
+	}
+	return false
+}
+
+type mainReadsImported struct {
+	path string
+	// `.*`
+	whole bool
+	alias string
+}
+
+// The type of the value the code before `end` names, back over its fields:
+// "" where the source here doesn't tell.
+func (self *mainReadsApp) valueType(file *mainReadsFile, end int, depth int) string {
+	if 6 < depth {
+		return ""
+	}
+	at := len(strings.TrimRight(file.code[:end], " \n\t"))
+	at = len(strings.TrimSuffix(file.code[:at], "!!"))
+	called := false
+	if 0 < at && file.code[at-1] == ')' {
+		// a call: back over its arguments
+		brackets := 0
+		for at--; 0 <= at; at-- {
+			if c := file.code[at]; c == ')' || c == '}' || c == ']' {
+				brackets++
+			} else if c == '(' || c == '{' || c == '[' {
+				if brackets--; brackets == 0 {
+					break
+				}
+			}
+		}
+		if at < 0 {
+			return ""
+		}
+		called = true
+	}
+	from := at
+	for 0 < from && mainReadsWord(file.code[from-1]) {
+		from--
+	}
+	name := file.code[max(0, from):max(0, at)]
+	if name == "" {
+		return ""
+	}
+	before := strings.TrimRight(file.code[:from], " \n\t")
+	dotted := strings.HasSuffix(before, ".") && !strings.HasSuffix(before, "..")
+	if called {
+		return self.calledType(file, name, from, dotted, before, depth)
+	}
+	if dotted {
+		before = strings.TrimSuffix(strings.TrimSuffix(strings.TrimSuffix(before, "."), "?"), "!!")
+		return self.fieldType(file, self.valueType(file, len(before), depth+1), name)
+	}
+	return self.namedType(file, name, from, depth)
+}
+
+// The type a call of `name` answers: the type it makes, or what the one
+// function of that name says it returns.
+func (self *mainReadsApp) calledType(file *mainReadsFile, name string, at int, dotted bool, before string, depth int) string {
+	if 'A' <= name[0] && name[0] <= 'Z' && (self.types[name] != nil || self.functionsNamed[name] == nil) {
+		return name
+	}
+	if dotted && (name == "takeIf" || name == "takeUnless" || name == "also" || name == "apply") {
+		return self.valueType(file, len(strings.TrimSuffix(strings.TrimSuffix(before, "."), "?")), depth+1)
+	}
+	answer := ""
+	for _, decl := range self.functionsNamed[name] {
+		if !file.sees(decl.file, name) && decl.owner == "" || dotted == (decl.receiver == "" && decl.owner == "") {
+			continue
+		}
+		if decl.returns == "" || answer != "" && answer != decl.returns {
+			return ""
+		}
+		answer = decl.returns
+	}
+	if answer == "" && !dotted {
+		// a lambda by its name: `reads: () -> ApprovalFileReads`
+		if _, returns, ok := strings.Cut(self.namedType(file, name, at, depth+1), "->"); ok {
+			return strings.TrimSpace(returns)
+		}
+	}
+	return answer
+}
+
+// The type of a field of a type of the app's.
+func (self *mainReadsApp) fieldType(file *mainReadsFile, typeText string, name string) string {
+	declared := self.typeNamed(file, mainReadsSimple(typeText))
+	if declared == nil {
+		return ""
+	}
+	if field, ok := declared.fields[name]; ok {
+		return field
+	}
+	for _, super := range declared.supers {
+		if field := self.fieldType(declared.file, super, name); field != "" {
+			return field
+		}
+	}
+	return ""
+}
+
+// The app's type `file` means by a name, nil for none or where that isn't plain.
+func (self *mainReadsApp) typeNamed(file *mainReadsFile, name string) *mainReadsType {
+	seen := []*mainReadsType{}
+	for _, declared := range self.types[name] {
+		if declared.file == file {
+			return declared
+		}
+		if file.sees(declared.file, name) {
+			seen = append(seen, declared)
+		}
+	}
+	if len(seen) == 0 && !file.importsFromElsewhere(name) {
+		seen = self.types[name]
+	}
+	if len(seen) != 1 {
+		return nil
+	}
+	return seen[0]
+}
+
+// Whether a file imports a type by this name that isn't the app's.
+func (self *mainReadsFile) importsFromElsewhere(name string) bool {
+	for _, imported := range self.imports {
+		if strings.HasSuffix(imported.path, "."+name) && !strings.HasPrefix(imported.path, "com.bringyour.network.") {
+			return true
+		}
+	}
+	return false
+}
+
+// The type of a name where it is used: of a parameter, a local value, or a
+// property of the types around it.
+func (self *mainReadsApp) namedType(file *mainReadsFile, name string, at int, depth int) string {
+	if name == "this" {
+		for i := file.blockAt(at); 0 <= i; i = file.blocks[i].parent {
+			if decl := file.decls[i]; decl != nil && decl.receiver != "" {
+				return decl.receiver
+			}
+			if mainReadsTypeBlock.MatchString(file.blocks[i].header) {
+				return file.typeAt(i)
+			}
+			if file.blocks[i].kind != mainReadsFunction {
+				return ""
+			}
+		}
+		return ""
+	}
+	for i := file.blockAt(at); 0 <= i; i = file.blocks[i].parent {
+		block := file.blocks[i]
+		if mainReadsTypeBlock.MatchString(block.header) {
+			if declared := self.typeNamed(file, file.typeAt(i)); declared != nil {
+				if field := self.fieldType(file, file.typeAt(i), name); field != "" {
+					return field
+				}
+			}
+			continue
+		}
+		// the last declaration of it before the use, in this block itself
+		uses := file.idents[name]
+		for k := len(uses) - 1; 0 <= k; k-- {
+			declared := uses[k]
+			if at <= declared || declared < block.body || file.blockAt(declared) != i {
+				continue
+			}
+			line := file.code[strings.LastIndex(file.code[:declared], "\n")+1 : declared]
+			if !regexp.MustCompile(`\bva[lr]\s+$`).MatchString(line) {
+				continue
+			}
+			rest := file.code[declared+len(name):]
+			if typeText := mainReadsValueType(rest); typeText != "" {
+				return typeText
+			}
+			// the same value by another name: `val rows = ui.rows`
+			if equals := strings.TrimLeft(rest, " \t"); strings.HasPrefix(equals, "=") {
+				from := declared + len(name) + len(rest) - len(equals) + 1
+				if match := mainReadsPath.FindStringSubmatchIndex(file.code[from:]); match != nil {
+					return self.valueType(file, from+match[3], depth+1)
+				}
+			}
+			return ""
+		}
+		if slices.Contains(block.params, name) {
+			for _, param := range mainReadsParameters(file.code[block.open+1 : max(block.open+1, block.body-2)]) {
+				if param.name == name {
+					return param.typeText
+				}
+			}
+			return ""
+		}
+		if name == "it" && len(block.params) == 0 && block.kind != mainReadsFunction {
+			return ""
+		}
+		if decl := file.decls[i]; decl != nil {
+			for _, param := range decl.params {
+				if param.name == name {
+					return param.typeText
+				}
+			}
+		}
+	}
+	if 'A' <= name[0] && name[0] <= 'Z' {
+		// the type itself: `KitRowEnd.Go`
+		return name
+	}
+	return ""
+}
+
+// Whether a value of type `typeText` can be a `wanted`: where the source
+// doesn't tell, it can.
+func (self *mainReadsApp) canBe(file *mainReadsFile, typeText string, wanted string) bool {
+	name := mainReadsSimple(typeText)
+	if name == "" || name == wanted || mainReadsAnyReceiver.MatchString(name) || mainReadsAnyReceiver.MatchString(wanted) {
+		return true
+	}
+	declared := self.typeNamed(file, name)
+	if declared == nil {
+		// one of the sdk's or the platform's is what its name says, and may
+		// be a type of the app's only as a listener
+		return self.types[name] != nil || !mainReadsKnownType(file, name) && self.types[wanted] == nil
+	}
+	return slices.ContainsFunc(declared.supers, func(super string) bool {
+		return self.canBe(declared.file, super, wanted) && super != "Any"
+	})
+}
+
+// Whether a file imports a type by name, or it is one Kotlin has everywhere.
+func mainReadsKnownType(file *mainReadsFile, name string) bool {
+	if slices.Contains([]string{"String", "Int", "Long", "Boolean", "Float", "Double", "List", "Map", "Set", "MutableList", "MutableMap", "Pair", "ByteArray"}, name) {
+		return true
+	}
+	return slices.ContainsFunc(file.imports, func(imported mainReadsImported) bool { return strings.HasSuffix(imported.path, "."+name) })
+}
+
+// Whether the use of a function's name at `at` can be a call of `decl`, or a
+// reference to it: it is in sight there, the arguments fit, and what it is
+// called on is a value of its type, as far as the source tells.
+func (self *mainReadsApp) calls(decl *mainReadsFunctionDecl, file *mainReadsFile, at int, name string) bool {
+	line := strings.TrimSpace(file.code[strings.LastIndex(file.code[:at], "\n")+1 : at])
+	if strings.HasPrefix(line, "import ") || strings.HasPrefix(line, "package ") || mainReadsDeclared.MatchString(line) {
+		return false
+	}
+	if decl.private && file != decl.file {
+		return false
+	}
+	if decl.owner == "" && !decl.local && !file.sees(decl.file, decl.name) && !strings.HasSuffix(file.code[:at], decl.file.pkg+".") {
+		return false
+	}
+	before := strings.TrimRight(file.code[max(0, at-200):at], " \n\t")
+	base := at - len(file.code[max(0, at-200):at]) + len(before)
+	reference := strings.HasSuffix(before, "::")
+	if !reference {
+		call, ok := mainReadsCallAt(file.code, at+len(name))
+		if !ok || !decl.takes(call) {
+			return false
+		}
+	}
+	dotted := strings.HasSuffix(before, ".") && !strings.HasSuffix(before, "..")
+	if decl.owner == "" && !decl.local && decl.receiver == "" && strings.HasSuffix(before, decl.file.pkg+".") {
+		// by its whole name
+		return true
+	}
+	if decl.owner != "" || decl.receiver != "" {
+		wanted := decl.receiver
+		if wanted == "" {
+			wanted = decl.owner
+		}
+		if dotted {
+			receiver := strings.TrimSuffix(strings.TrimSuffix(before, "."), "?")
+			typeText := self.valueType(file, base-(len(before)-len(receiver)), 0)
+			if typeText == "" && decl.receiver == "" {
+				return self.reaches(file, decl)
+			}
+			return self.canBe(file, typeText, wanted)
+		}
+		if reference {
+			receiver := strings.TrimSuffix(before, "::")
+			if last := len(receiver); 0 < last && mainReadsWord(receiver[last-1]) {
+				return self.canBe(file, self.valueType(file, base-2, 0), wanted)
+			}
+		}
+		return self.stands(file, at, wanted)
+	}
+	return !dotted
+}
+
+// Whether a file can have a value of the type that `decl` is a member of: it
+// names the type, or a property or a function whose value is one.
+func (self *mainReadsApp) reaches(file *mainReadsFile, decl *mainReadsFunctionDecl) bool {
+	if decl.owner == "" || len(self.types[decl.owner]) != 1 {
+		return true
+	}
+	names, ok := self.givers[decl.owner]
+	if !ok {
+		owner := regexp.MustCompile(`\b` + decl.owner + `\b`)
+		is := func(typeText string) bool {
+			return strings.Contains(typeText, decl.owner) && owner.MatchString(typeText)
+		}
+		names = []string{decl.owner}
+		for _, all := range self.types {
+			for _, declared := range all {
+				if slices.Contains(declared.supers, decl.owner) {
+					names = append(names, declared.name)
+				}
+				for name, typeText := range declared.fields {
+					if is(typeText) {
+						names = append(names, name)
+					}
+				}
+			}
+		}
+		for name, decls := range self.functionsNamed {
+			if slices.ContainsFunc(decls, func(decl *mainReadsFunctionDecl) bool { return is(decl.returns) }) {
+				names = append(names, name)
+			}
+		}
+		self.givers[decl.owner] = names
+	}
+	return slices.ContainsFunc(names, func(name string) bool { return 0 < len(file.idents[name]) })
+}
+
+// Whether a call with nothing before it, at `at`, can be made on a value of
+// type `wanted`: the code stands in a type or an extension of it, or in a
+// lambda that has one as its `this`.
+func (self *mainReadsApp) stands(file *mainReadsFile, at int, wanted string) bool {
+	for i := file.blockAt(at); 0 <= i; i = file.blocks[i].parent {
+		block := file.blocks[i]
+		if decl := file.decls[i]; decl != nil {
+			if decl.receiver != "" && self.canBe(file, decl.receiver, wanted) {
+				return true
+			}
+			continue
+		}
+		if declared := file.bodies[block.open]; declared != nil {
+			if declared.name == wanted || slices.ContainsFunc(declared.supers, func(super string) bool { return self.canBe(file, super, wanted) }) {
+				return true
+			}
+			continue
+		}
+		callee := mainReadsCalleeOf(block.header)
+		if slices.Contains([]string{"apply", "run", "with"}, callee) {
+			return true
+		}
+		for _, decl := range self.functionsNamed[callee] {
+			if slices.ContainsFunc(decl.params, func(param mainReadsParameter) bool {
+				receiver, _, lambda := strings.Cut(param.typeText, ".(")
+				return lambda && self.canBe(decl.file, receiver[strings.LastIndexAny(receiver, " (")+1:], wanted)
+			}) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
 // How the main thread gets to `at`: the callers' path, innermost first; nil
 // when every path to it is off the main thread. A function is followed by its
 // name to every place that uses it.
@@ -812,6 +1811,17 @@ func (self *mainReadsApp) mainPath(file *mainReadsFile, at int, seen map[string]
 		}
 		return fmt.Sprintf("%s:%d %s", filepath.Base(file.path), file.line(at), name)
 	}
+	if strings.HasSuffix(file.code[:at], "::") {
+		if file.givenToReader(at - 2) {
+			return nil
+		}
+		if path, ok := self.handedPath(file, at-2, seen); ok {
+			if path == nil {
+				return nil
+			}
+			return append([]string{place(file, at)}, path...)
+		}
+	}
 	for i := file.blockAt(at); 0 <= i; i = file.blocks[i].parent {
 		block := file.blocks[i]
 		switch block.kind {
@@ -821,9 +1831,6 @@ func (self *mainReadsApp) mainPath(file *mainReadsFile, at int, seen map[string]
 			return []string{place(file, at)}
 		case mainReadsFunction:
 			name, _ := file.functionAt(at)
-			if file.kitReads(i, name) {
-				return nil
-			}
 			if name == "init" {
 				if name = file.typeAt(i); name == "" {
 					return []string{place(file, at)}
@@ -840,21 +1847,6 @@ func (self *mainReadsApp) mainPath(file *mainReadsFile, at int, seen map[string]
 	return []string{place(file, at)}
 }
 
-// Whether the function block at `i` is one the kit's holder calls in its
-// reading, off the main thread: the read of a KitController, and what comes
-// before it. TestMainReadsTheKitReadsOffTheMainThread holds the holder to it.
-func (self *mainReadsFile) kitReads(i int, name string) bool {
-	parent := self.blocks[i].parent
-	return slices.Contains(mainReadsKit, name) && 0 <= parent &&
-		mainReadsKitController.MatchString(self.blocks[parent].header) &&
-		regexp.MustCompile(`\boverride\s+fun\s+`+name+`\b`).MatchString(self.blocks[i].header)
-}
-
-var (
-	mainReadsKit           = []string{"read", "snapshotSince", "version"}
-	mainReadsKitController = regexp.MustCompile(`(?s)(^|[:,]\s*)KitController<[^{}]*>\s*$`)
-)
-
 func (self *mainReadsApp) callersPath(file *mainReadsFile, at int, i int, name string, seen map[string]bool, place func(*mainReadsFile, int) string) []string {
 	key := fmt.Sprintf("%s|%d", file.path, i)
 	if seen[key] {
@@ -862,9 +1854,27 @@ func (self *mainReadsApp) callersPath(file *mainReadsFile, at int, i int, name s
 	}
 	seen[key] = true
 	block := file.blocks[i]
+	decl := file.decls[i]
+	// one of the sdk's interfaces, which the sdk calls on its own thread: the
+	// main thread gets there by the app's own calls alone
+	bySdk := false
+	if decl != nil && decl.override {
+		if over := self.overridden(decl); 0 < len(over) {
+			path, used := self.overriddenPath(over, seen)
+			if !used {
+				return []string{place(file, at) + " (no caller found)"}
+			}
+			if path == nil {
+				return nil
+			}
+			return append([]string{place(file, at)}, path...)
+		}
+		declared := file.bodies[file.blocks[block.parent].open]
+		bySdk = declared != nil && 0 < len(declared.supers) && !slices.ContainsFunc(declared.supers, func(super string) bool { return !file.fromSdk(super) })
+	}
 	before := file.code[max(0, block.open-len(block.header)-200):block.open]
 	if strings.Contains(block.header, "@Composable") || strings.Contains(before, "@Composable") && strings.Contains(before[strings.LastIndex(before, "@Composable"):], "fun "+name) && strings.Count(before[strings.LastIndex(before, "@Composable"):], "fun ") == 1 ||
-		regexp.MustCompile(`\boverride\b[^{}]*\bfun\s+`+name+`\b`).MatchString(block.header) {
+		!bySdk && regexp.MustCompile(`\boverride\b[^{}]*\bfun\s+`+name+`\b`).MatchString(block.header) {
 		return []string{place(file, at)}
 	}
 	// a function or lambda value inside a function is used there alone
@@ -888,11 +1898,11 @@ func (self *mainReadsApp) callersPath(file *mainReadsFile, at int, i int, name s
 		if other != file && (local || private || owner != "" && owner != name && len(other.idents[owner]) == 0) {
 			continue
 		}
-		if block.parent < 0 && owner == "" && !file.visibleIn(other, name) {
-			continue
-		}
 		for _, use := range other.idents[name] {
 			if other == file && (use < from || to < use || block.open-len(block.header)-1 <= use && use <= block.close) {
+				continue
+			}
+			if decl != nil && !self.calls(decl, other, use, name) {
 				continue
 			}
 			line := other.code[strings.LastIndex(other.code[:use], "\n")+1 : use]
@@ -911,19 +1921,119 @@ func (self *mainReadsApp) callersPath(file *mainReadsFile, at int, i int, name s
 					continue
 				}
 			}
-			if strings.HasPrefix(after, "(") && !self.takes(file, i, name, after) {
-				continue
-			}
 			used = true
 			if path := self.mainPath(other, use, seen); path != nil {
 				return append([]string{place(file, at)}, path...)
 			}
 		}
 	}
-	if !used {
+	if !used && !bySdk {
 		return []string{place(file, at) + " (no caller found)"}
 	}
 	return nil
+}
+
+// How the main thread gets to a function whose reference, at `at`, is handed
+// to a type of the app's as it is made: by the places that type calls it.
+// False where it is handed to something else.
+func (self *mainReadsApp) handedPath(file *mainReadsFile, at int, seen map[string]bool) ([]string, bool) {
+	before := strings.TrimRight(file.code[:at], " \n\t")
+	name := ""
+	if match := mainReadsLambdaArgument.FindStringSubmatch(before[max(0, len(before)-80):]); match != nil {
+		name = match[1]
+	}
+	open, index := file.argumentAt(at)
+	if open < 0 {
+		return nil, false
+	}
+	declared := self.typeNamed(file, mainReadsCalleeOf(file.code[max(0, open-80):open]))
+	if declared == nil || declared.open == 0 {
+		return nil, false
+	}
+	uses := []int{}
+	if len(declared.params) == 0 {
+		// an interface of one function
+		for _, match := range mainReadsFun.FindAllStringSubmatch(declared.file.code[declared.open:declared.close], -1) {
+			for _, decl := range self.functionsNamed[match[3]] {
+				if over := self.overridden(decl); decl.override && 0 < len(over) && over[0].owner == declared.name {
+					return self.overriddenPath(over, seen)
+				}
+			}
+		}
+		return nil, false
+	}
+	if name == "" && index < len(declared.params) {
+		name = declared.params[index].name
+	}
+	for _, use := range declared.file.idents[name] {
+		after := strings.TrimLeft(declared.file.code[use+len(name):], " ")
+		if declared.open < use && use < declared.close && (strings.HasPrefix(after, "(") || strings.HasPrefix(after, ".invoke(")) {
+			uses = append(uses, use)
+		}
+	}
+	for _, use := range uses {
+		if path := self.mainPath(declared.file, use, seen); path != nil {
+			return path, true
+		}
+	}
+	return nil, 0 < len(uses)
+}
+
+// Where the brackets open that hold the argument at `at`, and which argument
+// it is: -1 for none.
+func (self *mainReadsFile) argumentAt(at int) (int, int) {
+	index, brackets := 0, 0
+	for i := at - 1; 0 <= i; i-- {
+		switch self.code[i] {
+		case ')', '}', ']':
+			brackets++
+		case '(', '{', '[':
+			if brackets == 0 {
+				if self.code[i] != '(' {
+					return -1, 0
+				}
+				return i, index
+			}
+			brackets--
+		case ',':
+			if brackets == 0 {
+				index++
+			}
+		}
+	}
+	return -1, 0
+}
+
+// How the main thread gets to a function that is called as one of the app's
+// interfaces: by the calls of the interface's.
+func (self *mainReadsApp) overriddenPath(over []*mainReadsFunctionDecl, seen map[string]bool) ([]string, bool) {
+	used := false
+	for _, decl := range over {
+		for _, place := range self.interfaceCalls(decl) {
+			used = true
+			if path := self.mainPath(place.file, place.at, seen); path != nil {
+				return path, true
+			}
+		}
+	}
+	return nil, used
+}
+
+// Every call of a function of one of the app's interfaces.
+func (self *mainReadsApp) interfaceCalls(decl *mainReadsFunctionDecl) []mainReadsPlace {
+	key := fmt.Sprintf("%s|%s|%s|%d", decl.file.path, decl.owner, decl.name, len(decl.params))
+	found, ok := self.called[key]
+	if !ok {
+		for _, file := range self.files {
+			for _, use := range file.idents[decl.name] {
+				if self.calls(decl, file, use, decl.name) {
+					found = append(found, mainReadsPlace{file: file, at: use})
+				}
+			}
+		}
+		self.called[key] = found
+	}
+	return found
 }
 
 // The type a block is in, "" for none.
@@ -1006,7 +2116,7 @@ func (self *mainReadsApp) listSites() []mainReadsSite {
 		}
 		function, _ := file.functionAt(at)
 		if function == "" {
-			// a property's initializer
+			// a property's value, at the top of a type
 			function = "(top)"
 		}
 		sites = append(sites, mainReadsSite{
@@ -1020,9 +2130,15 @@ func (self *mainReadsApp) listSites() []mainReadsSite {
 			}
 			function, block := file.functionAt(at)
 			if 0 <= block && self.helper(file, block) {
-				for _, caller := range self.callers(file, block, function) {
+				callers := self.callers(file, block, function)
+				for _, caller := range callers {
 					add(caller.file, caller.at, map[string]bool{})
 				}
+				if 0 < len(callers) {
+					continue
+				}
+				// nothing here calls it by a name: read it as its own site
+				add(file, at, map[string]bool{})
 				continue
 			}
 			if file.code[at-1] == '.' {
@@ -1049,113 +2165,65 @@ type mainReadsPlace struct {
 // that call it for their own callers.
 func (self *mainReadsApp) callers(file *mainReadsFile, block int, name string) []mainReadsPlace {
 	found := []mainReadsPlace{}
-	seen := map[string]bool{}
+	seen := map[*mainReadsBlock]bool{}
 	var visit func(file *mainReadsFile, block int, name string)
 	visit = func(file *mainReadsFile, block int, name string) {
-		if seen[name] {
+		if seen[&file.blocks[block]] {
 			return
 		}
-		seen[name] = true
-		private := regexp.MustCompile(`\bprivate\b[^\n]*\b` + name + `\b`).MatchString(file.blocks[block].header)
-		for _, other := range self.files {
-			if other != file && private || !file.visibleIn(other, name) {
+		seen[&file.blocks[block]] = true
+		for _, place := range self.callsOf(file, block, name) {
+			function, around := place.file.functionAt(place.at)
+			if 0 <= around && self.helper(place.file, around) {
+				visit(place.file, around, function)
 				continue
 			}
-			for _, at := range other.idents[name] {
-				before := strings.TrimRight(other.code[strings.LastIndex(other.code[:at], "\n")+1:at], " ")
-				if strings.HasPrefix(strings.TrimSpace(before), "import ") || mainReadsDeclared.MatchString(before) {
-					continue
-				}
-				after := strings.TrimLeft(other.code[at+len(name):], " \n\t")
-				if !strings.HasPrefix(after, "(") && !strings.HasSuffix(before, "::") {
-					continue
-				}
-				if strings.HasPrefix(after, "(") && (!self.takes(file, block, name, after) ||
-					other != file && !strings.HasSuffix(before, ".") && self.hasOwn(other, name, after)) {
-					continue
-				}
-				function, around := other.functionAt(at)
-				if 0 <= around && self.helper(other, around) {
-					visit(other, around, function)
-					continue
-				}
-				found = append(found, mainReadsPlace{file: other, at: at})
-			}
+			found = append(found, place)
 		}
 	}
 	visit(file, block, name)
 	return found
 }
 
-// Whether the call whose arguments start `call` can be of the function at
-// `block`: not when it gives more than the function takes, or names a
-// parameter it does not have. `rows(items, key = { ... }) { ... }` of a page's
-// column is not the package's own `rows(list)`.
-func (self *mainReadsApp) takes(file *mainReadsFile, block int, name string, call string) bool {
-	if strings.Contains(file.blocks[block].header, "vararg ") {
-		return true
-	}
-	for _, target := range self.targets[name] {
-		if target.file != file || target.block != block {
+// Every call of the function, or of the lambda value, whose body is a block at
+// the top of a file.
+func (self *mainReadsApp) callsOf(file *mainReadsFile, block int, name string) []mainReadsPlace {
+	found := []mainReadsPlace{}
+	decl := file.decls[block]
+	private := regexp.MustCompile(`\bprivate\b[^\n]*\b` + name + `\b`).MatchString(file.blocks[block].header)
+	for _, other := range self.files {
+		if other != file && private {
 			continue
 		}
-		given, names, end := mainReadsArguments(call)
-		if strings.HasPrefix(strings.TrimLeft(call[end:], " \t"), "{") {
-			given++
-		}
-		if len(target.params) < given {
-			return false
-		}
-		for _, name := range names {
-			if !slices.Contains(target.params, name) {
-				return false
-			}
-		}
-	}
-	return true
-}
-
-// Whether `file` has a function of its own that a bare call of `name` with the
-// arguments that start `call` is of, before another file's.
-func (self *mainReadsApp) hasOwn(file *mainReadsFile, name string, call string) bool {
-	for _, target := range self.targets[name] {
-		if target.file == file && self.takes(file, target.block, name, call) {
-			return true
-		}
-	}
-	return false
-}
-
-var mainReadsArgumentName = regexp.MustCompile(`^\s*(\w+)\s*=[^=]`)
-
-// How many arguments the brackets at the start of `call` hold, the names of
-// the ones given by name, and where the brackets end.
-func mainReadsArguments(call string) (int, []string, int) {
-	names := []string{}
-	count, depth, from := 0, 0, 1
-	for i := 0; i < len(call); i++ {
-		switch c := call[i]; {
-		case c == '(' || c == '[' || c == '{':
-			depth++
-		case c == ')' || c == ']' || c == '}' || c == ',' && depth == 1:
-			if c != ',' {
-				depth--
-			}
-			if c == ',' || depth == 0 {
-				if argument := call[from:i]; strings.TrimSpace(argument) != "" {
-					count++
-					if match := mainReadsArgumentName.FindStringSubmatch(argument); match != nil {
-						names = append(names, match[1])
+		for _, used := range other.namesFor(file, name) {
+			for _, at := range other.idents[used] {
+				if decl != nil {
+					if self.calls(decl, other, at, used) {
+						found = append(found, mainReadsPlace{file: other, at: at})
 					}
+					continue
 				}
-				from = i + 1
-			}
-			if depth == 0 {
-				return count, names, i + 1
+				before := strings.TrimRight(other.code[strings.LastIndex(other.code[:at], "\n")+1:at], " ")
+				after := strings.TrimLeft(other.code[at+len(used):], " \n\t")
+				if other.sees(file, name) && !strings.HasPrefix(strings.TrimSpace(before), "import ") && strings.HasPrefix(after, "(") {
+					found = append(found, mainReadsPlace{file: other, at: at})
+				}
 			}
 		}
 	}
-	return count, names, len(call)
+	return found
+}
+
+// The names `self` has for what is at the top of `other` as `name`: its own,
+// and the ones it imports it by.
+func (self *mainReadsFile) namesFor(other *mainReadsFile, name string) []string {
+	names := []string{name}
+	for _, imported := range self.imports {
+		if imported.alias != "" && imported.path == other.pkg+"."+name {
+			names = append(names, imported.alias)
+		}
+	}
+	return names
 }
 
 // Whether a block is a composable function's body.
@@ -1401,6 +2469,8 @@ func mainReadsAppOf(sources map[string]string) *mainReadsApp {
 	}
 	slices.SortFunc(app.files, func(a *mainReadsFile, b *mainReadsFile) int { return strings.Compare(a.path, b.path) })
 	app.index()
+	app.indexTypes()
+	app.indexThreads()
 	return app
 }
 
@@ -1751,6 +2821,213 @@ fun harborNames(list: TideHarborList): List<String> {
 `))
 }
 
+// Each way two things of one name are told apart, with the read it must still
+// find beside the one it must pass.
+func TestMainReadsTellsNamesApart(t *testing.T) {
+	const lists = `
+package com.bringyour.network.ui.kit
+
+import com.bringyour.sdk.StringList
+import com.bringyour.sdk.TideNoteList
+
+internal fun TideNoteList.note(): List<String> = (0L until len()).map { get(it).text }
+
+internal fun StringList.names(): List<String> = (0L until len()).map { get(it) }
+
+internal fun harborNames(list: StringList): List<String> = list.names()
+`
+	const screen = "main/java/tides/TideScreen.kt"
+	of := func(path string, code string, more ...string) map[string]string {
+		sources := map[string]string{"main/java/kit/Lists.kt": lists, path: code}
+		for i := 0; i < len(more); i += 2 {
+			sources[more[i]] = more[i+1]
+		}
+		return sources
+	}
+	// the holder every screen's controller is read by, on `where`
+	holder := func(read string) string {
+		return `
+package com.bringyour.network.ui.kit
+
+internal interface KitController<G : Any, S : Any> {
+    fun version(snapshot: G): Long
+    fun read(snapshot: G, previous: S?): S
+}
+
+internal class KitHolder<G : Any, S : Any>(
+    scope: CoroutineScope,
+    private val controller: KitController<G, S>,
+    readContext: CoroutineContext = Dispatchers.Default,
+) {
+    private val readings = ConflatedSnapshot(
+        scope = scope,
+        readContext = readContext,
+        read = ::read,
+        publish = { values -> snapshot = values },
+    )
+
+    private fun read(): S? = controller.read(next(), null)
+` + read + `
+}
+`
+	}
+	const controller = `
+package com.bringyour.network.tides
+
+import com.bringyour.network.ui.kit.KitController
+import com.bringyour.network.ui.kit.names
+import com.bringyour.sdk.TideSnapshot
+import com.bringyour.sdk.TideViewController
+
+internal fun tideController(controller: TideViewController) = object : KitController<TideSnapshot, TideUi> {
+    override fun version(snapshot: TideSnapshot) = snapshot.version
+
+    override fun read(snapshot: TideSnapshot, previous: TideUi?) = TideUi(
+        harbors = snapshot.harbors.names(),
+    )
+}
+`
+	// a function that takes what it runs, and a type that takes what it calls
+	worker := func(runs string, calls string) string {
+		return `
+package com.bringyour.network.tides
+
+import com.bringyour.sdk.StringList
+import com.bringyour.sdk.TideViewController
+
+internal class TideLine(private val changed: (StringList) -> Unit) {
+    private val one = Dispatchers.IO.limitedParallelism(1)
+    private var controller: TideViewController? = null
+
+    suspend fun <T> ask(ask: TideViewController.() -> T): T = ` + runs + `
+
+    @Composable
+    fun Shown() {
+        ` + calls + `
+    }
+}
+`
+	}
+	const line = "main/java/tides/TideLine.kt"
+	const asks = `
+package com.bringyour.network.tides
+
+import com.bringyour.network.ui.kit.names
+
+@Composable
+internal fun TideScreen(line: TideLine) {
+    LaunchedEffect(line) {
+        harbors = line.ask { harbors.names() }
+    }
+}
+`
+	const handed = `
+package com.bringyour.network.tides
+
+import com.bringyour.network.ui.kit.names
+import com.bringyour.sdk.StringList
+
+internal class TideNotices {
+    private val line = TideLine(changed = ::tell)
+
+    private fun tell(list: StringList) {
+        post(list.names())
+    }
+}
+`
+	compose := func(imports string, params string, body string) string {
+		return "package com.bringyour.network.tides\n" + imports + `
+internal data class TideRows(val rows: List<String>) {
+    fun names(): List<String> = rows
+}
+
+internal data class TideUi(val harbors: TideRows, val notes: String)
+
+@Composable
+internal fun TideScreen(` + params + `) {
+` + body + `
+}
+`
+	}
+	const found = "list " + screen + " TideScreen"
+	for _, c := range []struct {
+		name    string
+		sources map[string]string
+		want    []string
+	}{
+		{"a list's function by a name a screen's own has", of(screen, compose("import com.bringyour.network.ui.kit.note\n", "ui: TideUi, list: TideNoteList", "    KitNotes(list.note())")), []string{found}},
+		{"the screen's own", of(screen, compose("import com.bringyour.network.ui.kit.note\n", "ui: TideUi", "    KitColumn { note(ui.notes, key = \"notes\") }")), nil},
+		{"a function of another package that isn't imported", of(screen, compose("", "ui: TideUi", "    KitNotes(harborNames(ui))")), nil},
+		{"by its whole name", of(screen, compose("", "list: StringList", "    KitNotes(com.bringyour.network.ui.kit.harborNames(list))")), []string{found}},
+		{"by another name", of(screen, compose("import com.bringyour.network.ui.kit.harborNames as named\n", "list: StringList", "    KitNotes(named(list))")), []string{found}},
+		{"on a list of the sdk's", of(screen, compose("import com.bringyour.network.ui.kit.names\nimport com.bringyour.sdk.StringList\n", "list: StringList", "    KitNotes(list.names())")), []string{found}},
+		{"on what nothing tells the type of", of(screen, compose("import com.bringyour.network.ui.kit.names\n", "", "    KitNotes(LocalHarbors.current.names())")), []string{found}},
+		{"on a plain value, by its field", of(screen, compose("import com.bringyour.network.ui.kit.names\n", "ui: TideUi", "    val harbors = ui.harbors\n    KitNotes(harbors.names())")), nil},
+
+		{"a controller read by the holder", of("main/java/tides/TideUi.kt", controller, "main/java/kit/KitHolder.kt", holder("")), nil},
+		{"a holder that reads on the main thread too", of("main/java/tides/TideUi.kt", controller, "main/java/kit/KitHolder.kt", holder(`
+    fun start() {
+        scope.launch { snapshot = controller.read(next(), null) }
+    }
+`)), []string{"list main/java/tides/TideUi.kt read"}},
+		{"a controller nothing reads", of("main/java/tides/TideUi.kt", controller, "main/java/kit/KitHolder.kt", strings.ReplaceAll(holder(""), "controller.read(next(), null)", "null")), []string{"list main/java/tides/TideUi.kt read"}},
+
+		{"in a lambda that runs off the main thread", of(screen, asks, line, worker("withContext(one) { controller!!.ask() }", "")), nil},
+		{"in a lambda that runs where it is given", of(screen, asks, line, worker("controller!!.ask()", "")), []string{found}},
+		{"in a lambda that runs in both", of(screen, asks, line, worker("if (idle) controller!!.ask() else withContext(one) { controller!!.ask() }", "")), []string{found}},
+		{"handed to a type that calls it on its worker", of("main/java/tides/TideNotices.kt", handed, line, worker("withContext(one) { controller!!.ask() }", "worker.executeOrDrop { changed(controller!!.harbors) }")), nil},
+		{"handed to a type that calls it as it draws", of("main/java/tides/TideNotices.kt", handed, line, worker("withContext(one) { controller!!.ask() }", "changed(controller!!.harbors)")), []string{"list main/java/tides/TideNotices.kt tell"}},
+
+		{"what the sdk calls back", of(screen, `
+package com.bringyour.network.tides
+
+import com.bringyour.network.ui.kit.names
+import com.bringyour.sdk.TideSink
+import com.bringyour.sdk.TideViewController
+
+internal class TideWakes(private val controller: TideViewController) : ViewModel(), Closeable {
+    init {
+        controller.wake(BUDGET) { result -> ended(result.harbors.names()) }
+        controller.setSink(object : TideSink {
+            override fun tide(harbors: StringList) = ended(harbors.names())
+        })
+    }
+}
+`), nil},
+		{"what the app calls beside it", of(screen, `
+package com.bringyour.network.tides
+
+import com.bringyour.network.ui.kit.names
+import com.bringyour.sdk.TideViewController
+
+internal class TideWakes(private val controller: TideViewController) : ViewModel(), Closeable {
+    init {
+        controller.wake(BUDGET) { result -> ended(result.harbors.names()) }
+        wake { ended(controller.harbors.names()) }
+    }
+}
+`), []string{"list " + screen + " init"}},
+		{"a reader that isn't one of those off the main thread", of(screen, `
+package com.bringyour.network.tides
+
+import com.bringyour.network.ui.kit.names
+
+@Composable
+internal fun TideScreen(controller: TideViewController) {
+    TideSheet(read = { controller.harbors.names() })
+}
+`), []string{found}},
+	} {
+		sites := slices.DeleteFunc(mainReadsFound(c.sources), func(site string) bool {
+			// the ones of the lists' functions that this source doesn't call
+			return strings.HasPrefix(site, "list main/java/kit/Lists.kt ")
+		})
+		if !slices.Equal(sites, c.want) && 0 < len(sites)+len(c.want) {
+			t.Errorf("%s: found %q, want %q", c.name, sites, c.want)
+		}
+	}
+}
+
 // The sidecar's pages: a controller's snapshot is read by the kit's holder, off
 // the main thread, through functions of the page's file and of others. That is
 // not found, and the same walks are where a page or an act of the same adapter
@@ -1758,9 +3035,37 @@ fun harborNames(list: TideHarborList): List<String> {
 func TestMainReadsFindsWhatAPageReadsOutsideItsHolder(t *testing.T) {
 	page := func(adapter string, screen string) map[string]string {
 		return map[string]string{
+			"main/java/kit/KitHolder.kt": `
+package com.bringyour.network.ui.kit
+
+internal interface KitController<G : Any, S : Any> {
+    fun snapshotSince(version: Long): G?
+    fun version(snapshot: G): Long
+    fun read(snapshot: G, previous: S?): S
+}
+
+internal class KitHolder<G : Any, S : Any>(
+    scope: CoroutineScope,
+    private val controller: KitController<G, S>,
+    readContext: CoroutineContext = Dispatchers.Default,
+) {
+    private val readings = ConflatedSnapshot(
+        scope = scope,
+        readContext = readContext,
+        read = ::read,
+        publish = { values -> snapshot = values },
+    )
+
+    private fun read(): S? {
+        val next = controller.snapshotSince(0) ?: return null
+        return controller.read(next, snapshot)
+    }
+}
+`,
 			"main/java/tides/TidesUi.kt": `
 package app.tides
 
+import com.bringyour.network.ui.kit.KitController
 import com.bringyour.sdk.SidecarTidesViewController
 
 internal fun tidesController(controller: SidecarTidesViewController) =
@@ -1804,10 +3109,43 @@ internal fun TidesPage(ui: TidesUi, page: SidecarPage<*, SidecarTidesViewControl
 	)
 }
 
+var mainReadsArgumentName = regexp.MustCompile(`^\s*(\w+)\s*=[^=]`)
+
+// How many arguments the brackets at the start of `call` hold, the names of
+// the ones given by name, and where the brackets end.
+func mainReadsArguments(call string) (int, []string, int) {
+	names := []string{}
+	count, depth, from := 0, 0, 1
+	for i := 0; i < len(call); i++ {
+		switch c := call[i]; {
+		case c == '(' || c == '[' || c == '{':
+			depth++
+		case c == ')' || c == ']' || c == '}' || c == ',' && depth == 1:
+			if c != ',' {
+				depth--
+			}
+			if c == ',' || depth == 0 {
+				if argument := call[from:i]; strings.TrimSpace(argument) != "" {
+					count++
+					if match := mainReadsArgumentName.FindStringSubmatch(argument); match != nil {
+						names = append(names, match[1])
+					}
+				}
+				from = i + 1
+			}
+			if depth == 0 {
+				return count, names, i + 1
+			}
+		}
+	}
+	return count, names, len(call)
+}
+
 // The kit's holder is what makes the reads of its controllers be off the main
-// thread (kitReads): it calls them in its reading alone, which its
-// ConflatedSnapshot runs on a background dispatcher, and nobody gives it
-// another or calls them past it.
+// thread: it calls them in its reading alone, which its ConflatedSnapshot runs
+// on a background dispatcher, and nobody gives it another or calls them past
+// it. The check above follows a page's reads to that reading by the names of
+// ConflatedSnapshot and readContext alone.
 func TestMainReadsTheKitReadsOffTheMainThread(t *testing.T) {
 	sources := mainReadsSources(t)
 	const holder = "main/java/com/bringyour/network/ui/kit/KitHolder.kt"
@@ -1821,7 +3159,7 @@ func TestMainReadsTheKitReadsOffTheMainThread(t *testing.T) {
 	}
 
 	kit := mainReadsParse(holder, sources[holder])
-	for _, name := range mainReadsKit {
+	for _, name := range []string{"read", "snapshotSince", "version"} {
 		calls := regexp.MustCompile(`\bcontroller\s*\.\s*`+name+`\s*\(`).FindAllStringIndex(kit.code, -1)
 		if len(calls) != 1 {
 			t.Errorf("the holder calls the controller's %s %d times, not once", name, len(calls))
@@ -1935,7 +3273,26 @@ fun TidePage(ui: TideUi, notes: TideNoteList) {
 // thread they are found, and on the queue that establishes they are not.
 func TestMainReadsFindsTheRoutesReadAsTheServiceStarts(t *testing.T) {
 	service := func(read string) map[string]string {
-		return map[string]string{"main/java/MainService.kt": `
+		return map[string]string{
+			"main/java/VpnStartQueue.kt": `
+internal class VpnStartQueue(
+    private val executor: Executor,
+    private val postToMain: (Runnable) -> Unit,
+) {
+    fun <T> submit(work: () -> T, onAnswer: (Result<T>) -> Unit) {
+        executor.execute {
+            val answer = runCatching(work)
+            postToMain(Runnable { onAnswer(answer) })
+        }
+    }
+}
+`,
+			"main/java/MainApplication.kt": `
+class MainApplication : Application() {
+    internal val vpnStartQueue: VpnStartQueue by lazy { startQueue() }
+}
+`,
+			"main/java/MainService.kt": `
 class MainService : VpnService() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         attach(device)
@@ -1950,7 +3307,8 @@ class MainService : VpnService() {
     private fun prefixes(routes: BridgeRouteList?): List<String> =
         if (routes == null) emptyList() else sdkValues(routes.len(), routes::get) { it.prefix }
 }
-`}
+`,
+		}
 	}
 	mainReadsExpect(t, service(`
         routes = prefixes(device.bridgeRoutes)

@@ -48,7 +48,7 @@ fun FeedbackSubmittedOverlay(
                 onClick = {
                     onDismiss()
                 },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 borderColor = InkOnBright
             ) { buttonTextStyle ->
                 Row(

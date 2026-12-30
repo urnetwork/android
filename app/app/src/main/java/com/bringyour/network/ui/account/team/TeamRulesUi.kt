@@ -149,8 +149,11 @@ internal data class TeamChangeItem(
     // as the policy writes it, "" where there is none
     val before: String = "",
     val after: String = "",
+    // a group's name, a tag's, or an own role's
     val group: String = "",
     val email: String = "",
+    // the sign-in provider's group that the role follows, "" for none
+    val followsGroup: String = "",
 )
 
 /** People and devices that gain or lose the same: the first of them, and how many there are. */

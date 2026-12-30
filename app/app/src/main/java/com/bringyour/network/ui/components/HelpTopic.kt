@@ -7,7 +7,6 @@ import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,7 +65,7 @@ fun HelpButton(topic: HelpTopic, modifier: Modifier = Modifier) {
             title = { Text(title) },
             text = { Text(stringResource(id = topic.bodyId)) },
             confirmButton = {
-                TextButton(onClick = { presented = false }) {
+                URTextButton(onClick = { presented = false }) {
                     Text(stringResource(id = R.string.got_it))
                 }
             },

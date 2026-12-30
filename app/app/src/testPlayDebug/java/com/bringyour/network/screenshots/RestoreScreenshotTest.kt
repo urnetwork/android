@@ -75,6 +75,18 @@ class RestoreScreenshotTest : ScreenshotTest() {
         ready.copy(stateId = Sdk.SidecarStorageRestoreAdmitted, offered = false, begun = true, errorId = Sdk.SidecarStorageRestoreErrorWordsOther),
     )
 
+    /** At its end: the words' field is still there for the same again. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun lostDevicesMayBeSignedIn() = draw(
+        "restore-export-signed-in-compact",
+        ready.copy(stateId = Sdk.SidecarStorageRestoreAdmitted, offered = false, begun = true, errorId = Sdk.SidecarStorageRestoreErrorSignedIn),
+    )
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun theStorageIsElsewhere() = draw("restore-export-elsewhere-compact", stopped.copy(errorId = Sdk.SidecarStorageRestoreErrorElsewhere))
+
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun aNewCodeIsLeft() = draw("restore-export-new-code-compact", lastStep)

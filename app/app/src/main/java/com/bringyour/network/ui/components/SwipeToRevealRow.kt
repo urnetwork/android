@@ -38,12 +38,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.OnHueFill
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.PageBackground
@@ -174,7 +173,7 @@ fun SwipeToRevealRow(
                             onAction()
                             close()
                         }
-                        .padding(horizontal = 14.dp),
+                        .padding(horizontal = KitSpace.m),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
@@ -183,10 +182,10 @@ fun SwipeToRevealRow(
                         contentDescription = null,
                         tint = OnHueFill
                     )
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.xs))
                     Text(
                         actionLabel,
-                        style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium),
+                        style = KitType.caption,
                         color = OnHueFill,
                         maxLines = 1
                     )

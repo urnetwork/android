@@ -36,13 +36,13 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.expandableRow
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
@@ -68,7 +68,7 @@ fun ProviderStatusLineRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onChange)
-            .padding(vertical = 4.dp),
+            .padding(vertical = KitSpace.xs),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -81,7 +81,7 @@ fun ProviderStatusLineRow(
             modifier = Modifier.weight(1f)
         )
 
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(KitSpace.m))
 
         Text(
             stringResource(id = R.string.change),
@@ -122,7 +122,7 @@ fun ProviderDemandChart(
             // styled like the other provider plot titles (TransferChart)
             Text(
                 stringResource(id = R.string.provider_status_demand),
-                style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+                style = KitType.caption,
                 color = TextMuted
             )
 
@@ -136,7 +136,7 @@ fun ProviderDemandChart(
                         count = total,
                         total,
                     ),
-                    style = TextStyle(fontSize = 10.sp, fontWeight = FontWeight.Medium),
+                    style = KitType.caption,
                     color = TextMuted
                 )
             }
@@ -144,11 +144,11 @@ fun ProviderDemandChart(
 
         Text(
             caption,
-            style = TextStyle(fontSize = 10.sp),
+            style = KitType.caption,
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Box(
             modifier = Modifier
@@ -166,10 +166,10 @@ fun ProviderDemandChart(
                         Text(
                             stringResource(id = R.string.retry),
                             style = MaterialTheme.typography.bodySmall,
-                            fontWeight = FontWeight.Medium,
+                            fontWeight = FontWeight.Normal,
                             modifier = Modifier
                                 .clickable(onClick = onRetry)
-                                .padding(horizontal = 8.dp, vertical = 4.dp)
+                                .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
                         )
                     }
                 }
@@ -189,20 +189,20 @@ fun ProviderDemandChart(
         }
 
         if (chartShown) {
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             Row(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Text(
                     stringResource(id = R.string.provider_status_histogram_start),
-                    style = TextStyle(fontSize = 10.sp),
+                    style = KitType.caption,
                     color = TextMuted
                 )
                 Spacer(modifier = Modifier.weight(1f))
                 Text(
                     stringResource(id = R.string.provider_status_histogram_end),
-                    style = TextStyle(fontSize = 10.sp),
+                    style = KitType.caption,
                     color = TextMuted
                 )
             }
@@ -301,7 +301,7 @@ private fun ProviderStatusWhy(rows: List<ProviderStatusRow>) {
                 .fillMaxWidth()
                 .clickable { expanded = !expanded }
                 .expandableRow(expanded = expanded) { expanded = !expanded }
-                .padding(vertical = 8.dp),
+                .padding(vertical = KitSpace.s),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -309,7 +309,7 @@ private fun ProviderStatusWhy(rows: List<ProviderStatusRow>) {
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted
             )
-            Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(KitSpace.xs))
             Icon(
                 if (expanded) {
                     Icons.Filled.KeyboardArrowUp
@@ -327,7 +327,7 @@ private fun ProviderStatusWhy(rows: List<ProviderStatusRow>) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(vertical = 6.dp)
+                        .padding(vertical = KitSpace.s)
                 ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -338,7 +338,7 @@ private fun ProviderStatusWhy(rows: List<ProviderStatusRow>) {
                             style = MaterialTheme.typography.bodySmall,
                             modifier = Modifier.weight(1f)
                         )
-                        Spacer(modifier = Modifier.width(12.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.m))
                         Text(
                             row.value.format(strings, locale),
                             style = MaterialTheme.typography.bodySmall,
@@ -346,16 +346,16 @@ private fun ProviderStatusWhy(rows: List<ProviderStatusRow>) {
                             textAlign = TextAlign.End
                         )
                     }
-                    Spacer(modifier = Modifier.height(2.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xs))
                     Text(
                         stringResource(id = row.helpResourceId),
-                        style = TextStyle(fontSize = 11.sp),
+                        style = KitType.caption,
                         color = TextMuted
                     )
                     // why the network checks downgraded this device: what it
                     // is offered for, in the reader's language
                     row.reasons.forEach { reason ->
-                        Spacer(modifier = Modifier.height(2.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.xs))
                         Text(
                             when (reason) {
                                 is ProviderStatusReason.Plural -> {
@@ -364,7 +364,7 @@ private fun ProviderStatusWhy(rows: List<ProviderStatusRow>) {
                                 }
                                 is ProviderStatusReason.Text -> reason.text
                             },
-                            style = TextStyle(fontSize = 11.sp)
+                            style = KitType.caption
                         )
                     }
                 }

@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -30,6 +29,8 @@ import androidx.compose.ui.window.DialogProperties
 import com.bringyour.network.ui.components.CONNECT_GRAPHIC_FULL_DP
 import com.bringyour.network.ui.components.PaneSplit
 import com.bringyour.network.ui.components.connectGraphicSize
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import kotlin.math.roundToInt
 import com.bringyour.network.ui.theme.SheetBackground
 
@@ -185,10 +186,10 @@ internal fun LocationPickerDialog(
             content = {
                 Surface(
                     modifier = Modifier
-                        .padding(8.dp)
+                        .padding(KitSpace.s)
                         // a tap on the card stays in the card
                         .pointerInput(Unit) { detectTapGestures { } },
-                    shape = RoundedCornerShape(16.dp),
+                    shape = KitShape.group,
                     color = SheetBackground,
                 ) {
                     content()

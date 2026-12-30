@@ -47,6 +47,8 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.leaderboard.protocolPositionText
@@ -155,7 +157,7 @@ internal fun AccountSidecarRows(
     rows.rows().forEach { row ->
         val page = accountRowPages[row.id] ?: return@forEach
         // a space parts the groups, which have no titles
-        if (groupId != null && groupId != row.groupId) Spacer(Modifier.height(24.dp))
+        if (groupId != null && groupId != row.groupId) Spacer(Modifier.height(KitSpace.xl))
         groupId = row.groupId
         key(row.id) {
             val title = stringResource(page.titleId)
@@ -187,8 +189,8 @@ private fun AccountRowOff(icon: ImageVector, title: String) {
         modifier = Modifier
             .fillMaxWidth()
             .semantics(mergeDescendants = true) { disabled() }
-            .padding(vertical = 12.dp, horizontal = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
+            .padding(vertical = KitSpace.m, horizontal = KitSpace.edge),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.l),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(icon, contentDescription = null, tint = TextMuted)
@@ -214,7 +216,7 @@ private fun accountRowValue(row: AccountRow): (@Composable () -> Unit)? {
 private fun AccountRowWords(words: String) {
     Text(
         words,
-        style = MaterialTheme.typography.bodyMedium,
+        style = KitType.detail,
         color = TextMuted,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -227,7 +229,7 @@ private fun AccountRowWords(words: String) {
 private fun AccountRowSkeleton() = SkeletonGroup {
     SkeletonText(
         sample = "#000 " + stringResource(R.string.leaderboard_protocol_projected),
-        style = MaterialTheme.typography.bodyMedium,
+        style = KitType.detail,
     )
 }
 
@@ -237,10 +239,10 @@ private fun AccountRowRank(position: Long) {
     val text = rememberProtocolText()
     Row(
         modifier = Modifier.semantics(mergeDescendants = true) {},
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
     ) {
         for (part in listOf(protocolPositionText(position, text), stringResource(R.string.leaderboard_protocol_projected))) {
-            Text(part, style = MaterialTheme.typography.bodyMedium, color = TextMuted, maxLines = 1)
+            Text(part, style = KitType.detail, color = TextMuted, maxLines = 1)
         }
     }
 }

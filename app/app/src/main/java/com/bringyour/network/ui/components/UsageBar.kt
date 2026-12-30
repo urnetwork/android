@@ -4,6 +4,7 @@ import com.bringyour.network.ui.components.referral.LocalReferralCountLoad
 import com.bringyour.network.ui.components.referral.LocalReferralEarnedGibPerDay
 import com.bringyour.network.ui.components.referral.ReferralBonusLine
 import com.bringyour.network.ui.components.referral.referralBonusLine
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.SectionLoad
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -198,13 +199,13 @@ fun UsageBar(
 
         }
 
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
 
         /**
          * Keys, Pending with what it means
          */
         FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             ChartKey(
@@ -252,7 +253,7 @@ fun UsageBar(
                     color = TextMuted
                 )
 
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(KitSpace.xs))
 
                 Icon(
                     Icons.Outlined.Info,
@@ -303,7 +304,7 @@ fun UsageBar(
         HorizontalDivider()
 
         if (onReferralClick == null) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
         }
 
         /**
@@ -363,7 +364,7 @@ fun UsageBar(
                     ReferralBonusLine.Unavailable -> {}
                 }
                 if (onReferralClick != null) {
-                    Spacer(modifier = Modifier.width(4.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.xs))
                     Icon(
                         Icons.AutoMirrored.Filled.KeyboardArrowRight,
                         contentDescription = null,
@@ -384,7 +385,7 @@ private fun UsageBarPreview() {
         Scaffold { innerPadding ->
             Column(modifier = Modifier
                 .padding(innerPadding)
-                .padding(16.dp)
+                .padding(KitSpace.l)
             ) {
                 UsageBar(
                     usedBytes = 30_000,
@@ -395,7 +396,7 @@ private fun UsageBarPreview() {
                     dailyByteCount = 100_00
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 /**
                  * no available bytes
@@ -409,7 +410,7 @@ private fun UsageBarPreview() {
                     dailyByteCount = 100_00
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 /**
                  * all used
@@ -423,7 +424,7 @@ private fun UsageBarPreview() {
                     dailyByteCount = 100_00
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 /**
                  * all pending
@@ -437,7 +438,7 @@ private fun UsageBarPreview() {
                     dailyByteCount = 100_00
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 /**
                  * all available
@@ -451,7 +452,7 @@ private fun UsageBarPreview() {
                     dailyByteCount = 100_00
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 /**
                  * no used, but has pending and available
@@ -465,7 +466,7 @@ private fun UsageBarPreview() {
                     dailyByteCount = 100_00
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 /**
                  * used and available, no pending
@@ -479,7 +480,7 @@ private fun UsageBarPreview() {
                     dailyByteCount = 100_00
                 )
 
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
 
                 /**
                  * loading

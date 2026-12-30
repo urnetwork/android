@@ -172,7 +172,7 @@ internal fun KitRow(
     ) {
         if (leading != null) {
             leading()
-            Spacer(Modifier.width(KitSpace.l))
+            Spacer(Modifier.width(KitSpace.m))
         }
         val lines = if (titleLines == 0 && end is KitEnd.Switch) KIT_WHOLE else titleLines
         val beside = kitEndText(end) ?: kitEndAct(end, onClick != null, enabled)
@@ -382,7 +382,7 @@ internal fun KitGroup(modifier: Modifier = Modifier, content: @Composable () -> 
     var lines by remember { mutableStateOf(emptyList<Int>()) }
     val hairline = MainBorderBase
     Layout(
-        content = content,
+        content = { CompositionLocalProvider(LocalKitInCard provides true, content) },
         modifier = modifier
             .fillMaxWidth()
             .clip(KitShape.group)

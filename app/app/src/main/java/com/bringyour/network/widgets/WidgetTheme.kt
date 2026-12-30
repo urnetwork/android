@@ -9,7 +9,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 import com.bringyour.network.ui.theme.DarkURColors
-import com.bringyour.network.ui.theme.StorageLeftGreen
+import com.bringyour.network.ui.theme.ComputeStorageLeft
 
 /**
  * The app's palette for the widgets: the dark theme's (DarkURColors), like
@@ -47,7 +47,7 @@ object WidgetTheme {
     val computeUsedArgb: Int = palette.pink.toArgb()
     val computeSetAsideArgb: Int = palette.amber.toArgb()
     val computeStorageUsedArgb: Int = palette.green.toArgb()
-    val computeStorageLeftArgb: Int = StorageLeftGreen.toArgb()
+    val computeStorageLeftArgb: Int = ComputeStorageLeft.toArgb()
 
     /** The throughput charts: bytes in green, packets in pink, for the client and the provider alike (the app's TransferChart). */
     val byteSeriesArgb: Int = palette.green.toArgb()
@@ -56,11 +56,11 @@ object WidgetTheme {
     val receiveStackArgb: Int = palette.pink.toArgb()
 
     val title = TextStyle(color = text, fontSize = 14.sp, fontWeight = FontWeight.Medium)
-    val body = TextStyle(color = text, fontSize = 13.sp)
-    val caption = TextStyle(color = textMuted, fontSize = 11.sp)
-    val label = TextStyle(color = textMuted, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-    val faint = TextStyle(color = textFaint, fontSize = 11.sp)
-    val mono = TextStyle(color = text, fontSize = 11.sp, fontFamily = FontFamily.Monospace)
+    val body = TextStyle(color = text, fontSize = 14.sp)
+    val caption = TextStyle(color = textMuted, fontSize = 12.sp)
+    val label = TextStyle(color = textMuted, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+    val faint = TextStyle(color = textFaint, fontSize = 12.sp)
+    val mono = TextStyle(color = text, fontSize = 12.sp, fontFamily = FontFamily.Monospace)
 
     /** The overview's tiles: the card, a touch see-through over the globe, and each tile's figure. */
     val tile: ColorProvider = ColorProvider(palette.tintedBackground.copy(alpha = 0.92f))

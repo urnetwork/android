@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.leaderboard
 
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.components.URSnackbarHost
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -16,6 +17,8 @@ import androidx.compose.ui.unit.LayoutDirection
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.sideBySideSplit
 import com.bringyour.network.ui.components.sidePaneWidth
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.MainBorderBase
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +34,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -66,7 +68,6 @@ import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.theme.GreenStrong
-import com.bringyour.network.ui.theme.HeadingLargeCondensed
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -293,7 +294,7 @@ fun LeaderboardScreen(
                                         item(key = "leaderboard-failed") {
                                             SectionLoadError(
                                                 onRetry = leaderboardViewModel::retryList,
-                                                modifier = Modifier.padding(horizontal = 16.dp),
+                                                modifier = Modifier.padding(horizontal = KitSpace.l),
                                             )
                                         }
                                     } else {
@@ -376,7 +377,7 @@ private fun YourNetworkPane(
         Column(
             modifier = modifier
                 .verticalScroll(rememberScrollState())
-                .padding(top = 16.dp)
+                .padding(top = KitSpace.l)
         ) {
             ProtocolHeader(
                 viewModel = hiltViewModel(),
@@ -389,16 +390,16 @@ private fun YourNetworkPane(
     Column(
         modifier = modifier
             .verticalScroll(rememberScrollState())
-            .padding(top = 16.dp)
+            .padding(top = KitSpace.l)
     ) {
         Text(
             stringResource(id = R.string.your_network),
             style = MaterialTheme.typography.labelLarge,
             color = TextMuted,
-            modifier = Modifier.padding(horizontal = 16.dp),
+            modifier = Modifier.padding(horizontal = KitSpace.l),
         )
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(KitSpace.m))
 
         when (selectedTab) {
             LEADERBOARD_TAB_POINTS -> {
@@ -439,7 +440,7 @@ private fun LeaderboardTabs(
     )
 
     Column(
-        modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp),
+        modifier = Modifier.padding(start = KitSpace.l, top = KitSpace.l, end = KitSpace.l),
     ) {
         if (showTitle) {
             Text(
@@ -447,7 +448,7 @@ private fun LeaderboardTabs(
                 style = MaterialTheme.typography.headlineSmall,
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
         }
 
         // the row scrolls where large text or a long language needs more than
@@ -473,7 +474,7 @@ private fun LeaderboardTabs(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
     }
 }
 
@@ -491,21 +492,21 @@ private fun LeaderboardHeader(
     val scope = rememberCoroutineScope()
 
     Column(
-        modifier = Modifier.padding(horizontal = 16.dp),
+        modifier = Modifier.padding(horizontal = KitSpace.l),
     ) {
         Box(
             modifier = Modifier
                 .background(
                     color = MainTintedBackgroundBase,
-                    shape = RoundedCornerShape(12.dp)
+                    shape = KitShape.group
                 )
                 .padding(
-                    start = 16.dp,
-                    top = 16.dp,
+                    start = KitSpace.l,
+                    top = KitSpace.l,
                     // hacky due to line-height issue; the last row's switch
                     // fills the rest with its 48 dp touch target
-                    bottom = 6.dp,
-                    end = 16.dp
+                    bottom = KitSpace.s,
+                    end = KitSpace.l
                 )
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
@@ -519,15 +520,15 @@ private fun LeaderboardHeader(
                 ) {
                     Text(
                         if (networkRank > 0) "#${networkRank}" else "-",
-                        style = HeadingLargeCondensed
+                        style = KitType.figure
                     )
 
-                    Spacer(modifier = Modifier.width(2.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.xs))
                 }
 
                 HorizontalDivider()
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
 
                 Text(
                     stringResource(id = R.string.net_provided),
@@ -540,7 +541,7 @@ private fun LeaderboardHeader(
                 ) {
                     Text(
                         netProvidedFormatted,
-                        style = HeadingLargeCondensed,
+                        style = KitType.figure,
                     )
 
                 }
@@ -551,7 +552,7 @@ private fun LeaderboardHeader(
                     pointsFormatted?.let { R.string.points to it },
                     longestStreakFormatted?.let { R.string.longest_streak to it },
                 ).forEach { (labelId, value) ->
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
 
                     Text(
                         stringResource(id = labelId),
@@ -561,14 +562,14 @@ private fun LeaderboardHeader(
 
                     Text(
                         value,
-                        style = HeadingLargeCondensed,
+                        style = KitType.figure,
                     )
 
                     HorizontalDivider()
                 }
 
                 // the switch's 48 dp touch target fills the rest
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
 
                 Row(
                     modifier = Modifier
@@ -597,7 +598,7 @@ private fun LeaderboardHeader(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         Text(
             stringResource(id = R.string.leaderboard_description),
@@ -605,7 +606,7 @@ private fun LeaderboardHeader(
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xl))
 
     }
 }
@@ -644,7 +645,7 @@ private fun LeaderboardEntry(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
@@ -655,18 +656,18 @@ private fun LeaderboardEntry(
             Text(
                 "#${rank}",
                 style = MaterialTheme.typography.bodyLarge,
-                fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
+                fontWeight = if (isNetworkRow) FontWeight.Bold else FontWeight.Normal,
                 color = if (isNetworkRow) GreenStrong else TextMuted,
                 modifier = Modifier.width(42.dp),
                 textAlign = TextAlign.Start
             )
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             Text(
                 text = networkName,
                 style = MaterialTheme.typography.bodyLarge,
-                fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
+                fontWeight = if (isNetworkRow) FontWeight.Bold else FontWeight.Normal,
                 color = when {
                     isNetworkRow -> GreenStrong
                     isPrivate -> TextMuted
@@ -678,7 +679,7 @@ private fun LeaderboardEntry(
         Text(
             netProvidedFormatted,
             style = MaterialTheme.typography.bodyLarge,
-            fontWeight = if (isNetworkRow) FontWeight.ExtraBold else FontWeight.Normal,
+            fontWeight = if (isNetworkRow) FontWeight.Bold else FontWeight.Normal,
             color = if (isNetworkRow) GreenStrong else TextPrimary
         )
 

@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.connect
 
+import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitAction
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -18,15 +21,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Remove
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -35,7 +35,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
@@ -76,18 +75,17 @@ import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URSwitch
-import com.bringyour.network.ui.components.buttonTextStyle
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueLight
-import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.ChipBackground
-import com.bringyour.network.ui.theme.InkBlack
 import com.bringyour.network.ui.theme.MainBorderBase
-import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.ProGold
 import com.bringyour.network.ui.theme.ReferralGoldInk
 import com.bringyour.network.ui.theme.SheetBackground
@@ -96,8 +94,6 @@ import com.bringyour.network.ui.theme.StepperOutline
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
-import com.bringyour.network.ui.theme.TextSubtle
-import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
@@ -132,10 +128,10 @@ fun AdvancedSettingsRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .focusRing(shape = RoundedCornerShape(8.dp))
+            .focusRing(shape = KitShape.small)
             .pointerHoverIcon(PointerIcon.Hand)
             .clickable { editorOpen = true }
-            .padding(vertical = 8.dp),
+            .padding(vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -145,16 +141,16 @@ fun AdvancedSettingsRow(
                 color = TextPrimary
             )
             if (chipTexts.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+                    verticalArrangement = Arrangement.spacedBy(KitSpace.s),
                 ) {
                     chipTexts.forEach { text -> AdvancedChip(text) }
                 }
             }
         }
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(KitSpace.m))
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
@@ -216,8 +212,8 @@ private fun AdvancedChip(text: String) {
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         modifier = Modifier
-            .background(ChipBackground, RoundedCornerShape(10.dp))
-            .padding(horizontal = 8.dp, vertical = 3.dp)
+            .background(ChipBackground, KitShape.small)
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
     )
 }
 
@@ -261,13 +257,13 @@ fun AdvancedSettingsSheet(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 8.dp),
+                .padding(horizontal = KitSpace.s),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = close) {
                 Icon(Icons.Filled.Close, contentDescription = stringResource(id = R.string.close))
             }
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             Text(
                 stringResource(id = R.string.advanced),
                 style = MaterialTheme.typography.headlineSmall,
@@ -279,8 +275,8 @@ fun AdvancedSettingsSheet(
             modifier = Modifier
                 .weight(1f, fill = false)
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .padding(horizontal = KitSpace.l, vertical = KitSpace.s),
+            verticalArrangement = Arrangement.spacedBy(KitSpace.m),
         ) {
             if (snapshot != null) {
                 AdvancedProvidersSection(snapshot, viewModel)
@@ -366,25 +362,16 @@ fun AdvancedSettingsSheet(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextButton(onClick = { viewModel.resetToDefaults() }) {
+            URTextButton(onClick = { viewModel.resetToDefaults() }) {
                 Text(
                     stringResource(id = R.string.advanced_reset_defaults),
-                    style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = Pink
                 )
             }
             Spacer(modifier = Modifier.weight(1f))
-            Button(
-                onClick = close,
-                colors = ButtonDefaults.buttonColors(containerColor = ButtonBlue, contentColor = labelOnButtonBlue(buttonTextStyle)),
-                shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text(stringResource(id = R.string.done), style = buttonTextStyle)
-            }
+            KitButton(KitAction(stringResource(id = R.string.done), onClick = close), KitWeight.Primary)
         }
     }
 
@@ -490,11 +477,9 @@ private fun AdvancedExitTypeSection(
         when (snapshot.exitFilterStatus) {
             Sdk.ExitFilterStatusUpgradeRequired -> {
                 AdvancedStatus(stringResource(id = R.string.advanced_residential_requires_pro))
-                TextButton(onClick = { upgrade("") }) {
+                URTextButton(onClick = { upgrade("") }) {
                     Text(
                         stringResource(id = R.string.get_pro),
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = Pink
                     )
                 }
             }
@@ -553,9 +538,8 @@ private fun AdvancedNewAddress(
     // URButton is at least 48 dp tall
     URButton(
         onClick = requestNewAddress,
-        style = ButtonStyle.OUTLINE,
+        style = ButtonStyle.SECONDARY,
         enabled = snapshot.newAddressEnabled,
-        borderColor = BlueMedium,
         modifier = Modifier.fillMaxWidth(),
     ) { _ ->
         Text(
@@ -612,9 +596,8 @@ private fun AdvancedSpeedCheckSection(
         val testing = stringResource(id = R.string.advanced_testing_providers)
         URButton(
             onClick = if (stopping) stop else test,
-            style = if (stopping) ButtonStyle.SECONDARY else ButtonStyle.OUTLINE,
+            style = ButtonStyle.SECONDARY,
             enabled = button != Sdk.ProviderSpeedButtonDisabled,
-            borderColor = BlueMedium,
             modifier = Modifier
                 .fillMaxWidth()
                 // TalkBack hears that a test runs as the button's state
@@ -625,8 +608,7 @@ private fun AdvancedSpeedCheckSection(
                     id = if (stopping) R.string.advanced_speed_stop else R.string.advanced_test_providers
                 ),
                 style = MaterialTheme.typography.bodyMedium,
-                // the secondary style's ink on its fill
-                color = if (stopping) InkBlack else TextPrimary
+                color = TextPrimary
             )
         }
         if (!snapshot.speedConnected) {
@@ -662,11 +644,9 @@ private fun AdvancedSpeedCheckSection(
         // the slow and the legacy providers (owner, 2026-12-09: "Call it
         // remove slow and legacy providers"), as the sdk decides
         val canRemove = snapshot.speedHasSlowProviders
-        TextButton(onClick = removeSlow, enabled = canRemove) {
+        URTextButton(onClick = removeSlow, enabled = canRemove) {
             Text(
                 stringResource(id = R.string.advanced_remove_slow_legacy_providers),
-                style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                color = if (canRemove) Pink else TextMuted
             )
         }
     }
@@ -758,7 +738,7 @@ private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRowReading) {
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .padding(vertical = 6.dp)
+            .padding(vertical = KitSpace.s)
             .clearAndSetSemantics { contentDescription = description },
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -778,7 +758,7 @@ private fun AdvancedSpeedCheckRow(row: AdvancedSpeedRowReading) {
                 overflow = TextOverflow.Ellipsis,
             )
         }
-        Spacer(modifier = Modifier.width(12.dp))
+        Spacer(modifier = Modifier.width(KitSpace.m))
         Box(modifier = Modifier.size(SpeedIndicatorBox), contentAlignment = Alignment.Center) {
             when (row.indicator) {
                 Sdk.ProviderSpeedIndicatorRing -> CircularProgressIndicator(
@@ -815,19 +795,19 @@ private fun AdvancedSection(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(SheetCardBackground, RoundedCornerShape(12.dp))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
+            .background(SheetCardBackground, KitShape.group)
+            .padding(KitSpace.l),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.m),
     ) {
         if (title != null) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
             ) {
                 Text(
                     title,
-                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Medium),
-                    color = TextSubtle,
+                    style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.Normal),
+                    color = TextMuted,
                     modifier = Modifier.semantics { heading() },
                 )
                 badge?.invoke()
@@ -842,11 +822,11 @@ private fun AdvancedSection(
 private fun AdvancedProBadge() {
     Text(
         stringResource(id = R.string.supporter),
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
         color = ReferralGoldInk,
         modifier = Modifier
-            .background(ProGold, RoundedCornerShape(8.dp))
-            .padding(horizontal = 7.dp, vertical = 2.dp)
+            .background(ProGold, KitShape.small)
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
     )
 }
 
@@ -882,7 +862,7 @@ private fun AdvancedStepperRow(
             modifier = Modifier.weight(1f)
         )
         Row(
-            modifier = Modifier.border(1.dp, StepperOutline, RoundedCornerShape(24.dp)),
+            modifier = Modifier.border(1.dp, StepperOutline, KitShape.group),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             IconButton(onClick = { step(-1) }, enabled = canFewer) {
@@ -917,7 +897,7 @@ private fun AdvancedSwitchRow(
             modifier = Modifier
                 .weight(1f)
                 // the switch's touch target adds 6 dp of its own
-                .padding(end = 6.dp)
+                .padding(end = KitSpace.s)
         ) {
             Text(title, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
             if (note != null) {
@@ -943,13 +923,13 @@ private fun AdvancedLinkRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .focusRing(shape = RoundedCornerShape(8.dp))
+            .focusRing(shape = KitShape.small)
             .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
             .clickable(enabled = enabled, onClick = onClick)
             // greyed out as Material's disabled content is, in either theme
             .alpha(if (enabled) 1f else ADVANCED_DISABLED_ALPHA),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.m),
     ) {
         Text(
             label,
@@ -960,7 +940,7 @@ private fun AdvancedLinkRow(
         Text(
             value,
             style = MaterialTheme.typography.bodyMedium,
-            color = TextSubtle,
+            color = TextMuted,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -1016,9 +996,9 @@ private fun AdvancedCarrierPicker(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(vertical = 12.dp),
+                            .padding(vertical = KitSpace.m),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(KitSpace.m),
                     ) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(SpeedIndicatorBox),
@@ -1032,20 +1012,18 @@ private fun AdvancedCarrierPicker(
                         )
                     }
                 } else if (snapshot.carriersFailed) {
-                    Spacer(modifier = Modifier.height(8.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     AdvancedStatus(stringResource(id = R.string.load_failed))
-                    TextButton(onClick = reload) {
+                    URTextButton(onClick = reload) {
                         Text(
                             stringResource(id = R.string.try_again),
-                            style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                            color = Pink
                         )
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            URTextButton(onClick = onDismiss) {
                 Text(stringResource(id = R.string.close))
             }
         }
@@ -1115,10 +1093,10 @@ private fun AdvancedBackupPicker(
             stringResource(id = R.string.advanced_backup_exit),
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = KitSpace.l)
                 .semantics { heading() },
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         AdvancedLinkRowPadded {
             AdvancedLinkRow(
                 label = stringResource(id = R.string.none),
@@ -1154,7 +1132,7 @@ private fun AdvancedBackupPicker(
 
 @Composable
 private fun AdvancedLinkRowPadded(content: @Composable () -> Unit) {
-    Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+    Box(modifier = Modifier.padding(horizontal = KitSpace.l)) {
         content()
     }
 }

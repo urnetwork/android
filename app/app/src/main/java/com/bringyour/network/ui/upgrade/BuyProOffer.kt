@@ -17,9 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
 import com.bringyour.network.ui.theme.BlueMedium
@@ -47,9 +48,7 @@ fun BuyProAction(buyPro: BuyProSnapshot, onClick: () -> Unit) {
             .offset(y = (-8).dp)
             .testTag("acceptance.buy_pro")
             .clickable(role = Role.Button) { onClick() },
-        style = TextStyle(
-            color = BlueMedium
-        )
+        style = KitType.body.copy(color = BlueMedium)
     )
 }
 
@@ -62,13 +61,13 @@ fun BuyProAction(buyPro: BuyProSnapshot, onClick: () -> Unit) {
 fun BuyProBelow(buyPro: BuyProSnapshot?, withAction: Boolean, onClick: () -> Unit) {
     val current = buyPro ?: return
     if (withAction) {
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
         Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             BuyProAction(buyPro = current, onClick = onClick)
         }
     }
     val note = SubscriptionStateText.buyProNote(current.noteKey) ?: return
-    Spacer(modifier = Modifier.height(4.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xs))
     Text(
         stringResource(id = note),
         style = MaterialTheme.typography.bodySmall,

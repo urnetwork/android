@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.stats
 
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
@@ -25,7 +26,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
@@ -39,7 +39,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -55,14 +54,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.bringyour.network.R
@@ -72,8 +69,12 @@ import com.bringyour.network.ui.components.InfoIconWithOverlay
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.utils.listToSdkStringList
 import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.BlueMedium
@@ -312,7 +313,7 @@ fun SplitRulesScreen(
                             stringResource(id = R.string.split_rules_host_hint),
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextFaint,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                            modifier = Modifier.padding(horizontal = KitSpace.l, vertical = KitSpace.s)
                         )
                     }
                 } else {
@@ -347,7 +348,7 @@ fun SplitRulesScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(end = 16.dp),
+                            .padding(end = KitSpace.l),
                         horizontalArrangement = Arrangement.SpaceBetween,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -359,7 +360,7 @@ fun SplitRulesScreen(
                                     blockActionsViewModel.allowedCount,
                                     blockActionsViewModel.blockedCount
                                 ),
-                                style = TextStyle(fontSize = 11.sp),
+                                style = KitType.caption,
                                 color = TextFaint
                             )
                         }
@@ -372,7 +373,7 @@ fun SplitRulesScreen(
                             stringResource(id = R.string.split_rules_activity_hint),
                             style = MaterialTheme.typography.bodyMedium,
                             color = TextFaint,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+                            modifier = Modifier.padding(horizontal = KitSpace.l, vertical = KitSpace.s)
                         )
                     }
                 } else {
@@ -404,14 +405,14 @@ fun SplitRulesScreen(
                 Row(
                     modifier = Modifier
                         .align(Alignment.TopCenter)
-                        .padding(top = 8.dp)
-                        .background(ButtonBlue, shape = RoundedCornerShape(16.dp))
+                        .padding(top = KitSpace.s)
+                        .background(ButtonBlue, shape = KitShape.group)
                         .clickable {
                             scope.launch {
                                 listState.animateScrollToItem(0)
                             }
                         }
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                        .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
@@ -420,7 +421,7 @@ fun SplitRulesScreen(
                             count = pendingCount,
                             pendingCount,
                         ),
-                        style = TextStyle(fontSize = 12.sp),
+                        style = KitType.caption,
                         color = OnHueFill
                     )
                 }
@@ -473,7 +474,7 @@ private fun SectionHeader(text: String) {
         text,
         style = MaterialTheme.typography.bodyMedium,
         color = TextMuted,
-        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+        modifier = Modifier.padding(horizontal = KitSpace.l, vertical = KitSpace.m)
     )
 }
 
@@ -487,12 +488,12 @@ private fun SplitRulesInfoCard() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.m)
             .background(
                 MainTintedBackgroundBase,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
-            .padding(16.dp)
+            .padding(KitSpace.l)
     ) {
         Text(
             stringResource(id = R.string.split_rules_info_note_block_cluster),
@@ -517,7 +518,7 @@ private fun SplitRuleRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.s),
         verticalAlignment = Alignment.Top
     ) {
 
@@ -528,11 +529,11 @@ private fun SplitRuleRow(
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextPrimary
                 )
-                Spacer(modifier = Modifier.height(4.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
             }
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+                verticalArrangement = Arrangement.spacedBy(KitSpace.s),
             ) {
                 for (host in rule.hosts) {
                     RuleChip(text = host, matched = true)
@@ -540,7 +541,7 @@ private fun SplitRuleRow(
             }
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
 
         StateChip(
             text = stringResource(id = splitModeChipText(rule.mode)),
@@ -563,7 +564,7 @@ private fun PresetRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -572,7 +573,7 @@ private fun PresetRow(
             tint = Green,
             modifier = Modifier.size(20.dp)
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Text(
             stringResource(id = name),
             style = MaterialTheme.typography.bodyMedium,
@@ -624,7 +625,7 @@ internal fun BlockActionRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onClick() }
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.s),
         verticalAlignment = Alignment.Top
     ) {
 
@@ -633,8 +634,8 @@ internal fun BlockActionRow(
         ) {
 
             FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+                verticalArrangement = Arrangement.spacedBy(KitSpace.s),
             ) {
                 // green: the exact hosts and ips that matched an override
                 for (name in action.matchedHosts) {
@@ -653,19 +654,19 @@ internal fun BlockActionRow(
                 }
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xs))
 
             Row {
                 Text(
                     relativeTime(action.timeMillis),
-                    style = TextStyle(fontSize = 11.sp),
+                    style = KitType.caption,
                     color = TextFaint
                 )
                 if (0 < action.byteCount) {
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                     Text(
                         formatByteCountCompact(action.byteCount),
-                        style = TextStyle(fontSize = 11.sp),
+                        style = KitType.caption,
                         color = TextFaint
                     )
                 }
@@ -673,10 +674,10 @@ internal fun BlockActionRow(
                 // healthy shape; two on one row is a site split across
                 // egress IPs, live
                 for (exitId in action.exitShortIds) {
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.s))
                     Text(
                         stringResource(id = R.string.via_exit, exitId),
-                        style = TextStyle(fontSize = 11.sp),
+                        style = KitType.caption,
                         color = BlueMedium
                     )
                 }
@@ -693,7 +694,7 @@ internal fun BlockActionRow(
 
         }
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
 
         Column(horizontalAlignment = Alignment.End) {
             StateChip(
@@ -702,7 +703,7 @@ internal fun BlockActionRow(
                 highlighted = action.hasBlockOverride
             )
 
-            Spacer(modifier = Modifier.height(6.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             StateChip(
                 text = stringResource(id = if (action.local) R.string.local else R.string.remote),
@@ -738,10 +739,10 @@ private fun SafetyRuleLine(
                 Text(
                     stringResource(id = R.string.safety_rule),
                     style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.SemiBold,
+                    fontWeight = FontWeight.Bold,
                     color = TextPrimary
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.safety_rule_detail),
                     style = MaterialTheme.typography.bodySmall,
@@ -753,7 +754,7 @@ private fun SafetyRuleLine(
         if (offersRouteLocal) {
             Text(
                 stringResource(id = R.string.add_local_split_rule),
-                style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+                style = KitType.caption,
                 color = Green,
                 modifier = Modifier
                     .clickable { onRouteLocal() }
@@ -771,7 +772,7 @@ private fun SafetyRuleLine(
 private fun RuleChip(text: String, matched: Boolean) {
     Text(
         text,
-        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+        style = KitType.caption,
         color = if (matched) Green else TextPrimary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
@@ -779,9 +780,9 @@ private fun RuleChip(text: String, matched: Boolean) {
             .border(
                 width = 1.dp,
                 color = if (matched) Green else TextPrimary.copy(alpha = 0.3f),
-                shape = RoundedCornerShape(6.dp)
+                shape = KitShape.small
             )
-            .padding(horizontal = 8.dp, vertical = 4.dp)
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
     )
 }
 
@@ -790,7 +791,7 @@ private fun RuleChip(text: String, matched: Boolean) {
 private fun IpsPill(count: Int) {
     Text(
         pluralStringResource(id = R.plurals.ip_count, count = count, count),
-        style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium),
+        style = KitType.caption,
         color = TextMuted,
         modifier = Modifier
             .border(
@@ -798,7 +799,7 @@ private fun IpsPill(count: Int) {
                 color = TextPrimary.copy(alpha = 0.3f),
                 shape = CircleShape
             )
-            .padding(horizontal = 8.dp, vertical = 4.dp)
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
     )
 }
 
@@ -810,14 +811,14 @@ fun StateChip(
 ) {
     Text(
         text,
-        style = TextStyle(fontSize = 10.sp),
+        style = KitType.caption,
         color = if (highlighted) OnHueFill else color,
         modifier = Modifier
             .background(
                 color = if (highlighted) color else color.copy(alpha = 0.14f),
-                shape = RoundedCornerShape(10.dp)
+                shape = KitShape.small
             )
-            .padding(horizontal = 7.dp, vertical = 3.dp)
+            .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
     )
 }
 
@@ -896,7 +897,7 @@ private fun SplitRuleEditor(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(16.dp)
+            .padding(KitSpace.l)
     ) {
 
         Text(
@@ -906,11 +907,11 @@ private fun SplitRuleEditor(
         )
 
         if (quickActions != null && !isEditing) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             QuickActionsRow(quickActions = quickActions, onQuickAction = onQuickAction)
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         for (option in modes) {
             Row(
@@ -938,7 +939,7 @@ private fun SplitRuleEditor(
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -959,7 +960,7 @@ private fun SplitRuleEditor(
                 )
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             Icon(
                 Icons.Filled.Add,
@@ -979,17 +980,17 @@ private fun SplitRuleEditor(
                 errorMessage,
                 style = MaterialTheme.typography.bodySmall,
                 color = Red,
-                modifier = Modifier.padding(top = 4.dp, bottom = 4.dp)
+                modifier = Modifier.padding(top = KitSpace.xs, bottom = KitSpace.xs)
             )
         } else if (validation.note != null) {
             Text(
                 stringResource(id = R.string.saved_as, validation.note),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted,
-                modifier = Modifier.padding(top = 4.dp, bottom = 4.dp)
+                modifier = Modifier.padding(top = KitSpace.xs, bottom = KitSpace.xs)
             )
         } else {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
         }
 
         LazyColumn(
@@ -1028,7 +1029,7 @@ private fun SplitRuleEditor(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         URButton(
             onClick = {
@@ -1051,21 +1052,21 @@ private fun SplitRuleEditor(
         }
 
         if (isEditing) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center
             ) {
-                TextButton(onClick = { onRemove(target.ruleId!!) }) {
+                URTextButton(onClick = { onRemove(target.ruleId!!) }) {
                     Text(
                         stringResource(id = R.string.remove_rule),
-                        color = Red
+                        color = TextDanger
                     )
                 }
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
     }
 }
@@ -1082,7 +1083,7 @@ private fun QuickActionsRow(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
     ) {
         for ((kind, quickAction) in listOf(
             Sdk.SplitQuickKindBlock to quickActions.block,
@@ -1090,7 +1091,7 @@ private fun QuickActionsRow(
         )) {
             URButton(
                 onClick = { onQuickAction(kind) },
-                style = if (quickAction.active) ButtonStyle.PRIMARY else ButtonStyle.OUTLINE,
+                style = if (quickAction.active) ButtonStyle.PRIMARY else ButtonStyle.SECONDARY,
                 enabled = quickAction.enabled,
                 modifier = Modifier.weight(1f),
             ) { buttonTextStyle ->
@@ -1142,7 +1143,7 @@ private fun AddRuleRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = enabled) { onClick() }
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Icon(
@@ -1151,7 +1152,7 @@ private fun AddRuleRow(
             tint = if (enabled) Green else FaintMark,
             modifier = Modifier.size(20.dp)
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Text(
             text = stringResource(id = R.string.add_a_rule),
             style = MaterialTheme.typography.bodyMedium,

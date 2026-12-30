@@ -205,12 +205,12 @@ func TestStoragePagesHaveEachButtonOfTheSdk(t *testing.T) {
 func TestStorageEnclaveHasEachStateOfTheSdk(t *testing.T) {
 	line := storageBarKotlin(t, "account/storage/StorageEnclave.kt")
 	for _, name := range storageBarNames(t, storageBarSdk(t, "sidecar_storage_enclave_view_controller.go"), `(?m)^\s*(SidecarStorageEnclave\w+)\s*=\s*"\w+"`) {
-		if !regexp.MustCompile(`\bSdk\.` + name + `\b[^\n]* -> R\.string\.|\bstateId == Sdk\.` + name + `\) return stringResource\(`).MatchString(line) {
+		if !regexp.MustCompile(`\bSdk\.` + name + `\b[^\n]* -> (?:moveOut\n|(?:if \([^\n]*\) )?stringResource\(R\.string\.)`).MatchString(line) {
 			t.Errorf("a storage in an enclave can be %s, and StorageEnclave.kt has no sentence for it", name)
 		}
 	}
 	for _, place := range []string{"account/storage/StorageScreen.kt", "account/storage/StorageMoveScreen.kt", "bot/BotRunScreen.kt"} {
-		if !regexp.MustCompile(`storageEnclaveNotice\(|StorageEnclaveCard\(`).MatchString(storageBarKotlin(t, place)) {
+		if !strings.Contains(storageBarKotlin(t, place), "StorageEnclaveLine(") {
 			t.Errorf("%s doesn't say that the storage's enclave waits", place)
 		}
 	}
@@ -218,12 +218,8 @@ func TestStorageEnclaveHasEachStateOfTheSdk(t *testing.T) {
 
 // What is lost with this device alone.
 func TestShellHasEachWarningOfTheSdk(t *testing.T) {
-	words := storageBarBetween(t, storageBarKotlin(t, "shell/ShellStatus.kt"), "fun shellWarningWord(warningId: String): Int = when (warningId) {", "\n}")
-	for _, warning := range storageBarNames(t, storageBarSdk(t, "sidecar_shell_rules.go"), `(?m)^\s*SidecarShellWarning\w+\s*=\s*"(\w*)"`) {
-		if !storageBarHasBranch(words, warning) {
-			t.Errorf("the shell can warn of %q, and shellWarningWord has no sentence for it", warning)
-		}
-	}
+	words := storageBarBetween(t, storageBarKotlin(t, "shell/ShellStatus.kt"), "val (words, act) = when (warningId) {", "\n    }")
+	storageBarBranches(t, words, "sidecar_shell_rules.go", `(?m)^\s*(SidecarShellWarning\w+)\s*=\s*"\w+"`, "", "ShellWarningLine has no sentence for it")
 }
 
 // Each name of the sdk's file that matches names has a branch in a when of Kotlin, but fallback, whose words are its else.
@@ -243,8 +239,16 @@ func TestStoragePageHasEachStateOfTheSdk(t *testing.T) {
 	page := storageBarKotlin(t, "account/storage/StorageScreen.kt")
 	moving := storageBarBetween(t, page, "fun storageMovingLine(moving: StorageMoving): String = when (moving.stateId) {", "\n}")
 	storageBarBranches(t, moving, rules, `(?m)^\s*(SidecarStorageMoving\w+)\s*=\s*"\w+"`, "SidecarStorageMovingNow", "storageMovingLine says only that the storage moves")
-	if strings.Contains(page, "storage_apart_") {
-		t.Error("Storage says that this phone's own files can't come in, which its row does")
+	for _, says := range []string{"storage_apart_keeps_own", "storage_apart_outside"} {
+		if strings.Contains(page, says) {
+			t.Errorf("Storage says %s, that this phone's own files can't come in, which its row does", says)
+		}
+	}
+	apart := storageBarBetween(t, page, "val words = when (ui.apartId) {", "\n    }")
+	for _, reason := range storageBarNames(t, storageBarSdk(t, rules), `(?m)^\s*(SidecarStorageApart\w+)\s*=\s*"\w+"`) {
+		if reason != "SidecarStorageApartKeeps" && reason != "SidecarStorageApartOutside" && !strings.Contains(apart, "Sdk."+reason+" -> R.string.storage_apart_") {
+			t.Errorf("the sdk can say %s, and Storage doesn't say why this phone is apart", reason)
+		}
 	}
 }
 

@@ -23,6 +23,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -71,12 +72,12 @@ fun ProvideModeRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
-            .padding(vertical = 8.dp),
+            .padding(vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically
     ) {
         ProvideModeIndicator(dotColor = dotColor, ringColor = ringColor)
 
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
 
         Text(
             stringResource(id = R.string.provide_mode),
@@ -92,7 +93,7 @@ fun ProvideModeRow(
             color = TextMuted
         )
 
-        Spacer(modifier = Modifier.width(4.dp))
+        Spacer(modifier = Modifier.width(KitSpace.xs))
 
         Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,

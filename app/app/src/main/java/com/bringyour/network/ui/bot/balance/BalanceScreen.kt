@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -565,7 +564,7 @@ private fun SpendChart(days: List<SpendDayUi>, locale: Locale) {
     val largest = days.maxOf { it.nanoUsd }.coerceAtLeast(1)
     Row(
         Modifier.fillMaxWidth().height(96.dp).padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
-        horizontalArrangement = Arrangement.spacedBy(if (days.size == WEEK) 6.dp else 2.dp),
+        horizontalArrangement = Arrangement.spacedBy(if (days.size == WEEK) KitSpace.xs else KitSpace.segment),
         verticalAlignment = Alignment.Bottom,
     ) {
         days.forEach { day ->
@@ -575,7 +574,6 @@ private fun SpendChart(days: List<SpendDayUi>, locale: Locale) {
                 Box(
                     Modifier.fillMaxWidth()
                         .fillMaxHeight(share.coerceIn(0.02f, 1f))
-                        .clip(RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp))
                         .background(if (0 < day.nanoUsd) BlueMedium else MainBorderBase),
                 )
             }

@@ -520,9 +520,11 @@ internal fun TeamSyncStep(sync: TeamSyncUi, actions: TeamSignInActions) {
     val done = sync.stateId == Sdk.SidecarTeamStepDone
     if (done || sync.stateId == Sdk.SidecarTeamStepFailed) {
         val copy = rememberKitCopy()
+        // shown only once: a stray tap or Back keeps it until it was copied. Done closes it either way
+        var taken by remember(sync.id) { mutableStateOf(false) }
         KitSheet(
             title = title,
-            onDismiss = { actions.closeSync(sync.id) },
+            onDismiss = { if (!done || sync.secret.isEmpty() || taken) actions.closeSync(sync.id) },
             foot = {
                 KitButton(KitAction(stringResource(R.string.done), onClick = { actions.closeSync(sync.id) }), KitWeight.Primary, fill = true)
             },
@@ -533,7 +535,7 @@ internal fun TeamSyncStep(sync: TeamSyncUi, actions: TeamSignInActions) {
                 KitGroup {
                     KitRow(
                         title = title,
-                        end = KitEnd.Act(KitAction(stringResource(R.string.copy), onClick = { copy(title, sync.secret, true) })),
+                        end = KitEnd.Act(KitAction(stringResource(R.string.copy), onClick = { copy(title, sync.secret, true) { taken = true } })),
                     )
                     KitRow(
                         title = pageAddress(sync.url),

@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -58,6 +57,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.StatusGreen
 import com.bringyour.network.ui.theme.TextMuted
@@ -82,7 +83,7 @@ private const val OPTIMIZE_MARK_SIZE = 16f
 /** The tap reaches this far past the words on each side. */
 private val OptimizeSidePadding = 12.dp
 
-private val OptimizeShape = RoundedCornerShape(percent = 50)
+private val OptimizeShape = KitShape.full
 
 /**
  * The line of the device's sdk panel. The view model is read here, so the
@@ -206,7 +207,7 @@ private fun OptimizeRow(
         Box(modifier = Modifier.size(OPTIMIZE_MARK_SIZE.dp), contentAlignment = Alignment.Center) {
             mark()
         }
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Text(
             words,
             style = MaterialTheme.typography.bodyMedium,

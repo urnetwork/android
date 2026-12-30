@@ -7213,7 +7213,6 @@
     <string name="storage_restore_give_up_title">이 복원을 포기할까요?</string>
     <string name="storage_restore_giving_up">복원한 내용 제거 중</string>
     <string name="storage_restore_in_use_app">이 기기에 이미 저장 공간이 있거나 다른 프로그램이 열어 두었습니다. 변경된 것은 없습니다.</string>
-    <string name="storage_restore_indexer_app">이 내보내기는 저장 공간 인덱서에서 만든 것입니다. 이 기기에 복원할 수 없습니다.</string>
     <string name="storage_restore_known_app">이 기기는 이미 이 내보내기에 있으므로 여기에 복원할 수 없습니다.</string>
     <string name="storage_restore_lapsed">이 요청은 만료되었습니다. 다시 요청하려면 12개 단어를 입력하세요. 3일이 처음부터 다시 시작됩니다.</string>
     <string name="storage_restore_made">이 내보내기는 %1$s에 만들어졌습니다. 그 이후의 내용은 모두 사라집니다.</string>

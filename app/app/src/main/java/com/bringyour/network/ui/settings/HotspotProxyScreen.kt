@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -35,7 +34,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -60,12 +58,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -79,9 +75,13 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.URTextInputLabel
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -222,7 +222,7 @@ private fun HotspotProxyContent(
             .tabletReadableColumn()
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(PaddingValues(horizontal = 16.dp)),
+            .padding(PaddingValues(horizontal = KitSpace.l)),
     ) {
 
         Row(
@@ -237,7 +237,7 @@ private fun HotspotProxyContent(
                 modifier = Modifier.weight(1f),
             )
             // the switch's touch target adds 6 dp of its own
-            Spacer(modifier = Modifier.width(10.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             URSwitch(
                 checked = status.enabled,
                 enabled = status.available,
@@ -245,7 +245,7 @@ private fun HotspotProxyContent(
             )
         }
 
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
 
         Text(
             stringResource(id = R.string.hotspot_proxy_description),
@@ -254,7 +254,7 @@ private fun HotspotProxyContent(
         )
 
         if (status.enabled) {
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
 
             when (status.errorId) {
                 Sdk.HotspotProxyErrorNoHotspot -> Text(
@@ -268,13 +268,13 @@ private fun HotspotProxyContent(
             }
 
             status.endpoints.forEach { endpoint ->
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 HotspotProxyCopyRow(
                     label = stringResource(id = R.string.hotspot_proxy_http),
                     value = "${endpoint.host}:${endpoint.httpPort}",
                     copy = copy,
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 HotspotProxyCopyRow(
                     label = stringResource(id = R.string.hotspot_proxy_socks),
                     value = "${endpoint.host}:${endpoint.socksPort}",
@@ -283,13 +283,13 @@ private fun HotspotProxyContent(
             }
 
             if (status.username.isNotEmpty()) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 HotspotProxyCopyRow(
                     label = stringResource(id = R.string.hotspot_proxy_username),
                     value = status.username,
                     copy = copy,
                 )
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 HotspotProxyCopyRow(
                     label = stringResource(id = R.string.password_label),
                     value = status.password,
@@ -298,7 +298,7 @@ private fun HotspotProxyContent(
             }
 
             if (status.listening) {
-                Spacer(modifier = Modifier.height(24.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xl))
                 URButton(
                     onClick = { copy(status.connectionDetails) },
                     style = ButtonStyle.SECONDARY,
@@ -307,15 +307,15 @@ private fun HotspotProxyContent(
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
             URButton(
                 onClick = regenerateCredentials,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 enabled = status.available,
             ) { style ->
                 Text(stringResource(id = R.string.hotspot_proxy_new_password), style = style)
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.hotspot_proxy_new_password_note),
                 style = MaterialTheme.typography.bodySmall,
@@ -335,7 +335,7 @@ private fun HotspotProxyContent(
             )
         }
 
-        Spacer(modifier = Modifier.height(32.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xxl))
     }
 }
 
@@ -357,7 +357,7 @@ private fun HotspotProxyDevicesSections(
 ) {
     val actionsEnabled = HotspotProxyPresentation.deviceActionsEnabled(status)
 
-    Spacer(modifier = Modifier.height(32.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xxl))
     val countText = when (val count = HotspotProxyPresentation.deviceCount(devices)) {
         is HotspotProxyDeviceCount.Plain ->
             NumberFormat.getIntegerInstance(LocalConfiguration.current.locales[0]).format(count.count)
@@ -385,12 +385,12 @@ private fun HotspotProxyDevicesSections(
                     enabled = actionsEnabled,
                     onClick = { openDevice(device) },
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
             }
         }
     }
 
-    Spacer(modifier = Modifier.height(24.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xl))
     URTextInputLabel(text = stringResource(id = R.string.hotspot_proxy_data_usage))
     Text(
         HotspotProxyPresentation.upDown(devices.totalBytesUp, devices.totalBytesDown, ::formatByteCountCompact),
@@ -399,7 +399,7 @@ private fun HotspotProxyDevicesSections(
     )
 
     if (HotspotProxyPresentation.blockedShown(devices)) {
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xl))
         URTextInputLabel(text = stringResource(id = R.string.hotspot_proxy_blocked_devices))
         HotspotProxyPresentation.focusFirst(devices.blocked, devices.focusDeviceId) { it.deviceId }.forEach { blocked ->
             key(blocked.deviceId) {
@@ -409,7 +409,7 @@ private fun HotspotProxyDevicesSections(
                     enabled = actionsEnabled,
                     allow = { allowDevice(blocked.deviceId) },
                 )
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
             }
         }
         Text(
@@ -419,7 +419,7 @@ private fun HotspotProxyDevicesSections(
         )
     }
 
-    Spacer(modifier = Modifier.height(24.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xl))
     HotspotProxyNotifyRow(
         on = devices.notifyOnJoin,
         enabled = HotspotProxyPresentation.notifySwitchEnabled(status),
@@ -433,16 +433,16 @@ private fun HotspotProxyDevicesSections(
 /** A section's label, as URTextInputLabel draws it, with a value at its end. */
 @Composable
 private fun HotspotProxySectionHeading(title: String, trailing: String) {
-    val style = TextStyle(fontSize = 12.sp, color = TextMuted)
+    val style = KitType.caption.copy(color = TextMuted)
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Text(title, style = style, modifier = Modifier.weight(1f))
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Text(trailing, style = style)
     }
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
 }
 
 /** The clock the rows' connected times read, ticking only when one of them would read differently. */
@@ -477,7 +477,7 @@ private fun rememberFocusBringIntoView(focused: Boolean): BringIntoViewRequester
 private fun focusMark(focused: Boolean): Modifier =
     if (focused) {
         Modifier
-            .border(1.dp, BlueMedium, RoundedCornerShape(12.dp))
+            .border(1.dp, BlueMedium, KitShape.group)
             .semantics { selected = true }
     } else {
         Modifier
@@ -517,10 +517,10 @@ private fun HotspotProxyDeviceRow(
             .then(focusMark(focused))
             .background(
                 MediumOverlay,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -543,7 +543,7 @@ private fun HotspotProxyDeviceRow(
             )
         }
         if (HotspotProxyPresentation.rateShown(device)) {
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
             Column(horizontalAlignment = Alignment.End) {
                 Text(
                     "↑ ${formatByteRate(device.rateUp)}",
@@ -576,9 +576,9 @@ private fun HotspotProxyBlockedRow(
             .then(focusMark(focused))
             .background(
                 MediumOverlay,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
-            .padding(start = 12.dp, top = 4.dp, bottom = 4.dp, end = 4.dp),
+            .padding(start = KitSpace.m, top = KitSpace.xs, bottom = KitSpace.xs, end = KitSpace.xs),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(modifier = Modifier.weight(1f)) {
@@ -595,11 +595,10 @@ private fun HotspotProxyBlockedRow(
                 color = TextMuted,
             )
         }
-        Spacer(modifier = Modifier.width(8.dp))
-        TextButton(onClick = allow, enabled = enabled) {
+        Spacer(modifier = Modifier.width(KitSpace.s))
+        URTextButton(onClick = allow, enabled = enabled) {
             Text(
                 stringResource(id = R.string.hotspot_proxy_allow),
-                color = if (enabled) BlueMedium else TextMuted,
             )
         }
     }
@@ -649,7 +648,7 @@ private fun HotspotProxyNotifyRow(
             )
         }
         // the switch's touch target adds 6 dp of its own
-        Spacer(modifier = Modifier.width(10.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         URSwitch(
             checked = on,
             enabled = enabled,
@@ -667,16 +666,16 @@ private fun HotspotProxyNotifyRow(
         )
     }
     if (notificationsBlocked) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.hotspot_proxy_notifications_blocked),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted,
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         URButton(
             onClick = { HotspotProxyJoinNotification.openSettings(context, notificationsBlock) },
-            style = ButtonStyle.OUTLINE,
+            style = ButtonStyle.SECONDARY,
             modifier = Modifier.fillMaxWidth(),
         ) { buttonTextStyle ->
             Text(stringResource(id = R.string.hotspot_proxy_open_notification_settings), style = buttonTextStyle)
@@ -721,7 +720,7 @@ private fun HotspotProxyDeviceDialog(
                     color = TextMuted,
                 )
             }
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             URTextInput(
                 value = labelField,
                 onValueChange = { labelField = it },
@@ -731,23 +730,23 @@ private fun HotspotProxyDeviceDialog(
                 onDone = { rename(labelField.text) },
                 escapeAction = dismiss,
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             URButton(
                 onClick = { rename(labelField.text) },
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.hotspot_proxy_rename_device), style = buttonTextStyle)
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URButton(
                 onClick = disconnect,
                 style = ButtonStyle.WARNING,
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.hotspot_proxy_disconnect), style = buttonTextStyle)
             }
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URButton(
                 onClick = dismiss,
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier.fillMaxWidth(),
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.cancel), style = buttonTextStyle)
@@ -769,19 +768,19 @@ private fun HotspotProxyDisconnectConfirmDialog(
 ) {
     val cancelFocus = remember { FocusRequester() }
     FoldSafeBasicAlertDialog(onDismissRequest = cancel) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(KitSpace.l)) {
             Text(
                 stringResource(id = R.string.hotspot_proxy_disconnect_confirm, name),
                 style = MaterialTheme.typography.bodyLarge
             )
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 URButton(
                     onClick = cancel,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(cancelFocus)
@@ -817,16 +816,16 @@ private fun HotspotProxyCopyRow(
     copy: (String) -> Unit,
 ) {
     URTextInputLabel(text = label)
-    Spacer(modifier = Modifier.height(4.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xs))
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .background(
                 MediumOverlay,
-                shape = RoundedCornerShape(12.dp)
+                shape = KitShape.group
             )
             .clickable { copy(value) }
-            .padding(horizontal = 12.dp, vertical = 12.dp),
+            .padding(horizontal = KitSpace.m, vertical = KitSpace.m),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -836,7 +835,7 @@ private fun HotspotProxyCopyRow(
             color = TextPrimary,
             modifier = Modifier.weight(1f),
         )
-        Spacer(modifier = Modifier.width(8.dp))
+        Spacer(modifier = Modifier.width(KitSpace.s))
         Icon(
             painter = painterResource(id = R.drawable.content_copy),
             contentDescription = stringResource(id = R.string.copy),

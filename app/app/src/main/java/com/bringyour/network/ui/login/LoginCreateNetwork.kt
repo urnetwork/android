@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.components.StillWorkingText
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import android.content.Context
 import android.net.Uri
@@ -57,7 +58,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
@@ -80,11 +80,8 @@ import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.referral.ReferralAppliedChip
 import com.bringyour.network.ui.components.referral.ReferralCodeInput
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.unit.TextUnit
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.DisabledIcon
 import com.bringyour.network.ui.theme.labelOnButtonBlue
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchText
 import com.bringyour.network.ui.wallet.bittensorSignatureMismatchWallet
@@ -92,6 +89,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedOverlayLogin
+import com.bringyour.network.ui.kit.kitIconColors
 
 // Base class with common parameters
 open class CommonLoginParams(
@@ -391,7 +389,6 @@ fun LoginCreateNetwork(
     val invalidNetworkNameLength = stringResource(id = R.string.network_name_length_error)
     val networkNameAvailable = stringResource(id = R.string.available)
 
-    val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp
 
     // the sdk's name check, drawn with this app's strings: nothing for an
     // empty name or while it checks
@@ -420,7 +417,7 @@ fun LoginCreateNetwork(
                 CenterAlignedTopAppBar(
                     title = {},
                     navigationIcon = {
-                        IconButton(onClick = { navController.popBackStack() }) {
+                        IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                             Icon(
                                 Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                                 contentDescription = stringResource(id = R.string.back)
@@ -441,7 +438,7 @@ fun LoginCreateNetwork(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(innerPadding)
-                    .padding(16.dp),
+                    .padding(KitSpace.l),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -449,13 +446,12 @@ fun LoginCreateNetwork(
                 Row {
                     Text(
                         stringResource(id = R.string.join_urnetwork),
-                        style = MaterialTheme.typography.headlineLarge,
-                        textAlign = TextAlign.Center,
-                        fontSize = titleSize
+                        style = MaterialTheme.typography.headlineSmall,
+                        textAlign = TextAlign.Center
                     )
                 }
 
-                Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.login_margin_lg)))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 TeamLinkNotice()
 
@@ -808,7 +804,7 @@ private fun NetworkCreateForm(
             }
 
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             Row {
 
@@ -824,7 +820,7 @@ private fun NetworkCreateForm(
 
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             ProductUpdatesOptOutRow(
                 checked = productUpdates,
@@ -833,7 +829,7 @@ private fun NetworkCreateForm(
             )
 
             // the switch's 48 dp touch target fills the rest
-            Spacer(modifier = Modifier.height(10.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             ReferralCodeInput(
                 referralCode = referralCode,
@@ -863,7 +859,7 @@ private fun NetworkCreateForm(
 
             }
 
-            Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.login_margin_lg)))
+            Spacer(modifier = Modifier.height(KitSpace.xxl))
 
             URButton(
                 onClick = {
@@ -874,18 +870,18 @@ private fun NetworkCreateForm(
                 modifier = Modifier.testTag("acceptance.create.submit")
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.continue_txt), style = buttonTextStyle)
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(KitSpace.xs))
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = if (isBtnEnabled) labelOnButtonBlue(buttonTextStyle) else DisabledIcon
+                    tint = labelOnButtonBlue(buttonTextStyle)
                 )
             }
 
             // a keyed call past about 10 s says so; nothing ends it but the sdk's deadline (decision 8)
             StillWorkingText(active = isInProgress)
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             URInlineErrorText(
                 createNetworkError,
                 if (signupFormErrorIsTerminal(!createNetworkError.isNullOrEmpty(), isInProgress)) {

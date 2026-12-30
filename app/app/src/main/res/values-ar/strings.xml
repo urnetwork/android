@@ -7213,7 +7213,6 @@
     <string name="storage_restore_give_up_title">هل تتخلى عن هذه الاستعادة؟</string>
     <string name="storage_restore_giving_up">تجري إزالة ما استُعيد</string>
     <string name="storage_restore_in_use_app">في هذا الجهاز تخزين بالفعل، أو أن برنامجًا آخر يفتحه. لم يتغيّر شيء.</string>
-    <string name="storage_restore_indexer_app">هذه النسخة من مفهرس تخزين، ولا يمكن استعادتها على هذا الجهاز.</string>
     <string name="storage_restore_known_app">هذا الجهاز مذكور في هذه النسخة أصلًا، لذلك لا يمكن استعادتها هنا.</string>
     <string name="storage_restore_lapsed">انتهت صلاحية هذا الطلب. أدخل كلماتك الـ 12 لتقديم الطلب من جديد. وتبدأ الأيام الثلاثة من البداية.</string>
     <string name="storage_restore_made">أُنشئت هذه النسخة في %1$s. سيضيع كل ما هو أحدث منها.</string>

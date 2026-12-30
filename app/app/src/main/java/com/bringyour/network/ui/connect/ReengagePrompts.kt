@@ -3,7 +3,6 @@ package com.bringyour.network.ui.connect
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -18,6 +17,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.utils.sdkStringListToList
 import com.bringyour.sdk.Sdk
 
@@ -133,12 +133,12 @@ private fun ProductUpdatesPromptDialog(
         title = { Text(stringResource(id = R.string.product_updates_prompt_title)) },
         text = { Text(stringResource(id = R.string.product_updates_prompt_body)) },
         confirmButton = {
-            TextButton(onClick = onOpenSettings) {
+            URTextButton(onClick = onOpenSettings) {
                 Text(stringResource(id = R.string.product_updates_prompt_open))
             }
         },
         dismissButton = {
-            TextButton(onClick = onNotNow) {
+            URTextButton(onClick = onNotNow) {
                 Text(stringResource(id = R.string.not_now))
             }
         },
@@ -165,12 +165,12 @@ private fun AutoConnectOfferDialog(
         title = { Text(stringResource(id = R.string.reengage_auto_connect_title)) },
         text = { Text(stringResource(id = R.string.reengage_auto_connect_android)) },
         confirmButton = {
-            TextButton(onClick = onOpenSettings) {
+            URTextButton(onClick = onOpenSettings) {
                 Text(stringResource(id = R.string.reengage_auto_connect_android_action))
             }
         },
         dismissButton = {
-            TextButton(onClick = onNotNow) {
+            URTextButton(onClick = onNotNow) {
                 Text(stringResource(id = R.string.not_now))
             }
         },

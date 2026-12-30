@@ -26,7 +26,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -51,13 +50,14 @@ import com.bringyour.network.ui.components.CircleImage
 import com.bringyour.network.ui.components.RowRemoveControl
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URSearchInput
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.excludedExitLocationRemoveControls
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.connect.NoLocationsFound
 import com.bringyour.network.ui.connect.locationDisplayName
 import com.bringyour.network.ui.connect.locationKey
 import com.bringyour.network.ui.indexedLazyListKey
-import com.bringyour.network.ui.theme.Pink
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
@@ -129,7 +129,7 @@ fun ExcludedExitLocationsScreen(
 
             item(key = "excluded-exit-locations-search") {
                 Column(
-                    modifier = Modifier.padding(horizontal = 16.dp)
+                    modifier = Modifier.padding(horizontal = KitSpace.l)
                 ) {
                     Text(
                         stringResource(id = R.string.excluded_exit_locations_description),
@@ -137,7 +137,7 @@ fun ExcludedExitLocationsScreen(
                         color = TextMuted,
                     )
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
 
                     URSearchInput(
                         value = viewModel.searchQueryTextFieldValue,
@@ -166,7 +166,7 @@ fun ExcludedExitLocationsScreen(
                     )
 
                     // the search field keeps 6 dp of its own below
-                    Spacer(modifier = Modifier.height(18.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
                 }
             }
 
@@ -197,7 +197,7 @@ fun ExcludedExitLocationsScreen(
                 )
                 if (search.loaded && search.countries.isEmpty() && search.regions.isEmpty() && search.cities.isEmpty()) {
                     item(key = "exclude-none-found") {
-                        Box(modifier = Modifier.padding(horizontal = 16.dp)) {
+                        Box(modifier = Modifier.padding(horizontal = KitSpace.l)) {
                             NoLocationsFound()
                         }
                     }
@@ -211,7 +211,7 @@ fun ExcludedExitLocationsScreen(
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 32.dp)
+                            .padding(horizontal = KitSpace.l, vertical = KitSpace.xxl)
                     )
                 }
             } else {
@@ -251,7 +251,7 @@ private fun LazyListScope.exclusionSearchSection(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
             horizontalArrangement = Arrangement.Start
         ) {
             Text(stringResource(id = headingId))
@@ -269,7 +269,7 @@ private fun LazyListScope.exclusionSearchSection(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(64.dp)
-                    .padding(start = 16.dp, end = 4.dp),
+                    .padding(start = KitSpace.l, end = KitSpace.xs),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 ExclusionPlace(
@@ -282,13 +282,12 @@ private fun LazyListScope.exclusionSearchSection(
                         stringResource(id = R.string.excluded),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextMuted,
-                        modifier = Modifier.padding(horizontal = 12.dp)
+                        modifier = Modifier.padding(horizontal = KitSpace.m)
                     )
                 } else {
-                    TextButton(onClick = { onExclude(location) }) {
+                    URTextButton(onClick = { onExclude(location) }) {
                         Text(
                             stringResource(id = R.string.exclude_exit_location),
-                            color = Pink
                         )
                     }
                 }
@@ -318,7 +317,7 @@ private fun ExcludedExitLocationListItem(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(PageBackground)
-                    .padding(start = 16.dp, end = 4.dp),
+                    .padding(start = KitSpace.l, end = KitSpace.xs),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 ExclusionPlace(
@@ -387,7 +386,7 @@ private fun ExclusionPlace(
             imageResourceId = null,
             backgroundColor = getLocationColor(colorKey),
         )
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(KitSpace.l))
         Column {
             Text(
                 locationDisplayName(location),

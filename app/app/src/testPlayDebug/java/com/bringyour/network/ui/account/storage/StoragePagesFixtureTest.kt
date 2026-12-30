@@ -377,6 +377,21 @@ class StoragePagesFixtureTest {
         hasNot(words(R.string.storage_copy_lost_stays, "nas"))
     }
 
+    /** An enclave that may only be locked keeps its place: that is said, and where the storage was before can be used later. */
+    @Test
+    fun aLockedHolderIsNotReplaced() {
+        val left = StorageCopyRow("c", Sdk.SidecarStorageCopyGroupCopies, "desk", stateId = Sdk.SidecarStorageCopyLeft)
+        var ui by mutableStateOf(copies.copy(holderLocked = true, rows = listOf(left)))
+        draw { StorageCopiesFrame(ui, SidecarHostState.Online, copiesActions) {} }
+        has(words(R.string.storage_copy_holder_locked, "nas"))
+        has(words(R.string.storage_copy_left))
+        hasNot(words(R.string.storage_copy_take_over))
+        change { ui = ui.copy(holderLocked = false, rows = listOf(left.copy(actionId = Sdk.SidecarStorageCopyActionTakeOver))) }
+        hasNot(words(R.string.storage_copy_holder_locked, "nas"))
+        button(R.string.storage_copy_take_over).performClick()
+        assertAsked("ask take over c")
+    }
+
     /** What this device's copy has more than the storage in use is said without a time, and of no device that holds the storage. */
     @Test
     fun aCopyThatIsAheadStays() {

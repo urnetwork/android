@@ -3,6 +3,7 @@ package com.bringyour.network.ui.login
 import android.content.Context
 import android.util.Log
 import com.bringyour.network.ui.connection_region.CantReachPrompt
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.sdk.AuthCodeLoginArgs
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
@@ -27,7 +28,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.LoginRequest
 import com.bringyour.network.MainApplication
@@ -112,12 +112,12 @@ fun AuthCodeLoginSheet(
 
             Column(
                 modifier = Modifier
-                    .padding(16.dp)
+                    .padding(KitSpace.l)
             ) {
 
                 Text(
                     stringResource(id = R.string.auth_code_login_sheet_header),
-                    style = MaterialTheme.typography.headlineLarge,
+                    style = MaterialTheme.typography.headlineSmall,
                 )
 
                 Text(
@@ -126,7 +126,7 @@ fun AuthCodeLoginSheet(
                     color = TextMuted
                 )
 
-                Spacer(modifier = Modifier.height(32.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 URTextInput(
                     value = authCode,
@@ -137,7 +137,7 @@ fun AuthCodeLoginSheet(
                     enabled = !authCodeLoginLoading
                 )
 
-                Spacer(modifier = Modifier.height(48.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 URButton(
                     onClick = {
@@ -176,10 +176,10 @@ fun AuthCodeLoginSheet(
                     }
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 URInlineErrorText(authCodeLoginError)
 
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
 
             }
 

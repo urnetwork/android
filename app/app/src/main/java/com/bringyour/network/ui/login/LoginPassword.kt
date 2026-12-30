@@ -45,17 +45,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.bringyour.network.LoginActivity
@@ -65,15 +61,17 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.BlueMedium
 import android.net.Uri
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.PageBackground
-import com.bringyour.network.ui.theme.DisabledIcon
 import com.bringyour.network.ui.theme.labelOnButtonBlue
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.bringyour.network.ui.kit.kitIconColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -90,7 +88,6 @@ fun LoginPassword(
     var loginError by remember { mutableStateOf<String?>(null) }
     var welcomeOverlayVisible by remember { mutableStateOf(false) }
     var isContentVisible by remember { mutableStateOf(true) }
-    val titleSize: TextUnit = dimensionResource(id = R.dimen.login_title_size).value.sp
     val loginErrMsg = stringResource(id = R.string.login_error)
 
     LaunchedEffect(Unit) {
@@ -160,7 +157,7 @@ fun LoginPassword(
                 CenterAlignedTopAppBar(
                     title = {},
                     navigationIcon = {
-                        IconButton(onClick = { navController.popBackStack() }) {
+                        IconButton(onClick = { navController.popBackStack() }, colors = kitIconColors()) {
                             Icon(
                                 Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                                 contentDescription = stringResource(id = R.string.back)
@@ -180,19 +177,18 @@ fun LoginPassword(
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(innerPadding)
-                    .padding(16.dp),
+                    .padding(KitSpace.l),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
                 Text(
                     stringResource(id = R.string.login_password_header),
-                    style = MaterialTheme.typography.headlineLarge,
-                    textAlign = TextAlign.Center,
-                    fontSize = titleSize
+                    style = MaterialTheme.typography.headlineSmall,
+                    textAlign = TextAlign.Center
                 )
 
-                Spacer(modifier = Modifier.height(dimensionResource(id = R.dimen.login_margin_lg)))
+                Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 TeamLinkNotice()
 
@@ -266,7 +262,7 @@ fun LoginPasswordForm(
         )
         // }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         URButton(
             onClick = {
@@ -280,22 +276,22 @@ fun LoginPasswordForm(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(stringResource(id = R.string.continue_txt), style = buttonTextStyle)
-                Spacer(modifier = Modifier.width(4.dp))
+                Spacer(modifier = Modifier.width(KitSpace.xs))
                 Icon(
                     imageVector = Icons.AutoMirrored.Filled.ArrowForward,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = if (!inProgress) labelOnButtonBlue(buttonTextStyle) else DisabledIcon
+                    tint = labelOnButtonBlue(buttonTextStyle)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         URInlineErrorText(loginError)
 
         TeamSignInSection()
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -303,13 +299,10 @@ fun LoginPasswordForm(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(stringResource(id = R.string.forgot_password))
-            Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(KitSpace.xs))
             Text(
                 stringResource(id = R.string.reset_it),
-                style = TextStyle(
-                    color = if (inProgress) TextMuted else BlueMedium,
-                    fontSize = 16.sp
-                ),
+                style = KitType.body.copy(color = if (inProgress) TextMuted else BlueMedium),
                 modifier = Modifier.clickable {
                     if (!inProgress) {
                         onResetPassword()

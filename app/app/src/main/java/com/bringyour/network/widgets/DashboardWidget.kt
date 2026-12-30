@@ -47,6 +47,7 @@ import androidx.glance.ColorFilter
 import com.bringyour.network.LoginActivity
 import com.bringyour.network.QuickConnectActivity
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.connect.textId
 import com.bringyour.network.ui.components.ComputeBarUi
 import com.bringyour.network.ui.components.computeBarSpoken
@@ -121,7 +122,7 @@ internal fun DashboardContent(entry: WidgetEntry) {
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     DashboardHeader(entry, slowInternet, compact = false)
-                    Spacer(GlanceModifier.height(10.dp))
+                    Spacer(GlanceModifier.height(KitSpace.s))
                     if (entry.compute == null) {
                         val balanceLabel = slowInternet == null || dashboardShortKeepsBalanceLabel(context, slowInternet, title, roomDp)
                         BalanceBar(entry.balance, label = balanceLabel)
@@ -135,12 +136,12 @@ internal fun DashboardContent(entry: WidgetEntry) {
             else -> {
                 Column(modifier = GlanceModifier.fillMaxSize()) {
                     DashboardHeader(entry, slowInternet, compact = false)
-                    Spacer(GlanceModifier.height(10.dp))
+                    Spacer(GlanceModifier.height(KitSpace.s))
                     BalanceBar(entry.balance)
                     val pillGrowth = if (slowInternet != null) PILL_HEADER_GROWTH_DP else 0f
                     val computeLabel = dashboardTallFitsComputeLabel(size.height.value, pillGrowth)
                     entry.compute?.let { ComputeBalanceBar(entry, it, computeLabel) }
-                    Spacer(GlanceModifier.height(10.dp))
+                    Spacer(GlanceModifier.height(KitSpace.s))
                     // the slow internet pill's taller header and the unpaid
                     // data line come out of the charts, so the footer keeps
                     // its place; the line shows where the charts keep their
@@ -161,7 +162,7 @@ internal fun DashboardContent(entry: WidgetEntry) {
                         provider = false,
                         height = chartHeight,
                     )
-                    Spacer(GlanceModifier.height(6.dp))
+                    Spacer(GlanceModifier.height(KitSpace.s))
                     ThroughputChart(
                         title = context.getString(R.string.widget_provider),
                         entry = entry,
@@ -258,7 +259,7 @@ internal fun DashboardHeader(
             contentDescription = null,
             modifier = GlanceModifier.size(markSize),
         )
-        Spacer(GlanceModifier.width(10.dp))
+        Spacer(GlanceModifier.width(KitSpace.s))
         var column = GlanceModifier.defaultWeight()
         if (slowInternet != null) {
             // TalkBack reads the title and the pill as one element, every number
@@ -286,7 +287,7 @@ internal fun DashboardHeader(
                 Text(subtitle(context, entry), style = WidgetTheme.caption, maxLines = 1)
             }
         }
-        Spacer(GlanceModifier.width(8.dp))
+        Spacer(GlanceModifier.width(KitSpace.s))
         QuickConnectButton(entry, unlockFirst)
     }
 }
@@ -353,7 +354,7 @@ internal fun BalanceBar(balance: WidgetBalanceSnapshot?, label: Boolean = true) 
                 Spacer(GlanceModifier.defaultWeight())
                 Text(amounts, style = WidgetTheme.label, maxLines = 1)
             }
-            Spacer(GlanceModifier.height(4.dp))
+            Spacer(GlanceModifier.height(KitSpace.xs))
         }
         Image(
             provider = ImageProvider(
@@ -408,7 +409,7 @@ internal fun ComputeBalanceBar(entry: WidgetEntry, compute: WidgetComputeSnapsho
                 Spacer(GlanceModifier.defaultWeight())
                 Text(words.amount, style = WidgetTheme.label, maxLines = 1)
             }
-            Spacer(GlanceModifier.height(4.dp))
+            Spacer(GlanceModifier.height(KitSpace.xs))
         }
         ComputeBarImage(compute, widthDp = LocalSize.current.width.value - 2 * WIDGET_PADDING_DP, heightDp = 8f)
     }
@@ -464,7 +465,7 @@ private fun ThroughputChart(title: String, entry: WidgetEntry, provider: Boolean
                 )
             }
         }
-        Spacer(GlanceModifier.height(2.dp))
+        Spacer(GlanceModifier.height(KitSpace.xs))
         if (providerOff) {
             Box(
                 modifier = GlanceModifier.fillMaxWidth().defaultWeight(),
@@ -609,7 +610,7 @@ internal const val LOCATION_MARK_SIZE_DP = 22
 internal const val LOCATION_MARK_OFF = 0xFF5A5A5A.toInt()
 
 /** A location without a country color: the palette's unknown-country blue. */
-internal const val LOCATION_MARK_UNKNOWN = 0xFF0099FF.toInt()
+internal const val LOCATION_MARK_UNKNOWN = 0xFF2A60FF.toInt()
 
 internal fun locationMarkArgb(hasLocation: Boolean, colorHex: String?): Int {
     if (!hasLocation) return LOCATION_MARK_OFF

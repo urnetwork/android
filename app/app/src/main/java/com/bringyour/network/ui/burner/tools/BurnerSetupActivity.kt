@@ -12,11 +12,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -28,7 +25,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -42,6 +38,11 @@ import com.bringyour.network.ui.account.cloud.CloudEntry
 import com.bringyour.network.ui.account.cloud.CloudSetupEntry
 import com.bringyour.network.ui.account.cloud.CloudSetupScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
+import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
+import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import com.bringyour.sdk.Sidecar
@@ -219,10 +220,10 @@ internal fun StoreSetupScreen(onBack: () -> Unit, model: BurnerStoreViewModel = 
     }
     Surface(modifier = Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.verticalScroll(rememberScrollState()).padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.verticalScroll(rememberScrollState()).padding(KitSpace.edge),
+            verticalArrangement = Arrangement.spacedBy(KitSpace.m),
         ) {
-            Text(stringResource(R.string.burner_provider_store_title), style = MaterialTheme.typography.titleLarge)
+            Text(stringResource(R.string.burner_provider_store_title), style = KitType.heading)
             Text(stringResource(R.string.burner_provider_store_explain))
             val target = candidate
             when {
@@ -237,7 +238,7 @@ internal fun StoreSetupScreen(onBack: () -> Unit, model: BurnerStoreViewModel = 
                     Text(stringResource(R.string.burner_provider_store_free, Formatter.formatFileSize(LocalContext.current, target.freeBytes)))
                     if (confirming) {
                         Text(stringResource(R.string.burner_provider_store_warning))
-                        Button(onClick = {
+                        KitButton(KitAction(stringResource(R.string.burner_provider_store_confirm)) {
                             if (!loading && session.current()) {
                                 loading = true
                                 scope.launch {
@@ -246,18 +247,17 @@ internal fun StoreSetupScreen(onBack: () -> Unit, model: BurnerStoreViewModel = 
                                     loading = false
                                 }
                             }
-                        }) { Text(stringResource(R.string.burner_provider_store_confirm)) }
+                        }, KitWeight.Primary)
                     } else {
-                        Button(onClick = { confirming = true }) {
-                            Text(stringResource(R.string.burner_provider_store_choice, target.name.ifBlank { target.id }))
-                        }
+                        val choice = stringResource(R.string.burner_provider_store_choice, target.name.ifBlank { target.id })
+                        KitButton(KitAction(choice) { confirming = true }, KitWeight.Primary)
                     }
                 }
             }
             if (session != null && !loading && complete == null) {
                 CloudSetupEntry(onOpen = { cloud = true })
             }
-            TextButton(onClick = onBack) { Text(stringResource(R.string.cancel)) }
+            KitButton(KitAction(stringResource(R.string.cancel), onClick = onBack), KitWeight.Text)
         }
     }
 }

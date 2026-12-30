@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -115,7 +116,7 @@ internal class KitColumnScope(private val list: LazyListScope) {
                     .padding(top = if (index == 0) gap else KitSpace.none)
                     .kitSegment(kitPlace(index, items.size), kitCardColor(), MainBorderBase),
             ) {
-                row(item)
+                CompositionLocalProvider(LocalKitInCard provides true) { row(item) }
             }
         }
     }
@@ -165,6 +166,8 @@ internal class KitColumnScope(private val list: LazyListScope) {
             else -> {
                 val gap = gapBefore(KitBlock.Card)
                 list.item("$key:message") {
+                    // where the device keeps a storage from before it left its network, the way to it stands under why
+                    val openStorage = LocalSignedOutStorage.current.takeIf { shown.body == KitBody.Unavailable }
                     KitMessage(
                         text = words.of(shown.body).orEmpty(),
                         modifier = Modifier.padding(top = gap),
@@ -177,6 +180,11 @@ internal class KitColumnScope(private val list: LazyListScope) {
                         },
                         inCard = inCard,
                     )
+                    if (openStorage != null) {
+                        KitGroup(Modifier.padding(top = KitSpace.m)) {
+                            KitRow(stringResource(R.string.account_storage), end = KitEnd.Go(), onClick = openStorage)
+                        }
+                    }
                 }
             }
         }

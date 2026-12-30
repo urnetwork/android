@@ -18,9 +18,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.connect.OutOfBalanceKind
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextFaint
@@ -59,8 +59,8 @@ fun DataInfoSheet(
     ) {
         Column(
             modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .padding(bottom = 32.dp)
+                .padding(horizontal = KitSpace.l)
+                .padding(bottom = KitSpace.xxl)
         ) {
 
             Text(
@@ -68,7 +68,7 @@ fun DataInfoSheet(
                 style = MaterialTheme.typography.headlineSmall
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             // the same colors as the usage bar
             DataInfoRow(
@@ -78,7 +78,7 @@ fun DataInfoSheet(
                 explanation = stringResource(id = R.string.data_info_used),
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             DataInfoRow(
                 label = stringResource(id = R.string.pending_data_key),
@@ -87,7 +87,7 @@ fun DataInfoSheet(
                 explanation = stringResource(id = R.string.data_info_pending),
             )
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
 
             DataInfoRow(
                 label = stringResource(id = R.string.available_data_key),
@@ -96,11 +96,11 @@ fun DataInfoSheet(
                 explanation = stringResource(id = R.string.data_info_available),
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             HorizontalDivider()
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -119,7 +119,7 @@ fun DataInfoSheet(
             }
 
             if (showFreeRefresh) {
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 Text(
                     stringResource(id = R.string.data_info_refresh_at, rememberFreeRefreshCountdown()),
                     style = MaterialTheme.typography.bodyMedium,
@@ -127,11 +127,11 @@ fun DataInfoSheet(
                 )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
 
             URButton(
                 onClick = onDismiss,
-                style = ButtonStyle.OUTLINE
+                style = ButtonStyle.SECONDARY
             ) { buttonTextStyle ->
                 Text(
                     stringResource(id = R.string.close),
@@ -165,7 +165,7 @@ private fun DataInfoRow(
                 color = TextMuted
             )
         }
-        Spacer(modifier = Modifier.height(4.dp))
+        Spacer(modifier = Modifier.height(KitSpace.xs))
         Text(
             explanation,
             style = MaterialTheme.typography.bodyMedium

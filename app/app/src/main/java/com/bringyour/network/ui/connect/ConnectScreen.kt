@@ -35,7 +35,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.geometry.Rect
@@ -57,6 +56,7 @@ import com.bringyour.network.ui.components.CONNECT_GRAPHIC_PANE_MAX_DP
 import com.bringyour.network.ui.components.ConnectArrangement
 import com.bringyour.network.ui.components.DataInfoSheet
 import com.bringyour.network.ui.components.LocalWindowLayout
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.onEscape
 import com.bringyour.network.ui.components.connectArrangementFor
 import com.bringyour.network.ui.components.connectDrawerExpandedHeight
@@ -65,13 +65,13 @@ import com.bringyour.network.ui.components.dataInfoShowsFreeRefresh
 import com.bringyour.network.ui.components.mainPaneWidth
 import com.bringyour.network.ui.components.sideBySideSplit
 import com.bringyour.network.ui.components.stackedSplit
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.stats.AppSplitRulesPanel
 import com.bringyour.network.ui.stats.ConnectStatsTiles
 import com.bringyour.network.ui.stats.dnsPresetName
 import com.bringyour.network.ui.theme.FloatingShadowDrawn
-import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Surface
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
@@ -496,10 +496,12 @@ fun ConnectScreen(
             ProFeaturesNotice(navController = navController)
             // the account's sign-in ended while this device stays signed in
             AccountSignInNotice()
+            // the sign-up's password ended with its code
+            SignUpPasswordRetiredNotice()
             // little of today's free data left, or a year of Pro that will
             // not renew ending soon (DataPlanAlerts)
             DataPlanAlertNotices(navController = navController, openManageSubscription = openManageSubscription)
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(KitSpace.m))
             ConnectActionButtonRow(
                 actionButtons = actionButtons,
                 navController = navController,
@@ -655,7 +657,7 @@ fun ConnectScreen(
                             .windowInsetsPadding(
                                 WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start)
                             )
-                            .padding(16.dp)
+                            .padding(KitSpace.l)
                     ) {
                         drawerContent(0.dp, false, 0.dp) {}
                     }
@@ -668,8 +670,8 @@ fun ConnectScreen(
                             .windowInsetsPadding(
                                 WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.End)
                             )
-                            .padding(horizontal = 16.dp)
-                            .padding(top = SlowInternetPillRoom, bottom = 16.dp),
+                            .padding(horizontal = KitSpace.l)
+                            .padding(top = SlowInternetPillRoom, bottom = KitSpace.l),
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         // the pill stack's toast at the foot, above the connect buttons
@@ -692,7 +694,7 @@ fun ConnectScreen(
                                 modifier = Modifier.align(Alignment.BottomCenter),
                             )
                         }
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
                         Box(modifier = Modifier.widthIn(max = PaneActionsMaxWidth)) {
                             paneActions()
                         }
@@ -729,15 +731,15 @@ fun ConnectScreen(
                                 .weight(1f)
                                 .fillMaxWidth()
                                 .verticalScroll(paneScrollState)
-                                .padding(horizontal = 16.dp)
-                                .padding(top = 16.dp),
-                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                                .padding(horizontal = KitSpace.l)
+                                .padding(top = KitSpace.l),
+                            verticalArrangement = Arrangement.spacedBy(KitSpace.s),
                         ) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(SheetCardBackground, RoundedCornerShape(12.dp))
-                                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                                    .background(SheetCardBackground, KitShape.group)
+                                    .padding(horizontal = KitSpace.l, vertical = KitSpace.s)
                             ) {
                                 OpenProviderListButton(
                                     selectedLocation = selectedLocation,
@@ -762,16 +764,16 @@ fun ConnectScreen(
                             Column(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .background(SheetCardBackground, RoundedCornerShape(12.dp))
+                                    .background(SheetCardBackground, KitShape.group)
                                     // the last option switch's 48 dp touch target
                                     // fills the rest of the bottom
-                                    .padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 2.dp)
+                                    .padding(start = KitSpace.l, top = KitSpace.l, end = KitSpace.l, bottom = KitSpace.xs)
                             ) {
                                 DeviceDiscoverableLine(
                                     providerDiscoverable = networkPeersViewModel.providerDiscoverable,
                                     deviceName = networkPeersViewModel.deviceName,
                                 )
-                                Spacer(modifier = Modifier.height(16.dp))
+                                Spacer(modifier = Modifier.height(KitSpace.l))
                                 ConnectOptions(
                                     fixedIpSize = connectViewModel.fixedIpSize,
                                     toggleFixedIpSize = connectViewModel.toggleFixedIp,
@@ -822,13 +824,13 @@ fun ConnectScreen(
                                 },
                             )
 
-                            Spacer(modifier = Modifier.height(8.dp))
+                            Spacer(modifier = Modifier.height(KitSpace.s))
                         }
 
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp)
+                                .padding(KitSpace.l)
                         ) {
                             paneActions()
                         }
@@ -848,7 +850,7 @@ fun ConnectScreen(
                             below = {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     connectStatusIndicator()
-                                    Spacer(modifier = Modifier.height(12.dp))
+                                    Spacer(modifier = Modifier.height(KitSpace.m))
                                     NetworkPeersStatusLine(
                                         peerCount = networkPeersViewModel.connectedCount,
                                         listOff = networkPeersViewModel.listOff,
@@ -863,8 +865,8 @@ fun ConnectScreen(
                                 .windowInsetsPadding(
                                     WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)
                                 )
-                                .padding(horizontal = 16.dp)
-                                .padding(top = SlowInternetPillRoom, bottom = 16.dp),
+                                .padding(horizontal = KitSpace.l)
+                                .padding(top = SlowInternetPillRoom, bottom = KitSpace.l),
                         )
                         ConnectPillToast(
                             stack = pillStack,
@@ -915,7 +917,7 @@ fun ConnectScreen(
                 stack = pillStack,
                 hidden = referralToastVisible,
                 toggleMode = connectViewModel.toggleConnectMode,
-                modifier = Modifier.padding(end = 16.dp),
+                modifier = Modifier.padding(end = KitSpace.l),
             )
         }
     }
@@ -940,7 +942,7 @@ fun ConnectScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(start = 16.dp, end = 4.dp, top = 4.dp),
+                        .padding(start = KitSpace.l, end = KitSpace.xs, top = KitSpace.xs),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
@@ -948,8 +950,8 @@ fun ConnectScreen(
                         style = TopBarTitleTextStyle,
                         modifier = Modifier.weight(1f),
                     )
-                    TextButton(onClick = { setLocationPickerOpen(false) }) {
-                        Text(stringResource(id = R.string.close), color = Pink)
+                    URTextButton(onClick = { setLocationPickerOpen(false) }) {
+                        Text(stringResource(id = R.string.close))
                     }
                 }
                 BrowseLocations(
@@ -1372,7 +1374,7 @@ fun ConnectActionsSheetScaffold(
                             }
                             .nestedScroll(separateSheetAndContentGestures)
                             .verticalScroll(scrollState)
-                            .padding(horizontal = 16.dp)
+                            .padding(horizontal = KitSpace.l)
                             // the same standard gap above the sheet's bottom edge
                             // (the tab bar on phones, the screen edge past the
                             // unconsumed inset next to a rail), so the expanded
@@ -1414,8 +1416,8 @@ fun ConnectMainContent(
         modifier = Modifier
             .fillMaxSize()
             .animateContentSize()
-            .padding(horizontal = 16.dp)
-            .padding(bottom = 16.dp),
+            .padding(horizontal = KitSpace.l)
+            .padding(bottom = KitSpace.l),
     )
 }
 
@@ -1430,7 +1432,7 @@ fun ConnectMainContent(
 //                modifier = Modifier
 //                    .fillMaxSize()
 //                    .padding(innerPadding)
-//                    .padding(16.dp),
+//                    .padding(KitSpace.l),
 //            ) {
 //                ConnectMainContent(
 //                    connectStatus = ConnectStatus.DISCONNECTED,

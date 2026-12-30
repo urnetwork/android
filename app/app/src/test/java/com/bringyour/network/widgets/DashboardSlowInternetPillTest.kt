@@ -147,11 +147,11 @@ class DashboardSlowInternetPillTest {
         val worse = slowInternetPillWidth(content.worseOnly, "Poor signal", compact = false, measure)
         val alone = slowInternetPillWidth(content.labelOnly, "Poor signal", compact = false, measure)
         // each direction adds its gap, arrow and number: the two differ by
-        // their numbers, "800 ms" and "1.9 s", one character at 11 sp
-        assertEquals(5.5f, (full - worse) - (worse - alone), 0.001f)
+        // their numbers, "800 ms" and "1.9 s", one character at 12 sp
+        assertEquals(6f, (full - worse) - (worse - alone), 0.001f)
         // a longer label, a translation, takes its width
         val longer = slowInternetPillWidth(content, "Schwaches Signal", compact = false, measure)
-        assertEquals(measure("Schwaches Signal", 11f) - measure("Poor signal", 11f), longer - full, 0.001f)
+        assertEquals(measure("Schwaches Signal", 12f) - measure("Poor signal", 12f), longer - full, 0.001f)
     }
 
     @Test
@@ -165,7 +165,7 @@ class DashboardSlowInternetPillTest {
         // and is measured without the label
         val words = slowInternetPillWidth(content.worseOnly, "Poor signal", compact = false, measure)
         val compact = slowInternetPillWidth(content.worseOnly, "Poor signal", compact = true, measure)
-        assertTrue(compact <= words - measure("Poor signal", 11f))
+        assertTrue(compact <= words - measure("Poor signal", 12f))
         assertEquals(compact, slowInternetPillWidth(content.worseOnly, "Schwaches Signal", compact = true, measure), 0.001f)
     }
 

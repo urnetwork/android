@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import androidx.compose.foundation.layout.padding
@@ -24,7 +25,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 
@@ -52,7 +52,7 @@ fun ProvideControlModePicker(
         ) {
             ProvideModeIndicator(dotColor = provideIndicatorColor, ringColor = provideIndicatorRingColor)
 
-            Spacer(modifier = Modifier.width(8.dp))
+            Spacer(modifier = Modifier.width(KitSpace.s))
 
             Text(
                 stringResource(id = R.string.provide_mode),
@@ -87,7 +87,7 @@ fun ProvideControlModePicker(
                     Column(
                         modifier = Modifier
                             .weight(1f)
-                            .padding(vertical = if (descriptionId != null) 6.dp else 0.dp)
+                            .padding(vertical = if (descriptionId != null) KitSpace.s else KitSpace.none)
                     ) {
                         Text(
                             stringResource(id = ProvideControlMode.toStringResourceId(mode)),

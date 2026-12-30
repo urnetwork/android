@@ -35,6 +35,7 @@ import com.bringyour.network.ui.burner.mail.MailListScreen
 import com.bringyour.network.ui.burner.mail.MailPlace
 import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.WindowLayout
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.MainBorderBase
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextFaint
@@ -210,7 +211,7 @@ internal fun RowScope.BurnerStartPanes(
             }
             VerticalDivider(
                 modifier = Modifier
-                    .width(1.dp)
+                    .width(KitSpace.hairline)
                     .fillMaxHeight(),
                 color = MainBorderBase,
             )

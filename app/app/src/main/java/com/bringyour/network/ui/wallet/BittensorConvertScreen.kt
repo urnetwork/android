@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
@@ -26,7 +25,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -45,7 +43,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.bringyour.network.R
@@ -53,8 +50,11 @@ import com.bringyour.network.ui.components.SkeletonGroup
 import com.bringyour.network.ui.components.SkeletonText
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
@@ -64,6 +64,7 @@ import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
+import com.bringyour.network.ui.kit.kitIconColors
 
 /*
  * Earnings › Convert to TAO (apple/BTEASY.md, Convert): SN25α on the payout
@@ -136,7 +137,7 @@ fun BittensorConvertContent(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBack, colors = kitIconColors()) {
                         Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, contentDescription = stringResource(id = R.string.back))
                     }
                 },
@@ -153,7 +154,7 @@ fun BittensorConvertContent(
                 .imePadding()
                 .verticalScroll(rememberScrollState())
                 .tabletReadableColumn()
-                .padding(16.dp)
+                .padding(KitSpace.l)
         ) {
             bittensorConvertText(convert.titleId, convert)?.let {
                 Text(
@@ -162,14 +163,14 @@ fun BittensorConvertContent(
                     color = TextPrimary,
                     modifier = Modifier.semantics { heading() },
                 )
-                Spacer(modifier = Modifier.height(12.dp))
+                Spacer(modifier = Modifier.height(KitSpace.m))
             }
             bittensorConvertText(convert.bodyId, convert)?.let {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
             }
 
             if (onForm) {
-                Spacer(modifier = Modifier.height(20.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 BittensorConvertForm(convert = convert, field = field, actions = actions)
             } else {
                 // why nothing was converted, or can't be now, in the body's place
@@ -179,9 +180,9 @@ fun BittensorConvertContent(
             }
 
             if (convert.screen == Sdk.BittensorConvertScreenSending || convert.screen == Sdk.BittensorConvertScreenWaiting) {
-                Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(KitSpace.l))
                 LinearProgressIndicator(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier.fillMaxWidth().height(KitSpace.track),
                     color = BlueMedium,
                     trackColor = FaintMark,
                 )
@@ -189,9 +190,9 @@ fun BittensorConvertContent(
 
             BittensorConvertButton(convert = convert, field = field, actions = actions, onDone = onBack)
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(KitSpace.xl))
             BittensorFundsDisclaimerText(disclaimer = convert.fundsDisclaimer, boxed = true)
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
         }
     }
 }
@@ -206,8 +207,8 @@ private fun BittensorConvertForm(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(MainTintedBackgroundBase, RoundedCornerShape(12.dp))
-            .padding(16.dp)
+            .background(MainTintedBackgroundBase, KitShape.group)
+            .padding(KitSpace.l)
     ) {
         BittensorConvertRow(
             label = stringResource(id = R.string.bittensor_convert_balance),
@@ -216,7 +217,7 @@ private fun BittensorConvertForm(
         )
     }
 
-    Spacer(modifier = Modifier.height(20.dp))
+    Spacer(modifier = Modifier.height(KitSpace.l))
 
     val error = bittensorConvertText(convert.errorId, convert)
     // the cursor stays where the user put it; text the sdk set ends with it
@@ -246,24 +247,20 @@ private fun BittensorConvertForm(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        TextButton(
+        URTextButton(
             onClick = actions.useMax,
             enabled = convert.canUseMax,
-            modifier = Modifier.heightIn(min = 48.dp),
+            modifier = Modifier.heightIn(min = KitSpace.target),
         ) {
-            Text(
-                stringResource(id = R.string.bittensor_convert_max),
-                style = MaterialTheme.typography.bodyMedium,
-                color = if (convert.canUseMax) BlueMedium else TextMuted,
-            )
+            Text(stringResource(id = R.string.bittensor_convert_max))
         }
         if (convert.maxText.isNotEmpty()) {
-            Spacer(modifier = Modifier.width(4.dp))
+            Spacer(modifier = Modifier.width(KitSpace.xs))
             Text(convert.maxText, style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
     }
 
-    Spacer(modifier = Modifier.height(8.dp))
+    Spacer(modifier = Modifier.height(KitSpace.s))
 
     BittensorConvertRow(
         label = stringResource(id = R.string.bittensor_convert_receive),
@@ -287,7 +284,7 @@ private fun BittensorConvertForm(
     )
     for (id in listOf(convert.feeNoteId, convert.remainderNoteId)) {
         bittensorConvertText(id, convert)?.let {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(it, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
         }
     }
@@ -306,7 +303,7 @@ private fun BittensorConvertRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 4.dp)
+            .padding(vertical = KitSpace.xs)
             .semantics(mergeDescendants = true) {},
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.Top,
@@ -317,7 +314,7 @@ private fun BittensorConvertRow(
             color = TextMuted,
             modifier = Modifier.weight(1f),
         )
-        Spacer(modifier = Modifier.width(16.dp))
+        Spacer(modifier = Modifier.width(KitSpace.l))
         Column(horizontalAlignment = Alignment.End) {
             for (value in values) {
                 if (value.isNotEmpty()) {
@@ -349,7 +346,7 @@ private fun BittensorConvertButton(
         Sdk.BittensorConvertActionDone -> onDone
         else -> return
     }
-    Spacer(modifier = Modifier.height(24.dp))
+    Spacer(modifier = Modifier.height(KitSpace.xl))
     URButton(
         onClick = onAction,
         // an estimate of an earlier amount is never confirmed

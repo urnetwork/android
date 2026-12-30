@@ -7,7 +7,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import com.bringyour.network.ui.components.URTextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,12 +22,12 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.analytics.ClientEvents
 import com.bringyour.network.ui.account.GuestAccount
 import com.bringyour.network.ui.account.PurchaseRefusal
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.enums.PlanType
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.shared.viewmodels.SubscriptionBalanceViewModel
@@ -262,7 +262,7 @@ private fun TrialTermsDialog(trial: DisclosedTrial, onContinue: () -> Unit, onDi
                     label = stringResource(id = R.string.offer_timeline_today),
                     detail = stringResource(id = R.string.offer_timeline_trial_starts),
                 )
-                Spacer(modifier = Modifier.height(10.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 TrialTermsRow(
                     label = date,
                     detail = stringResource(id = R.string.offer_timeline_first_charge, price),
@@ -270,12 +270,12 @@ private fun TrialTermsDialog(trial: DisclosedTrial, onContinue: () -> Unit, onDi
             }
         },
         confirmButton = {
-            TextButton(onClick = onContinue) {
+            URTextButton(onClick = onContinue) {
                 Text(stringResource(id = R.string.continue_txt))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            URTextButton(onClick = onDismiss) {
                 Text(stringResource(id = R.string.cancel))
             }
         },
@@ -285,8 +285,8 @@ private fun TrialTermsDialog(trial: DisclosedTrial, onContinue: () -> Unit, onDi
 @Composable
 private fun TrialTermsRow(label: String, detail: String) {
     Row(verticalAlignment = Alignment.Top) {
-        Text(label, fontWeight = FontWeight.SemiBold)
-        Spacer(modifier = Modifier.width(12.dp))
+        Text(label, fontWeight = FontWeight.Bold)
+        Spacer(modifier = Modifier.width(KitSpace.m))
         Text(detail)
     }
 }

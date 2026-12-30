@@ -122,11 +122,6 @@ internal object StorageMoveSamples {
         waitsForId = Sdk.SidecarStorageMoveWaitsForCredit, lines = listOf(StorageLine("storage_move_wait_credit", WAITING, nanoUsd = 1_210_000_000), progress()),
         buttons = listOf(StorageButton(Sdk.SidecarStorageActionOpenCredit, "account_compute_balance", primary = true), pause),
     )
-    // the enclave that takes it restarted, and is locked
-    val waitsForEnclave = moving.copy(
-        waitsForId = Sdk.SidecarStorageMoveWaitsForEnclave, lines = listOf(progress()),
-        buttons = listOf(StorageButton(Sdk.SidecarStorageActionUnlockEnclave, "enclave_reopen_unlock", primary = true), pause),
-    )
     val removedDevice = moving.copy(
         waitsForId = Sdk.SidecarStorageMoveWaitsForRemovedDevice,
         lines = listOf(
@@ -223,6 +218,56 @@ internal object StorageMoveSamples {
             StorageLine("storage_home_offer_proof"),
         ),
         buttons = listOf(start("storage_move_title").copy(asksPresence = false), leave),
+    )
+
+    // into an enclave of the person's own, and out of one
+    private val enclave = places.last().copy(name = "build server")
+    val chooseEnclave = chooseDevice.copy(places = places + hosted)
+    private val enclaveEnds = StorageLine("storage_device_offer_enclave_ends", CAUTION, name = "build server", atMillis = AT)
+    val toEnclave = chooseEnclave.copy(
+        to = enclave,
+        lines = listOf(
+            StorageLine("storage_device_row", TITLE),
+            StorageLine("storage_device_offer_size", byteCount = 6 * GB, name = "build server"),
+            StorageLine("storage_home_offer_time", millis = 1_200_000),
+            StorageLine("storage_device_offer_enclave_keep_on"),
+            StorageLine("storage_device_offer_enclave_restart", name = "build server"),
+            StorageLine("storage_device_offer_enclave", CAUTION, name = "build server"),
+            StorageLine("storage_device_offer_enclave_locks", CAUTION, name = "build server"),
+            StorageLine("storage_device_offer_enclave_two_devices", CAUTION),
+            enclaveEnds,
+        ),
+        buttons = listOf(
+            start("storage_move_title").copy(
+                asksPresence = false, confirmLines = listOf(StorageLine("storage_device_offer_enclave_ends_title", TITLE, atMillis = AT), enclaveEnds),
+            ),
+            StorageButton(Sdk.SidecarStorageActionOpenDevices, "storage_device_offer_enclave_add_device"),
+            StorageButton(Sdk.SidecarStorageActionOpenExport, "storage_home_second_export"), leave,
+        ),
+    )
+    val outToServers = chooseEnclave.copy(
+        from = enclave, to = hosted,
+        lines = listOf(
+            StorageLine("storage_device_row", TITLE), StorageLine("storage_home_offer_size", byteCount = 6 * GB),
+            StorageLine("storage_device_offer_servers"), StorageLine("storage_move_offer_keep_open"),
+        ),
+        buttons = listOf(start("storage_move_title").copy(asksPresence = false), leave),
+    )
+    val waitsForEnclave = toEnclave.copy(
+        key = "m", stepId = Sdk.SidecarStorageMoveStepMoving, waitsForId = Sdk.SidecarStorageMoveWaitsForEnclave,
+        lines = listOf(
+            StorageLine("storage_move_wait_enclave", WAITING, name = "build server"),
+            StorageLine("storage_move_device_progress", PROGRESS, byteCount = 6 * GB, totalByteCount = 6 * GB),
+            StorageLine("storage_move_place_lost", QUIET, name = "build server"),
+        ),
+        buttons = listOf(
+            StorageButton(Sdk.SidecarStorageActionUnlockEnclave, "enclave_reopen_unlock", primary = true),
+            StorageButton(Sdk.SidecarStorageActionOpenCopies, "storage_copy_title"), cancel,
+        ),
+    )
+    val enclaveNotUnlocked = waitsForEnclave.copy(
+        stepId = Sdk.SidecarStorageMoveStepFailed, waitsForId = "", lines = listOf(StorageLine("storage_move_enclave_unconfirmed", TITLE, name = "build server")),
+        buttons = listOf(StorageButton(Sdk.SidecarStorageActionResume, "try_again", primary = true), cancel),
     )
     // the folder that is freed after it moved: on this device, and on the one that it came from
     val freeingHere = toLaptop.copy(

@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,6 +28,8 @@ import androidx.navigation.NavController
 import com.bringyour.network.R
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.URSwitch
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.MutedCoral
 import com.bringyour.network.ui.theme.Red
@@ -73,7 +74,7 @@ fun ConnectStatsTiles(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
 
                 // the remote traffic by transport, as under the full card's plot;
                 // its own tap opens the transport settings
@@ -123,7 +124,7 @@ fun ConnectStatsTiles(
                     )
                 }
 
-                Spacer(modifier = Modifier.height(8.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
 
                 Text(
                     pluralStringResource(
@@ -158,7 +159,7 @@ fun ConnectStatsTiles(
                         modifier = Modifier.weight(1f)
                     )
 
-                    Spacer(modifier = Modifier.width(2.dp))
+                    Spacer(modifier = Modifier.width(KitSpace.xs))
 
                     URSwitch(
                         checked = blockerViewModel.blockerEnabled,
@@ -177,7 +178,7 @@ fun ConnectStatsTiles(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
+                        .clip(KitShape.small)
                         .clickable { navController.navigate(Route.DnsSettings) }
                         .heightIn(min = 48.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -211,7 +212,7 @@ private fun StatsTile(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(KitShape.group)
             .background(SheetCardBackground)
             .then(if (onClick != null) Modifier.clickable { onClick() } else Modifier)
             .padding(contentPadding),

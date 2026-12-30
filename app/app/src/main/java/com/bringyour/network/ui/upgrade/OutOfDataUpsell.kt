@@ -30,7 +30,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.core.content.edit
 import androidx.core.net.toUri
 import com.bringyour.network.BuildConfig
@@ -43,6 +42,7 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.redeemTransferBalanceCode.RedeemTransferBalanceCodeSheet
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
 import com.bringyour.network.ui.connect.QuickConnectStatus
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 
 /*
@@ -291,20 +291,20 @@ fun ProOutOfDataActions(
     }
 
     Column(modifier = Modifier.fillMaxWidth()) {
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Text(
             stringResource(id = R.string.out_of_data_pro_body),
             style = MaterialTheme.typography.bodyMedium,
             color = TextMuted,
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 4.dp)
+                .padding(horizontal = KitSpace.xs)
                 .testTag("acceptance.out_of_data_pro_body")
         )
-        Spacer(modifier = Modifier.height(8.dp))
+        Spacer(modifier = Modifier.height(KitSpace.s))
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            horizontalArrangement = Arrangement.spacedBy(KitSpace.s)
         ) {
             if (BUY_DATA_LINK_ALLOWED) {
                 URButton(
@@ -330,7 +330,7 @@ fun ProOutOfDataActions(
                             BuyDataTap.OPEN -> openBuyData(context, url)
                         }
                     },
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .testTag("acceptance.out_of_data_buy_data")
@@ -340,7 +340,7 @@ fun ProOutOfDataActions(
                         style = buttonTextStyle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(horizontal = 4.dp)
+                        modifier = Modifier.padding(horizontal = KitSpace.xs)
                     )
                 }
             }
@@ -349,7 +349,7 @@ fun ProOutOfDataActions(
                     ClientEvents.upsellOutOfDataTapped(ClientEvents.UPSELL_PLAN_PRO, ClientEvents.UPSELL_OFFER_DATA)
                     isPresentingRedeemSheet = true
                 },
-                style = ButtonStyle.OUTLINE,
+                style = ButtonStyle.SECONDARY,
                 modifier = Modifier
                     .weight(1f)
                     .testTag("acceptance.out_of_data_redeem_code")
@@ -359,19 +359,19 @@ fun ProOutOfDataActions(
                     style = buttonTextStyle,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(horizontal = 4.dp)
+                    modifier = Modifier.padding(horizontal = KitSpace.xs)
                 )
             }
         }
         if (BUY_DATA_LINK_ALLOWED && (killSwitchOn || killSwitchNoteShown)) {
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
             Text(
                 stringResource(id = R.string.out_of_data_buy_data_kill_switch_note),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextMuted,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 4.dp)
+                    .padding(horizontal = KitSpace.xs)
                     .testTag("acceptance.out_of_data_buy_data_kill_switch_note")
             )
         }

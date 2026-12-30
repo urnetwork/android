@@ -30,7 +30,7 @@ import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
-import androidx.compose.ui.unit.dp
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.sdk.ConnectLocation
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.R
@@ -102,7 +102,7 @@ fun BrowseLocations(
         Row (
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+                .padding(horizontal = KitSpace.l)
         ) {
             URSearchInput(
                 value = searchQueryTextFieldValue,
@@ -133,12 +133,12 @@ fun BrowseLocations(
         }
 
         // the search field keeps 6 dp of its own below
-        Spacer(modifier = Modifier.height(18.dp))
+        Spacer(modifier = Modifier.height(KitSpace.l))
 
 
         if (feedNotice == Sdk.LocationsFeedNoticeFailed) {
             Column(
-                modifier = Modifier.padding(horizontal = 16.dp)
+                modifier = Modifier.padding(horizontal = KitSpace.l)
             ) {
                 FetchLocationsError(
                     onRefresh = {

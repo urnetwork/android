@@ -34,6 +34,7 @@ import com.bringyour.network.ui.components.referral.GoldShareButton
 import com.bringyour.network.ui.components.referral.ReferralFrog
 import com.bringyour.network.ui.components.referral.ReferralGoldCodePill
 import com.bringyour.network.ui.components.referral.referralShareMessage
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ReferralGoldText
 import com.bringyour.network.ui.theme.TextPrimary
@@ -67,7 +68,7 @@ fun ReferralCelebrationOverlay(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 24.dp, vertical = 48.dp),
+                    .padding(horizontal = KitSpace.xl, vertical = 48.dp),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -85,7 +86,7 @@ fun ReferralCelebrationOverlay(
                         ReferralFrog(size = 144.dp)
                     }
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
 
                     Text(
                         stringResource(id = R.string.referral_royalty),
@@ -94,7 +95,7 @@ fun ReferralCelebrationOverlay(
                         textAlign = TextAlign.Center
                     )
 
-                    Spacer(modifier = Modifier.height(16.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.l))
 
                     Text(
                         pluralStringResource(
@@ -108,7 +109,7 @@ fun ReferralCelebrationOverlay(
                         textAlign = TextAlign.Center
                     )
 
-                    Spacer(modifier = Modifier.height(32.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                     if (!referralCode.isNullOrEmpty()) {
 
@@ -117,7 +118,7 @@ fun ReferralCelebrationOverlay(
                             modifier = Modifier.fillMaxWidth()
                         )
 
-                        Spacer(modifier = Modifier.height(16.dp))
+                        Spacer(modifier = Modifier.height(KitSpace.l))
 
                         GoldShareButton(
                             shareMessage = referralShareMessage(referralCode),

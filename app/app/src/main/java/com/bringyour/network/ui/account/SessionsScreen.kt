@@ -25,7 +25,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.Logout
@@ -40,7 +39,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
@@ -73,9 +71,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.navigation.NavController
@@ -87,9 +83,13 @@ import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
+import com.bringyour.network.ui.kit.KitShape
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Red
@@ -105,6 +105,8 @@ import com.bringyour.network.utils.relativeTime
 import com.bringyour.sdk.Sdk
 import java.text.NumberFormat
 import kotlinx.coroutines.launch
+import com.bringyour.network.ui.kit.kitIconColors
+import com.bringyour.network.ui.components.LocalWindowLayout
 
 /**
  * Account -> Sessions (server/session/REVOKE-UI-FINAL.md): the account's
@@ -221,7 +223,7 @@ private fun SessionsContent(
                     )
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBack, colors = kitIconColors()) {
                         Icon(
                             Icons.AutoMirrored.Filled.KeyboardArrowLeft,
                             contentDescription = stringResource(id = R.string.back)
@@ -248,7 +250,7 @@ private fun SessionsContent(
                 modifier = Modifier
                     .tabletReadableColumn()
                     .fillMaxSize(),
-                contentPadding = PaddingValues(bottom = 24.dp)
+                contentPadding = PaddingValues(bottom = KitSpace.xl)
             ) {
                 if (ui.refreshFailed) {
                     item(key = "refresh-failed") {
@@ -277,7 +279,7 @@ private fun SessionsContent(
 
                     SessionsBody.LoadFailed -> item(key = "load-failed") {
                         SessionsBodyMessage(ui.body) {
-                            TextButton(onClick = onRefresh) {
+                            URTextButton(onClick = onRefresh) {
                                 Text(stringResource(id = R.string.try_again))
                             }
                         }
@@ -330,7 +332,7 @@ private fun SessionsContent(
                 ui.signOutOthers?.let { others ->
                     item(key = "sign-out-others") {
                         Column(
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp)
+                            modifier = Modifier.padding(horizontal = KitSpace.l, vertical = KitSpace.l)
                         ) {
                             URButton(
                                 onClick = onSignOutOthers,
@@ -350,7 +352,7 @@ private fun SessionsContent(
                             }
                             // the button above stays enabled for the retry
                             others.errorRes?.let { errorRes ->
-                                Spacer(modifier = Modifier.height(8.dp))
+                                Spacer(modifier = Modifier.height(KitSpace.s))
                                 URInlineErrorText(message = stringResource(id = errorRes))
                             }
                         }
@@ -443,7 +445,7 @@ private fun SessionGroupHeader(
                 .pointerHoverIcon(PointerIcon.Hand)
                 .clickable(onClick = onToggle)
                 .expandableRow(expanded = group.expanded, onToggle = onToggle)
-                .padding(horizontal = 16.dp, vertical = 16.dp),
+                .padding(horizontal = KitSpace.l, vertical = KitSpace.l),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -470,9 +472,9 @@ private fun SessionGroupHeader(
 /** Show more: the next rows of the section above it. */
 @Composable
 private fun SessionsShowMore(onClick: () -> Unit) {
-    TextButton(
+    URTextButton(
         onClick = onClick,
-        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+        modifier = Modifier.padding(horizontal = KitSpace.s, vertical = KitSpace.xs),
     ) {
         Text(stringResource(id = R.string.sessions_show_more))
     }
@@ -561,11 +563,11 @@ private fun SessionRow(
                 .pointerInput(row.sessionId) {
                     detectTapGestures(onLongPress = { copySessionId() })
                 }
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = KitSpace.l, vertical = KitSpace.m),
             verticalAlignment = Alignment.Top
         ) {
             CircleImage(
-                size = 40.dp,
+                size = KitSpace.avatar,
                 backgroundColor = circleColor,
             ) {
                 Icon(
@@ -576,32 +578,32 @@ private fun SessionRow(
                 )
             }
 
-            Spacer(modifier = Modifier.width(16.dp))
+            Spacer(modifier = Modifier.width(KitSpace.l))
 
             Column(modifier = Modifier.weight(1f)) {
                 SessionDeviceLine(rowText.device, current = row.current)
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
                 Text(
                     rowText.use,
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
-                Spacer(modifier = Modifier.height(2.dp))
+                Spacer(modifier = Modifier.height(KitSpace.xs))
                 Text(
                     rowText.signIn,
                     style = MaterialTheme.typography.bodySmall,
                     color = TextMuted
                 )
                 if (row.signingOut) {
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(12.dp),
                             color = TextMuted,
                             trackColor = FaintMark,
-                            strokeWidth = 2.dp
+                            strokeWidth = KitSpace.segment
                         )
-                        Spacer(modifier = Modifier.width(6.dp))
+                        Spacer(modifier = Modifier.width(KitSpace.s))
                         Text(
                             signingOutLabel,
                             style = MaterialTheme.typography.bodySmall,
@@ -610,7 +612,7 @@ private fun SessionRow(
                     }
                 }
                 if (row.actionFailed) {
-                    Spacer(modifier = Modifier.height(6.dp))
+                    Spacer(modifier = Modifier.height(KitSpace.s))
                     Text(
                         actionFailedLabel,
                         style = MaterialTheme.typography.bodySmall,
@@ -627,8 +629,8 @@ private fun SessionRow(
 @Composable
 private fun SessionDeviceLine(device: String, current: Boolean) {
     FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+        verticalArrangement = Arrangement.spacedBy(KitSpace.xs),
         itemVerticalAlignment = Alignment.CenterVertically
     ) {
         Text(
@@ -639,11 +641,11 @@ private fun SessionDeviceLine(device: String, current: Boolean) {
         if (current) {
             Text(
                 stringResource(id = R.string.sessions_this_session),
-                style = TextStyle(fontSize = 11.sp),
+                style = KitType.caption,
                 color = BlueMedium,
                 modifier = Modifier
-                    .border(1.dp, BlueMedium, RoundedCornerShape(10.dp))
-                    .padding(horizontal = 7.dp, vertical = 2.dp)
+                    .border(KitSpace.hairline, BlueMedium, KitShape.small)
+                    .padding(horizontal = KitSpace.s, vertical = KitSpace.xs)
             )
         }
     }
@@ -672,7 +674,7 @@ private fun SessionsMessage(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 48.dp),
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.xxl),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -695,7 +697,7 @@ private fun SessionsNote(
         color = color,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .padding(horizontal = KitSpace.l, vertical = KitSpace.m)
     )
 }
 
@@ -716,29 +718,29 @@ private fun SessionsConfirmDialog(
     FoldSafeBasicAlertDialog(
         onDismissRequest = onDismiss,
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
 
             Text(
                 title,
                 style = MaterialTheme.typography.headlineSmall
             )
 
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(KitSpace.s))
 
             Text(
                 body,
                 style = MaterialTheme.typography.bodyLarge
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
+            Spacer(modifier = Modifier.height(KitSpace.l))
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
                 modifier = Modifier.fillMaxWidth()
             ) {
                 URButton(
                     onClick = onDismiss,
-                    style = ButtonStyle.OUTLINE,
+                    style = ButtonStyle.SECONDARY,
                     modifier = Modifier
                         .weight(1f)
                         .focusRequester(cancelFocus)

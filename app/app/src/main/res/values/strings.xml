@@ -741,7 +741,9 @@
     <string name="approval_note_import_reads_all">It can read your files, mail, calendar and history. It asks before it writes or sends.</string>
     <string name="approval_note_import_reads_repos">It can read your repos and history. It asks before it reads your mail, calendar, services or private files, and before it writes or sends.</string>
     <string name="approval_note_indexer_reads_mail">It will read every member’s incoming mail, and each mailbox that a member gives it access to.</string>
+    <string name="approval_note_instead_budget">Another device can approve this, or raise the budget yourself in a terminal: ur compute budget raise.</string>
     <string name="approval_note_instead_git_list">Another device can approve this, or add the repository yourself in Settings.</string>
+    <string name="approval_note_instead_rules_file">Another device can approve this, or change the file yourself.</string>
     <string name="approval_note_link_host">The host name in this link isn’t valid.</string>
     <string name="approval_note_link_unknown">This device can’t tell where this link leads.</string>
     <string name="approval_note_request_hidden">Hidden characters in this request are shown as codes.</string>
@@ -1549,6 +1551,7 @@
     <string name="bot_thr_all">Finish all</string>
     <string name="bot_thr_always">Always for this repository</string>
     <string name="bot_thr_backlog">Older work in %1$s</string>
+    <string name="bot_thr_blocked_agent_folder">%1$s isn’t in your network’s storage. Ask the agent that left this to merge it there.</string>
     <string name="bot_thr_blocked_answer">Choose or write an answer first.</string>
     <string name="bot_thr_blocked_approval">Decide its request first.</string>
     <string name="bot_thr_blocked_busy">Its run isn’t open here, or it’s working.</string>
@@ -7223,6 +7226,7 @@
     <string name="storage_restore_dates_app">Open the app between %1$s and %2$s and enter your 12 words again. After that you can read and write. Keep the words at hand.</string>
     <string name="storage_restore_device">Let in on %1$s</string>
     <string name="storage_restore_devices">Devices in this export</string>
+    <string name="storage_restore_elsewhere_app">Another device has your storage online, with everything newer than this export. Open the app there and let this one in. If you don’t have that device any more, remove it from your devices at ur.io, then try again.</string>
     <string name="storage_restore_erased">What was erased since then comes back.</string>
     <string name="storage_restore_files_app">This isn’t a whole export of your network. Choose the folder it’s in, with all its files.</string>
     <string name="storage_restore_folder">Choose the export’s folder</string>
@@ -7232,7 +7236,7 @@
     <string name="storage_restore_give_up_title">Give up this restore?</string>
     <string name="storage_restore_giving_up">Removing what was restored</string>
     <string name="storage_restore_in_use_app">This device already holds storage, or another program has it open. Nothing was changed.</string>
-    <string name="storage_restore_indexer_app">This export is from a store indexer. It can’t be restored onto this device.</string>
+    <string name="storage_restore_indexer_app">This export is of storage on an enclave. It can’t be restored onto this device.</string>
     <string name="storage_restore_known_app">This device is already in this export, so it can’t be restored here.</string>
     <string name="storage_restore_lapsed">This request ran out. Enter your 12 words to ask again. The three days start over.</string>
     <string name="storage_restore_made">This export was made on %1$s. Everything newer will be gone.</string>
@@ -7251,6 +7255,7 @@
     <string name="storage_restore_retry">That didn’t work. Try again.</string>
     <string name="storage_restore_room">It needs %1$s. This device has %2$s free.</string>
     <string name="storage_restore_running">Restoring your storage</string>
+    <string name="storage_restore_signed_in_app">Your lost devices may still be signed in, so nothing was removed yet. Check that you’re online. Remove those devices from your devices at ur.io, then try again.</string>
     <string name="storage_restore_stopped">The restore stopped. Choose the same export and it goes on.</string>
     <string name="storage_restore_stopped_made">It was from the export made on %1$s.</string>
     <string name="storage_restore_under_way">A restore from an export is under way.</string>
