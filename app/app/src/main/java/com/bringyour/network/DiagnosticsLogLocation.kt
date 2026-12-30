@@ -37,9 +37,8 @@ fun isGlogFileName(name: String): Boolean =
  * pointed at (`clearOldLogs`, sdk/sdk.go), so once the root moves those files
  * are never touched again: up to four files of up to 16MB each stranded in
  * `filesDir` forever on every upgrading install.
- * They are also unreachable evidence. Every reader of the logs resolves them
- * through `Sdk.getLogDir()` -- the feedback screen's share and export buttons
- * do today -- and that now names `<filesDir>/logs/<process>`, so a user who
+ * They are also unreachable evidence. The sdk's upload and exports, which every
+ * log that leaves the app goes through, read `<filesDir>/logs`, so a user who
  * upgrades and then reports an incident that predates the upgrade attaches
  * none of the logs that recorded it.
  *
