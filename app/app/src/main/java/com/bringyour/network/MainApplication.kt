@@ -3454,6 +3454,9 @@ class MainApplication : Application(), Configuration.Provider {
             )
             return false
         }
+        // the server let this account in: the sign-in screens show no other's new
+        // recovery phrase from here on, whatever of this sign-in still fails
+        seedphraseActions.signedIn(PendingAccounts.networkIdOf(byJwt))
         val persisted = runCatching {
             localState.byJwt = byJwt
             // Credential acceptance supersedes the old device even when a
@@ -4044,7 +4047,8 @@ class MainApplication : Application(), Configuration.Provider {
         // earlier account sign-in's
         signInNotices.clear()
         accountSignInNotices.clear()
-        // nor do the sign-in screens show another account's new recovery phrase after this one's sign-out
+        // nor do the sign-in screens show another account's new recovery phrase after this one's sign-out:
+        // a saved session's, which didn't sign in now
         seedphraseActions.signedIn()
         // nor is a Team's sign-in still under way, or an Owner's repair open over the sign-in screens
         teamSignIn.close()
