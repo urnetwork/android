@@ -1066,34 +1066,7 @@ private fun MainNavHostContent(
     )
 
     planViewModel.changePlanError?.let { changePlanError ->
-        FoldSafeAlertDialog(
-            onDismissRequest = { planViewModel.setChangePlanError(null) },
-            title = { Text(stringResource(id = R.string.payment_problem)) },
-            text = { Text(changePlanError) },
-            confirmButton = {
-                val retryUpgrade = planViewModel.retryUpgrade
-                URTextButton(
-                    onClick = {
-                        planViewModel.setChangePlanError(null)
-                        retryUpgrade?.invoke()
-                    }
-                ) {
-                    Text(
-                        stringResource(
-                            id = if (retryUpgrade != null) R.string.try_again else R.string.close
-                        )
-                    )
-                }
-            },
-            dismissButton = {
-                // only a second button when there is actually something to retry
-                if (planViewModel.retryUpgrade != null) {
-                    URTextButton(onClick = { planViewModel.setChangePlanError(null) }) {
-                        Text(stringResource(id = R.string.close))
-                    }
-                }
-            }
-        )
+        PurchaseErrorDialog(changePlanError, planViewModel.retryUpgrade) { planViewModel.setChangePlanError(null) }
     }
 
     /**
@@ -3979,4 +3952,30 @@ object NavigationAnimations {
             )
         )
     }
+}
+
+/** A purchase that failed, with what can be done about it. */
+@Composable
+internal fun PurchaseErrorDialog(error: String, retry: (() -> Unit)?, dismiss: () -> Unit) {
+    FoldSafeAlertDialog(
+        onDismissRequest = dismiss,
+        title = { Text(stringResource(id = R.string.payment_problem)) },
+        text = { Text(error) },
+        confirmButton = {
+            URTextButton(
+                onClick = {
+                    dismiss()
+                    retry?.invoke()
+                }
+            ) {
+                Text(stringResource(id = if (retry != null) R.string.try_again else R.string.close))
+            }
+        },
+        dismissButton = {
+            // only a second button when there is actually something to retry
+            if (retry != null) {
+                URTextButton(onClick = dismiss) { Text(stringResource(id = R.string.close)) }
+            }
+        }
+    )
 }

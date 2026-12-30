@@ -252,7 +252,7 @@ internal fun StorageFrame(
     val repository = ui?.repositories?.rows?.firstOrNull { !it.unfinished && open == REPOSITORY + it.key }
     KitPanes(
         detail = when {
-            open == CAP && part != null -> ({ CapPane(part, ui.actId == Sdk.SidecarStorageActCap, actions) { open = "" } })
+            open == CAP && part != null -> ({ CapPane(part, ui.actId == Sdk.SidecarStorageActCap, storageNotice(ui.noticeId, ui.noticeText), actions) { open = "" } })
             open == EXPORT && ui != null && ui.canExport -> ({ ExportPane(ui, actions) { open = "" } })
             repository != null -> ({ repositoryPage(repository, new) { open = "" } })
             else -> null
@@ -607,7 +607,7 @@ private fun BackupRow(backup: StorageBackup, busy: Boolean, onChange: (Boolean) 
 
 /** ST4: no cap or a size, with what follows from one below what is used. */
 @Composable
-private fun CapPane(part: StoragePart, saving: Boolean, actions: StorageActions, onClose: () -> Unit) {
+private fun CapPane(part: StoragePart, saving: Boolean, notice: String?, actions: StorageActions, onClose: () -> Unit) {
     // the choice is of the cap it was made over
     var chosen by rememberSaveable(part.id, part.capByteCount) { mutableLongStateOf(part.capByteCount) }
     val choices = if (part.hasUsualCap) listOf(Sdk.SidecarStorageCapUsual) + part.capChoices else part.capChoices
@@ -631,6 +631,8 @@ private fun CapPane(part: StoragePart, saving: Boolean, actions: StorageActions,
         },
     ) {
         KitColumn {
+            // the page that says it lies under this one on a phone
+            if (notice != null) note(notice, key = "notice")
             note(used, key = "used")
             group("sizes") {
                 choices.forEach { byteCount ->

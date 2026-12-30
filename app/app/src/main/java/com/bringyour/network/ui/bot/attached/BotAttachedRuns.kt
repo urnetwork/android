@@ -97,6 +97,8 @@ private fun BotAttachedAsk(run: BotAttachedRun, actions: BotAttachedActions, mod
         actions = listOf(KitAction(stringResource(R.string.hotspot_proxy_allow), enabled = prompt.canAnswer) { actions.answer(run, prompt, true) }),
         refuse = KitAction(stringResource(R.string.bot_run_deny), enabled = prompt.canAnswer) { actions.answer(run, prompt, false) },
         modifier = modifier,
+        // why an answer wasn't taken, on the card it was pressed on
+        details = run.failedReason.takeIf { it.isNotEmpty() }?.let { reason -> { KitNote(stringResource(botAttachedFailureWords(reason)), tone = KitTone.Danger) } },
     )
 }
 

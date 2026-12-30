@@ -697,8 +697,7 @@ private fun NewInboxFoot(inbox: NewInbox, address: AddressActions, actions: Burn
 
 /** A new inbox's sheet without its window, for a screenshot. */
 @Composable
-internal fun ColumnScope.NewInboxContent(inbox: NewInbox, sendWhenApproved: Boolean? = null) {
-    val actions = object : BurnerHomeActions {}
+internal fun ColumnScope.NewInboxContent(inbox: NewInbox, sendWhenApproved: Boolean? = null, actions: BurnerHomeActions = object : BurnerHomeActions {}) {
     KitSheetContent(
         stringResource(R.string.burner_new_inbox),
         foot = { NewInboxFoot(inbox, actions.inbox, actions) },
