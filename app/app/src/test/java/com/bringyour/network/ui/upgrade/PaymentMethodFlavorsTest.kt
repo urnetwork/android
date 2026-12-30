@@ -21,6 +21,8 @@ class PaymentMethodFlavorsTest {
     private val hooks = setOf(
         "PaymentMethodsScope",
         "CryptoInvoiceHost",
+        // the question after a card's refused free trial: Play sells none by card
+        "TrialQuestionHost",
         "rememberPlanMethodSlot",
         "AccountPaymentNotices",
         "SubscriptionManageLine",
@@ -116,7 +118,10 @@ class PaymentMethodFlavorsTest {
     fun bothSidesDefineTheSameHooks() {
         // Play's are empty (whatPlayCompilesNamesNoCryptoCodeOrCopy reads them too)
         assertEquals(hooks, definedHooks("google", "PaymentMethodHooks.kt"))
-        // the card change to yearly is a screen of its own there
-        assertEquals(hooks, definedHooks("cryptoPay", "PaymentMethodHooks.kt", "ChangeToYearlyScreen.kt"))
+        // the card change to yearly and the trial's question have files of their own there
+        assertEquals(
+            hooks,
+            definedHooks("cryptoPay", "PaymentMethodHooks.kt", "ChangeToYearlyScreen.kt", "TrialQuestionHost.kt"),
+        )
     }
 }
