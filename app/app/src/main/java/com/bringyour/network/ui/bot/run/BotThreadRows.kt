@@ -705,6 +705,8 @@ internal fun threadFailedWords(id: String): Int? = when (id) {
     Sdk.SidecarThreadFailedEngineFailed, Sdk.SidecarThreadFailedEgressUnavailable -> R.string.bot_run_failed_engine
     Sdk.SidecarThreadFailedDisclosureRequired -> R.string.bot_run_failed_disclosure
     Sdk.SidecarThreadFailedTeeUnverified -> R.string.bot_run_failed_unproved
+    // a model that may not get what the session read
+    Sdk.SidecarThreadFailedServiceModel -> R.string.bot_run_failed_limited
     else -> null
 }
 
