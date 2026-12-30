@@ -116,7 +116,10 @@ private fun TuningState(ui: ModelTuningUi, actions: ModelTuningActions, locale: 
             Sdk.SidecarTuningElsewhere -> KitNote(stringResource(R.string.tuning_elsewhere))
             Sdk.SidecarTuningCannot -> KitMessage(tuningWhyNotWords(ui.whyNotId, ui.whyNot, ui.pays), inCard = true)
             Sdk.SidecarTuningRunning -> KeepOpen(ui.pausesAway, ui.progress?.charged == true)
-            Sdk.SidecarTuningPaused -> if (ui.firstActId == Sdk.SidecarTuningActGoOn) GoOn(ui, limit, locale) { limit = it }
+            Sdk.SidecarTuningPaused -> {
+                if (ui.updated) KitNote(stringResource(R.string.tuning_updated_app))
+                if (ui.firstActId == Sdk.SidecarTuningActGoOn) GoOn(ui, limit, locale) { limit = it }
+            }
             Sdk.SidecarTuningReady -> {
                 KitNote(stringResource(R.string.tuning_line))
                 tuningPaysWords(ui.pays, ui.planName, ui.device)?.let { KitNote(it) }
@@ -128,6 +131,20 @@ private fun TuningState(ui: ModelTuningUi, actions: ModelTuningActions, locale: 
         // Stop is never the filled one
         TuningAct(ui, ui.firstActId, if (ui.firstActId == Sdk.SidecarTuningActStop) KitWeight.Secondary else KitWeight.Primary, limit, actions)
         ui.result?.takeIf { ui.state in FOUND }?.let { Sending(it, actions) }
+        // under a paused and under an ended one
+        ui.unfinished?.let { Unfinished(ui.tuningId, it, actions) }
+    }
+}
+
+/** What a tuning without a result measured, which can still be sent: the page that sends is the one a result has. */
+@Composable
+private fun Unfinished(tuningId: String, unfinished: TuningUnfinishedUi, actions: ModelTuningActions) {
+    KitNote(stringResource(R.string.tuning_unfinished))
+    if (unfinished.canSend) {
+        KitButton(KitAction(stringResource(R.string.tuning_send_title)) { actions.openSend(tuningId) }, KitWeight.Text)
+    }
+    if (unfinished.sentDay.isNotEmpty()) {
+        KitNote(stringResource(R.string.tuning_sent, tuningDay(unfinished.sentDay, LocalConfiguration.current.locales[0])))
     }
 }
 

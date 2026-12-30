@@ -248,6 +248,7 @@ private fun NetworkShareFoot(share: NetworkShareUi, acts: List<String>, actions:
 private fun NetworkShareDraftPage(ui: NetworkSharesUi, draft: NetworkShareDraftUi, actions: NetworkSharesActions, openApprovals: () -> Unit) {
     val pick = stringResource(R.string.netshare_pick)
     val loading = stringResource(R.string.netshare_look_reading)
+    val none = if (draft.query.isEmpty()) stringResource(R.string.netshare_none) else stringResource(R.string.search_none_found, draft.query)
     KitScreen(
         title = stringResource(R.string.netshare_share_this),
         onBack = actions::cancelShare,
@@ -265,6 +266,7 @@ private fun NetworkShareDraftPage(ui: NetworkSharesUi, draft: NetworkShareDraftU
             if (draft.large) block("search") { TargetSearch(draft.query, actions::setTargetQuery) }
             title(pick)
             if (draft.isReading) note(loading, key = "reading")
+            else if (draft.candidates.isEmpty()) note(none, key = "none")
             rows(draft.candidates, { "candidate:" + it.key }) { target ->
                 KitRow(
                     title = targetName(target),

@@ -193,9 +193,12 @@ class VpnRoutesWiringTest {
         val configureGuard = body(tunnelBuilder, "internal fun configureVpnAlwaysOnGuard(")
         for ((name, configure) in listOf("configureVpnTunnel" to configureTunnel, "configureVpnAlwaysOnGuard" to configureGuard)) {
             assertEquals(name, listOf("builder, apiLevel, routes"), calls(configure, "addVpnRoutes"))
-            assertFalse(name, configure.contains("builder.addRoute("))
             assertFalse(name, configure.contains("builder.excludeRoute("))
         }
+        // the one route beside the lists is to a device of the network's own, which the sdk names
+        assertEquals(listOf("route.inetAddress(), route.prefixLength"), calls(configureTunnel, "builder.addRoute"))
+        assertTrue(configureTunnel.contains("for (prefix in configuration.bridgeRoutes) { val route = try { vpnRoute(prefix) }"))
+        assertEquals(emptyList<String>(), calls(configureGuard, "builder.addRoute"))
         val addRoutes = body(tunnelBuilder, "private fun addVpnRoutes(")
         assertEquals(
             listOf("\"0.0.0.0\", 0", "route.inetAddress(), route.prefixLength", "route.inetAddress(), route.prefixLength"),

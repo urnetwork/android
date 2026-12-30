@@ -43,6 +43,8 @@ import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
+import com.bringyour.network.ui.kit.pageName
+import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.pageWords
@@ -57,6 +59,8 @@ internal interface ProgramActions {
     fun favorite(on: Boolean) = Unit
     fun stop() = Unit
     fun unschedule(key: String) = Unit
+    // the person's yes to going on with one of the texts
+    fun keepText(version: String) = Unit
     fun revoke(key: String) = Unit
 
     // leaves a link that any account could open to the network's members, for good
@@ -117,6 +121,7 @@ private sealed interface ProgramAsk {
     data class Revoke(val link: ProgramLink) : ProgramAsk
     data class Narrow(val link: ProgramLink) : ProgramAsk
     data class Attempts(val on: Boolean) : ProgramAsk
+    data class Keep(val text: ProgramTextUi) : ProgramAsk
 }
 
 /** T14 in its frame, drawn from state alone. */
@@ -175,8 +180,9 @@ internal fun ProgramFrame(
         KitColumn {
             read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {
                 if (ui == null || page == null) return@read
+                page.notChecked?.let { notChecked(ui, it) { kept -> ask = ProgramAsk.Keep(kept) } }
                 // why a run didn't start is known, and stands in its form
-                if (ui.failedId.isNotEmpty() && ui.refusal == null) note(text.unconfirmed)
+                if (ui.failedId.isNotEmpty() && ui.failedId != Sdk.SidecarProgramActKeep && ui.refusal == null) note(text.unconfirmed)
                 if (page.partial || ui.statusFailed) note(text.partial)
                 now(page, links)
                 agents(ui, page, text, wide, actions, links, onDraw = { drawn = true })
@@ -234,6 +240,41 @@ private fun programPageText() = ProgramPageText(
     always = stringResource(R.string.amp_always),
     about = stringResource(R.string.programs_about),
 )
+
+/** A removed device's name, or that it was one. */
+@Composable
+internal fun programRemovedDevice(name: String): String =
+    if (name.isEmpty()) stringResource(R.string.programs_removed_device) else pageName(name)
+
+// why the program is off and, where this device may choose, the texts it can go on with
+private fun KitColumnScope.notChecked(ui: ProgramUi, off: ProgramNotCheckedUi, onKeep: (ProgramTextUi) -> Unit) {
+    group("not-checked") {
+        KitRow(
+            title = stringResource(R.string.programs_not_checked_title),
+            titleLines = KIT_WHOLE,
+            supporting = stringResource(R.string.programs_not_checked_body, programRemovedDevice(off.deviceName)),
+        )
+        if (off.texts.isEmpty()) KitRow(stringResource(R.string.programs_not_checked_elsewhere), titleLines = KIT_WHOLE)
+        off.texts.forEach { text ->
+            val keep = stringResource(R.string.programs_keep)
+            KitRow(
+                title = untrusted(text.name),
+                titleLines = KIT_WHOLE,
+                supporting = listOfNotNull(
+                    untrusted(text.description).ifEmpty { null },
+                    stringResource(R.string.programs_text_saved, pageDate(text.savedAtMillis, time = true), programRemovedDevice(text.deviceName)),
+                    if (text.notChecked) stringResource(R.string.programs_text_not_checked) else null,
+                ).joinToString("\n"),
+                end = if (ui.makingId == Sdk.SidecarProgramActKeep && ui.makingKey == text.version) {
+                    KitEnd.Busy(keep)
+                } else {
+                    KitEnd.Act(KitAction(keep, enabled = ui.makingId.isEmpty()) { onKeep(text) })
+                },
+            )
+        }
+    }
+    if (ui.failedId == Sdk.SidecarProgramActKeep) block("keep-failed") { KitNote(stringResource(R.string.programs_keep_failed)) }
+}
 
 // what it does now: its goal and plan, what it waits on, and when it must end
 private fun KitColumnScope.now(page: ProgramPageUi, links: ProgramLinks) {
@@ -398,7 +439,8 @@ private fun KitColumnScope.how(
             )
         }
         if (page.times != null || page.canSchedule) ScheduleRow(page.times, page.canSchedule, locale, links::schedule)
-        page.times?.let { scheduleWordOf(it) }?.let { SentenceRow(it.text(locale)) }
+        // one that a removed device turned off has nothing more to say of its last time
+        page.times?.takeIf { it.offDeviceId.isEmpty() }?.let { scheduleWordOf(it) }?.let { SentenceRow(it.text(locale)) }
         ui.notifies?.let { on ->
             KitRow(
                 title = stringResource(R.string.programs_notify_finish),
@@ -455,11 +497,13 @@ private fun AmplifierRows(models: ProgramModels, making: Boolean, links: Program
 @Composable
 private fun ScheduleRow(times: ProgramTimes?, canChange: Boolean, locale: Locale, onOpen: () -> Unit) {
     val saved = times?.monthSavingNanoUsd ?: 0
+    val off = times?.takeIf { it.offDeviceId.isNotEmpty() }
+        ?.let { stringResource(R.string.programs_schedule_off_removed, programRemovedDevice(it.offDeviceName)) }
     KitRow(
         title = stringResource(R.string.programs_schedule),
         supporting = kitFacts(
             // the sentence below says what paused it, where that is known
-            times?.takeIf { it.pausedForId.isEmpty() }?.let { programNext(it.paused, it.nextRunAtMillis, locale) },
+            off ?: times?.takeIf { it.pausedForId.isEmpty() }?.let { programNext(it.paused, it.nextRunAtMillis, locale) },
             if (saved == 0L) null else stringResource(R.string.programs_local_month_saving, kitMoney(saved, KitMoney.Balance, locale)),
         ),
         end = KitEnd.Go(if (times == null) stringResource(R.string.none) else null),
@@ -579,7 +623,11 @@ private fun LinkAudienceRow(link: ProgramLink, canNarrow: Boolean, busy: Boolean
             audienceWord(link.audienceId),
             when (link.audienceNowId) {
                 link.audienceId -> null
-                "" -> stringResource(R.string.programs_share_closed)
+                "" -> if (link.offDeviceId.isEmpty()) {
+                    stringResource(R.string.programs_share_closed)
+                } else {
+                    stringResource(R.string.programs_share_off_removed, programRemovedDevice(link.offDeviceName))
+                }
                 else -> stringResource(R.string.programs_share_held)
             },
         ),
@@ -628,6 +676,18 @@ private fun ProgramAskDialog(ask: ProgramAsk, page: ProgramPageUi, actions: Prog
             confirm = KitAction(stringResource(R.string.programs_share_narrow)) {
                 onDone()
                 actions.narrow(ask.link.key)
+            },
+            onDismiss = onDone,
+        )
+        is ProgramAsk.Keep -> KitConfirm(
+            title = stringResource(R.string.programs_keep_title),
+            body = (
+                listOf(stringResource(R.string.programs_keep_body)) +
+                    ask.text.plans.map { stringResource(R.string.programs_keep_plan, untrusted(it.agent), untrusted(it.model)) }
+                ).joinToString("\n"),
+            confirm = KitAction(stringResource(R.string.programs_keep)) {
+                onDone()
+                actions.keepText(ask.text.version)
             },
             onDismiss = onDone,
         )

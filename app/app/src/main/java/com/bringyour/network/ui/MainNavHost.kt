@@ -2961,7 +2961,11 @@ fun MainNavContent(
                     popExitTransition = NavigationAnimations.popExitTransition(),
                 ) {
                     if (sidecarShell) {
-                        PrivacyScreen(onErase = { navController.navigate(it) }, onBack = { navController.popBackStack() })
+                        PrivacyScreen(
+                            onErase = { navController.navigate(it) },
+                            openConnectedServices = { navController.navigate(Route.ConnectedServices) },
+                            onBack = { navController.popBackStack() },
+                        )
                     } else {
                         LaunchedEffect(navController) { navController.popBackStack() }
                     }
@@ -3004,6 +3008,7 @@ fun MainNavContent(
                             openMove = { navController.navigate(Route.StorageMove()) },
                             openConnectedServices = { navController.navigate(Route.ConnectedServices) },
                             openDeletions = { navController.navigate(BurnerRoute.RemovedDeletions) },
+                            openHiddenTexts = { navController.navigate(BurnerRoute.HiddenTexts) },
                             onBack = { navController.popBackStack() },
                         )
                     } else {
@@ -3024,6 +3029,7 @@ fun MainNavContent(
                             openMove = { navController.navigate(Route.StorageMove()) },
                             openConnectedServices = { navController.navigate(Route.ConnectedServices) },
                             openDeletions = { navController.navigate(BurnerRoute.RemovedDeletions) },
+                            openHiddenTexts = { navController.navigate(BurnerRoute.HiddenTexts) },
                             onBack = { navController.popBackStack() },
                             alarm = alarmed.alarmId,
                             alarmDevice = alarmed.deviceKey,

@@ -17,7 +17,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.isToggleable
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
@@ -27,6 +26,7 @@ import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
+import com.bringyour.network.ui.kit.kitSaid
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
@@ -98,9 +98,10 @@ class TakeoutFixtureTest {
 
     private fun noButton(name: String) = button(name).assertDoesNotExist()
 
-    private fun has(name: String) = assertNotEquals(name, 0, compose.onAllNodesWithText(name, substring = true).fetchSemanticsNodes().size)
+    // a bar's words and what it does now are what a screen reader is told of it, and no text of their own
+    private fun has(name: String) = assertNotEquals(name, 0, compose.onAllNodes(kitSaid(name)).fetchSemanticsNodes().size)
 
-    private fun hasNot(name: String) = compose.onAllNodesWithText(name, substring = true).assertCountEquals(0)
+    private fun hasNot(name: String) = compose.onAllNodes(kitSaid(name)).assertCountEquals(0)
 
     private fun assertAsked(vararg expected: String) = compose.runOnIdle { assertEquals(expected.toList(), asked) }
 

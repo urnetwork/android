@@ -51,7 +51,7 @@ internal data class TeamProjectsUi(
 internal data class TeamProject(
     val key: String,
     val name: String,
-    val description: String = "",
+    val description: String,
     // whose it is, "" where the network has no address of them
     val personName: String = "",
     // the device where requests are answered

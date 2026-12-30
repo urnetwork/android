@@ -139,7 +139,19 @@ class BotRunScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.EXPANDED)
     fun expandedWidth() {
         page("bot-run-expanded")
+        // a little too narrow since the sessions are counted under their longer name: one count stands for the three, which are spoken
+        compose.onNodeWithText("3 sessions").assertExists()
+        compose.onNodeWithText("5 to check").assertExists()
+        compose.onNodeWithContentDescription("1 question · 3 unmerged · 1 problem").assertExists()
+    }
+
+    // without the balance there is room for each count
+    @Test
+    @Config(qualifiers = WindowSizes.EXPANDED)
+    fun everyCountStandsWhereThereIsRoom() {
+        compose.setContent { AppWindow(viewModels, TopLevelScaffoldRoutes.BOT_CONTAINER, tabs = TopLevelTabs.open) { Frame(run.copy(balanceNanoUsd = null), thread, TextFieldValue()) } }
         compose.onNodeWithText("1 question · 3 unmerged · 1 problem").assertExists()
+        compose.onNodeWithText("5 to check").assertDoesNotExist()
     }
 
     // the head scrolls sideways where even one count doesn't fit

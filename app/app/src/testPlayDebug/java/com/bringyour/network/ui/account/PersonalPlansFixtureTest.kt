@@ -13,7 +13,6 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
@@ -167,8 +166,9 @@ class PersonalPlansFixtureTest {
     fun aCodeIsShownWithTheCompanysPage() {
         show(page(plan, PlanStepUi("r2", Sdk.SidecarPersonalPlanStepCode, Sdk.SidecarPersonalPlanConnect, "grok", "Grok", "xAI", code = "WXYZ-1234", address = "https://accounts.example.com/device")))
         compose.onNodeWithText("WXYZ-1234").assertExists()
-        compose.onNodeWithText(words(R.string.plans_continue_to, "xAI")).performScrollTo().performClick()
-        compose.onNodeWithText(words(R.string.cancel)).performScrollTo().performClick()
+        // both stand at the sheet's foot, which doesn't scroll
+        compose.onNodeWithText(words(R.string.plans_continue_to, "xAI")).performClick()
+        compose.onNodeWithText(words(R.string.cancel)).performClick()
         assertEquals(listOf("open https://accounts.example.com/device", "cancel"), asked)
     }
 

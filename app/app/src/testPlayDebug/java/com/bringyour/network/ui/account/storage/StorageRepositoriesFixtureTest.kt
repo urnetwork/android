@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -271,7 +273,8 @@ class StorageRepositoriesFixtureTest {
         button("Create").performClick()
         assertMade("notes" to false)
         show(ui.copy(making = true))
-        compose.onNode(hasSetTextAction()).assertIsNotEnabled()
+        // a field that takes nothing has no action to set its text
+        compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.EditableText)).assertIsNotEnabled()
         assertMade("notes" to false)
     }
 

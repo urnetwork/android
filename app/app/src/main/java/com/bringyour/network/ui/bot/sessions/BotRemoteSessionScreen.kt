@@ -43,9 +43,11 @@ import com.bringyour.network.ui.bot.run.BotRunRequestActions
 import com.bringyour.network.ui.bot.run.BotRunRequestCard
 import com.bringyour.network.ui.bot.run.BotRunRequestOption
 import com.bringyour.network.ui.bot.run.BotThreadLinks
+import com.bringyour.network.ui.burner.deletions.rememberHiddenTextReview
 import com.bringyour.network.ui.bot.run.BotThreadRequest
 import com.bringyour.network.ui.bot.run.BotThreadRow
 import com.bringyour.network.ui.bot.run.BotThreadRowContent
+import com.bringyour.network.ui.bot.run.threadNotCheckedWords
 import com.bringyour.network.ui.bot.run.BotThreadUi
 import com.bringyour.network.ui.bot.run.BotToNewest
 import com.bringyour.network.ui.bot.run.rememberJobLinks
@@ -107,12 +109,14 @@ internal fun BotRemoteSessionScreen(
     val holder = if (session.holder.isEmpty()) stringResource(R.string.bot_sessions_another_device) else pageName(session.holder)
     val state = rememberKitWindowState()
     // what the thread names is on the other side, and opens nothing here. An event is the person's on every device, and so is the record
+    val reviewText = rememberHiddenTextReview()
     val links = rememberJobLinks(
         remember(session.holder, calendarOffers, onErase) {
             object : BotThreadLinks {
                 override val device = session.holder
                 override val offers = calendarOffers
                 override val erase = onErase
+                override val reviewHidden = reviewText
             }
         },
         ui?.acts ?: BotRunActs(),
@@ -153,6 +157,7 @@ internal fun BotRemoteSessionScreen(
             if (ui != null) RemotePrompt(session, ui, actions)
         },
     ) {
+        val notChecked = threadNotCheckedWords(ui?.notChecked.orEmpty())
         KitWindowList(
             window = ui?.window ?: KitWindow(emptyList(), KitNewest.Last),
             failed = linkFailed,
@@ -172,6 +177,7 @@ internal fun BotRemoteSessionScreen(
                     ui.olderUnavailable -> note(trimmed)
                     ui.incomplete -> note(incomplete)
                 }
+                notChecked.forEach { note(it) }
             },
         ) { row -> BotThreadRowContent(row, ui?.texts?.get(row.key)?.string.orEmpty(), links) { null } }
         BotToNewest(state, actions::goToNewest)

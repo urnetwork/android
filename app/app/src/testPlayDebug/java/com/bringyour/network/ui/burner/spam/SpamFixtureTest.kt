@@ -145,7 +145,9 @@ class SpamFixtureTest {
         text(R.string.burner_done_spam).assertExists()
         row(words(R.string.burner_spam_report_no)).performClick()
         assertEquals(listOf("report 7 false"), said)
-        compose.runOnIdle { notice = notice.copy(asksReport = false) }
+        // it is drawn without the question before its time runs
+        show(notice.copy(asksReport = false))
+        assertEquals(listOf("report 7 false"), said)
         compose.mainClock.advanceTimeBy(60_000)
         compose.runOnIdle { assertEquals(listOf("report 7 false", "gone 7"), said) }
     }

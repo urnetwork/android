@@ -93,12 +93,15 @@ internal class PrivateEditText(context: Context) : EditText(context) {
     }
 
     /** Pass UTF-8 directly to the SDK without a String or clipboard copy. */
-    fun transfer(inputs: SidecarPrivateInputs, run: Boolean, save: Boolean) {
+    fun transfer(inputs: SidecarPrivateInputs, run: Boolean, save: Boolean) = take { inputs.add(it, run, save) }
+
+    /** The same for whatever takes the value: [use] gets its bytes, which are wiped after it, and the field is left empty. */
+    fun take(use: (ByteArray) -> Unit) {
         val encoded = Charsets.UTF_8.encode(CharBuffer.wrap(text))
         val bytes = ByteArray(encoded.remaining())
         try {
             encoded.get(bytes)
-            inputs.add(bytes, run, save)
+            use(bytes)
         } finally {
             bytes.fill(0)
             if (encoded.hasArray()) encoded.array().fill(0)
@@ -165,7 +168,7 @@ internal fun ColumnScope.PrivateInputHeader(prompt: PrivatePrompt) {
         Text(pluralStringResource(R.plurals.programs_hidden_characters, prompt.hidden, prompt.hidden), style = KitType.body, color = Amber)
     }
     if (prompt.destination.isNotEmpty()) Text(pageAddress(prompt.destination), style = KitType.body, color = TextPrimary)
-    addressWords(prompt)?.let { Text(it, style = KitType.body, color = Amber) }
+    addressWords(prompt.flag, prompt.resembles)?.let { Text(it, style = KitType.body, color = Amber) }
     kitFacts(prompt.provider, protectionWords(prompt.label, whole = true), egressWords(prompt.egress))?.let { KitNote(it) }
 }
 
@@ -174,13 +177,13 @@ private const val LONG_CALL_CHARS = 600
 
 /** Why to read the address twice, or null. */
 @Composable
-private fun addressWords(prompt: PrivatePrompt): String? = when (prompt.flag) {
+internal fun addressWords(flag: String, resembles: String = ""): String? = when (flag) {
     "" -> null
     Sdk.SidecarHumanInputAddressPlainHttp -> stringResource(R.string.private_address_http)
     Sdk.SidecarHumanInputAddressPunycode -> stringResource(R.string.private_address_letters)
     Sdk.SidecarHumanInputAddressLookalike ->
-        if (prompt.resembles.isEmpty()) stringResource(R.string.private_address_lookalike)
-        else stringResource(R.string.private_address_resembles, pageAddress(prompt.resembles))
+        if (resembles.isEmpty()) stringResource(R.string.private_address_lookalike)
+        else stringResource(R.string.private_address_resembles, pageAddress(resembles))
     Sdk.SidecarHumanInputAddressIp -> stringResource(R.string.private_address_number)
     else -> stringResource(R.string.private_address_unreadable)
 }

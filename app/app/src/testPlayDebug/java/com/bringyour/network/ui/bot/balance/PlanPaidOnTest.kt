@@ -13,7 +13,6 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.kit.kitShown
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
-import java.lang.reflect.Proxy
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -33,7 +32,7 @@ class PlanPaidOnTest {
     private var ui by mutableStateOf(plan)
 
     // nothing here is pressed
-    private val actions = Proxy.newProxyInstance(javaClass.classLoader, arrayOf(PlanSheetActions::class.java)) { _, _, _ -> null } as PlanSheetActions
+    private val actions = actionsStandIn(PlanSheetActions::class.java)
 
     private fun count(id: Int, count: Int, vararg values: Any) =
         compose.onAllNodesWithText(application.getString(id, *values), substring = true).assertCountEquals(count)

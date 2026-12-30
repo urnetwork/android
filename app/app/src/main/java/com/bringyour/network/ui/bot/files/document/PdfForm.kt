@@ -22,8 +22,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.programs.untrusted
 import com.bringyour.network.ui.components.URTextInput
@@ -124,15 +122,14 @@ private fun PdfText(field: PdfField, state: PdfState, enabled: Boolean, goes: Bo
         if (enabled) requester.requestFocus()
         onGone()
     }
-    val title = field.title()
     URTextInput(
         value = typing.field,
         onValueChange = { typing.type(it, field.maxLength) },
-        label = title,
+        // a form has many fields: each says its own name
+        label = field.title(),
         isPassword = field.isSecret,
         enabled = enabled,
-        // a form has many fields: each says its own name
-        modifier = Modifier.semantics { contentDescription = title }.focusRequester(requester).onFocusChanged { if (!it.isFocused) typing.flush() },
+        modifier = Modifier.focusRequester(requester).onFocusChanged { if (!it.isFocused) typing.flush() },
         maxLines = if (field.isLong) LONG_LINES else 1,
     )
 }

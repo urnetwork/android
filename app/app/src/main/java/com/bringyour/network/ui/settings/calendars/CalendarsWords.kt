@@ -26,6 +26,7 @@ internal fun calendarLine(calendar: CalendarUi): String? = kitFacts(
     calendar.host.ifEmpty { null }?.let(::pageAddress),
     calendarAccess(calendar.writable),
     if (calendar.isDefault) stringResource(R.string.calendar_links_default) else null,
+    if (calendar.ownConnection) stringResource(R.string.calendar_row_own_connection) else null,
     when (calendar.stateId) {
         Sdk.SidecarCalendarReached -> null
         Sdk.SidecarCalendarRejected -> stringResource(R.string.calendar_row_rejected)
@@ -33,6 +34,17 @@ internal fun calendarLine(calendar: CalendarUi): String? = kitFacts(
         else -> stringResource(R.string.calendar_row_unreached)
     },
 )
+
+/**
+ * How the server was reached, where that says something: the network's rules come
+ * before the person's choice, so it can be the other one.
+ */
+internal fun calendarOver(add: CalendarAddUi): Int? = when (add.overId) {
+    Sdk.SidecarCalendarOverDevice -> if (add.ownConnection) R.string.calendar_add_over_is_device else R.string.calendar_add_over_rule_device
+    Sdk.SidecarCalendarOverNetwork -> if (add.ownConnection) R.string.calendar_add_over_rule_network else null
+    Sdk.SidecarCalendarOverPrivate -> if (add.ownConnection) R.string.calendar_add_over_private else null
+    else -> null
+}
 
 @Composable
 internal fun calendarAccess(writable: Boolean): String =

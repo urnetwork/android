@@ -289,7 +289,7 @@ class TeamGroupRolesFixtureTest {
         show(
             change.copy(
                 losesKeys = true, canSend = true,
-                addresses = TeamAddressMoves(Sdk.SidecarTeamAddressesStay, updates = listOf(TeamSubject(deviceName = "nas"))),
+                addresses = TeamAddressMoves(Sdk.SidecarTeamAddressesStay, updates = listOf(TeamSubject(deviceId = "d1", deviceName = "nas"))),
             ),
         )
         text(R.string.team_addresses_title).assertExists()

@@ -399,7 +399,7 @@ private val EFFECTS = setOf(EFFECT_REACH, EFFECT_ROUTE, EFFECT_OWN, EFFECT_OWN_R
 
 /** What somebody gains or loses, with the ports where it isn't every one. */
 @Composable
-private fun teamEffect(effect: TeamEffect): String? {
+internal fun teamEffect(effect: TeamEffect): String? {
     val to = teamSubjectNames(effect.to, effect.toCount)
     val what = effect.what?.let { teamPartName(it) }.orEmpty()
     val ways = teamWayNames(effect.ways).orEmpty()

@@ -6,6 +6,7 @@ import android.content.Intent
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.core.content.FileProvider
 import com.bringyour.network.R
 import com.bringyour.network.ui.bot.files.BotFileChange
 import com.bringyour.network.ui.bot.files.BotFileConflict
@@ -67,6 +68,8 @@ class FileFixtureTest {
     @Test
     fun onlyThePrivateCopyIsHandedOver() {
         val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        // started with the app, as on a phone: it knows the folders of this test's app, not those of the test before
+        Robolectric.setupContentProvider(FileProvider::class.java, activity.packageName + ".fileprovider")
         val folder = File(elsewhereFolder(activity), "1").apply { mkdirs() }
         val copy = File(folder, "plan.docx").apply { writeText("x") }
         assertTrue(openElsewhere(activity, copy.path, "application/vnd.example", comesBack = true))

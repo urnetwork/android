@@ -34,7 +34,7 @@ import (
 //   - the widgets and notifications keep the dark palette, since they draw
 //     outside the app;
 //   - the Appearance setting (Settings, General) is Dark, Light and Auto in
-//     the drawer's segmented control, Auto by default, kept in the sdk's local
+//     the app's segmented control, as the drawer's, Auto by default, kept in the sdk's local
 //     state, and applied to every activity's window before its content.
 //
 // No Gradle runs here (owner rule: no app suites).
@@ -313,50 +313,52 @@ func lightThemeContrast(a uint32, b uint32) float64 {
 // The dark theme is the app's look before the light theme: each role's dark
 // value is the color its screens drew with (the old Color.kt tokens, the
 // literals they replaced, the drawables' own fills), so dark stays
-// pixel-identical.
+// pixel-identical. What the design guide decided since (2026-12-28) is marked.
 func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 	palette := lightThemeLoadPalette(t)
 	expected := map[string]string{
-		"pageBackground":         "#FF101010",
-		"sheetBackground":        "DarkPage.lighten(0.03f)",
-		"tintedBackground":       "#FF1C1C1C",
-		"sheetCardBackground":    "#FF1C1C1C",
-		"barBackground":          "#FF101010",
-		"connectShape":           "#FF1C1C1C",
-		"connectRingGap":         "#FF101010",
-		"connectGridEvaluating":  "#FFEFF7BB",
-		"subtleOverlay":          "#0AFFFFFF",
-		"mediumOverlay":          "#1AFFFFFF",
-		"border":                 "#1FFFFFFF",
-		"sunken":                 "Color.Black.copy(alpha = 0.25f)",
-		"codePillBackground":     "#59000000",
-		"dialogBackground":       "DarkPage.lighten(0.03f)",
-		"dialogOverlay":          "#00000000",
-		"dragHandle":             "#FFC8C8C8",
-		"noticeBackground":       "#FF000000",
-		"globeGraticule":         "#60CCCCCC",
-		"textPrimary":            "#FFFFFFFF",
-		"textOnBackground":       "#FFFFFFFF",
-		"textMuted":              "#FF989898",
-		"textFaint":              "#FF989898",
-		"textDanger":             "#FFFF6C58",
-		"disabledIcon":           "#FF888888",
-		"onHueFill":              "#FF101010",
-		"blueMedium":             "#FF638BFC",
-		"buttonBlue":             "#FF638BFC",
-		"blueLight":              "#FFD6E6F4",
-		"blueDark":               "#FF1A1460",
-		"pink":                   "#FFED8FFF",
-		"navSelected":            "#FFED8FFF",
-		"red":                    "#FFFF6C58",
-		"redIcon":                "#FFFF6C58",
-		"redDark":                "#FF421006",
-		"green":                  "#FF87FB67",
-		"greenStrong":            "#FF31D70B",
-		"yellow":                 "#FFEFF7BB",
-		"yellowStrong":           "#FFE6EA23",
-		"amber":                  "#FFF5C242",
-		"mutedCoral":             "#FFC8604F",
+		"pageBackground": "#FF101010",
+		// the guide: the sheet's lightened page as a value of its own
+		"sheetBackground":       "#FF151515",
+		"tintedBackground":      "#FF1C1C1C",
+		"sheetCardBackground":   "#FF1C1C1C",
+		"barBackground":         "#FF101010",
+		"connectShape":          "#FF1C1C1C",
+		"connectRingGap":        "#FF101010",
+		"connectGridEvaluating": "#FFEFF7BB",
+		"subtleOverlay":         "#0AFFFFFF",
+		"mediumOverlay":         "#1AFFFFFF",
+		"border":                "#1FFFFFFF",
+		"sunken":                "Color.Black.copy(alpha = 0.25f)",
+		"codePillBackground":    "#59000000",
+		"dialogBackground":      "#FF151515",
+		"dialogOverlay":         "#00000000",
+		"dragHandle":            "#FFC8C8C8",
+		"noticeBackground":      "#FF000000",
+		"globeGraticule":        "#60CCCCCC",
+		"textPrimary":           "#FFFFFFFF",
+		"textOnBackground":      "#FFFFFFFF",
+		"textMuted":             "#FF989898",
+		"textFaint":             "#FF989898",
+		"textDanger":            "#FFFF6C58",
+		"disabledIcon":          "#FF888888",
+		"onHueFill":             "#FF101010",
+		"blueMedium":            "#FF638BFC",
+		"buttonBlue":            "#FF638BFC",
+		"blueLight":             "#FFD6E6F4",
+		"blueDark":              "#FF1A1460",
+		"pink":                  "#FFED8FFF",
+		"navSelected":           "#FFED8FFF",
+		"red":                   "#FFFF6C58",
+		"redIcon":               "#FFFF6C58",
+		"redDark":               "#FF421006",
+		"green":                 "#FF87FB67",
+		"greenStrong":           "#FF31D70B",
+		"yellow":                "#FFEFF7BB",
+		"yellowStrong":          "#FFE6EA23",
+		"amber":                 "#FFF5C242",
+		// the guide: the blocked series in the coral ramp
+		"mutedCoral":             "#FFFF6C58",
 		"blueDeep":               "#FF2A60FF",
 		"statusBlue":             "#FF2A60FF",
 		"statusGreen":            "#FF87FB67",
@@ -368,10 +370,12 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"referralGoldStrongText": "#FFF5B93C",
 		"switchHighlight":        "#FFA4C4F4",
 		"cursor":                 "#FF2A60FF",
-		"fieldText":              "#FFD3D3D3",
+		// the guide: a panel in a card, and what lies over the page under a sheet
+		"panelBackground":      "#FF2A2A2A",
+		"sheetPanelBackground": "#FF2A2A2A",
+		"scrim":                "Color.Black.copy(alpha = 0.6f)",
 		// the Advanced row and editor, new with them: the design's
 		"chipBackground": "#FF2B2B2B",
-		"textSubtle":     "#FFBDBDBD",
 		"stepperOutline": "#59FFFFFF",
 		// text over an image, new with it: white, as the sign-in carousel's
 		// headline was, on no halo
@@ -379,20 +383,18 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"onImageHalo": "#00000000",
 		// the light theme review's roles, new with it: the dark theme's look as
 		// it was, and its focus ring, the light blue it always drew
-		"connectGridNotAdded":   "#FF6B7280",
-		"connectedDotRing":      "#00000000",
-		"connectGlobeWash":      "#0AFFFFFF",
-		"connectGridLine":       "#FF101010",
-		"connectShapeHover":     "#FF242424",
-		"buttonBlueHover":       "#FF5C81E9",
-		"buttonBluePressed":     "#FF597CE0",
-		"focusRing":             "#FFD6E6F4",
-		"secondaryButtonFill":   "#FFFFFFFF",
-		"secondaryButtonBorder": "#00000000",
-		"cautionChip":           "#FFE6EA23",
-		"floatingHairline":      "#1FFFFFFF",
-		"floatingShadow":        "#00000000",
-		"hoverLighten":          "#00000000",
+		"connectGridNotAdded": "#FF6B7280",
+		"connectedDotRing":    "#00000000",
+		"connectGlobeWash":    "#0AFFFFFF",
+		"connectGridLine":     "#FF101010",
+		"connectShapeHover":   "#FF242424",
+		"buttonBlueHover":     "#FF5C81E9",
+		"buttonBluePressed":   "#FF597CE0",
+		"focusRing":           "#FFD6E6F4",
+		"cautionChip":         "#FFE6EA23",
+		"floatingHairline":    "#1FFFFFFF",
+		"floatingShadow":      "#00000000",
+		"hoverLighten":        "#00000000",
 		// the dark theme review's roles (2026-12-08)
 		"faintMark":        "#FF5A5A5A",
 		"controlOutline":   "#59FFFFFF",
@@ -406,6 +408,12 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		}
 		if got := palette.dark[role].String(); got != want {
 			t.Errorf("DarkURColors.%s is %s, the dark palette pins %s", role, got, want)
+		}
+	}
+	// and no value is pinned here for a role that the palette no longer has
+	for role := range expected {
+		if _, ok := palette.dark[role]; !ok {
+			t.Errorf("URColors has no %s any more, which is pinned here", role)
 		}
 	}
 	// the dark theme's page under the sheet's lighten is the old Black
@@ -524,7 +532,7 @@ func TestLightThemeIsTheDimColumn(t *testing.T) {
 
 // Roles drawn as text, and roles drawn as icons and graphics.
 var lightThemeTextRoles = []string{
-	"textPrimary", "textOnBackground", "textMuted", "textFaint", "textDanger", "fieldText", "textSubtle",
+	"textPrimary", "textOnBackground", "textMuted", "textFaint", "textDanger",
 	"blueMedium", "blueLight", "pink", "red", "green", "greenStrong", "yellow", "amber",
 	"proGoldText", "proGoldStrongText", "referralGoldText", "referralGoldStrongText", "cautionChip",
 }
@@ -534,11 +542,16 @@ var lightThemeIconRoles = []string{
 	"mutedCoral", "yellowStrong", "blueDeep", "cursor", "focusRing", "switchHighlight",
 }
 
-// Text is at least 4.5:1 and icons at least 3:1 on the dim page and raised
-// surfaces.
+// Text is at least 4.5:1 and icons at least 3:1 on the dim page, the raised
+// surfaces and the panels in them.
 func TestLightThemeContrastOnTheDimSurfaces(t *testing.T) {
 	palette := lightThemeLoadPalette(t)
-	surfaces := map[string]uint32{"the page": palette.light["pageBackground"].argb, "a raised surface": palette.light["tintedBackground"].argb}
+	surfaces := map[string]uint32{
+		"the page":           palette.light["pageBackground"].argb,
+		"a raised surface":   palette.light["tintedBackground"].argb,
+		"a panel":            palette.light["panelBackground"].argb,
+		"a panel on a sheet": palette.light["sheetPanelBackground"].argb,
+	}
 	check := func(roles []string, minimum float64) {
 		for _, role := range roles {
 			c := palette.light[role]
@@ -579,8 +592,8 @@ func TestLightThemeValuesComeFromThePalette(t *testing.T) {
 	}
 	// the dim map's ink and its washes of it, the halo behind text over an
 	// image (ink at 90%), and the review's hairline (16%), the connected
-	// icon's ring (24%) and the floating shadow (14%)
-	for _, alpha := range []uint32{0xFF, 0x0A, 0x0F, 0x1A, 0x1F, 0x24, 0x29, 0x3D, 0x40, 0x59, 0xE6} {
+	// icon's ring (24%) and the floating shadow (14%), and the guide's scrim (32%)
+	for _, alpha := range []uint32{0xFF, 0x0A, 0x0F, 0x1A, 0x1F, 0x24, 0x29, 0x3D, 0x40, 0x52, 0x59, 0xE6} {
 		known[alpha<<24|0x101010] = true
 	}
 	// the hover's lightening: white at 23%
@@ -913,9 +926,10 @@ func TestLightThemeAppearanceSetting(t *testing.T) {
 	}
 }
 
-// The setting's row: the title, Dark, Light and Auto in the drawer's
+// The setting's row: the title, Dark, Light and Auto in the app's
 // segmented control, in that order, and the note on what Auto does, under
-// General in Settings.
+// General in Settings. The control is the app's own since the design guide
+// (2026-12-28), one for the drawer and the setting.
 func TestLightThemeAppearanceRow(t *testing.T) {
 	row := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/settings/AppearanceSettingsRow.kt"))
 	choices := []string{
@@ -939,22 +953,52 @@ func TestLightThemeAppearanceRow(t *testing.T) {
 		"stringResource(id = R.string.appearance)",
 		"AppearanceToggle(modifier = Modifier.fillMaxWidth())",
 		"stringResource(id = R.string.appearance_auto_note)",
-		"SingleChoiceSegmentedButtonRow(",
-		"SegmentedButton(",
-		"SegmentedButtonDefaults.itemShape(",
-		"selected = selected == choice.appearance,",
-		"AppAppearance.set(context, choice.appearance)",
+		"URSegmented(",
+		"count = appearanceChoices.size,",
+		"selected = appearanceChoices.indexOfFirst { it.appearance == selected },",
+		"onSelect = { AppAppearance.set(context, appearanceChoices[it].appearance) },",
 		"val selected = AppAppearance.appearance",
 	} {
 		if !strings.Contains(row, line) {
 			t.Errorf("the Appearance row lost %q", line)
 		}
 	}
-	// the drawer's control: Material's segmented button with its own colors
+	// the drawer's control is the same one, and its colors are its own: the
+	// scheme's container under the chosen segment, which is marked and read out
+	// as chosen, in the control outline
 	drawer := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/connect/ConnectActions.kt"))
-	for _, control := range []string{drawer, row} {
-		if strings.Contains(control, "SegmentedButtonDefaults.colors(") {
-			t.Error("a segmented control overrides Material's colors; the two must match")
+	if !strings.Contains(drawer, "URSegmented(") {
+		t.Error("the drawer's window types are not in the app's segmented control")
+	}
+	segmented := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/components/URSegmented.kt"))
+	for _, line := range []string{
+		".border(KitSpace.hairline, ControlOutline, KitShape.small)",
+		".selectableGroup(),",
+		".background(if (chosen) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)",
+		".selectable(selected = chosen, enabled = enabled(index), role = Role.RadioButton) { onSelect(index) }",
+		"if (chosen && check) Icon(Icons.Filled.Check,",
+		"ProvideTextStyle(KitType.detail.copy(color = TextPrimary)) { label(index) }",
+	} {
+		if !strings.Contains(segmented, line) {
+			t.Errorf("the segmented control lost %q", line)
+		}
+	}
+	for _, rel := range lightThemeAppFiles(t) {
+		if code := lightThemeCode(lightThemeRead(t, rel), true); strings.Contains(code, "SegmentedButton(") || strings.Contains(code, "SegmentedButtonRow(") {
+			t.Errorf("%s draws Material's segmented control beside the app's own", rel)
+		}
+	}
+	// its words are read on the chosen segment of either theme
+	scheme := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/theme/Theme.kt"))
+	palette := lightThemeLoadPalette(t)
+	containers := regexp.MustCompile(`(?m)^\s+secondaryContainer = Color\(0x([0-9A-F]{8})\),`).FindAllStringSubmatch(scheme, -1)
+	if len(containers) != 2 {
+		t.Fatalf("Theme.kt has %d secondary containers, not the dark and the light one", len(containers))
+	}
+	for i, values := range []map[string]lightThemeColor{palette.dark, palette.light} {
+		container, _ := strconv.ParseUint(containers[i][1], 16, 32)
+		if ratio := lightThemeContrast(values["textPrimary"].argb, uint32(container)); ratio < 4.5 {
+			t.Errorf("a chosen segment's words are %.2f:1 on #%08X", ratio, container)
 		}
 	}
 	settings := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/settings/SettingsScreen.kt"))
@@ -1059,10 +1103,12 @@ func TestLightThemeAppearanceInTheProfileMenu(t *testing.T) {
 	toggle := row[toggleAt:]
 	for _, line := range []string{
 		"val selected = AppAppearance.appearance",
-		"SingleChoiceSegmentedButtonRow(modifier = modifier) {",
-		"appearanceChoices.forEachIndexed { index, choice ->",
-		"AppAppearance.set(context, choice.appearance)",
-		"selected = selected == choice.appearance,",
+		"URSegmented(",
+		"count = appearanceChoices.size,",
+		"selected = appearanceChoices.indexOfFirst { it.appearance == selected },",
+		"onSelect = { AppAppearance.set(context, appearanceChoices[it].appearance) },",
+		"modifier = modifier,",
+		"val choice = appearanceChoices[it]",
 		"iconsOnly: Boolean = false,",
 		"val label = stringResource(id = choice.labelId)",
 		// an icon alone is read out by its label
@@ -1327,8 +1373,8 @@ func TestLightThemeReviewPalette(t *testing.T) {
 		"referralGoldText":       0xFF6A5100,
 		"referralGoldStrongText": 0xFF6A5100,
 		"statusYellow":           0xFF9C7000,
-		// the blocked packets series, apart from the failed red and the coral
-		"mutedCoral": 0xFFA04030,
+		// the blocked packets series: the coral ramp's (design guide, 2026-12-28)
+		"mutedCoral": 0xFFE5351D,
 		// the failed status dot: the failed provider dots' role
 		"statusRed": 0xFFE5351D,
 		// the connect shape and what is in it
@@ -1349,12 +1395,16 @@ func TestLightThemeReviewPalette(t *testing.T) {
 		"switchHighlight": 0xFF0039DE,
 		// one focus ring
 		"focusRing": 0xFF0039DE,
-		// hairlines, the floating edge and the app's own secondary button
-		"border":                0x29101010,
-		"floatingHairline":      0x29101010,
-		"floatingShadow":        0x24101010,
-		"secondaryButtonFill":   0xFFF1F3F7,
-		"secondaryButtonBorder": 0x29101010,
+		// hairlines, the floating edge, and the control outline, which is all
+		// that the app's own secondary button draws (design guide, 2026-12-28)
+		"border":           0x29101010,
+		"floatingHairline": 0x29101010,
+		"floatingShadow":   0x24101010,
+		"controlOutline":   0x59101010,
+		// a panel in a card on the page and on a sheet, and the scrim
+		"panelBackground":      0xFFDCDFE4,
+		"sheetPanelBackground": 0xFFE9EBEF,
+		"scrim":                0x52101010,
 		// the hover, one step up the ladder
 		"hoverLighten": 0x3BFFFFFF,
 	}
@@ -1370,9 +1420,13 @@ func TestLightThemeReviewPalette(t *testing.T) {
 			t.Errorf("DarkURColors.%s is %s, the review decided #%08X", role, got, want)
 		}
 	}
-	// greenSoft is gone: nothing drew it
-	if _, ok := palette.light["greenSoft"]; ok {
-		t.Error("URColors still has greenSoft, which nothing draws")
+	// greenSoft is gone: nothing drew it. So are the guide's four: a field's
+	// words and the quieter headings are text roles as any other, and the
+	// secondary button has no fill
+	for _, gone := range []string{"greenSoft", "fieldText", "textSubtle", "secondaryButtonFill", "secondaryButtonBorder"} {
+		if _, ok := palette.light[gone]; ok {
+			t.Errorf("URColors still has %s, which nothing draws", gone)
+		}
 	}
 	// the floors, on the page and the raised surface
 	surfaces := map[string]uint32{"#DCDFE4": 0xFFDCDFE4, "#E9EBEF": 0xFFE9EBEF}
@@ -1410,7 +1464,7 @@ func TestLightThemeReviewPalette(t *testing.T) {
 
 // The review's look and feel in the components (light theme review, section
 // 3): the filled blue darkens under the pointer and pressed, the secondary
-// button is the ladder's top with a hairline, one focus ring of 2dp with a
+// button is an outline without a fill (design guide), one focus ring of 2dp with a
 // 2dp gap, the floating edge on the drawer, sheets, dialogs, menus and the
 // snack bar, a hover that lightens the app's rows and cards, the switch's
 // highlight without a fade, the safety rule's caution chip, the connected
@@ -1431,11 +1485,25 @@ func TestLightThemeReviewComponents(t *testing.T) {
 	expect("ui/components/URButton.kt",
 		"pressed -> ButtonBluePressed",
 		"hovered -> ButtonBlueHover",
-		"containerColor = primaryContainer,",
-		"containerColor = SecondaryButtonFill,",
-		".border(1.dp, SecondaryButtonBorder, RoundedCornerShape(12.dp))",
+		"else -> ButtonBlue\n",
+		"containerColor = container,",
+		"ButtonStyle.SECONDARY, ButtonStyle.WARNING -> Color.Transparent",
+		"ButtonStyle.SECONDARY -> TextPrimary",
+		"ButtonStyle.WARNING -> TextDanger",
+		"border = if (filled) null else BorderStroke(KitSpace.hairline, borderColor ?: ControlOutline),",
+		"shape = KitShape.group,",
 		"interactionSource = interactionSource,",
-		".focusRing(shape = RoundedCornerShape(16.dp), outset = FocusRingOutset),",
+		".focusRing(shape = KitShape.ring, outset = FocusRingOutset),",
+	)
+	// the names of the kit's spaces and corners stand for the review's numbers
+	expect("ui/kit/KitTokens.kt",
+		"val hairline = 1.dp",
+		"val target = 48.dp",
+		"val group = RoundedCornerShape(12.dp)",
+		"val small = RoundedCornerShape(8.dp)",
+		"val ring = RoundedCornerShape(16.dp)",
+		"val full = RoundedCornerShape(50)",
+		"val sheet = RoundedCornerShape(topStart = 12.dp, topEnd = 12.dp)",
 	)
 	expect("ui/components/KeyboardMouseInput.kt",
 		"val FocusRingColor: Color get() = FocusRing",
@@ -1446,7 +1514,7 @@ func TestLightThemeReviewComponents(t *testing.T) {
 	)
 	expect("ui/components/URSwitch.kt",
 		"checked && enabled -> SwitchHighlight",
-		".focusRing(shape = RoundedCornerShape(50), outset = FocusRingOutset)",
+		".focusRing(shape = KitShape.full, outset = FocusRingOutset)",
 	)
 	expect("ui/theme/Floating.kt",
 		"edged = edged.dropShadow(shape, Shadow(radius = 16.dp, color = shadow, offset = DpOffset(0.dp, 4.dp)))",
@@ -1469,10 +1537,10 @@ func TestLightThemeReviewComponents(t *testing.T) {
 	}
 	// every dialog's card (TestDialogsDrawTheAppsCard)
 	expect("ui/components/URDialog.kt", "if (FloatingShadowDrawn) {\n    this.floatingEdge(shape)")
-	expect("ui/components/FoldSafeDialogs.kt", "val edge = Modifier.sheetEdge(sheetState, BottomSheetDefaults.ExpandedShape)",
+	expect("ui/components/FoldSafeDialogs.kt", "shape: Shape = KitShape.sheet,", "val edge = Modifier.sheetEdge(sheetState, shape)", "shape = shape,\n        scrimColor = scrimColor,",
 		// the edge goes down with the sheet, which Material moves inside its modifier
 		".offset { IntOffset(0, sheetState.requireOffset().roundToInt()) }\n    .floatingEdge(shape)\n    .offset { IntOffset(0, -sheetState.requireOffset().roundToInt()) }")
-	expect("ui/components/AccountSwitcher.kt", ".floatingEdge(RoundedCornerShape(6.dp))")
+	expect("ui/components/AccountSwitcher.kt", ".floatingEdge(KitShape.small)\n                                .clip(KitShape.small)")
 	expect("ui/connect/ConnectScreen.kt", ".floatingEdge(BottomSheetDefaults.ExpandedShape)", "shadowElevation = if (FloatingShadowDrawn) 0.dp else 1.dp,")
 	expect("ui/components/URSnackbarHost.kt", "modifier = Modifier.floatingEdge(shape),")
 	expect("ui/stats/SplitRulesScreen.kt", "color = CautionChip,")
@@ -1732,7 +1800,8 @@ func TestLightThemeSplashFollowsTheSetting(t *testing.T) {
 // The dark theme review (owner, 2026-12-08: "All of it"): the dark palette as
 // its proposed Dark column decides it, pinned with the floors, text at least
 // 4.5:1 and icons and marks at least 3:1 on the page #101010, sheets and
-// dialogs #151515, cards #1C1C1C and a hovered card #242424. Faint text is
+// dialogs #151515, cards #1C1C1C and a hovered card #242424; text also on a
+// panel in a card, #2A2A2A (design guide, 2026-12-28). Faint text is
 // the secondary grey; the old faint grey is decoration only (faintMark).
 func TestDarkThemeReviewPalette(t *testing.T) {
 	palette := lightThemeLoadPalette(t)
@@ -1781,8 +1850,14 @@ func TestDarkThemeReviewPalette(t *testing.T) {
 		"buttonBluePressed":      0xFF597CE0,
 		"focusRing":              0xFFD6E6F4,
 		"switchHighlight":        0xFFA4C4F4,
-		"fieldText":              0xFFD3D3D3,
 		"onHueFill":              0xFF101010,
+		// sheets and dialogs, #101010 lightened 3% in Oklab, and a panel in a card
+		"sheetBackground":      0xFF151515,
+		"dialogBackground":     0xFF151515,
+		"panelBackground":      0xFF2A2A2A,
+		"sheetPanelBackground": 0xFF2A2A2A,
+		// the blocked series, the coral ramp's (design guide)
+		"mutedCoral": 0xFFFF6C58,
 	}
 	for role, want := range decided {
 		got, ok := palette.dark[role]
@@ -1790,14 +1865,12 @@ func TestDarkThemeReviewPalette(t *testing.T) {
 			t.Errorf("DarkURColors.%s is %s, the dark review decided #%08X", role, got, want)
 		}
 	}
-	// sheets and dialogs: the sheet's #151515 (#101010 lightened 3% in Oklab)
-	for _, role := range []string{"sheetBackground", "dialogBackground"} {
-		if got := palette.dark[role]; got.expr != "DarkPage.lighten(0.03f)" {
-			t.Errorf("DarkURColors.%s is %s, want the sheet's DarkPage.lighten(0.03f), #151515", role, got)
-		}
+	marks := map[string]uint32{"#101010": 0xFF101010, "#151515": 0xFF151515, "#1C1C1C": 0xFF1C1C1C, "#242424": 0xFF242424}
+	words := map[string]uint32{"#2A2A2A": 0xFF2A2A2A}
+	for name, surface := range marks {
+		words[name] = surface
 	}
-	surfaces := map[string]uint32{"#101010": 0xFF101010, "#151515": 0xFF151515, "#1C1C1C": 0xFF1C1C1C, "#242424": 0xFF242424}
-	floor := func(roles []string, minimum float64) {
+	floor := func(roles []string, minimum float64, surfaces map[string]uint32) {
 		for _, role := range roles {
 			c := palette.dark[role]
 			if c.expr != "" || c.argb>>24 != 0xFF {
@@ -1812,15 +1885,15 @@ func TestDarkThemeReviewPalette(t *testing.T) {
 		}
 	}
 	floor([]string{
-		"textPrimary", "textOnBackground", "textMuted", "textFaint", "textDanger", "fieldText", "textSubtle",
+		"textPrimary", "textOnBackground", "textMuted", "textFaint", "textDanger",
 		"blueMedium", "blueLight", "pink", "red", "green", "greenStrong", "yellow", "amber",
 		"proGoldText", "proGoldStrongText", "referralGoldText", "referralGoldStrongText", "cautionChip",
-	}, 4.5)
+	}, 4.5, words)
 	floor([]string{
 		"buttonBlue", "navSelected", "redIcon", "statusBlue", "statusGreen", "statusYellow", "statusRed",
 		"mutedCoral", "yellowStrong", "blueDeep", "cursor", "focusRing", "switchHighlight",
 		"connectGridNotAdded", "connectGridEvaluating",
-	}, 3)
+	}, 3, marks)
 	// a label follows its fill: ink under 24px on the blue (6.0:1), white only
 	// for the 24px bold button label, which keeps 3:1 hovered and pressed
 	if ratio := lightThemeContrast(palette.dark["onHueFill"].argb, palette.dark["buttonBlue"].argb); ratio < 4.5 {
@@ -1862,21 +1935,24 @@ func TestDarkThemeReviewComponents(t *testing.T) {
 		"LocalRippleConfiguration provides\n                if (colors.isDark) URDarkRippleConfiguration else URRippleConfiguration,",
 	)
 	expect("ui/components/URButton.kt",
-		"val rippleConfiguration = if (style == ButtonStyle.PRIMARY) {",
-		".border(1.dp, borderColor ?: ControlOutline, RoundedCornerShape(12.dp))",
-		"color = if (style == ButtonStyle.PRIMARY) labelOnButtonBlue(buttonTextStyle) else MaterialTheme.colorScheme.secondary,",
+		"val filled = style == ButtonStyle.PRIMARY || style == ButtonStyle.DESTRUCTIVE",
+		"val rippleConfiguration = if (filled) FilledRippleConfiguration else LocalRippleConfiguration.current",
+		"border = if (filled) null else BorderStroke(KitSpace.hairline, borderColor ?: ControlOutline),",
+		// the spinner is the words' color on every fill
+		"ButtonStyle.PRIMARY -> labelOnButtonBlue(buttonTextStyle)",
+		"color = words,\n                        strokeWidth = KitSpace.segment,",
 	)
 	if strings.Contains(read("ui/components/URSwitch.kt"), "copy(alpha = 0.5f)") {
 		t.Error("the switch's track still fades under the pointer")
 	}
 	expect("ui/components/SwipeToRevealRow.kt", "tint = OnHueFill", "color = OnHueFill,")
-	expect("ui/components/URTextInput.kt", "else -> ControlOutline", "trackColor = FaintMark,")
+	expect("ui/components/URTextInput.kt", "else -> ControlOutline", "trackColor = FaintMark,", "textStyle = KitType.body.copy(color = TextPrimary),")
 	expect("ui/components/FoldSafeDialogs.kt", "dragHandle: @Composable () -> Unit = { BottomSheetDefaults.DragHandle(color = DragHandle) },",
 		"dragHandle = dragHandle,")
 	expect("ui/components/UsageBar.kt", "val usedColor = BlueDeep", "val availableColor = FaintMark")
 	for _, rel := range []string{"ui/stats/ContractStatsScreen.kt", "ui/stats/DnsLookupsSection.kt", "ui/stats/SplitRulesScreen.kt"} {
 		code := read(rel)
-		at := strings.Index(code, ".background(ButtonBlue, shape = RoundedCornerShape(16.dp))")
+		at := strings.Index(code, ".background(ButtonBlue, shape = KitShape.group)")
 		if at < 0 || !strings.Contains(code[at:at+1500], "color = OnHueFill") {
 			t.Errorf("%s draws a small label on the blue in white", rel)
 		}
@@ -1890,7 +1966,7 @@ func TestDarkThemeReviewComponents(t *testing.T) {
 		"edged = edged.border(1.dp, hairline, shape)",
 	)
 	expect("ui/components/URDialog.kt", "if (FloatingShadowDrawn) {", ".floatingEdge(shape)")
-	expect("ui/components/AccountSwitcher.kt", ".shadow(6.dp)\n                                .floatingEdge(RoundedCornerShape(6.dp))")
+	expect("ui/components/AccountSwitcher.kt", ".shadow(6.dp)\n                                .floatingEdge(KitShape.small)")
 	// the faint grey sorted: tracks, dividers and disabled content are
 	// decoration; no track or divider draws in the faint text color
 	for _, rel := range lightThemeAppFiles(t) {
@@ -2031,7 +2107,8 @@ func TestDialogsDrawTheAppsCard(t *testing.T) {
 	sized := regexp.MustCompile(`(?i)width|height|size|fillMax`)
 	card := read("ui/components/URDialog.kt")
 	for _, line := range []string{
-		"val DialogShape: Shape\n    @Composable get() = CardDefaults.shape",
+		// the kit's 12 dp corners, which Material's card has too
+		"val DialogShape: Shape\n    @Composable get() = KitShape.group",
 		"val DialogColor: Color\n    get() = DialogOverlay.compositeOver(DialogBackground)",
 	} {
 		if !strings.Contains(card, line) {
@@ -2265,13 +2342,15 @@ func TestLabelsOnTheBlueByTheirSize(t *testing.T) {
 	}
 	// the button label's own size: under both thresholds, so #101010 in dark
 	button := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/components/URButton.kt"))
-	if !strings.Contains(button, "val buttonTextStyle = TextStyle(\n    fontFamily = ppNeueBitBold,\n    fontSize = 24.sp\n)") {
+	tokens := lightThemeKotlin(t, filepath.Join(lightThemeSourceRoot, "ui/kit/KitTokens.kt"))
+	if !strings.Contains(button, "val buttonTextStyle = KitType.button.copy(textAlign = TextAlign.Center)") ||
+		!strings.Contains(tokens, "val button = TextStyle(fontFamily = ppNeueBitBold, fontWeight = FontWeight.Bold, fontSize = 24.sp, ") {
 		t.Error("the button label is no longer PP NeueBit at 24 sp: check its drawn size")
 	}
 	if drawn := 24 * neueBit / montreal; drawn >= 18.67 {
 		t.Errorf("the button label draws at %.1f sp, large text", drawn)
 	}
-	if !strings.Contains(button, "contentColor = labelOnButtonBlue(buttonTextStyle)") {
+	if !strings.Contains(button, "ButtonStyle.PRIMARY -> labelOnButtonBlue(buttonTextStyle)") || !strings.Contains(button, "contentColor = words,") {
 		t.Error("URButton's primary label is not coloured by labelOnButtonBlue")
 	}
 	// every blue fill's label is the helper's, and white is only its answer

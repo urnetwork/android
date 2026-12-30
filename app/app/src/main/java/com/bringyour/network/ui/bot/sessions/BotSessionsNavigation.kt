@@ -13,6 +13,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
+import com.bringyour.network.ui.burner.BurnerRoute
 import androidx.navigation.compose.composable
 import androidx.navigation.toRoute
 import com.bringyour.network.ui.NavigationAnimations
@@ -178,6 +179,7 @@ internal fun NavGraphBuilder.botSessionsScreens(navController: NavHostController
             onJoin = { navController.navigate(it) },
             onErase = { navController.navigate(it) },
             onBack = { navController.popBackStack() },
+            onHiddenTexts = { navController.navigate(BurnerRoute.HiddenTexts) },
         )
     }
     botPage<BotRemoteSessionRoute> {

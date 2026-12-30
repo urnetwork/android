@@ -274,7 +274,9 @@ class VpnTunnelBuilderTest {
                 build(connected(), apiLevel).calls + "addRoute 10.20.30.40/32",
                 build(connected().copy(bridgeRoutes = odd), apiLevel).calls,
             )
-            val offline = configuration(offline = true, connected = false, killSwitch = false, connectRequested = true)
+            // nothing asks for a tunnel: a requested connect keeps one with no network too
+            val offline = configuration(offline = true, connected = false, killSwitch = false, connectRequested = false)
+            assertEquals(VpnPacketFlowMode.ESCAPE, offline.packetFlowMode)
             assertEquals(build(offline, apiLevel).calls, build(offline.copy(bridgeRoutes = odd), apiLevel).calls)
         }
     }

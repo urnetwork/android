@@ -108,7 +108,7 @@ internal fun teamAddressMoves(addresses: SidecarTeamAddressMoves) = TeamAddressM
     moveCount = addresses.moveCount,
 )
 
-private fun teamEffects(effects: SidecarTeamRulesEffectList) = sdkValues(effects.len(), effects::get) {
+internal fun teamEffects(effects: SidecarTeamRulesEffectList) = sdkValues(effects.len(), effects::get) {
     TeamEffect(
         kindId = it.kindId,
         who = teamSubjects(it.who),

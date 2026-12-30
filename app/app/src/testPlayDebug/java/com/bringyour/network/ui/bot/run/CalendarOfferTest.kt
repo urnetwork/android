@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.bot.run
 
+import android.app.Activity
 import android.app.Application
 import android.content.Intent
 import android.provider.CalendarContract
@@ -11,6 +12,7 @@ import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.core.content.FileProvider
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
 import com.bringyour.network.ui.settings.calendars.CalendarEventUi
@@ -24,6 +26,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
@@ -63,6 +66,12 @@ class CalendarOfferTest {
     private fun show() = compose.setContent { URNetworkTheme { CalendarOfferCards(ui, actions) } }
     private fun change(offered: CalendarOfferEventUi) = compose.runOnIdle { ui = CalendarOfferUi(listOf(offered)) }
     private fun started(): Intent? = shadowOf(application).nextStartedActivity
+
+    /** A page to open from, and the file provider started with the app, as on a phone: it would keep the folders of the test before. */
+    private fun page(): Activity {
+        Robolectric.setupContentProvider(FileProvider::class.java, application.packageName + ".fileprovider")
+        return Robolectric.buildActivity(Activity::class.java).setup().get()
+    }
 
     @Test
     fun anEventIsShownWholeWithAddAndNo() {
@@ -155,7 +164,8 @@ class CalendarOfferTest {
     fun whatTheSheetWouldLoseGoesAsAFile() {
         assertNull(calendarSheet(dentist.copy(fitsSheet = false)))
         assertNull("a sheet has no place for a reminder", calendarSheet(dentist.copy(reminds = true)))
-        assertTrue(runBlocking { openCalendarEvent(application, dentist.copy(reminds = true), file) })
+        val page = page()
+        assertTrue(runBlocking { openCalendarEvent(page, dentist.copy(reminds = true), file) })
         val opened = checkNotNull(started())
         assertEquals(Intent.ACTION_VIEW, opened.action)
         assertEquals("text/calendar", opened.type)
@@ -166,8 +176,9 @@ class CalendarOfferTest {
 
     @Test
     fun aPhoneWithNoCalendarAppSaysSo() {
+        val page = page()
         shadowOf(application).checkActivities(true)
-        assertFalse(runBlocking { openCalendarEvent(application, dentist, file) })
+        assertFalse(runBlocking { openCalendarEvent(page, dentist, file) })
         ui = CalendarOfferUi(listOf(dentist), file)
         show()
         compose.waitUntil { asked.isNotEmpty() }

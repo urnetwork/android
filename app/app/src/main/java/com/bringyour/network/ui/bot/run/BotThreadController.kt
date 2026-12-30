@@ -49,7 +49,13 @@ internal data class BotThreadUi(
     val filesElsewhere: Boolean = false,
     // an Sdk.SidecarThreadStopAsking* value, "" where no card tells of a device that was away
     val stopAskingId: String = "",
+    // one for each device whose entries here nobody had checked before it was removed
+    val notChecked: List<BotThreadNotChecked> = emptyList(),
 )
+
+/** What a removed device wrote and none of the person's others had read (SidecarThreadNotChecked). */
+@Immutable
+internal data class BotThreadNotChecked(val deviceId: String, val deviceName: String, val entryCount: Long = 0)
 
 /** What the person can tell the agent of a thread now. */
 @Immutable
@@ -100,6 +106,10 @@ internal data class BotThreadRow(
     val entryIds: String = "",
     // an Sdk.SidecarThreadGone* reason for a row with no text
     val gone: String = "",
+    // with a gone of hidden, the removed device that erased it
+    val goneDevice: String = "",
+    // nobody had checked it: said above the thread once, and to a screen reader on the row
+    val notChecked: Boolean = false,
     val part: BotThreadPart? = null,
 ) : KitRowValue
 
@@ -327,6 +337,7 @@ internal class SdkBotThreadController(
         val list = snapshot.list
         val rows = snapshot.rows
         val waiting = snapshot.waiting
+        val notChecked = snapshot.notChecked
         return BotThreadUi(
             read = snapshot.read.toPage(),
             follow = snapshot.follow,
@@ -352,6 +363,7 @@ internal class SdkBotThreadController(
             },
             filesElsewhere = snapshot.filesElsewhere,
             stopAskingId = snapshot.stopAskingId,
+            notChecked = sdkValues(notChecked.len(), notChecked::get) { BotThreadNotChecked(it.deviceId, it.deviceName, it.entryCount) },
         )
     }
 }
@@ -381,6 +393,8 @@ private fun botThreadRow(row: SidecarThreadRow) = BotThreadRow(
     runId = row.runId,
     entryIds = row.entryIds,
     gone = row.gone,
+    goneDevice = row.goneDevice,
+    notChecked = row.notChecked,
     part = botThreadPart(row),
 )
 
