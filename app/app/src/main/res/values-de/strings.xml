@@ -7210,6 +7210,8 @@
     <string name="top200_sign_paste">Einfügen</string>
     <string name="top200_sign_review">Prüfe vor dem Signieren, dass Flotten-ID, Hotkey und Epochen mit der Top-200-Seite übereinstimmen.</string>
     <string name="top200_sign_this_device">Dieses Gerät</string>
+    <string name="top200_starts_epoch">Dein Platz beginnt mit Epoche %1$d, etwa am %2$s.</string>
+    <string name="top200_starts_epoch_undated">Dein Platz beginnt mit Epoche %1$d.</string>
     <string name="top200_you_qualify">Du qualifizierst dich</string>
     <string name="top_matches">Beste Übereinstimmungen</string>
     <string name="total_account_points">Gesamtpunkte des Kontos</string>

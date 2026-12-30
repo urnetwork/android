@@ -3,6 +3,7 @@ package com.bringyour.network.ui.wallet
 import com.bringyour.network.R
 import com.bringyour.network.ui.leaderboard.ProtocolFleet
 import com.bringyour.network.ui.leaderboard.ProtocolLabel
+import com.bringyour.network.ui.leaderboard.ProtocolSpotStart
 import com.bringyour.network.ui.leaderboard.ProtocolText
 import com.bringyour.network.ui.leaderboard.ProtocolTopMe
 import com.bringyour.sdk.Sdk
@@ -35,6 +36,20 @@ sealed interface Top200TileState {
     ) : Top200TileState
 
     /**
+     * The network claimed a spot that hasn't started (SnTopTileKindStarts), and
+     * may have no rank yet: when it starts, and Sign fleet binding while binding
+     * is open. The claim beside it can have more devices to bind until then.
+     */
+    data class Starts(
+        // 0 without a rank
+        val position: Long,
+        val margin: Double,
+        val label: ProtocolLabel?,
+        val start: ProtocolSpotStart,
+        val bindingOpen: Boolean,
+    ) : Top200TileState
+
+    /**
      * The network holds head spots: its fleets' UIDs, the validator's rank
      * and selection, as in the leaderboard's detail sheet.
      */
@@ -57,7 +72,8 @@ sealed interface Top200TileState {
  * none. Which tile, what it offers and whether the network is close to the
  * line are the sdk's (SnTopTile; owner, 2026-12-08: "Fix now, through the
  * SDK"): a row the server prompts to claim is the claim flow whatever fleets it
- * lists, one with fleets is claimed, and an unranked one has none.
+ * lists, one with fleets is claimed, and an unranked one has none, unless its
+ * claimed spot hasn't started.
  */
 fun top200TileState(answer: ProtocolTopMe?): Top200TileState {
     val me = answer?.me ?: return Top200TileState.Hidden
@@ -79,6 +95,15 @@ fun top200TileState(answer: ProtocolTopMe?): Top200TileState {
             bindingOpen = tile.action == Sdk.SnTopTileActionClaim,
             borderline = tile.closeToLine,
         )
+        Sdk.SnTopTileKindStarts -> row.start?.let { start ->
+            Top200TileState.Starts(
+                position = row.position,
+                margin = row.margin,
+                label = row.label,
+                start = start,
+                bindingOpen = tile.action == Sdk.SnTopTileActionSign,
+            )
+        } ?: Top200TileState.Hidden
         else -> Top200TileState.Hidden
     }
 }
@@ -86,6 +111,7 @@ fun top200TileState(answer: ProtocolTopMe?): Top200TileState {
 /** The tile offers a claim or shows a claimed spot, so the sdk's claim is read beside it. */
 fun top200TileShowsSpot(state: Top200TileState): Boolean = when (state) {
     is Top200TileState.Projected -> state.bindingOpen
+    is Top200TileState.Starts -> true
     is Top200TileState.Claimed -> true
     Top200TileState.Hidden -> false
 }

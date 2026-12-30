@@ -7197,6 +7197,8 @@
     <string name="top200_sign_paste">Pegar</string>
     <string name="top200_sign_review">Antes de firmar, comprueba que el ID de flota, la hotkey y las épocas coinciden con la página Top 200.</string>
     <string name="top200_sign_this_device">Este dispositivo</string>
+    <string name="top200_starts_epoch">Tu lugar empieza con la época %1$d, aproximadamente el %2$s.</string>
+    <string name="top200_starts_epoch_undated">Tu lugar empieza con la época %1$d.</string>
     <string name="top200_you_qualify">Cumples los requisitos</string>
     <string name="top_matches">Mejores coincidencias</string>
     <string name="total_account_points">Puntos totales de la cuenta</string>

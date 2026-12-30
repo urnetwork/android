@@ -7210,6 +7210,8 @@
     <string name="top200_sign_paste">Вставить</string>
     <string name="top200_sign_review">Перед подписью убедитесь, что ID парка, hotkey и эпохи совпадают со страницей Топ-200.</string>
     <string name="top200_sign_this_device">Это устройство</string>
+    <string name="top200_starts_epoch">Ваше место начнёт действовать примерно %2$s, с эпохи %1$d.</string>
+    <string name="top200_starts_epoch_undated">Ваше место начнёт действовать с эпохи %1$d.</string>
     <string name="top200_you_qualify">Вы проходите отбор</string>
     <string name="top_matches">Лучшие совпадения</string>
     <string name="total_account_points">Всего очков аккаунта</string>

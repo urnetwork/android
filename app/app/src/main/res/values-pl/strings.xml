@@ -7197,6 +7197,8 @@
     <string name="top200_sign_paste">Wklej</string>
     <string name="top200_sign_review">Przed podpisaniem sprawdź, czy ID floty, hotkey i epoki zgadzają się ze stroną Top 200.</string>
     <string name="top200_sign_this_device">To urządzenie</string>
+    <string name="top200_starts_epoch">Twoje miejsce zaczyna się od epoki %1$d, około %2$s.</string>
+    <string name="top200_starts_epoch_undated">Twoje miejsce zaczyna się od epoki %1$d.</string>
     <string name="top200_you_qualify">Kwalifikujesz się</string>
     <string name="top_matches">Najlepsze dopasowania</string>
     <string name="total_account_points">Łączna liczba punktów konta</string>

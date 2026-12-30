@@ -112,6 +112,7 @@ import com.bringyour.sdk.Sdk
 import kotlinx.coroutines.flow.distinctUntilChanged
 import java.text.NumberFormat
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
@@ -423,6 +424,7 @@ private fun ProtocolHeader(
             }
             is ProtocolCard.NotRanked -> ProtocolUnrankedCard(
                 unranked = card.unranked,
+                text = text,
                 ownName = ownName,
                 onNamePublic = onNamePublic,
                 settingNamePublic = settingNamePublic,
@@ -583,6 +585,8 @@ private fun ProtocolStandingCard(
             ProtocolNotMeasurableLine(reason = reason)
         }
 
+        standing.start?.let { ProtocolSpotStartLine(start = it, text = text) }
+
         standing.prompt?.let { prompt ->
             ProtocolClaimPromptView(prompt = prompt, onOpenEarnings = onOpenEarnings)
         }
@@ -598,12 +602,13 @@ private fun ProtocolStandingCard(
 /**
  * The card of a network without a position on the board (GET /sn/top/me
  * answers position 0): its header, why the validator can't score it when the
- * server says, and the switch. No rank, no chart and no claim prompt; the
- * other apps show the same (apple's rankedRow, windows' CardBody::Unranked).
+ * server says, when its claimed spot starts, and the switch. No rank, no
+ * chart and no claim prompt; the other apps show the same (apple's rankedRow, windows' CardBody::Unranked).
  */
 @Composable
 private fun ProtocolUnrankedCard(
     unranked: ProtocolUnranked,
+    text: ProtocolText,
     ownName: String,
     onNamePublic: (Boolean) -> Unit,
     settingNamePublic: Boolean,
@@ -618,6 +623,7 @@ private fun ProtocolUnrankedCard(
         unranked.reason?.let { reason ->
             ProtocolNotMeasurableLine(reason = reason)
         }
+        unranked.start?.let { ProtocolSpotStartLine(start = it, text = text) }
         ProtocolNameSwitch(
             namePublic = unranked.namePublic,
             settingNamePublic = settingNamePublic,
@@ -679,6 +685,31 @@ private fun ProtocolNotMeasurableLine(
         )
         Text(
             stringResource(id = reason.textRes ?: R.string.leaderboard_protocol_label_not_measurable),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextPrimary,
+        )
+    }
+}
+
+/** When the network's claimed spot starts, while it hasn't; the Earnings tile says the same. */
+@Composable
+internal fun ProtocolSpotStartLine(
+    start: ProtocolSpotStart,
+    text: ProtocolText,
+) {
+    Row(
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(KitSpace.s),
+        modifier = Modifier.semantics(mergeDescendants = true) {},
+    ) {
+        Icon(
+            imageVector = Icons.Outlined.Schedule,
+            contentDescription = null,
+            tint = BlueMedium,
+            modifier = Modifier.size(18.dp),
+        )
+        Text(
+            protocolSpotStartText(start, text),
             style = MaterialTheme.typography.bodyMedium,
             color = TextPrimary,
         )
@@ -1352,6 +1383,12 @@ private class ContextProtocolText(
     override fun signedPercent(fraction: Double): String = numbers.signedPercent(fraction)
 
     override fun share(fraction: Double): String = numbers.share(fraction)
+
+    override fun date(timeMillis: Long): String = protocolDateText(
+        timeMillis,
+        ZoneId.systemDefault(),
+        context.resources.configuration.locales[0],
+    )
 
     override fun relativeTime(timeMillis: Long): String = DateUtils.getRelativeTimeSpanString(
         timeMillis,

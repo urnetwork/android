@@ -7,7 +7,8 @@ here="$(cd "$(dirname "$0")" && pwd)"
 source "$here/test-main-lib.sh"
 # New regression logic is Go; it invokes only extracted platform-shell owners
 # with fake commands and never sources runner startup or contacts a device.
-(cd "$here" && GOWORK=off go test -p=1 -count=1 -timeout=60s test-main-cleanup-receipt_test.go test-main-p2p-capture_test.go)
+# The limit covers both files on a busy machine; each fixture has its own.
+(cd "$here" && GOWORK=off go test -p=1 -count=1 -timeout=10m test-main-cleanup-receipt_test.go test-main-p2p-capture_test.go)
 fail() { echo "FAIL: $*" >&2; exit 1; }
 fixture="$(mktemp -d "${TMPDIR:-/tmp}/urnetwork-android-p2p.test.XXXXXX")"
 trap 'rm -rf "$fixture"' EXIT

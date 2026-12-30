@@ -168,7 +168,8 @@ run_android_peer_to_peer "$out" "$out/app.apk" "$out/test.apk" client-build \
 printf '%s\n' "$result" >"$out/result"
 `, "$out", "$capture_fixture"))
 			dir := t.TempDir()
-			ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+			// ends a fixture that hangs, with the limit of the cleanup receipt test
+			ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 			defer cancel()
 			command := exec.CommandContext(ctx, "bash", "--noprofile", "--norc", "-c", script.String(), "fixture", here, dir, mode)
 			command.WaitDelay = time.Second

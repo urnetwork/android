@@ -7197,6 +7197,8 @@
     <string name="top200_sign_paste">붙여넣기</string>
     <string name="top200_sign_review">서명하기 전에 플릿 ID, 핫키, 에포크가 Top 200 페이지와 일치하는지 확인하세요.</string>
     <string name="top200_sign_this_device">이 기기</string>
+    <string name="top200_starts_epoch">자리는 에포크 %1$d부터 시작됩니다(%2$s경).</string>
+    <string name="top200_starts_epoch_undated">자리는 에포크 %1$d부터 시작됩니다.</string>
     <string name="top200_you_qualify">자격이 있습니다</string>
     <string name="top_matches">최고 일치 항목</string>
     <string name="total_account_points">총 계정 포인트</string>

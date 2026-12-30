@@ -7197,6 +7197,8 @@
     <string name="top200_sign_paste">पेस्ट करें</string>
     <string name="top200_sign_review">हस्ताक्षर करने से पहले जाँच लें कि फ़्लीट ID, हॉटकी और एपॉक टॉप 200 पेज से मेल खाते हैं।</string>
     <string name="top200_sign_this_device">यह डिवाइस</string>
+    <string name="top200_starts_epoch">आपकी जगह एपोक %1$d से शुरू होगी, लगभग %2$s को।</string>
+    <string name="top200_starts_epoch_undated">आपकी जगह एपोक %1$d से शुरू होगी।</string>
     <string name="top200_you_qualify">आप योग्य हैं</string>
     <string name="top_matches">सबसे अच्छे मिलान</string>
     <string name="total_account_points">कुल खाता अंक</string>

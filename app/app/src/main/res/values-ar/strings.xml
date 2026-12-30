@@ -7210,6 +7210,8 @@
     <string name="top200_sign_paste">لصق</string>
     <string name="top200_sign_review">تأكّد من أن معرّف الأسطول والمفتاح الساخن والحِقَب تطابق صفحة أفضل 200 قبل التوقيع.</string>
     <string name="top200_sign_this_device">هذا الجهاز</string>
+    <string name="top200_starts_epoch">يبدأ مكانك مع الفترة %1$d، في حوالي %2$s.</string>
+    <string name="top200_starts_epoch_undated">يبدأ مكانك مع الفترة %1$d.</string>
     <string name="top200_you_qualify">أنت مؤهل</string>
     <string name="top_matches">أفضل التطابقات</string>
     <string name="total_account_points">إجمالي نقاط الحساب</string>
