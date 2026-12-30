@@ -4044,6 +4044,8 @@ class MainApplication : Application(), Configuration.Provider {
         // earlier account sign-in's
         signInNotices.clear()
         accountSignInNotices.clear()
+        // nor do the sign-in screens show another account's new recovery phrase after this one's sign-out
+        seedphraseActions.signedIn()
         // nor is a Team's sign-in still under way, or an Owner's repair open over the sign-in screens
         teamSignIn.close()
         teamSignIn.closeRepair()

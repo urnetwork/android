@@ -99,7 +99,8 @@ sealed class SeedphraseLine {
  * when Settings closes and its answer is still shown when it opens again
  * (owner decision 8). A sign-out resets it, but for a new phrase: the server
  * ended the one that the person wrote down as it made this one, so it is the
- * only way back in. The sign-in screens show it ([left]), and Settings where
+ * only way back in. The sign-in screens show it ([left]) until another
+ * network has signed in, whose person may be another one, and Settings where
  * the same network is signed in again; another network's never does.
  *
  * Not thread safe: driven from the main thread. Times come from `nowMillis`
@@ -125,8 +126,11 @@ class SeedphraseActions(
     private val _left = MutableStateFlow<List<LeftSeedphrase>>(emptyList())
     val left: StateFlow<List<LeftSeedphrase>> = _left.asStateFlow()
 
-    // whose phrase is shown, or being made
-    private var askedNetworkId: String? = null
+    // those of networks that another one signed in after: only their own Settings shows them
+    private var kept: List<LeftSeedphrase> = emptyList()
+
+    // the network that is signed in, or was last
+    private var signedInNetworkId: String? = null
 
     // the network user may have changed: the screen reads it again
     var onUserChanged: () -> Unit = {}
@@ -147,7 +151,7 @@ class SeedphraseActions(
         _generating.value = true
         val asked = generation
         val networkId = session.networkId()
-        askedNetworkId = networkId
+        signedInNetworkId = networkId
         session.generate { answer ->
             if (asked != generation) {
                 answeredSignedOut(networkId, answer)
@@ -170,7 +174,7 @@ class SeedphraseActions(
         _regenerating.value = true
         val asked = generation
         val networkId = session.networkId()
-        askedNetworkId = networkId
+        signedInNetworkId = networkId
         session.regenerate { answer ->
             if (asked != generation) {
                 answeredSignedOut(networkId, answer)
@@ -199,9 +203,19 @@ class SeedphraseActions(
         _phrase.value = null
     }
 
+    /** A network signed in: the sign-in screens show no other's phrase from here on. */
+    fun signedIn() {
+        val networkId = session.networkId()
+        if (networkId != signedInNetworkId) {
+            reset()
+        }
+        signedInNetworkId = networkId
+        sort(_left.value + kept)
+    }
+
     /** The person saved a phrase that the sign-in screens showed. */
     fun leftSaved(left: LeftSeedphrase) {
-        _left.value = _left.value - left
+        sort(_left.value + kept - left)
     }
 
     /** Settings opened: a phrase that its network left behind is shown there. */
@@ -210,9 +224,9 @@ class SeedphraseActions(
         if (networkId == null || _phrase.value != null) {
             return
         }
-        val own = _left.value.firstOrNull { it.networkId == networkId } ?: return
+        val own = (_left.value + kept).firstOrNull { it.networkId == networkId } ?: return
         leftSaved(own)
-        askedNetworkId = networkId
+        signedInNetworkId = networkId
         _phrase.value = own.seedphrase
     }
 
@@ -222,7 +236,7 @@ class SeedphraseActions(
      * the sign-in screens.
      */
     fun reset() {
-        _phrase.value?.let { leave(askedNetworkId, it) }
+        _phrase.value?.let { leave(signedInNetworkId, it) }
         generation += 1
         _phrase.value = null
         _line.value = null
@@ -239,7 +253,13 @@ class SeedphraseActions(
     }
 
     private fun leave(networkId: String?, seedphrase: String) {
-        _left.value = _left.value + LeftSeedphrase(networkId, seedphrase)
+        sort(_left.value + kept + LeftSeedphrase(networkId, seedphrase))
+    }
+
+    private fun sort(phrases: List<LeftSeedphrase>) {
+        val (last, others) = phrases.partition { it.networkId == signedInNetworkId }
+        kept = others
+        _left.value = last
     }
 
     // no action runs or waits; the call needs the network credential

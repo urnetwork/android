@@ -10,7 +10,8 @@ import (
 
 // The server ends a recovery phrase as it makes the new one, and the answer is the only copy of it. A sign-out while
 // Regenerate ran dropped that answer: the phrase that the person had written down was dead, and nobody had seen the new one
-// (owner decision 8). The sign-in screens show it now, and Settings of the same network; another network's never does.
+// (owner decision 8). The sign-in screens show it now, and Settings of the same network; another network's never does, nor do
+// the sign-in screens once another network has signed in: they showed that one's person the phrase after their sign-out.
 // SeedphraseActionsTest has the states. The app isn't built where this runs, so this reads the sources.
 // Run: GOWORK=off go test -count=1 test-recovery-phrase-sign-out_test.go
 func TestANewRecoveryPhraseOutlivesTheSignOut(t *testing.T) {
@@ -23,7 +24,10 @@ func TestANewRecoveryPhraseOutlivesTheSignOut(t *testing.T) {
 		times            int
 	}{
 		{"ui/settings/SeedphraseActions.kt", "the answer that comes after a sign-out", "if (asked != generation) { answeredSignedOut(networkId, answer) return@", 2},
-		{"ui/settings/SeedphraseActions.kt", "the phrase that nobody saved before it", "fun reset() { _phrase.value?.let { leave(askedNetworkId, it) } generation += 1", 1},
+		{"ui/settings/SeedphraseActions.kt", "the phrase that nobody saved before it", "fun reset() { _phrase.value?.let { leave(signedInNetworkId, it) } generation += 1", 1},
+		{"ui/settings/SeedphraseActions.kt", "no network's but the one that signed in last", "val (last, others) = phrases.partition { it.networkId == signedInNetworkId } kept = others _left.value = last", 1},
+		{"ui/settings/SeedphraseActions.kt", "a phrase that is left, sorted so", "sort(_left.value + kept + LeftSeedphrase(networkId, seedphrase))", 1},
+		{"MainApplication.kt", "another network's sign-in", "accountSignInNotices.clear() // nor do the sign-in screens show another account's new recovery phrase after this one's sign-out seedphraseActions.signedIn()", 1},
 		{"ui/settings/SettingsViewModel.kt", "Settings of the same network", "fun refreshRecoveryPhraseOffer() { seedphraseActions.settingsOpened()", 1},
 		{"ui/LoginNavHost.kt", "the sign-in screens alone", "leftSeedphrases.firstOrNull().takeIf { currentNetworkName.isNullOrEmpty() && !switching }", 1},
 		{"ui/LoginNavHost.kt", "the new phrase over them", "if (phraseApplication != null && leftSeedphrase != null) { SeedphraseDisplayScreen( seedphrase = leftSeedphrase.seedphrase,", 1},

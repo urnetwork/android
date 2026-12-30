@@ -262,4 +262,47 @@ class SeedphraseActionsTest {
         actions.settingsOpened()
         assertNull(actions.phrase.value)
     }
+
+    // the person of an account that signed in since isn't shown it on the
+    // sign-in screens after their own sign-out, whether it came before that or
+    // after; its own Settings still has it
+    @Test
+    fun theSignInScreensDontShowAPhraseOnceAnotherNetworkHasSignedIn() {
+        for (comesLate in listOf(false, true)) {
+            val held = mutableListOf<(SeedphraseAnswer) -> Unit>()
+            var signedIn: String? = "one"
+            val session = object : SeedphraseSession {
+                override fun hasNetworkCredential() = true
+                override fun generate(done: (SeedphraseAnswer) -> Unit) { held += done }
+                override fun regenerate(done: (SeedphraseAnswer) -> Unit) { held += done }
+                override fun hasSeedphrase(done: (Boolean?) -> Unit) {}
+                override fun networkId() = signedIn
+            }
+            val actions = SeedphraseActions(session, classifier) { 0L }
+            val new = LeftSeedphrase("one", "abandon ability able")
+            val answer = { held.single()(SeedphraseAnswer.Phrase(new.seedphrase)) }
+
+            actions.signedIn()
+            actions.regenerate()
+            actions.reset()
+            if (!comesLate) {
+                answer()
+                assertEquals(listOf(new), actions.left.value)
+            }
+
+            signedIn = "two"
+            actions.signedIn()
+            actions.reset()
+            signedIn = null
+            if (comesLate) {
+                answer()
+            }
+            assertEquals(emptyList<LeftSeedphrase>(), actions.left.value)
+
+            signedIn = "one"
+            actions.signedIn()
+            actions.settingsOpened()
+            assertEquals(new.seedphrase, actions.phrase.value)
+        }
+    }
 }
