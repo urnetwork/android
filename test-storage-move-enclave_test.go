@@ -62,3 +62,13 @@ func TestMoveStorageOffersTheDevicesThatCanTakeIt(t *testing.T) {
 		}
 	}
 }
+
+// The end of a cloud machine's setup offers Move storage where the machine is to hold the storage. The machine is only named
+// by then, and no move is recorded on this device, so the page said "Nothing to move" and nothing ever moved. The search for
+// a device has the new machine among its places, and the yes to it moves the storage (the sdk's LookForDevice, DESIGN-UI CL8).
+func TestTheSetupOfAMachineMovesTheStorageToIt(t *testing.T) {
+	const file, want = "../../MainNavHost.kt", `machines = { key -> navController.navigate(Route.CloudMachines(key)) }, moveStorage = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },`
+	if !strings.Contains(storageMoveEnclaveRead(t, file), want) {
+		t.Errorf("%s opens the move's page without the search for a device: %s", file, want)
+	}
+}

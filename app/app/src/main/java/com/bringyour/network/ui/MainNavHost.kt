@@ -3506,7 +3506,8 @@ fun MainNavContent(
                             links = CloudLinks(
                                 approvals = { navController.navigate(Route.PendingApprovals) },
                                 machines = { key -> navController.navigate(Route.CloudMachines(key)) },
-                                moveStorage = { navController.navigate(Route.StorageMove()) },
+                                // the machine is only named by now: the move to it is chosen there
+                                moveStorage = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
                             ),
                         )
                     } else {
