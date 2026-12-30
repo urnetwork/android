@@ -219,7 +219,12 @@ func TestStorageEnclaveHasEachStateOfTheSdk(t *testing.T) {
 // What is lost with this device alone.
 func TestShellHasEachWarningOfTheSdk(t *testing.T) {
 	words := storageBarBetween(t, storageBarKotlin(t, "shell/ShellStatus.kt"), "val (words, act) = when (warningId) {", "\n    }")
-	storageBarBranches(t, words, "sidecar_shell_rules.go", `(?m)^\s*(SidecarShellWarning\w+)\s*=\s*"\w+"`, "", "ShellWarningLine has no sentence for it")
+	// by its id, as the bar: what draws the shell has none of the sdk's names
+	for _, warning := range storageBarNames(t, storageBarSdk(t, "sidecar_shell_rules.go"), `(?m)^\s*SidecarShellWarning\w+\s*=\s*"(\w*)"`) {
+		if !storageBarHasBranch(words, warning) {
+			t.Errorf("the shell can warn of %q, and ShellWarningLine has no sentence for it", warning)
+		}
+	}
 }
 
 // Each name of the sdk's file that matches names has a branch in a when of Kotlin, but fallback, whose words are its else.
