@@ -5,6 +5,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.isHeading
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -50,6 +53,8 @@ class BridgeAccessTest {
 
     private fun has(id: Int, count: Int = 1) = compose.onAllNodesWithText(words(id), substring = true).assertCountEquals(count)
 
+    private fun asks() = compose.onNode(hasText(words(R.string.bridge_access_ask)) and hasClickAction())
+
     private fun show() = compose.setContent {
         URNetworkTheme {
             val entry = BridgeEntryUi(
@@ -77,7 +82,7 @@ class BridgeAccessTest {
         show()
         has(R.string.bridge_access_owner)
         compose.onNodeWithText("sam@example.test", substring = true).assertExists()
-        compose.onNodeWithText(words(R.string.bridge_access_ask)).performClick()
+        asks().performClick()
         assertEquals(listOf(""), asked)
     }
 
@@ -85,7 +90,10 @@ class BridgeAccessTest {
     fun aRequestThatWaitsCanBeTakenBackAndHasNoSecondAsk() {
         access = access.copy(stateId = Sdk.SidecarBridgeAccessWaiting, askedMillis = 1_798_000_000_000, canAsk = false, canCancel = true)
         show()
-        has(R.string.bridge_access_ask, 0)
+        // the part's title stays, with the same words as the button that is gone
+        asks().assertDoesNotExist()
+        compose.onNode(hasText(words(R.string.bridge_access_title)) and isHeading()).assertExists()
+        has(R.string.bridge_access_ask, 1)
         compose.onNodeWithText(words(R.string.bridge_access_cancel)).performClick()
         assertEquals(1, cancelled)
     }

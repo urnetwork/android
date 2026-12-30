@@ -188,8 +188,9 @@ class SessionsWiringTest {
         // more, the hosted proxy bodies, the refusal at the cap, signed out
         // and signed in, and the browser extension's label), and the sign-in
         // kinds of Sign in with Microsoft (5624b6b03) and with X (4ead8753d),
-        // and of a sign-in from a terminal (0e1b6120f)
-        assertEquals(62, keys.size)
+        // and of a sign-in from a terminal (0e1b6120f), and the six of an
+        // agent's session that can't go on (2757e537e)
+        assertEquals(68, keys.size)
         assertTrue(english.containsKey("sessions_limit_reached"))
         assertTrue(english.containsKey("sessions_kind_microsoft"))
         assertTrue(english.containsKey("sessions_kind_x"))
@@ -216,7 +217,13 @@ class SessionsWiringTest {
             "ui/account/AccountScreen.kt",
             "ui/login/SessionLimitSignIn.kt",
         ).joinToString("\n") { source(it) }
-        val unused = keys.filter { !sources.contains("R.string.$it") }
+        // the agents' sessions share the prefix, and their own screens look them up
+        val (agents, account) = keys.partition { it.startsWith("sessions_not_checked") }
+        assertEquals(6, agents.size)
+        val agentSources = listOf("ui/bot/sessions/BotSessionsScreen.kt", "ui/bot/sessions/BotSwitchSheet.kt")
+            .joinToString("\n") { source(it) }
+        val unused = account.filter { !sources.contains("R.string.$it") } +
+            agents.filter { !Regex("R\\.string\\.$it\\b").containsMatchIn(agentSources) }
         assertEquals(listOf<String>(), unused)
         assertTrue(source("ui/login/SignInNotice.kt").contains("R.string.sessions_signed_out_remotely"))
         // a hosted proxy's row reads as the Manage devices list names it

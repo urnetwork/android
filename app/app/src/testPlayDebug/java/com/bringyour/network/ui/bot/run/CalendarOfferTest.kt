@@ -69,7 +69,9 @@ class CalendarOfferTest {
 
     /** A page to open from, and the file provider started with the app, as on a phone: it would keep the folders of the test before. */
     private fun page(): Activity {
-        Robolectric.setupContentProvider(FileProvider::class.java, application.packageName + ".fileprovider")
+        // the manifest's entry: it grants the uri permissions that FileProvider insists on
+        val provider = application.packageManager.resolveContentProvider(application.packageName + ".fileprovider", 0)
+        Robolectric.buildContentProvider(FileProvider::class.java).create(provider)
         return Robolectric.buildActivity(Activity::class.java).setup().get()
     }
 

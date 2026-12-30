@@ -100,7 +100,7 @@ internal data class ProgramTextUi(
     // the removed device's: kept, it is trusted again before it runs
     val notChecked: Boolean = false,
     val name: String = "",
-    val description: String = "",
+    val description: String,
     val plans: List<ProgramTextPlanUi> = emptyList(),
 )
 

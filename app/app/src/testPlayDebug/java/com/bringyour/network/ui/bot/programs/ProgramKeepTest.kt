@@ -52,7 +52,7 @@ class ProgramKeepTest {
     @Test
     fun aTextIsKeptOnlyAfterTheQuestion() {
         val text = ProgramTextUi(
-            "v2", deviceName = "nas", savedAtMillis = 1_798_000_000_000, notChecked = true, name = "Newer text",
+            "v2", deviceName = "nas", savedAtMillis = 1_798_000_000_000, notChecked = true, name = "Newer text", description = "",
             plans = listOf(ProgramTextPlanUi("writer", "opus")),
         )
         show(ProgramPageUi(item = item, description = "", notChecked = ProgramNotCheckedUi("nas", listOf(text))))

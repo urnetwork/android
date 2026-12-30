@@ -105,8 +105,7 @@ class SupportStringsTest {
         val used = used("string") + used("plurals")
         val base = catalogs.getValue("values")
         val left = (base.strings.keys + base.plurals.keys).filter { it.startsWith("support_") && it !in used }
-        // an older word, not this tab's
-        assertEquals(listOf("support_us"), left - planWords)
+        assertEquals(emptyList<String>(), left - planWords)
         // the tab's coming line went with its coming screen
         assertFalse(base.strings.containsKey("coming_support_line"))
     }

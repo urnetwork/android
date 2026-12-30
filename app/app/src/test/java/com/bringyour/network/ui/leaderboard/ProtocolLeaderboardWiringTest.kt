@@ -169,7 +169,8 @@ class ProtocolLeaderboardWiringTest {
         assertTrue(topMe.contains("runCatching {"))
         // the leaderboard's "Claim on Earnings" scrolls Earnings to the tile
         assertTrue(earnings.contains("top200BringIntoView.bringIntoView()"))
-        assertEquals(2, Regex("modifier = Modifier\\.bringIntoViewRequester\\(top200BringIntoView\\)").findAll(earnings).count())
+        // the tile's three drawn states: claimed, starts (e7cdfc580) and projected
+        assertEquals(3, Regex("modifier = Modifier\\.bringIntoViewRequester\\(top200BringIntoView\\)").findAll(earnings).count())
     }
 
     @Test

@@ -69,7 +69,9 @@ class FileFixtureTest {
     fun onlyThePrivateCopyIsHandedOver() {
         val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
         // started with the app, as on a phone: it knows the folders of this test's app, not those of the test before
-        Robolectric.setupContentProvider(FileProvider::class.java, activity.packageName + ".fileprovider")
+        // the manifest's entry: it grants the uri permissions that FileProvider insists on
+        val provider = activity.packageManager.resolveContentProvider(activity.packageName + ".fileprovider", 0)
+        Robolectric.buildContentProvider(FileProvider::class.java).create(provider)
         val folder = File(elsewhereFolder(activity), "1").apply { mkdirs() }
         val copy = File(folder, "plan.docx").apply { writeText("x") }
         assertTrue(openElsewhere(activity, copy.path, "application/vnd.example", comesBack = true))

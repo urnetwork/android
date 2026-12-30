@@ -154,7 +154,7 @@ fun AdvancedSettingsRow(
                 }
             }
             if (viewModel.snapshot?.exitFilterStatus == Sdk.ExitFilterStatusNoLocationSupply) {
-                Spacer(modifier = Modifier.height(6.dp))
+                Spacer(modifier = Modifier.height(KitSpace.s))
                 AdvancedStatus(stringResource(id = R.string.advanced_no_location_supply))
             }
         }

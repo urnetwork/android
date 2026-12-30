@@ -91,7 +91,8 @@ class BurnerStringsTest {
     fun everyPluralIsInEveryCatalogAndCounts() {
         val plurals = used("plurals")
         // with the one that says how many more removed devices there are (d18bd9e69)
-        assertEquals(13, plurals.size)
+        // and the conversations of a removed device's hidden texts (7b25746e3)
+        assertEquals(14, plurals.size)
         for (id in plurals) {
             for ((name, catalog) in catalogs) {
                 val forms = catalog.plurals[id]

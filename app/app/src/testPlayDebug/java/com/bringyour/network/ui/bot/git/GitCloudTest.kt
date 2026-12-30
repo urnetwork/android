@@ -13,6 +13,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.assertSwitchOnItsWay
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
@@ -76,9 +77,9 @@ class GitCloudTest {
         compose.onNode(isToggleable()).assertIsOn().performClick()
         assertEquals(listOf("git.example/dana/notes false"), asked)
         assertEquals(GitSheet.Repository, sheet)
-        // while it is on its way there is nothing to press
         compose.runOnIdle { ui = ui.copy(actId = Sdk.SidecarGitActSetRepositoryCloud, actKey = repository.name) }
-        compose.onNode(isToggleable()).assertDoesNotExist()
+        compose.assertSwitchOnItsWay(isToggleable(), on = false)
+        assertEquals(listOf("git.example/dana/notes false"), asked)
     }
 
     @Test

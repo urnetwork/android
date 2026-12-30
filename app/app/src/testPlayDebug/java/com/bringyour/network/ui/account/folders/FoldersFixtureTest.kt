@@ -30,6 +30,7 @@ import androidx.compose.ui.test.performTextInput
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
+import com.bringyour.network.ui.components.assertSwitchOnItsWay
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.PageRead
@@ -262,9 +263,10 @@ class FoldersFixtureTest {
         compose.onNode(isToggleable()).assertIsOn().performClick()
         compose.onNode(isToggleable()).assertIsOn()
         assertAsked("others? false")
-        // while it is saved there is no switch to press again
-        show(held.copy(savesOthers = true, canSetOthers = false))
-        compose.onNode(isToggleable()).assertDoesNotExist()
+        compose.runOnIdle { ui = held.copy(savesOthers = true, canSetOthers = false) }
+        compose.assertSwitchOnItsWay(isToggleable(), on = false)
+        // nothing more was asked
+        assertAsked()
         show(held.copy(othersWrite = false))
         compose.onNode(isToggleable()).assertIsOff().performClick()
         compose.onNode(isToggleable()).assertIsOff()

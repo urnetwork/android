@@ -100,7 +100,11 @@ class ApprovalFilesTest {
         val bytes = png()
         show(picture) { ApprovalFileContent("", bytes) }
         compose.onNodeWithText("Open").performClick()
-        compose.waitUntil(timeoutMillis = 10_000) { said.isNotEmpty() }
+        // the decoder answers beside the test's clock, and its answer is taken up only as the screen settles
+        compose.waitUntil(timeoutMillis = 10_000) {
+            compose.waitForIdle()
+            said.isNotEmpty()
+        }
         compose.onNodeWithContentDescription("screen.png").assertIsDisplayed()
         assertEquals(listOf(2L), said)
     }

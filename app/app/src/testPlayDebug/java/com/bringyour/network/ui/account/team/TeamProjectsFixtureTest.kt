@@ -27,6 +27,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.storage.Repository
 import com.bringyour.network.ui.account.storage.RepositoryActions
 import com.bringyour.network.ui.account.storage.RepositoryFrame
+import com.bringyour.network.ui.components.assertSwitchOnItsWay
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitShown
@@ -320,9 +321,9 @@ class TeamProjectsFixtureTest {
         compose.onNode(keep).assertIsOff().performClick()
         compose.onNode(keep).assertIsOff()
         assertAsked("offline true")
-        // while it is saved there is no switch to press again
         compose.runOnIdle { storageActId = Sdk.SidecarStorageActOffline }
-        compose.onNode(keep).assertDoesNotExist()
+        compose.assertSwitchOnItsWay(keep, on = true)
+        assertAsked("offline true")
         compose.runOnIdle {
             storageActId = ""
             own = own.copy(keepsOffline = true)

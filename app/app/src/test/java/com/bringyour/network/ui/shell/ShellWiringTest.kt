@@ -188,7 +188,13 @@ class ShellWiringTest {
         // the question of this phone's own files opens by itself, over whatever page is open
         assertTrue(host.contains("if (sidecarShell) StorageJoinFirstSheet(opens = shell.opensStorageJoin)"))
         for (page in listOf("Storage", "StoragePairing", "StorageMove", "StorageJoin", "StorageBringBack", "StorageCopies")) {
-            assertTrue(page, between(accountGraph, "composable<Route.$page>(", "\n                }\n").contains("if (sidecarShell) {"))
+            // Storage's page also has no way to itself for a signed-out network's row (b6b3ed663)
+            val gate = if (page == "Storage") {
+                "if (sidecarShell) CompositionLocalProvider(LocalSignedOutStorage provides null) {"
+            } else {
+                "if (sidecarShell) {"
+            }
+            assertTrue(page, between(accountGraph, "composable<Route.$page>(", "\n                }\n").contains(gate))
         }
         // Compute balance (T7) opens in the shell; outside it the route leaves at once
         val computeBalance = between(accountGraph, "composable<Route.ComputeBalance>(", "composable<Route.Team>(")

@@ -20,6 +20,7 @@ class AddAuthStringsLocalizedTest {
 
     private val sources = listOf(
         "src/main/java/com/bringyour/network/ui/settings/AddAuthMethodSheet.kt",
+        "src/main/java/com/bringyour/network/ui/login/SolanaWalletFailureText.kt",
         "src/main/java/com/bringyour/network/ui/login/SsoSignInButton.kt",
         "src/google/java/com/bringyour/network/ui/settings/GoogleAddAuthButton.kt",
         "src/solana_dapp/java/com/bringyour/network/ui/settings/GoogleAddAuthButton.kt",
@@ -50,7 +51,14 @@ class AddAuthStringsLocalizedTest {
         "sign_in_with_google",
         "connect_solana_wallet_to_add_sign_in_method",
         "error_connecting_to_wallet",
-        "no_compatible_wallet_app_found",
+        // why a Solana wallet did not sign, the sdk's choice of message
+        "bittensor_error_user_rejected",
+        "no_wallets_found_alert_content",
+        "couldnt_open_wallet",
+        "bittensor_error_extension_not_found",
+        "bittensor_error_no_account",
+        "solana_wallet_error_session_not_found",
+        "bittensor_error_wallet_failed",
         "could_not_get_google_id_token",
         "error_signing_in_with_google",
         "error_logging_in_please_try_again",
