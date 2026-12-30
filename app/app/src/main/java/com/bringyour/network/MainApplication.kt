@@ -1288,7 +1288,10 @@ class MainApplication : Application(), Configuration.Provider {
 
     val seedphraseActions: com.bringyour.network.ui.settings.SeedphraseActions by lazy {
         com.bringyour.network.ui.settings.SeedphraseActions(
-            com.bringyour.network.ui.settings.AppSeedphraseSession({ device?.api }) { action -> dispatchLoginAction(action) },
+            com.bringyour.network.ui.settings.AppSeedphraseSession(
+                { device?.api },
+                { deviceManager.jwtFlow.value?.networkId?.toString() },
+            ) { action -> dispatchLoginAction(action) },
         )
     }
 
@@ -3706,8 +3709,9 @@ class MainApplication : Application(), Configuration.Provider {
         teamSignIn.close()
         // nor a new account's sign-in left to finish
         pendingAccounts.signedOut()
-        // nor the signed-out account's recovery phrase, or one still on its way,
-        // nor its email change
+        // nor the signed-out account's recovery phrase, but for a new one that
+        // the person hasn't saved, which the sign-in screens show; nor its
+        // email change
         seedphraseActions.reset()
         emailChangeFlows.reset()
         loginStartupTracker.loggedOut()
@@ -4001,6 +4005,8 @@ class MainApplication : Application(), Configuration.Provider {
                     }
                     loginStartupTracker.authLoggedOut()
                     activeLoginRequest = null
+                    // the next account isn't shown this one's new recovery phrase
+                    seedphraseActions.reset()
                     logoutInternal()
                     signInNotices.authLoggedOut(cause)
                     openSignInScreen()

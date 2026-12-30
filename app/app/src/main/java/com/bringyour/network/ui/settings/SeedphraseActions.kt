@@ -36,7 +36,17 @@ interface SeedphraseSession {
 
     /** reads the network user: whether it has a recovery phrase, null when the read failed */
     fun hasSeedphrase(done: (Boolean?) -> Unit)
+
+    /** the signed-in network, null while there is none */
+    fun networkId(): String? = null
 }
+
+/** A new phrase whose account was signed out before the person had saved it. */
+data class LeftSeedphrase(
+    // the account's network, null where it wasn't known
+    val networkId: String?,
+    val seedphrase: String,
+)
 
 /** The recovery phrase dialog's error line; the screen words each with its strings. */
 sealed class SeedphraseLine {
@@ -87,7 +97,10 @@ sealed class SeedphraseLine {
  *
  * The app owns one (MainApplication.seedphraseActions), so a call goes on
  * when Settings closes and its answer is still shown when it opens again
- * (owner decision 8); a sign-out resets it.
+ * (owner decision 8). A sign-out resets it, but for a new phrase: the server
+ * ended the one that the person wrote down as it made this one, so it is the
+ * only way back in. The sign-in screens show it ([left]), and Settings where
+ * the same network is signed in again; another network's never does.
  *
  * Not thread safe: driven from the main thread. Times come from `nowMillis`
  * so tests inject the clock.
@@ -109,6 +122,12 @@ class SeedphraseActions(
     private val _line = MutableStateFlow<SeedphraseLine?>(null)
     val line: StateFlow<SeedphraseLine?> = _line.asStateFlow()
 
+    private val _left = MutableStateFlow<List<LeftSeedphrase>>(emptyList())
+    val left: StateFlow<List<LeftSeedphrase>> = _left.asStateFlow()
+
+    // whose phrase is shown, or being made
+    private var askedNetworkId: String? = null
+
     // the network user may have changed: the screen reads it again
     var onUserChanged: () -> Unit = {}
 
@@ -127,8 +146,11 @@ class SeedphraseActions(
         }
         _generating.value = true
         val asked = generation
+        val networkId = session.networkId()
+        askedNetworkId = networkId
         session.generate { answer ->
             if (asked != generation) {
+                answeredSignedOut(networkId, answer)
                 return@generate
             }
             when (answer) {
@@ -147,8 +169,11 @@ class SeedphraseActions(
         }
         _regenerating.value = true
         val asked = generation
+        val networkId = session.networkId()
+        askedNetworkId = networkId
         session.regenerate { answer ->
             if (asked != generation) {
+                answeredSignedOut(networkId, answer)
                 return@regenerate
             }
             _regenerating.value = false
@@ -174,17 +199,47 @@ class SeedphraseActions(
         _phrase.value = null
     }
 
+    /** The person saved a phrase that the sign-in screens showed. */
+    fun leftSaved(left: LeftSeedphrase) {
+        _left.value = _left.value - left
+    }
+
+    /** Settings opened: a phrase that its network left behind is shown there. */
+    fun settingsOpened() {
+        val networkId = session.networkId()
+        if (networkId == null || _phrase.value != null) {
+            return
+        }
+        val own = _left.value.firstOrNull { it.networkId == networkId } ?: return
+        leftSaved(own)
+        askedNetworkId = networkId
+        _phrase.value = own.seedphrase
+    }
+
     /**
-     * A sign-out: the signed-out account's phrase, line and hold go, and an
-     * answer still on its way for it is dropped.
+     * A sign-out: the signed-out account's line and hold go, and an answer
+     * still on its way for it is dropped, but for a new phrase, which goes to
+     * the sign-in screens.
      */
     fun reset() {
+        _phrase.value?.let { leave(askedNetworkId, it) }
         generation += 1
         _phrase.value = null
         _line.value = null
         _generating.value = false
         _regenerating.value = false
         holdUntilMillis = null
+    }
+
+    // an answer for an account that was signed out meanwhile
+    private fun answeredSignedOut(networkId: String?, answer: SeedphraseAnswer) {
+        if (answer is SeedphraseAnswer.Phrase) {
+            leave(networkId, answer.seedphrase)
+        }
+    }
+
+    private fun leave(networkId: String?, seedphrase: String) {
+        _left.value = _left.value + LeftSeedphrase(networkId, seedphrase)
     }
 
     // no action runs or waits; the call needs the network credential

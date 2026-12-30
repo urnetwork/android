@@ -202,7 +202,8 @@ class SeedphraseActionsTest {
     }
 
     // the app owns the actions, so a call goes on when Settings closes (owner
-    // decision 8); a sign-out drops what was asked for the signed-out account
+    // decision 8); a sign-out drops what was asked for the signed-out account,
+    // but for a new phrase, which goes to the sign-in screens (below)
     @Test
     fun aSignOutDropsAPhraseStillOnItsWay() {
         val held = mutableListOf<(SeedphraseAnswer) -> Unit>()
@@ -220,5 +221,45 @@ class SeedphraseActionsTest {
 
         assertNull(actions.phrase.value)
         assertFalse(actions.regenerating.value)
+    }
+
+    // the server ended the old phrase as it made the new one, so a sign-out
+    // in between leaves the new one as the only way back in: the sign-in
+    // screens have it, and no other account's Settings
+    @Test
+    fun aNewPhraseOutlivesTheSignOutThatComesBeforeIt() {
+        val held = mutableListOf<(SeedphraseAnswer) -> Unit>()
+        var signedIn: String? = "one"
+        val session = object : SeedphraseSession {
+            override fun hasNetworkCredential() = true
+            override fun generate(done: (SeedphraseAnswer) -> Unit) { held += done }
+            override fun regenerate(done: (SeedphraseAnswer) -> Unit) { held += done }
+            override fun hasSeedphrase(done: (Boolean?) -> Unit) {}
+            override fun networkId() = signedIn
+        }
+        val actions = SeedphraseActions(session, classifier) { 0L }
+        val new = LeftSeedphrase("one", "abandon ability able")
+
+        actions.regenerate()
+        actions.reset()
+        signedIn = "two"
+        held.single()(SeedphraseAnswer.Phrase(new.seedphrase))
+        assertEquals(listOf(new), actions.left.value)
+
+        actions.settingsOpened()
+        assertNull(actions.phrase.value)
+
+        // its own Settings has it, and a sign-out before it is saved leaves it again
+        actions.reset()
+        signedIn = "one"
+        actions.settingsOpened()
+        assertEquals(new.seedphrase, actions.phrase.value)
+        assertEquals(emptyList<LeftSeedphrase>(), actions.left.value)
+        actions.reset()
+        assertEquals(listOf(new), actions.left.value)
+
+        actions.leftSaved(new)
+        actions.settingsOpened()
+        assertNull(actions.phrase.value)
     }
 }
