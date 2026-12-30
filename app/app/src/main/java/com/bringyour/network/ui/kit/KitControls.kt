@@ -80,6 +80,7 @@ import com.bringyour.network.ui.components.FilledRippleConfiguration
 import com.bringyour.network.ui.components.FocusRingOutset
 import com.bringyour.network.ui.components.URSearchInput
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.components.rememberPress
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.ButtonBlueHover
@@ -493,14 +494,20 @@ internal fun <T> KitChoice(
                 busy = busy,
             ) { Text(options[it].label, maxLines = 1) }
         } else {
+            // the check moves to the pressed row while the choice is on its way
+            val press = rememberPress<T>(busy)
+            val shown = press.shown(selected, busy)
             KitGroup {
                 options.forEach { option ->
                     KitRow(
                         title = option.label,
                         supporting = option.detail,
-                        end = KitEnd.Choice(option.key == selected, busy),
+                        end = KitEnd.Choice(option.key == shown, busy),
                         enabled = option.enabled,
-                        onClick = { onSelect(option.key) },
+                        onClick = {
+                            press.press(option.key)
+                            onSelect(option.key)
+                        },
                     )
                 }
             }

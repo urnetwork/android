@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.components
 
 import android.app.Application
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -8,6 +9,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
@@ -57,20 +59,74 @@ class URSwitchTest {
         compose.runOnIdle { assertEquals(1, presses) }
     }
 
+    // the page whose snapshot still says the old value while the change is on its way
+    private fun showSaving() = compose.setContent {
+        URNetworkTheme {
+            Column {
+                URSwitch(checked = checked, busy = busy) {
+                    presses += 1
+                    busy = true
+                }
+                // another row's, off only for that save
+                URSwitch(checked = true, busy = busy) { presses += 1 }
+            }
+        }
+    }
+
+    private fun switches() = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Switch))
+
+    private fun loading(state: Int) = SemanticsMatcher.expectValue(
+        SemanticsProperties.StateDescription,
+        application.getString(state) + ", " + application.getString(R.string.loading),
+    )
+
+    private val saysNoLoading = SemanticsMatcher.keyNotDefined(SemanticsProperties.StateDescription)
+
+    private fun later(millis: Long = 100) = compose.mainClock.advanceTimeBy(millis)
+
     @Test
-    fun aChangeOnItsWayTakesNoSecondPressAndAfterASecondShowsTheSpinner() {
+    fun onlyThePressedSwitchShowsTheSpinnerAndNoneTakesASecondPress() {
         compose.mainClock.autoAdvance = false
-        checked = true
-        busy = true
-        show()
-        switch().assertIsOn()
+        showSaving()
+        switches()[0].performClick()
+        later(PENDING_SPINNER_MILLIS + 200)
+        switches()[0].assert(loading(R.string.on))
+        switches()[1].assertIsOn().assertIsEnabled().assert(saysNoLoading)
+        switches()[0].performClick()
+        switches()[1].performClick()
+        later()
+        compose.runOnIdle { assertEquals(1, presses) }
+    }
+
+    @Test
+    fun thePressedSwitchStandsWhereItWasPutUntilTheChangeEnds() {
+        compose.mainClock.autoAdvance = false
+        showSaving()
+        switches()[0].performClick()
+        later()
+        // the snapshot still says off
+        switches()[0].assertIsOn()
+        later(PENDING_SPINNER_MILLIS + 200)
+        switches()[0].assertIsOn().assert(loading(R.string.on))
+        // refused: it is where the snapshot has it
+        compose.runOnUiThread { busy = false }
+        later()
+        switches()[0].assertIsOff().assert(saysNoLoading)
+    }
+
+    @Test
+    fun aPressThatStartsNothingIsForgottenBeforeALaterSave() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            URNetworkTheme {
+                // a press that only asks, as before a confirmation
+                URSwitch(checked = checked, busy = busy) { presses += 1 }
+            }
+        }
         switch().performClick()
-        assertEquals(0, presses)
-        compose.mainClock.advanceTimeBy(PENDING_SPINNER_MILLIS + 100)
-        // the same switch, still on, and it says that it is loading
-        val words = application.getString(R.string.on) + ", " + application.getString(R.string.loading)
-        switch().assertIsOn().assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, words))
-        switch().performClick()
-        assertEquals(0, presses)
+        later(PENDING_SPINNER_MILLIS + 200)
+        compose.runOnUiThread { busy = true }
+        later(PENDING_SPINNER_MILLIS + 200)
+        switch().assertIsOff().assert(saysNoLoading)
     }
 }

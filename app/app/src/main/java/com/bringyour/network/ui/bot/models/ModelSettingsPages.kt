@@ -159,7 +159,7 @@ internal fun ModelAllowed(ui: ModelSettingsUi, page: ModelAllowUi, actions: Mode
                 ),
                 titleLines = KIT_WHOLE,
                 selected = row.allowed,
-                end = KitEnd.Choice(row.allowed, busy = page.saving),
+                end = KitEnd.Choice(row.allowed, busy = page.saving, toggles = true),
                 onClick = { actions.setAllowed(row.key, !row.allowed) },
             )
         }

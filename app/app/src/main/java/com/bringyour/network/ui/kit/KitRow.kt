@@ -57,9 +57,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.components.KitPress
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.pendingForLong
+import com.bringyour.network.ui.components.rememberPress
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.ConnectShapeHover
 import com.bringyour.network.ui.theme.MainBorderBase
@@ -108,7 +110,8 @@ internal sealed interface KitEnd {
     }
 
     /** The row is one of a choice of one: a check on the chosen. */
-    data class Choice(val chosen: Boolean, val busy: Boolean = false) : KitEnd
+    /** [toggles] where a press on the chosen row takes the choice away again, as where several can be chosen. */
+    data class Choice(val chosen: Boolean, val busy: Boolean = false, val toggles: Boolean = false) : KitEnd
 
     /** One text action. On a row with no tap of its own the whole row does it. */
     data class Act(val action: KitAction) : KitEnd
@@ -170,9 +173,11 @@ internal fun KitRow(
     // a row that is off only while a save or a read runs looks as it did and takes no press
     val busy = (end is KitEnd.Switch && end.busy) || (end is KitEnd.Choice && end.busy)
     val available = enabled || busy
-    val pending = pendingForLong(busy)
+    // only the pressed row stands at what it was given and shows the spinner
+    val press = rememberPress<Boolean>(busy)
+    val pending = pendingForLong(busy && press.pressed)
     val loading = stringResource(R.string.loading)
-    val checkedWords = if (end is KitEnd.Switch) stringResource(if (end.checked) R.string.on else R.string.off) else null
+    val checkedWords = if (end is KitEnd.Switch) stringResource(if (press.shown(end.checked, busy)) R.string.on else R.string.off) else null
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -184,7 +189,7 @@ internal fun KitRow(
                 }
             )
             .then(if (selected) Modifier.background(ConnectShapeHover).semantics { this.selected = true } else Modifier)
-            .kitRowTouch(end, available, busy, onClickLabel, onClick)
+            .kitRowTouch(end, available, busy, press, onClickLabel, onClick)
             .heightIn(min = KitSpace.row)
             .padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically,
@@ -204,17 +209,34 @@ internal fun KitRow(
                 end = beside,
             )
         }
-        KitRowEnd(end, onClick != null, available)
+        KitRowEnd(end, onClick != null, available, press)
     }
 }
 
 // the row's one touch: its own tap, or what its end is for
 @Composable
-private fun Modifier.kitRowTouch(end: KitEnd, enabled: Boolean, busy: Boolean, onClickLabel: String?, onClick: (() -> Unit)?): Modifier {
+private fun Modifier.kitRowTouch(
+    end: KitEnd,
+    enabled: Boolean,
+    busy: Boolean,
+    press: KitPress<Boolean>,
+    onClickLabel: String?,
+    onClick: (() -> Unit)?,
+): Modifier {
     val touch = when {
-        end is KitEnd.Switch -> Modifier.toggleable(end.checked, enabled = enabled, role = Role.Switch) { if (!busy) end.onChange(it) }
+        end is KitEnd.Switch -> Modifier.toggleable(press.shown(end.checked, busy), enabled = enabled, role = Role.Switch) {
+            if (!busy) {
+                press.press(!end.checked)
+                end.onChange(!end.checked)
+            }
+        }
         end is KitEnd.Choice && onClick != null ->
-            Modifier.selectable(end.chosen, enabled = enabled, role = Role.RadioButton) { if (!busy) onClick() }
+            Modifier.selectable(press.shown(end.chosen, busy), enabled = enabled, role = Role.RadioButton) {
+                if (!busy) {
+                    press.press(!end.toggles || !end.chosen)
+                    onClick()
+                }
+            }
         onClick != null -> Modifier.clickable(enabled = enabled, onClickLabel = onClickLabel, role = Role.Button, onClick = onClick)
         end is KitEnd.Act -> Modifier.clickable(
             enabled = enabled && end.action.enabled,
@@ -297,7 +319,7 @@ private fun kitEndAct(end: KitEnd, rowTaps: Boolean, enabled: Boolean): (@Compos
 
 // an end that is a control or a mark, always at the row's end
 @Composable
-private fun RowScope.KitRowEnd(end: KitEnd, rowTaps: Boolean, enabled: Boolean) {
+private fun RowScope.KitRowEnd(end: KitEnd, rowTaps: Boolean, enabled: Boolean, press: KitPress<Boolean>) {
     when (end) {
         is KitEnd.Go -> Icon(
             Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -310,10 +332,10 @@ private fun RowScope.KitRowEnd(end: KitEnd, rowTaps: Boolean, enabled: Boolean) 
             Modifier.padding(start = KitSpace.m).clearAndSetSemantics {}.focusProperties { canFocus = false },
         ) {
             CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
-                URSwitch(checked = end.checked, enabled = enabled, busy = end.busy, toggle = { end.onChange(!end.checked) })
+                URSwitch(checked = end.checked, enabled = enabled, busy = end.busy, press = press, toggle = { end.onChange(!end.checked) })
             }
         }
-        is KitEnd.Choice -> KitChoiceMark(end.chosen, Modifier.padding(start = KitSpace.m), enabled, end.busy)
+        is KitEnd.Choice -> KitChoiceMark(end.chosen, Modifier.padding(start = KitSpace.m), enabled, end.busy, press)
         is KitEnd.Act -> if (rowTaps) KitButton(end.action, KitWeight.Text, Modifier.padding(start = KitSpace.xs).reachIntoPadding(KitSpace.s))
         is KitEnd.Menu -> KitMenuButton(end.actions, end.label, Modifier.reachIntoPadding(KitSpace.m))
         is KitEnd.Busy -> Box(Modifier.padding(start = KitSpace.m)) { KitSpinner(end.label) }

@@ -54,7 +54,10 @@ fun URSegmented(
     busy: Boolean = false,
     label: @Composable (Int) -> Unit,
 ) {
-    val pending = pendingForLong(busy)
+    // the pressed segment stands as chosen while its change is on its way
+    val press = rememberPress<Int>(busy)
+    val shown = press.shown(selected, busy)
+    val pending = pendingForLong(busy && press.pressed)
     Row(
         modifier
             .border(KitSpace.hairline, ControlOutline, KitShape.small)
@@ -64,7 +67,7 @@ fun URSegmented(
         horizontalArrangement = Arrangement.spacedBy(KitSpace.xs),
     ) {
         for (index in 0 until count) {
-            val chosen = index == selected
+            val chosen = index == shown
             Row(
                 (if (fill) Modifier.weight(1f) else Modifier)
                     .fillMaxHeight()
@@ -72,7 +75,12 @@ fun URSegmented(
                     .focusRing(KitShape.inner)
                     .clip(KitShape.inner)
                     .background(if (chosen) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
-                    .selectable(selected = chosen, enabled = enabled(index), role = Role.RadioButton) { if (!busy) onSelect(index) }
+                    .selectable(selected = chosen, enabled = enabled(index), role = Role.RadioButton) {
+                        if (!busy) {
+                            press.press(index)
+                            onSelect(index)
+                        }
+                    }
                     .pointerHoverIcon(PointerIcon.Hand)
                     .alpha(if (enabled(index)) 1f else KIT_DISABLED)
                     .padding(horizontal = KitSpace.s, vertical = KitSpace.xs),

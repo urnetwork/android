@@ -38,8 +38,10 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.components.FocusRingOutset
+import com.bringyour.network.ui.components.KitPress
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.pendingForLong
+import com.bringyour.network.ui.components.rememberPress
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.ButtonBlueHover
@@ -73,7 +75,10 @@ internal fun KitCheckBox(
     // a save or a read on its way: it stays as it looks, takes no press, and after a second is a spinner
     busy: Boolean = false,
 ) {
-    val pending = pendingForLong(busy)
+    // only the one that was pressed stands at what it was given and shows the spinner
+    val press = rememberPress<Boolean>(busy)
+    val on = press.shown(checked, busy)
+    val pending = pendingForLong(busy && press.pressed)
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -98,12 +103,17 @@ internal fun KitCheckBox(
                         .minimumInteractiveComponentSize()
                         .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
                         .toggleable(
-                            value = checked,
+                            value = on,
                             enabled = enabled,
                             role = Role.Checkbox,
                             interactionSource = interactionSource,
                             indication = null,
-                            onValueChange = { if (!busy) onCheckedChange(it) },
+                            onValueChange = {
+                                if (!busy) {
+                                    press.press(!checked)
+                                    onCheckedChange(!checked)
+                                }
+                            },
                         )
                 }
             ),
@@ -121,7 +131,7 @@ internal fun KitCheckBox(
         ) {
             Canvas(Modifier.size(BoxSide)) {
                 val corner = CornerRadius(4.dp.toPx())
-                if (checked) {
+                if (on) {
                     drawRoundRect(color = fill, cornerRadius = corner)
                 } else {
                     // the edge's middle is half its width inside the box
@@ -132,17 +142,19 @@ internal fun KitCheckBox(
                     drawRoundRect(washColor, Offset(half, half), inner, corner, edge)
                 }
             }
-            if (checked) Icon(Icons.Filled.Check, contentDescription = null, tint = OnHueFill, modifier = Modifier.size(KitSpace.l))
+            if (on) Icon(Icons.Filled.Check, contentDescription = null, tint = OnHueFill, modifier = Modifier.size(KitSpace.l))
         }
     }
 }
 
 /** The check at the end of the chosen row. The space stays where it isn't chosen. */
 @Composable
-internal fun KitChoiceMark(chosen: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true, busy: Boolean = false) {
-    val pending = pendingForLong(busy)
+internal fun KitChoiceMark(chosen: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true, busy: Boolean = false, press: KitPress<Boolean>? = null) {
+    // the press is its row's
+    val shown = press?.shown(chosen, busy) ?: chosen
+    val pending = pendingForLong(busy && press?.pressed == true)
     Box(modifier.size(KitSpace.icon).alpha(if (enabled || busy) 1f else KIT_DISABLED), contentAlignment = Alignment.Center) {
-        if (chosen && pending) KitSpinner(null) else if (chosen) Icon(Icons.Filled.Check, contentDescription = null, tint = BlueMedium)
+        if (pending) KitSpinner(null) else if (shown) Icon(Icons.Filled.Check, contentDescription = null, tint = BlueMedium)
     }
 }
 

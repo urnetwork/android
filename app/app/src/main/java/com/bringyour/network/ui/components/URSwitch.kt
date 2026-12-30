@@ -72,6 +72,55 @@ internal fun pendingForLong(busy: Boolean): Boolean {
 }
 
 /**
+ * That this control, and no other, was pressed, and what the person gave it.
+ * While its change is on its way it stands at that, whatever the page's
+ * snapshot says, and only it shows the spinner; a control that is off for
+ * another one's save keeps its look. [rememberPress] forgets the press.
+ */
+internal class KitPress<T> {
+    // a new one for each press, so that the second within which a change starts counts from the last
+    class Given<T>(val value: T)
+
+    var given by mutableStateOf<Given<T>?>(null)
+        private set
+
+    // its change did start
+    private var ran = false
+
+    val pressed: Boolean get() = given != null
+
+    fun press(value: T) {
+        ran = false
+        given = Given(value)
+    }
+
+    /** What the control stands at: the snapshot's [saved], but for the pressed one on its way. */
+    fun shown(saved: T, busy: Boolean): T {
+        val asked = given
+        return if (busy && asked != null) asked.value else saved
+    }
+
+    /** Forgets the press once its change has ended, and one that no change followed within a second. */
+    suspend fun follow(busy: Boolean) {
+        if (given == null) return
+        if (busy) {
+            ran = true
+            return
+        }
+        // a later save, another row's, is not this press's
+        if (!ran) delay(PENDING_SPINNER_MILLIS)
+        given = null
+    }
+}
+
+@Composable
+internal fun <T> rememberPress(busy: Boolean): KitPress<T> {
+    val press = remember { KitPress<T>() }
+    LaunchedEffect(busy, press.given) { press.follow(busy) }
+    return press
+}
+
+/**
  * The app's switch, the one look of every switch (mmm/DESIGNSTYLE.md
  * "Controls"): a 44 by 24 track with no edge and a 16 dp thumb, the thumb at
  * the start on a ControlOff track when off and at the end on the button blue
@@ -80,10 +129,11 @@ internal fun pendingForLong(busy: Boolean): Boolean {
  * It is a toggleable with the switch role: a tap or a click toggles it, and so
  * do Enter and Space while it has keyboard focus, and assistive tech reads it
  * as a switch and its state. The keyboard's focus shows as a ring around it.
- * With [busy], its change is on its way: it stands where the person put it and
- * takes no second press, and after a second the spinner is drawn in the track's
- * place. It stays the same switch, so a keyboard or a screen reader doesn't lose
- * it, and it says its state and that it is loading.
+ * With [busy], a change is on its way and it takes no press. If it was the one
+ * pressed, it stands where the person put it, and after a second the spinner is
+ * drawn in the track's place. It stays the same switch, so a keyboard or a screen
+ * reader doesn't lose it, and it says its state and that it is loading. [press]
+ * is its row's where a row takes the press too.
  *
  * It takes a 48 dp square in the layout, the track drawn in its middle, as
  * Material's own switch does (Touch_Targets). Compose would grow its touch
@@ -96,28 +146,30 @@ fun URSwitch(
     checked: Boolean,
     enabled: Boolean = true,
     busy: Boolean = false,
+    press: KitPress<Boolean> = rememberPress(busy),
     toggle: () -> Unit
 ) {
-    val spins = pendingForLong(busy)
+    val on = press.shown(checked, busy)
+    val spins = pendingForLong(busy && press.pressed)
     val loading = stringResource(R.string.loading)
-    val waits = stringResource(if (checked) R.string.on else R.string.off) + ", " + loading
+    val waits = stringResource(if (on) R.string.on else R.string.off) + ", " + loading
 
     // 0 at the start, 1 at the end
-    val position by animateFloatAsState(targetValue = if (checked) 1f else 0f, label = "")
+    val position by animateFloatAsState(targetValue = if (on) 1f else 0f, label = "")
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
     val isPressed by interactionSource.collectIsPressedAsState()
     val takes = enabled && !busy
 
     val trackColor = when {
-        checked && takes && isPressed -> ButtonBluePressed
-        checked && takes && isHovered -> ButtonBlueHover
-        checked -> ButtonBlue
+        on && takes && isPressed -> ButtonBluePressed
+        on && takes && isHovered -> ButtonBlueHover
+        on -> ButtonBlue
         else -> ControlOff
     }
     val track by animateColorAsState(targetValue = trackColor, label = "")
     val wash = when {
-        checked || !takes -> 0f
+        on || !takes -> 0f
         isPressed -> PRESSED_WASH
         isHovered -> HOVER_WASH
         else -> 0f
@@ -132,13 +184,18 @@ fun URSwitch(
             .then(if (takes) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
             // a busy one stays enabled, or it would lose the keyboard's focus
             .toggleable(
-                value = checked,
+                value = on,
                 enabled = enabled || busy,
                 role = Role.Switch,
                 interactionSource = interactionSource,
                 // the switch draws its own hover and press, below
                 indication = null,
-                onValueChange = { if (!busy) toggle() },
+                onValueChange = {
+                    if (!busy) {
+                        press.press(!checked)
+                        toggle()
+                    }
+                },
             )
             .then(if (spins) Modifier.semantics { stateDescription = waits } else Modifier),
         contentAlignment = Alignment.Center,

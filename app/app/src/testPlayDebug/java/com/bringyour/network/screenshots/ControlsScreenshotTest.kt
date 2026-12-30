@@ -8,8 +8,10 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.TextFieldValue
+import com.bringyour.network.ui.components.KitPress
 import com.bringyour.network.ui.components.URSearchInput
 import com.bringyour.network.ui.components.URSegmented
 import com.bringyour.network.ui.components.URSwitch
@@ -64,7 +66,7 @@ class ControlsScreenshotTest : ScreenshotTest() {
             Row(horizontalArrangement = Arrangement.spacedBy(KitSpace.l)) {
                 URSwitch(checked = checked, toggle = {})
                 URSwitch(checked = checked, enabled = false, toggle = {})
-                URSwitch(checked = checked, busy = true, toggle = {})
+                URSwitch(checked = checked, busy = true, press = remember { KitPress<Boolean>().apply { press(checked) } }, toggle = {})
                 KitCheckBox(checked, {})
                 KitCheckBox(checked, {}, enabled = false)
                 KitChoiceMark(checked)
