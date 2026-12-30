@@ -277,7 +277,6 @@ class KitStyleTest {
     /** The named exceptions: a file's line that holds these words, and why. */
     private val named: Map<String, List<Pair<String, String>>> = mapOf(
         "ui/components/ComputeBar.kt" to listOf(
-            "size(12.dp)" to "the transfer bar's shape, which this bar keeps (COMPUTE-BAR.md): its spinner",
             "size(16.dp)" to "the transfer bar's chevron",
             "height(12.dp)" to "the transfer bar's height",
         ),

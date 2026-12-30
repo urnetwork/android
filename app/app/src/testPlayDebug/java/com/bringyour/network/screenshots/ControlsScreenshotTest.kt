@@ -43,41 +43,41 @@ class ControlsScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun dark() = draw("kit-controls-compact")
+    fun dark() = draw("controls-each-compact")
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun light() {
         URTheme.colors = LightURColors
-        draw("kit-controls-compact-light")
+        draw("controls-each-compact-light")
     }
 
     @Test
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
-    fun rightToLeft() = draw("kit-controls-compact-rtl")
+    fun rightToLeft() = draw("controls-each-compact-rtl")
 
     /** The Connect drawer's options with the blocker under them: Fixed IP off and available beside switches that are on. */
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
-    fun connectDrawer() = drawer("kit-controls-connect-drawer-compact")
+    fun connectDrawer() = drawer("controls-connect-drawer-compact")
 
     @Test
     @Config(qualifiers = WindowSizes.COMPACT)
     fun connectDrawerLight() {
         URTheme.colors = LightURColors
-        drawer("kit-controls-connect-drawer-compact-light")
+        drawer("controls-connect-drawer-compact-light")
     }
 
     /** The app's Settings, the whole page in a window tall enough for it. */
     @Test
     @Config(qualifiers = "w411dp-h2600dp-xhdpi")
-    fun settingsPage() = shot("kit-controls-settings-compact") { SettingsScreenPreview() }
+    fun settingsPage() = shot("controls-settings-compact") { SettingsScreenPreview() }
 
     @Test
     @Config(qualifiers = "w411dp-h2600dp-xhdpi")
     fun settingsPageLight() {
         URTheme.colors = LightURColors
-        shot("kit-controls-settings-compact-light") { SettingsScreenPreview() }
+        shot("controls-settings-compact-light") { SettingsScreenPreview() }
     }
 
     private fun drawer(name: String) = shot(name) {
