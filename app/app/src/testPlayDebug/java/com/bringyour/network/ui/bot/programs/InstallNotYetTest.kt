@@ -107,6 +107,25 @@ class InstallNotYetTest {
         gone(sentence)
     }
 
+    // the price list can't be read now: a price of 0 is none to tell, and a review says what is wrong
+    @Test
+    fun theSkillsStayWhileTheirPriceIsNotKnown() {
+        gallery(skills.copy(categories = listOf("Documents" to listOf(skill.copy(pricePerHourNanoUsd = 0)))))
+        shown(skill.name)
+        shown("Import from a link")
+        gone("$")
+        gone(sentence)
+    }
+
+    @Test
+    fun aSkillWhosePriceIsNotKnownCanBeReviewed() {
+        get(SkillGetUi(read = read, skill = skill.copy(pricePerHourNanoUsd = 0), review = ReviewUi(canReview = true)))
+        shown(skill.summary)
+        shown("Review")
+        gone("$")
+        gone(sentence)
+    }
+
     @Test
     fun aReleaseWithoutSkillsSaysSo() {
         gallery(SkillsUi(read = PageRead(KitShown(KitBody.Empty), updatedAtMillis = 1), importsRead = PageRead(KitShown(KitBody.Empty)), notYet = true))
