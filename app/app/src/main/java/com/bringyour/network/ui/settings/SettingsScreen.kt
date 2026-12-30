@@ -1010,7 +1010,7 @@ private fun SettingsScreen(
                     color = TextPrimary
                 )
 
-                URTextButton(onClick = {
+                URTextButton(contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.s), onClick = {
                     authCodeCreate()
                     setDisplayAuthCodeDialog(true)
                 }) {
@@ -1038,7 +1038,8 @@ private fun SettingsScreen(
                     }
                     .padding(vertical = KitSpace.s)
                 ,
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     stringResource(id = R.string.balance_codes_link),
@@ -1078,7 +1079,7 @@ private fun SettingsScreen(
                     if ((hasSeedphrase && isRegeneratingSeedphrase) || (!hasSeedphrase && isGeneratingSeedphrase)) {
                         KitSpinner(null)
                     } else {
-                        URTextButton(onClick = {
+                        URTextButton(contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.s), onClick = {
                             onSeedphraseActionClick(
                                 if (hasSeedphrase) SeedphraseAction.REGENERATE else SeedphraseAction.GENERATE
                             )
@@ -1103,7 +1104,7 @@ private fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextPrimary
                 )
-                URTextButton(onClick = { onSeedphraseActionClick(SeedphraseAction.SHOW) }) {
+                URTextButton(contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.s), onClick = { onSeedphraseActionClick(SeedphraseAction.SHOW) }) {
                     Text(stringResource(id = R.string.seedphrase_show))
                 }
             }
@@ -1132,7 +1133,7 @@ private fun SettingsScreen(
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         // a verified change of the email sign-in, with a code to each address
                         if (method == "email" && emailChangeAvailable) {
-                            URTextButton(onClick = onChangeEmailClick) {
+                            URTextButton(contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.s), onClick = onChangeEmailClick) {
                                 Text(
                                     stringResource(id = R.string.email_change),
                                 )
@@ -1142,7 +1143,7 @@ private fun SettingsScreen(
                         // removing the last method would permanently lock the
                         // account after logout -- keep at least one way to sign in
                         if (authMethods.size > 1) {
-                            URTextButton(onClick = { onRemoveAuthMethod(method) }) {
+                            URTextButton(contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.s), onClick = { onRemoveAuthMethod(method) }) {
                                 Text(
                                     stringResource(id = R.string.remove),
                                     color = TextDanger
@@ -1153,7 +1154,7 @@ private fun SettingsScreen(
                 }
             }
 
-            URTextButton(onClick = onAddAuthMethodClick) {
+            URTextButton(contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.s), onClick = onAddAuthMethodClick) {
                 Text(
                     stringResource(id = R.string.add_sign_in_method),
                 )
@@ -1298,7 +1299,8 @@ private fun SettingsScreen(
                     }
                     .padding(vertical = KitSpace.s)
                     .testTag("acceptance.settings_manage_devices"),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     stringResource(id = R.string.manage_devices),
@@ -1506,7 +1508,8 @@ private fun SettingsScreen(
                     }
                     .padding(vertical = KitSpace.s)
                 ,
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     stringResource(id = R.string.blocked_locations),
@@ -1533,7 +1536,8 @@ private fun SettingsScreen(
                         navController.navigate(Route.ExcludedExitLocations)
                     }
                     .padding(vertical = KitSpace.s),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     stringResource(id = R.string.excluded_exit_locations),
@@ -1559,7 +1563,8 @@ private fun SettingsScreen(
                         navController.navigate(Route.Vless)
                     }
                     .padding(vertical = KitSpace.s),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     stringResource(id = R.string.vless),
@@ -1589,7 +1594,8 @@ private fun SettingsScreen(
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         stringResource(id = R.string.hotspot_proxy),
@@ -1665,6 +1671,7 @@ private fun SettingsScreen(
 
             // allow notifications
             URTextInputLabel(text = stringResource(id = R.string.notifications_label))
+            val notificationsAllowable = !notificationsAllowed && !notificationsPermanentlyDenied
             Row(
                 modifier = Modifier
                     .fillMaxWidth(),
@@ -1674,12 +1681,12 @@ private fun SettingsScreen(
                 Text(
                     stringResource(id = R.string.receive_notifications),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = TextPrimary
+                    color = if (notificationsAllowable) TextPrimary else TextMuted
                 )
 
                 URSwitch(
                     checked = notificationsAllowed,
-                    enabled = !notificationsAllowed && !notificationsPermanentlyDenied,
+                    enabled = notificationsAllowable,
                     toggle = {
                         requestAllowNotifications()
                     },
@@ -2083,7 +2090,8 @@ private fun SettingsScreen(
                     .fillMaxWidth()
                     .clickable(onClick = onViewLogs)
                     .padding(vertical = KitSpace.s),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     stringResource(id = R.string.view_logs),
@@ -2105,7 +2113,8 @@ private fun SettingsScreen(
                             navController.navigate(Route.Developer)
                         }
                         .padding(vertical = KitSpace.s),
-                    horizontalArrangement = Arrangement.SpaceBetween
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
                         stringResource(id = R.string.dev_open_tools),
@@ -2191,7 +2200,8 @@ private fun SettingsScreen(
                         navController.navigate(Route.Licenses)
                     }
                     .padding(vertical = KitSpace.s),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
                     stringResource(id = R.string.licenses),
@@ -2234,7 +2244,7 @@ private fun SettingsScreen(
                     )
                 } else {
 
-                    URTextButton(onClick = {
+                    URTextButton(contentPadding = PaddingValues(horizontal = KitSpace.none, vertical = KitSpace.s), onClick = {
                         signAndVerifySeekerHolder()
                     }) {
                         Text(

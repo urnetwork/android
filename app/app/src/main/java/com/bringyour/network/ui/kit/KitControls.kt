@@ -542,14 +542,14 @@ internal fun <T> KitFilters(
                 colors = FilterChipDefaults.filterChipColors(
                     labelColor = TextPrimary,
                     selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    // not available is the same chip at 38%, never a gray one
-                    disabledLabelColor = TextPrimary.copy(alpha = KIT_DISABLED),
-                    disabledLeadingIconColor = TextPrimary.copy(alpha = KIT_DISABLED),
-                    disabledSelectedContainerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = KIT_DISABLED),
+                    disabledLabelColor = TextPrimary,
+                    disabledLeadingIconColor = TextPrimary,
+                    disabledSelectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                     selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 ),
-                modifier = Modifier.pointerHoverIcon(PointerIcon.Hand),
+                // not available is the same chip at 38%, its edge too, never a gray one
+                modifier = Modifier.pointerHoverIcon(PointerIcon.Hand).alpha(if (option.enabled) 1f else KIT_DISABLED),
             )
         }
     }
