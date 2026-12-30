@@ -3259,9 +3259,10 @@ fun TidePage(ui: TideUi, notes: TideNoteList) {
 		{"a parameter it has not", app("app.tides", "", `note(ui.text, key = "tide")`), false},
 		{"more than it takes", app("app.tides", "", "note(ui.text, ui.short) { Dot() }"), false},
 	} {
-		want := []string{}
+		// a walk that nothing calls is found where it stands
+		want := []string{"list main/java/tides/TideWords.kt note"}
 		if c.found {
-			want = append(want, site)
+			want = []string{site}
 		}
 		if found := mainReadsFound(c.sources); !slices.Equal(found, want) {
 			t.Errorf("%s: found %q, want %q", c.name, found, want)
