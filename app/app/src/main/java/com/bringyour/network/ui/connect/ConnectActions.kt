@@ -830,7 +830,8 @@ internal fun ConnectOptions(
                 Text(
                     stringResource(id = R.string.fixed_ip),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = TextPrimary
+                    // the title of a switch that isn't available is in the secondary color
+                    color = if (Sdk.canUseFixedIp(selectedWindowType.sdkWindowType)) TextPrimary else TextMuted
                 )
                 // a Fixed IP window keeps its one exit for the session
                 // (connect stickyExit): no hourly rotation, no spare

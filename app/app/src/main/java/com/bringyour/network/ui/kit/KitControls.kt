@@ -532,6 +532,10 @@ internal fun <T> KitFilters(
                 colors = FilterChipDefaults.filterChipColors(
                     labelColor = TextPrimary,
                     selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
+                    // not available is the same chip at 38%, never a gray one
+                    disabledLabelColor = TextPrimary.copy(alpha = KIT_DISABLED),
+                    disabledLeadingIconColor = TextPrimary.copy(alpha = KIT_DISABLED),
+                    disabledSelectedContainerColor = MaterialTheme.colorScheme.secondaryContainer.copy(alpha = KIT_DISABLED),
                     selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 ),
