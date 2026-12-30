@@ -995,10 +995,14 @@ import com.bringyour.network.ui.theme.DarkURColors
                 // device has its destination (startHeldPacketFlow)
                 null
             } else try {
-                createPacketFlow(device, descriptor, app.ioLoopDiagnostics) { endedPacketFlow ->
+                createPacketFlow(device, descriptor, app.ioLoopDiagnostics) { endedPacketFlow, interfaceHold ->
                     mainHandler.post {
                         if (packetFlow === endedPacketFlow) {
                             packetFlow = null
+                            // the interface stays up with nothing reading it
+                            // until the retry's tunnel replaces it, however
+                            // long the retry waits, or the service stops
+                            interfaceHold?.let { tunnelEstablish.hold(it) }
                             if (app.service?.get() == this@MainService) {
                                 device.tunnelStarted = false
                                 // the tunnel stopped on its own: noted before
@@ -1721,8 +1725,10 @@ private fun createPacketFlow(
     deviceLocal: DeviceLocal,
     pfd: ParcelFileDescriptor,
     diagnostic: com.bringyour.sdk.IoLoopDiagnosticSession?,
-    endCallback: (PacketFlow) -> Unit,
-): PacketFlow = PacketFlow(
+    endCallback: (PacketFlow, ParcelFileDescriptor?) -> Unit,
+): PacketFlow = packetFlowBesideItsInterface(
+    // with no descriptor left to give, the flow runs without its hold
+    interfaceHold = runCatching { pfd.dup() }.getOrNull(),
     createIoLoop = { done ->
         val doneCallback = com.bringyour.sdk.IoLoopDoneCallback { done() }
         // The detached fd is the io loop's from the call on, which closes it
