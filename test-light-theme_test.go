@@ -1517,7 +1517,7 @@ func TestLightThemeReviewComponents(t *testing.T) {
 	expect("ui/components/URSwitch.kt",
 		// one look: the state changes the colour and the thumb's side, never the
 		// shape, and a switch that isn't available is the same switch fainter
-		"checked -> ButtonBlue",
+		"on -> ButtonBlue",
 		"else -> ControlOff",
 		"color = SwitchThumb,",
 		"Modifier.alpha(UNAVAILABLE_ALPHA)",
@@ -1948,7 +1948,7 @@ func TestDarkThemeReviewComponents(t *testing.T) {
 		"border = if (filled) null else BorderStroke(KitSpace.hairline, borderColor ?: ControlOutline),",
 		// the spinner is the words' color on every fill
 		"ButtonStyle.PRIMARY -> labelOnButtonBlue(buttonTextStyle)",
-		"color = words,\n                        strokeWidth = KitSpace.segment,",
+		"KitSpinner(null, modifier = Modifier.align(Alignment.CenterEnd), color = words)",
 	)
 	if strings.Contains(read("ui/components/URSwitch.kt"), "copy(alpha = 0.5f)") {
 		t.Error("the switch's track still fades under the pointer")

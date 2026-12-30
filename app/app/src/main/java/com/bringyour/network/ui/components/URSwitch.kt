@@ -142,7 +142,7 @@ internal fun <T> rememberPress(busy: Boolean): KitPress<T> {
  * Accessibility Scanner. The reserved square keeps every neighbor out.
  */
 @Composable
-fun URSwitch(
+internal fun URSwitch(
     checked: Boolean,
     enabled: Boolean = true,
     busy: Boolean = false,

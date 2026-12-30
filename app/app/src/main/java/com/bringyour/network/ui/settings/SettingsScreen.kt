@@ -2703,7 +2703,7 @@ private fun DeleteAccountSubscriptionWarning(
 
 @Preview
 @Composable
-private fun SettingsScreenPreview() {
+internal fun SettingsScreenPreview() {
     val navController = rememberNavController()
 
     URNetworkTheme {

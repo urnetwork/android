@@ -116,8 +116,9 @@ class ResetExtendersWiringTest {
         assertTrue(runImport.contains("result == null -> context.getString(R.string.something_went_wrong)"))
         assertTrue(between(runImport, "if (gone.get()) {", "} else {").contains("Toast.makeText(context.applicationContext, outcome,"))
         assertTrue(screen.contains("isProcessing = changing == ExtenderChange.IMPORT,"))
-        // the three sources, the switch and the import itself
-        assertEquals(5, Regex("enabled = changeOffered,").findAll(screen).count())
+        // the three sources and the import itself; the switch keeps its look and takes no press
+        assertEquals(4, Regex("enabled = changeOffered,").findAll(screen).count())
+        assertTrue(screen.contains("busy = !changeOffered,"))
     }
 
     @Test

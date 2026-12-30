@@ -109,6 +109,8 @@ internal object KitSpace {
 
     /** A row's icon, and the most its avatar may be. */
     val icon = 24.dp
+    // the box of a check box and the thumb of a slider
+    val mark = 20.dp
     val avatar = 40.dp
 
     /** The status dot. */

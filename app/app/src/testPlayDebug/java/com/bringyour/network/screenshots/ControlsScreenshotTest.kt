@@ -28,6 +28,13 @@ import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.URTheme
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import com.bringyour.network.ui.connect.ConnectOptions
+import com.bringyour.network.ui.connect.WindowType
+import com.bringyour.network.ui.settings.SettingsScreenPreview
+import com.bringyour.network.ui.stats.BlockerTogglePanel
+import com.bringyour.network.ui.theme.SheetPanelBackground
 import org.junit.Test
 import org.robolectric.annotation.Config
 
@@ -49,9 +56,52 @@ class ControlsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = "ar-rEG-ldrtl-" + WindowSizes.COMPACT)
     fun rightToLeft() = draw("kit-controls-compact-rtl")
 
-    private fun draw(name: String) {
+    /** The Connect drawer's options with the blocker under them: Fixed IP off and available beside switches that are on. */
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun connectDrawer() = drawer("kit-controls-connect-drawer-compact")
+
+    @Test
+    @Config(qualifiers = WindowSizes.COMPACT)
+    fun connectDrawerLight() {
+        URTheme.colors = LightURColors
+        drawer("kit-controls-connect-drawer-compact-light")
+    }
+
+    /** The app's Settings, the whole page in a window tall enough for it. */
+    @Test
+    @Config(qualifiers = "w411dp-h2600dp-xhdpi")
+    fun settingsPage() = shot("kit-controls-settings-compact") { SettingsScreenPreview() }
+
+    @Test
+    @Config(qualifiers = "w411dp-h2600dp-xhdpi")
+    fun settingsPageLight() {
+        URTheme.colors = LightURColors
+        shot("kit-controls-settings-compact-light") { SettingsScreenPreview() }
+    }
+
+    private fun drawer(name: String) = shot(name) {
+        URNetworkTheme {
+            Column(Modifier.fillMaxSize().background(SheetPanelBackground).padding(KitSpace.edge)) {
+                ConnectOptions(
+                    fixedIpSize = false,
+                    toggleFixedIpSize = {},
+                    selectedWindowType = WindowType.AUTO,
+                    setSelectedWindowType = {},
+                    allowDirect = false,
+                    toggleAllowDirect = {},
+                )
+                Spacer(Modifier.height(KitSpace.l))
+                BlockerTogglePanel(enabled = true, toggle = {})
+            }
+        }
+    }
+
+    private fun draw(name: String) = shot(name) { URNetworkTheme { Controls() } }
+
+    private fun shot(name: String, content: @Composable () -> Unit) {
         compose.mainClock.autoAdvance = false
-        compose.setContent { URNetworkTheme { Controls() } }
+        compose.setContent { content() }
         compose.mainClock.advanceTimeBy(2_000)
         compose.captureWindow(name)
     }

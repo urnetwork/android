@@ -36,7 +36,6 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.components.FocusRingOutset
 import com.bringyour.network.ui.components.KitPress
 import com.bringyour.network.ui.components.focusRing
@@ -55,11 +54,6 @@ import com.bringyour.network.ui.theme.TextPrimary
 
 // The check box, the check of a chosen row and the slider, one look for each
 // (mmm/DESIGNSTYLE.md "Controls"). The switch is URSwitch.
-
-private val BoxSide = 20.dp
-private val BoxEdge = 2.dp
-private val SliderThumb = 20.dp
-private val SliderTrack = 4.dp
 
 /**
  * Which of several things, or "I agree", before a button acts. With a null
@@ -125,19 +119,19 @@ internal fun KitCheckBox(
         if (!pending) Box(
             Modifier
                 .focusRing(shape = KitShape.inner, outset = FocusRingOutset)
-                .size(BoxSide)
+                .size(KitSpace.mark)
                 .alpha(if (enabled) 1f else KIT_DISABLED),
             contentAlignment = Alignment.Center,
         ) {
-            Canvas(Modifier.size(BoxSide)) {
-                val corner = CornerRadius(4.dp.toPx())
+            Canvas(Modifier.size(KitSpace.mark)) {
+                val corner = CornerRadius(KitSpace.xs.toPx())
                 if (on) {
                     drawRoundRect(color = fill, cornerRadius = corner)
                 } else {
                     // the edge's middle is half its width inside the box
-                    val half = BoxEdge.toPx() / 2
-                    val inner = Size(size.width - BoxEdge.toPx(), size.height - BoxEdge.toPx())
-                    val edge = Stroke(width = BoxEdge.toPx())
+                    val half = KitSpace.segment.toPx() / 2
+                    val inner = Size(size.width - KitSpace.segment.toPx(), size.height - KitSpace.segment.toPx())
+                    val edge = Stroke(width = KitSpace.segment.toPx())
                     drawRoundRect(off, Offset(half, half), inner, corner, edge)
                     drawRoundRect(washColor, Offset(half, half), inner, corner, edge)
                 }
@@ -190,7 +184,7 @@ internal fun KitSlider(
             Box(
                 Modifier
                     .focusRing(shape = CircleShape, outset = FocusRingOutset)
-                    .size(SliderThumb)
+                    .size(KitSpace.mark)
                     .background(blue, CircleShape)
             )
         },
@@ -198,7 +192,7 @@ internal fun KitSlider(
             val off = ControlOff
             val span = valueRange.endInclusive - valueRange.start
             val part = if (span <= 0f) 0f else ((value - valueRange.start) / span).coerceIn(0f, 1f)
-            Canvas(Modifier.fillMaxWidth().height(SliderTrack)) {
+            Canvas(Modifier.fillMaxWidth().height(KitSpace.xs)) {
                 val corner = CornerRadius(size.height / 2)
                 drawRoundRect(color = off, cornerRadius = corner)
                 val filled = size.width * part

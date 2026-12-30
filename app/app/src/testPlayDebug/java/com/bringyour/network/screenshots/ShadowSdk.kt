@@ -21,6 +21,12 @@ class ShadowSdk {
         fun computePriceEquivalent(yearlyAmount: Double, monthlyAmount: Double, minorUnitDigits: Long): PriceEquivalent =
             PriceEquivalent()
 
+        /** The modes that Fixed IP applies in, the sdk's CanUseFixedIp (advanced_provider_settings.go). */
+        @JvmStatic
+        @Implementation
+        fun canUseFixedIp(windowType: String?): Boolean =
+            windowType == Sdk.WindowTypeAuto || windowType == Sdk.WindowTypeQuality || windowType == Sdk.WindowTypeSpeed || windowType == ""
+
         /**
          * The connect screen's status row notice (ConnectScreen), the sdk's
          * ConnectStatusNoticeFor (connect_view_controller_snapshot.go).
