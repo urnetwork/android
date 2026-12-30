@@ -347,6 +347,7 @@ internal val approvalNoteWords: Map<String, Int> = mapOf(
     "does_support" to R.string.approval_note_does_support,
     "does_unsubscribe" to R.string.approval_note_does_unsubscribe,
     "does_write_events" to R.string.approval_note_does_write_events,
+    "does_calendar_session" to R.string.approval_note_does_calendar_session,
     "event_address" to R.string.approval_note_event_address,
     "event_address_before" to R.string.approval_note_event_address_before,
     "event_hidden" to R.string.approval_note_event_hidden,
