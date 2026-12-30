@@ -22,7 +22,6 @@ import com.bringyour.sdk.Sdk
 
 /** What a page about Go apps says of its [read]. */
 @Composable
-@Composable
 internal fun goAppReadWords(read: PageRead, host: SidecarHostState, empty: String, failed: String, unavailable: String): KitReadWords = pageWords(
     read = read,
     host = host,
