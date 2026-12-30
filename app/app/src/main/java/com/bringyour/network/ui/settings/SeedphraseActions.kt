@@ -100,7 +100,7 @@ sealed class SeedphraseLine {
  * (owner decision 8). A sign-out resets it, but for a new phrase: the server
  * ended the one that the person wrote down as it made this one, so it is the
  * only way back in. The sign-in screens show it ([left]) until another
- * network has signed in, whose person may be another one, and Settings where
+ * network signs in, whose person may be another one, and Settings where
  * the same network is signed in again; another network's never does.
  *
  * Not thread safe: driven from the main thread. Times come from `nowMillis`
@@ -129,7 +129,7 @@ class SeedphraseActions(
     // those of networks that another one signed in after: only their own Settings shows them
     private var kept: List<LeftSeedphrase> = emptyList()
 
-    // the network that is signed in, or was last
+    // the network that is signed in or signing in, or was last
     private var signedInNetworkId: String? = null
 
     // the network user may have changed: the screen reads it again
@@ -203,9 +203,13 @@ class SeedphraseActions(
         _phrase.value = null
     }
 
-    /** A network signed in: the sign-in screens show no other's phrase from here on. */
-    fun signedIn() {
-        val networkId = session.networkId()
+    /**
+     * A network signs in: the sign-in screens show no other's phrase from here
+     * on, though this sign-in may still fail and leave its person on them. A
+     * sign-in has no session yet and says whose it is, null where its token
+     * doesn't; a device that is up is its session's.
+     */
+    fun signedIn(networkId: String? = session.networkId()) {
         if (networkId != signedInNetworkId) {
             reset()
         }

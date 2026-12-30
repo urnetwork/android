@@ -8,6 +8,7 @@ import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -304,5 +305,71 @@ class SeedphraseActionsTest {
             actions.settingsOpened()
             assertEquals(new.seedphrase, actions.phrase.value)
         }
+    }
+
+    // a sign-in that the server let in may still fail, at its client or its
+    // device: its person stays on the sign-in screens with no session, and isn't
+    // shown the phrase of the account that was signed in before, whether it came
+    // before that or after; that account's own sign-in shows it again, also where
+    // it fails
+    @Test
+    fun aSignInThatFailsDoesntBringAnotherNetworksPhraseBack() {
+        for (comesLate in listOf(false, true)) {
+            for (failed in listOf("two", null)) {
+                val held = mutableListOf<(SeedphraseAnswer) -> Unit>()
+                var session: String? = "one"
+                val actions = SeedphraseActions(object : SeedphraseSession {
+                    override fun hasNetworkCredential() = true
+                    override fun generate(done: (SeedphraseAnswer) -> Unit) { held += done }
+                    override fun regenerate(done: (SeedphraseAnswer) -> Unit) { held += done }
+                    override fun hasSeedphrase(done: (Boolean?) -> Unit) {}
+                    override fun networkId() = session
+                }, classifier) { 0L }
+                val new = LeftSeedphrase("one", "abandon ability able")
+                val answer = { held.single()(SeedphraseAnswer.Phrase(new.seedphrase)) }
+
+                actions.signedIn("one")
+                actions.regenerate()
+                actions.reset()
+                session = null
+                if (!comesLate) {
+                    answer()
+                    assertEquals(listOf(new), actions.left.value)
+                }
+
+                actions.signedIn(failed)
+                assertEquals(emptyList<LeftSeedphrase>(), actions.left.value)
+                if (comesLate) {
+                    answer()
+                }
+                assertEquals(emptyList<LeftSeedphrase>(), actions.left.value)
+
+                actions.signedIn("one")
+                assertEquals(listOf(new), actions.left.value)
+            }
+        }
+    }
+
+    // the same account signs in again while its phrase is being made or shown:
+    // neither ends
+    @Test
+    fun theSameNetworksSignInEndsNothing() {
+        val held = mutableListOf<(SeedphraseAnswer) -> Unit>()
+        val actions = SeedphraseActions(object : SeedphraseSession {
+            override fun hasNetworkCredential() = true
+            override fun generate(done: (SeedphraseAnswer) -> Unit) { held += done }
+            override fun regenerate(done: (SeedphraseAnswer) -> Unit) { held += done }
+            override fun hasSeedphrase(done: (Boolean?) -> Unit) {}
+            override fun networkId() = "one"
+        }, classifier) { 0L }
+
+        actions.signedIn("one")
+        actions.regenerate()
+        actions.signedIn("one")
+        assertTrue(actions.regenerating.value)
+        held.single()(SeedphraseAnswer.Phrase("abandon ability able"))
+        actions.signedIn("one")
+        assertEquals("abandon ability able", actions.phrase.value)
+        assertEquals(emptyList<LeftSeedphrase>(), actions.left.value)
     }
 }
