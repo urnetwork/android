@@ -44,3 +44,21 @@ func TestStorageMoveReadsItsEnclaveWhenUnlockComes(t *testing.T) {
 		}
 	}
 }
+
+// Move storage stands where the storage has to leave a computer: on the card of an enclave that soon can't hold it, over
+// Storage and over a session, and in the Delete sheet of a cloud machine that holds it. No move stands there yet, so the
+// move's page has to look for a device that can take it (DESIGN-UI ST13, ST15, D-UI-11). Opened for nothing, it said
+// "Nothing to move". A move that runs already is shown all the same.
+func TestMoveStorageOffersTheDevicesThatCanTakeIt(t *testing.T) {
+	for _, one := range []struct{ file, what, want string }{
+		{"StorageScreen.kt", "the enclave's card over Storage", `storageEnclaveNotice(enclave, links.cloudMachine, links.moveToDevice)`},
+		{"../../MainNavHost.kt", "Storage's way to another device", `moveToDevice = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },`},
+		{"../../MainNavHost.kt", "the Delete sheet of a cloud machine", `navController.navigate(Route.CloudSetup(CloudEntry.of(kindId).name, key)) }, moveStorage = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },`},
+		{"../../bot/run/BotRunNavigation.kt", "the enclave's card over a session", `storageMove = { navigate(Route.StorageMove(MOVE_TO_DEVICE)) },`},
+		{"StorageMoveScreen.kt", "the search for a device", `MOVE_TO_DEVICE -> controller?.lookForDevice()`},
+	} {
+		if !strings.Contains(storageMoveEnclaveRead(t, one.file), one.want) {
+			t.Errorf("%s doesn't have %s: %s", one.file, one.what, one.want)
+		}
+	}
+}

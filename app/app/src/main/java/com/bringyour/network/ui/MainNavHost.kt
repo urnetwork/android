@@ -3354,7 +3354,6 @@ fun MainNavContent(
                                 chooseIndexer = burnerStoreAction(),
                                 cloudMachines = { navController.navigate(Route.CloudMachines()) },
                                 cloudMachine = { navController.navigate(Route.CloudMachines(it)) },
-                                move = { navController.navigate(Route.StorageMove()) },
                                 moveToHosted = { navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) },
                                 moveHome = { navController.navigate(Route.StorageMove(MOVE_HOME)) },
                                 moveToDevice = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
@@ -3526,7 +3525,8 @@ fun MainNavContent(
                             openKey = entry.toRoute<Route.CloudMachines>().key,
                             links = CloudMachineLinks(
                                 setup = { key, kindId -> navController.navigate(Route.CloudSetup(CloudEntry.of(kindId).name, key)) },
-                                moveStorage = { navController.navigate(Route.StorageMove()) },
+                                // off the machine that is to be deleted: no move stands yet
+                                moveStorage = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
                             ),
                             onBack = { navController.popBackStack() },
                         )

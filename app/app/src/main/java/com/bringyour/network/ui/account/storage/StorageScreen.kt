@@ -75,8 +75,6 @@ internal class StorageLinks(
     val cloudMachines: () -> Unit = {},
     // one of those machines, by its key
     val cloudMachine: (key: String) -> Unit = {},
-    // the page of the storage's moves
-    val move: () -> Unit = {},
     // moves this network's storage to URnetwork, as Pro includes it
     val moveToHosted: () -> Unit = {},
     // moves it to this phone, or to another of the person's devices
@@ -173,7 +171,7 @@ internal fun StorageScreen(
         onExportOpened = onExportOpened,
         wantedPage = wantedPage,
         onPageOpened = onPageOpened,
-        enclave = storageEnclaveNotice(enclave, links.cloudMachine, links.move),
+        enclave = storageEnclaveNotice(enclave, links.cloudMachine, links.moveToDevice),
     ) { row, new, close -> RepositoryPage(viewModel, row, new, close) }
 }
 
