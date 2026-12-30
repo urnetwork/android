@@ -484,7 +484,7 @@ private fun AmplifierRows(models: ProgramModels, making: Boolean, links: Program
         KitRow(
             title = attempts,
             supporting = stringResource(R.string.amp_parallel_line),
-            end = if (making) KitEnd.Busy(attempts) else KitEnd.Switch(on) { onAsk(ProgramAsk.Attempts(it)) },
+            end = KitEnd.Switch(on, onChange = { onAsk(ProgramAsk.Attempts(it)) }, busy = making),
         )
     }
     KitRow(

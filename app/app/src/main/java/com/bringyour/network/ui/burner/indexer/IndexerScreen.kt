@@ -281,8 +281,8 @@ private fun SavedMailRows(shared: Boolean, ui: IndexerUi, actions: IndexerAction
         supporting = stringResource(if (shared) R.string.burner_indexer_mail_shared else R.string.burner_indexer_mail_allow_line),
         supportingLines = KIT_WHOLE,
         // let in only where it is known who can read it there, and taken back without that
-        enabled = (ui.canShareMail || shared && ui.canChange) && !ui.mailboxTask.running,
-        end = if (ui.mailboxTask.running) KitEnd.Busy(title) else KitEnd.Switch(shared, actions::reviewMailbox),
+        enabled = ui.canShareMail || shared && ui.canChange,
+        end = KitEnd.Switch(shared, actions::reviewMailbox, busy = ui.mailboxTask.running),
     )
     indexerTaskWords(ui.mailboxTask)?.let { KitRow(title = it) }
 }
@@ -329,8 +329,8 @@ private fun MachineRows(
                 stringResource(R.string.burner_indexer_reserved, dateText(machine.reservedUntilMillis))
             },
             supportingLines = 3,
-            enabled = ui.canChange && !busy,
-            end = KitEnd.Switch(machine.reserveRenews) { on -> actions.setReserve(machine.enclaveId, on) },
+            enabled = ui.canChange,
+            end = KitEnd.Switch(machine.reserveRenews, onChange = { on -> actions.setReserve(machine.enclaveId, on) }, busy = busy && ui.canChange),
         )
     }
     KitRow(
@@ -402,8 +402,7 @@ private fun SearchRow(device: SearchDevice, ui: IndexerUi, actions: IndexerActio
         enabled = ui.searchRead.shown.stale == KitStale.None,
         end = when {
             device.own -> KitEnd.None
-            device.task.running -> KitEnd.Busy(device.name)
-            else -> KitEnd.Switch(device.allowed) { allow -> actions.allowSearch(device.memberId, allow) }
+                        else -> KitEnd.Switch(device.allowed, onChange = { allow -> actions.allowSearch(device.memberId, allow) }, busy = device.task.running)
         },
     )
 }

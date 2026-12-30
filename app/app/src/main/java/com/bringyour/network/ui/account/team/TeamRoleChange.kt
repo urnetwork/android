@@ -147,8 +147,7 @@ internal fun TeamRoleChangeContent(change: TeamRoleChangeUi, actions: TeamRoleCh
                 KitRow(
                     title = stringResource(teamRole(role)),
                     titleLines = KIT_WHOLE,
-                    end = KitEnd.Choice(role == change.toRoleId),
-                    enabled = !change.sending,
+                    end = KitEnd.Choice(role == change.toRoleId, busy = change.sending),
                     onClick = { actions.choose(change.id, role) },
                 )
             }
@@ -199,7 +198,7 @@ internal fun TeamKeysLoss(losses: List<InboxKeysLoss>, asks: Boolean, loses: Boo
     if (losses.isEmpty() && !asks) return
     KitSectionTitle(stringResource(R.string.team_loses_title))
     InboxKeysLosses(losses)
-    if (asks) KitGroup { KitRow(title = yes, end = KitEnd.Switch(loses, onChange), enabled = enabled) }
+    if (asks) KitGroup { KitRow(title = yes, end = KitEnd.Switch(loses, onChange, busy = !enabled)) }
 }
 
 /** What a signature made on this device did: the change is in force ([done]), or it waits for other admins or for a connection. */

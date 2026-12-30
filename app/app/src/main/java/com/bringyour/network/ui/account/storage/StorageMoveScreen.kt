@@ -312,8 +312,7 @@ internal fun StorageMoveFrame(
                                     KitRow(
                                         title = choiceWords(id),
                                         supporting = choiceMeans(id, clash, move),
-                                        end = KitEnd.Choice(id == choiceId),
-                                        enabled = idle,
+                                        end = KitEnd.Choice(id == choiceId, busy = !idle),
                                         onClick = { choiceId = id },
                                     )
                                 }
@@ -390,8 +389,8 @@ private fun moveFoot(move: Move, buttons: List<ShownButton>, idle: Boolean, busy
 private fun PlaceRow(place: MovePlace, chosen: Boolean, idle: Boolean, onChoose: () -> Unit) = KitRow(
     title = placeName(place),
     supporting = if (place.heardAtMillis <= 0L) null else stringResource(R.string.storage_move_heard, waitingTime(place.heardAtMillis)),
-    end = KitEnd.Choice(chosen),
-    enabled = idle && place.blockedId.isEmpty(),
+    end = KitEnd.Choice(chosen, busy = !idle && place.blockedId.isEmpty()),
+    enabled = place.blockedId.isEmpty(),
     onClick = onChoose,
     leading = {
         when {

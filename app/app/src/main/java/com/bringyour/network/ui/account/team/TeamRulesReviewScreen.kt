@@ -307,7 +307,7 @@ internal fun TeamWarningRows(warnings: List<TeamWarning>, needsUnderstood: Boole
             leading = { KitDotMark(KitDot.Caution) },
         )
     }
-    if (needsUnderstood) KitRow(stringResource(R.string.bot_run_understand), end = KitEnd.Switch(understood, onUnderstood), enabled = enabled)
+    if (needsUnderstood) KitRow(stringResource(R.string.bot_run_understand), end = KitEnd.Switch(understood, onUnderstood, busy = !enabled))
 }
 
 private fun KitColumnScope.effects(key: String, heading: String, effects: List<TeamEffect>) {

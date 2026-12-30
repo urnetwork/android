@@ -197,8 +197,7 @@ private fun KitColumnScope.newGroupForm(ui: NewGroupUi, actions: NewGroupActions
     group("private") {
         KitRow(
             title = stringResource(R.string.burner_group_private),
-            enabled = !ui.form.creating,
-            end = KitEnd.Switch(ui.isPrivate, actions::setPrivate),
+            end = KitEnd.Switch(ui.isPrivate, actions::setPrivate, busy = ui.form.creating),
         )
     }
     block("line") { KitNote(stringResource(R.string.burner_group_new_line)) }

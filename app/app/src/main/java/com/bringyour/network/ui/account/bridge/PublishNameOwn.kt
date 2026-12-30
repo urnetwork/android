@@ -49,9 +49,10 @@ internal fun PublishNameDomain(form: PublishNameFormUi, enabled: Boolean, action
         if (form.networkHost.isEmpty()) return
         KitSectionTitle(stringResource(R.string.publish_name_domain))
         KitChoice(
-            (listOf("") + form.domains).map { KitOption(it, pageAddress(it.ifEmpty { form.networkHost }), enabled = enabled) },
+            (listOf("") + form.domains).map { KitOption(it, pageAddress(it.ifEmpty { form.networkHost })) },
             form.domain,
             onSelect = actions::setDomain,
+            busy = !enabled,
         )
         return
     }
@@ -71,13 +72,13 @@ internal fun PublishNameDomain(form: PublishNameFormUi, enabled: Boolean, action
 /** How the domain's records lead here, and who can get certificates for the address with that. */
 @Composable
 internal fun PublishNameWay(form: PublishNameFormUi, enabled: Boolean, actions: PublishNamesActions) {
-    val options = form.recordWayIds.mapNotNull { id -> publishNameWay(id)?.let { KitOption(id, stringResource(it), enabled = enabled) } }
+    val options = form.recordWayIds.mapNotNull { id -> publishNameWay(id)?.let { KitOption(id, stringResource(it)) } }
     if (options.isEmpty()) return
     KitSectionTitle(stringResource(R.string.publish_name_way))
     if (options.size == 1) {
         KitGroup { KitRow(title = options.single().label) }
     } else {
-        KitChoice(options, form.recordWayId, onSelect = actions::setRecordWay)
+        KitChoice(options, form.recordWayId, onSelect = actions::setRecordWay, busy = !enabled)
     }
     PublishNameWayNote(form.recordWayId, form.host.ifEmpty { form.domain })
 }

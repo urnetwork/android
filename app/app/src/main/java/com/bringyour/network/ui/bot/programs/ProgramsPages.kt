@@ -607,6 +607,7 @@ private fun rememberMemorySwitch(pages: BotPageViewModel, routes: ProgramsRoutes
     return MemorySwitch(
         enabled = ui.enabled.takeIf { ui.hasSwitch },
         canAct = ui.canAct,
+        acts = ui.actId.isNotEmpty(),
         onEnabled = { on -> memory.controller?.setEnabled(on) },
         onOpen = routes::memory,
     )

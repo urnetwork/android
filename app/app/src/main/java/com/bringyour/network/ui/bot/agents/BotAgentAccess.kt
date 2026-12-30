@@ -159,7 +159,7 @@ private fun AgentShownRow(page: TeamAgentPage, actions: BotAgentAccessActions) {
         title = words,
         titleLines = KIT_WHOLE,
         supporting = stringResource(if (page.shown) R.string.agent_access_for_team_on else R.string.agent_access_for_team_off),
-        end = if (page.isChanging) KitEnd.Busy(words) else KitEnd.Switch(page.shown, actions::setShown),
+        end = KitEnd.Switch(page.shown, actions::setShown, busy = page.isChanging),
     )
 }
 

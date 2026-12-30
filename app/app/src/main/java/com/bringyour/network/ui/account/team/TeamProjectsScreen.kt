@@ -246,17 +246,17 @@ internal fun TeamProjectAskContent(ask: TeamProjectAsk, actions: TeamProjectsAct
     val reason = rememberKitFormText(ask.reason)
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
         repoAnsweredOn(ask.project?.answeredOnName.orEmpty())?.let { KitNote(it) }
-        val ways = ask.accessIds.mapNotNull { id -> repoAccessWord(id)?.let { KitOption(id, stringResource(it), enabled = enabled) } }
+        val ways = ask.accessIds.mapNotNull { id -> repoAccessWord(id)?.let { KitOption(id, stringResource(it), enabled = ask.project != null) } }
         if (1 < ways.size) {
-            Labeled(stringResource(R.string.approval_field_access)) { KitChoice(ways, ask.accessId, onSelect = { actions.setAccess(ask.id, it) }) }
+            Labeled(stringResource(R.string.approval_field_access)) { KitChoice(ways, ask.accessId, onSelect = { actions.setAccess(ask.id, it) }, busy = ask.sending) }
         } else {
             repoAccessWord(ask.accessId)?.let { way ->
                 KitGroup { KitRow(stringResource(R.string.approval_field_access), end = KitEnd.Value(stringResource(way))) }
             }
         }
-        val times = ask.hourChoices.mapNotNull { hours -> repoAccessHours(hours)?.let { KitOption(hours, stringResource(it), enabled = enabled) } }
+        val times = ask.hourChoices.mapNotNull { hours -> repoAccessHours(hours)?.let { KitOption(hours, stringResource(it), enabled = ask.project != null) } }
         Labeled(stringResource(R.string.repo_access_how_long), stringResource(R.string.repo_access_shorter)) {
-            KitChoice(times, ask.hours, onSelect = { actions.setHours(ask.id, it) })
+            KitChoice(times, ask.hours, onSelect = { actions.setHours(ask.id, it) }, busy = ask.sending)
         }
         URTextInput(
             value = reason.field,

@@ -117,9 +117,9 @@ internal fun KitColumnScope.accessTimes(access: ApprovalAccess, title: String, a
         if (!offers || times.isEmpty()) {
             KitRow(asked, titleLines = KIT_WHOLE)
         } else {
-            KitRow(asked, titleLines = KIT_WHOLE, end = KitEnd.Choice(access.hours == 0L), enabled = enabled, onClick = { onHours(0) })
+            KitRow(asked, titleLines = KIT_WHOLE, end = KitEnd.Choice(access.hours == 0L, busy = !enabled), onClick = { onHours(0) })
             for ((hours, words) in times) {
-                KitRow(stringResource(words), end = KitEnd.Choice(access.hours == hours), enabled = enabled, onClick = { onHours(hours) })
+                KitRow(stringResource(words), end = KitEnd.Choice(access.hours == hours, busy = !enabled), onClick = { onHours(hours) })
             }
         }
     }

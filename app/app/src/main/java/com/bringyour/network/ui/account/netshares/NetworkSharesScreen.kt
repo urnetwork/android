@@ -271,8 +271,7 @@ private fun NetworkShareDraftPage(ui: NetworkSharesUi, draft: NetworkShareDraftU
                 KitRow(
                     title = targetName(target),
                     supporting = targetLine(target),
-                    end = KitEnd.Switch(target.isOn) { actions.setTarget(target.key, it) },
-                    enabled = !draft.isMaking,
+                    end = KitEnd.Switch(target.isOn, onChange = { actions.setTarget(target.key, it) }, busy = draft.isMaking),
                 )
             }
         }

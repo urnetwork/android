@@ -168,8 +168,8 @@ internal fun ColumnScope.EditInboxContent(ui: InboxEditUi?, host: SidecarHostSta
             KitGroup {
                 KitRow(
                     title = stringResource(R.string.burner_inbox_in_all),
-                    end = KitEnd.Switch(ui.inAllInboxes, actions::setInAllInboxes),
-                    enabled = enabled,
+                    end = KitEnd.Switch(ui.inAllInboxes, actions::setInAllInboxes, busy = ui.task.running && ui.canEdit),
+                    enabled = ui.canEdit,
                 )
             }
         }

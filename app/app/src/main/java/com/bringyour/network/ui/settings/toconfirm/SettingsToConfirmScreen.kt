@@ -149,16 +149,17 @@ private fun SettingRows(row: SettingToConfirmRow, enabled: Boolean, onChoose: (S
             KitGroup { KitRow(label, titleLines = KIT_WHOLE, supporting = why) }
             KitChoice(
                 listOfNotNull(
-                    KitOption(Sdk.SidecarSettingChoiceKeep, stringResource(R.string.settings_confirm_yours), settingValueWords(setting.key, setting.value), enabled),
+                    KitOption(Sdk.SidecarSettingChoiceKeep, stringResource(R.string.settings_confirm_yours), settingValueWords(setting.key, setting.value)),
                     setting.theirs?.let {
                         KitOption(
                             Sdk.SidecarSettingChoiceTheirs, stringResource(R.string.settings_confirm_theirs, removedDevice(setting)),
-                            settingValueWords(setting.key, it), enabled,
+                            settingValueWords(setting.key, it),
                         )
                     },
                 ),
                 selected = row.choice,
                 onSelect = onChoose,
+                busy = !enabled,
             )
         }
         return
@@ -170,9 +171,8 @@ private fun SettingRows(row: SettingToConfirmRow, enabled: Boolean, onChoose: (S
                 label,
                 titleLines = KIT_WHOLE,
                 supporting = listOfNotNull(if (isText) null else settingValueWords(setting.key, setting.value), why).joinToString("\n").ifEmpty { null },
-                end = KitEnd.Choice(kept),
+                end = KitEnd.Choice(kept, busy = !enabled),
                 selected = kept,
-                enabled = enabled,
                 onClick = { onChoose(if (kept) Sdk.SidecarSettingChoiceNone else Sdk.SidecarSettingChoiceKeep) },
             )
         }

@@ -156,24 +156,21 @@ private fun KitColumnScope.planGroup(plan: PersonalPlanUi, ui: PersonalPlansUi, 
             KitRow(
                 stringResource(R.string.plans_background),
                 titleLines = KIT_WHOLE,
-                enabled = free,
-                end = KitEnd.Switch(plan.background) { actions.setBackground(plan.key, it) },
+                end = KitEnd.Switch(plan.background, onChange = { actions.setBackground(plan.key, it) }, busy = !free),
             )
         }
         if (plan.canSetLimitWait) {
             KitRow(
                 stringResource(R.string.plans_wait_limit),
                 titleLines = KIT_WHOLE,
-                enabled = free,
-                end = KitEnd.Switch(plan.waitAtLimit) { actions.setLimitWait(plan.key, it) },
+                end = KitEnd.Switch(plan.waitAtLimit, onChange = { actions.setLimitWait(plan.key, it) }, busy = !free),
             )
         }
         plan.apps.forEach { app ->
             KitRow(
                 app.name,
                 supporting = stringResource(R.string.plans_gateway_title),
-                enabled = free,
-                end = KitEnd.Switch(app.allowed) { actions.setAllowed(plan.key, app.harness, it) },
+                end = KitEnd.Switch(app.allowed, onChange = { actions.setAllowed(plan.key, app.harness, it) }, busy = !free),
             )
         }
     }

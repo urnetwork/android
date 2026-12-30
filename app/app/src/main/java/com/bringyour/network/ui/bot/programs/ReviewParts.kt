@@ -79,7 +79,7 @@ private fun ReviewAskCard(ask: ReviewAsk, enabled: Boolean, onAccept: (Boolean) 
     )
     val agents = ask.agents.map(::untrusted).takeIf { it.isNotEmpty() }?.let { ListFormatter.getInstance(locale).format(it) }
     if (ask.disclosure == null) SentenceRow(title, agents) else DisclosureCardText(kitFacts(title, agents).orEmpty(), ask.disclosure)
-    if (!ask.unread) KitRow(title = stringResource(R.string.programs_accept), end = KitEnd.Switch(ask.accepted, onAccept), enabled = enabled)
+    if (!ask.unread) KitRow(title = stringResource(R.string.programs_accept), end = KitEnd.Switch(ask.accepted, onAccept, busy = !enabled))
 }
 
 /** A disclosure whole on one card, in the policy's words and order, and last which edition it is. */

@@ -212,8 +212,9 @@ internal fun CreateNetworkInstantContent(
                 TermsCheckbox(
                     checked = termsAgreed,
                     onCheckChanged = onTermsAgreedChanged,
-                    enabled = !inProgress && !detailsLocked,
+                    enabled = !detailsLocked,
                     checkboxModifier = Modifier.testTag(ACCEPTANCE_INSTANT_TERMS_TAG),
+                    busy = inProgress && !detailsLocked,
                 )
 
                 Spacer(modifier = Modifier.height(KitSpace.m))
@@ -221,7 +222,8 @@ internal fun CreateNetworkInstantContent(
                 ProductUpdatesOptOutRow(
                     checked = productUpdates,
                     onCheckedChanged = onProductUpdatesChanged,
-                    enabled = !inProgress && !detailsLocked,
+                    enabled = !detailsLocked,
+                    busy = inProgress && !detailsLocked,
                 )
 
                 // the switch's 48 dp touch target fills the rest

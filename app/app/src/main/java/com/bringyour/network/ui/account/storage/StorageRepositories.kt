@@ -269,8 +269,7 @@ internal fun RepositoryFormContent(ui: RepositoriesUi, form: RepositoryForm, act
             KitRow(
                 title = stringResource(R.string.storage_repository_for_team),
                 supporting = stringResource(R.string.storage_repository_for_team_note),
-                end = KitEnd.Switch(form.forTeam) { form.forTeam = it },
-                enabled = !ui.making,
+                end = KitEnd.Switch(form.forTeam, onChange = { form.forTeam = it }, busy = ui.making),
             )
         }
     }

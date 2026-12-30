@@ -156,7 +156,7 @@ private fun KitColumnScope.back(
             val waits = ui.actId.isNotEmpty()
             if (ui.rows.any { it.canChoose }) {
                 group("all") {
-                    KitRow(stringResource(R.string.burner_all), enabled = !waits, end = KitEnd.Switch(ui.allChosen, actions::chooseAll))
+                    KitRow(stringResource(R.string.burner_all), end = KitEnd.Switch(ui.allChosen, actions::chooseAll, busy = waits))
                 }
             }
             if (0 < ui.leftOutCount) block("left-out") { StorageLeftOut() }
@@ -248,10 +248,9 @@ private fun BackRow(row: StorageBackRow, waits: Boolean, busy: Boolean, actions:
     KitRow(
         title = name,
         supporting = kitFacts(backState(row), if (row.asName.isEmpty()) null else stringResource(R.string.storage_back_as, pageName(row.asName))),
-        enabled = row.canChoose && (!waits || busy),
+        enabled = row.canChoose,
         end = when {
-            busy -> KitEnd.Busy(name)
-            row.canChoose -> KitEnd.Switch(row.chosen) { actions.choose(row.key, it) }
+                        row.canChoose -> KitEnd.Switch(row.chosen, onChange = { actions.choose(row.key, it) }, busy = waits && row.canChoose)
             else -> KitEnd.None
         },
     )

@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.ui.components.FocusRingOutset
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.components.pendingForLong
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.ButtonBlueHover
@@ -69,7 +70,10 @@ internal fun KitCheckBox(
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    // a save or a read on its way: it stays as it looks, takes no press, and after a second is a spinner
+    busy: Boolean = false,
 ) {
+    val pending = pendingForLong(busy)
     val interactionSource = remember { MutableInteractionSource() }
     val isHovered by interactionSource.collectIsHoveredAsState()
     val isPressed by interactionSource.collectIsPressedAsState()
@@ -99,7 +103,7 @@ internal fun KitCheckBox(
                             role = Role.Checkbox,
                             interactionSource = interactionSource,
                             indication = null,
-                            onValueChange = onCheckedChange,
+                            onValueChange = { if (!busy) onCheckedChange(it) },
                         )
                 }
             ),
@@ -107,7 +111,8 @@ internal fun KitCheckBox(
     ) {
         val off = ControlOff
         val washColor = TextPrimary.copy(alpha = wash)
-        Box(
+        if (pending) KitSpinner(null)
+        if (!pending) Box(
             Modifier
                 .focusRing(shape = KitShape.inner, outset = FocusRingOutset)
                 .size(BoxSide)
@@ -134,9 +139,10 @@ internal fun KitCheckBox(
 
 /** The check at the end of the chosen row. The space stays where it isn't chosen. */
 @Composable
-internal fun KitChoiceMark(chosen: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true) {
-    Box(modifier.size(KitSpace.icon).alpha(if (enabled) 1f else KIT_DISABLED)) {
-        if (chosen) Icon(Icons.Filled.Check, contentDescription = null, tint = BlueMedium)
+internal fun KitChoiceMark(chosen: Boolean, modifier: Modifier = Modifier, enabled: Boolean = true, busy: Boolean = false) {
+    val pending = pendingForLong(busy)
+    Box(modifier.size(KitSpace.icon).alpha(if (enabled || busy) 1f else KIT_DISABLED), contentAlignment = Alignment.Center) {
+        if (chosen && pending) KitSpinner(null) else if (chosen) Icon(Icons.Filled.Check, contentDescription = null, tint = BlueMedium)
     }
 }
 

@@ -366,8 +366,7 @@ private fun KitColumnScope.offer(ui: TeamPlanUi, actions: TeamPlanActions) {
             KitRow(
                 title = teamTerm(term.id).orEmpty(),
                 supporting = teamTermPrices(term).joinToString("\n"),
-                end = if (only) KitEnd.None else KitEnd.Choice(term.chosen),
-                enabled = !ui.button.busy,
+                end = if (only) KitEnd.None else KitEnd.Choice(term.chosen, busy = ui.button.busy),
                 onClick = if (only) null else ({ actions.chooseTerm(term.id) }),
             )
         }

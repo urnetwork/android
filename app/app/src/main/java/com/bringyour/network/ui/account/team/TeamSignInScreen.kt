@@ -442,7 +442,7 @@ private fun TeamProviderSheet(form: TeamProviderFormUi, keys: TeamSignInKeysUi, 
                 },
             )
         },
-    ) { TeamProviderFields(form, enabled = !sending && !over, actions, keys, change) }
+    ) { TeamProviderFields(form, enabled = !sending && !over, actions, keys, change, sending = sending && !over) }
 }
 
 @Composable
@@ -452,6 +452,8 @@ internal fun TeamProviderFields(
     actions: TeamSignInActions,
     keys: TeamSignInKeysUi = TeamSignInKeysUi(),
     change: TeamSignInChangeUi? = null,
+    // the form is being sent: the choice takes no press and doesn't fade
+    sending: Boolean = false,
 ) {
     var issuer by remember(form.id) { mutableStateOf(TextFieldValue(form.issuer)) }
     var clientId by remember(form.id) { mutableStateOf(TextFieldValue(form.clientId)) }
@@ -479,9 +481,10 @@ internal fun TeamProviderFields(
             enabled = enabled,
         )
         KitChoice(
-            options = form.auths.map { KitOption(it, stringResource(teamAuth(it)), enabled = enabled) },
+            options = form.auths.map { KitOption(it, stringResource(teamAuth(it)), enabled = enabled || sending) },
             selected = form.authId,
             onSelect = { actions.auth(form.id, it) },
+            busy = sending,
         )
         // the provider asks for the key first, so it is there before anything is typed
         if (form.needsKey) TeamSignInKeySection(keys, change, actions)

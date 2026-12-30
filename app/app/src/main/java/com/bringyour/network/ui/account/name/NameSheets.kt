@@ -180,7 +180,7 @@ internal fun NameObjectionForm(sheet: NameObjectionUi, working: Boolean, actions
     KitText(stringResource(R.string.name_object_line), KitType.body, TextPrimary, Modifier.padding(vertical = KitSpace.s))
     NameField(text, stringResource(R.string.name_object_text), note = nameLeftOver(sheet.leftOver), lines = 6, enabled = !working)
     NameField(links, stringResource(R.string.name_links), note = stringResource(R.string.name_links_line), lines = 4, keyboard = KeyboardType.Uri, enabled = !working)
-    NameDisclosureBox(accepted, { accepted = it }, enabled = !working)
+    NameDisclosureBox(accepted, { accepted = it }, busy = working)
     nameErrorWords(sheet.errorId)?.let { KitNote(it, Modifier.padding(top = KitSpace.s), KitTone.Danger) }
 }
 

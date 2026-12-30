@@ -922,7 +922,7 @@ private fun BridgeAccessFor(access: BridgeAccessUi, locale: Locale, onHours: (Lo
         } else {
             access.hourChoices.forEach { hours ->
                 val words = repoAccessHours(hours) ?: return@forEach
-                KitRow(stringResource(words), end = KitEnd.Choice(access.hours == hours), enabled = !working, onClick = { onHours(hours) })
+                KitRow(stringResource(words), end = KitEnd.Choice(access.hours == hours, busy = working), onClick = { onHours(hours) })
             }
         }
     }

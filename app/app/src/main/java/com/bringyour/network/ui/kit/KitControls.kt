@@ -470,6 +470,8 @@ internal fun <T> KitChoice(
     selected: T,
     onSelect: (T) -> Unit,
     modifier: Modifier = Modifier,
+    // a save on its way: nothing fades or takes a press
+    busy: Boolean = false,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val measurer = rememberTextMeasurer()
@@ -488,6 +490,7 @@ internal fun <T> KitChoice(
                 onSelect = { onSelect(options[it].key) },
                 modifier = Modifier.fillMaxWidth(),
                 enabled = { options[it].enabled },
+                busy = busy,
             ) { Text(options[it].label, maxLines = 1) }
         } else {
             KitGroup {
@@ -495,7 +498,7 @@ internal fun <T> KitChoice(
                     KitRow(
                         title = option.label,
                         supporting = option.detail,
-                        end = KitEnd.Choice(option.key == selected),
+                        end = KitEnd.Choice(option.key == selected, busy),
                         enabled = option.enabled,
                         onClick = { onSelect(option.key) },
                     )

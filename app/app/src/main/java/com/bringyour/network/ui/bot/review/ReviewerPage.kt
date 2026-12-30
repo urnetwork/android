@@ -112,12 +112,7 @@ internal fun ReviewerFrame(ui: ReviewerUi?, host: SidecarHostState, actions: Rev
                     KitRow(
                         title = stringResource(R.string.delivery_review_title),
                         supporting = if (choice == null) stringResource(R.string.programs_follows_default) else null,
-                        end = if (ui.review.reviewing) {
-                            KitEnd.Busy(stringResource(R.string.delivery_review_title))
-                        } else {
-                            KitEnd.Switch(on) { actions.choose(if (it) REVIEWER_AUTO else REVIEWER_NONE) }
-                        },
-                        enabled = !ui.review.acting,
+                        end = KitEnd.Switch(on, onChange = { actions.choose(if (it) REVIEWER_AUTO else REVIEWER_NONE) }, busy = ui.review.reviewing || ui.review.acting),
                     )
                     if (on) {
                         KitRow(

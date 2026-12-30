@@ -132,7 +132,8 @@ internal fun RulesFrame(
             KitColumn {
                 if (preview == null) error(ui?.errorId.orEmpty(), actions)
                 read(read.shown, words, onRetry = actions::refresh) {
-                    ui?.rules.orEmpty().forEach { rule(it, actions, open, openModels) }
+                    val anyWorks = ui?.rules.orEmpty().any { it.working }
+                    ui?.rules.orEmpty().forEach { rule(it, anyWorks, actions, open, openModels) }
                 }
             }
         }
@@ -140,7 +141,7 @@ internal fun RulesFrame(
 }
 
 /** One rule: its switch, what it does and never does, and what it did. */
-private fun KitColumnScope.rule(rule: MailRuleUi, actions: RulesActions, open: (BurnerRoute) -> Unit, openModels: () -> Unit) {
+private fun KitColumnScope.rule(rule: MailRuleUi, others: Boolean, actions: RulesActions, open: (BurnerRoute) -> Unit, openModels: () -> Unit) {
     val name = mailRuleName(rule.id) ?: return
     group("rule:" + rule.id) {
         val title = stringResource(name)
@@ -151,7 +152,7 @@ private fun KitColumnScope.rule(rule: MailRuleUi, actions: RulesActions, open: (
                 if (rule.lastRunMillis == 0L) null else stringResource(R.string.burner_rule_last_run, pageTime(rule.lastRunMillis)),
             ),
             // turning it on asks first, with the lists it would leave
-            end = if (rule.working) KitEnd.Busy(title) else KitEnd.Switch(rule.on) { if (it) actions.preview(rule.id) else actions.turnOff(rule.id) },
+            end = KitEnd.Switch(rule.on, onChange = { if (it) actions.preview(rule.id) else actions.turnOff(rule.id) }, busy = rule.working || others && rule.notHereId.isEmpty()),
             enabled = if (rule.on) rule.canTurnOff else rule.canTurnOn,
         )
         // what it would leave now, as the switch shows it before it is turned on
@@ -238,8 +239,7 @@ private fun RulePreview(preview: MailRulePreviewUi, errorId: String, host: Sidec
                             pageAddress(list.address).takeIf { list.name.isNotEmpty() && list.address.isNotEmpty() },
                             pluralStringResource(R.plurals.burner_rule_sender_line, list.messageCount, list.messageCount, pageDate(list.lastMillis)),
                         ).joinToString("\n"),
-                        end = KitEnd.Switch(list.leave) { actions.leave(list.key, it) },
-                        enabled = !preview.working,
+                        end = KitEnd.Switch(list.leave, onChange = { actions.leave(list.key, it) }, busy = preview.working),
                         // what its switch does, to a screen reader: the title is the list's
                         modifier = Modifier.semantics { onClick(leave, null) },
                     )

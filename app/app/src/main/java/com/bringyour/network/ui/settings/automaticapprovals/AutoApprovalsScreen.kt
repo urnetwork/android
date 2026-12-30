@@ -190,7 +190,7 @@ private fun AutoApprovalsPage(
                 read(read.shown, words, onRetry = actions::refresh, skeletonRows = 2) {
                     // before the choice, so that nobody turns on what can't work here
                     if (check.isSaid) block("check") { SafetyCheckPart(check, actions) }
-                    block("mode") { KitChoice(options, ui?.shownMode.orEmpty(), actions::choose) }
+                    block("mode") { KitChoice(options, ui?.shownMode.orEmpty(), actions::choose, busy = ui?.saves == true) }
                     elsewhere?.let { note(it, key = "elsewhere") }
                     refused?.let { note(it, key = "refused") }
                 }
@@ -211,19 +211,22 @@ private val noneApproved = KitWindow<AutoApproved>(emptyList(), KitNewest.First)
 // the choice moves with the person's tap, before its change is saved
 private val AutoApprovalsUi.shownMode: String get() = changingToId.ifEmpty { modeId }
 
+private val AutoApprovalsUi.saves: Boolean get() = saving || changingToId.isNotEmpty()
+
 @Composable
 private fun autoApprovalModes(ui: AutoApprovalsUi?): List<KitOption<String>> = listOf(
     KitOption(
         Sdk.SidecarAutoApprovalAsk,
         stringResource(R.string.settings_auto_approval_ask),
         detail = stringResource(R.string.auto_approvals_ask_detail),
-        enabled = ui?.canChange == true,
+        // one that is off only while the choice is saved doesn't look it
+        enabled = ui?.canChange == true || ui?.saves == true,
     ),
     KitOption(
         Sdk.SidecarAutoApprovalAuto,
         stringResource(R.string.auto),
         detail = stringResource(if (ui?.autoOffered == true) R.string.auto_approvals_auto_detail else R.string.auto_approvals_not_offered),
-        enabled = ui?.canChange == true && ui.autoOffered,
+        enabled = (ui?.canChange == true || ui?.saves == true) && ui.autoOffered,
     ),
 )
 

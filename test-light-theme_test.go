@@ -976,7 +976,7 @@ func TestLightThemeAppearanceRow(t *testing.T) {
 		".border(KitSpace.hairline, ControlOutline, KitShape.small)",
 		".selectableGroup(),",
 		".background(if (chosen) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)",
-		".selectable(selected = chosen, enabled = enabled(index), role = Role.RadioButton) { onSelect(index) }",
+		".selectable(selected = chosen, enabled = enabled(index), role = Role.RadioButton) { if (!busy) onSelect(index) }",
 		"if (chosen && check) Icon(Icons.Filled.Check,",
 		"ProvideTextStyle(KitType.detail.copy(color = TextPrimary)) { label(index) }",
 	} {

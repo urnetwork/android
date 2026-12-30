@@ -122,7 +122,7 @@ internal fun NameCaseFrame(ui: NameCaseUi?, actions: NameCaseActions, onBack: ()
                         keyboard = KeyboardType.Uri,
                         enabled = !ui.working,
                     )
-                    NameDisclosureBox(accepted, { accepted = it }, enabled = !ui.working)
+                    NameDisclosureBox(accepted, { accepted = it }, busy = ui.working)
                     KitButton(
                         KitAction(stringResource(if (appeals) R.string.name_case_send_appeal else R.string.name_case_send_answer), enabled = ui.canSend) { actions.send(ui.writesId) },
                         KitWeight.Primary,

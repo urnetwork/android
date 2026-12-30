@@ -42,20 +42,24 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import com.bringyour.network.R
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.focusRing
+import com.bringyour.network.ui.components.pendingForLong
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.ConnectShapeHover
 import com.bringyour.network.ui.theme.MainBorderBase
@@ -98,10 +102,13 @@ internal sealed interface KitEnd {
     data class Chip(val text: String, val tone: KitTone = KitTone.Neutral) : KitEnd
 
     /** The row is a switch: a tap anywhere on it changes it. */
-    data class Switch(val checked: Boolean, val onChange: (Boolean) -> Unit) : KitEnd
+    data class Switch(val checked: Boolean, val onChange: (Boolean) -> Unit, val busy: Boolean) : KitEnd {
+        /** [busy] is a save or a read on its way: the switch stays as it looks, takes no press, and after a second is a spinner. */
+        constructor(checked: Boolean, onChange: (Boolean) -> Unit) : this(checked, onChange, false)
+    }
 
     /** The row is one of a choice of one: a check on the chosen. */
-    data class Choice(val chosen: Boolean) : KitEnd
+    data class Choice(val chosen: Boolean, val busy: Boolean = false) : KitEnd
 
     /** One text action. On a row with no tap of its own the whole row does it. */
     data class Act(val action: KitAction) : KitEnd
@@ -160,11 +167,24 @@ internal fun KitRow(
     onClick: (() -> Unit)? = null,
     leading: (@Composable () -> Unit)? = null,
 ) {
+    // a row that is off only while a save or a read runs looks as it did and takes no press
+    val busy = (end is KitEnd.Switch && end.busy) || (end is KitEnd.Choice && end.busy)
+    val available = enabled || busy
+    val pending = pendingForLong(busy)
+    val loading = stringResource(R.string.loading)
+    val checkedWords = if (end is KitEnd.Switch) stringResource(if (end.checked) R.string.on else R.string.off) else null
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .then(
+                if (pending) {
+                    Modifier.semantics { stateDescription = listOfNotNull(checkedWords, loading).joinToString(", ") }
+                } else {
+                    Modifier
+                }
+            )
             .then(if (selected) Modifier.background(ConnectShapeHover).semantics { this.selected = true } else Modifier)
-            .kitRowTouch(end, enabled, onClickLabel, onClick)
+            .kitRowTouch(end, available, busy, onClickLabel, onClick)
             .heightIn(min = KitSpace.row)
             .padding(horizontal = KitSpace.edge, vertical = KitSpace.s),
         verticalAlignment = Alignment.CenterVertically,
@@ -174,27 +194,27 @@ internal fun KitRow(
             Spacer(Modifier.width(KitSpace.m))
         }
         val lines = if (titleLines == 0 && end is KitEnd.Switch) KIT_WHOLE else titleLines
-        val beside = kitEndText(end) ?: kitEndAct(end, onClick != null, enabled)
+        val beside = kitEndText(end) ?: kitEndAct(end, onClick != null, available)
         if (beside == null) {
-            KitRowText(title, titleStyle, danger, lines, pill, supporting, supportingLines, supportingExtra, supportingTone, enabled, Modifier.weight(1f))
+            KitRowText(title, titleStyle, danger, lines, pill, supporting, supportingLines, supportingExtra, supportingTone, available, Modifier.weight(1f))
         } else {
             KitSplitRow(
                 modifier = Modifier.weight(1f),
-                start = { KitRowText(title, titleStyle, danger, lines, pill, supporting, supportingLines, supportingExtra, supportingTone, enabled) },
+                start = { KitRowText(title, titleStyle, danger, lines, pill, supporting, supportingLines, supportingExtra, supportingTone, available) },
                 end = beside,
             )
         }
-        KitRowEnd(end, onClick != null, enabled)
+        KitRowEnd(end, onClick != null, available)
     }
 }
 
 // the row's one touch: its own tap, or what its end is for
 @Composable
-private fun Modifier.kitRowTouch(end: KitEnd, enabled: Boolean, onClickLabel: String?, onClick: (() -> Unit)?): Modifier {
+private fun Modifier.kitRowTouch(end: KitEnd, enabled: Boolean, busy: Boolean, onClickLabel: String?, onClick: (() -> Unit)?): Modifier {
     val touch = when {
-        end is KitEnd.Switch -> Modifier.toggleable(end.checked, enabled = enabled, role = Role.Switch, onValueChange = end.onChange)
+        end is KitEnd.Switch -> Modifier.toggleable(end.checked, enabled = enabled, role = Role.Switch) { if (!busy) end.onChange(it) }
         end is KitEnd.Choice && onClick != null ->
-            Modifier.selectable(end.chosen, enabled = enabled, role = Role.RadioButton, onClick = onClick)
+            Modifier.selectable(end.chosen, enabled = enabled, role = Role.RadioButton) { if (!busy) onClick() }
         onClick != null -> Modifier.clickable(enabled = enabled, onClickLabel = onClickLabel, role = Role.Button, onClick = onClick)
         end is KitEnd.Act -> Modifier.clickable(
             enabled = enabled && end.action.enabled,
@@ -204,7 +224,7 @@ private fun Modifier.kitRowTouch(end: KitEnd, enabled: Boolean, onClickLabel: St
         // a row that only says something is one thing to a screen reader too
         else -> return semantics(mergeDescendants = true) {}
     }
-    return focusRing(KitShape.group).then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier).then(touch)
+    return focusRing(KitShape.group).then(if (enabled && !busy) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier).then(touch)
 }
 
 @Composable
@@ -290,10 +310,10 @@ private fun RowScope.KitRowEnd(end: KitEnd, rowTaps: Boolean, enabled: Boolean) 
             Modifier.padding(start = KitSpace.m).clearAndSetSemantics {}.focusProperties { canFocus = false },
         ) {
             CompositionLocalProvider(LocalMinimumInteractiveComponentSize provides Dp.Unspecified) {
-                URSwitch(checked = end.checked, enabled = enabled, toggle = { end.onChange(!end.checked) })
+                URSwitch(checked = end.checked, enabled = enabled, busy = end.busy, toggle = { end.onChange(!end.checked) })
             }
         }
-        is KitEnd.Choice -> KitChoiceMark(end.chosen, Modifier.padding(start = KitSpace.m), enabled)
+        is KitEnd.Choice -> KitChoiceMark(end.chosen, Modifier.padding(start = KitSpace.m), enabled, end.busy)
         is KitEnd.Act -> if (rowTaps) KitButton(end.action, KitWeight.Text, Modifier.padding(start = KitSpace.xs).reachIntoPadding(KitSpace.s))
         is KitEnd.Menu -> KitMenuButton(end.actions, end.label, Modifier.reachIntoPadding(KitSpace.m))
         is KitEnd.Busy -> Box(Modifier.padding(start = KitSpace.m)) { KitSpinner(end.label) }

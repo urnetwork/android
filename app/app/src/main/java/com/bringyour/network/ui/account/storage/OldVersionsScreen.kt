@@ -386,11 +386,12 @@ private fun KitColumnScope.checkedFiles(files: List<OldVersionsFile>, title: Str
 @Composable
 private fun WhenChoice(choice: OldVersionsChoice, onWhen: (String) -> Unit) = KitChoice(
     listOf(
-        KitOption(Sdk.SidecarOldVersionsWhenWeek, stringResource(R.string.old_versions_when_week), enabled = !choice.deleting),
-        KitOption(Sdk.SidecarOldVersionsWhenNow, stringResource(R.string.old_versions_when_now), enabled = !choice.deleting),
+        KitOption(Sdk.SidecarOldVersionsWhenWeek, stringResource(R.string.old_versions_when_week)),
+        KitOption(Sdk.SidecarOldVersionsWhenNow, stringResource(R.string.old_versions_when_now)),
     ),
     choice.whenId,
     onWhen,
+    busy = choice.deleting,
 )
 
 /** A field that takes what the person types, exactly: the keyboard changes and offers nothing. */

@@ -670,8 +670,7 @@ private fun NewInboxForm(inbox: NewInbox, sendWhenApproved: Boolean?, address: A
         KitGroup {
             KitRow(
                 title = stringResource(R.string.burner_inbox_in_all),
-                end = KitEnd.Switch(inbox.inAllInboxes) { actions.setInboxSettings(name.text, it) },
-                enabled = !inbox.form.creating,
+                end = KitEnd.Switch(inbox.inAllInboxes, onChange = { actions.setInboxSettings(name.text, it) }, busy = inbox.form.creating),
             )
             if (!made && sendWhenApproved != null) SendWhenApprovedRow(sendWhenApproved, actions::setSendWhenApproved)
         }

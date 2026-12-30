@@ -31,6 +31,8 @@ fun TermsCheckbox(
     onCheckChanged: (Boolean) -> Unit,
     focusRequester: FocusRequester? = null,
     enabled: Boolean = true,
+    // the form is on its way
+    busy: Boolean = false,
     modifier: Modifier = Modifier,
     checkboxModifier: Modifier = Modifier,
 ) {
@@ -70,6 +72,7 @@ fun TermsCheckbox(
             checked = checked,
             onCheckedChange = onCheckChanged,
             enabled = enabled,
+            busy = busy,
             modifier = Modifier
                 .size(20.dp)
                 .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)

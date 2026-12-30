@@ -148,15 +148,17 @@ internal fun PublishWords(ui: GoAppUi, question: GoAppQuestion, actions: GoAppAc
         if (question.deviceName.isNotEmpty()) KitNote(stringResource(R.string.go_app_asks_on, untrusted(question.deviceName)))
         KitSectionTitle(stringResource(R.string.go_app_publish_who))
         KitChoice(
-            question.audienceIds.map { KitOption(it, goAppAudience(it), enabled = enabled) },
+            question.audienceIds.map { KitOption(it, goAppAudience(it)) },
             question.audienceId,
             onSelect = { actions.setPublish(question, it, question.durationMillis) },
+            busy = !enabled,
         )
         KitSectionTitle(stringResource(R.string.go_app_publish_long))
         KitChoice(
-            question.durationsMillis.map { KitOption(it, workDuration(it / 1000, locale), enabled = enabled) },
+            question.durationsMillis.map { KitOption(it, workDuration(it / 1000, locale)) },
             question.durationMillis,
             onSelect = { actions.setPublish(question, question.audienceId, it) },
+            busy = !enabled,
         )
         if (question.endsWithApp) KitNote(stringResource(R.string.go_app_ends_with_app))
         if (question.canRunOn) {
@@ -281,8 +283,7 @@ internal fun ReviewWords(ui: GoAppUi, review: GoAppReview, actions: GoAppActions
                     KitRow(
                         title = thing,
                         supporting = allows,
-                        end = KitEnd.Switch(permission.kept) { actions.keepPermission(permission.key, it) },
-                        enabled = ui.makingId.isEmpty(),
+                        end = KitEnd.Switch(permission.kept, onChange = { actions.keepPermission(permission.key, it) }, busy = ui.makingId.isNotEmpty()),
                     )
                 }
             }

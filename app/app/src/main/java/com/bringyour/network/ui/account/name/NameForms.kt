@@ -75,7 +75,7 @@ internal fun NameRightsFrame(ui: NameRightsUi?, actions: NameRightsActions, open
             nameTitle("ground:title", R.string.name_rights_ground)
             group("ground") {
                 grounds.forEach { (id, words, line) ->
-                    KitRow(stringResource(words), supporting = stringResource(line), end = KitEnd.Choice(ground == id), enabled = !sending, onClick = { ground = id })
+                    KitRow(stringResource(words), supporting = stringResource(line), end = KitEnd.Choice(ground == id, busy = sending), onClick = { ground = id })
                 }
             }
             block("fields") {
@@ -106,7 +106,7 @@ internal fun NameRightsFrame(ui: NameRightsUi?, actions: NameRightsActions, open
                     enabled = !sending,
                 )
                 KitNote(stringResource(R.string.name_rights_leave_out), Modifier.padding(vertical = KitSpace.s))
-                NameDisclosureBox(accepted, { accepted = it }, enabled = !sending)
+                NameDisclosureBox(accepted, { accepted = it }, busy = sending)
             }
             nameErrorBlock(ui?.errorId.orEmpty(), ui?.retryAtMillis ?: 0)
             block("send") {
@@ -174,14 +174,14 @@ internal fun NameReportFrame(ui: NameReportUi?, actions: NameReportActions, onBa
             nameTitle("what:title", R.string.name_report_what)
             group("what") {
                 ui?.categoryIds.orEmpty().forEach { id ->
-                    KitRow(stringResource(nameReportCategory(id)), end = KitEnd.Choice(ui?.categoryId == id), enabled = !sending, onClick = { category = id })
+                    KitRow(stringResource(nameReportCategory(id)), end = KitEnd.Choice(ui?.categoryId == id, busy = sending), onClick = { category = id })
                 }
             }
             block("fields") {
                 NameField(text, stringResource(R.string.name_report_text), wrong(FIELD_TEXT), nameLeftOver(ui?.leftOver ?: Long.MAX_VALUE), lines = 8, enabled = !sending)
                 NameField(links, stringResource(R.string.name_links), wrong(FIELD_LINKS), lines = 4, keyboard = KeyboardType.Uri, enabled = !sending)
                 NameField(email, stringResource(R.string.name_report_email), wrong(FIELD_EMAIL), keyboard = KeyboardType.Email, enabled = !sending)
-                NameDisclosureBox(accepted, { accepted = it }, enabled = !sending)
+                NameDisclosureBox(accepted, { accepted = it }, busy = sending)
             }
             nameErrorBlock(ui?.errorId.orEmpty())
             block("send") {

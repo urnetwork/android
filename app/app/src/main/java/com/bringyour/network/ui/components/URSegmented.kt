@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.Role
 import com.bringyour.network.ui.kit.KIT_DISABLED
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.TextPrimary
@@ -49,8 +50,11 @@ fun URSegmented(
     // the mark before the chosen one's words, so the choice is not a color alone
     check: Boolean = true,
     enabled: (Int) -> Boolean = { true },
+    // a choice on its way: nothing fades or takes a press, and after a second a spinner is in the check's place
+    busy: Boolean = false,
     label: @Composable (Int) -> Unit,
 ) {
+    val pending = pendingForLong(busy)
     Row(
         modifier
             .border(KitSpace.hairline, ControlOutline, KitShape.small)
@@ -68,14 +72,14 @@ fun URSegmented(
                     .focusRing(KitShape.inner)
                     .clip(KitShape.inner)
                     .background(if (chosen) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
-                    .selectable(selected = chosen, enabled = enabled(index), role = Role.RadioButton) { onSelect(index) }
+                    .selectable(selected = chosen, enabled = enabled(index), role = Role.RadioButton) { if (!busy) onSelect(index) }
                     .pointerHoverIcon(PointerIcon.Hand)
                     .alpha(if (enabled(index)) 1f else KIT_DISABLED)
                     .padding(horizontal = KitSpace.s, vertical = KitSpace.xs),
                 horizontalArrangement = Arrangement.spacedBy(KitSpace.xs, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                if (chosen && check) Icon(Icons.Filled.Check, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(KitSpace.l))
+                if (chosen && pending) KitSpinner(null) else if (chosen && check) Icon(Icons.Filled.Check, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(KitSpace.l))
                 ProvideTextStyle(KitType.detail.copy(color = TextPrimary)) { label(index) }
             }
         }

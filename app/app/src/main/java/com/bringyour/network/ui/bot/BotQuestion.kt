@@ -98,8 +98,8 @@ internal fun BotQuestionParts(
                             title = option.label,
                             titleLines = KIT_WHOLE,
                             supporting = kitFacts(recommended.takeIf { option.recommended }, option.about),
-                            end = KitEnd.Choice(option.chosen),
-                            enabled = enabled,
+                            // it is off only while the answer is sent
+                            end = KitEnd.Choice(option.chosen, busy = !enabled),
                             onClick = { onChoose(index, option.option, !(option.chosen && part.multiple)) },
                         )
                         if (option.preview.isNotEmpty()) {

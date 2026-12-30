@@ -113,8 +113,7 @@ private fun GivenFolderRows(folder: GivenFolderUi, actions: GivenFoldersActions,
     if (problem == null) {
         KitRow(
             stringResource(R.string.given_folders_write),
-            enabled = !folder.busy,
-            end = KitEnd.Switch(folder.canWrite) { actions.setCanWrite(folder.key, it) },
+            end = KitEnd.Switch(folder.canWrite, onChange = { actions.setCanWrite(folder.key, it) }, busy = folder.busy),
         )
         return
     }

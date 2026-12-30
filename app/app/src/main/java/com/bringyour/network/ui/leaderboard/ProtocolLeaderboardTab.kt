@@ -737,8 +737,9 @@ private fun ProtocolNameSwitch(
         Spacer(modifier = Modifier.width(KitSpace.s))
         URSwitch(
             checked = namePublic == true,
-            enabled = namePublic != null && !settingNamePublic,
+            enabled = namePublic != null,
             toggle = { onNamePublic(namePublic != true) },
+            busy = settingNamePublic,
         )
     }
 }

@@ -120,7 +120,7 @@ internal fun AllowDomainSheet(
         when {
             shown != null -> {
                 KitNote(stringResource(R.string.burner_allow_domain_body, pageAddress(domain)))
-                KitChoice(options = teamDays(allowDays, enabled = !shown.task.running), selected = days, onSelect = onDays)
+                KitChoice(options = teamDays(allowDays, enabled = true), selected = days, onSelect = onDays, busy = shown.task.running)
                 // of now: it is the end of a day, and the sheet may stand over midnight
                 KitNote(allowedUntil(remember(days, ui) { endMillis(days) }))
             }

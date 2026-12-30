@@ -598,7 +598,7 @@ private fun BackupRow(backup: StorageBackup, busy: Boolean, onChange: (Boolean) 
         supporting = stringResource(
             if (backup.on && !backup.applied) R.string.storage_backup_not_yet else R.string.storage_backup_line,
         ),
-        end = if (busy) KitEnd.Busy(stringResource(R.string.storage_backup_switch)) else KitEnd.Switch(backup.on, onChange),
+        end = KitEnd.Switch(backup.on, onChange, busy = busy),
     )
 }
 
@@ -637,8 +637,7 @@ private fun CapPane(part: StoragePart, saving: Boolean, actions: StorageActions,
                             0L -> stringResource(R.string.storage_cap_none)
                             else -> storageSize(byteCount)
                         },
-                        end = KitEnd.Choice(byteCount == chosen),
-                        enabled = !saving,
+                        end = KitEnd.Choice(byteCount == chosen, busy = saving),
                         onClick = { chosen = byteCount },
                     )
                 }

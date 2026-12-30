@@ -264,8 +264,8 @@ private fun OthersRow(ui: FoldersUi, actions: FoldersActions) {
     KitRow(
         words,
         titleLines = KIT_WHOLE,
-        end = if (ui.savesOthers) KitEnd.Busy(words) else KitEnd.Switch(ui.othersWrite, actions::askOthersWrite),
-        enabled = ui.canSetOthers || ui.savesOthers,
+        end = KitEnd.Switch(ui.othersWrite, actions::askOthersWrite, busy = ui.savesOthers),
+        enabled = ui.canSetOthers,
     )
 }
 

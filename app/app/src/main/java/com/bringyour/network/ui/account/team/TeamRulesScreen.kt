@@ -513,9 +513,8 @@ private fun TeamOwnSessionsRow(ui: TeamRulesUi, onTurn: (Boolean) -> Unit) {
                 ),
                 label = title,
             )
-            else -> KitEnd.Switch(on, onTurn)
+            else -> KitEnd.Switch(on, onTurn, busy = ui.change != null)
         },
-        enabled = ui.ownSessionsReasonId.isNotEmpty() || ui.change == null,
     )
 }
 
@@ -528,8 +527,7 @@ private fun TeamUnlockRow(ui: TeamRulesUi, onTurn: (Boolean) -> Unit) {
         title = stringResource(R.string.team_rules_unlock),
         titleLines = KIT_WHOLE,
         supporting = if (reasonId == Sdk.SidecarTeamRulesNoPolicy) stringResource(R.string.team_rules_no_policy) else teamReason(reasonId),
-        end = if (reasonId.isEmpty()) KitEnd.Switch(on, onTurn) else KitEnd.Value(stringResource(if (on) R.string.on else R.string.off)),
-        enabled = reasonId.isNotEmpty() || ui.change == null,
+        end = if (reasonId.isEmpty()) KitEnd.Switch(on, onTurn, busy = ui.change != null) else KitEnd.Value(stringResource(if (on) R.string.on else R.string.off)),
     )
 }
 

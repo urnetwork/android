@@ -171,9 +171,10 @@ private fun SpamChoiceRow(choice: SpamChoice, ui: SpamUi, onChoose: () -> Unit, 
         title = name,
         supporting = (listOfNotNull(kindLine(choice)) + why).joinToString("\n").ifEmpty { null },
         supportingTone = if (refused == null) KitTone.Neutral else KitTone.Danger,
-        end = if (choice.working) KitEnd.Busy(name) else KitEnd.Choice(choice.selected),
+        end = KitEnd.Choice(choice.selected, busy = choice.working || ui.choices.any { it.working } && !choice.selected && choice.notHereId.isEmpty()),
         pill = tierPill(choice.tierId),
-        enabled = choice.canChoose,
+        // the chosen one is as available as the others
+        enabled = choice.canChoose || choice.selected,
         onClick = onChoose,
     )
     if (choice.canGetModel) KitRow(stringResource(R.string.burner_rule_get_model), end = KitEnd.Go(), onClick = openModels)
@@ -195,7 +196,7 @@ private fun KitColumnScope.reports(ui: SpamUi, actions: SpamActions) {
     group("reports") {
         KitRow(
             stringResource(R.string.burner_spam_report),
-            end = KitEnd.Switch(ui.reports, actions::setReports),
+            end = KitEnd.Switch(ui.reports, actions::setReports, busy = ui.choices.any { it.working }),
             enabled = ui.canSetReports,
         )
     }
@@ -210,7 +211,7 @@ private fun KitColumnScope.reports(ui: SpamUi, actions: SpamActions) {
         KitRow(
             stringResource(R.string.burner_spam_report_provider),
             supporting = stringResource(R.string.burner_spam_report_provider_line),
-            end = KitEnd.Switch(ui.providerReports, actions::setProviderReports),
+            end = KitEnd.Switch(ui.providerReports, actions::setProviderReports, busy = ui.choices.any { it.working }),
             enabled = ui.canSetReports,
         )
     }

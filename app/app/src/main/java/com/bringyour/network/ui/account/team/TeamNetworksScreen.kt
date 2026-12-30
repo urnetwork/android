@@ -116,12 +116,7 @@ internal fun TeamNetworksFrame(
                             if (network.tierId == TEAM_TIER) stringResource(teamRole(network.roleId)) else null,
                             teamTier(network.tierId),
                         ),
-                        end = if (going && switch?.networkId == network.id) {
-                            KitEnd.Busy(stringResource(R.string.team_network_switch))
-                        } else {
-                            KitEnd.Choice(network.current)
-                        },
-                        enabled = !going,
+                        end = KitEnd.Choice(network.current || switch?.networkId == network.id, busy = going),
                         onClick = { if (!network.current) actions.choose(network) },
                     )
                 }

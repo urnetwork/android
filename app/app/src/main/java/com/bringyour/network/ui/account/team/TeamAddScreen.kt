@@ -372,8 +372,7 @@ internal fun TeamAddContent(form: TeamAddFormUi, actions: TeamAddActions, onTake
                 form.scopes.forEach { scope ->
                     KitRow(
                         title = stringResource(teamScope(scope)),
-                        end = KitEnd.Switch(scope in form.chosenScopes) { actions.scope(form.id, scope, it) },
-                        enabled = enabled,
+                        end = KitEnd.Switch(scope in form.chosenScopes, onChange = { actions.scope(form.id, scope, it) }, busy = !enabled),
                     )
                 }
             }
@@ -404,8 +403,7 @@ private fun InviteFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAdd
         form.roles.forEach { role ->
             KitRow(
                 title = stringResource(teamRole(role)),
-                end = KitEnd.Choice(role == form.roleId),
-                enabled = enabled,
+                end = KitEnd.Choice(role == form.roleId, busy = !enabled),
                 onClick = { actions.role(form.id, role) },
             )
         }
@@ -449,8 +447,7 @@ private fun KeyFields(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddAct
         KitRow(
             title = stringResource(R.string.team_key_ephemeral),
             supporting = stringResource(R.string.team_key_ephemeral_note),
-            end = KitEnd.Switch(form.ephemeral) { actions.ephemeral(form.id, it) },
-            enabled = enabled,
+            end = KitEnd.Switch(form.ephemeral, onChange = { actions.ephemeral(form.id, it) }, busy = !enabled),
         )
     }
     if (many) KeyRole(form, enabled, actions)
@@ -484,15 +481,13 @@ private fun KeyRole(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddActio
     KitGroup {
         KitRow(
             title = stringResource(R.string.team_key_role_own),
-            end = KitEnd.Choice(form.key.role == null),
-            enabled = enabled,
+            end = KitEnd.Choice(form.key.role == null, busy = !enabled),
             onClick = { actions.keyRole(form.id, "") },
         )
         form.key.roles.forEach { role ->
             KitRow(
                 title = teamChoiceName(role),
-                end = KitEnd.Choice(role.key == form.key.role?.key),
-                enabled = enabled,
+                end = KitEnd.Choice(role.key == form.key.role?.key, busy = !enabled),
                 onClick = { actions.keyRole(form.id, role.key) },
             )
         }
@@ -507,8 +502,8 @@ private fun KeyLetsIn(form: TeamAddFormUi, enabled: Boolean, actions: TeamAddAct
         KitRow(
             title = stringResource(R.string.team_key_lets_in),
             supporting = teamKeyReason(form.key.preApprovedReasonId),
-            end = KitEnd.Switch(form.key.preApproved) { actions.preApproved(form.id, it) },
-            enabled = enabled && form.key.preApprovedReasonId.isEmpty(),
+            end = KitEnd.Switch(form.key.preApproved, onChange = { actions.preApproved(form.id, it) }, busy = !enabled && form.key.preApprovedReasonId.isEmpty()),
+            enabled = form.key.preApprovedReasonId.isEmpty(),
         )
     }
     if (form.key.preApproved) {

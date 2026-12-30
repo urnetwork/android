@@ -120,8 +120,7 @@ internal fun RunFields(ui: ProgramUi, form: ProgramRunForm, actions: ProgramActi
                     form.places.forEach { place ->
                         KitRow(
                             title = if (place.here) stringResource(R.string.programs_place_this_device) else untrusted(place.name),
-                            end = KitEnd.Choice(place.key == form.placeKey),
-                            enabled = !starting,
+                            end = KitEnd.Choice(place.key == form.placeKey, busy = starting),
                             onClick = { actions.place(place.key) },
                         )
                     }

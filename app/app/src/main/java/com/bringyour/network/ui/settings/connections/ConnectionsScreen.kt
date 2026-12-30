@@ -419,8 +419,7 @@ private fun ConnectPane(ui: ConnectionsUi, service: ConnectService, actions: Con
             rows(service.features, key = { "feature:" + it.id }) { feature ->
                 KitRow(
                     title = feature.words.ifEmpty { feature.id },
-                    end = KitEnd.Switch(feature.on) { actions.setFeature(feature, it) },
-                    enabled = !connecting,
+                    end = KitEnd.Switch(feature.on, onChange = { actions.setFeature(feature, it) }, busy = connecting),
                 )
             }
         }

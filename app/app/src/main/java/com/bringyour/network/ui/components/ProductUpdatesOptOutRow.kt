@@ -25,6 +25,8 @@ fun ProductUpdatesOptOutRow(
     checked: Boolean,
     onCheckedChanged: (Boolean) -> Unit,
     enabled: Boolean = true,
+    // the form is on its way
+    busy: Boolean = false,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -40,6 +42,7 @@ fun ProductUpdatesOptOutRow(
         URSwitch(
             checked = checked,
             enabled = enabled,
+            busy = busy,
             toggle = { onCheckedChanged(!checked) },
         )
     }

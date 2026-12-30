@@ -121,10 +121,10 @@ internal fun EarningsEmailRow(
 
             URSwitch(
                 checked = state.checked,
-                enabled = !state.updating,
                 toggle = {
                     onCheckedChange(!state.checked)
                 },
+                busy = state.updating,
             )
         }
 

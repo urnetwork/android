@@ -814,8 +814,9 @@ private fun NetworkCreateForm(
                         setTermsAgreed(checked)
                         clearCreateNetworkError()
                     },
-                    enabled = !isInProgress && !detailsLocked,
-                    checkboxModifier = Modifier.testTag("acceptance.create.terms")
+                    enabled = !detailsLocked,
+                    checkboxModifier = Modifier.testTag("acceptance.create.terms"),
+                    busy = isInProgress && !detailsLocked,
                 )
 
             }
@@ -825,7 +826,8 @@ private fun NetworkCreateForm(
             ProductUpdatesOptOutRow(
                 checked = productUpdates,
                 onCheckedChanged = setProductUpdates,
-                enabled = !isInProgress && !detailsLocked,
+                enabled = !detailsLocked,
+                busy = isInProgress && !detailsLocked,
             )
 
             // the switch's 48 dp touch target fills the rest

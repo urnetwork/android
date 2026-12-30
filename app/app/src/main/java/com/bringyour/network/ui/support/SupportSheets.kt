@@ -379,14 +379,14 @@ internal fun ColumnScope.SupportAgentsContent(ui: SupportUi, actions: SupportAct
         KitRow(
             title = stringResource(R.string.support_agents_write),
             supporting = policy.takeIf { agents.networkWriteOff },
-            enabled = !agents.busy && !agents.networkWriteOff,
-            end = KitEnd.Switch(agents.mayWrite) { actions.setAgents(it, agents.mayAttach) },
+            enabled = !agents.networkWriteOff,
+            end = KitEnd.Switch(agents.mayWrite, onChange = { actions.setAgents(it, agents.mayAttach) }, busy = agents.busy && !agents.networkWriteOff),
         )
         KitRow(
             title = stringResource(R.string.support_agents_logs),
             supporting = policy.takeIf { agents.networkAttachOff },
-            enabled = !agents.busy && agents.mayWrite && !agents.networkWriteOff && !agents.networkAttachOff,
-            end = KitEnd.Switch(agents.mayAttach) { actions.setAgents(agents.mayWrite, it) },
+            enabled = agents.mayWrite && !agents.networkWriteOff && !agents.networkAttachOff,
+            end = KitEnd.Switch(agents.mayAttach, onChange = { actions.setAgents(agents.mayWrite, it) }, busy = agents.busy && agents.mayWrite && !agents.networkWriteOff && !agents.networkAttachOff),
         )
     }
     if (automatic?.shown == true) SupportAutomaticContent(automatic, actions::setAutomatic)

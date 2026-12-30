@@ -25,6 +25,7 @@ internal data class DirectLinksUi(
     val canChange: Boolean,
     val isFixed: Boolean,
     val errorId: String,
+    val saving: Boolean = false,
 )
 
 internal fun directLinksController(controller: SidecarDirectLinksViewController) = object : KitController<SidecarDirectLinksSnapshot, DirectLinksUi> {
@@ -40,6 +41,7 @@ internal fun directLinksController(controller: SidecarDirectLinksViewController)
         canChange = snapshot.canChange && !snapshot.saving,
         isFixed = snapshot.isFixed,
         errorId = snapshot.errorId.orEmpty(),
+        saving = snapshot.saving,
     )
 }
 
@@ -61,7 +63,7 @@ internal fun KitColumnScope.directLinks(shown: DirectLinksShown?) {
         KitRow(
             title = stringResource(R.string.direct_links_title),
             supporting = stringResource(if (ui.on) R.string.direct_links_on else R.string.direct_links_off),
-            end = KitEnd.Switch(ui.on, shown.onChange),
+            end = KitEnd.Switch(ui.on, shown.onChange, busy = ui.saving),
             enabled = ui.canChange,
         )
     }

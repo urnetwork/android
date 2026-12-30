@@ -222,8 +222,7 @@ private fun ColumnScope.SecretSaveForm(ui: SecretSaveUi, actions: SecretSaveActi
             KitRow(
                 title = pageName(place.label),
                 supporting = listOfNotNull(pageAddress(place.address), addressWords(place.addressFlag)).joinToString("\n"),
-                end = KitEnd.Choice(place.chosen),
-                enabled = !ui.saving,
+                end = KitEnd.Choice(place.chosen, busy = ui.saving),
                 onClick = { actions.choose(place.key) },
             )
         }

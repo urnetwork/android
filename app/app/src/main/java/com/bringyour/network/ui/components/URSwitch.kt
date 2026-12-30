@@ -57,6 +57,20 @@ private val TrackWidth = 44.dp
 private val TrackHeight = 24.dp
 private val ThumbInset = 4.dp
 
+/** True once a change that is on its way has taken longer than a second, which is when the spinner takes the control's place. */
+@Composable
+internal fun pendingForLong(busy: Boolean): Boolean {
+    var long by remember { mutableStateOf(false) }
+    LaunchedEffect(busy) {
+        long = false
+        if (busy) {
+            delay(PENDING_SPINNER_MILLIS)
+            long = true
+        }
+    }
+    return busy && long
+}
+
 /**
  * The app's switch, the one look of every switch (mmm/DESIGNSTYLE.md
  * "Controls"): a 44 by 24 track with no edge and a 16 dp thumb, the thumb at
@@ -84,15 +98,7 @@ fun URSwitch(
     busy: Boolean = false,
     toggle: () -> Unit
 ) {
-    var slow by remember { mutableStateOf(false) }
-    LaunchedEffect(busy) {
-        slow = false
-        if (busy) {
-            delay(PENDING_SPINNER_MILLIS)
-            slow = true
-        }
-    }
-    val spins = busy && slow
+    val spins = pendingForLong(busy)
     val loading = stringResource(R.string.loading)
     val waits = stringResource(if (checked) R.string.on else R.string.off) + ", " + loading
 
@@ -122,12 +128,12 @@ fun URSwitch(
             .minimumInteractiveComponentSize()
             .focusRing(shape = KitShape.full, outset = FocusRingOutset)
             .size(width = TrackWidth, height = TrackHeight)
-            .then(if (enabled) Modifier else Modifier.alpha(UNAVAILABLE_ALPHA))
+            .then(if (enabled || busy) Modifier else Modifier.alpha(UNAVAILABLE_ALPHA))
             .then(if (takes) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
             // a busy one stays enabled, or it would lose the keyboard's focus
             .toggleable(
                 value = checked,
-                enabled = enabled,
+                enabled = enabled || busy,
                 role = Role.Switch,
                 interactionSource = interactionSource,
                 // the switch draws its own hover and press, below

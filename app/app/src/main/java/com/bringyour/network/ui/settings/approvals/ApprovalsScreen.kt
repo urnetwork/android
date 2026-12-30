@@ -384,8 +384,7 @@ private fun ApprovalDetailPage(
                         KitRow(
                             title = stringResource(R.string.team_wait_compare),
                             titleLines = KIT_WHOLE,
-                            end = KitEnd.Switch(detail.compared) { actions.compare(detail, it) },
-                            enabled = ui.decidingId.isEmpty(),
+                            end = KitEnd.Switch(detail.compared, onChange = { actions.compare(detail, it) }, busy = ui.decidingId.isNotEmpty()),
                         )
                     }
                 }
@@ -555,8 +554,7 @@ private fun KitColumnScope.events(detail: ApprovalDetail, enabled: Boolean, acti
             KitRow(
                 title = event.title.ifEmpty { stringResource(R.string.none) },
                 supporting = approvalOperation(event.operationId),
-                end = if (detail.offersApprove && 1 < detail.events.size) KitEnd.Switch(event.on) { actions.setEvent(event, it) } else KitEnd.None,
-                enabled = enabled,
+                end = if (detail.offersApprove && 1 < detail.events.size) KitEnd.Switch(event.on, onChange = { actions.setEvent(event, it) }, busy = !enabled) else KitEnd.None,
             )
             // before what they are about, as on the page itself
             if (event.warnings.isNotEmpty()) ApprovalNotesOnCard(event.warnings, KitTone.Caution)

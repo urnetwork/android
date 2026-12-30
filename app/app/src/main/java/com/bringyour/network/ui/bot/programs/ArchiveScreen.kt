@@ -325,8 +325,8 @@ private fun KitColumnScope.proposal(ui: ArchiveUi, proposal: Proposal, text: Arc
                 )
                 KitRow(
                     title = stringResource(R.string.programs_accept),
-                    end = KitEnd.Switch(agent.planAccepted) { actions.acceptPlan(proposal.version, agent.name, it) },
-                    enabled = !proposal.accepted && !ui.deciding,
+                    end = KitEnd.Switch(agent.planAccepted, onChange = { actions.acceptPlan(proposal.version, agent.name, it) }, busy = ui.deciding && !proposal.accepted),
+                    enabled = !proposal.accepted,
                 )
             }
         }
@@ -427,8 +427,7 @@ private fun KitColumnScope.contents(ui: ArchiveUi, contents: ArchiveContents, sh
             KitRow(
                 title = kitFacts(untrusted(file.type), bytes(file.byteCount)).orEmpty(),
                 supporting = file.key.take(12),
-                end = KitEnd.Switch(file.included) { actions.binary(ui.review.version, file.key, it) },
-                enabled = !ui.review.acting && !ui.review.reviewing,
+                end = KitEnd.Switch(file.included, onChange = { actions.binary(ui.review.version, file.key, it) }, busy = ui.review.acting || ui.review.reviewing),
             )
         }
     }

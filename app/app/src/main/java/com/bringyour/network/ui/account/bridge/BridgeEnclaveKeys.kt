@@ -38,8 +38,8 @@ internal fun BridgeProviderKeysRow(keys: BridgeProviderKeysUi, onSet: (on: Boole
                 else -> R.string.compute_launch_failed
             },
         ),
-        end = if (keys.stepId == Sdk.SidecarBridgeStepWorking) KitEnd.Busy(title) else KitEnd.Switch(keys.isOn, onSet),
-        enabled = keys.canChange || keys.stepId == Sdk.SidecarBridgeStepWorking,
+        end = KitEnd.Switch(keys.isOn, onSet, busy = keys.stepId == Sdk.SidecarBridgeStepWorking),
+        enabled = keys.canChange,
     )
 }
 

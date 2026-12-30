@@ -248,8 +248,8 @@ private fun KitColumnScope.offer(
             KitRow(
                 stringResource(R.string.takeout_logins),
                 titleLines = KIT_WHOLE,
-                end = KitEnd.Switch(ui.logins, actions::setLogins),
-                enabled = !press.busy && !ui.willBegin && ui.actId.isEmpty(),
+                end = KitEnd.Switch(ui.logins, actions::setLogins, busy = (press.busy || ui.actId.isNotEmpty()) && !ui.willBegin),
+                enabled = !ui.willBegin,
             )
         }
         note(words.warning, "logins:warning")

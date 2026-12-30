@@ -540,12 +540,8 @@ private fun HereRow(ui: RecordsUi, actions: RecordsActions, turnOff: () -> Unit)
                 },
             )
         },
-        end = if (ui.turningHere) {
-            KitEnd.Busy(title)
-        } else {
-            KitEnd.Switch(on) { turn -> if (turn) actions.turnOnHere() else turnOff() }
-        },
-        enabled = ui.canTurnOnHere || ui.canTurnOffHere || ui.turningHere,
+        end = KitEnd.Switch(on, onChange = { turn -> if (turn) actions.turnOnHere() else turnOff() }, busy = ui.turningHere),
+        enabled = ui.canTurnOnHere || ui.canTurnOffHere,
     )
 }
 

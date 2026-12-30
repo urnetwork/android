@@ -278,19 +278,19 @@ internal fun TeamAgentAskContent(ask: TeamAgentAsk, actions: TeamAgentsActions) 
     Column(verticalArrangement = Arrangement.spacedBy(KitSpace.l)) {
         ask.agent?.let { KitText(pageName(it.name), KitType.body, TextPrimary) }
         ask.agent?.personName?.takeIf { it.isNotEmpty() }?.let { KitNote(stringResource(R.string.agent_access_answered_by, pageAddress(it))) }
-        val levels = ask.levelIds.mapNotNull { id -> agentLevelWord(id)?.let { KitOption(id, stringResource(it), enabled = enabled) } }
+        val levels = ask.levelIds.mapNotNull { id -> agentLevelWord(id)?.let { KitOption(id, stringResource(it), enabled = ask.agent != null) } }
         if (1 < levels.size) {
-            Labeled(stringResource(R.string.approval_field_access)) { KitChoice(levels, ask.levelId, onSelect = { actions.setLevel(ask.id, it) }) }
+            Labeled(stringResource(R.string.approval_field_access)) { KitChoice(levels, ask.levelId, onSelect = { actions.setLevel(ask.id, it) }, busy = ask.sending) }
         } else {
             agentLevelWord(ask.levelId)?.let { level ->
                 KitGroup { KitRow(stringResource(R.string.approval_field_access), end = KitEnd.Value(stringResource(level))) }
             }
         }
-        val times = ask.hourChoices.mapNotNull { hours -> repoAccessHours(hours)?.let { KitOption(hours, stringResource(it), enabled = enabled) } }
-        Labeled(stringResource(R.string.repo_access_how_long)) { KitChoice(times, ask.hours, onSelect = { actions.setHours(ask.id, it) }) }
+        val times = ask.hourChoices.mapNotNull { hours -> repoAccessHours(hours)?.let { KitOption(hours, stringResource(it), enabled = ask.agent != null) } }
+        Labeled(stringResource(R.string.repo_access_how_long)) { KitChoice(times, ask.hours, onSelect = { actions.setHours(ask.id, it) }, busy = ask.sending) }
         if (ask.limitChoices.isNotEmpty()) {
             Labeled(stringResource(R.string.agent_access_limit), stringResource(R.string.agent_access_limit_note)) {
-                KitChoice(ask.limitChoices.map { KitOption(it, dollars(it), enabled = enabled) }, ask.limitUsd, onSelect = { actions.setLimit(ask.id, it) })
+                KitChoice(ask.limitChoices.map { KitOption(it, dollars(it), enabled = ask.agent != null) }, ask.limitUsd, onSelect = { actions.setLimit(ask.id, it) }, busy = ask.sending)
             }
         }
         URTextInput(

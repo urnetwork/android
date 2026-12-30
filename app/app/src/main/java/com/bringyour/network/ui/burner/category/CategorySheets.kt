@@ -124,8 +124,8 @@ internal fun ColumnScope.AddressRotationContent(rotation: AddressRotation, actio
             KitGroup {
                 KitRow(
                     title = stringResource(R.string.burner_rotate_stop_now),
-                    enabled = !rotation.modeLocked && !rotation.task.running,
-                    end = KitEnd.Switch(rotation.stopNow, actions::stopNow),
+                    enabled = !rotation.modeLocked,
+                    end = KitEnd.Switch(rotation.stopNow, actions::stopNow, busy = rotation.task.running),
                 )
             }
             if (rotation.stopNow) KitNote(stringResource(R.string.burner_address_bounces))

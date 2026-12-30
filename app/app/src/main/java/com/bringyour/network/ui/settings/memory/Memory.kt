@@ -200,7 +200,7 @@ internal fun MemoryFrame(ui: MemoryUi?, host: SidecarHostState, actions: MemoryA
                         KitRow(
                             title = stringResource(R.string.amp_memory),
                             supporting = stringResource(R.string.amp_memory_line),
-                            end = KitEnd.Switch(ui.enabled, actions::enabled),
+                            end = KitEnd.Switch(ui.enabled, actions::enabled, busy = ui.actId.isNotEmpty()),
                             enabled = ui.canAct,
                         )
                     }

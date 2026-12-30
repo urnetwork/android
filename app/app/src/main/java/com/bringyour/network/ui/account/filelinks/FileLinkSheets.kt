@@ -144,24 +144,26 @@ internal fun FileLinkMakeContent(name: String, ui: FileLinksUi?, preparing: Bool
         Labeled(R.string.filelink_uses) {
             KitChoice(
                 listOf(
-                    KitOption(Sdk.SidecarFileLinkUsesOnce, stringResource(R.string.filelink_uses_once), enabled = !busy),
-                    KitOption(Sdk.SidecarFileLinkUsesTen, stringResource(R.string.filelink_uses_ten), enabled = !busy),
-                    KitOption(Sdk.SidecarFileLinkUsesAny, stringResource(R.string.filelink_uses_any), enabled = !busy),
+                    KitOption(Sdk.SidecarFileLinkUsesOnce, stringResource(R.string.filelink_uses_once)),
+                    KitOption(Sdk.SidecarFileLinkUsesTen, stringResource(R.string.filelink_uses_ten)),
+                    KitOption(Sdk.SidecarFileLinkUsesAny, stringResource(R.string.filelink_uses_any)),
                 ),
                 choice.useCount,
                 onSelect = { choice.useCount = it },
+                busy = busy,
             )
         }
         Labeled(R.string.filelink_ends) {
             KitChoice(
                 listOf(
-                    KitOption(Sdk.SidecarFileLinkHour, stringResource(R.string.filelink_hour), enabled = !busy),
-                    KitOption(Sdk.SidecarFileLinkDay, stringResource(R.string.filelink_day), enabled = !busy),
-                    KitOption(Sdk.SidecarFileLinkWeek, stringResource(R.string.filelink_week), enabled = !busy),
-                    KitOption(Sdk.SidecarFileLinkThirtyDay, stringResource(R.string.filelink_month), enabled = !busy),
+                    KitOption(Sdk.SidecarFileLinkHour, stringResource(R.string.filelink_hour)),
+                    KitOption(Sdk.SidecarFileLinkDay, stringResource(R.string.filelink_day)),
+                    KitOption(Sdk.SidecarFileLinkWeek, stringResource(R.string.filelink_week)),
+                    KitOption(Sdk.SidecarFileLinkThirtyDay, stringResource(R.string.filelink_month)),
                 ),
                 choice.expiresMillis,
                 onSelect = { choice.expiresMillis = it },
+                busy = busy,
             )
         }
         Column {

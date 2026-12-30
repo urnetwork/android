@@ -284,9 +284,9 @@ private fun KeyNotice(notice: String, key: ProviderKeyUi, actions: ProviderKeysA
 private fun KeyAppRow(app: KeyAppUi, key: ProviderKeyUi, actions: ProviderKeysActions, free: Boolean) {
     KitRow(
         title = if (app.here) app.name else stringResource(R.string.plans_gateway_row, app.name, app.deviceName.ifEmpty { stringResource(R.string.bot_sessions_another_device) }),
-        enabled = free && (app.allowed || app.canAllow),
+        enabled = app.allowed || app.canAllow,
         // another computer's switch is turned there
-        end = if (app.here) KitEnd.Switch(app.allowed) { actions.setAllowed(key.key, app.harness, it) } else {
+        end = if (app.here) KitEnd.Switch(app.allowed, onChange = { actions.setAllowed(key.key, app.harness, it) }, busy = !free && (app.allowed || app.canAllow)) else {
             KitEnd.Value(stringResource(if (app.allowed) R.string.on else R.string.off))
         },
     )

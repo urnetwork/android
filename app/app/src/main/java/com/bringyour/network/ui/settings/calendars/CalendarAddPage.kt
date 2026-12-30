@@ -195,15 +195,13 @@ private fun DetailsStep(add: CalendarAddUi, secret: CalendarSecret, actions: Cal
                     KitRow(
                         title = stringResource(R.string.calendar_add_over_network),
                         supporting = stringResource(R.string.calendar_add_over_network_note),
-                        end = KitEnd.Choice(!add.ownConnection),
-                        enabled = !add.checking,
+                        end = KitEnd.Choice(!add.ownConnection, busy = add.checking),
                         onClick = { actions.setOwnConnection(false) },
                     )
                     KitRow(
                         title = stringResource(R.string.calendar_add_over_device),
                         supporting = stringResource(R.string.calendar_add_over_device_note),
-                        end = KitEnd.Choice(add.ownConnection),
-                        enabled = !add.checking,
+                        end = KitEnd.Choice(add.ownConnection, busy = add.checking),
                         onClick = { actions.setOwnConnection(true) },
                     )
                 }
@@ -239,8 +237,7 @@ private fun AccountStep(add: CalendarAddUi, host: SidecarHostState, actions: Cal
                     KitRow(
                         title = account.label,
                         supporting = account.accountName.ifEmpty { null }?.let(::pageAddress),
-                        end = KitEnd.Choice(account.key == add.accountKey),
-                        enabled = !add.checking,
+                        end = KitEnd.Choice(account.key == add.accountKey, busy = add.checking),
                         onClick = { actions.chooseAccount(account.key) },
                     )
                 }
@@ -299,8 +296,7 @@ private fun ReviewStep(add: CalendarAddUi, saving: Boolean, actions: CalendarsAc
                         calendarAccess(found.writable),
                         if (found.shared) stringResource(R.string.approval_note_check_calendar_shared) else null,
                     ),
-                    end = KitEnd.Choice(found.key == add.foundKey),
-                    enabled = !saving,
+                    end = KitEnd.Choice(found.key == add.foundKey, busy = saving),
                     onClick = { actions.chooseFound(found.key) },
                 )
             }
@@ -326,7 +322,7 @@ private fun ReviewStep(add: CalendarAddUi, saving: Boolean, actions: CalendarsAc
             }
             if (add.canBeDefault) {
                 group("default") {
-                    KitRow(stringResource(R.string.calendar_add_default), end = KitEnd.Switch(add.isDefault, actions::setAddDefault), enabled = !saving)
+                    KitRow(stringResource(R.string.calendar_add_default), end = KitEnd.Switch(add.isDefault, actions::setAddDefault, busy = saving))
                 }
             }
             if (reach != null) note(reach)

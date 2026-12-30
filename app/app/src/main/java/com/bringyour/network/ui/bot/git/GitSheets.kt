@@ -192,8 +192,7 @@ private fun GitKeyChoice(ui: GitUi, chosen: String, body: String?, onDismiss: ()
                 KitRow(
                     title = gitKeyName(key),
                     supporting = key.fingerprint?.let { gitFingerprintText(it) },
-                    end = KitEnd.Choice(key.key == chosen),
-                    enabled = ui.actId.isEmpty(),
+                    end = KitEnd.Choice(key.key == chosen, busy = ui.actId.isNotEmpty()),
                     onClick = { onChoose(key.key) },
                 )
             }
@@ -357,8 +356,8 @@ internal fun GitRepositoryDetail(
             KitRow(
                 cloud,
                 titleLines = KIT_WHOLE,
-                enabled = cloudBusy || onCloud != null,
-                end = if (cloudBusy) KitEnd.Busy(cloud) else KitEnd.Switch(repository.cloudComputers) { onCloud?.invoke(it) },
+                enabled = onCloud != null,
+                end = KitEnd.Switch(repository.cloudComputers, onChange = { onCloud?.invoke(it) }, busy = cloudBusy),
             )
             if (0 < repository.allowedAtMillis) KitFacts(listOf(KitFact(stringResource(R.string.git_added_at), pageTime(repository.allowedAtMillis))))
         }

@@ -211,10 +211,10 @@ internal fun ProductUpdatesRow(
             URSwitch(
                 checked = state.checked,
                 // the plain tick answers as it always has
-                enabled = !(state.showsEmail && updating),
                 toggle = {
                     onCheckedChange(!state.checked, email.text)
                 },
+                busy = state.showsEmail && updating,
             )
         }
 

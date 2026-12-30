@@ -20,7 +20,7 @@ import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
 
 /** The memory switch of T30, for the pages that also have a mentor's; [enabled] is null where it couldn't be read. */
-internal class MemorySwitch(val enabled: Boolean?, val canAct: Boolean, val onEnabled: (Boolean) -> Unit, val onOpen: () -> Unit)
+internal class MemorySwitch(val enabled: Boolean?, val canAct: Boolean, val onEnabled: (Boolean) -> Unit, val onOpen: () -> Unit, val acts: Boolean = false)
 
 /**
  * T31 and T28 in their frame, drawn from state alone. What can be changed
@@ -84,7 +84,7 @@ internal fun MemoryRows(memory: MemorySwitch) {
         end = if (memory.enabled == null) {
             KitEnd.Value(stringResource(R.string.templates_unavailable))
         } else {
-            KitEnd.Switch(memory.enabled, memory.onEnabled)
+            KitEnd.Switch(memory.enabled, memory.onEnabled, busy = memory.acts)
         },
         enabled = memory.canAct,
     )

@@ -288,8 +288,8 @@ fun ImportExtendersScreen(
                         Spacer(modifier = Modifier.width(KitSpace.s))
                         URSwitch(
                             checked = useSettings,
-                            enabled = changeOffered,
                             toggle = { useSettings = !useSettings },
+                            busy = !changeOffered,
                         )
                     }
 

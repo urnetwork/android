@@ -158,9 +158,8 @@ internal fun ModelAllowed(ui: ModelSettingsUi, page: ModelAllowUi, actions: Mode
                     kitFacts(row.providerName, if (row.local) stringResource(R.string.picker_free) else row.label.takeIf { row.tierId.isEmpty() }),
                 ),
                 titleLines = KIT_WHOLE,
-                enabled = !page.saving,
                 selected = row.allowed,
-                end = KitEnd.Choice(row.allowed),
+                end = KitEnd.Choice(row.allowed, busy = page.saving),
                 onClick = { actions.setAllowed(row.key, !row.allowed) },
             )
         }

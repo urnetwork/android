@@ -312,8 +312,7 @@ private fun KitColumnScope.nameClaiming(ui: NamePageUi, actions: NamePageActions
         KitRow(
             stringResource(R.string.name_show_handle, pageName(ui.handle)),
             supporting = stringResource(R.string.name_show_handle_line),
-            end = KitEnd.Switch(ui.showsHandle, onChange = actions::setShowsHandle),
-            enabled = !ui.working,
+            end = KitEnd.Switch(ui.showsHandle, onChange = actions::setShowsHandle, busy = ui.working),
         )
     }
 }

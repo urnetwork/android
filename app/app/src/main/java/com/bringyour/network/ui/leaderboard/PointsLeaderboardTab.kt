@@ -498,8 +498,8 @@ internal fun PointsHeader(
 
                     URSwitch(
                         checked = viewModel.isPointsPublic,
-                        enabled = !viewModel.isSettingPublic,
                         toggle = viewModel::togglePointsPublic,
+                        busy = viewModel.isSettingPublic,
                     )
                 }
 

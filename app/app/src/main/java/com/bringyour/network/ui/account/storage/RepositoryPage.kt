@@ -151,8 +151,7 @@ private fun KeepOfflineRow(keeps: Boolean, storageActId: String, onKeep: (Boolea
         title = words,
         titleLines = KIT_WHOLE,
         supporting = stringResource(R.string.storage_keep_offline_note),
-        end = if (storageActId == Sdk.SidecarStorageActOffline) KitEnd.Busy(words) else KitEnd.Switch(keeps, onKeep),
-        enabled = storageActId.isEmpty(),
+        end = KitEnd.Switch(keeps, onKeep, busy = storageActId.isNotEmpty()),
     )
 }
 
@@ -173,7 +172,7 @@ private fun RepositoryShownRow(access: TeamProjectPage, actions: RepositoryActio
         title = words,
         titleLines = KIT_WHOLE,
         supporting = stringResource(if (access.shown) R.string.storage_repository_for_team_note else R.string.repo_access_show_note),
-        end = if (access.isChanging) KitEnd.Busy(words) else KitEnd.Switch(access.shown, actions::setShown),
+        end = KitEnd.Switch(access.shown, actions::setShown, busy = access.isChanging),
     )
 }
 

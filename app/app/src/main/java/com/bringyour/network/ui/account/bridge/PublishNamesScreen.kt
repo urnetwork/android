@@ -447,17 +447,19 @@ internal fun PublishNameContent(form: PublishNameFormUi, actions: PublishNamesAc
         if (cloudComputer) KitNote(stringResource(R.string.publish_name_cloud_note))
         KitSectionTitle(stringResource(R.string.go_app_publish_who))
         KitChoice(
-            form.audienceIds.map { KitOption(it, goAppAudience(it), enabled = enabled) },
+            form.audienceIds.map { KitOption(it, goAppAudience(it)) },
             form.audienceId,
             onSelect = { actions.setChoice(it, form.durationMillis) },
+            busy = !enabled,
         )
         KitSectionTitle(stringResource(R.string.go_app_publish_long))
         KitChoice(
             form.durationsMillis.map {
-                KitOption(it, if (it == Sdk.SidecarPublishNameUntilEndedMillis) untilEnded else workDuration(it / 1000, locale), enabled = enabled)
+                KitOption(it, if (it == Sdk.SidecarPublishNameUntilEndedMillis) untilEnded else workDuration(it / 1000, locale))
             },
             form.durationMillis,
             onSelect = { actions.setChoice(form.audienceId, it) },
+            busy = !enabled,
         )
         if (form.strangers) KitNote(stringResource(R.string.publish_name_strangers), tone = KitTone.Caution)
         if (form.showsNetwork) KitNote(stringResource(R.string.publish_name_network_shown, pageAddress(form.networkHost)))

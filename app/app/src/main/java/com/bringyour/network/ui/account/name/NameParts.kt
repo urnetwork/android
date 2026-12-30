@@ -106,14 +106,14 @@ internal fun NameTyped(shown: String, label: String, error: String?, onType: (St
 
 /** The box without which nothing is sent: what goes to the people who review names is not end-to-end encrypted. Its words open who reads it. */
 @Composable
-internal fun NameDisclosureBox(accepted: Boolean, onAccepted: (Boolean) -> Unit, enabled: Boolean = true) {
+internal fun NameDisclosureBox(accepted: Boolean, onAccepted: (Boolean) -> Unit, busy: Boolean = false) {
     var reading by rememberSaveable { mutableStateOf(false) }
     val words = stringResource(R.string.name_disclosure_accept)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         KitCheckBox(
             checked = accepted,
             onCheckedChange = onAccepted,
-            enabled = enabled,
+            busy = busy,
             modifier = Modifier.semantics { contentDescription = words },
         )
         Row(

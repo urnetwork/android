@@ -537,8 +537,7 @@ private fun RevokePlanStep(revocation: RevocationUi, actions: OtherDevicesAction
             KitRow(
                 title = line.name.ifEmpty { revokeKind(line.kindId)?.let { stringResource(it) } ?: line.kindId },
                 supporting = if (line.name.isEmpty()) pageAddress(line.idText) else revokeKind(line.kindId)?.let { stringResource(it) } ?: line.kindId,
-                end = if (line.canChoose) KitEnd.Switch(line.on) { actions.setKey(line, it) } else KitEnd.None,
-                enabled = !revoking,
+                end = if (line.canChoose) KitEnd.Switch(line.on, onChange = { actions.setKey(line, it) }, busy = revoking) else KitEnd.None,
             )
         }
     }
@@ -624,7 +623,7 @@ private fun KitColumnScope.keepQuestion(question: KeepQuestion, revocation: Revo
     question.retry?.let { retry ->
         block("keep:retry") { KitButton(KitAction(retry, enabled = !revoking, onClick = actions::previewAgain), KitWeight.Secondary) }
     }
-    block("keep:answer") { KitChoice(question.answers.map { it.copy(enabled = !revoking) }, revocation.keepId, actions::keep) }
+    block("keep:answer") { KitChoice(question.answers, revocation.keepId, actions::keep, busy = revoking) }
 }
 
 @Composable
