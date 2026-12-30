@@ -22,6 +22,8 @@ import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
 import com.bringyour.network.ui.settings.memory.MemoryPage
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
+import com.bringyour.network.ui.settings.skills.SettingsSkillsRoute
+import com.bringyour.network.ui.settings.skills.SkillLibraryPage
 import kotlinx.serialization.Serializable
 
 /** T13, with a program's page open where one is named. */
@@ -91,7 +93,7 @@ sealed interface BotProgramsPage {
 }
 
 /**
- * The routes of T13 to T18, T25, T27, T28, T30, T31, T50 to T59, T69 and T73 to T77. [host]
+ * The routes of T13 to T18, T25, T27, T28, T30, T31, T50 to T59, T69, T73 to T77 and T87. [host]
  * draws a page with where it leads beyond these pages: a run, an agent.
  */
 internal fun NavGraphBuilder.botProgramsScreens(
@@ -110,6 +112,7 @@ internal fun NavGraphBuilder.botProgramsScreens(
     programsPage<BotProgramsPage.ProgramModel> { page -> ProgramModelPage(page.programId, onBack = { navController.popBackStack() }) }
     programsPage<BotProgramsPage.Amplifiers> { page -> host { AmplifiersPage(page.agentId, it) } }
     programsPage<SettingsMemoryRoute> { MemoryPage(onBack = { navController.popBackStack() }) }
+    programsPage<SettingsSkillsRoute> { SkillLibraryPage(onBack = { navController.popBackStack() }) }
     programsPage<BotProgramsPage.Skills> { host { SkillsPage(it) } }
     programsPage<BotProgramsPage.SkillGet> { page -> host { SkillGetPage(page.link, page.copyOf, page.featured, it) } }
     programsPage<BotProgramsPage.SkillImport> { page -> host { SkillImportPage(page.name, it) } }

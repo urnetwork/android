@@ -254,10 +254,11 @@ private fun KitColumnScope.nameItself(ui: NamePageUi, ways: NamePageWays) {
         Column(Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.m)) {
             KitText(pageName(ui.name), KitType.heading, TextPrimary)
             when (ui.bindingId) {
-                Sdk.SidecarNameBindingX -> {
-                    KitText(stringResource(R.string.name_claimed_with_x), KitType.detail, TextMuted)
-                    if (ui.handle.isNotEmpty()) KitText(pageName(ui.handle), KitType.detail, TextMuted)
-                }
+                Sdk.SidecarNameBindingX -> KitText(
+                    if (ui.handle.isEmpty()) stringResource(R.string.name_claimed_with_x) else stringResource(R.string.name_claimed_with_x_handle, pageName(ui.handle)),
+                    KitType.detail,
+                    TextMuted,
+                )
                 Sdk.SidecarNameBindingDecision -> KitText(stringResource(R.string.name_decided), KitType.detail, TextMuted)
             }
         }

@@ -292,6 +292,7 @@ import com.bringyour.network.ui.settings.disclosures.DisclosuresScreen
 import com.bringyour.network.ui.settings.assistants.AssistantsScreen
 import com.bringyour.network.ui.settings.lastingapprovals.LastingApprovalsScreen
 import com.bringyour.network.ui.settings.memory.SettingsMemoryRoute
+import com.bringyour.network.ui.settings.skills.SettingsSkillsRoute
 import com.bringyour.network.ui.settings.notifications.NoticeSettingsScreen
 import com.bringyour.network.ui.settings.privacy.HumanInputPrompt
 import com.bringyour.network.ui.settings.privacy.PrivacyScreen
@@ -1567,7 +1568,9 @@ private fun MainNavHostContent(
                             DeviceClockSlot(deviceClock)
                             CompositionLocalProvider(LocalSellsBiggerPlan provides sellsBiggerPlan) { ShellLimitLine(shell.deviceLimit) }
                             ShellBarLine(shell.bar) { screenId ->
-                                navController.openShellScreen(screenId, sidecarShell, once = true)
+                                // a plan's offer is no move yet: its page looks for it, as from Storage (ST13)
+                                if (shell.bar?.kindId == "offer") navController.navigate(Route.StorageMove(com.bringyour.sdk.Sdk.SidecarStorageMovePlanPro)) { launchSingleTop = true }
+                                else navController.openShellScreen(screenId, sidecarShell, once = true)
                             }
                             if (warns) ShellWarningLine(shell.warningId, onCreateCode = setUp) { navController.navigate(Route.OtherDevices) { launchSingleTop = true } }
                             planSheets {
@@ -3518,6 +3521,7 @@ fun MainNavContent(
                             links = CloudLinks(
                                 approvals = { navController.navigate(Route.PendingApprovals) },
                                 machines = { key -> navController.navigate(Route.CloudMachines(key)) },
+                                // the machine is only named by now: the move to it is chosen there
                                 moveStorage = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
                             ),
                         )
@@ -3537,6 +3541,7 @@ fun MainNavContent(
                             openKey = entry.toRoute<Route.CloudMachines>().key,
                             links = CloudMachineLinks(
                                 setup = { key, kindId -> navController.navigate(Route.CloudSetup(CloudEntry.of(kindId).name, key)) },
+                                // off the machine that is to be deleted: no move stands yet
                                 moveStorage = { navController.navigate(Route.StorageMove(MOVE_TO_DEVICE)) },
                             ),
                             onBack = { navController.popBackStack() },
@@ -3915,6 +3920,7 @@ private fun NavController.openSidecarSetting(setting: SidecarSetting, signedIn: 
         SidecarSetting.Agents -> navigate(AgentSettingsRoute)
         SidecarSetting.Models -> navigate(Route.BotModelSettings)
         SidecarSetting.Memory -> navigate(SettingsMemoryRoute)
+        SidecarSetting.Skills -> navigate(SettingsSkillsRoute)
         SidecarSetting.DefaultMentor -> navigate(BotProgramsPage.Amplifiers())
         SidecarSetting.Widgets -> navigate(Route.Widgets)
         SidecarSetting.Extenders -> navigate(if (signedIn) Route.Extenders else Route.GuestConversion)

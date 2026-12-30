@@ -140,6 +140,14 @@ fun LoginNavHost(
     val teamSignIn = (LocalContext.current.applicationContext as? MainApplication)?.teamSignIn
     val teamRepair = teamSignIn?.repair?.collectAsState()?.value
 
+    // a new recovery phrase whose account was signed out before the person had
+    // saved it, which is the only way back in. Not over an account that is
+    // signed in, nor over the way to another of the person's networks
+    val phraseApplication = LocalContext.current.applicationContext as? MainApplication
+    val leftSeedphrases = phraseApplication?.seedphraseActions?.left?.collectAsState()?.value.orEmpty()
+    val switching = phraseApplication?.networkSwitch?.collectAsState()?.value != null
+    val leftSeedphrase = leftSeedphrases.firstOrNull().takeIf { currentNetworkName.isNullOrEmpty() && !switching }
+
     // the window's size class and fold, for the sign-in screens, their sheets
     // and dialogs (ui/components/AdaptiveLayout.kt), and the touch each dialog
     // and sheet is opened from, so beside a fold it opens on that touch's side
@@ -566,6 +574,15 @@ fun LoginNavHost(
             // a network-level failure reaching URnetwork offers the connection
             // region picker; it never changes the region by itself
             CantReachRegionPrompt()
+
+            // over the sign-in screens, which stay as they are
+            if (phraseApplication != null && leftSeedphrase != null) {
+                SeedphraseDisplayScreen(
+                    seedphrase = leftSeedphrase.seedphrase,
+                    onConfirmed = { phraseApplication.seedphraseActions.leftSaved(leftSeedphrase) },
+                    onBack = { phraseApplication.seedphraseActions.leftSaved(leftSeedphrase) }
+                )
+            }
 
         }
     }

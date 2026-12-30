@@ -72,4 +72,26 @@ class BotFileCardTest {
         }
         compose.runOnIdle { assertEquals(listOf("share map.png", "export map.png"), asked) }
     }
+
+    /** The repositories whose names the phone put away are said once, with the button that looks in them too. */
+    @Test
+    fun whatThePhonePutAwayIsLookedInWhenAsked() {
+        var asked = 0
+        val actions = object : BotFileActions {
+            override fun searchMore() {
+                asked += 1
+            }
+        }
+        val away = "3 repos not searched on this phone: Search more"
+        val ui = BotFileUi(
+            version = 1, closed = false, path = "map", canSearch = true, canSearchMore = true,
+            cards = listOf(card("b.md", "there")), coverage = listOf("build1 is offline", away), awayCount = 3, awayLine = away,
+        )
+        compose.setContent { URNetworkTheme { BotFileFrame(BotFileShown(ui), actions) } }
+        compose.onNodeWithText("build1 is offline", substring = true).assertIsDisplayed()
+        compose.onAllNodes(hasText(away, substring = true)).assertCountEquals(0)
+        compose.onNodeWithText("3 repos not searched on this device").assertIsDisplayed()
+        compose.onNodeWithText("Search more").performClick()
+        compose.runOnIdle { assertEquals(1, asked) }
+    }
 }

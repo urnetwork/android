@@ -789,6 +789,7 @@ class SettingsViewModel @Inject constructor(
 
     /** Reads whether the signed-in account's phrase waits to be confirmed; the store is read off the main thread. */
     fun refreshRecoveryPhraseOffer() {
+        seedphraseActions.settingsOpened()
         val networkId = sessionNetworkId()
         viewModelScope.launch {
             _showRecoveryPhraseOffered.value = networkId != null && withContext(Dispatchers.IO) {

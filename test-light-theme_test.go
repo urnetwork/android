@@ -610,6 +610,25 @@ func TestLightThemeValuesComeFromThePalette(t *testing.T) {
 
 // ---------------------------------------------------------------- the screens
 
+var lightThemeMenuEdge = regexp.MustCompile(`\bborder = FloatingEdgeBorder\s*[,)]`)
+
+// A call's arguments, from the bracket at `open` to the one that closes it.
+func lightThemeArguments(code string, open int) string {
+	depth := 0
+	for i := open; i < len(code); i++ {
+		switch code[i] {
+		case '(':
+			depth++
+		case ')':
+			depth--
+			if depth == 0 {
+				return code[open : i+1]
+			}
+		}
+	}
+	return code[open:]
+}
+
 var lightThemeLiteralPattern = regexp.MustCompile(`(?:^|[^\w.])(Color\.(White|Black|Gray|LightGray|DarkGray|Red|Green|Blue|Yellow|Cyan|Magenta)\b|Color\(\s*0x|Color\(\s*\d|\b(Blue|Pink|Red|Yellow|Green)[1-9]00\b|\bDim[1-9]00\b|\b(Black|OffBlack|OffWhite|SheetBlack|MainTextBase)\b)`)
 
 var lightThemeParseColorPattern = regexp.MustCompile(`parseColor\(\s*"#[0-9A-Fa-f]`)
@@ -1535,12 +1554,19 @@ func TestLightThemeReviewComponents(t *testing.T) {
 	expect("ui/theme/Theme.kt",
 		"LocalIndication provides\n                if (colors.isDark) LocalIndication.current else HoverLightenIndication,",
 	)
-	// every menu takes the floating hairline
+	// every menu takes the floating hairline, each in its own arguments
+	menus := 0
 	for _, rel := range lightThemeAppFiles(t) {
 		code := lightThemeCode(lightThemeRead(t, rel), true)
-		if strings.Count(code, "DropdownMenu(") > len(regexp.MustCompile(`border = FloatingEdgeBorder[,)]`).FindAllString(code, -1)) {
-			t.Errorf("%s opens a menu without the floating hairline", rel)
+		for _, at := range regexp.MustCompile(`\w*DropdownMenu\(`).FindAllStringIndex(code, -1) {
+			menus++
+			if !lightThemeMenuEdge.MatchString(lightThemeArguments(code, at[1]-1)) {
+				t.Errorf("%s:%d opens a menu without the floating hairline", rel, strings.Count(code[:at[0]], "\n")+1)
+			}
 		}
+	}
+	if menus == 0 {
+		t.Error("the app opens no menu: the check has nothing to read")
 	}
 	// every dialog's card (TestDialogsDrawTheAppsCard)
 	expect("ui/components/URDialog.kt", "if (FloatingShadowDrawn) {\n    this.floatingEdge(shape)")
@@ -2372,23 +2398,29 @@ func TestLabelsOnTheBlueByTheirSize(t *testing.T) {
 				t.Errorf("%s labels a blue fill without labelOnButtonBlue: %s", rel, m)
 			}
 		}
-		allowed := map[string]bool{
+		// white that is no label, each by the one place that draws it
+		allowed := map[string]string{
 			// the post-login overlay's close, on its illustration
-			"OverlayBackground.kt": true,
+			"OverlayBackground.kt": "tint = OnAccent,",
 			// a session's device, on its colour circle
-			"SessionsScreen.kt": true,
-		}
-		// the white rim of a handle that is dragged over the person's own picture or page, which no theme colors
-		for name, handle := range map[string]string{
+			"SessionsScreen.kt": "tint = OnAccent,",
+			// the ring that parts a handle's blue from the file under it, the
+			// same in both themes as the file is: a crop's corner on the
+			// picture, and a drawing's on the page
 			"PictureView.kt": "drawCircle(OnAccent, KitSpace.s.toPx(), corner)",
 			"PdfView.kt":     ".border(KitSpace.segment, OnAccent, CircleShape)",
-		} {
-			if filepath.Base(rel) == name {
-				code = strings.Replace(code, handle, "", 1)
-				code = strings.Replace(code, "import com.bringyour.network.ui.theme.OnAccent\n", "", 1)
+		}
+		drawn := []string{}
+		for _, line := range strings.Split(code, "\n") {
+			if !strings.HasPrefix(line, "import ") && regexp.MustCompile(`(^|[^\w.])OnAccent\b`).MatchString(line) {
+				drawn = append(drawn, line)
 			}
 		}
-		if regexp.MustCompile(`(^|[^\w.])OnAccent\b`).MatchString(code) && !allowed[filepath.Base(rel)] {
+		if place := allowed[filepath.Base(rel)]; place != "" {
+			if len(drawn) != 1 || !strings.Contains(drawn[0], place) {
+				t.Errorf("%s draws white (OnAccent) in other places than %q: %q", rel, place, drawn)
+			}
+		} else if 0 < len(drawn) {
 			t.Errorf("%s draws white (OnAccent) itself, not by labelOnButtonBlue", rel)
 		}
 	}

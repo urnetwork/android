@@ -12,6 +12,7 @@ import com.bringyour.network.ui.bot.agents.BotAgentAddressUi
 import com.bringyour.network.ui.bot.agents.BotAgentEnd
 import com.bringyour.network.ui.bot.agents.BotAgentFacts
 import com.bringyour.network.ui.bot.agents.BotAgentFrame
+import com.bringyour.network.ui.bot.agents.BotAgentLibrary
 import com.bringyour.network.ui.bot.agents.BotAgentPart
 import com.bringyour.network.ui.bot.agents.BotAgentRun
 import com.bringyour.network.ui.bot.agents.BotAgentSummary
@@ -212,6 +213,7 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
             BotAgentRun("r1", "chutes-qwen3.8-27b", ago(60), 32),
         ),
         runCount = 2,
+        library = BotAgentLibrary(on = true),
         canMessage = true,
         end = BotAgentEnd(canEnd = true),
     )

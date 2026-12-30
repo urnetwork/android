@@ -18,6 +18,7 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.TopLevelScaffoldRoutes
 import com.bringyour.network.ui.bot.programs.ActContent
 import com.bringyour.network.ui.bot.programs.ActFoot
+import com.bringyour.network.ui.bot.programs.LibrarySkill
 import com.bringyour.network.ui.bot.programs.ProgramPull
 import com.bringyour.network.ui.bot.programs.ResultCheck
 import com.bringyour.network.ui.bot.programs.ResultChecks
@@ -183,6 +184,25 @@ class BotSkillsScreenshotTest : ScreenshotTest() {
 
     @Test @Config(qualifiers = WindowSizes.EXPANDED)
     fun galleryExpanded() = page("bot-skills-expanded") { Skills() }
+
+    // the release's part, then what SkillHub's library on this device has for the search
+    @Test @Config(qualifiers = WindowSizes.COMPACT)
+    fun searchInTheLibrary() = page("bot-skills-library-compact") {
+        SkillsFrame(
+            SkillsUi(
+                read = read, search = "forms", skillCount = 2, matchCount = 0, importsRead = read, libraryRead = read,
+                library = listOf(
+                    LibrarySkill("tax-forms", "tax-forms", "Fills in tax forms from your papers and lists what is missing.", "example/tax-skills", "MIT"),
+                    LibrarySkill("form-tests", "form-tests", "Tests the forms of a web page with a keyboard and a screen reader.", "example/web-skills", "Apache-2.0", owned = true),
+                    LibrarySkill(
+                        "survey-forms", "survey-forms", "Writes a survey as a form.", "example/survey", "MIT",
+                        errorId = Sdk.SidecarSkillLibraryErrorFailed, errorText = "no space left",
+                    ),
+                ),
+            ),
+            SidecarHostState.Online, object : SkillsActions {}, onBack = {},
+        )
+    }
 
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun beforeAnImport() = page("bot-skill-get-compact") {

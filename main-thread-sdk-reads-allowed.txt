@@ -41,8 +41,9 @@ list main/java/com/bringyour/network/MainService.kt attachToCurrentDevice
 list main/java/com/bringyour/network/MainService.kt tunnelDnsServers
 list main/java/com/bringyour/network/MainService.kt tunnelDnsServersIpv6
   The tunnel the VPN service wants, compared with the one it has before
-  anything is established: the few DNS servers and the apps the user's
-  own rules name. The routes, which are long, are read on the start queue.
+  anything is established: the few DNS servers, the apps the user's own
+  rules name, and whether there are routes to the network's own devices.
+  The routes, which are long, are read on the start queue.
 
 list main/java/com/bringyour/network/ui/connect/ConnectSdk.kt grid
 list main/java/com/bringyour/network/ui/connect/ConnectSdk.kt snapshot

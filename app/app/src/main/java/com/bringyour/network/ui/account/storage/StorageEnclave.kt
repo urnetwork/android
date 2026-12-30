@@ -70,6 +70,16 @@ internal data class StorageEnclaveUi(
 ) {
     /** Unlock has its place: it can be pressed, or is under way. */
     val unlocks: Boolean get() = canUnlock || isUnlocking
+
+    /** Whether there is a sentence for it: none for a state that this app doesn't know, nor where the sentence needs a cloud or a day that this device doesn't. */
+    val says: Boolean
+        get() = when (stateId) {
+            Sdk.SidecarStorageEnclaveLockedElsewhere -> true
+            Sdk.SidecarStorageEnclaveLocked, Sdk.SidecarStorageEnclaveOpening, Sdk.SidecarStorageEnclaveReady, Sdk.SidecarStorageEnclaveSilent ->
+                cloudId.isNotEmpty()
+            Sdk.SidecarStorageEnclaveEnding, Sdk.SidecarStorageEnclaveMoveOut, Sdk.SidecarStorageEnclaveEnded -> cloudId.isNotEmpty() && endsAtMillis != 0L
+            else -> false
+        }
 }
 
 internal fun storageEnclaveController(controller: SidecarStorageEnclaveViewController) =
@@ -96,6 +106,10 @@ internal fun storageEnclaveController(controller: SidecarStorageEnclaveViewContr
     }
 
 internal interface StorageEnclaveActions {
+    /** Reads it again now, which its controller does by itself once a minute. */
+    fun refresh() = Unit
+
+    /** The person's yes, from their press alone. */
     fun unlock() = Unit
     fun signIn() = Unit
     fun cancelSignIn() = Unit
@@ -118,6 +132,10 @@ internal class StorageEnclaveViewModel @Inject constructor(host: SidecarHost, ac
 @Composable
 internal fun rememberEnclaveActions(page: StorageEnclavePage): StorageEnclaveActions = remember(page) {
     object : StorageEnclaveActions {
+        override fun refresh() {
+            page.controller?.refresh()
+        }
+
         override fun unlock() {
             page.controller?.unlock()
         }
@@ -158,6 +176,7 @@ internal fun StorageEnclaveLine(
     onMachine: ((key: String) -> Unit)?,
     unlocksHere: Boolean = true,
 ) {
+    if (!ui.says) return
     val cloud = cloudName(ui.cloudId)
     val moveOut = stringResource(R.string.enclave_reopen_move_out, cloud, storageDay(ui.endsAtMillis))
     val line = when (ui.stateId) {
@@ -207,7 +226,7 @@ internal fun StorageEnclaveLine(
                         KitButton(KitAction(stringResource(R.string.cloud_machines_title)) { onMachine(ui.machineKey) }, KitWeight.Text)
                     }
                 }
-                if (ui.alsoMoveOut) {
+                if (ui.alsoMoveOut && ui.cloudId.isNotEmpty() && ui.endsAtMillis != 0L) {
                     KitText(moveOut, KitType.body, TextPrimary)
                     if (move != null) KitButton(move, KitWeight.Secondary)
                 }

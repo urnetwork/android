@@ -1288,7 +1288,10 @@ class MainApplication : Application(), Configuration.Provider {
 
     val seedphraseActions: com.bringyour.network.ui.settings.SeedphraseActions by lazy {
         com.bringyour.network.ui.settings.SeedphraseActions(
-            com.bringyour.network.ui.settings.AppSeedphraseSession({ device?.api }) { action -> dispatchLoginAction(action) },
+            com.bringyour.network.ui.settings.AppSeedphraseSession(
+                { device?.api },
+                { deviceManager.jwtFlow.value?.networkId?.toString() },
+            ) { action -> dispatchLoginAction(action) },
         )
     }
 
@@ -3458,6 +3461,9 @@ class MainApplication : Application(), Configuration.Provider {
             )
             return false
         }
+        // the server let this account in: the sign-in screens show no other's new
+        // recovery phrase from here on, whatever of this sign-in still fails
+        seedphraseActions.signedIn(PendingAccounts.networkIdOf(byJwt))
         val persisted = runCatching {
             localState.byJwt = byJwt
             // Credential acceptance supersedes the old device even when a
@@ -3713,8 +3719,9 @@ class MainApplication : Application(), Configuration.Provider {
         teamSignIn.close()
         // nor a new account's sign-in left to finish
         pendingAccounts.signedOut()
-        // nor the signed-out account's recovery phrase, or one still on its way,
-        // nor its email change
+        // nor the signed-out account's recovery phrase, but for a new one that
+        // the person hasn't saved, which the sign-in screens show; nor its
+        // email change
         seedphraseActions.reset()
         emailChangeFlows.reset()
         loginStartupTracker.loggedOut()
@@ -4010,6 +4017,8 @@ class MainApplication : Application(), Configuration.Provider {
                     }
                     loginStartupTracker.authLoggedOut()
                     activeLoginRequest = null
+                    // the next account isn't shown this one's new recovery phrase
+                    seedphraseActions.reset()
                     logoutInternal()
                     signInNotices.authLoggedOut(cause)
                     openSignInScreen()
@@ -4047,6 +4056,9 @@ class MainApplication : Application(), Configuration.Provider {
         // earlier account sign-in's
         signInNotices.clear()
         accountSignInNotices.clear()
+        // nor do the sign-in screens show another account's new recovery phrase after this one's sign-out:
+        // a saved session's, which didn't sign in now
+        seedphraseActions.signedIn()
         // nor is a Team's sign-in still under way, or an Owner's repair open over the sign-in screens
         teamSignIn.close()
         teamSignIn.closeRepair()

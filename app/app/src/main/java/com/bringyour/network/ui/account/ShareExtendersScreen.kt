@@ -66,6 +66,9 @@ private val QR_SIZE = 240.dp
 // K7's outline of the connector shape around the centered glyph
 private val QR_GLYPH_OUTLINE = 4.dp
 
+/** The code of a text, once it was drawn; [qr] is null for a text that no code holds. */
+private class DrawnShareCode(val text: String, val qr: Bitmap?)
+
 /**
  * Share extenders (EXTENDER.md K7): this space's addresses as one payload,
  * rendered as a code to scan, as copyable text and through the system share
@@ -94,11 +97,13 @@ fun ShareExtendersScreen(
     val outlinePx = with(density) { QR_GLYPH_OUTLINE.toPx() }
     // encoding and drawing a code of this size is hundreds of thousands of
     // pixels, so it never runs on the composition's thread
-    val qr by produceState<Bitmap?>(initialValue = null, share.text, qrSizePx) {
-        value = withContext(Dispatchers.Default) {
+    val drawn by produceState<DrawnShareCode?>(initialValue = null, share.text, qrSizePx) {
+        value = DrawnShareCode(share.text, withContext(Dispatchers.Default) {
             extenderShareQrBitmap(context, share.text, qrSizePx, outlinePx)
-        }
+        })
     }
+    // a code that was drawn and has no picture: the text is more than a code holds
+    val isTooLarge = share.present && drawn?.let { it.text == share.text && it.qr == null } == true
 
     Scaffold(
         topBar = {
@@ -135,7 +140,13 @@ fun ShareExtendersScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
 
-            qr?.let { bitmap ->
+            if (isTooLarge) {
+                Text(stringResource(id = R.string.share_extenders_too_large))
+
+                Spacer(modifier = Modifier.height(KitSpace.l))
+            }
+
+            drawn?.qr?.let { bitmap ->
                 Image(
                     bitmap = bitmap.asImageBitmap(),
                     contentDescription = stringResource(id = R.string.share_extenders),
@@ -200,7 +211,7 @@ fun ShareExtendersScreen(
             URButton(
                 onClick = {
                     clipboardManager.setText(AnnotatedString(share.text))
-                    Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
+                    Toast.makeText(context, R.string.share_text_copied, Toast.LENGTH_SHORT).show()
                 },
                 enabled = share.present,
             ) { style ->

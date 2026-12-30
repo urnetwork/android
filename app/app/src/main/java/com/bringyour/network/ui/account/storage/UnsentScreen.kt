@@ -304,6 +304,7 @@ internal fun unsentError(id: String): Int = when (id) {
     Sdk.SidecarStorageConflictErrorMoved -> R.string.unsent_error_moved
     Sdk.SidecarStorageConflictErrorWaits -> R.string.unsent_error_waits
     Sdk.SidecarStorageConflictErrorHolderOffline -> R.string.unsent_error_holder_offline
+    Sdk.SidecarStorageConflictErrorNoRoom -> R.string.unsaved_queue_full
     Sdk.SidecarStorageConflictErrorFolder -> R.string.unsent_error_folder
     Sdk.SidecarStorageConflictErrorUnsure -> R.string.unsent_error_unsure
     else -> R.string.unsent_error_failed

@@ -571,7 +571,7 @@ private fun BotRunFoot(
         KitMessage(stringResource(R.string.bot_session_cut_off), action = if (ui.canGoOn) KitAction(words) { actions.goOn(words) } else null, inCard = true)
     }
     ui?.model?.let { BotRunHold(it, actions) }
-    if (thread != null) BotQueuedMessages(thread.queued, ui?.acts ?: BotRunActs(), actions::takeBack)
+    if (thread != null) BotQueuedMessages(thread.queued, thread.waitingToGo, ui?.acts ?: BotRunActs(), actions::takeBack)
     ui?.acts?.let { BotActFailed(it) }
     ui?.commands?.forEach { command ->
         KitRow(title = "/$command", supporting = commandWords(command), onClick = { actions.command(command) })

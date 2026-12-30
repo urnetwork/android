@@ -348,7 +348,6 @@ class KitStyleTest {
             "TextStyle(color = InkOnBright" to "letters written on the paper",
         ),
         "ui/bot/files/document/PictureView.kt" to listOf(
-            "markColor(color: String)" to "a pen's color, from the drawing",
             "size(24.dp)" to "a pen's color to choose",
             "(6 + 6 * at).dp" to "a pen's widths",
         ),

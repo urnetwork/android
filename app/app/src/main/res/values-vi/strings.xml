@@ -113,12 +113,7 @@
     <string name="agent_access_cant">Khi làm việc cho bạn, phiên không thể chạy lệnh shell, mở trang web, đọc thư hay lịch, dùng các phiên khác hoặc thay đổi những gì người khác trong nhóm có thể đọc. %1$s đọc câu trả lời trước và quyết định bạn có nhận được hay không.</string>
     <string name="agent_access_cant_yours">Khi làm việc cho người này, phiên không thể chạy lệnh shell, mở trang web, đọc thư hay lịch của bạn, dùng các phiên khác của bạn hoặc thay đổi những gì người khác trong nhóm có thể đọc. Phiên có thể đọc và thay đổi các tệp mà nó làm việc cùng, kể cả những tệp mà bạn hoặc các phiên của bạn chạy sau này. Bạn đọc câu trả lời trước và quyết định người này có nhận được hay không.</string>
     <string name="agent_access_copy_asked">Harness của URnetwork làm các tác vụ của họ trên một bản sao phiên của bạn trong %1$s. Phiên và tệp của bạn vẫn giữ nguyên.</string>
-    <string name="agent_access_copy_files">Tệp đã sao chép: %1$d</string>
-    <string name="agent_access_copy_folder">Các tệp mà git theo dõi trong %1$s cũng được sao chép.</string>
-    <string name="agent_access_copy_left_out">Tệp bị bỏ ra do kích thước, số lượng hoặc có khóa bí mật bên trong: %1$d</string>
-    <string name="agent_access_copy_no_folder">Không sao chép tệp nào: thiết bị này không biết thư mục nào của phiên.</string>
     <string name="agent_access_copy_theirs">Điều bạn yêu cầu được harness của URnetwork thực hiện trên một bản sao của phiên này. Nó không biết %1$s đã làm gì trong %2$s sau khi bản sao được tạo.</string>
-    <string name="agent_access_copy_yours">Điều đồng đội yêu cầu được harness của URnetwork thực hiện trên một bản sao tạo ra khi bạn hiện phiên này: cuộc trò chuyện cho đến lúc đó, có thể được trích trong câu trả lời. Nó không dùng %1$s, phiên và tệp của bạn vẫn giữ nguyên.</string>
     <string name="agent_access_empty">Chưa ai chia sẻ phiên nào</string>
     <string name="agent_access_empty_line">Để chia sẻ một phiên của bạn, hãy mở phiên đó và bật “Hiển thị phiên này cho nhóm”.</string>
     <string name="agent_access_end_done">%1$s không thể dùng phiên này nữa</string>
@@ -195,7 +190,6 @@
     <string name="agent_prefs_standing">Hoàn tất không cần hỏi</string>
     <string name="agent_prefs_unavailable">Không thể xác minh cài đặt. Hãy tải lại trước khi thay đổi.</string>
     <string name="agent_prefs_update">Hãy cập nhật ứng dụng để thay đổi mục này.</string>
-    <string name="allow_local_connections">Cho phép kết nối cục bộ</string>
     <string name="allow_providing_cell">Cho phép cung cấp trên mạng di động</string>
     <string name="allowed">Được phép</string>
     <string name="allowed_blocked_counts">%1$d được phép · %2$d bị chặn</string>
@@ -502,6 +496,7 @@
     <string name="approval_field_public_name_also">Cũng mở tại</string>
     <string name="approval_field_query">Thêm vào địa chỉ</string>
     <string name="approval_field_raised">Thời điểm yêu cầu</string>
+    <string name="approval_field_rating">Điểm đánh giá (1–5)</string>
     <string name="approval_field_reaches">Có thể truy cập</string>
     <string name="approval_field_read_by">Người đọc</string>
     <string name="approval_field_read_only">Chỉ đọc</string>
@@ -533,7 +528,7 @@
     <string name="approval_field_service">Dịch vụ</string>
     <string name="approval_field_session">Phiên</string>
     <string name="approval_field_setting">Cài đặt</string>
-    <string name="approval_field_setup_minutes">Thiết lập có thể mất (phút)</string>
+    <string name="approval_field_setup_minutes">Giới hạn thời gian thiết lập tính bằng phút</string>
     <string name="approval_field_setup_sites">Trang cần để thiết lập</string>
     <string name="approval_field_severity">Mức độ nghiêm trọng</string>
     <string name="approval_field_shares">Nội dung chia sẻ</string>
@@ -544,8 +539,6 @@
     <string name="approval_field_strangers">Người lạ có thể truy cập</string>
     <string name="approval_field_support_item">Tiếp nối</string>
     <string name="approval_field_support_kind">Chủ đề</string>
-    <string name="approval_field_support_rating">Sao</string>
-    <string name="approval_field_support_worked">Bản sửa có hiệu quả</string>
     <string name="approval_field_tag">Thẻ Git</string>
     <string name="approval_field_tainted">Đã đọc nội dung bên ngoài</string>
     <string name="approval_field_takes">Dùng để làm gì</string>
@@ -577,6 +570,7 @@
     <string name="approval_field_when_busy">Nếu phiên đang bận</string>
     <string name="approval_field_why">Lý do hỏi</string>
     <string name="approval_field_widens">Điểm mới trong lần phê duyệt này</string>
+    <string name="approval_field_worked">Bản sửa có hiệu quả</string>
     <string name="approval_file_again">Mở lại</string>
     <string name="approval_file_failed">Không thể hiển thị tệp này nên bạn không thể phê duyệt tin nhắn ở đây.</string>
     <string name="approval_file_open">Mở</string>
@@ -671,9 +665,9 @@
     <string name="approval_note_does_delete_enclave">Máy bị hủy cùng mọi thứ trên đó, và cài đặt của nó bị xóa.</string>
     <string name="approval_note_does_delete_record">Xóa mọi bản ghi có tên và loại này.</string>
     <string name="approval_note_does_delete_ref">Lần push này xóa một nhánh hoặc thẻ trên máy chủ Git.</string>
-    <string name="approval_note_does_expose_addresses">Sau việc này, các thiết bị được chính sách của mạng bạn cho phép sẽ truy cập được các địa chỉ nêu ở đây qua thiết bị này.</string>
-    <string name="approval_note_does_expose_internet">Sau việc này, các thiết bị được chính sách của mạng bạn cho phép sẽ dùng được internet qua thiết bị này.</string>
-    <string name="approval_note_does_expose_port">Sau việc này, các thiết bị được chính sách của mạng bạn cho phép sẽ truy cập được cổng nêu ở đây qua thiết bị này.</string>
+    <string name="approval_note_does_expose">Các thiết bị được chính sách mạng của bạn cho phép có thể truy cập những gì nêu ở đây, thông qua thiết bị nêu ở đây.</string>
+    <string name="approval_note_does_expose_internet">Các thiết bị được chính sách mạng của bạn cho phép có thể truy cập internet thông qua thiết bị nêu ở đây.</string>
+    <string name="approval_note_does_expose_unnamed">Yêu cầu không cho biết cổng này nằm trên máy nào. Đó có thể là bất kỳ máy nào mà thiết bị nêu ở đây truy cập được.</string>
     <string name="approval_note_does_finish_work">Nếu bạn duyệt, phần việc này được hợp nhất và gửi đi theo kế hoạch ở đây.</string>
     <string name="approval_note_does_git_away">Một máy tính đám mây đang cần kho này. Khóa SSH của bạn vẫn nằm trên các thiết bị của bạn, và không thiết bị nào trả lời. Hãy để ứng dụng mở sau khi bạn phê duyệt.</string>
     <string name="approval_note_does_git_cloud">Từ giờ các tác nhân trên máy tính đám mây của bạn có thể đọc kho này. Những gì chúng đọc ở đó có thể đi ra internet.</string>
@@ -768,7 +762,7 @@
     <string name="approval_note_signs_out_browser">Việc này cũng đăng xuất %1$s, dùng lần cuối vào %2$s.</string>
     <string name="approval_note_signs_out_their_browser">Việc này cũng đăng xuất trình duyệt %1$s của họ, dùng lần cuối vào %2$s.</string>
     <string name="approval_note_support_files">Không thể hiển thị ở đây các tệp trong tin nhắn này.</string>
-    <string name="approval_note_support_image">Một tệp trong tin nhắn này là hình ảnh. Những gì nó mang kèm ngoài hình, như chú thích, cũng được gửi đi và không hiển thị ở đây.</string>
+    <string name="approval_note_support_image">Một hình ảnh trong tin nhắn này có thể chứa nhiều hơn những gì bạn thấy, chẳng hạn như một chú thích. Phần đó cũng được gửi đi và không hiển thị ở đây.</string>
     <string name="approval_note_support_readers">Bộ phận hỗ trợ của URnetwork và các công ty nêu trong thông báo của họ sẽ đọc tin nhắn này.</string>
     <string name="approval_note_support_readers_own">Một người trong nhóm hỗ trợ của URnetwork và một tác nhân AI trên máy của chính chúng tôi sẽ đọc tin nhắn này.</string>
     <string name="approval_note_support_readers_person">Một người trong nhóm hỗ trợ của URnetwork sẽ đọc tin nhắn này.</string>
@@ -804,6 +798,7 @@
     <string name="approval_word_every_day">Mỗi ngày</string>
     <string name="approval_word_everyone">Công khai</string>
     <string name="approval_word_feature">Ý tưởng</string>
+    <string name="approval_word_fix_check">Kiểm tra bản sửa</string>
     <string name="approval_word_friday">Thứ Sáu</string>
     <string name="approval_word_from_assistant">Một trợ lý bên ngoài URnetwork yêu cầu</string>
     <string name="approval_word_from_container">Đến từ một container trong vùng bảo mật</string>
@@ -823,11 +818,11 @@
     <string name="approval_word_major">Vấn đề nghiêm trọng</string>
     <string name="approval_word_may_answer">Trả lời kết nối tới tên này</string>
     <string name="approval_word_may_connect">Kết nối tới đó</string>
-    <string name="approval_word_may_prompt_agent">Giao tác vụ cho một phiên và dừng chúng</string>
+    <string name="approval_word_may_prompt_agent">Giao nhiệm vụ cho phiên và dừng các nhiệm vụ ấy</string>
     <string name="approval_word_may_publish">Xuất bản tại địa chỉ này</string>
     <string name="approval_word_may_route">Chuyển lưu lượng tới các địa chỉ này</string>
     <string name="approval_word_may_run_agents">Khởi chạy tác nhân ở đó và trả lời chúng</string>
-    <string name="approval_word_may_see_agent">Xem một phiên đang làm việc hay đang chờ</string>
+    <string name="approval_word_may_see_agent">Xem phiên đang làm việc hay đang chờ</string>
     <string name="approval_word_merge_push">Hợp nhất và đẩy</string>
     <string name="approval_word_monday">Thứ Hai</string>
     <string name="approval_word_network_members">Thành viên trong mạng của bạn</string>
@@ -872,6 +867,7 @@
     <string name="approval_word_ref_moves">Chuyển sang commit khác</string>
     <string name="approval_word_ref_new">Mới ở đó</string>
     <string name="approval_word_ref_replaces">Commit ở đó bị thay thế</string>
+    <string name="approval_word_review">Bài đánh giá</string>
     <string name="approval_word_runs_agents">Chạy tác nhân</string>
     <string name="approval_word_runs_search">Tìm trong dữ liệu mạng của bạn, vốn được giữ một bản sao tại đây</string>
     <string name="approval_word_same_family">Cùng họ với mô hình thực thi. Không được dùng họ khác ở đây.</string>
@@ -943,7 +939,6 @@
     <string name="approvals_lasting_unsure">Không có phản hồi. Mục này có thể đã kết thúc hoặc chưa.</string>
     <string name="approvals_lasting_uses">Số lần còn lại: %1$d trên %2$d</string>
     <string name="apps">Ứng dụng</string>
-    <string name="are_you_sure_delete_account">Bạn có chắc chắn muốn xóa tài khoản của mình không?</string>
     <string name="are_you_sure_you_want_to_remove">Bạn có chắc muốn xóa %1$s khỏi các phương thức đăng nhập?</string>
     <string name="assistants_address">Địa chỉ</string>
     <string name="assistants_awake">Trợ lý chỉ truy cập được máy tính khi máy đang thức và trực tuyến.</string>
@@ -1017,7 +1012,6 @@
     <string name="auth_code_login_button_text">Đăng nhập bằng mã xác thực</string>
     <string name="auth_code_login_sheet_header">Đăng nhập bằng mã xác thực</string>
     <string name="auth_code_outcome_unknown">Chúng tôi không thể xác nhận việc đăng nhập. Mã có thể đã được dùng: hãy lấy mã mới và thử lại.</string>
-    <string name="authentication">Xác thực</string>
     <string name="authentication_code">Mã xác thực</string>
     <string name="authentication_code_input_placeholder">Nhập mã xác thực một lần của bạn</string>
     <string name="auto">Tự động</string>
@@ -1054,7 +1048,6 @@
     <string name="auto_approvals_did_service">Đã thay đổi thứ gì đó trong %1$s</string>
     <string name="auto_approvals_did_support">Đã viết cho bộ phận hỗ trợ URnetwork</string>
     <string name="auto_approvals_failed">Không tải được phê duyệt tự động.</string>
-    <string name="auto_approvals_history">Đã tự động phê duyệt</string>
     <string name="auto_approvals_history_failed">Không tải được lịch sử.</string>
     <string name="auto_approvals_history_partial">Thiết bị này chưa đọc hết bản ghi nên có thể còn nữa.</string>
     <string name="auto_approvals_mark">Việc này lẽ ra phải hỏi</string>
@@ -1062,11 +1055,9 @@
     <string name="auto_approvals_mark_failed">Chưa lưu được. Hãy thử lại.</string>
     <string name="auto_approvals_marked">Bạn đã nói việc này lẽ ra phải hỏi. Lần sau bạn sẽ được hỏi.</string>
     <string name="auto_approvals_network_refuses">Mạng của bạn không cho phép phê duyệt tự động. Bạn sẽ luôn được hỏi.</string>
-    <string name="auto_approvals_none">Chưa có gì được tự động phê duyệt.</string>
     <string name="auto_approvals_none_decided">Bộ kiểm tra chưa quyết định gì.</string>
     <string name="auto_approvals_not_offered">Không có trong mạng này.</string>
     <string name="auto_approvals_read_first">Trước tiên hãy đọc và xác nhận mục này trong Thông báo.</string>
-    <string name="auto_approvals_today">Hôm nay: %1$d</string>
     <string name="auto_approvals_today_approved">Đã phê duyệt hôm nay: %1$d</string>
     <string name="auto_approvals_today_asked">Để bạn quyết định hôm nay: %1$d</string>
     <string name="auto_approvals_turn_on">Bật phê duyệt tự động</string>
@@ -1091,7 +1082,6 @@
     <string name="become_supporter">Nhận UR Pro</string>
     <string name="best_available_provider">Nhà cung cấp tốt nhất hiện có</string>
     <string name="bittensor_choose_wallet">Chọn ví Bittensor của bạn</string>
-    <string name="bittensor_continue_in_browser">Tiếp tục trong trình duyệt và phê duyệt yêu cầu trong tiện ích %1$s.</string>
     <string name="bittensor_convert_action">Chuyển đổi sang TAO</string>
     <string name="bittensor_convert_balance">Trên khóa này</string>
     <string name="bittensor_convert_body">TAO sẽ về chính khóa này. Để gửi đi, hãy dùng ví Bittensor với cụm từ sao lưu của bạn.</string>
@@ -1238,7 +1228,6 @@
     <string name="blocked_locations">Vị trí bị chặn</string>
     <string name="blocked_locations_load_failed">Không thể tải các vị trí bạn đã chặn. Kéo xuống để thử lại.</string>
     <string name="blocks">Khối</string>
-    <string name="bonus_referral_code_label">Mã giới thiệu thưởng</string>
     <string name="bot_agent_addresses">Địa chỉ</string>
     <string name="bot_agent_end">Kết thúc</string>
     <string name="bot_agent_end_body">Không thể hoàn tác việc này. Công việc của tác nhân trên thiết bị này sẽ dừng và tác nhân sẽ rời khỏi danh sách của bạn. Những gì đã viết vẫn còn. Phiên trong chương trình khác, như Claude Code, vẫn tiếp tục mà không có tác nhân này.</string>
@@ -1314,10 +1303,12 @@
     <string name="bot_deadline_none">Không có hạn</string>
     <string name="bot_deadline_notify">Báo khi lượt đầu sẵn sàng</string>
     <string name="bot_deadline_overdue">Quá hạn %1$s</string>
+    <string name="bot_deadline_parent">Tác nhân đã bắt đầu</string>
     <string name="bot_deadline_processor">CPU %1$d%%</string>
     <string name="bot_deadline_ready">Lượt đầu đã sẵn sàng</string>
     <string name="bot_deadline_reviewed">Đã xem</string>
     <string name="bot_deadline_skeleton">Phần cơ bản hoạt động</string>
+    <string name="bot_deadline_spec">Đặt khi bắt đầu</string>
     <string name="bot_deadline_stop">Dừng ngay</string>
     <string name="bot_deadline_storage">Bộ nhớ lưu trữ %1$s / %2$s</string>
     <string name="bot_deadline_tried">Đã thử, không giữ</string>
@@ -1352,6 +1343,7 @@
     <string name="bot_file_save_failed">Chưa lưu. Các thay đổi của bạn được giữ tại đây.</string>
     <string name="bot_file_save_now">Lưu ngay</string>
     <string name="bot_file_save_offline">Chưa lưu: không thể kết nối với thiết bị đó. Các thay đổi của bạn được giữ tại đây.</string>
+    <string name="bot_file_search_more">Tìm thêm</string>
     <string name="bot_file_take">Dùng bản kia</string>
     <string name="bot_file_take_line">Các thay đổi của bạn sẽ bị xóa.</string>
     <string name="bot_file_theirs">Bản kia</string>
@@ -1384,7 +1376,6 @@
     <string name="bot_harnesses_search">Tìm harness và phiên</string>
     <string name="bot_harnesses_title">Harness</string>
     <string name="bot_harnesses_working">Đang làm việc</string>
-    <string name="bot_programs_line">Mọi chương trình tác nhân của bạn chạy, kèm nguồn gốc, lịch chạy, tiến độ và chi tiêu.</string>
     <string name="bot_programs_title">Chương trình</string>
     <string name="bot_question_answer_by">Trả lời trước %1$s</string>
     <string name="bot_run_agents_active">Phiên đang hoạt động: %1$d</string>
@@ -1512,6 +1503,7 @@
     <string name="bot_run_unknown_model">Không có mô hình nào tên %1$s</string>
     <string name="bot_run_untrusted_text">Văn bản không đáng tin cậy</string>
     <string name="bot_run_use_local">Dùng mô hình cục bộ</string>
+    <string name="bot_run_waiting_to_go">Đang chờ gửi: %1$s</string>
     <string name="bot_runs">Các lần chạy</string>
     <string name="bot_session_cut_off">Việc này đã dừng khi ứng dụng đóng.</string>
     <string name="bot_session_files_elsewhere">Các tệp của phiên này nằm trên %1$s. Hãy mở chúng tại đó.</string>
@@ -1641,7 +1633,6 @@
     <string name="bot_thr_recommended">Dùng đề xuất</string>
     <string name="bot_thr_refused">Không thực hiện được. Hãy đọc lại.</string>
     <string name="bot_thr_reply">Trả lời</string>
-    <string name="bot_thr_reports">Lượt chạy báo lỗi này · %1$d</string>
     <string name="bot_thr_restore">Khôi phục</string>
     <string name="bot_thr_review">Xem lại</string>
     <string name="bot_thr_review_search">Tìm trong bản xem trước này</string>
@@ -1766,7 +1757,6 @@
     <string name="bridge_list_truncated">Một số điểm cuối không được hiển thị</string>
     <string name="bridge_list_unavailable">Không xem được danh sách của thiết bị này</string>
     <string name="bridge_listed">Đã liệt kê</string>
-    <string name="bridge_live_updates">Cập nhật trực tiếp</string>
     <string name="bridge_member_device">Thiết bị của thành viên</string>
     <string name="bridge_named_socket">Socket có tên</string>
     <string name="bridge_new_enclave">Vùng bảo mật mới</string>
@@ -2582,7 +2572,6 @@
     <string name="calendar_links_default">Lịch mặc định</string>
     <string name="calendar_links_empty">Không có lịch được liên kết</string>
     <string name="calendar_links_failed">Không tải được lịch</string>
-    <string name="calendar_links_loading">Đang tải lịch</string>
     <string name="calendar_links_read_only">Chỉ đọc</string>
     <string name="calendar_links_refused">Thiết bị này không thể đọc liên kết lịch</string>
     <string name="calendar_links_title">Lịch</string>
@@ -2615,7 +2604,6 @@
     <string name="change">Thay đổi</string>
     <string name="change_network_api">Đổi API mạng</string>
     <string name="change_network_api_title">Đổi API mạng</string>
-    <string name="change_network_name_hint">Nhấn vào biểu tượng chỉnh sửa để thay đổi tên mạng của bạn</string>
     <string name="change_password">Đổi mật khẩu</string>
     <string name="check_internet">Kiểm tra kết nối internet của bạn</string>
     <string name="check_ip">Kiểm tra IP của tôi</string>
@@ -2628,7 +2616,6 @@
     <string name="checkout_error_trial_used_account">Tài khoản này đã từng dùng thử miễn phí nên bạn chưa bị tính phí. Hãy thử lại để đăng ký mà không có ngày miễn phí.</string>
     <string name="checkout_error_trial_used_card">Thẻ này đã từng dùng thử miễn phí nên bạn chưa bị tính phí. Hãy thử lại để đăng ký mà không có ngày miễn phí.</string>
     <string name="choose_file">Chọn tệp</string>
-    <string name="choose_image_file">Chọn tệp hình ảnh</string>
     <string name="choose_photo">Chọn ảnh</string>
     <string name="cities">Thành phố</string>
     <string name="claim">Nhận</string>
@@ -2791,10 +2778,7 @@
     <string name="code">Mã</string>
     <string name="collapsed">Đã thu gọn</string>
     <string name="coming_soon">Sắp ra mắt</string>
-    <string name="commitment_issues">Còn phân vân?</string>
     <string name="community_edition">Phiên bản cộng đồng</string>
-    <string name="community_edition_details">Nhận quyền truy cập miễn phí vào phiên bản cộng đồng.</string>
-    <string name="companion">Đối tác</string>
     <string name="compute_activity_unread">Không đọc được các khoản phí.</string>
     <string name="compute_add_credit">Nạp thêm tín dụng</string>
     <string name="compute_auto_renew_turn_on">Bật</string>
@@ -2837,7 +2821,6 @@
     <string name="compute_charge_asked">Mô hình được yêu cầu là %1$s</string>
     <string name="compute_charge_overrun">Vượt khoản giữ chỗ %1$s</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
-    <string name="compute_checkout_threshold">Bật tự động nạp với lần mua này</string>
     <string name="compute_cloud_checked">Thiết bị của bạn kiểm tra mọi thứ mà nó khởi động.</string>
     <string name="compute_cloud_partly_checked">Thiết bị của bạn kiểm tra báo cáo của chip và firmware. Google bảo đảm cho phần còn lại mà nó khởi động.</string>
     <string name="compute_credit_adjustment">Do bộ phận hỗ trợ thêm</string>
@@ -2877,7 +2860,6 @@
     <string name="compute_launch_no_room">Cài đặt và tệp của mạng này nằm trên thiết bị của chính bạn. Vì vậy bạn không thể thuê vùng bảo mật ở đây.</string>
     <string name="compute_launch_no_sellers">Hiện không có người bán nào cung cấp máy này.</string>
     <string name="compute_launch_price">Giá</string>
-    <string name="compute_launch_read_first">Hãy đọc nội dung ở trên trước.</string>
     <string name="compute_launch_reserve">Dành trước tháng này</string>
     <string name="compute_launch_seller">Hãy chọn người bán trước.</string>
     <string name="compute_launch_sellers">Người bán</string>
@@ -2899,7 +2881,6 @@
     <string name="compute_no_charges">Chưa chi tiêu gì.</string>
     <string name="compute_other_off">%1$s sẽ không gia hạn. Số ngày đã trả tiền được cộng vào %2$s.</string>
     <string name="compute_other_renews">%1$s vẫn gia hạn vào %2$s</string>
-    <string name="compute_pay_added">Đã thanh toán. Đã nạp %1$s tín dụng.</string>
     <string name="compute_pay_adding">Đã thanh toán. Có thể mất vài phút để cộng vào.</string>
     <string name="compute_pay_again">Thanh toán lại</string>
     <string name="compute_pay_again_from">Bạn có thể thanh toán lại từ %1$s.</string>
@@ -3028,7 +3009,6 @@
     <string name="compute_state_suspended">Điện toán đang bị tạm ngưng: các mô hình từ xa bị từ chối và vùng bảo mật bị dừng cho đến khi nạp thêm tín dụng.</string>
     <string name="compute_storage_first">Phần này được dùng trước. Số dư của bạn chỉ trả cho phần lưu trữ vượt quá mức này.</string>
     <string name="compute_storage_included">Dung lượng lưu trữ đi kèm</string>
-    <string name="compute_storage_move_files">Các tệp này ở chế độ chỉ đọc. Để chuyển chúng sang vùng lưu trữ cục bộ, hãy chạy lệnh %1$s trên máy tính.</string>
     <string name="compute_storage_reserve">Dành trước cho việc lưu giữ dữ liệu</string>
     <string name="compute_storage_used_of">%1$s trên %2$s</string>
     <string name="compute_takes_over_app_store">Số ngày của %1$s đến %2$s được cộng vào gói này. Sau khi mua, hãy dừng gia hạn gói đó trong App Store.</string>
@@ -3055,7 +3035,6 @@
     <string name="compute_tier_per_hour">%1$s/giờ</string>
     <string name="compute_tier_plans">Xem các gói</string>
     <string name="compute_tier_prorated">Thêm %1$s mỗi tháng, tính theo thời gian</string>
-    <string name="compute_tier_raise">Tăng hạn mức trên web</string>
     <string name="compute_tier_renews">Gia hạn vào %1$s</string>
     <string name="compute_tier_reserve">Dành trước tháng này · %1$s cho 30 ngày</string>
     <string name="compute_tier_reserved">Dành trước đến %1$s · %2$s</string>
@@ -3084,7 +3063,6 @@
     <string name="connect_optimize_hint">Kiểm tra các nhà cung cấp đang kết nối và xóa những nhà cung cấp chậm.</string>
     <string name="connect_optimize_none">Không có nhà cung cấp chậm cần xóa</string>
     <string name="connect_optimizing">Đang tối ưu hóa…</string>
-    <string name="connect_options">Tùy chọn kết nối</string>
     <string name="connect_pill_auto_accessibility">Chế độ kết nối Tự động, dùng nhà cung cấp Chất lượng. Chuyển sang Tốc độ.</string>
     <string name="connect_pill_post_quantum">Hậu lượng tử</string>
     <string name="connect_pill_quality">Chất lượng</string>
@@ -3113,7 +3091,6 @@
     <string name="connected_apps_wrong_network">Lần đăng nhập này thuộc một mạng khác</string>
     <string name="connecting_from">Kết nối từ</string>
     <string name="connecting_status_indicator">Đang kết nối với nhà cung cấp</string>
-    <string name="connection_mode">Chế độ kết nối</string>
     <string name="connection_region">Khu vực kết nối</string>
     <string name="connection_region_default_resolvers">Trình phân giải mặc định</string>
     <string name="connection_region_description">Chỉ ảnh hưởng đến cách ứng dụng kết nối tới URnetwork, không ảnh hưởng lưu lượng của bạn.</string>
@@ -3154,10 +3131,8 @@
     <string name="connections_suspended">Bị tạm ngưng</string>
     <string name="connections_suspended_detail">Dịch vụ đã ngừng chấp nhận URnetwork. Bạn không cần làm gì.</string>
     <string name="connections_use_here">Dùng trên thiết bị này</string>
-    <string name="connectivity_label">Kết nối</string>
     <string name="continue_txt">Tiếp tục</string>
     <string name="continue_with_free_plan">Tiếp tục với gói miễn phí</string>
-    <string name="contract">Hợp đồng</string>
     <string name="contract_stack_max">tối đa %1$s</string>
     <string name="contracts_appear_connected">Hợp đồng xuất hiện ở đây khi đang kết nối.</string>
     <string name="contracts_appear_providing">Hợp đồng xuất hiện ở đây khi đang cung cấp.</string>
@@ -3168,7 +3143,6 @@
     <string name="control_doh_urls">Máy chủ DNS-over-HTTPS khởi động</string>
     <string name="control_doh_urls_description">URnetwork tra cứu tên các máy chủ của chính mình qua DNS-over-HTTPS. Nếu các máy chủ tích hợp bị chặn trên mạng của bạn, hãy thêm các máy chủ hoạt động được trên mạng đó. URnetwork thử chúng trước và chúng có thể thấy các lượt tra cứu này.</string>
     <string name="control_doh_urls_hint">Mỗi dòng một URL, bắt đầu bằng https:// và một địa chỉ IP, ví dụ https://223.5.5.5/dns-query.</string>
-    <string name="control_doh_urls_next_connect">VPN sẽ dùng các máy chủ khởi động mới trong lần kết nối tiếp theo.</string>
     <string name="control_doh_urls_reset">Chỉ dùng máy chủ tích hợp</string>
     <string name="control_doh_urls_saved">Đã lưu máy chủ DNS-over-HTTPS khởi động</string>
     <string name="control_doh_use_china">Dùng máy chủ DNS của Trung Quốc</string>
@@ -3199,7 +3173,6 @@
     <string name="create_network_waiting">Tài khoản của bạn có thể đã được tạo. Để hoàn tất, hãy nhập cùng mật khẩu và tiếp tục.</string>
     <string name="create_network_wallet_sign_in_again">Tài khoản của bạn có thể đã được tạo. Hãy đăng nhập lại bằng ví của bạn để tiếp tục.</string>
     <string name="crypto_does_not_renew">Không tự gia hạn. Thanh toán lại khi kết thúc.</string>
-    <string name="crypto_fine_print_data">Thanh toán một lần. Dữ liệu có hiệu lực trong một năm.</string>
     <string name="crypto_fine_print_yearly">Thanh toán một lần cho một năm Pro. Không tự gia hạn và không có dùng thử miễn phí.</string>
     <string name="crypto_invoice_bitcoin_awaiting_confirmation">Báo giá này đã hết hạn. Khoản thanh toán bạn gửi trước khi hết hạn sẽ được ghi nhận theo giá này ngay khi được xác nhận, có thể mất đến 3 giờ. Nếu bạn chưa gửi, hãy thanh toán cách khác.</string>
     <string name="crypto_invoice_bitcoin_confirmation_time">Thanh toán Bitcoin có thể mất đến 3 giờ để được xác nhận. Khoản thanh toán gửi trước khi báo giá hết hạn sẽ được ghi nhận theo giá này.</string>
@@ -3248,7 +3221,6 @@
     <string name="custom_dns">DNS tùy chỉnh</string>
     <string name="daily_data_balance_label">Số dư dữ liệu hàng ngày:</string>
     <string name="data">Dữ liệu</string>
-    <string name="data_bar_explanation">Thanh này trong ứng dụng cho bạn biết bạn đang kiếm được bao nhiêu dữ liệu miễn phí từ nhà cung cấp của mình. Bạn có thể kiểm tra bất cứ lúc nào và điều chỉnh cài đặt để tối đa hóa thu nhập.</string>
     <string name="data_info_available">Dữ liệu bạn vẫn có thể dùng.</string>
     <string name="data_info_pending">Dữ liệu được giữ trước cho các kết nối đang mở của bạn. Phần không dùng đến sẽ được trả lại khi các kết nối đóng.</string>
     <string name="data_info_refresh_at">Dữ liệu miễn phí được làm mới hằng ngày lúc 00:00 UTC (sau %1$s).</string>
@@ -3260,11 +3232,9 @@
     <string name="data_low_body">Còn %1$s. Dữ liệu miễn phí sẽ được làm mới sau %2$s. UR Pro bổ sung 10 TiB mỗi tháng.</string>
     <string name="data_low_notification_body">Còn %1$s. Dữ liệu miễn phí sẽ được làm mới sau %2$s.</string>
     <string name="data_low_title">Phần lớn dữ liệu miễn phí hôm nay đã được dùng</string>
-    <string name="data_usage">Mức sử dụng dữ liệu</string>
     <string name="default_daily_data">Theo mặc định, bạn nhận được %1$s mỗi ngày.</string>
     <string name="default_option">Mặc định</string>
     <string name="delete">Xóa</string>
-    <string name="delete_account">Xóa tài khoản</string>
     <string name="delete_account_action">Xóa tài khoản của tôi</string>
     <string name="delete_account_connections">Xóa tài khoản cũng kết thúc các lượt đăng nhập này:</string>
     <string name="delete_account_connections_anyway">Vẫn xóa</string>
@@ -3275,7 +3245,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Bạn sẽ mất quyền đăng nhập, tư cách thành viên trong mọi nhóm và mạng cá nhân nếu có. Các nhóm vẫn tồn tại.</string>
     <string name="delete_account_last_owner">Mở %1$s (%2$s) và chỉ định thành viên khác làm chủ sở hữu trước khi xóa tài khoản.</string>
-    <string name="delete_account_save_first">Hãy lưu trước những gì bạn muốn giữ. Bản sao đã xuất vẫn được mã hóa, và không gì mở được nó sau khi tài khoản bị xóa.</string>
     <string name="delete_account_storage_either">Nếu mạng cá nhân của bạn có thư, thông tin đăng nhập đã lưu, phiên bot hoặc tệp, bạn sẽ mất vĩnh viễn: những gì URnetwork lưu trữ và những gì trên thiết bị này bị xóa, và ứng dụng không mở được những gì trên các thiết bị khác của bạn nữa.</string>
     <string name="delete_account_storage_hosted">Thư, thông tin đăng nhập đã lưu, phiên bot và tệp của bạn trên URnetwork sẽ bị xóa vĩnh viễn. Không ai có thể khôi phục.</string>
     <string name="delete_account_storage_own_devices">Thư, thông tin đăng nhập đã lưu, phiên bot và tệp của bạn nằm trên thiết bị của chính bạn, và URnetwork không có bản sao. Xóa tài khoản sẽ xóa vĩnh viễn chúng khỏi thiết bị này. Trên các thiết bị khác của bạn, chúng vẫn còn cho đến khi bạn xóa ở đó, nhưng ứng dụng sẽ không mở được chúng nữa.</string>
@@ -3321,7 +3290,6 @@
     <string name="delivery_review_scope">Người đánh giá chỉ thấy nhiệm vụ, kết quả và bằng chứng. Họ không bao giờ thấy cuộc trò chuyện. Khi bật tùy chọn này, cố vấn không đánh giá trước khi bàn giao.</string>
     <string name="delivery_review_send_anyway">Vẫn gửi</string>
     <string name="delivery_review_title">Đánh giá độc lập trước khi bàn giao</string>
-    <string name="dev_behaviour">Hành vi</string>
     <string name="dev_blast_radius">Phạm vi ảnh hưởng</string>
     <string name="dev_blast_radius_detail">Số kết nối bị mất mỗi lần nhà cung cấp gặp sự cố. Càng thấp càng tốt</string>
     <string name="dev_blast_radius_value">%1$s mỗi sự cố</string>
@@ -3404,7 +3372,6 @@
     <string name="dev_state_proven">đã chứng minh</string>
     <string name="dev_state_tier">cấp %1$s</string>
     <string name="dev_state_warned">đã cảnh báo</string>
-    <string name="dev_timing">Thời gian</string>
     <string name="dev_verdicts_held">Phán quyết bị giữ</string>
     <string name="dev_verdicts_held_detail">Các kết luận lỗi bị giữ lại vì đường lên của chính điện thoại im lặng, không phải nhà cung cấp (đường lên / truyền tải)</string>
     <string name="dev_verdicts_held_value">%1$d / %2$d</string>
@@ -3556,7 +3523,6 @@
     <string name="done">Xong</string>
     <string name="dont_see_it">Không thấy?</string>
     <string name="dont_send">Không gửi</string>
-    <string name="earn_more_bullet_stay_connected">Kết nối hàng ngày = Kiếm tới %1$s GiB/ngày</string>
     <string name="earning_multipliers">Hệ số nhân thu nhập</string>
     <string name="earnings">Thu nhập</string>
     <string name="earnings_address_placeholder">Nhập địa chỉ Bittensor</string>
@@ -3571,7 +3537,6 @@
     <string name="edit_device_name">Sửa tên thiết bị</string>
     <string name="edit_emoji">Sửa emoji</string>
     <string name="edit_network_name">Sửa tên mạng</string>
-    <string name="edit_profile">Sửa hồ sơ</string>
     <string name="edit_split_rule">Chỉnh sửa quy tắc tách luồng</string>
     <string name="email_change">Đổi email</string>
     <string name="email_change_body">Nhập email mới của bạn. Chúng tôi sẽ gửi một mã tới email hiện tại và một mã khác tới email mới. Email của bạn sẽ thay đổi khi bạn nhập cả hai. Mật khẩu của bạn vẫn giữ nguyên.</string>
@@ -3644,7 +3609,6 @@
     <string name="error_deleting_account">Rất tiếc, đã xảy ra lỗi khi xóa tài khoản của bạn.</string>
     <string name="error_loading_account_plan">Lỗi khi tải gói tài khoản của bạn.</string>
     <string name="error_logging_in_please_try_again">Lỗi đăng nhập, vui lòng thử lại.</string>
-    <string name="error_redeeming_transfer_balance_code">Lỗi khi đổi mã số dư chuyển khoản</string>
     <string name="error_sending_password_reset_link">Lỗi khi gửi liên kết đặt lại mật khẩu</string>
     <string name="error_sending_verification_code">Đã xảy ra lỗi khi gửi mã xác minh.</string>
     <string name="error_signing_in_with_google">Lỗi khi đăng nhập bằng Google</string>
@@ -3659,7 +3623,6 @@
     <string name="excluded_exit_locations_description">Các kết nối sẽ không dùng điểm thoát ở những nơi này, trừ khi bạn chọn trực tiếp một trong số đó.</string>
     <string name="expanded">Đã mở rộng</string>
     <string name="expires">Hết hạn</string>
-    <string name="expiry_time">Thời gian hết hạn</string>
     <string name="export_logs">Xuất nhật ký</string>
     <string name="extender_address_copied">Đã sao chép địa chỉ bộ mở rộng</string>
     <string name="extender_address_label">Bộ mở rộng %1$s</string>
@@ -3668,11 +3631,9 @@
     <string name="extender_hosts">Máy chủ bộ mở rộng</string>
     <string name="extender_hosts_hint">Mỗi dòng một tên máy chủ hoặc địa chỉ IP. Chúng sẽ được thêm vào các bộ mở rộng đã phát hiện.</string>
     <string name="extender_settings">Cài đặt bộ mở rộng</string>
-    <string name="extender_settings_next_connect">Đường hầm sẽ dùng cài đặt bộ mở rộng mới vào lần kết nối tiếp theo.</string>
     <string name="extender_settings_saved">Đã lưu cài đặt bộ mở rộng</string>
     <string name="extenders">Bộ mở rộng</string>
     <string name="extenders_active_of_reserve">%1$d/%2$d</string>
-    <string name="extenders_no_session">Đăng nhập và kết nối để quản lý bộ mở rộng.</string>
     <string name="extenders_reset_done">Đã đặt lại bộ mở rộng</string>
     <string name="fast_dns_on_connect">DNS nhanh khi kết nối</string>
     <string name="fast_dns_on_connect_description">Trả lời DNS qua mạng cục bộ trong khi DNS của đường hầm khởi động. Điều này có thể để lộ các truy vấn của bạn cho mạng cục bộ và trả về kết quả không khớp với vị trí thoát của bạn. Khi tắt, DNS chỉ phân giải qua đường hầm.</string>
@@ -3842,10 +3803,8 @@
     <string name="finish_signing_in_notice">Thiết bị này chưa hoàn tất đăng nhập vào tài khoản của bạn.</string>
     <string name="fixed_ip">IP cố định</string>
     <string name="fixed_ip_subtitle">Giữ một điểm thoát trong suốt phiên; chỉ thay đổi nếu nhà cung cấp đó ngoại tuyến.</string>
-    <string name="forget_password">Quên mật khẩu?</string>
     <string name="forgot_password">Quên mật khẩu?</string>
     <string name="free">Miễn phí</string>
-    <string name="friends_save_too">Bạn bè của bạn cũng tiết kiệm -- ai cũng có lợi.</string>
     <string name="gas_key">Khóa gas</string>
     <string name="general">Chung</string>
     <string name="generate">Tạo</string>
@@ -3854,7 +3813,6 @@
     <string name="get_connected">Kết nối</string>
     <string name="get_pro">Nhận Pro</string>
     <string name="get_started">Bắt đầu</string>
-    <string name="get_urnetwork_free_for_life_by_participating">Nhận URnetwork miễn phí trọn đời bằng cách tham gia</string>
     <string name="gift_does_not_renew">Quà tặng. Không tự gia hạn.</string>
     <string name="gift_pro_redeemed">Bạn đã nhận được một năm Pro.</string>
     <string name="gift_pro_redeemed_queued">Năm Pro bạn được tặng sẽ bắt đầu vào %1$s, sau khi kỳ Pro hiện tại của bạn kết thúc.</string>
@@ -3928,6 +3886,7 @@
     <string name="git_refused_cant_read">Phiên bản này không đọc được nội dung lưu ở đây. Hãy cập nhật URnetwork.</string>
     <string name="git_refused_device">Chỉ có thể thay đổi khóa SSH trong ứng dụng trên một thiết bị của chính bạn.</string>
     <string name="git_refused_host_changed">%1$s đưa ra khóa khác với khóa bạn đã xác nhận. Hãy hỏi người vận hành máy chủ trước khi xóa khóa cũ.</string>
+    <string name="git_refused_host_known">Khóa của máy chủ này có sẵn trong URnetwork, nên không có gì cần xác nhận hay xóa.</string>
     <string name="git_refused_host_unknown">Trước tiên hãy xác nhận khóa của máy chủ này.</string>
     <string name="git_refused_key_not_private">Đó không phải là khóa SSH riêng tư.</string>
     <string name="git_refused_key_passphrase">Khóa này cần cụm mật khẩu của nó.</string>
@@ -3943,6 +3902,7 @@
     <string name="git_refused_off">Nhóm của bạn đã tắt các máy chủ Git bên ngoài URnetwork.</string>
     <string name="git_refused_own_connection">Chỉ kết nối của chính thiết bị này mới đến được máy chủ này. Hãy thêm lại máy chủ để cho phép.</string>
     <string name="git_refused_own_off">Nhóm của bạn gửi Git qua điểm thoát riêng của nhóm, và điểm thoát đó không đến được máy chủ này.</string>
+    <string name="git_refused_own_unneeded">URnetwork đến được máy chủ này mà không cần kết nối của chính thiết bị này.</string>
     <string name="git_refused_policy_unread">Thiết bị này chưa đọc cài đặt của mạng. Hãy thử lại sau giây lát.</string>
     <string name="git_refused_unavailable">Không thể dùng máy chủ Git bên ngoài URnetwork trên thiết bị này.</string>
     <string name="git_refused_unreachable">Không thể kết nối với máy chủ.</string>
@@ -4017,7 +3977,6 @@
     <string name="go_app_built_at">Thời điểm dựng</string>
     <string name="go_app_built_by">Được dựng bởi %1$s</string>
     <string name="go_app_cannot_build_engine">Phần mềm của thiết bị này quá cũ cho ứng dụng Go. Hãy cập nhật hoặc dùng thiết bị khác.</string>
-    <string name="go_app_cannot_build_play">Phiên bản ứng dụng này không thể dựng ứng dụng Go. Phiên bản từ Google Play có thể, và URnetwork trên máy tính cũng vậy.</string>
     <string name="go_app_cannot_build_tools">Ứng dụng này không kèm trình biên dịch Go. Bạn có thể dựng tệp này trong URnetwork trên một thiết bị khác của mình.</string>
     <string name="go_app_changed">Đã thay đổi</string>
     <string name="go_app_changes">Những gì đã thay đổi trong mã nguồn</string>
@@ -4123,7 +4082,6 @@
     <string name="go_apps_title">Ứng dụng Go</string>
     <string name="go_back">Quay lại</string>
     <string name="google">Google</string>
-    <string name="google_auth_btn_text">Đăng nhập bằng Google</string>
     <string name="google_sign_in_method_added">Đã thêm phương thức đăng nhập Google</string>
     <string name="gossip_connecting">Đang kết nối</string>
     <string name="gossip_network">Mạng gossip</string>
@@ -4221,7 +4179,6 @@
     <string name="includes_free_trial_days">Bao gồm %1$d ngày dùng thử miễn phí</string>
     <string name="instant_account_failed">Không thể tạo tài khoản. Vui lòng thử lại.</string>
     <string name="instant_account_no_email_password">Không cần email hay mật khẩu. Tài khoản của bạn được bảo vệ bằng seedphrase.</string>
-    <string name="insufficient_balance">Không đủ số dư</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">Để nâng cấp, trước tiên hãy chọn “Ngắt kết nối” và tắt Kill switch nếu đang bật. Cho đến lúc đó, thanh toán sẽ không thể hoàn tất.</string>
     <string name="insufficient_balance_exhausted">Bạn đã hết dữ liệu cho đến lần làm mới miễn phí hoặc khi nâng cấp.</string>
     <string name="insufficient_balance_held_notice">Lưu lượng của bạn được giữ trong đường hầm cho đến khi bạn nâng cấp hoặc ngắt kết nối.</string>
@@ -4229,7 +4186,6 @@
     <string name="insufficient_balance_refreshes_in">Dữ liệu miễn phí sẽ được làm mới sau %1$s.</string>
     <string name="insufficient_balance_reserved">%1$s đang được giữ trước cho các kết nối đang mở của bạn. Phần không dùng đến sẽ được trả lại khi các kết nối đóng.</string>
     <string name="insufficient_balance_will_reconnect">Bạn sẽ được kết nối lại khi có dữ liệu trở lại.</string>
-    <string name="insufficient_funds">Không đủ tiền</string>
     <string name="intro_quick_connect_details">Bật và tắt URnetwork từ Cài đặt nhanh, và theo dõi nó từ màn hình chính.</string>
     <string name="intro_quick_connect_title">Kết nối chỉ với một chạm</string>
     <string name="intro_quick_tile_added">Đã thêm vào Cài đặt nhanh</string>
@@ -4249,7 +4205,6 @@
     <string name="ipv4">IPv4</string>
     <string name="ipv6">IPv6</string>
     <string name="join_community_discord">Tham gia cộng đồng trên</string>
-    <string name="join_solana_wallet">Tham gia bằng ví Solana</string>
     <string name="join_urnetwork">Tham gia URnetwork</string>
     <string name="kept_busy">Đang được dùng</string>
     <string name="kept_delete_ask">Xóa thư mục này?</string>
@@ -4337,7 +4292,6 @@
     <string name="leaderboard_tier_top">Top %1$s%%</string>
     <string name="learn_more">Tìm hiểu thêm</string>
     <string name="learn_more_about_multiplier">Tìm hiểu thêm về hệ số nhân</string>
-    <string name="learn_more_protocol_page">Tìm hiểu thêm tại trang giao thức</string>
     <string name="left_data_body">Thao tác này xóa thư, thông tin đăng nhập đã lưu, phiên và tệp mà các lần đăng nhập trước để lại ở đây, cùng khóa của chúng. Những gì chỉ có trên thiết bị này sẽ mất vĩnh viễn, kể cả với các thiết bị khác đang dùng chúng. Tài khoản vẫn liệt kê thiết bị này cho đến khi bạn gỡ nó trên thiết bị khác.</string>
     <string name="left_data_erase">Xóa dữ liệu của thiết bị này</string>
     <string name="left_data_title">Xóa dữ liệu của thiết bị này?</string>
@@ -4400,7 +4354,6 @@
     <string name="local_dns_servers">Máy chủ DNS cục bộ</string>
     <string name="local_doh_urls">URL DoH cục bộ</string>
     <string name="local_lowercase">cục bộ</string>
-    <string name="local_provider_safety_description">Nhà cung cấp cục bộ sẽ chạy khi bạn kết nối với mạng. Hiện có hơn 30 nghìn nhà cung cấp, và chúng tôi chưa ghi nhận sự cố nào về bảo mật hay với ISP. Chúng tôi coi trọng việc mọi người có thể tham gia mà không gặp vấn đề, và đã xây dựng giao thức với sự an toàn được đặt lên hàng đầu.</string>
     <string name="local_statistics">Thống kê cục bộ</string>
     <string name="login_client_error">Đã xảy ra sự cố khi xác thực máy khách. Thử lại.</string>
     <string name="login_client_outcome_unknown">Chúng tôi không thể xác nhận thiết bị này đã đăng nhập. Hãy thử lại.</string>
@@ -4427,7 +4380,6 @@
     <string name="lost_keys_open_failed">Không thành công. Hãy thử lại.</string>
     <string name="lost_keys_start">Bắt đầu lại từ đầu</string>
     <string name="lost_keys_start_back">Bạn có thể quay lại thiết bị cũ bằng mã khôi phục cho đến khi một thiết bị khác phê duyệt thiết bị này. Sau đó, những gì thiết bị đã lưu ở đây sẽ mất. Thiết bị cũ vẫn nằm trong danh sách của bạn cho đến khi bạn thu hồi.</string>
-    <string name="lost_keys_start_back_pass">Bạn có thể quay lại thiết bị cũ bằng cụm mật khẩu cũ cho đến khi một thiết bị khác phê duyệt thiết bị này. Sau đó, những gì thiết bị đã lưu ở đây sẽ mất. Thiết bị cũ vẫn nằm trong danh sách của bạn cho đến khi bạn thu hồi.</string>
     <string name="lost_keys_start_body">Những gì thiết bị đã lưu cho mạng này sẽ mất. Nếu đây là thiết bị duy nhất của bạn, mọi thứ chỉ thiết bị này mở được cũng sẽ mất. Thiết bị cũ vẫn nằm trong danh sách của bạn cho đến khi bạn thu hồi.</string>
     <string name="lost_keys_start_changed">Người có thể phê duyệt thiết bị này đã thay đổi. Hãy xem ở trên rồi thử lại.</string>
     <string name="lost_keys_start_failed">Không có gì thay đổi. Hãy thử lại.</string>
@@ -4457,12 +4409,12 @@
     <string name="manage_devices_proxy">Proxy được lưu trữ</string>
     <string name="manage_devices_remove_failed">Không thể xóa thiết bị. Hãy thử lại.</string>
     <string name="manage_devices_remove_title">Xóa thiết bị này?</string>
+    <string name="manage_devices_remove_unsigned">Thiết bị chưa bị xóa. Thiết bị đó không phải của bạn và thiết bị này không thể xác nhận việc xóa. Hãy thử lại hoặc nhờ chủ sở hữu hay quản trị viên.</string>
     <string name="manage_devices_search">Tìm thiết bị</string>
     <string name="manage_devices_sign_in_required">Hãy đăng nhập lại để quản lý thiết bị.</string>
     <string name="manage_devices_this_device">Thiết bị này</string>
     <string name="manage_subscription">Quản lý gói đăng ký</string>
     <string name="member">Thành viên</string>
-    <string name="method">Phương thức</string>
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Đã thêm phương thức đăng nhập Microsoft</string>
     <string name="microsoft_sign_in_unavailable">Đăng nhập bằng Microsoft chưa khả dụng. Hãy thử cách đăng nhập khác.</string>
@@ -4474,6 +4426,12 @@
     <string name="migration_bar_outside">%1$s chưa có trong kho lưu trữ hiện tại của mạng bạn</string>
     <string name="migration_bar_review">Xem lại</string>
     <string name="migration_bar_skipped">%1$s vẫn chỉ có trên %2$s</string>
+    <string name="missing_commands">Lệnh còn thiếu</string>
+    <string name="missing_commands_failed">Không đọc được báo cáo về lệnh còn thiếu.</string>
+    <string name="missing_commands_line">Khi một tập lệnh cần lệnh mà chúng tôi chưa có, hãy cho URnetwork biết tên lệnh và số lần. Không bao giờ gửi tập lệnh.</string>
+    <string name="missing_commands_other">Lệnh khác, không kèm tên</string>
+    <string name="missing_commands_sent">Đã gửi %1$s</string>
+    <string name="missing_commands_waiting">Đang chờ gửi</string>
     <string name="mock_location_active">Đang đồng bộ với %1$s</string>
     <string name="mock_location_disclosure_detectable">Các ứng dụng có thể phát hiện vị trí là mô phỏng. Ứng dụng ngân hàng, gọi xe, giao hàng và một số trò chơi có thể từ chối hoạt động khi tính năng này đang bật.</string>
     <string name="mock_location_disclosure_device_wide">Điều này thay đổi vị trí được báo cho mọi ứng dụng trên thiết bị của bạn, không chỉ URnetwork.</string>
@@ -4562,7 +4520,6 @@
     <string name="models_exits_title">Lệnh gọi rời đi từ đâu</string>
     <string name="models_exits_unknown">Một đường mà ứng dụng này chưa thể hiển thị</string>
     <string name="models_harnesses">Trong harness của bạn</string>
-    <string name="models_harnesses_coming">Các mô hình harness của bạn dùng sẽ hiện ở đây khi ứng dụng này có thể liệt kê chúng.</string>
     <string name="models_holder">bên nắm giữ ẩn danh</string>
     <string name="models_local_none">Mô hình AI không chạy được trên thiết bị này.</string>
     <string name="models_local_none_unread">Không kiểm tra được mô hình AI có chạy được trên thiết bị này hay không.</string>
@@ -4599,14 +4556,11 @@
     <string name="models_team_tee_floor">Nhóm của bạn cho phép các mô hình trong TEE hoặc trên thiết bị của bạn</string>
     <string name="models_team_unsupported_harness">Nhóm của bạn không cho phép dùng %1$s</string>
     <string name="models_tee_only">Chỉ TEE</string>
-    <string name="models_tee_only_active">Chế độ Chỉ TEE đang bật</string>
-    <string name="models_tee_only_scope">Chỉ các mô hình trên thiết bị của bạn và trong phần cứng đã xác minh mới đọc công việc qua URnetwork. Hệ thống không dùng các gói đăng ký của bạn hay gửi tác vụ cho công cụ lập trình của bạn. Các công cụ này chỉ nhận tệp và thư qua ur khi gọi mô hình qua ur. Các tác nhân sẽ xin phép trước khi viết cho bộ phận hỗ trợ.</string>
     <string name="models_title">Mô hình</string>
     <string name="models_unread">Không đọc được các mô hình.</string>
     <string name="models_unreadable">Không đọc được các cài đặt này nên không mô hình nào được phép.</string>
     <string name="models_unsigned">Không có nguồn đã ký nào bảo chứng</string>
     <string name="monthly">Hằng tháng</string>
-    <string name="multiple_ips">Nhiều IP</string>
     <string name="multiplier">Hệ số nhân</string>
     <string name="name_address_end">Ngừng dùng địa chỉ này</string>
     <string name="name_address_end_line">Địa chỉ còn hoạt động thêm 90 ngày. Sau đó bạn không lấy lại được.</string>
@@ -4688,7 +4642,6 @@
     <string name="name_case_withdraw_line">Vụ việc đóng lại và tên ở nguyên chỗ cũ.</string>
     <string name="name_case_withdraw_title">Rút yêu cầu của bạn về %1$s?</string>
     <string name="name_cases">Vụ việc</string>
-    <string name="name_changed_hands">Tên này đã đổi chủ vào %1$s.</string>
     <string name="name_claim_cancel">Hủy yêu cầu</string>
     <string name="name_claim_cancel_line">Bạn có thể yêu cầu lại một tên đang có người dùng sau 30 ngày.</string>
     <string name="name_claim_cancel_title">Hủy yêu cầu của bạn về %1$s?</string>
@@ -4782,7 +4735,6 @@
     <string name="name_offer_person">Một người sẽ quyết định về %1$s.</string>
     <string name="name_open_case">Mở vụ việc</string>
     <string name="name_owner_only">Chỉ Chủ sở hữu hoặc Quản trị viên đổi được tên.</string>
-    <string name="name_placeholder">Tên của bạn</string>
     <string name="name_reason_brand">Đó là tên của một thương hiệu nổi tiếng.</string>
     <string name="name_reason_claim_open">Bạn đã có một yêu cầu đang mở.</string>
     <string name="name_reason_decided">Trước đây đã có người quyết định về tên này.</string>
@@ -4859,7 +4811,6 @@
     <string name="name_x_open_again">Mở lại X</string>
     <string name="name_x_posts">X xin cho chúng tôi đọc bài đăng vì X bắt buộc vậy cho việc này. Chúng tôi không bao giờ đọc, và không giữ quyền truy cập nào.</string>
     <string name="name_x_title">Trước khi đến X</string>
-    <string name="need_more_data_faster">Cần thêm dữ liệu, nhanh hơn?</string>
     <string name="net_provided">Mạng cung cấp (ròng)</string>
     <string name="netshare_accept">Chấp nhận</string>
     <string name="netshare_accept_line">Mọi quản trị viên và thiết bị của bạn đều thấy những gì được chia sẻ. %1$s thấy tên mạng của bạn. Không có gì của bạn được chia sẻ.</string>
@@ -4960,19 +4911,16 @@
     <string name="network_api_domain_help">Ví dụ: bringyour.com hoặc tên miền tùy chỉnh của bạn.</string>
     <string name="network_api_domain_label">Tên miền mạng</string>
     <string name="network_api_enter_domain">Nhập tên miền mạng</string>
-    <string name="network_api_failed">Thất bại: %1$s</string>
     <string name="network_api_insecure_warning">Cảnh báo: một hoặc nhiều điểm cuối tùy chỉnh không dùng HTTPS/WSS. Lưu lượng có thể không được mã hóa.</string>
     <string name="network_api_manager_unavailable">Trình quản lý mạng không khả dụng</string>
     <string name="network_api_switched_to">Đã chuyển sang %1$s</string>
     <string name="network_api_use_default">Dùng mạng mặc định</string>
-    <string name="network_create_bonus_message">"Có người đã mời bạn tham gia 🥳 \nNhận thưởng bằng cách tạo mạng!"</string>
     <string name="network_disclosures_ack">Xác nhận thay mặt mạng này</string>
     <string name="network_menu_badge_no_address">Chưa có địa chỉ</string>
     <string name="network_menu_badge_not_from_here">Không truy cập được từ đây</string>
     <string name="network_menu_badge_shared_port">Cổng dùng chung</string>
     <string name="network_menu_badge_waiting">Đang chờ</string>
     <string name="network_menu_offline">Ngoại tuyến</string>
-    <string name="network_name_check_error">Không khả dụng. Phải khác ít nhất 3 ký tự so với mạng hiện có. Hãy đặt tên độc đáo hoặc dài hơn.</string>
     <string name="network_name_check_failed">Không thể kiểm tra tính khả dụng. Bạn vẫn có thể tiếp tục.</string>
     <string name="network_name_label">Tên mạng</string>
     <string name="network_name_length_error">Tên mạng phải dài ít nhất 6 ký tự</string>
@@ -4988,7 +4936,6 @@
     <string name="no">Không</string>
     <string name="no_apps_found">Không tìm thấy ứng dụng</string>
     <string name="no_blocked_locations">Không có vị trí bị chặn</string>
-    <string name="no_compatible_wallet_app_found">Không tìm thấy ứng dụng ví tương thích trên thiết bị này.</string>
     <string name="no_excluded_exit_locations">Chưa có vị trí nào bị loại trừ. Tìm một quốc gia, khu vực hoặc thành phố để loại trừ.</string>
     <string name="no_extender_reachable">Không thể kết nối tới bộ mở rộng nào</string>
     <string name="no_locations_found">Không tìm thấy vị trí nào</string>
@@ -4999,7 +4946,6 @@
     <string name="no_previous_purchases_were_found">Không tìm thấy giao dịch mua trước đây.</string>
     <string name="no_providers_found">Chúng tôi không tìm thấy nhà cung cấp nào.</string>
     <string name="no_redeemed_balance_codes_found">Không tìm thấy mã số dư nào đã đổi</string>
-    <string name="no_solana_wallet_found">Không tìm thấy ứng dụng ví để xử lý thanh toán Solana.</string>
     <string name="no_solana_wallets_found">Không tìm thấy ví Solana nào</string>
     <string name="no_wallets_found_alert_content">Không tìm thấy ví Solana nào được cài đặt trên thiết bị này. Vui lòng cài đặt ví và thử lại.</string>
     <string name="none">Không có</string>
@@ -5024,7 +4970,6 @@
     <string name="offer_timeline_reminder">Nhắc trước khi tính phí</string>
     <string name="offer_timeline_today">Hôm nay</string>
     <string name="offer_timeline_trial_starts">Bắt đầu dùng thử miễn phí</string>
-    <string name="old_passphrase">Cụm mật khẩu cũ</string>
     <string name="old_versions_check_dates">Từ %1$s đến %2$s</string>
     <string name="old_versions_check_title">Xóa phiên bản cũ của</string>
     <string name="old_versions_checking">Đang kiểm tra việc này sẽ xóa những gì. Chưa có gì bị xóa.</string>
@@ -5094,7 +5039,6 @@
     <string name="old_versions_when_week">Sau 7 ngày. Bạn có thể dừng cho đến lúc đó.</string>
     <string name="on">Bật</string>
     <string name="onboarding_step_of">Bước %1$d/%2$d</string>
-    <string name="one_gib_per_day">1 GiB/ngày</string>
     <string name="only_device_enclave">Bộ lưu trữ của bạn nằm trong một vùng bảo mật mà chỉ thiết bị này mở khóa được. Nếu bạn mất thiết bị này, mọi thứ trong đó có thể mất, và mã khôi phục không giúp được. Hãy thêm thiết bị thứ hai.</string>
     <string name="only_device_hosted">Nếu mất thiết bị này, bạn không thể dùng lại Burner và Bot trên tài khoản này. Hãy tạo mã khôi phục.</string>
     <string name="only_device_store">Nếu bạn làm mất thiết bị này hoặc xóa ứng dụng, thư và phiên trên đó sẽ mất.</string>
@@ -5102,7 +5046,6 @@
     <string name="opens_ur_io_in_browser">Mở ur.io trong trình duyệt của bạn.</string>
     <string name="or">hoặc</string>
     <string name="other_device_admin_approval">Cần một quản trị viên khác phê duyệt. Cho đến lúc đó, thiết bị sẽ bị tạm dừng và không nhận dữ liệu mới.</string>
-    <string name="other_device_compromise">Có thể ai đó đã dùng thiết bị</string>
     <string name="other_device_compromise_effect">Những gì thiết bị đã làm kể từ lần cuối bạn giữ nó không còn được tính.</string>
     <string name="other_device_confirm">Thu hồi quyền truy cập của %1$s?</string>
     <string name="other_device_confirm_body">Không thể hoàn tác. Để dùng lại thiết bị, bạn phải thêm lại từ đầu.</string>
@@ -5138,7 +5081,6 @@
     <string name="other_device_last_held">Lần cuối bạn giữ thiết bị này là khi nào?</string>
     <string name="other_device_live">Đang hoạt động</string>
     <string name="other_device_lose">Có thể bị mất cùng thiết bị này</string>
-    <string name="other_device_lost">Tôi đã làm mất thiết bị</string>
     <string name="other_device_lost_effect">Thiết bị sẽ không nhận dữ liệu mới và không thể hành động thay bạn. Dữ liệu đã tải xuống vẫn còn trên thiết bị.</string>
     <string name="other_device_moving">Bộ nhớ lưu trữ của bạn vẫn đang được chuyển từ %1$s. Những gì chưa đến nơi chỉ có ở đó, nên hiện không thể gỡ thiết bị này.</string>
     <string name="other_device_no_key_here">Cần xác minh sự hiện diện, nhưng thiết bị này không có khóa cho việc đó. Hãy dùng thiết bị khác.</string>
@@ -5227,9 +5169,6 @@
     <string name="overrun_title_member">%1$s tính phí vượt ngân sách của bạn</string>
     <string name="overrun_total">30 ngày qua · %1$d lần vượt · tổng vượt %2$s</string>
     <string name="overrun_unread">Không đọc được các nhà cung cấp.</string>
-    <string name="paid_in_usdc_on_solana">Thanh toán bằng USDC trên Solana.</string>
-    <string name="participate">Tham gia</string>
-    <string name="participate_intro">Tham gia mạng lưới và nhận quyền truy cập miễn phí vào phiên bản cộng đồng.</string>
     <string name="password_label">Mật khẩu</string>
     <string name="password_reset_outcome_unknown">Chúng tôi không thể xác nhận liên kết đặt lại đã được gửi. Hãy kiểm tra hộp thư đến trước khi yêu cầu liên kết khác.</string>
     <string name="password_support_txt">Mật khẩu phải có ít nhất 12 ký tự</string>
@@ -5241,8 +5180,6 @@
     <string name="pay_method_more_coins_a11y">Coin khác: %1$s</string>
     <string name="pay_method_unavailable">Tạm thời không khả dụng</string>
     <string name="pay_method_usdc_solana">USDC trên Solana</string>
-    <string name="pay_with_solana_wallet">Thanh toán bằng ví Solana</string>
-    <string name="pay_with_stripe">Tham gia qua Stripe</string>
     <string name="payment_confirmation_delayed">Việc xác nhận đang lâu hơn dự kiến. Gói của bạn sẽ tự động cập nhật ngay khi được xác nhận — không cần mua lại.</string>
     <string name="payment_confirmation_processing">Chúng tôi đang xác nhận thanh toán của bạn. Gói của bạn sẽ tự động cập nhật — bạn không cần làm gì cả.</string>
     <string name="payment_failed_not_charged">Khoản thanh toán của bạn không thành công và bạn chưa bị tính phí. Hãy thử lại hoặc thanh toán bằng cách khác.</string>
@@ -5380,7 +5317,6 @@
     <string name="plans_gateway_title">Các ứng dụng khác được dùng gói này</string>
     <string name="plans_gateway_warning">%1$s cấp lần đăng nhập này cho một ứng dụng và có thể chặn tài khoản của bạn nếu dùng nó trong ứng dụng khác.</string>
     <string name="plans_grok_notice">xAI quyết định ứng dụng khác có được dùng gói của bạn hay không, và có thể ngừng việc này bất cứ lúc nào.</string>
-    <string name="plans_limit_reached">Đã đạt giới hạn</string>
     <string name="plans_limit_resets">Đã đạt giới hạn. Đặt lại lúc %1$s</string>
     <string name="plans_limit_unknown">Đã đạt giới hạn. %1$s không cho biết khi nào đặt lại.</string>
     <string name="plans_lost_device">Nếu bạn đã đăng nhập ChatGPT hoặc Grok trên thiết bị này, hãy xóa cả URnetwork trong cài đặt của tài khoản đó.</string>
@@ -5403,7 +5339,6 @@
     <string name="plans_wait_limit">Chờ đến khi giới hạn được đặt lại</string>
     <string name="plans_waiting_for_copy">Đang chờ một thiết bị khác của bạn</string>
     <string name="please_try_again">Vui lòng thử lại.</string>
-    <string name="please_wait">Vui lòng đợi vài phút rồi thử lại.</string>
     <string name="points">Điểm</string>
     <string name="points_earned">Điểm đã kiếm được</string>
     <string name="points_leaderboard_description">Điểm tích lũy. Một khối là một tuần; chuỗi đếm các khối liên tiếp có điểm, và tuần không thể trao điểm hoặc vẫn đang trao điểm sẽ không làm đứt chuỗi.</string>
@@ -5451,7 +5386,6 @@
     <string name="private_extender_ip">Địa chỉ IP</string>
     <string name="private_extender_secret">Khóa bí mật</string>
     <string name="private_flag_entry">Mục %1$s</string>
-    <string name="private_flag_erase">Để xóa mục này, hãy chạy lệnh này trong cửa sổ dòng lệnh trên máy tính có ur:</string>
     <string name="private_flag_fields">Trong %1$s</string>
     <string name="private_flag_others">Chủ sở hữu hoặc Quản trị viên của Team có thể xóa bằng ur.</string>
     <string name="private_flags_title">Bị gắn cờ trong hồ sơ của Team</string>
@@ -5507,7 +5441,6 @@
     <string name="private_unverified">Chưa xác nhận. Chưa gửi gì cả. Hãy thử lại.</string>
     <string name="private_use_run">Dùng cho lượt chạy này</string>
     <string name="private_used_at">Dùng lần cuối lúc %1$s</string>
-    <string name="pro_benefits_simple">Phiên bản tốt nhất của URnetwork.</string>
     <string name="pro_benefits_tooltip">UR Pro bổ sung 10 TiB mỗi tháng, bậc chất lượng của nhà cung cấp, hồ sơ WireGuard, OpenVPN và SOCKS, cùng nhiều proxy được lưu trữ hơn.</string>
     <string name="pro_benefits_with_extension">UR Pro bổ sung 10 TiB mỗi tháng, bậc chất lượng của nhà cung cấp, tiện ích mở rộng trình duyệt và proxy được lưu trữ: HTTPS, SOCKS, WireGuard và OpenVPN.</string>
     <string name="pro_ending_body">Gói này không tự gia hạn. Hãy gia hạn để tiếp tục dùng Pro.</string>
@@ -6144,7 +6077,6 @@
     <string name="recovery_code_wrong">Đây không phải là mã khôi phục cho khóa của thiết bị này.</string>
     <string name="redeem">Đổi mã</string>
     <string name="redeem_balance_code">Đổi mã số dư</string>
-    <string name="redeem_time">Thời gian đổi mã</string>
     <string name="redeemed">Đã đổi</string>
     <string name="reengage_auto_connect_android">Android có thể giữ URnetwork luôn kết nối, kể cả sau khi khởi động lại. Hãy bật “VPN luôn bật” cho URnetwork trong cài đặt VPN.</string>
     <string name="reengage_auto_connect_android_action">Mở cài đặt VPN</string>
@@ -6162,16 +6094,12 @@
     <string name="reengage_welcome_back_thanks">Cảm ơn bạn đã cho chúng tôi biết.</string>
     <string name="reengage_welcome_back_title">Chào mừng bạn trở lại</string>
     <string name="refer_and_earn">Mời bạn bè</string>
-    <string name="refer_friends_code_hint">Chia sẻ mã của bạn. Bạn bè nhập mã khi đăng ký.</string>
-    <string name="refer_friends_detail">Mời một người bạn: khi bạn ấy đã dùng ứng dụng trong 2 ngày, cả hai sẽ nhận thêm 3 GiB mỗi ngày.</string>
     <string name="refer_friends_header">Giới thiệu bạn bè</string>
-    <string name="refer_friends_increase_free_data">Giới thiệu bạn bè và xem dữ liệu miễn phí của bạn tăng lên.</string>
     <string name="refer_friends_perks">Bạn nhận được +%1$s GiB/ngày trọn đời</string>
     <string name="refer_friends_they_get_data">Bạn của bạn nhận được +%1$s GiB/ngày trọn đời</string>
     <string name="referral">Giới thiệu</string>
     <string name="referral_bonus">+%1$d GiB/ngày</string>
     <string name="referral_bonus_applied">Đã áp dụng thưởng giới thiệu</string>
-    <string name="referral_code">Mã giới thiệu</string>
     <string name="referral_code_capped">Mã này đã được sử dụng hết</string>
     <string name="referral_code_check_failed">Không thể kiểm tra mã này. Mã sẽ được kiểm tra khi bạn tạo mạng.</string>
     <string name="referral_code_optional">Mã giới thiệu (không bắt buộc)</string>
@@ -6193,11 +6121,9 @@
     <string name="regions">Khu vực</string>
     <string name="release_notes">Ghi chú phát hành</string>
     <string name="reliability">Độ tin cậy</string>
-    <string name="reliability_bonus">+%1$.3f GiB/ngày</string>
     <string name="reliability_network_event_not_counted">Sự kiện toàn mạng, không được tính</string>
     <string name="reliability_settings">Đóng góp băng thông</string>
     <string name="reliability_weight">Trọng số độ tin cậy</string>
-    <string name="reliability_with_value">Độ tin cậy: %1$.3f</string>
     <string name="remote">Từ xa</string>
     <string name="remote_dns_servers">Máy chủ DNS từ xa</string>
     <string name="remote_doh_urls">URL DoH từ xa</string>
@@ -6417,7 +6343,6 @@
     <string name="review_refused">Không thể thực hiện như hiện tại. Hãy kiểm tra những gì bạn đã nhập.</string>
     <string name="review_text_unread">Không thể tải văn bản này. Không thể chấp nhận văn bản trước khi bạn đọc.</string>
     <string name="route_internet">Internet</string>
-    <string name="route_local">Cho phép lưu lượng cục bộ khi ngắt kết nối</string>
     <string name="route_you">Bạn</string>
     <string name="rules">Quy tắc</string>
     <string name="run_act_failed_not_sent">Không liên lạc được với thiết bị kia. Không có gì thay đổi.</string>
@@ -6563,9 +6488,7 @@
     <string name="set_up_wrote_down">Tôi đã ghi lại</string>
     <string name="settings">Cài đặt</string>
     <string name="settings_add_quick_tile">Thêm ô kết nối nhanh</string>
-    <string name="settings_add_quick_tile_description">Kết nối và ngắt kết nối từ bảng Cài đặt nhanh và màn hình khóa.</string>
     <string name="settings_add_widgets">Thêm tiện ích vào Màn hình chính</string>
-    <string name="settings_add_widgets_description">Kết nối nhanh, số dư dữ liệu, nhà cung cấp trên quả địa cầu và các hợp đồng hàng đầu của bạn.</string>
     <string name="settings_approval_admission">Cho một thiết bị vào</string>
     <string name="settings_approval_id">Mã phê duyệt</string>
     <string name="settings_approval_proposal">Mã đề xuất</string>
@@ -6576,7 +6499,6 @@
     <string name="settings_approvals_recorded">Đã ghi nhận quyết định</string>
     <string name="settings_auto_approval_ask">Luôn hỏi</string>
     <string name="settings_auto_approval_check_result">Kiểm tra tuỳ chọn hiện tại để biết thay đổi đã được lưu hay chưa.</string>
-    <string name="settings_auto_approval_read_only">Tuỳ chọn này ở chế độ chỉ đọc.</string>
     <string name="settings_auto_approval_review">Xem thông báo</string>
     <string name="settings_auto_approval_review_changed">Hãy xem lại tuỳ chọn hiện tại. Giá trị hoặc thông báo có thể đã thay đổi.</string>
     <string name="settings_auto_approval_revision">%1$s, lần sửa đổi %2$s</string>
@@ -6645,7 +6567,6 @@
     <string name="share_text_copied">Đã sao chép văn bản chia sẻ</string>
     <string name="shortcut_connect_long">Kết nối với URnetwork</string>
     <string name="shortcut_disconnect_long">Ngắt kết nối khỏi URnetwork</string>
-    <string name="show_icon_when_connected">Hiện biểu tượng UR khi đã kết nối</string>
     <string name="show_kill_switch_exception">Hiện ngoại lệ của Kill switch</string>
     <string name="show_on_points_leaderboard">Hiển thị tên mạng của tôi</string>
     <string name="sidecar_add_sign_in_first">Trước tiên hãy thêm một cách đăng nhập cho tài khoản này để bạn có thể quay lại.</string>
@@ -6709,7 +6630,6 @@
     <string name="sidecar_thread_link_stopped_credit">%1$s bị dừng cho đến khi nạp thêm tín dụng.</string>
     <string name="sidecar_update_required">Mạng này cần phiên bản URnetwork mới hơn</string>
     <string name="sign_in">Đăng nhập</string>
-    <string name="sign_in_dgen1">Đăng nhập bằng dGEN1</string>
     <string name="sign_in_link_details">Chỉ đăng nhập nếu bạn tự mở liên kết này: liên kết từ người khác sẽ đăng nhập bạn vào mạng của họ.</string>
     <string name="sign_in_link_title">Đăng nhập vào %1$s?</string>
     <string name="sign_in_method_add_failed">Chúng tôi không thể thêm phương thức đăng nhập. Hãy thử lại.</string>
@@ -6787,6 +6707,18 @@
     <string name="site_sub_ends_on">Kết thúc vào %1$s</string>
     <string name="site_sub_past_due_title">Thanh toán của bạn không thành công</string>
     <string name="site_sub_renews_on">Gia hạn vào %1$s</string>
+    <string name="skill_library_alone_unread">Không đọc được thư viện kỹ năng.</string>
+    <string name="skill_library_coming">Đang tải xuống</string>
+    <string name="skill_library_delete_body">Các phiên mới sẽ không dùng thư viện này và bạn có thể tải lại. Kỹ năng của riêng bạn vẫn còn.</string>
+    <string name="skill_library_delete_title">Xóa thư viện kỹ năng?</string>
+    <string name="skill_library_error_agent">Một tác nhân đã khởi động ứng dụng này nên không thể thay đổi mục này ở đây. Hãy đóng ứng dụng, tự mở lại rồi thử lại.</string>
+    <string name="skill_library_failed_download">Không tải xuống được</string>
+    <string name="skill_library_from">Từ SkillHub, URnetwork chưa đọc</string>
+    <string name="skill_library_line_unknown">Các phiên mới có thể dùng hướng dẫn từ SkillHub, được tác nhân mở khi công việc cần đến. Việc tìm kiếm diễn ra trên thiết bị này và không ai ở URnetwork đã đọc chúng.</string>
+    <string name="skill_library_not_here">Không có trên thiết bị này</string>
+    <string name="skill_library_owned">Bạn đã có</string>
+    <string name="skill_library_title">Thư viện kỹ năng</string>
+    <string name="skill_library_waiting">Đang chờ Wi-Fi</string>
     <string name="skills_an_hour">%1$s mỗi giờ</string>
     <string name="skills_before">trước đây %1$s</string>
     <string name="skills_binary">Tệp nhị phân</string>
@@ -6830,7 +6762,13 @@
     <string name="skills_mine">Các mục bạn đã nhập</string>
     <string name="skills_model_price">Vào %1$s, ra %2$s mỗi triệu token</string>
     <string name="skills_none">Không có kỹ năng nổi bật nào trong bản phát hành này</string>
+    <string name="skills_none_found">Không có kỹ năng nổi bật nào khớp với “%1$s”.</string>
     <string name="skills_open">Mở mục đã nhập</string>
+    <string name="skills_own">Kỹ năng của bạn</string>
+    <string name="skills_own_failed">Không đọc được kỹ năng của bạn.</string>
+    <string name="skills_own_none">Bạn chưa có kỹ năng riêng nào</string>
+    <string name="skills_own_remove_body">Kỹ năng sẽ bị xóa khỏi mọi thiết bị của bạn và tác nhân của bạn không còn tìm thấy nữa. Không thể hoàn tác thao tác này.</string>
+    <string name="skills_own_remove_failed">Chưa xóa được kỹ năng. Hãy thử lại.</string>
     <string name="skills_paste">Dán kho mã, liên kết hoặc tệp lưu trữ</string>
     <string name="skills_phase_fetch">Đang đọc các tệp</string>
     <string name="skills_phase_setup">Đang thiết lập</string>
@@ -6859,10 +6797,7 @@
     <string name="skills_withdrawn">Đã xóa khỏi kỹ năng nổi bật</string>
     <string name="skip">Bỏ qua</string>
     <string name="slow_internet">Internet chậm</string>
-    <string name="slow_internet_body">Mạng của bạn đang gây trễ lưu lượng. URnetwork vẫn đang kết nối.</string>
     <string name="slow_internet_download_delay">Độ trễ tải xuống</string>
-    <string name="slow_internet_fallback">Kết nối dự phòng</string>
-    <string name="slow_internet_fallback_body">URnetwork đang dùng kết nối dự phòng chậm hơn vì kết nối thông thường không khả dụng trên mạng này.</string>
     <string name="slow_internet_fallback_short">Dự phòng</string>
     <string name="slow_internet_fallback_title">Đang dùng kết nối dự phòng chậm hơn</string>
     <string name="slow_internet_poor_signal">Tín hiệu yếu</string>
@@ -6919,7 +6854,6 @@
     <string name="sn_payout_schedule">Thu nhập được quyết toán mỗi epoch và được trả bằng SN25α vào coldkey Bittensor của bạn khi bạn nhận.</string>
     <string name="sn_payout_schedule_times">Epoch này kết thúc vào %1$s. Nhận phần của bạn từ %2$s đến %3$s.</string>
     <string name="sn_status_not_finalized">Không có khoản thanh toán nào được công bố</string>
-    <string name="solana_one_time_payment">Thanh toán bằng USDC trên Solana là khoản thanh toán một lần theo năm, không có dùng thử miễn phí.</string>
     <string name="solana_payment_still_checking">Vẫn đang kiểm tra khoản thanh toán Solana của bạn. Việc xác nhận trên mạng có thể mất một hai phút.</string>
     <string name="solana_sign_in">Đăng nhập bằng Solana</string>
     <string name="solana_wallet">Ví Solana</string>
@@ -6943,11 +6877,9 @@
     <string name="split_rule_preset_microsoft_teams_calls">Cuộc gọi Microsoft Teams</string>
     <string name="split_rules">Quy tắc tách luồng</string>
     <string name="split_rules_activity_hint">Hoạt động định tuyến xuất hiện ở đây khi đang kết nối.</string>
-    <string name="split_rules_hint">Chạm vào lưu lượng bên dưới để định tuyến cục bộ, không qua đường hầm.</string>
     <string name="split_rules_host_hint">Thêm máy chủ ở trên, hoặc chạm vào lưu lượng bên dưới để định tuyến cục bộ, không qua đường hầm.</string>
     <string name="split_rules_info_note_block_cluster">Lệnh chặn áp dụng cho toàn bộ cụm mạng liên quan, nên lưu lượng liên quan được gộp chung. Các quy tắc khác chỉ áp dụng cho các host và địa chỉ mà chúng nêu.</string>
     <string name="split_rules_start_from_preset">Bắt đầu từ cài đặt sẵn</string>
-    <string name="start_earning_join">Để bắt đầu kiếm tiền, hãy tham gia mạng</string>
     <string name="start_free_trial">Bắt đầu dùng thử miễn phí</string>
     <string name="stay">Ở lại</string>
     <string name="stay_in_touch">Giữ liên lạc</string>
@@ -6960,14 +6892,10 @@
     <string name="staying_on_this_exit_through_extender">Đang giữ điểm thoát này qua bộ mở rộng %1$s. Nếu một trong hai ngoại tuyến, hãy chọn vị trí khác.</string>
     <string name="step_in">Bước vào internet như bản chất của nó.</string>
     <string name="step_into_the_internet">Bước vào internet\nnhư nó vốn phải thế.</string>
-    <string name="step_one">Bước 1</string>
-    <string name="step_two">Bước 2</string>
     <string name="still_working">Vẫn đang xử lý…</string>
     <string name="storage_act_check">Không có phản hồi cho thay đổi đó. Hãy kiểm tra nội dung hiển thị ở đây.</string>
     <string name="storage_act_refused">Thay đổi đó chưa được áp dụng.</string>
     <string name="storage_apart_further">Giờ một thiết bị khác giữ bộ lưu trữ của mạng bạn. Nó không có mọi thứ thiết bị này đã đọc, nên thiết bị này giữ nguyên những gì đang có. Để dùng bộ lưu trữ ở đó, trước tiên hãy lưu nơi khác những gì chỉ thiết bị này có, rồi đăng xuất và đăng nhập lại.</string>
-    <string name="storage_apart_keeps_own">Thiết bị này giữ bộ nhớ lưu trữ riêng. Các tệp của nó chưa thể chuyển sang bộ nhớ lưu trữ của mạng bạn nên các thiết bị khác của bạn không hiển thị chúng.</string>
-    <string name="storage_apart_outside">Thiết bị này giữ bộ nhớ lưu trữ riêng. Nó chưa thể tham gia bộ nhớ lưu trữ của mạng bạn nên các thiết bị khác của bạn không hiển thị những gì bạn lưu ở đây.</string>
     <string name="storage_apart_signed_out">Thiết bị này đã bị đăng xuất khỏi mạng của bạn. Nếu một thiết bị khác tiếp tục với bộ lưu trữ của bạn, nó không có những gì chỉ được lưu ở đây. Những thứ đó vẫn ở trên thiết bị này, và bạn có thể xuất.</string>
     <string name="storage_apart_some_left">Không thể thêm mọi thứ từ thiết bị này vào bộ lưu trữ của mạng bạn. Những thứ sau vẫn ở trên thiết bị này:</string>
     <string name="storage_aside_delete_body">Bộ nhớ này chứa những gì thiết bị này đã lưu đến %1$s: tệp, thư, thông tin đăng nhập đã lưu và phiên.</string>
@@ -6997,7 +6925,6 @@
     <string name="storage_back_made">Tạo ngày %1$s</string>
     <string name="storage_back_made_on">Tạo ngày %1$s trên %2$s</string>
     <string name="storage_back_missing">Không có trong bộ lưu trữ của bạn</string>
-    <string name="storage_back_pick">Chọn</string>
     <string name="storage_back_restore">Thiết bị này không có bộ lưu trữ. Hãy khôi phục từ bản xuất.</string>
     <string name="storage_back_room">Cần %1$s. Còn trống %2$s.</string>
     <string name="storage_back_same">Đã có trong bộ lưu trữ của bạn</string>
@@ -7106,7 +7033,6 @@
     <string name="storage_end_today">Ngày cuối đã đến. URnetwork có thể xóa những gì bạn đã lưu bất cứ lúc nào.</string>
     <string name="storage_end_what">Đó là tệp và thư của bạn, phiên và ghi chú của các tác nhân, cùng mật khẩu và khóa bạn đã lưu. Tài khoản, thiết bị và cài đặt của bạn vẫn còn.</string>
     <string name="storage_ends_on">Bộ nhớ này kết thúc vào %1$s trừ khi bạn chuyển đi.</string>
-    <string name="storage_export">Xuất</string>
     <string name="storage_export_about">Bản sao được niêm phong của toàn bộ bộ nhớ mạng trong thư mục bạn chọn. Bản sao vẫn được mã hóa, chỉ khóa của mạng bạn mở được. Bạn chỉ có thể khôi phục bản sao khi bộ nhớ mạng của bạn còn nằm trên chính các thiết bị của bạn, không thể khi bộ nhớ đã ở trên máy chủ của chúng tôi.</string>
     <string name="storage_export_choose">Chọn thư mục</string>
     <string name="storage_export_copying">Đang sao chép</string>
@@ -7116,6 +7042,7 @@
     <string name="storage_export_waits">Đang chờ %1$s</string>
     <string name="storage_exporting">Đang sao chép · %1$s</string>
     <string name="storage_finish_first_device">Mở URnetwork trên thiết bị bạn đã thiết lập đầu tiên. Thiết bị đó sẽ hoàn tất việc thiết lập bộ nhớ riêng tư của bạn.</string>
+    <string name="storage_finishing_writes">Bộ nhớ của bạn đang được chuyển. Lần tải lên cuối cùng đang được hoàn tất.</string>
     <string name="storage_full_body">Tệp, thư và lịch sử mới không được lưu ở đó cho đến khi có chỗ. Vẫn đọc và xóa được, thư đến chờ ở phía người gửi.</string>
     <string name="storage_full_on_holder">Bộ nhớ trên %1$s đã đầy</string>
     <string name="storage_home_blocked_device">Mở URnetwork trên điện thoại hoặc máy tính sẽ giữ bộ lưu trữ của bạn, và chuyển nó đến đó.</string>
@@ -7195,7 +7122,6 @@
     <string name="storage_move_blocked_let_in">Hãy cho %1$s vào mạng của bạn trước, hoặc gỡ thiết bị đó.</string>
     <string name="storage_move_blocked_owner">Chỉ chủ sở hữu của mạng này mới chuyển được bộ nhớ của mạng.</string>
     <string name="storage_move_blocked_refused">URnetwork không thể nhận bộ nhớ này. Không mất gì cả, và nó vẫn ở nguyên chỗ cũ.</string>
-    <string name="storage_move_blocked_repo_admin">%1$s phải cho phép thiết bị này chuyển một số tệp của bạn trước.</string>
     <string name="storage_move_blocked_room">Hãy giải phóng %1$s trên thiết bị này trước. Việc chuyển cần chỗ trống đó trong thời gian ngắn.</string>
     <string name="storage_move_blocked_update">Hãy cập nhật URnetwork trên %1$s trước.</string>
     <string name="storage_move_cancel">Hủy việc chuyển</string>
@@ -7240,8 +7166,6 @@
     <string name="storage_move_lost_wait">Tiếp tục chờ</string>
     <string name="storage_move_no_room">Nơi đến không đủ chỗ</string>
     <string name="storage_move_none">Không có gì để chuyển</string>
-    <string name="storage_move_not_here">Không thể thực hiện việc chuyển này từ thiết bị này</string>
-    <string name="storage_move_not_on_phone">Điện thoại này chưa thể chuyển bộ nhớ của nó. Bộ nhớ vẫn ở trên điện thoại này.</string>
     <string name="storage_move_now">Đang chuyển %1$s</string>
     <string name="storage_move_offer_action">Chuyển và tiếp tục</string>
     <string name="storage_move_offer_cost">Phần vượt quá được trả bằng tín dụng của bạn: khoảng %1$s mỗi tháng.</string>
@@ -7257,7 +7181,6 @@
     <string name="storage_move_offer_keep_open">Hãy để URnetwork mở trên thiết bị này cho đến khi xong. Nếu ứng dụng bị đóng, việc chuyển sẽ tiếp tục khi bạn mở lại.</string>
     <string name="storage_move_offer_let_in">%1$s được toàn quyền truy cập: thiết bị đó sẽ đọc được mọi thư, phiên và tệp của bạn. Để rút lại, bạn phải gỡ thiết bị đó.</string>
     <string name="storage_move_offer_no_charge">Không có gì được gửi đến URnetwork cho đến khi bạn chọn “%1$s”, và bạn không trả gì trước khi các cài đặt đến nơi. Nếu bạn dừng ở đó, các cài đặt sẽ ở lại URnetwork, còn thư, phiên và tệp của bạn ở lại thiết bị này.</string>
-    <string name="storage_move_offer_no_way_back">Các ứng dụng chưa thể chuyển nó về lại thiết bị của chính bạn.</string>
     <string name="storage_move_offer_nothing_yet">Không có gì được gửi đến URnetwork cho đến khi bạn chọn “%1$s”.</string>
     <string name="storage_move_offer_paired">Đã ghép nối vào %1$s</string>
     <string name="storage_move_offer_plan_end">Khi gói của bạn kết thúc, thư và tệp mới cần có tín dụng. Nếu không có tín dụng, bạn vẫn đọc được những gì đã lưu trong 90 ngày, hoặc 30 ngày nếu bạn tự kết thúc gói. Sau đó chúng tôi sẽ xóa. Chúng tôi sẽ gửi email cho bạn trước.</string>
@@ -7370,6 +7293,7 @@
     <string name="storage_part_moving_urnetwork">Mật khẩu, thư và phiên của riêng bạn đang chuyển đến URnetwork, nơi bộ lưu trữ của mạng đang ở.</string>
     <string name="storage_part_store">Lưu trên thiết bị này</string>
     <string name="storage_part_unread">Không thể đọc một phần bộ nhớ của bạn.</string>
+    <string name="storage_ready">Bộ nhớ được lưu trữ hộ của bạn đã sẵn sàng. Hãy chuyển %1$s từ %2$s.</string>
     <string name="storage_repo_checked">Đã kiểm tra</string>
     <string name="storage_repo_elsewhere">Từ thiết bị khác</string>
     <string name="storage_repo_moved">Đã chuyển</string>
@@ -7413,7 +7337,6 @@
     <string name="storage_restore_device">Được phê duyệt vào %1$s</string>
     <string name="storage_restore_devices">Các thiết bị trong bản xuất này</string>
     <string name="storage_restore_elsewhere_app">Một thiết bị khác đang có bộ lưu trữ của bạn trực tuyến, với mọi thứ mới hơn bản xuất này. Mở ứng dụng ở đó và cho thiết bị này vào. Nếu bạn không còn thiết bị đó, hãy gỡ nó khỏi các thiết bị của bạn tại ur.io, rồi thử lại.</string>
-    <string name="storage_restore_enter">Nhập 12 từ của bạn</string>
     <string name="storage_restore_erased">Những gì đã bị xóa từ đó sẽ trở lại.</string>
     <string name="storage_restore_files_app">Đây không phải là bản xuất đầy đủ của mạng của bạn. Hãy chọn thư mục chứa bản xuất cùng tất cả tệp của nó.</string>
     <string name="storage_restore_folder">Chọn thư mục của bản xuất</string>
@@ -7581,13 +7504,11 @@
     <string name="support_unreached">Không thể kết nối với bộ phận hỗ trợ. Nội dung bạn gửi lúc này sẽ chờ trên thiết bị này.</string>
     <string name="support_unreadable">Không đọc được phản hồi. Hãy kiểm tra cuộc trò chuyện trước khi gửi lại.</string>
     <string name="support_urnetwork">Hỗ trợ URnetwork</string>
-    <string name="support_us">Hãy hỗ trợ chúng tôi xây dựng một mạng lưới mới, biết cho đi thay vì nhận lại.</string>
     <string name="support_write">Viết cho bộ phận hỗ trợ</string>
     <string name="supporter">Pro</string>
     <string name="svc_start_action">Khởi động</string>
     <string name="switch_account">Chuyển tài khoản</string>
     <string name="switch_account_details">Bạn có muốn ngắt kết nối khỏi %1$s và chuyển tài khoản?</string>
-    <string name="sync_device_location_with_oldest_provider">Đồng bộ vị trí thiết bị với nhà cung cấp kết nối lâu nhất</string>
     <string name="sync_device_location_with_provider">Đồng bộ vị trí thiết bị với nhà cung cấp</string>
     <string name="system_stop_notice">Android đã dừng VPN</string>
     <string name="take_back_admitted">Một thiết bị khác đã phê duyệt thiết bị này, nên bạn không thể quay lại nữa.</string>
@@ -7598,7 +7519,6 @@
     <string name="take_back_stays">Những gì thiết bị này đã lưu từ %1$s cũng vẫn ở đây. Hai bộ nhớ không được gộp lại. Bạn chọn bộ nhớ mà thiết bị này dùng.</string>
     <string name="take_back_title">Quay lại thiết bị cũ</string>
     <string name="take_back_unchecked">Việc này phải được kiểm tra trực tuyến. Hãy kết nối mạng rồi thử lại.</string>
-    <string name="take_back_wrong_pass">Đó không phải là cụm mật khẩu của thiết bị cũ.</string>
     <string name="takeout_about">Sao chép tệp, kho, thư, phiên và chương trình của bạn thành các tệp mở được bằng chương trình thông thường. Không có gì ở đây bị thay đổi hoặc xóa.</string>
     <string name="takeout_before_delete">Sao chép mọi thứ ra ngoài trước</string>
     <string name="takeout_before_delete_personal">Nếu bạn có mạng cá nhân, hãy chuyển sang mạng đó trước và sao chép mọi thứ ra ngoài ở đó: bản sao tạo ở đây không có gì từ mạng đó.</string>
@@ -7674,7 +7594,7 @@
     <string name="team_ask_other_team">Lời mời này dành cho nhóm khác.</string>
     <string name="team_ask_part">Lời mời này thiếu phần cuối. Hãy dán toàn bộ liên kết.</string>
     <string name="team_ask_waits">Đang chờ ai đó cho thiết bị này vào</string>
-    <string name="team_audit_access_suspended">Thiết bị hoặc người bị đình chỉ</string>
+    <string name="team_audit_access_suspended">Đã tạm ngưng quyền truy cập</string>
     <string name="team_audit_api_key_created">Đã tạo khóa API</string>
     <string name="team_audit_api_key_deleted">Đã xóa khóa API</string>
     <string name="team_audit_app_disconnected">Ứng dụng của một người đã bị ngắt kết nối</string>
@@ -7710,7 +7630,7 @@
     <string name="team_audit_domain_verified">Đã xác minh miền</string>
     <string name="team_audit_event">Sự kiện</string>
     <string name="team_audit_group_changed">Đã thay đổi nhóm trong danh bạ</string>
-    <string name="team_audit_indexer_restarted">Đã khởi động lại trình lập chỉ mục trên máy tính mới</string>
+    <string name="team_audit_indexer_restarted">Đã khởi động lại trình lập chỉ mục</string>
     <string name="team_audit_invite_revoked">Đã rút lại lời mời</string>
     <string name="team_audit_log">Nhật ký kiểm toán</string>
     <string name="team_audit_mail_off">Đã tắt thư cho mạng</string>
@@ -7719,12 +7639,12 @@
     <string name="team_audit_mail_records_changed">Đã thay đổi bản ghi thư</string>
     <string name="team_audit_mail_records_fault">Bản ghi thư cần sửa</string>
     <string name="team_audit_mail_records_fixed">Đã sửa bản ghi thư</string>
-    <string name="team_audit_name_case_answered">Đã trả lời yêu cầu về tên</string>
+    <string name="team_audit_name_case_answered">Đã trả lời trong vụ việc về một tên</string>
     <string name="team_audit_name_case_appealed">Đã khiếu nại quyết định về một tên</string>
-    <string name="team_audit_name_claim_objected">Đã phản đối yêu cầu về tên</string>
-    <string name="team_audit_name_claim_withdrawn">Đã rút yêu cầu về tên</string>
-    <string name="team_audit_name_claimed">Đã yêu cầu tên của mạng khác</string>
-    <string name="team_audit_name_moved">Tên đã chuyển từ mạng này sang mạng khác</string>
+    <string name="team_audit_name_claim_objected">Đã phản đối một yêu cầu đối với tên mạng</string>
+    <string name="team_audit_name_claim_withdrawn">Đã rút lại yêu cầu nhận tên</string>
+    <string name="team_audit_name_claimed">Đã yêu cầu nhận một tên mạng</string>
+    <string name="team_audit_name_moved">Đã đổi tên mạng theo một yêu cầu hoặc quyết định</string>
     <string name="team_audit_network_alias_changed">Đã đổi bí danh của mạng</string>
     <string name="team_audit_network_name_returned">Đã khôi phục tên mạng</string>
     <string name="team_audit_network_renamed">Đã đổi tên mạng</string>
@@ -7734,6 +7654,7 @@
     <string name="team_audit_person_added">Đã thêm một người</string>
     <string name="team_audit_person_approved">Đã phê duyệt một người</string>
     <string name="team_audit_person_asked">Đã yêu cầu thêm một người</string>
+    <string name="team_audit_person_deadline_cleared">Đã bỏ thời hạn đăng nhập của một người</string>
     <string name="team_audit_person_invited">Đã mời một người</string>
     <string name="team_audit_person_left">Có người đã rời đi</string>
     <string name="team_audit_person_let_back_in">Đã cho người này vào lại</string>
@@ -7763,7 +7684,6 @@
     <string name="team_audit_roles_changed">Đã thay đổi vai trò</string>
     <string name="team_audit_seats_added">Đã thêm chỗ</string>
     <string name="team_audit_seats_removed">Đã bớt chỗ</string>
-    <string name="team_audit_sign_in_deadline_lifted">Đã bỏ thời hạn phải đăng nhập lại</string>
     <string name="team_audit_sign_in_not_required">Đã cho phép các cách đăng nhập khác</string>
     <string name="team_audit_sign_in_repaired">Chủ sở hữu đã mở phần sửa đăng nhập</string>
     <string name="team_audit_sign_in_required">Đã bắt buộc đăng nhập qua nhà cung cấp</string>
@@ -7824,10 +7744,7 @@
     <string name="team_charges_off_title">Ngừng trả tiền cho trang của người khác?</string>
     <string name="team_charges_who">Chủ sở hữu, quản trị viên hoặc quản trị viên thanh toán có thể thay đổi mục này.</string>
     <string name="team_create_continuity">Nâng cấp ngay trên mạng cá nhân hiện tại. Thiết bị, địa chỉ và thư vẫn ở mạng này và bạn trở thành chủ sở hữu đầu tiên.</string>
-    <string name="team_create_credit">Khi nâng cấp mạng cá nhân, những ngày Pro chưa dùng sẽ được tính thành tín dụng.</string>
     <string name="team_create_features">Thêm người và thiết bị, đặt dải địa chỉ riêng cho từng vai trò và dùng hệ thống đăng nhập cùng tên miền của bạn. Mỗi chỗ tăng hạn mức của nhóm thêm khoảng một gói Pro.</string>
-    <string name="team_create_seats">Gói đăng ký qua Google Play bao gồm ba chỗ. Có thể mua thêm chỗ trên ur.io.</string>
-    <string name="team_create_storage">Với gói Community, mỗi thiết bị vẫn dùng bộ nhớ riêng cho đến khi chuyển xong sang bộ lưu trữ được lưu trữ trên máy chủ của Team.</string>
     <string name="team_custom_domain">Tên miền tùy chỉnh</string>
     <string name="team_delete_action">Xóa nhóm</string>
     <string name="team_delete_effect">Xóa %1$s sẽ xóa dữ liệu nhóm và chấm dứt quyền truy cập của mọi thành viên. Mỗi người vẫn giữ tài khoản riêng.</string>
@@ -8094,10 +8011,8 @@
     <string name="team_removals_owed">Lượt xóa chờ ký</string>
     <string name="team_remove">Xóa khỏi nhóm</string>
     <string name="team_remove_agents">Tác nhân ở lại với nhóm</string>
-    <string name="team_remove_agents_count">Tác nhân của người này được giữ lại: %1$s</string>
     <string name="team_remove_anyway">Tôi đã đọc. Vẫn xóa.</string>
     <string name="team_remove_devices">Thiết bị mất quyền truy cập</string>
-    <string name="team_remove_devices_count">Thiết bị mất quyền truy cập: %1$s</string>
     <string name="team_remove_effect">Người này mất quyền truy cập nhóm trên mọi thiết bị. Tài khoản riêng vẫn còn.</string>
     <string name="team_remove_invites">Các lời mời còn mở mà người này đã gửi hoặc nhận cũng hết hiệu lực.</string>
     <string name="team_remove_keeps">Thiết bị của người này không nhận thêm gì mới từ mạng này. Chúng vẫn giữ những gì đã tải xuống.</string>
@@ -8187,7 +8102,6 @@
     <string name="team_roles_policy_groups">Nhóm người dùng và thẻ trong chính sách</string>
     <string name="team_roles_range">Dải địa chỉ</string>
     <string name="team_roles_range_none">Chưa thiết lập</string>
-    <string name="team_roles_rules">Vai trò và quy tắc truy cập</string>
     <string name="team_roles_search">Tìm vai trò, nhóm người dùng và thẻ</string>
     <string name="team_roles_upgrade">Chính sách của nhóm có quy tắc mà phiên bản ứng dụng này không đọc được. Hãy cập nhật ứng dụng.</string>
     <string name="team_rule_added">Đã thêm</string>
@@ -8380,7 +8294,6 @@
     <string name="team_scope_policy">Quy tắc truy cập</string>
     <string name="team_seat_waiting">Đang chờ chỗ</string>
     <string name="team_seat_waiting_self">Tất cả chỗ trong nhóm đã đầy. Bạn sẽ có quyền truy cập khi có chỗ trống hoặc chỗ mới.</string>
-    <string name="team_seat_waiting_since">Từ %1$s</string>
     <string name="team_seats_add">Thêm chỗ</string>
     <string name="team_seats_after">Số chỗ sau thay đổi: %1$d</string>
     <string name="team_seats_busy">Một thay đổi khác về số chỗ vẫn đang chạy. Hãy thử lại sau giây lát.</string>
@@ -8454,7 +8367,6 @@
     <string name="team_wait_confirm_own">Mỗi người xác nhận thiết bị mới trên một thiết bị của mình trước khi nó đọc được dự án cá nhân.</string>
     <string name="team_wait_empty">Không có yêu cầu tiếp nhận thiết bị nào được xác minh cho phiên đăng nhập này.</string>
     <string name="team_wait_gone">Thiết bị này không còn chờ nữa.</string>
-    <string name="team_wait_leave">Chưa thể từ chối thiết bị. Nếu bạn không nhận ra thiết bị này, cứ để đó. Thiết bị không có quyền truy cập cho đến khi có người phê duyệt.</string>
     <string name="team_wait_matches">Khớp. Phê duyệt</string>
     <string name="team_wait_no_match">Không khớp</string>
     <string name="team_wait_no_match_warning">Đừng phê duyệt. Có thể người khác đang cố vào.</string>
@@ -8593,7 +8505,6 @@
     <string name="templates_without_rule">Khi không có quy tắc</string>
     <string name="templates_without_skill">Khi không có kỹ năng</string>
     <string name="templates_wordings">Có và không có quy tắc</string>
-    <string name="test_animation">Thử hoạt ảnh</string>
     <string name="thanks_for_building_the_new_internet_with_us">Cảm ơn bạn đã cùng chúng tôi xây dựng internet mới</string>
     <string name="thanks_for_the_feedback">Cảm ơn phản hồi của bạn!</string>
     <string name="this_region">khu vực này</string>
@@ -8608,10 +8519,8 @@
     <string name="thread_search_passed_unavailable">%1$s không trả lời nên %2$s đã trả lời. %1$s cũng có thể đã đọc nội dung tìm kiếm.</string>
     <string name="tile_status_connected">Đã kết nối</string>
     <string name="tile_status_disconnected">Đã ngắt kết nối</string>
-    <string name="title_login">Đăng nhập</string>
     <string name="top200">Top 200</string>
     <string name="top200_bound_detail">Phần phát hành được trả trực tiếp vào coldkey của bạn. Một liên kết kéo dài tối đa 12 epoch, sau đó phải được gia hạn.</string>
-    <string name="top200_bound_status">UID %1$d · hạng #%2$d</string>
     <string name="top200_claim_again_body">Lượt đăng ký của một thợ đào khác đã thay thế lượt của bạn. Giành chỗ lại nghĩa là trả chi phí đăng ký thêm lần nữa, và khoản này không được hoàn lại.</string>
     <string name="top200_claim_again_title">Bạn đã mất chỗ</string>
     <string name="top200_claim_choosing_body">Việc này mất khoảng 12 giờ sau khi bạn giành chỗ. Các thiết bị của bạn báo danh, rồi URnetwork chọn một thiết bị cho mỗi tiền tố IP. Sau đó hãy mở lại ứng dụng để hoàn tất.</string>
@@ -8683,7 +8592,6 @@
     <string name="top200_claim_window_title">Đăng ký sẽ mở sau</string>
     <string name="top200_copy_address">Sao chép địa chỉ</string>
     <string name="top200_demotion_warning">Điểm của bạn đang gần ngưỡng loại. Hãy thêm IP có thể định tuyến để giữ chỗ.</string>
-    <string name="top200_detail">Độ đa dạng IP có thể định tuyến của mạng bạn xếp khoảng hạng #%1$d trong %2$d vị trí dẫn đầu. Các thợ đào dẫn đầu kiếm SN25α trực tiếp, mỗi tempo.</string>
     <string name="top200_sign_action">Ký bằng thiết bị này</string>
     <string name="top200_sign_binding">Ký liên kết đội máy</string>
     <string name="top200_sign_binding_label">Liên kết cần ký</string>
@@ -8706,15 +8614,10 @@
     <string name="top200_sign_this_device">Thiết bị này</string>
     <string name="top200_starts_epoch">Chỗ của bạn bắt đầu từ epoch %1$d, khoảng %2$s.</string>
     <string name="top200_starts_epoch_undated">Chỗ của bạn bắt đầu từ epoch %1$d.</string>
-    <string name="top200_you_qualify">Bạn đủ điều kiện</string>
     <string name="top_matches">Kết quả phù hợp nhất</string>
-    <string name="total_account_points">Tổng điểm tài khoản</string>
-    <string name="total_clients">Tổng số máy khách</string>
     <string name="total_referrals">Tổng số lượt giới thiệu</string>
     <string name="traffic_dns">DNS cho lưu lượng</string>
     <string name="transaction">Giao dịch</string>
-    <string name="transfer">Chuyển</string>
-    <string name="transfer_funds">Chuyển tiền</string>
     <string name="transfer_submitted">Đã gửi lệnh chuyển</string>
     <string name="transfer_submitted_details">Lệnh chuyển của bạn đã được khởi tạo và sẽ hoàn tất sau khi giao dịch được xử lý trên chuỗi.</string>
     <string name="transport">Truyền tải</string>
@@ -8749,7 +8652,6 @@
     <string name="trial_used_card_body">Thẻ này đã từng dùng thử miễn phí nên chúng tôi không bắt đầu lượt mới. Bạn chưa bị tính phí. Bạn có muốn đăng ký ngay bây giờ không?</string>
     <string name="trial_used_title">Đã dùng thử miễn phí rồi</string>
     <string name="try_again">Thử lại</string>
-    <string name="try_guest_mode">Thử Chế Độ Khách</string>
     <string name="tuning_about">Khoảng %1$s</string>
     <string name="tuning_about_most">Khoảng %1$s, nhiều nhất %2$s</string>
     <string name="tuning_again">Tinh chỉnh lại</string>
@@ -8909,12 +8811,10 @@
     <string name="unsent_there_unread">Hiện không đọc được phiên bản kia.</string>
     <string name="unsent_title">Các thay đổi chưa có trong bộ nhớ lưu trữ của bạn</string>
     <string name="unstable_connection">Kết nối không ổn định</string>
-    <string name="unstable_providers_warning">* (có thể không ổn định)</string>
     <string name="update">Cập nhật</string>
     <string name="update_notification_settings">Cập nhật quyền thông báo trong Cài đặt Android của bạn</string>
     <string name="update_referral_network">Cập nhật mạng giới thiệu</string>
     <string name="upgrade_now">Nâng cấp ngay</string>
-    <string name="upgrade_subscription">Nâng cấp gói đăng ký</string>
     <string name="usdc_solana_network_only">Chỉ gửi USDC trên mạng Solana. USDC gửi trên mạng khác sẽ không đến nơi.</string>
     <string name="use_extender_settings">Dùng cài đặt bộ mở rộng</string>
     <string name="use_most_stable_provider">Sử dụng nhà cung cấp ổn định nhất</string>
@@ -8931,9 +8831,6 @@
     <string name="verified_project_on">Dự án được xác minh trên %1$s</string>
     <string name="verify_error">Đã xảy ra sự cố. Thử lại.</string>
     <string name="verify_input_invalid">Đã xảy ra sự cố khi xác thực mã xác minh của bạn.</string>
-    <string name="verify_seeker">Xác minh Seeker</string>
-    <string name="verify_seeker_token_btn">Xác minh token đặt trước Seeker</string>
-    <string name="verify_send_error">Lỗi</string>
     <string name="verify_send_outcome_unknown">Chúng tôi không thể xác nhận mã đã được gửi. Hãy kiểm tra hộp thư đến trước khi yêu cầu mã khác.</string>
     <string name="version_info">Thông tin phiên bản và bản dựng</string>
     <string name="via_exit">qua %1$s</string>
@@ -8967,7 +8864,6 @@
     <string name="vless_server_address">Địa chỉ máy chủ</string>
     <string name="vless_server_name">Tên máy chủ (SNI)</string>
     <string name="vless_settings_description">Kết nối với URnetwork qua máy chủ VLESS của riêng bạn khi kết nối trực tiếp bị chặn. Lưu lượng của bạn đến URnetwork vẫn được mã hóa đầu cuối.</string>
-    <string name="vless_settings_next_connect">VPN sẽ dùng cài đặt VLESS mới trong lần kết nối tiếp theo.</string>
     <string name="vless_settings_saved">Đã lưu cài đặt VLESS</string>
     <string name="vless_short_id">ID ngắn</string>
     <string name="vless_user_id">ID người dùng (UUID)</string>
@@ -9032,13 +8928,11 @@
     <string name="widget_connect_once">Kết nối một lần để xem lưu lượng của bạn tại đây</string>
     <string name="widget_connect_to_see_contracts">Kết nối để xem hợp đồng của bạn</string>
     <string name="widget_contracts_description">Các hợp đồng máy khách hàng đầu của bạn, chuyển động khi chúng đến và đi.</string>
-    <string name="widget_control_description">Kết nối hoặc ngắt kết nối VPN URnetwork.</string>
     <string name="widget_dashboard_description">Số dư dữ liệu, vị trí đã kết nối và lưu lượng, kèm kết nối nhanh.</string>
     <string name="widget_globe_description">Các nhà cung cấp đã kết nối của bạn trên quả địa cầu.</string>
     <string name="widget_more_providers">+%1$d nữa</string>
     <string name="widget_no_contracts">Không có hợp đồng</string>
     <string name="widget_no_providers">Không có nhà cung cấp</string>
-    <string name="widget_not_providing">Không cung cấp</string>
     <string name="widget_not_signed_in">Chưa đăng nhập</string>
     <string name="widget_open">Mở</string>
     <string name="widget_open_to_set_up">Mở URnetwork để thiết lập</string>
@@ -9048,7 +8942,6 @@
     <string name="widget_provider_mode_title">Nhà cung cấp · %1$s</string>
     <string name="widget_provider_stats_when_enabled">Thống kê nhà cung cấp sẽ xuất hiện khi bật nhà cung cấp.</string>
     <string name="widget_quick_tile_added">Đã thêm ô kết nối nhanh</string>
-    <string name="widget_toggle_intent_title">Bật/tắt VPN URnetwork</string>
     <string name="widget_traffic_today">Lưu lượng hôm nay</string>
     <string name="widget_updated_ago">Cập nhật %1$s</string>
     <string name="widget_updated_just_now">Vừa cập nhật</string>
@@ -9115,6 +9008,9 @@
     <plurals name="bot_file_deleted_mail">
         <item quantity="other">Thêm %1$d mục từ email đã xóa</item>
     </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="other">%1$d kho chưa được tìm trên thiết bị này</item>
+    </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="other">%1$d tác nhân</item>
     </plurals>
@@ -9150,12 +9046,6 @@
     </plurals>
     <plurals name="bot_work_failed">
         <item quantity="other">%1$d thất bại</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="other">còn khoảng %1$d giờ</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="other">còn khoảng %1$d phút</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="other">đã bỏ qua %1$d</item>
@@ -9226,9 +9116,6 @@
     <plurals name="connected_provider_count">
         <item quantity="other">Đã kết nối với %1$d nhà cung cấp</item>
     </plurals>
-    <plurals name="contract_count">
-        <item quantity="other">%1$d hợp đồng</item>
-    </plurals>
     <plurals name="deleted_network_unread">
         <item quantity="other">Không kiểm tra được %1$d phiên ở đây có công việc chưa lưu hay không. Nếu có, công việc đó cũng bị xóa.</item>
     </plurals>
@@ -9261,9 +9148,6 @@
     </plurals>
     <plurals name="hidden_texts_conversations">
         <item quantity="other">Các phần bị ẩn của %1$d cuộc trò chuyện</item>
-    </plurals>
-    <plurals name="host_count">
-        <item quantity="other">%1$d máy chủ</item>
     </plurals>
     <plurals name="import_extenders_imported">
         <item quantity="other">Đã nhập %1$d bộ mở rộng</item>
@@ -9498,6 +9382,9 @@
     </plurals>
     <plurals name="sign_out_unsaved_changes">
         <item quantity="other">%1$d thay đổi chưa có trong bộ nhớ lưu trữ của bạn. Đăng xuất sẽ xóa chúng.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="other">Các phiên mới có thể dùng %1$d hướng dẫn từ SkillHub, được tác nhân mở khi công việc cần đến. Việc tìm kiếm diễn ra trên thiết bị này và không ai ở URnetwork đã đọc chúng.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="other">“Nhận ngay” do URnetwork chi trả, %1$d ngày một lần.</item>

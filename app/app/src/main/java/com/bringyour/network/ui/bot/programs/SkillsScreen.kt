@@ -11,6 +11,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.kit.KitAction
+import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitColumn
 import com.bringyour.network.ui.kit.KitColumnScope
 import com.bringyour.network.ui.kit.KitDot
@@ -21,11 +22,14 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSearchAgain
+import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitTone
+import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageWords
+import com.bringyour.network.ui.settings.skills.SkillLibraryProblem
 import com.bringyour.sdk.Sdk
 
 /** What the skills' page asks its controller for, and where it leads. */
@@ -35,9 +39,12 @@ internal interface SkillsActions {
     fun open(key: String) = Unit
     fun openImport(key: String) = Unit
     fun link() = Unit
+
+    /** Copies one of the library's skills into the person's own. */
+    fun getLibrary(key: String) = Unit
 }
 
-/** T54 in its frame, drawn from state alone: the person's imports, then the release's skills by category. */
+/** T54 in its frame, drawn from state alone: the person's imports, the release's skills by category, then what a search finds in SkillHub's library. */
 @Composable
 internal fun SkillsFrame(ui: SkillsUi?, host: SidecarHostState, actions: SkillsActions, onBack: () -> Unit) {
     val read = ui?.read ?: pageReadOf(host)
@@ -50,7 +57,16 @@ internal fun SkillsFrame(ui: SkillsUi?, host: SidecarHostState, actions: SkillsA
     val notYet = ui?.notYet == true
     val intro = stringResource(if (notYet) R.string.not_available_yet else R.string.skills_intro)
     val release = stringResource(R.string.skills_folder)
-    val none = stringResource(R.string.search_none_found, search)
+    // no answer yet for the search as it stands: that the one before found nothing says nothing of it
+    val libraryRead = ui?.libraryRead?.let { if (it.refreshing && it.shown.body == KitBody.Empty) PageRead(KitShown(KitBody.Skeleton)) else it }
+        // the library isn't on this device
+        ?.takeIf { it.shown.body != KitBody.Unavailable }
+    val libraryWords = libraryRead?.let {
+        pageWords(it, host, empty = stringResource(R.string.search_none_found, search), failed = stringResource(R.string.skill_library_alone_unread))
+    }
+    val outside = stringResource(R.string.skill_library_from)
+    // where SkillHub's stand under it, it speaks for the release alone
+    val none = stringResource(if (libraryRead == null) R.string.search_none_found else R.string.skills_none_found, search)
     val categories = ui?.categories.orEmpty().associate { (name, _) -> name to categoryWord(name) }
     var typed by rememberSaveable(stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue(ui?.search.orEmpty())) }
     KitSearchAgain(ui?.search, { typed.text }, actions::search)
@@ -89,6 +105,12 @@ internal fun SkillsFrame(ui: SkillsUi?, host: SidecarHostState, actions: SkillsA
                 }
                 note(release, key = "release")
             }
+            if (libraryRead != null && libraryWords != null) {
+                title(outside)
+                read(libraryRead.shown, libraryWords, onRetry = actions::refresh, key = "library", inCard = true) {
+                    rows(ui?.library.orEmpty(), { "library:" + it.key }) { LibrarySkillRow(it) { actions.getLibrary(it.key) } }
+                }
+            }
         }
     }
 }
@@ -101,11 +123,29 @@ private fun SkillRow(skill: Skill, notYet: Boolean, onOpen: () -> Unit) {
         end = when {
             skill.hasUpdate -> KitEnd.Chip(stringResource(R.string.skills_update_available), KitTone.Info)
             skill.imported -> KitEnd.Go(stringResource(R.string.programs_imported))
-            notYet -> KitEnd.Go()
+            // 0 is no price to tell, not one of nothing
+            notYet || skill.pricePerHourNanoUsd == 0L -> KitEnd.Go()
             else -> KitEnd.Go(perHour(skill.pricePerHourNanoUsd))
         },
         onClick = onOpen,
     )
+}
+
+/** One of SkillHub's skills. Nobody at URnetwork read it, so whose it is and its licence stand with what it says of itself. */
+@Composable
+private fun LibrarySkillRow(skill: LibrarySkill, onGet: () -> Unit) {
+    val get = stringResource(R.string.skills_get)
+    KitRow(
+        title = untrusted(skill.name),
+        supporting = listOfNotNull(untrusted(skill.description), kitFacts(untrusted(skill.repository), untrusted(skill.licence)))
+            .filter { it.isNotEmpty() }.joinToString("\n"),
+        end = when {
+            skill.owned -> KitEnd.Value(stringResource(R.string.skill_library_owned))
+            skill.getting -> KitEnd.Busy(get)
+            else -> KitEnd.Act(KitAction(get, onClick = onGet))
+        },
+    )
+    SkillLibraryProblem(skill.errorId, skill.errorText)
 }
 
 /** "$0.12 an hour", a price and not a balance. */

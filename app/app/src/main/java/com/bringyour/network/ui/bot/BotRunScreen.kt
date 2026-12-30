@@ -102,7 +102,7 @@ internal fun BotRunScreen(
     }
     val ready = viewModel.pages.run.snapshot?.read?.shown?.body == KitBody.Content
     val unfinished = unfinishedEnclaves(cloud, open = destinations.cloudMachine)
-    val enclave = storage.enclave.shown()?.takeIf { it.stateId.isNotEmpty() }
+    val enclave = storage.enclave.shown()?.takeIf { it.says }
     val enclaveActions = rememberEnclaveActions(storage.enclave)
     val weekly = leftOpenNoticeRow(onOpen = { destinations.routes.leftOpen?.invoke() })
     val toConfirm = settingsToConfirmRow(SettingsToConfirmPlace.Bot, onOpen = destinations.settingsToConfirm)

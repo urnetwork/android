@@ -40,6 +40,7 @@ internal fun SkillsPage(routes: ProgramsRoutes, pages: BotPageViewModel = botPag
                 import = key
             }
             override fun link() = routes.open(BotProgramsPage.SkillGet())
+            override fun getLibrary(key: String) { list.controller?.copyLibrarySkill(key) }
         }
     }
     val host = pages.host()

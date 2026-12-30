@@ -122,6 +122,17 @@ class ManageDevicesFixtureTest {
         compose.onNodeWithText(words(R.string.manage_devices_none)).assertExists()
     }
 
+    /** Another person's device stays listed where this one couldn't sign its removal: before, nothing was said. */
+    @Test
+    fun aRemovalThatIsNotSignedIsSaid() {
+        show(few.copy(errorId = Sdk.ManageDevicesErrorRemoveUnsigned))
+        compose.onNodeWithText(words(R.string.manage_devices_remove_unsigned)).assertExists()
+        compose.onNodeWithText(words(R.string.manage_devices_remove_failed)).assertDoesNotExist()
+        compose.runOnIdle { ui = few.copy(errorId = Sdk.ManageDevicesErrorRemoveFailed) }
+        compose.onNodeWithText(words(R.string.manage_devices_remove_failed)).assertExists()
+        compose.onNodeWithText(words(R.string.manage_devices_remove_unsigned)).assertDoesNotExist()
+    }
+
     @Test
     fun theEndOfTheRowsAsksForMoreOnce() {
         show(many)

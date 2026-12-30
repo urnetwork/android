@@ -46,6 +46,7 @@ import com.bringyour.network.ui.kit.pageStale
 import com.bringyour.network.ui.kit.pageTime
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.network.ui.kit.writtenText
+import com.bringyour.network.ui.settings.skills.SkillSwitchRow
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Sdk
@@ -165,7 +166,10 @@ internal fun BotAgentFrame(
             agentAnswers(shared, accessWords, accessActions)
             read(shown, words, onRetry = actions::retry, skeletonRows = 4) {
                 if (facts == null) return@read
-                group("facts") { KitFacts(agentFacts(facts)) }
+                group("facts") {
+                    KitFacts(agentFacts(facts))
+                    ui.library?.let { SkillSwitchRow(stringResource(R.string.skill_library_title), it.on, it.errorId, it.errorText, onChange = actions::setLibraryOn) }
+                }
                 group("parts") {
                     BotAgentStartedRow(facts, nowMillis, onAgent)
                     val latest = ui.summaries.firstOrNull()

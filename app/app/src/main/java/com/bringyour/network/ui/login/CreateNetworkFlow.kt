@@ -107,11 +107,11 @@ internal interface CreateNetworkSession<A> {
  *   the first copy did. While the first copy may still run (in progress), and
  *   while the server is busy (retry shortly), Continue waits a few seconds.
  * - Within the sdk's resume window ([resumeWindowMillis], the sdk's
- *   SignUpResumeSettings) the form holds the waiting sign-up's details, the
- *   password included, so Continue resends the same request: a wallet's signed
- *   request (its challenge and signature) is sent again unchanged, never
- *   signed again (owner decision 6). A refusal then is the first copy's own
- *   answer, and is shown.
+ *   SignUpResumeSettings), which runs from the first request, the form holds
+ *   the waiting sign-up's details, the password included, and Continue resends
+ *   the request as it was sent: a wallet's signed request (its challenge and
+ *   signature) is never signed again (owner decision 6). A refusal then is the
+ *   first copy's own answer, and is shown.
  * - Past the window a create is a new sign-up, so a refusal may be about the
  *   person's own new account: the discovery sign-in checks the identity
  *   first. An account that signs in with a password goes to that sign-in, a
@@ -120,7 +120,8 @@ internal interface CreateNetworkSession<A> {
  * - A sign-up of this identity that waits from before the screen opened
  *   (Api.pendingSignUp) is offered to finish ([waiting]): the form holds its
  *   details, but for the password, which the app never keeps, until it no
- *   longer resumes.
+ *   longer resumes. With another password it is another request, so a refusal
+ *   is checked by the discovery too.
  *
  * Times come from `nowMillis` so tests inject the clock. Not thread safe:
  * driven from the main thread.
@@ -167,6 +168,13 @@ internal class CreateNetworkFlow<A>(
 
     // the sdk resends the waiting sign-up with its key until then; past it, a create is a new sign-up
     private var resumesUntilMillis: Long? = null
+
+    // the waiting sign-up's request, which Continue resends as it was: one read
+    // from the form again could differ, by a referral code checked meanwhile
+    private var waitingArgs: A? = null
+
+    // when the running create's request was sent, which is when the sdk's window begins
+    private var sentMillis = 0L
 
     // the waiting sign-up is from before the screen opened: its password is typed again
     private var waitingFromBefore = false
@@ -230,7 +238,8 @@ internal class CreateNetworkFlow<A>(
             authenticate(byJwt)
             return
         }
-        val createArgs = args()
+        val createArgs = waitingArgs?.takeIf { resumes() } ?: args()
+        sentMillis = nowMillis()
         session.create(createArgs) { answer -> answered(createArgs, answer) }
     }
 
@@ -254,8 +263,9 @@ internal class CreateNetworkFlow<A>(
                 }
             }
             // within the window the resend got the first copy's own refusal;
-            // past it, the refusal may be about the account the first copy made
-            is CreateNetworkAnswer.Refused -> if (outcomeWasUnknown && !resumes()) {
+            // past it, or with a password typed again, the refusal may be about
+            // the account the first copy made
+            is CreateNetworkAnswer.Refused -> if (outcomeWasUnknown && (!resumes() || waitingFromBefore)) {
                 discover(args, answer)
             } else {
                 settled()
@@ -267,9 +277,11 @@ internal class CreateNetworkFlow<A>(
                 when {
                     failure?.outcomeUnknown == true -> {
                         if (!outcomeWasUnknown || !resumes()) {
-                            // the sdk keeps this sign-up, with its key, for the window from now
-                            resumesUntilMillis = nowMillis() + resumeWindowMillis
+                            // the sdk keeps this sign-up, with its key, for the window from its
+                            // request: an answer is given up a minute later
+                            resumesUntilMillis = sentMillis + resumeWindowMillis
                             detailsLockedUntilMillis = resumesUntilMillis
+                            waitingArgs = args
                             waitingFromBefore = false
                         }
                         outcomeWasUnknown = true
@@ -288,6 +300,7 @@ internal class CreateNetworkFlow<A>(
         outcomeWasUnknown = false
         resumesUntilMillis = null
         detailsLockedUntilMillis = null
+        waitingArgs = null
         waitingFromBefore = false
     }
 

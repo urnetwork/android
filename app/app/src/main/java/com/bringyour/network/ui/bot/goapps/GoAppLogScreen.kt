@@ -29,6 +29,7 @@ import com.bringyour.network.ui.kit.KitWindow
 import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
+import com.bringyour.sdk.Sdk
 
 /** What the log's page asks its controller for. */
 internal interface GoAppLogActions {
@@ -62,7 +63,7 @@ internal fun GoAppLogNone(log: GoAppLogUi?, deviceName: String) {
         KitBody.Skeleton -> KitSkeleton(3, lines = 1)
         KitBody.Empty, KitBody.Content -> KitNote(stringResource(R.string.go_app_log_empty))
         KitBody.Failed -> KitNote(stringResource(R.string.go_app_log_failed))
-        else -> KitNote(goAppLogUnavailable(deviceName))
+        else -> KitNote(if (log?.read?.errorId == Sdk.SidecarViewNotBuilt) stringResource(R.string.go_app_not_here) else goAppLogUnavailable(deviceName))
     }
 }
 

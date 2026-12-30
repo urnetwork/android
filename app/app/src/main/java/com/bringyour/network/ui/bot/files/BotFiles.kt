@@ -85,7 +85,17 @@ internal fun FilesFrame(ui: BotFileUi, actions: BotFileActions, onMail: ((messag
                 }
             }
             // where was not looked, before what was found elsewhere
-            ui.coverage.forEach { note(untrusted(it), key = "coverage:$it") }
+            ui.coverage.filter { it != ui.awayLine }.forEach { note(untrusted(it), key = "coverage:$it") }
+            // the repositories whose names this phone had no room for: they are fetched when the person asks
+            if (0 < ui.awayCount) {
+                block("away") {
+                    KitMessage(
+                        pluralStringResource(R.plurals.bot_file_repos_away_device, ui.awayCount, ui.awayCount),
+                        action = KitAction(stringResource(R.string.bot_file_search_more), enabled = ui.canSearchMore) { actions.searchMore() },
+                        inCard = true,
+                    )
+                }
+            }
             when {
                 cards.isNullOrEmpty() && (ui.busy || ui.reading) -> block("looking") { KitSkeleton(3) }
                 cards == null -> Unit

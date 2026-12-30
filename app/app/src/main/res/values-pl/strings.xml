@@ -113,12 +113,7 @@
     <string name="agent_access_cant">Dla Ciebie ta sesja nie może wykonywać poleceń powłoki, otwierać stron internetowych, czytać poczty ani kalendarzy, używać innych sesji ani zmieniać tego, co mogą czytać inni w zespole. %1$s najpierw czyta odpowiedź i decyduje, czy ją dostaniesz.</string>
     <string name="agent_access_cant_yours">Dla tej osoby sesja nie może wykonywać poleceń powłoki, otwierać stron internetowych, czytać Twojej poczty ani kalendarza, używać Twoich innych sesji ani zmieniać tego, co mogą czytać inni w zespole. Może czytać i zmieniać pliki, z którymi pracuje, także te, które Ty lub Twoje sesje później uruchomicie. Najpierw czytasz odpowiedź i decydujesz, czy ta osoba ją dostanie.</string>
     <string name="agent_access_copy_asked">Nad ich zadaniami pracuje harness URnetwork, na kopii Twojej sesji w %1$s. Twoja sesja i Twoje pliki pozostają bez zmian.</string>
-    <string name="agent_access_copy_files">Skopiowane pliki: %1$d</string>
-    <string name="agent_access_copy_folder">Kopiowane są też pliki śledzone przez git w folderze %1$s.</string>
-    <string name="agent_access_copy_left_out">Pliki pominięte z powodu rozmiaru, liczby lub zawartego w nich sekretu: %1$d</string>
-    <string name="agent_access_copy_no_folder">Żadne pliki nie są kopiowane: to urządzenie nie zna żadnego folderu tej sesji.</string>
     <string name="agent_access_copy_theirs">Nad tym, o co prosisz, pracuje harness URnetwork, na kopii tej sesji. Nie wie, co %1$s robi w %2$s od chwili utworzenia kopii.</string>
-    <string name="agent_access_copy_yours">Nad prośbami członków zespołu pracuje harness URnetwork, na kopii tworzonej w chwili udostępnienia tej sesji: to dotychczasowa rozmowa, którą może cytować w odpowiedzi. Nie pracuje w %1$s, a Twoja sesja i Twoje pliki pozostają bez zmian.</string>
     <string name="agent_access_empty">Nikt jeszcze nie udostępnia sesji</string>
     <string name="agent_access_empty_line">Aby udostępnić swoją sesję, otwórz ją i włącz opcję „Pokaż tę sesję zespołowi”.</string>
     <string name="agent_access_end_done">%1$s nie może już używać tej sesji</string>
@@ -195,7 +190,6 @@
     <string name="agent_prefs_standing">Zakończ bez pytania</string>
     <string name="agent_prefs_unavailable">Nie można zweryfikować ustawień. Odśwież je przed zmianą.</string>
     <string name="agent_prefs_update">Zaktualizuj aplikację, aby to zmienić.</string>
-    <string name="allow_local_connections">Zezwalaj na lokalne połączenia</string>
     <string name="allow_providing_cell">Zezwól na udostępnianie w sieci komórkowej</string>
     <string name="allowed">Dozwolone</string>
     <string name="allowed_blocked_counts">Dozwolone: %1$d · Zablokowane: %2$d</string>
@@ -502,6 +496,7 @@
     <string name="approval_field_public_name_also">Otwiera się też pod adresem</string>
     <string name="approval_field_query">Dodane do adresu</string>
     <string name="approval_field_raised">Poproszono</string>
+    <string name="approval_field_rating">Ocena (1–5)</string>
     <string name="approval_field_reaches">Ma dostęp do</string>
     <string name="approval_field_read_by">Kto ją czyta</string>
     <string name="approval_field_read_only">Tylko odczyt</string>
@@ -533,7 +528,7 @@
     <string name="approval_field_service">Usługa</string>
     <string name="approval_field_session">Sesja</string>
     <string name="approval_field_setting">Ustawienie</string>
-    <string name="approval_field_setup_minutes">Przygotowanie może potrwać (minuty)</string>
+    <string name="approval_field_setup_minutes">Limit czasu instalacji w minutach</string>
     <string name="approval_field_setup_sites">Strony potrzebne do konfiguracji</string>
     <string name="approval_field_severity">Jak to poważne</string>
     <string name="approval_field_shares">Co jest udostępniane</string>
@@ -544,8 +539,6 @@
     <string name="approval_field_strangers">Obcy mogą się z nim połączyć</string>
     <string name="approval_field_support_item">Kontynuuje</string>
     <string name="approval_field_support_kind">Temat</string>
-    <string name="approval_field_support_rating">Gwiazdki</string>
-    <string name="approval_field_support_worked">Poprawka działa</string>
     <string name="approval_field_tag">Tag</string>
     <string name="approval_field_tainted">Czytał treści z zewnątrz</string>
     <string name="approval_field_takes">Do czego to służy</string>
@@ -577,6 +570,7 @@
     <string name="approval_field_when_busy">Gdy sesja jest zajęta</string>
     <string name="approval_field_why">Dlaczego pyta</string>
     <string name="approval_field_widens">Nowe w tym zatwierdzeniu</string>
+    <string name="approval_field_worked">Poprawka działa</string>
     <string name="approval_file_again">Otwórz ponownie</string>
     <string name="approval_file_failed">Nie można pokazać tego pliku, więc nie możesz tutaj zatwierdzić wiadomości.</string>
     <string name="approval_file_open">Otwórz</string>
@@ -671,9 +665,9 @@
     <string name="approval_note_does_delete_enclave">Maszyna zostanie zniszczona ze wszystkim, co na niej jest, a jej ustawienia wymazane.</string>
     <string name="approval_note_does_delete_record">Usuwa wszystkie rekordy o tej nazwie i typie.</string>
     <string name="approval_note_does_delete_ref">Ten push usuwa gałąź lub tag na serwerze Git.</string>
-    <string name="approval_note_does_expose_addresses">Po tym urządzenia dopuszczone przez zasady Twojej sieci mogą przez to urządzenie łączyć się z adresami wymienionymi tutaj.</string>
-    <string name="approval_note_does_expose_internet">Po tym urządzenia dopuszczone przez zasady Twojej sieci mogą korzystać z internetu przez to urządzenie.</string>
-    <string name="approval_note_does_expose_port">Po tym urządzenia dopuszczone przez zasady Twojej sieci mogą przez to urządzenie łączyć się z portem wymienionym tutaj.</string>
+    <string name="approval_note_does_expose">Urządzenia, którym pozwalają na to zasady Twojej sieci, mogą łączyć się z tym, co tu wymieniono, przez wymienione tu urządzenie.</string>
+    <string name="approval_note_does_expose_internet">Urządzenia, którym pozwalają na to zasady Twojej sieci, mogą łączyć się z internetem przez wymienione tu urządzenie.</string>
+    <string name="approval_note_does_expose_unnamed">Prośba nie mówi, na którym komputerze jest ten port. Może to być dowolny komputer, z którym łączy się wymienione tu urządzenie.</string>
     <string name="approval_note_does_finish_work">Zatwierdzenie scala i wysyła tę pracę zgodnie z podanym tu planem.</string>
     <string name="approval_note_does_git_away">Komputer w chmurze potrzebuje teraz tego repozytorium. Twój klucz SSH zostaje na Twoich urządzeniach, a żadne z nich nie odpowiedziało. Po zatwierdzeniu zostaw aplikację otwartą.</string>
     <string name="approval_note_does_git_cloud">Od teraz agenci na Twoich komputerach w chmurze mogą czytać to repozytorium. To, co tam przeczytają, może trafić do internetu.</string>
@@ -768,7 +762,7 @@
     <string name="approval_note_signs_out_browser">Wylogowuje to też urządzenie %1$s, ostatnio używane %2$s.</string>
     <string name="approval_note_signs_out_their_browser">Wylogowuje to też przeglądarkę tej osoby, %1$s, ostatnio używaną %2$s.</string>
     <string name="approval_note_support_files">Plików z tej wiadomości nie można tu pokazać.</string>
-    <string name="approval_note_support_image">Plik w tej wiadomości to obraz. To, co niesie poza samym obrazem, np. komentarz, też jest wysyłane i nie jest tu pokazane.</string>
+    <string name="approval_note_support_image">Obraz w tej wiadomości może zawierać więcej, niż widać, na przykład komentarz. To też jest wysyłane i nie jest tu pokazane.</string>
     <string name="approval_note_support_readers">Tę wiadomość przeczyta pomoc techniczna URnetwork i firmy wymienione w jej informacji.</string>
     <string name="approval_note_support_readers_own">Tę wiadomość przeczyta osoba z zespołu pomocy technicznej URnetwork oraz agent AI na naszych własnych maszynach.</string>
     <string name="approval_note_support_readers_person">Tę wiadomość przeczyta osoba z zespołu pomocy technicznej URnetwork.</string>
@@ -804,6 +798,7 @@
     <string name="approval_word_every_day">Codziennie</string>
     <string name="approval_word_everyone">Publiczne</string>
     <string name="approval_word_feature">Pomysł</string>
+    <string name="approval_word_fix_check">Sprawdzenie poprawki</string>
     <string name="approval_word_friday">Piątek</string>
     <string name="approval_word_from_assistant">Prosi asystent spoza URnetwork</string>
     <string name="approval_word_from_container">Pochodzi z kontenera w enklawie</string>
@@ -823,11 +818,11 @@
     <string name="approval_word_major">Poważny problem</string>
     <string name="approval_word_may_answer">Odbieranie połączeń z tą nazwą</string>
     <string name="approval_word_may_connect">Połączenie z tym</string>
-    <string name="approval_word_may_prompt_agent">Dawać jednej sesji zadania i je zatrzymywać</string>
+    <string name="approval_word_may_prompt_agent">Zlecanie sesji zadań i zatrzymywanie ich</string>
     <string name="approval_word_may_publish">Publikowanie pod tym adresem</string>
     <string name="approval_word_may_route">Przekazywanie ruchu do tych adresów</string>
     <string name="approval_word_may_run_agents">Uruchamianie tam agentów i odpowiadanie im</string>
-    <string name="approval_word_may_see_agent">Sprawdzać, czy jedna sesja pracuje, czy czeka</string>
+    <string name="approval_word_may_see_agent">Sprawdzanie, czy sesja pracuje, czy czeka</string>
     <string name="approval_word_merge_push">Scal i wypchnij</string>
     <string name="approval_word_monday">Poniedziałek</string>
     <string name="approval_word_network_members">Członkowie Twojej sieci</string>
@@ -872,6 +867,7 @@
     <string name="approval_word_ref_moves">Przeniesiony na inny commit</string>
     <string name="approval_word_ref_new">Tam nowe</string>
     <string name="approval_word_ref_replaces">Commity tam są zastępowane</string>
+    <string name="approval_word_review">Recenzja</string>
     <string name="approval_word_runs_agents">Uruchamianie agentów</string>
     <string name="approval_word_runs_search">Przeszukiwanie danych Twojej sieci, których kopię przechowuje</string>
     <string name="approval_word_same_family">Ta sama rodzina co model roboczy. Inne rodziny są niedozwolone.</string>
@@ -943,7 +939,6 @@
     <string name="approvals_lasting_unsure">Nie nadeszła odpowiedź. To mogło się zakończyć albo nie.</string>
     <string name="approvals_lasting_uses">Pozostało użyć: %1$d z %2$d</string>
     <string name="apps">Aplikacje</string>
-    <string name="are_you_sure_delete_account">Czy na pewno chcesz usunąć swoje konto?</string>
     <string name="are_you_sure_you_want_to_remove">Czy na pewno chcesz usunąć %1$s jako metodę logowania?</string>
     <string name="assistants_address">Adres</string>
     <string name="assistants_awake">Asystenci łączą się z komputerem tylko wtedy, gdy nie śpi i jest online.</string>
@@ -1017,7 +1012,6 @@
     <string name="auth_code_login_button_text">Zaloguj się kodem uwierzytelniającym</string>
     <string name="auth_code_login_sheet_header">Logowanie kodem uwierzytelniającym</string>
     <string name="auth_code_outcome_unknown">Nie udało się potwierdzić logowania. Kod mógł już zostać użyty: uzyskaj nowy kod i spróbuj ponownie.</string>
-    <string name="authentication">Uwierzytelnianie</string>
     <string name="authentication_code">Kod uwierzytelniający</string>
     <string name="authentication_code_input_placeholder">Wpisz swój jednorazowy kod uwierzytelniający</string>
     <string name="auto">Automatycznie</string>
@@ -1054,7 +1048,6 @@
     <string name="auto_approvals_did_service">Zmieniono coś w %1$s</string>
     <string name="auto_approvals_did_support">Napisano do pomocy technicznej URnetwork</string>
     <string name="auto_approvals_failed">Nie udało się wczytać automatycznego zatwierdzania.</string>
-    <string name="auto_approvals_history">Zatwierdzone automatycznie</string>
     <string name="auto_approvals_history_failed">Nie udało się wczytać historii.</string>
     <string name="auto_approvals_history_partial">To urządzenie nie wczytało całego zapisu, więc może być tego więcej.</string>
     <string name="auto_approvals_mark">Trzeba było zapytać</string>
@@ -1062,11 +1055,9 @@
     <string name="auto_approvals_mark_failed">Nie zapisano. Spróbuj ponownie.</string>
     <string name="auto_approvals_marked">Według Ciebie trzeba było o to zapytać. Następnym razem zapytamy Cię.</string>
     <string name="auto_approvals_network_refuses">Twoja sieć nie zezwala na automatyczne zatwierdzanie. Zawsze zobaczysz pytanie.</string>
-    <string name="auto_approvals_none">Nic nie zatwierdzono automatycznie.</string>
     <string name="auto_approvals_none_decided">Sprawdzenie o niczym jeszcze nie zdecydowało.</string>
     <string name="auto_approvals_not_offered">Niedostępne w tej sieci.</string>
     <string name="auto_approvals_read_first">Najpierw przeczytaj i potwierdź to w sekcji Informacje.</string>
-    <string name="auto_approvals_today">Dzisiaj: %1$d</string>
     <string name="auto_approvals_today_approved">Zatwierdzone dzisiaj: %1$d</string>
     <string name="auto_approvals_today_asked">Zostawione Tobie dzisiaj: %1$d</string>
     <string name="auto_approvals_turn_on">Włącz automatyczne zatwierdzanie</string>
@@ -1091,7 +1082,6 @@
     <string name="become_supporter">Zdobądź UR Pro</string>
     <string name="best_available_provider">Najlepszy dostępny dostawca</string>
     <string name="bittensor_choose_wallet">Wybierz portfel Bittensor</string>
-    <string name="bittensor_continue_in_browser">Kontynuuj w przeglądarce i zatwierdź żądanie w rozszerzeniu %1$s.</string>
     <string name="bittensor_convert_action">Zamień na TAO</string>
     <string name="bittensor_convert_balance">Na tym kluczu</string>
     <string name="bittensor_convert_body">TAO trafia na ten sam klucz. Aby je wysłać, użyj portfela Bittensor ze swoją frazą odzyskiwania.</string>
@@ -1238,7 +1228,6 @@
     <string name="blocked_locations">Zablokowane lokalizacje</string>
     <string name="blocked_locations_load_failed">Nie udało się wczytać zablokowanych lokalizacji. Przeciągnij w dół, aby spróbować ponownie.</string>
     <string name="blocks">Bloki</string>
-    <string name="bonus_referral_code_label">Bonusowy kod polecający</string>
     <string name="bot_agent_addresses">Adresy</string>
     <string name="bot_agent_end">Zakończ</string>
     <string name="bot_agent_end_body">Tego nie można cofnąć. Jego praca na tym urządzeniu zostanie zatrzymana, a on zniknie z Twoich list. To, co napisał, pozostanie. Sesja w innym programie, takim jak Claude Code, będzie działać dalej bez niego.</string>
@@ -1314,10 +1303,12 @@
     <string name="bot_deadline_none">Bez terminu</string>
     <string name="bot_deadline_notify">Powiadom mnie o ukończeniu pierwszego etapu</string>
     <string name="bot_deadline_overdue">Opóźnienie %1$s</string>
+    <string name="bot_deadline_parent">Agent, który go uruchomił</string>
     <string name="bot_deadline_processor">Procesor %1$d%%</string>
     <string name="bot_deadline_ready">Pierwszy etap gotowy</string>
     <string name="bot_deadline_reviewed">Sprawdzono</string>
     <string name="bot_deadline_skeleton">Szkielet działa</string>
+    <string name="bot_deadline_spec">Ustalono na początku</string>
     <string name="bot_deadline_stop">Zatrzymaj teraz</string>
     <string name="bot_deadline_storage">Miejsce na dysku %1$s / %2$s</string>
     <string name="bot_deadline_tried">Wypróbowano, odrzucono</string>
@@ -1352,6 +1343,7 @@
     <string name="bot_file_save_failed">Nie zapisano. Twoje zmiany pozostają tutaj.</string>
     <string name="bot_file_save_now">Zapisz teraz</string>
     <string name="bot_file_save_offline">Nie zapisano: nie można połączyć się z tym urządzeniem. Twoje zmiany pozostają tutaj.</string>
+    <string name="bot_file_search_more">Szukaj w pozostałych</string>
     <string name="bot_file_take">Użyj drugiej wersji</string>
     <string name="bot_file_take_line">Twoje zmiany zostaną usunięte.</string>
     <string name="bot_file_theirs">Druga wersja</string>
@@ -1384,7 +1376,6 @@
     <string name="bot_harnesses_search">Szukaj harnessów i sesji</string>
     <string name="bot_harnesses_title">Harnessy</string>
     <string name="bot_harnesses_working">Pracuje</string>
-    <string name="bot_programs_line">Każdy program uruchamiany przez twoich agentów, z jego pochodzeniem, harmonogramem, postępem i wydatkami.</string>
     <string name="bot_programs_title">Programy</string>
     <string name="bot_question_answer_by">Odpowiedz do %1$s</string>
     <string name="bot_run_agents_active">Aktywne sesje: %1$d</string>
@@ -1512,6 +1503,7 @@
     <string name="bot_run_unknown_model">Żaden model nie nazywa się %1$s</string>
     <string name="bot_run_untrusted_text">Niezaufany tekst</string>
     <string name="bot_run_use_local">Użyj modelu lokalnego</string>
+    <string name="bot_run_waiting_to_go">Czeka: %1$s</string>
     <string name="bot_runs">Uruchomienia</string>
     <string name="bot_session_cut_off">Praca zatrzymała się po zamknięciu aplikacji.</string>
     <string name="bot_session_files_elsewhere">Pliki tej sesji są na urządzeniu %1$s. Otwórz je tam.</string>
@@ -1641,7 +1633,6 @@
     <string name="bot_thr_recommended">Użyj zalecenia</string>
     <string name="bot_thr_refused">Nie udało się tego zrobić. Przeczytaj ponownie.</string>
     <string name="bot_thr_reply">Odpowiedz</string>
-    <string name="bot_thr_reports">Uruchomienia zgłaszające ten problem · %1$d</string>
     <string name="bot_thr_restore">Przywróć</string>
     <string name="bot_thr_review">Sprawdź</string>
     <string name="bot_thr_review_search">Szukaj w tym podglądzie</string>
@@ -1766,7 +1757,6 @@
     <string name="bridge_list_truncated">Niektóre punkty końcowe nie są wyświetlane</string>
     <string name="bridge_list_unavailable">Lista tego urządzenia jest niedostępna</string>
     <string name="bridge_listed">Na liście</string>
-    <string name="bridge_live_updates">Aktualizacje na żywo</string>
     <string name="bridge_member_device">Urządzenie członka</string>
     <string name="bridge_named_socket">Gniazdo nazwane</string>
     <string name="bridge_new_enclave">Nowa enklawa</string>
@@ -2582,7 +2572,6 @@
     <string name="calendar_links_default">Kalendarz domyślny</string>
     <string name="calendar_links_empty">Brak połączonych kalendarzy</string>
     <string name="calendar_links_failed">Nie udało się wczytać kalendarzy</string>
-    <string name="calendar_links_loading">Wczytywanie kalendarzy</string>
     <string name="calendar_links_read_only">Tylko do odczytu</string>
     <string name="calendar_links_refused">To urządzenie nie może odczytać linków do kalendarzy</string>
     <string name="calendar_links_title">Kalendarze</string>
@@ -2615,7 +2604,6 @@
     <string name="change">Zmień</string>
     <string name="change_network_api">Zmień API sieci</string>
     <string name="change_network_api_title">Zmień API sieci</string>
-    <string name="change_network_name_hint">Kliknij ikonę edycji, aby zmienić nazwę sieci</string>
     <string name="change_password">Zmień hasło</string>
     <string name="check_internet">Sprawdź połączenie internetowe</string>
     <string name="check_ip">Sprawdź mój IP</string>
@@ -2628,7 +2616,6 @@
     <string name="checkout_error_trial_used_account">To konto miało już bezpłatny okres próbny, więc nic nie zostało pobrane. Spróbuj ponownie, aby wykupić subskrypcję bez darmowych dni.</string>
     <string name="checkout_error_trial_used_card">Ta karta miała już bezpłatny okres próbny, więc nic nie zostało pobrane. Spróbuj ponownie, aby wykupić subskrypcję bez darmowych dni.</string>
     <string name="choose_file">Wybierz plik</string>
-    <string name="choose_image_file">Wybierz plik obrazu</string>
     <string name="choose_photo">Wybierz zdjęcie</string>
     <string name="cities">Miasta</string>
     <string name="claim">Odbierz</string>
@@ -2791,10 +2778,7 @@
     <string name="code">Kod</string>
     <string name="collapsed">Zwinięto</string>
     <string name="coming_soon">Już wkrótce</string>
-    <string name="commitment_issues">Problemy z zobowiązaniem?</string>
     <string name="community_edition">Edycja społecznościowa</string>
-    <string name="community_edition_details">Dołącz do sieci i uzyskaj bezpłatny dostęp do wersji społecznościowej.</string>
-    <string name="companion">Partner</string>
     <string name="compute_activity_unread">Nie udało się odczytać opłat.</string>
     <string name="compute_add_credit">Dodaj środki</string>
     <string name="compute_auto_renew_turn_on">Włącz</string>
@@ -2837,7 +2821,6 @@
     <string name="compute_charge_asked">Żądano %1$s</string>
     <string name="compute_charge_overrun">%1$s ponad rezerwację</string>
     <string name="compute_chart_day">%1$s: %2$s</string>
-    <string name="compute_checkout_threshold">Włącz automatyczne doładowanie przy tym zakupie</string>
     <string name="compute_cloud_checked">Twoje urządzenia sprawdzają wszystko, co uruchamia.</string>
     <string name="compute_cloud_partly_checked">Twoje urządzenia sprawdzają raport jej układu i oprogramowanie układowe. Za resztę tego, co uruchamia, ręczy Google.</string>
     <string name="compute_credit_adjustment">Dodane przez pomoc techniczną</string>
@@ -2877,7 +2860,6 @@
     <string name="compute_launch_no_room">Ustawienia i pliki tej sieci są na Twoich własnych urządzeniach. Dlatego nie możesz tu wynająć enklawy.</string>
     <string name="compute_launch_no_sellers">Żaden sprzedawca nie oferuje teraz tej maszyny.</string>
     <string name="compute_launch_price">Cena</string>
-    <string name="compute_launch_read_first">Najpierw przeczytaj tekst powyżej.</string>
     <string name="compute_launch_reserve">Zarezerwuj ten miesiąc</string>
     <string name="compute_launch_seller">Najpierw wybierz sprzedawcę.</string>
     <string name="compute_launch_sellers">Sprzedawca</string>
@@ -2899,7 +2881,6 @@
     <string name="compute_no_charges">Jeszcze nic nie wydano.</string>
     <string name="compute_other_off">%1$s nie odnowi się. Jego opłacone dni zostaną dodane do planu %2$s.</string>
     <string name="compute_other_renews">%1$s nadal odnowi się %2$s</string>
-    <string name="compute_pay_added">Zapłacono. Dodano %1$s środków.</string>
     <string name="compute_pay_adding">Zapłacono. Dodawanie może potrwać kilka minut.</string>
     <string name="compute_pay_again">Zapłać ponownie</string>
     <string name="compute_pay_again_from">Ponownie zapłacisz od %1$s.</string>
@@ -3028,7 +3009,6 @@
     <string name="compute_state_suspended">Obliczenia są wstrzymane: zdalne modele są odrzucane, a enklawy zatrzymane do czasu dodania środków.</string>
     <string name="compute_storage_first">To jest wykorzystywane najpierw. Z salda płacisz tylko za to, co przechowujesz ponadto.</string>
     <string name="compute_storage_included">Przestrzeń w planie</string>
-    <string name="compute_storage_move_files">Te pliki są tylko do odczytu. Aby przenieść je na lokalne wyspy pamięci, uruchom polecenie %1$s na komputerze.</string>
     <string name="compute_storage_reserve">Zarezerwowane na przechowanie danych</string>
     <string name="compute_storage_used_of">%1$s z %2$s</string>
     <string name="compute_takes_over_app_store">Dni planu %1$s do %2$s zostaną dodane do tego planu. Po zakupie zakończ jego odnawianie w App Store.</string>
@@ -3055,7 +3035,6 @@
     <string name="compute_tier_per_hour">%1$s/godz.</string>
     <string name="compute_tier_plans">Zobacz plany</string>
     <string name="compute_tier_prorated">O %1$s miesięcznie więcej, proporcjonalnie</string>
-    <string name="compute_tier_raise">Zwiększ limit na stronie</string>
     <string name="compute_tier_renews">Odnowienie %1$s</string>
     <string name="compute_tier_reserve">Zarezerwuj ten miesiąc · %1$s za 30 dni</string>
     <string name="compute_tier_reserved">Rezerwacja do %1$s · %2$s</string>
@@ -3084,7 +3063,6 @@
     <string name="connect_optimize_hint">Testuje połączonych dostawców i usuwa wolnych.</string>
     <string name="connect_optimize_none">Brak wolnych dostawców do usunięcia</string>
     <string name="connect_optimizing">Optymalizowanie…</string>
-    <string name="connect_options">Opcje połączenia</string>
     <string name="connect_pill_auto_accessibility">Tryb połączenia Automatycznie, korzysta z dostawców klasy Jakość. Przełącz na Prędkość.</string>
     <string name="connect_pill_post_quantum">Postkwantowe</string>
     <string name="connect_pill_quality">Jakość</string>
@@ -3113,7 +3091,6 @@
     <string name="connected_apps_wrong_network">Logowanie dotyczy innej sieci</string>
     <string name="connecting_from">Łączenie z</string>
     <string name="connecting_status_indicator">Łączenie z dostawcami</string>
-    <string name="connection_mode">Tryb połączenia</string>
     <string name="connection_region">Region połączenia</string>
     <string name="connection_region_default_resolvers">Domyślne resolwery</string>
     <string name="connection_region_description">Wpływa tylko na to, jak aplikacja łączy się z URnetwork, a nie na Twój ruch.</string>
@@ -3154,10 +3131,8 @@
     <string name="connections_suspended">Zawieszona</string>
     <string name="connections_suspended_detail">Usługa przestała akceptować URnetwork. Nie musisz nic robić.</string>
     <string name="connections_use_here">Używaj na tym urządzeniu</string>
-    <string name="connectivity_label">Łączność</string>
     <string name="continue_txt">Kontynuuj</string>
     <string name="continue_with_free_plan">Kontynuuj z planem bezpłatnym</string>
-    <string name="contract">Kontrakt</string>
     <string name="contract_stack_max">maks %1$s</string>
     <string name="contracts_appear_connected">Kontrakty pojawią się tutaj po połączeniu.</string>
     <string name="contracts_appear_providing">Kontrakty pojawią się tutaj podczas udostępniania.</string>
@@ -3168,7 +3143,6 @@
     <string name="control_doh_urls">Serwery startowe DNS-over-HTTPS</string>
     <string name="control_doh_urls_description">URnetwork wyszukuje nazwy własnych serwerów przez DNS-over-HTTPS. Jeśli wbudowane serwery są zablokowane w Twojej sieci, dodaj serwery, które w niej działają. URnetwork używa ich w pierwszej kolejności, a one widzą te zapytania.</string>
     <string name="control_doh_urls_hint">Jeden adres URL w wierszu, zaczynający się od https:// i adresu IP, np. https://223.5.5.5/dns-query.</string>
-    <string name="control_doh_urls_next_connect">VPN użyje nowych serwerów startowych przy następnym połączeniu.</string>
     <string name="control_doh_urls_reset">Używaj tylko wbudowanych serwerów</string>
     <string name="control_doh_urls_saved">Zapisano serwery startowe DNS-over-HTTPS</string>
     <string name="control_doh_use_china">Użyj chińskich serwerów DNS</string>
@@ -3199,7 +3173,6 @@
     <string name="create_network_waiting">Twoje konto mogło już zostać utworzone. Aby dokończyć, wpisz to samo hasło i kontynuuj.</string>
     <string name="create_network_wallet_sign_in_again">Twoje konto mogło już zostać utworzone. Zaloguj się ponownie portfelem, aby kontynuować.</string>
     <string name="crypto_does_not_renew">Nie odnawia się. Po zakończeniu zapłać ponownie.</string>
-    <string name="crypto_fine_print_data">Jednorazowa płatność. Dane są ważne przez rok.</string>
     <string name="crypto_fine_print_yearly">Jednorazowa płatność za rok Pro. Nie odnawia się i nie obejmuje bezpłatnego okresu próbnego.</string>
     <string name="crypto_invoice_bitcoin_awaiting_confirmation">Ten kurs wygasł. Płatność wysłana przed jego wygaśnięciem zostanie zaksięgowana po tej cenie po potwierdzeniu, co może potrwać do 3 godzin. Jeśli nie wysłano płatności, zapłać w inny sposób.</string>
     <string name="crypto_invoice_bitcoin_confirmation_time">Potwierdzenie płatności w Bitcoin może potrwać do 3 godzin. Płatność wysłana przed wygaśnięciem kursu zostanie zaksięgowana po tej cenie.</string>
@@ -3248,7 +3221,6 @@
     <string name="custom_dns">Własny DNS</string>
     <string name="daily_data_balance_label">Dzienny limit danych:</string>
     <string name="data">Dane</string>
-    <string name="data_bar_explanation">Ten pasek w aplikacji pokazuje, ile darmowych danych otrzymujesz od swojego dostawcy. Możesz sprawdzać to w dowolnym momencie i dostosować ustawienia, aby zmaksymalizować swoje zarobki.</string>
     <string name="data_info_available">Dane, które nadal możesz wykorzystać.</string>
     <string name="data_info_pending">Dane zarezerwowane dla Twoich otwartych połączeń. To, czego nie wykorzystają, wraca po ich zamknięciu.</string>
     <string name="data_info_refresh_at">Darmowe dane odnawiają się codziennie o 00:00 UTC (za %1$s).</string>
@@ -3260,11 +3232,9 @@
     <string name="data_low_body">Pozostało %1$s. Darmowe dane odnowią się za %2$s. UR Pro dodaje 10 TiB miesięcznie.</string>
     <string name="data_low_notification_body">Pozostało %1$s. Darmowe dane odnowią się za %2$s.</string>
     <string name="data_low_title">Większość dzisiejszych darmowych danych została wykorzystana</string>
-    <string name="data_usage">Zużycie danych</string>
     <string name="default_daily_data">Domyślnie dostajesz %1$s każdego dnia.</string>
     <string name="default_option">Domyślnie</string>
     <string name="delete">Usuń</string>
-    <string name="delete_account">Usuń konto</string>
     <string name="delete_account_action">Usuń moje konto</string>
     <string name="delete_account_connections">Usunięcie konta kończy też te logowania:</string>
     <string name="delete_account_connections_anyway">Usuń mimo to</string>
@@ -3275,7 +3245,6 @@
     <string name="delete_account_connections_row">%1$s (%2$s)</string>
     <string name="delete_account_effect">Utracisz możliwość logowania, członkostwo we wszystkich zespołach i własną sieć, jeśli ją masz. Zespoły pozostaną.</string>
     <string name="delete_account_last_owner">Otwórz %1$s (%2$s) i nadaj innemu członkowi rolę właściciela przed usunięciem konta.</string>
-    <string name="delete_account_save_first">Najpierw zapisz to, co chcesz zachować. Wyeksportowana kopia pozostaje zaszyfrowana i po usunięciu konta nic jej nie otworzy.</string>
     <string name="delete_account_storage_either">Jeśli w Twojej sieci osobistej są poczta, zapisane loginy, sesje bota lub pliki, stracisz je na zawsze: to, co przechowuje URnetwork, i to, co jest na tym urządzeniu, zostanie usunięte, a tego, co jest na innych Twoich urządzeniach, aplikacja nie będzie już mogła otworzyć.</string>
     <string name="delete_account_storage_hosted">Twoja poczta, zapisane loginy, sesje bota i pliki w URnetwork zostaną trwale usunięte. Nikt nie może ich przywrócić.</string>
     <string name="delete_account_storage_own_devices">Twoja poczta, zapisane loginy, sesje bota i pliki są na Twoich własnych urządzeniach, a URnetwork nie ma ich kopii. Usunięcie konta trwale kasuje je z tego urządzenia. Na innych Twoich urządzeniach zostaną, dopóki ich tam nie skasujesz, ale aplikacja nie będzie już mogła ich otworzyć.</string>
@@ -3321,7 +3290,6 @@
     <string name="delivery_review_scope">Recenzent widzi tylko zadanie, wynik i dowody. Nigdy nie widzi rozmowy. Gdy ta opcja jest włączona, mentor nie sprawdza przekazania.</string>
     <string name="delivery_review_send_anyway">Wyślij mimo to</string>
     <string name="delivery_review_title">Niezależna kontrola przed przekazaniem</string>
-    <string name="dev_behaviour">Zachowanie</string>
     <string name="dev_blast_radius">Zasięg awarii</string>
     <string name="dev_blast_radius_detail">Połączenia utracone na jedną awarię dostawcy. Im mniej, tym lepiej</string>
     <string name="dev_blast_radius_value">Na awarię: %1$s</string>
@@ -3404,7 +3372,6 @@
     <string name="dev_state_proven">sprawdzone</string>
     <string name="dev_state_tier">poziom %1$s</string>
     <string name="dev_state_warned">ostrzeżone</string>
-    <string name="dev_timing">Czasy</string>
     <string name="dev_verdicts_held">Wstrzymane werdykty</string>
     <string name="dev_verdicts_held_detail">Wyroki wstrzymane, bo milczało łącze w górę samego telefonu, a nie dostawca (łącze w górę / transport)</string>
     <string name="dev_verdicts_held_value">%1$d / %2$d</string>
@@ -3556,7 +3523,6 @@
     <string name="done">Gotowe</string>
     <string name="dont_see_it">Nie widzisz go?</string>
     <string name="dont_send">Nie wysyłaj</string>
-    <string name="earn_more_bullet_stay_connected">Pozostań połączony codziennie = Zarabiaj do %1$s GiB/dzień</string>
     <string name="earning_multipliers">Mnożniki zarobków</string>
     <string name="earnings">Zarobki</string>
     <string name="earnings_address_placeholder">Wpisz adres Bittensor</string>
@@ -3571,7 +3537,6 @@
     <string name="edit_device_name">Edytuj nazwę urządzenia</string>
     <string name="edit_emoji">Edytuj emoji</string>
     <string name="edit_network_name">Edytuj nazwę sieci</string>
-    <string name="edit_profile">Edytuj profil</string>
     <string name="edit_split_rule">Edytuj regułę podziału</string>
     <string name="email_change">Zmień e-mail</string>
     <string name="email_change_body">Wpisz nowy adres e-mail. Wyślemy kod na Twój obecny adres i drugi na nowy. Adres zmieni się, gdy wpiszesz oba kody. Hasło pozostanie bez zmian.</string>
@@ -3644,7 +3609,6 @@
     <string name="error_deleting_account">Przepraszamy, wystąpił błąd podczas usuwania konta.</string>
     <string name="error_loading_account_plan">Błąd podczas ładowania planu konta.</string>
     <string name="error_logging_in_please_try_again">Błąd logowania, spróbuj ponownie.</string>
-    <string name="error_redeeming_transfer_balance_code">Błąd podczas realizacji kodu transferu salda.</string>
     <string name="error_sending_password_reset_link">Błąd podczas wysyłania linku do zresetowania hasła</string>
     <string name="error_sending_verification_code">Wystąpił błąd podczas wysyłania kodu weryfikacyjnego.</string>
     <string name="error_signing_in_with_google">Błąd logowania przez Google</string>
@@ -3659,7 +3623,6 @@
     <string name="excluded_exit_locations_description">Połączenia nie będą korzystać z wyjść w tych miejscach, chyba że wybierzesz jedno z nich bezpośrednio.</string>
     <string name="expanded">Rozwinięto</string>
     <string name="expires">Wygasa</string>
-    <string name="expiry_time">Czas wygaśnięcia</string>
     <string name="export_logs">Eksportuj logi</string>
     <string name="extender_address_copied">Skopiowano adres extendera</string>
     <string name="extender_address_label">Extender %1$s</string>
@@ -3668,11 +3631,9 @@
     <string name="extender_hosts">Hosty extenderów</string>
     <string name="extender_hosts_hint">Jedna nazwa hosta lub adres IP w wierszu. Zostaną dodane do wykrytych extenderów.</string>
     <string name="extender_settings">Ustawienia extendera</string>
-    <string name="extender_settings_next_connect">Tunel użyje nowych ustawień extendera przy następnym połączeniu.</string>
     <string name="extender_settings_saved">Zapisano ustawienia extendera</string>
     <string name="extenders">Extendery</string>
     <string name="extenders_active_of_reserve">%1$d z %2$d</string>
-    <string name="extenders_no_session">Zaloguj się i połącz, aby zarządzać extenderami.</string>
     <string name="extenders_reset_done">Zresetowano extendery</string>
     <string name="fast_dns_on_connect">Szybki DNS przy łączeniu</string>
     <string name="fast_dns_on_connect_description">Odpowiada na zapytania DNS przez sieć lokalną, dopóki uruchamia się DNS tunelu. Może to ujawnić Twoje zapytania sieci lokalnej i zwracać odpowiedzi niepasujące do Twojej lokalizacji wyjściowej. Po wyłączeniu DNS jest rozwiązywany tylko przez tunel.</string>
@@ -3842,10 +3803,8 @@
     <string name="finish_signing_in_notice">To urządzenie nie dokończyło jeszcze logowania na twoje konto.</string>
     <string name="fixed_ip">Stały adres IP</string>
     <string name="fixed_ip_subtitle">Utrzymuje jedno wyjście przez całą sesję; zmienia się tylko wtedy, gdy ten dostawca przejdzie w tryb offline.</string>
-    <string name="forget_password">Zapomniałeś hasła?</string>
     <string name="forgot_password">Zapomniałeś hasła?</string>
     <string name="free">Darmowy</string>
-    <string name="friends_save_too">Twoi znajomi też oszczędzają -- wszyscy wygrywają.</string>
     <string name="gas_key">Klucz gas</string>
     <string name="general">Ogólne</string>
     <string name="generate">Wygeneruj</string>
@@ -3854,7 +3813,6 @@
     <string name="get_connected">Połącz się</string>
     <string name="get_pro">Zdobądź Pro</string>
     <string name="get_started">Rozpocznij</string>
-    <string name="get_urnetwork_free_for_life_by_participating">Zdobądź URnetwork za darmo na całe życie, uczestnicząc</string>
     <string name="gift_does_not_renew">Podarunek. Nie odnawia się.</string>
     <string name="gift_pro_redeemed">Rok Pro jest teraz twój.</string>
     <string name="gift_pro_redeemed_queued">Twój podarowany rok Pro zacznie się %1$s, po zakończeniu obecnego okresu Pro.</string>
@@ -3928,6 +3886,7 @@
     <string name="git_refused_cant_read">Ta wersja nie może odczytać tego, co jest tu zapisane. Zaktualizuj URnetwork.</string>
     <string name="git_refused_device">Klucze SSH można zmieniać tylko w aplikacji na jednym z Twoich własnych urządzeń.</string>
     <string name="git_refused_host_changed">Serwer %1$s pokazuje inny klucz niż ten potwierdzony przez Ciebie. Zapytaj osobę, która go prowadzi, zanim usuniesz stary.</string>
+    <string name="git_refused_host_known">Klucz tego serwera jest częścią URnetwork, więc nie ma czego potwierdzać ani usuwać.</string>
     <string name="git_refused_host_unknown">Najpierw potwierdź klucz tego serwera.</string>
     <string name="git_refused_key_not_private">To nie jest prywatny klucz SSH.</string>
     <string name="git_refused_key_passphrase">Ten klucz wymaga swojego hasła.</string>
@@ -3943,6 +3902,7 @@
     <string name="git_refused_off">Twój zespół wyłączył serwery Git poza URnetwork.</string>
     <string name="git_refused_own_connection">Tylko własne połączenie tego urządzenia dociera do tego serwera. Dodaj serwer ponownie, aby na to zezwolić.</string>
     <string name="git_refused_own_off">Twój zespół kieruje Git przez własne wyjście, które nie dociera do tego serwera.</string>
+    <string name="git_refused_own_unneeded">URnetwork dociera do tego serwera bez własnego połączenia tego urządzenia.</string>
     <string name="git_refused_policy_unread">To urządzenie nie odczytało jeszcze ustawień sieci. Spróbuj ponownie za chwilę.</string>
     <string name="git_refused_unavailable">Serwerów Git poza URnetwork nie można używać na tym urządzeniu.</string>
     <string name="git_refused_unreachable">Serwer jest nieosiągalny.</string>
@@ -4017,7 +3977,6 @@
     <string name="go_app_built_at">Zbudowano</string>
     <string name="go_app_built_by">Zbudował(a) %1$s</string>
     <string name="go_app_cannot_build_engine">Oprogramowanie tego urządzenia jest za stare na aplikacje Go. Zaktualizuj je lub użyj innego urządzenia.</string>
-    <string name="go_app_cannot_build_play">Ta wersja aplikacji nie może budować aplikacji Go. Wersja z Google Play może, podobnie jak URnetwork na komputerze.</string>
     <string name="go_app_cannot_build_tools">Ta aplikacja nie zawiera kompilatora Go. Możesz to zbudować w URnetwork na innym swoim urządzeniu.</string>
     <string name="go_app_changed">Zmieniono</string>
     <string name="go_app_changes">Co zmieniło się w kodzie źródłowym</string>
@@ -4123,7 +4082,6 @@
     <string name="go_apps_title">Aplikacje Go</string>
     <string name="go_back">Wróć</string>
     <string name="google">Google</string>
-    <string name="google_auth_btn_text">Zaloguj się przez Google</string>
     <string name="google_sign_in_method_added">Dodano metodę logowania Google</string>
     <string name="gossip_connecting">Łączenie</string>
     <string name="gossip_network">Sieć gossip</string>
@@ -4221,7 +4179,6 @@
     <string name="includes_free_trial_days">Obejmuje %1$d-dniowy bezpłatny okres próbny</string>
     <string name="instant_account_failed">Nie udało się utworzyć konta. Spróbuj ponownie.</string>
     <string name="instant_account_no_email_password">Bez e-maila i hasła. Twoje konto jest zabezpieczone seedphrase.</string>
-    <string name="insufficient_balance">Niewystarczające saldo</string>
     <string name="insufficient_balance_disconnect_first_kill_switch">Aby przejść na wyższy plan, najpierw wybierz „Rozłącz” i wyłącz Kill switch, jeśli jest włączony. Do tego czasu płatność nie przejdzie.</string>
     <string name="insufficient_balance_exhausted">Skończyły Ci się dane do darmowego odnowienia lub przejścia na wyższy plan.</string>
     <string name="insufficient_balance_held_notice">Twój ruch jest zatrzymany w tunelu, dopóki nie przejdziesz na wyższy plan lub się nie rozłączysz.</string>
@@ -4229,7 +4186,6 @@
     <string name="insufficient_balance_refreshes_in">Darmowe dane odnowią się za %1$s.</string>
     <string name="insufficient_balance_reserved">%1$s jest zarezerwowane dla Twoich otwartych połączeń. To, czego nie wykorzystają, wraca w miarę ich zamykania.</string>
     <string name="insufficient_balance_will_reconnect">Połączymy Cię ponownie, gdy dane znów będą dostępne.</string>
-    <string name="insufficient_funds">Niewystarczające środki</string>
     <string name="intro_quick_connect_details">Włączaj i wyłączaj URnetwork z Szybkich ustawień i miej go na oku z ekranu głównego.</string>
     <string name="intro_quick_connect_title">Połącz jednym dotknięciem</string>
     <string name="intro_quick_tile_added">Dodano do Szybkich ustawień</string>
@@ -4249,7 +4205,6 @@
     <string name="ipv4">IPv4</string>
     <string name="ipv6">IPv6</string>
     <string name="join_community_discord">Dołącz do społeczności na</string>
-    <string name="join_solana_wallet">Dołącz za pomocą portfela Solana</string>
     <string name="join_urnetwork">Dołącz do URnetwork</string>
     <string name="kept_busy">Teraz w użyciu</string>
     <string name="kept_delete_ask">Usunąć ten folder?</string>
@@ -4337,7 +4292,6 @@
     <string name="leaderboard_tier_top">Górne %1$s%%</string>
     <string name="learn_more">Dowiedz się więcej</string>
     <string name="learn_more_about_multiplier">Dowiedz się więcej o mnożniku</string>
-    <string name="learn_more_protocol_page">Dowiedz się więcej na stronie protokołu</string>
     <string name="left_data_body">Usuwa pocztę, zapisane dane logowania, sesje i pliki pozostawione tu przez wcześniejsze logowania oraz ich klucze. To, co jest tylko na tym urządzeniu, przepada na zawsze, także dla innych urządzeń, które z tego korzystają. Konto nadal pokazuje to urządzenie, dopóki nie usuniesz go na innym.</string>
     <string name="left_data_erase">Usuń dane z tego urządzenia</string>
     <string name="left_data_title">Usunąć dane z tego urządzenia?</string>
@@ -4400,7 +4354,6 @@
     <string name="local_dns_servers">Lokalne serwery DNS</string>
     <string name="local_doh_urls">Lokalne adresy URL DoH</string>
     <string name="local_lowercase">lokalnie</string>
-    <string name="local_provider_safety_description">Lokalny dostawca będzie działał, gdy będziesz połączony z siecią. Obecnie jest ponad 30 tys. dostawców i nie mamy żadnych znanych incydentów związanych z bezpieczeństwem lub ISP. Cenimy możliwość uczestnictwa bez problemów i stworzyliśmy protokół z myślą o bezpieczeństwie.</string>
     <string name="local_statistics">Statystyki lokalne</string>
     <string name="login_client_error">Coś poszło nie tak podczas uwierzytelniania klienta. Spróbuj ponownie.</string>
     <string name="login_client_outcome_unknown">Nie udało się potwierdzić, że to urządzenie zostało zalogowane. Spróbuj ponownie.</string>
@@ -4427,7 +4380,6 @@
     <string name="lost_keys_open_failed">Nie udało się. Spróbuj ponownie.</string>
     <string name="lost_keys_start">Zacznij od nowa</string>
     <string name="lost_keys_start_back">Możesz wrócić do starego urządzenia za pomocą kodu odzyskiwania, dopóki inne urządzenie nie zatwierdzi tego. Potem przepadnie to, co tu przechowywało. Stare urządzenie pozostanie na liście, dopóki nie cofniesz mu zgody.</string>
-    <string name="lost_keys_start_back_pass">Możesz wrócić do starego urządzenia za pomocą starego hasła, dopóki inne urządzenie nie zatwierdzi tego. Potem przepadnie to, co tu przechowywało. Stare urządzenie pozostanie na liście, dopóki nie cofniesz mu zgody.</string>
     <string name="lost_keys_start_body">To, co przechowywało dla tej sieci, przepadnie. Jeśli to Twoje jedyne urządzenie, przepadnie też wszystko, co tylko ono mogło otworzyć. Stare urządzenie pozostanie na liście, dopóki nie cofniesz mu zgody.</string>
     <string name="lost_keys_start_changed">Zmieniło się to, kto może zatwierdzić to urządzenie. Sprawdź powyżej i spróbuj ponownie.</string>
     <string name="lost_keys_start_failed">Nic się nie zmieniło. Spróbuj ponownie.</string>
@@ -4457,12 +4409,12 @@
     <string name="manage_devices_proxy">Hostowany serwer proxy</string>
     <string name="manage_devices_remove_failed">Nie udało się usunąć urządzenia. Spróbuj ponownie.</string>
     <string name="manage_devices_remove_title">Usunąć to urządzenie?</string>
+    <string name="manage_devices_remove_unsigned">Urządzenie nie zostało usunięte. Nie należy do Ciebie, a to urządzenie nie mogło potwierdzić usunięcia. Spróbuj ponownie lub poproś właściciela albo administratora.</string>
     <string name="manage_devices_search">Szukaj urządzeń</string>
     <string name="manage_devices_sign_in_required">Zaloguj się ponownie, aby zarządzać urządzeniami.</string>
     <string name="manage_devices_this_device">To urządzenie</string>
     <string name="manage_subscription">Zarządzaj subskrypcją</string>
     <string name="member">Członek</string>
-    <string name="method">Metoda</string>
     <string name="microsoft">Microsoft</string>
     <string name="microsoft_sign_in_method_added">Dodano metodę logowania Microsoft</string>
     <string name="microsoft_sign_in_unavailable">Logowanie przez Microsoft nie jest jeszcze dostępne. Spróbuj zalogować się w inny sposób.</string>
@@ -4474,6 +4426,12 @@
     <string name="migration_bar_outside">%1$s nie ma jeszcze w bieżącym magazynie Twojej sieci</string>
     <string name="migration_bar_review">Przejrzyj</string>
     <string name="migration_bar_skipped">%1$s jest nadal tylko na %2$s</string>
+    <string name="missing_commands">Brakujące polecenia</string>
+    <string name="missing_commands_failed">Nie udało się odczytać raportu o brakujących poleceniach.</string>
+    <string name="missing_commands_line">Gdy skrypt poprosi o polecenie, którego nie mamy, przekaż URnetwork jego nazwę i liczbę prób. Nigdy skrypt.</string>
+    <string name="missing_commands_other">Inne, bez nazw</string>
+    <string name="missing_commands_sent">Wysłano %1$s</string>
+    <string name="missing_commands_waiting">Czeka na wysłanie</string>
     <string name="mock_location_active">Synchronizacja z: %1$s</string>
     <string name="mock_location_disclosure_detectable">Aplikacje mogą wykryć, że lokalizacja jest symulowana. Aplikacje bankowe, przewozowe, dostawcze i niektóre gry mogą odmówić działania, gdy ta opcja jest włączona.</string>
     <string name="mock_location_disclosure_device_wide">Zmienia to lokalizację przekazywaną wszystkim aplikacjom na Twoim urządzeniu, nie tylko URnetwork.</string>
@@ -4562,7 +4520,6 @@
     <string name="models_exits_title">Skąd wychodzą wywołania</string>
     <string name="models_exits_unknown">Trasa, której ta aplikacja nie umie jeszcze pokazać</string>
     <string name="models_harnesses">W twoich harnessach</string>
-    <string name="models_harnesses_coming">Modele używane przez twoje harnessy pojawią się tutaj, gdy ta aplikacja będzie mogła je wyświetlić.</string>
     <string name="models_holder">anonimowy posiadacz</string>
     <string name="models_local_none">Modele AI nie mogą działać na tym urządzeniu.</string>
     <string name="models_local_none_unread">Nie udało się sprawdzić, czy modele AI mogą działać na tym urządzeniu.</string>
@@ -4599,14 +4556,11 @@
     <string name="models_team_tee_floor">Twój zespół zezwala na modele w TEE lub na Twoim urządzeniu</string>
     <string name="models_team_unsupported_harness">Twój zespół nie zezwala na korzystanie z %1$s</string>
     <string name="models_tee_only">Tylko TEE</string>
-    <string name="models_tee_only_active">Włączono tryb „Tylko TEE”</string>
-    <string name="models_tee_only_scope">Tylko modele na Twoich urządzeniach i zweryfikowanym sprzęcie czytają Twoją pracę przez URnetwork. Twoje subskrypcje nie są używane. Narzędzia programistyczne nie dostają zadań i otrzymują pliki oraz pocztę przez ur tylko wtedy, gdy wywołują modele przez ur. Agenci pytają Cię o zgodę przed napisaniem do pomocy technicznej.</string>
     <string name="models_title">Modele</string>
     <string name="models_unread">Nie udało się odczytać modeli.</string>
     <string name="models_unreadable">Nie można odczytać tych ustawień, więc żaden model nie jest dozwolony.</string>
     <string name="models_unsigned">Nie potwierdza go żadne podpisane źródło</string>
     <string name="monthly">Miesięcznie</string>
-    <string name="multiple_ips">Wiele adresów IP</string>
     <string name="multiplier">Mnożnik</string>
     <string name="name_address_end">Przestań używać tego adresu</string>
     <string name="name_address_end_line">Działa jeszcze przez 90 dni. Potem nie można go odzyskać.</string>
@@ -4688,7 +4642,6 @@
     <string name="name_case_withdraw_line">Sprawa zostaje zamknięta, a nazwa zostaje tam, gdzie jest.</string>
     <string name="name_case_withdraw_title">Wycofać Twoje roszczenie do %1$s?</string>
     <string name="name_cases">Sprawy</string>
-    <string name="name_changed_hands">Ta nazwa zmieniła właściciela %1$s.</string>
     <string name="name_claim_cancel">Anuluj roszczenie</string>
     <string name="name_claim_cancel_line">O nazwę, którą ktoś ma, możesz wystąpić ponownie za 30 dni.</string>
     <string name="name_claim_cancel_title">Anulować Twoje roszczenie do %1$s?</string>
@@ -4782,7 +4735,6 @@
     <string name="name_offer_person">O %1$s decyduje człowiek.</string>
     <string name="name_open_case">Otwórz sprawę</string>
     <string name="name_owner_only">Nazwę może zmienić tylko właściciel lub administrator.</string>
-    <string name="name_placeholder">Twoje imię</string>
     <string name="name_reason_brand">To nazwa znanej marki.</string>
     <string name="name_reason_claim_open">Masz już otwarte roszczenie.</string>
     <string name="name_reason_decided">Człowiek już wcześniej decydował o tej nazwie.</string>
@@ -4859,7 +4811,6 @@
     <string name="name_x_open_again">Otwórz X ponownie</string>
     <string name="name_x_posts">X prosi o pozwolenie na czytanie wpisów, ponieważ wymaga tego w tym celu. Nigdy ich nie czytamy i nie zachowujemy dostępu.</string>
     <string name="name_x_title">Zanim przejdziesz do X</string>
-    <string name="need_more_data_faster">Potrzebujesz więcej danych, szybciej?</string>
     <string name="net_provided">Dostarczona sieć</string>
     <string name="netshare_accept">Akceptuj</string>
     <string name="netshare_accept_line">Każdy Twój administrator i każde urządzenie zobaczy to, co jest udostępniane. %1$s zobaczy nazwę Twojej sieci. Nic Twojego nie jest udostępniane.</string>
@@ -4960,19 +4911,16 @@
     <string name="network_api_domain_help">Przykład: bringyour.com lub twoja własna domena.</string>
     <string name="network_api_domain_label">Domena sieci</string>
     <string name="network_api_enter_domain">Wprowadź domenę sieci</string>
-    <string name="network_api_failed">Niepowodzenie: %1$s</string>
     <string name="network_api_insecure_warning">Ostrzeżenie: co najmniej jeden niestandardowy punkt końcowy nie używa HTTPS/WSS. Ruch może być nieszyfrowany.</string>
     <string name="network_api_manager_unavailable">Menedżer sieci niedostępny</string>
     <string name="network_api_switched_to">Przełączono na %1$s</string>
     <string name="network_api_use_default">Użyj domyślnej sieci</string>
-    <string name="network_create_bonus_message">Ktoś zaprosił Cię do dołączenia 🥳\\nOdbierz swój bonus tworząc sieć!</string>
     <string name="network_disclosures_ack">Potwierdź w imieniu tej sieci</string>
     <string name="network_menu_badge_no_address">Brak adresu</string>
     <string name="network_menu_badge_not_from_here">Niedostępne stąd</string>
     <string name="network_menu_badge_shared_port">Współdzielony port</string>
     <string name="network_menu_badge_waiting">Oczekuje</string>
     <string name="network_menu_offline">Offline</string>
-    <string name="network_name_check_error">Niedostępne. Musi różnić się od istniejącej sieci o co najmniej 3 znaki. Uczyń ją unikalną lub dłuższą.</string>
     <string name="network_name_check_failed">Nie udało się sprawdzić dostępności. Nadal możesz kontynuować.</string>
     <string name="network_name_label">Nazwa sieci</string>
     <string name="network_name_length_error">Nazwy sieci muszą mieć co najmniej 6 znaków.</string>
@@ -4988,7 +4936,6 @@
     <string name="no">Nie</string>
     <string name="no_apps_found">Nie znaleziono aplikacji</string>
     <string name="no_blocked_locations">Brak zablokowanych lokalizacji</string>
-    <string name="no_compatible_wallet_app_found">Nie znaleziono zgodnej aplikacji portfela na tym urządzeniu.</string>
     <string name="no_excluded_exit_locations">Brak wykluczonych lokalizacji. Wyszukaj kraj, region lub miasto, aby je wykluczyć.</string>
     <string name="no_extender_reachable">Brak osiągalnego extendera</string>
     <string name="no_locations_found">Nie znaleziono lokalizacji</string>
@@ -4999,7 +4946,6 @@
     <string name="no_previous_purchases_were_found">Nie znaleziono wcześniejszych zakupów.</string>
     <string name="no_providers_found">Nie znaleziono żadnych dostawców.</string>
     <string name="no_redeemed_balance_codes_found">Nie znaleziono zrealizowanych kodów salda</string>
-    <string name="no_solana_wallet_found">Nie znaleziono aplikacji portfela do obsługi płatności Solana.</string>
     <string name="no_solana_wallets_found">Nie znaleziono portfeli Solana</string>
     <string name="no_wallets_found_alert_content">Nie znaleziono żadnych portfeli Solana zainstalowanych na tym urządzeniu. Zainstaluj portfel i spróbuj ponownie.</string>
     <string name="none">Brak</string>
@@ -5024,7 +4970,6 @@
     <string name="offer_timeline_reminder">Przypomnienie przed obciążeniem</string>
     <string name="offer_timeline_today">Dziś</string>
     <string name="offer_timeline_trial_starts">Początek bezpłatnego okresu próbnego</string>
-    <string name="old_passphrase">Stare hasło</string>
     <string name="old_versions_check_dates">Od %1$s do %2$s</string>
     <string name="old_versions_check_title">Usuń stare wersje:</string>
     <string name="old_versions_checking">Sprawdzanie, co to usunie. Jeszcze nic nie usunięto.</string>
@@ -5094,7 +5039,6 @@
     <string name="old_versions_when_week">Za 7 dni. Do tego czasu możesz to zatrzymać.</string>
     <string name="on">Włączone</string>
     <string name="onboarding_step_of">Krok %1$d z %2$d</string>
-    <string name="one_gib_per_day">1 GiB/dzień</string>
     <string name="only_device_enclave">Twoja pamięć jest w enklawie, którą może odblokować tylko to urządzenie. Jeśli stracisz to urządzenie, wszystko w niej może przepaść, a kod odzyskiwania nie pomoże. Dodaj drugie urządzenie.</string>
     <string name="only_device_hosted">Jeśli zgubisz to urządzenie, nie będzie można już używać Burner i Bot na tym koncie. Utwórz kod odzyskiwania.</string>
     <string name="only_device_store">Jeśli zgubisz to urządzenie lub usuniesz aplikację, stracisz jego pocztę i sesje.</string>
@@ -5102,7 +5046,6 @@
     <string name="opens_ur_io_in_browser">Otwiera ur.io w przeglądarce.</string>
     <string name="or">lub</string>
     <string name="other_device_admin_approval">Potrzebna jest zgoda innego administratora. Do tego czasu urządzenie byłoby wstrzymane i nie odbierałoby nowych danych.</string>
-    <string name="other_device_compromise">Ktoś mógł go użyć</string>
     <string name="other_device_compromise_effect">To, co zrobiło, odkąd ostatnio było u Ciebie, już się nie liczy.</string>
     <string name="other_device_confirm">Odebrać dostęp urządzeniu %1$s?</string>
     <string name="other_device_confirm_body">Tego nie można cofnąć. Aby znów używać urządzenia, trzeba je dodać od nowa.</string>
@@ -5138,7 +5081,6 @@
     <string name="other_device_last_held">Kiedy ostatnio to urządzenie było w Twoim posiadaniu?</string>
     <string name="other_device_live">Aktywne</string>
     <string name="other_device_lose">Może zostać utracone razem z tym urządzeniem</string>
-    <string name="other_device_lost">Urządzenie zaginęło</string>
     <string name="other_device_lost_effect">Urządzenie nie otrzyma nowych danych i nie będzie działać w Twoim imieniu. Zachowa już pobrane dane.</string>
     <string name="other_device_moving">Twoja pamięć jest jeszcze przenoszona z urządzenia %1$s. To, co jeszcze nie dotarło, jest tylko tam, więc nie można teraz usunąć tego urządzenia.</string>
     <string name="other_device_no_key_here">Trzeba potwierdzić obecność, a to urządzenie nie ma do tego klucza. Użyj innego.</string>
@@ -5227,9 +5169,6 @@
     <string name="overrun_title_member">%1$s przekroczył Twój budżet</string>
     <string name="overrun_total">Ostatnie 30 dni · przekroczenia %1$d · łącznie ponad budżet %2$s</string>
     <string name="overrun_unread">Nie udało się odczytać dostawców.</string>
-    <string name="paid_in_usdc_on_solana">Płatność w USDC w sieci Solana.</string>
-    <string name="participate">Dołącz</string>
-    <string name="participate_intro">Dołącz do sieci i uzyskaj bezpłatny dostęp do wersji społecznościowej.</string>
     <string name="password_label">Hasło</string>
     <string name="password_reset_outcome_unknown">Nie udało się potwierdzić, że link do resetowania został wysłany. Sprawdź skrzynkę odbiorczą, zanim poprosisz o kolejny.</string>
     <string name="password_support_txt">Hasło musi mieć co najmniej 12 znaków</string>
@@ -5241,8 +5180,6 @@
     <string name="pay_method_more_coins_a11y">Inne kryptowaluty: %1$s</string>
     <string name="pay_method_unavailable">Chwilowo niedostępne</string>
     <string name="pay_method_usdc_solana">USDC w sieci Solana</string>
-    <string name="pay_with_solana_wallet">Zapłać portfelem Solana</string>
-    <string name="pay_with_stripe">Dołącz za pomocą Stripe</string>
     <string name="payment_confirmation_delayed">Potwierdzenie trwa dłużej niż zwykle. Twój plan zaktualizuje się automatycznie, gdy tylko zostanie potwierdzony — nie musisz kupować ponownie.</string>
     <string name="payment_confirmation_processing">Właśnie potwierdzamy twoją płatność. Twój plan zaktualizuje się automatycznie — nie musisz nic robić.</string>
     <string name="payment_failed_not_charged">Płatność się nie powiodła i nic nie zostało pobrane. Spróbuj ponownie lub zapłać w inny sposób.</string>
@@ -5380,7 +5317,6 @@
     <string name="plans_gateway_title">Inne aplikacje, które mogą z niego korzystać</string>
     <string name="plans_gateway_warning">%1$s udostępnia to logowanie jednej aplikacji i może zablokować Twoje konto za użycie go w innej.</string>
     <string name="plans_grok_notice">xAI decyduje, czy inne aplikacje mogą korzystać z Twojego planu, i może to w każdej chwili zatrzymać.</string>
-    <string name="plans_limit_reached">Osiągnięto limit</string>
     <string name="plans_limit_resets">Osiągnięto limit. Odnowienie: %1$s</string>
     <string name="plans_limit_unknown">Osiągnięto limit. %1$s nie podał, kiedy się odnowi.</string>
     <string name="plans_lost_device">Jeśli na tym urządzeniu nastąpiło logowanie do ChatGPT lub Grok, usuń też URnetwork w ustawieniach tamtego konta.</string>
@@ -5403,7 +5339,6 @@
     <string name="plans_wait_limit">Poczekaj na odnowienie limitu</string>
     <string name="plans_waiting_for_copy">Czekam na inne z Twoich urządzeń</string>
     <string name="please_try_again">Proszę spróbować ponownie.</string>
-    <string name="please_wait">Poczekaj kilka minut i spróbuj ponownie.</string>
     <string name="points">Punkty</string>
     <string name="points_earned">Zdobyte punkty</string>
     <string name="points_leaderboard_description">Punkty od początku. Blok to jeden tydzień; seria liczy kolejne bloki z punktami, a tydzień, za który nie udało się przyznać punktów lub są one jeszcze przyznawane, jej nie przerywa.</string>
@@ -5451,7 +5386,6 @@
     <string name="private_extender_ip">Adres IP</string>
     <string name="private_extender_secret">Sekret</string>
     <string name="private_flag_entry">Wpis %1$s</string>
-    <string name="private_flag_erase">Aby wymazać ten wpis, uruchom to polecenie w terminalu na komputerze, który ma ur:</string>
     <string name="private_flag_fields">W %1$s</string>
     <string name="private_flag_others">Właściciel lub administrator zespołu może go wymazać przez ur.</string>
     <string name="private_flags_title">Oznaczone w rejestrze zespołu</string>
@@ -5507,7 +5441,6 @@
     <string name="private_unverified">Nie potwierdzono. Nic nie zostało wysłane. Spróbuj ponownie.</string>
     <string name="private_use_run">Użyj w tym uruchomieniu</string>
     <string name="private_used_at">Ostatnio użyto %1$s</string>
-    <string name="pro_benefits_simple">Najlepsza wersja URnetwork.</string>
     <string name="pro_benefits_tooltip">UR Pro dodaje 10 TiB miesięcznie, poziom jakości dostawców, profile WireGuard, OpenVPN i SOCKS oraz więcej hostowanych serwerów proxy.</string>
     <string name="pro_benefits_with_extension">UR Pro dodaje 10 TiB miesięcznie, poziom jakości dostawców, rozszerzenie przeglądarki oraz hostowane serwery proxy: HTTPS, SOCKS, WireGuard i OpenVPN.</string>
     <string name="pro_ending_body">Nie odnawia się automatycznie. Odnów, aby zachować Pro.</string>
@@ -6144,7 +6077,6 @@
     <string name="recovery_code_wrong">To nie jest kod odzyskiwania kluczy tego urządzenia.</string>
     <string name="redeem">Zrealizuj</string>
     <string name="redeem_balance_code">Zrealizuj kod salda</string>
-    <string name="redeem_time">Czas realizacji</string>
     <string name="redeemed">Zrealizowano</string>
     <string name="reengage_auto_connect_android">Android może utrzymywać połączenie URnetwork, nawet po ponownym uruchomieniu. Włącz dla URnetwork opcję „Zawsze włączona sieć VPN” w ustawieniach VPN.</string>
     <string name="reengage_auto_connect_android_action">Otwórz ustawienia VPN</string>
@@ -6162,16 +6094,12 @@
     <string name="reengage_welcome_back_thanks">Dziękujemy za informację.</string>
     <string name="reengage_welcome_back_title">Witaj ponownie</string>
     <string name="refer_and_earn">Zaproś znajomych</string>
-    <string name="refer_friends_code_hint">Udostępnij swój kod. Znajomi wpisują go przy rejestracji.</string>
-    <string name="refer_friends_detail">Zaproś znajomego: gdy skorzysta z aplikacji przez 2 dni, każde z was dostanie 3 GiB więcej dziennie.</string>
     <string name="refer_friends_header">Poleć znajomych</string>
-    <string name="refer_friends_increase_free_data">Poleć kilku znajomych i zobacz, jak rosną Twoje darmowe dane.</string>
     <string name="refer_friends_perks">Otrzymujesz +%1$s GiB/dzień na całe życie</string>
     <string name="refer_friends_they_get_data">Twój znajomy otrzymuje +%1$s GiB/dzień na całe życie</string>
     <string name="referral">Polecenie</string>
     <string name="referral_bonus">+%1$d GiB/dzień</string>
     <string name="referral_bonus_applied">Zastosowano bonus polecający</string>
-    <string name="referral_code">Kod polecający</string>
     <string name="referral_code_capped">Ten kod został już wykorzystany</string>
     <string name="referral_code_check_failed">Nie udało się sprawdzić tego kodu. Zostanie sprawdzony podczas tworzenia sieci.</string>
     <string name="referral_code_optional">Kod polecający (opcjonalnie)</string>
@@ -6193,11 +6121,9 @@
     <string name="regions">Regiony</string>
     <string name="release_notes">Informacje o wersji</string>
     <string name="reliability">Niezawodność</string>
-    <string name="reliability_bonus">+%1$.3f GiB/dzień</string>
     <string name="reliability_network_event_not_counted">Zdarzenie w całej sieci, nie jest liczone</string>
     <string name="reliability_settings">Udostępnij przepustowość</string>
     <string name="reliability_weight">Waga niezawodności</string>
-    <string name="reliability_with_value">Niezawodność: %1$.3f</string>
     <string name="remote">Zdalnie</string>
     <string name="remote_dns_servers">Zdalne serwery DNS</string>
     <string name="remote_doh_urls">Zdalne adresy URL DoH</string>
@@ -6417,7 +6343,6 @@
     <string name="review_refused">W tej postaci nie da się tego zrobić. Sprawdź wpisane dane.</string>
     <string name="review_text_unread">Nie udało się wczytać tego tekstu. Nie można go zaakceptować, zanim go przeczytasz.</string>
     <string name="route_internet">Internet</string>
-    <string name="route_local">Zezwalaj na lokalny ruch po rozłączeniu</string>
     <string name="route_you">Ty</string>
     <string name="rules">Reguły</string>
     <string name="run_act_failed_not_sent">Nie udało się połączyć z drugim urządzeniem. Nic się nie zmieniło.</string>
@@ -6563,9 +6488,7 @@
     <string name="set_up_wrote_down">Mam zapisane</string>
     <string name="settings">Ustawienia</string>
     <string name="settings_add_quick_tile">Dodaj kafelek szybkiego połączenia</string>
-    <string name="settings_add_quick_tile_description">Łącz się i rozłączaj z panelu Szybkich ustawień i ekranu blokady.</string>
     <string name="settings_add_widgets">Dodaj widżety do ekranu głównego</string>
-    <string name="settings_add_widgets_description">Szybkie połączenie, saldo danych, dostawcy na globusie i twoje główne kontrakty.</string>
     <string name="settings_approval_admission">Wpuść urządzenie</string>
     <string name="settings_approval_id">ID zatwierdzenia</string>
     <string name="settings_approval_proposal">ID propozycji</string>
@@ -6576,7 +6499,6 @@
     <string name="settings_approvals_recorded">Zapisano decyzję</string>
     <string name="settings_auto_approval_ask">Pytaj za każdym razem</string>
     <string name="settings_auto_approval_check_result">Sprawdź bieżące ustawienie, aby zobaczyć, czy zmiana została zapisana.</string>
-    <string name="settings_auto_approval_read_only">To ustawienie jest tylko do odczytu.</string>
     <string name="settings_auto_approval_review">Przejrzyj informacje</string>
     <string name="settings_auto_approval_review_changed">Sprawdź ponownie bieżące ustawienie. Jego wartość lub treść informacji mogła się zmienić.</string>
     <string name="settings_auto_approval_revision">%1$s, rewizja %2$s</string>
@@ -6645,7 +6567,6 @@
     <string name="share_text_copied">Skopiowano tekst udostępnienia</string>
     <string name="shortcut_connect_long">Połącz z URnetwork</string>
     <string name="shortcut_disconnect_long">Rozłącz z URnetwork</string>
-    <string name="show_icon_when_connected">Pokaż ikonę UR po połączeniu</string>
     <string name="show_kill_switch_exception">Pokaż wyjątek od Kill switcha</string>
     <string name="show_on_points_leaderboard">Pokaż nazwę mojej sieci</string>
     <string name="sidecar_add_sign_in_first">Najpierw dodaj logowanie do tego konta, aby móc do niego wrócić.</string>
@@ -6709,7 +6630,6 @@
     <string name="sidecar_thread_link_stopped_credit">Urządzenie %1$s jest zatrzymane do czasu dodania środków.</string>
     <string name="sidecar_update_required">Ta sieć wymaga nowszej wersji URnetwork</string>
     <string name="sign_in">Zaloguj się</string>
-    <string name="sign_in_dgen1">Zaloguj się za pomocą dGEN1</string>
     <string name="sign_in_link_details">Zaloguj się tylko wtedy, gdy ten link otworzyłeś samodzielnie: link od kogoś innego loguje Cię do jego sieci.</string>
     <string name="sign_in_link_title">Zalogować się do %1$s?</string>
     <string name="sign_in_method_add_failed">Nie udało się dodać metody logowania. Spróbuj ponownie.</string>
@@ -6787,6 +6707,18 @@
     <string name="site_sub_ends_on">Kończy się %1$s</string>
     <string name="site_sub_past_due_title">Płatność nie powiodła się</string>
     <string name="site_sub_renews_on">Odnowi się %1$s</string>
+    <string name="skill_library_alone_unread">Nie udało się odczytać biblioteki umiejętności.</string>
+    <string name="skill_library_coming">Pobieranie</string>
+    <string name="skill_library_delete_body">Nowe sesje nie będą z niej korzystać, a możesz pobrać ją ponownie. Twoje własne umiejętności zostają.</string>
+    <string name="skill_library_delete_title">Usunąć bibliotekę umiejętności?</string>
+    <string name="skill_library_error_agent">Tę aplikację uruchomił agent, więc nie można tu tego zmienić. Zamknij aplikację, otwórz ją samodzielnie i spróbuj ponownie.</string>
+    <string name="skill_library_failed_download">Nie udało się pobrać</string>
+    <string name="skill_library_from">Ze SkillHub, nieczytane przez URnetwork</string>
+    <string name="skill_library_line_unknown">Nowe sesje mogą korzystać z poradników ze SkillHub, które agenci otwierają, gdy któregoś wymaga ich praca. Przeszukuje je to urządzenie, a nikt w URnetwork ich nie czytał.</string>
+    <string name="skill_library_not_here">Nie ma na tym urządzeniu</string>
+    <string name="skill_library_owned">Już masz</string>
+    <string name="skill_library_title">Biblioteka umiejętności</string>
+    <string name="skill_library_waiting">Oczekiwanie na Wi-Fi</string>
     <string name="skills_an_hour">%1$s za godzinę</string>
     <string name="skills_before">wcześniej %1$s</string>
     <string name="skills_binary">Plik binarny</string>
@@ -6830,7 +6762,13 @@
     <string name="skills_mine">Twoje importy</string>
     <string name="skills_model_price">%1$s za wejście, %2$s za wyjście na milion tokenów</string>
     <string name="skills_none">Brak polecanych umiejętności w tym wydaniu</string>
+    <string name="skills_none_found">Żadna polecana umiejętność nie pasuje do „%1$s”.</string>
     <string name="skills_open">Otwórz import</string>
+    <string name="skills_own">Twoje umiejętności</string>
+    <string name="skills_own_failed">Nie udało się odczytać Twoich umiejętności.</string>
+    <string name="skills_own_none">Nie masz jeszcze własnych umiejętności</string>
+    <string name="skills_own_remove_body">Zniknie ze wszystkich Twoich urządzeń, a Twoi agenci już jej nie znajdą. Tego nie można cofnąć.</string>
+    <string name="skills_own_remove_failed">Umiejętność nie została usunięta. Spróbuj ponownie.</string>
     <string name="skills_paste">Wklej repozytorium, łącze lub archiwum</string>
     <string name="skills_phase_fetch">Odczytywanie plików</string>
     <string name="skills_phase_setup">Konfigurowanie</string>
@@ -6859,10 +6797,7 @@
     <string name="skills_withdrawn">Usunięto z polecanych umiejętności</string>
     <string name="skip">Pomiń</string>
     <string name="slow_internet">Wolny internet</string>
-    <string name="slow_internet_body">Twoja sieć opóźnia ruch. URnetwork jest nadal połączony.</string>
     <string name="slow_internet_download_delay">Opóźnienie pobierania</string>
-    <string name="slow_internet_fallback">Połączenie zapasowe</string>
-    <string name="slow_internet_fallback_body">URnetwork korzysta z wolniejszego połączenia zapasowego, ponieważ zwykłe połączenie jest niedostępne w tej sieci.</string>
     <string name="slow_internet_fallback_short">Tryb zapasowy</string>
     <string name="slow_internet_fallback_title">Używane jest wolniejsze połączenie zapasowe</string>
     <string name="slow_internet_poor_signal">Słaby sygnał</string>
@@ -6919,7 +6854,6 @@
     <string name="sn_payout_schedule">Zarobki są rozliczane w każdej epoce i wypłacane w SN25α na Twój coldkey Bittensor, gdy je odbierzesz.</string>
     <string name="sn_payout_schedule_times">Ta epoka kończy się %1$s. Odbierz swój udział od %2$s do %3$s.</string>
     <string name="sn_status_not_finalized">Nie opublikowano wypłaty</string>
-    <string name="solana_one_time_payment">Płatność w USDC w sieci Solana to jednorazowa płatność roczna, bez bezpłatnego okresu próbnego.</string>
     <string name="solana_payment_still_checking">Nadal sprawdzamy twoją płatność w sieci Solana. Potwierdzenie w sieci może potrwać minutę lub dwie.</string>
     <string name="solana_sign_in">Zaloguj się za pomocą Solana</string>
     <string name="solana_wallet">Portfel Solana</string>
@@ -6943,11 +6877,9 @@
     <string name="split_rule_preset_microsoft_teams_calls">Połączenia Microsoft Teams</string>
     <string name="split_rules">Reguły podziału</string>
     <string name="split_rules_activity_hint">Aktywność routingu pojawi się tutaj po połączeniu.</string>
-    <string name="split_rules_hint">Dotknij ruchu poniżej, aby kierować go lokalnie, z pominięciem tunelu.</string>
     <string name="split_rules_host_hint">Dodaj hosta powyżej lub dotknij ruchu poniżej, aby kierować go lokalnie, z pominięciem tunelu.</string>
     <string name="split_rules_info_note_block_cluster">Blokada obejmuje cały powiązany klaster sieciowy, więc pokrewny ruch jest obejmowany razem. Pozostałe reguły dotyczą tylko hostów i adresów, które wymieniają.</string>
     <string name="split_rules_start_from_preset">Zacznij od szablonu</string>
-    <string name="start_earning_join">Aby zacząć zarabiać, dołącz do sieci</string>
     <string name="start_free_trial">Rozpocznij bezpłatny okres próbny</string>
     <string name="stay">Zostań</string>
     <string name="stay_in_touch">Bądźmy w kontakcie</string>
@@ -6960,14 +6892,10 @@
     <string name="staying_on_this_exit_through_extender">Pozostajesz przy tym wyjściu przez extender %1$s. Jeśli któryś z nich przejdzie w tryb offline, wybierz inną lokalizację.</string>
     <string name="step_in">Wejdź do internetu, jakim powinien być.</string>
     <string name="step_into_the_internet">Wejdź do internetu\ntakiego, jakim powinien być.</string>
-    <string name="step_one">Krok 1</string>
-    <string name="step_two">Krok 2</string>
     <string name="still_working">Nadal trwa…</string>
     <string name="storage_act_check">Nie przyszła odpowiedź na tę zmianę. Sprawdź, co jest tu pokazane.</string>
     <string name="storage_act_refused">Ta zmiana nie została wprowadzona.</string>
     <string name="storage_apart_further">Pamięć Twojej sieci przechowuje teraz inne urządzenie. Nie ma ono wszystkiego, co to urządzenie przeczytało, więc to urządzenie zostaje przy tym, co ma. Aby korzystać z tamtejszej pamięci, najpierw zapisz gdzie indziej to, co ma tylko to urządzenie, a potem wyloguj się i zaloguj ponownie.</string>
-    <string name="storage_apart_keeps_own">To urządzenie ma własną przestrzeń na dane. Jego plików nie można jeszcze przenieść do przestrzeni Twojej sieci, więc inne urządzenia ich nie pokazują.</string>
-    <string name="storage_apart_outside">To urządzenie ma własną przestrzeń na dane. Nie może jeszcze dołączyć do przestrzeni Twojej sieci, więc inne urządzenia nie pokazują tego, co tu zapisujesz.</string>
     <string name="storage_apart_signed_out">To urządzenie wylogowano z Twojej sieci. Jeśli inne urządzenie przejęło Twoją pamięć, nie ma na nim tego, co zapisano tylko tutaj. To nadal jest na tym urządzeniu i możesz to wyeksportować.</string>
     <string name="storage_apart_some_left">Nie wszystko z tego urządzenia udało się dodać do pamięci Twojej sieci. Nadal jest na tym urządzeniu:</string>
     <string name="storage_aside_delete_body">Zawiera to, co to urządzenie zapisało do %1$s: pliki, pocztę, zapisane loginy i sesje.</string>
@@ -6997,7 +6925,6 @@
     <string name="storage_back_made">Utworzono %1$s</string>
     <string name="storage_back_made_on">Utworzono %1$s na urządzeniu %2$s</string>
     <string name="storage_back_missing">Nie ma w Twojej pamięci</string>
-    <string name="storage_back_pick">Wybierz</string>
     <string name="storage_back_restore">To urządzenie nie ma pamięci. Zamiast tego odtwórz ją z eksportu.</string>
     <string name="storage_back_room">Potrzeba %1$s. Wolne: %2$s.</string>
     <string name="storage_back_same">Już w Twojej pamięci</string>
@@ -7106,7 +7033,6 @@
     <string name="storage_end_today">Nadszedł ostatni dzień. URnetwork może w każdej chwili usunąć to, co przechowujesz.</string>
     <string name="storage_end_what">To Twoje pliki i poczta, sesje i notatki Twoich agentów oraz zapisane przez Ciebie hasła i klucze. Twoje konto, urządzenia i ustawienia zostają.</string>
     <string name="storage_ends_on">Ta pamięć kończy się %1$s, chyba że ją przeniesiesz.</string>
-    <string name="storage_export">Eksportuj</string>
     <string name="storage_export_about">Zapieczętowana kopia całej pamięci Twojej sieci w wybranym folderze. Pozostaje zaszyfrowana, więc otwierają ją tylko klucze Twojej sieci. Możesz ją przywrócić tylko, dopóki pamięć Twojej sieci jest na Twoich własnych urządzeniach, a nie gdy jest już na naszych serwerach.</string>
     <string name="storage_export_choose">Wybierz folder</string>
     <string name="storage_export_copying">Kopiowanie</string>
@@ -7116,6 +7042,7 @@
     <string name="storage_export_waits">Czeka na %1$s</string>
     <string name="storage_exporting">Kopiowanie · %1$s</string>
     <string name="storage_finish_first_device">Otwórz URnetwork na urządzeniu skonfigurowanym jako pierwsze. Dokończy ono konfigurację Twojej prywatnej pamięci.</string>
+    <string name="storage_finishing_writes">Twoja pamięć jest właśnie przenoszona. Kończy się ostatnie przesyłanie.</string>
     <string name="storage_full_body">Nowe pliki, poczta i historia nie są tam zapisywane, dopóki nie będzie miejsca. Czytanie i usuwanie działa, a poczta przychodząca czeka u nadawców.</string>
     <string name="storage_full_on_holder">Pamięć na %1$s jest pełna</string>
     <string name="storage_home_blocked_device">Otwórz URnetwork na telefonie lub komputerze, który ma przechowywać Twoją pamięć, i tam ją przenieś.</string>
@@ -7195,7 +7122,6 @@
     <string name="storage_move_blocked_let_in">Najpierw wpuść urządzenie %1$s do swojej sieci albo je usuń.</string>
     <string name="storage_move_blocked_owner">Pamięć tej sieci może przenieść tylko jej właściciel.</string>
     <string name="storage_move_blocked_refused">URnetwork nie może przejąć tej pamięci. Nic nie zginęło i zostaje tam, gdzie jest.</string>
-    <string name="storage_move_blocked_repo_admin">Urządzenie %1$s musi najpierw pozwolić temu urządzeniu przenieść część Twoich plików.</string>
     <string name="storage_move_blocked_room">Najpierw zwolnij %1$s na tym urządzeniu. Przenoszenie potrzebuje tego miejsca przez krótki czas.</string>
     <string name="storage_move_blocked_update">Najpierw zaktualizuj URnetwork na urządzeniu %1$s.</string>
     <string name="storage_move_cancel">Anuluj przenoszenie</string>
@@ -7240,8 +7166,6 @@
     <string name="storage_move_lost_wait">Czekaj dalej</string>
     <string name="storage_move_no_room">W miejscu docelowym brakuje miejsca</string>
     <string name="storage_move_none">Nie ma nic do przeniesienia</string>
-    <string name="storage_move_not_here">Tego przeniesienia nie można wykonać z tego urządzenia</string>
-    <string name="storage_move_not_on_phone">Ten telefon nie może jeszcze przenieść swojej pamięci. Zostaje ona na tym telefonie.</string>
     <string name="storage_move_now">Przenoszenie %1$s</string>
     <string name="storage_move_offer_action">Przenieś i kontynuuj</string>
     <string name="storage_move_offer_cost">To, co ponad to, jest opłacane z Twoich środków: około %1$s miesięcznie.</string>
@@ -7257,7 +7181,6 @@
     <string name="storage_move_offer_keep_open">Nie zamykaj URnetwork na tym urządzeniu do zakończenia. Jeśli się zamknie, przenoszenie ruszy dalej, gdy otworzysz aplikację ponownie.</string>
     <string name="storage_move_offer_let_in">Urządzenie %1$s dostanie pełny dostęp: będzie mogło odczytać całą Twoją pocztę, sesje i pliki. Aby to cofnąć, trzeba usunąć urządzenie.</string>
     <string name="storage_move_offer_no_charge">Nic nie trafi do URnetwork, dopóki nie wybierzesz „%1$s”, i nic nie płacisz, zanim dotrą Twoje ustawienia. Jeśli wtedy przerwiesz, ustawienia zostaną w URnetwork, a poczta, sesje i pliki na tym urządzeniu.</string>
-    <string name="storage_move_offer_no_way_back">Aplikacje nie potrafią jeszcze przenieść jej z powrotem na Twoje urządzenia.</string>
     <string name="storage_move_offer_nothing_yet">Nic nie trafi do URnetwork, dopóki nie wybierzesz „%1$s”.</string>
     <string name="storage_move_offer_paired">Sparowano %1$s</string>
     <string name="storage_move_offer_plan_end">Gdy Twój plan się skończy, nowa poczta i nowe pliki będą wymagać środków. Bez środków zapisane dane można odczytywać jeszcze przez 90 dni, a jeśli plan zakończono samodzielnie, przez 30 dni. Potem je usuniemy. Wcześniej wyślemy e-mail.</string>
@@ -7370,6 +7293,7 @@
     <string name="storage_part_moving_urnetwork">Twoje własne hasła, poczta i sesje są przenoszone do URnetwork, gdzie jest teraz pamięć sieci.</string>
     <string name="storage_part_store">Zapisane na tym urządzeniu</string>
     <string name="storage_part_unread">Nie udało się odczytać części pamięci.</string>
+    <string name="storage_ready">Twoja hostowana pamięć jest gotowa. Przenieś %1$s z urządzenia %2$s.</string>
     <string name="storage_repo_checked">Sprawdzono</string>
     <string name="storage_repo_elsewhere">Z innego urządzenia</string>
     <string name="storage_repo_moved">Przeniesiono</string>
@@ -7413,7 +7337,6 @@
     <string name="storage_restore_device">Zatwierdzono %1$s</string>
     <string name="storage_restore_devices">Urządzenia w tym eksporcie</string>
     <string name="storage_restore_elsewhere_app">Inne urządzenie ma Twoją pamięć online, ze wszystkim, co nowsze niż ten eksport. Otwórz tam aplikację i wpuść to urządzenie. Jeśli nie masz już tamtego urządzenia, usuń je ze swoich urządzeń na ur.io i spróbuj ponownie.</string>
-    <string name="storage_restore_enter">Wpisz swoje 12 słów</string>
     <string name="storage_restore_erased">To, co od tego czasu wymazano, wróci.</string>
     <string name="storage_restore_files_app">To nie jest pełny eksport Twojej sieci. Wybierz folder, w którym jest on ze wszystkimi plikami.</string>
     <string name="storage_restore_folder">Wybierz folder eksportu</string>
@@ -7581,13 +7504,11 @@
     <string name="support_unreached">Nie udało się połączyć z pomocą techniczną. To, co teraz wyślesz, poczeka na tym urządzeniu.</string>
     <string name="support_unreadable">Nie udało się odczytać odpowiedzi. Sprawdź rozmowę, zanim wyślesz ponownie.</string>
     <string name="support_urnetwork">Pomoc techniczna URnetwork</string>
-    <string name="support_us">Wesprzyj nas w budowaniu nowego rodzaju sieci, która daje zamiast brać.</string>
     <string name="support_write">Napisz do pomocy technicznej</string>
     <string name="supporter">Pro</string>
     <string name="svc_start_action">Uruchom</string>
     <string name="switch_account">Przełącz konto</string>
     <string name="switch_account_details">Czy chcesz rozłączyć się z %1$s i przełączyć konta?</string>
-    <string name="sync_device_location_with_oldest_provider">Synchronizuj lokalizację urządzenia z najdłużej połączonym dostawcą</string>
     <string name="sync_device_location_with_provider">Synchronizuj lokalizację urządzenia z dostawcą</string>
     <string name="system_stop_notice">VPN zatrzymany przez Androida</string>
     <string name="take_back_admitted">Inne urządzenie zatwierdziło już to, więc nie można już wrócić.</string>
@@ -7598,7 +7519,6 @@
     <string name="take_back_stays">To, co to urządzenie zapisało od %1$s, też tu zostaje. Obie pamięci nie są łączone. Wybierasz, z której korzysta to urządzenie.</string>
     <string name="take_back_title">Wróć do starego urządzenia</string>
     <string name="take_back_unchecked">Trzeba to sprawdzić online. Połącz się i spróbuj ponownie.</string>
-    <string name="take_back_wrong_pass">To nie jest hasło, które miało stare urządzenie.</string>
     <string name="takeout_about">Kopiuje Twoje pliki, repozytoria, pocztę, sesje i programy do plików, które otworzysz zwykłymi programami. Nic tutaj nie jest zmieniane ani usuwane.</string>
     <string name="takeout_before_delete">Najpierw zabierz wszystko</string>
     <string name="takeout_before_delete_personal">Jeśli masz sieć osobistą, najpierw przełącz się na nią i tam zabierz wszystko: kopia zrobiona tutaj nic z niej nie zawiera.</string>
@@ -7674,7 +7594,7 @@
     <string name="team_ask_other_team">To zaproszenie jest do innego zespołu.</string>
     <string name="team_ask_part">Brakuje końca tego zaproszenia. Wklej cały link.</string>
     <string name="team_ask_waits">Czeka, aż ktoś wpuści to urządzenie</string>
-    <string name="team_audit_access_suspended">Zawieszono urządzenie lub osobę</string>
+    <string name="team_audit_access_suspended">Zawieszono dostęp</string>
     <string name="team_audit_api_key_created">Utworzono klucz API</string>
     <string name="team_audit_api_key_deleted">Usunięto klucz API</string>
     <string name="team_audit_app_disconnected">Odłączono aplikację jednej osoby</string>
@@ -7710,7 +7630,7 @@
     <string name="team_audit_domain_verified">Zweryfikowano domenę</string>
     <string name="team_audit_event">Zdarzenie</string>
     <string name="team_audit_group_changed">Zmieniono grupę katalogu</string>
-    <string name="team_audit_indexer_restarted">Indeksator uruchomiono ponownie na nowym komputerze</string>
+    <string name="team_audit_indexer_restarted">Ponownie uruchomiono indekser</string>
     <string name="team_audit_invite_revoked">Cofnięto zaproszenie</string>
     <string name="team_audit_log">Dziennik audytu</string>
     <string name="team_audit_mail_off">Wyłączono pocztę w sieci</string>
@@ -7719,12 +7639,12 @@
     <string name="team_audit_mail_records_changed">Zmieniono rekordy poczty</string>
     <string name="team_audit_mail_records_fault">Rekordy poczty wymagają poprawki</string>
     <string name="team_audit_mail_records_fixed">Poprawiono rekordy poczty</string>
-    <string name="team_audit_name_case_answered">Odpowiedziano na roszczenie do nazwy</string>
+    <string name="team_audit_name_case_answered">Odpowiedziano w sprawie nazwy</string>
     <string name="team_audit_name_case_appealed">Odwołano się od decyzji o nazwie</string>
-    <string name="team_audit_name_claim_objected">Zgłoszono sprzeciw wobec roszczenia do nazwy</string>
-    <string name="team_audit_name_claim_withdrawn">Wycofano roszczenie do nazwy</string>
-    <string name="team_audit_name_claimed">Zgłoszono roszczenie do nazwy innej sieci</string>
-    <string name="team_audit_name_moved">Nazwę przeniesiono z jednej sieci do innej</string>
+    <string name="team_audit_name_claim_objected">Zgłoszono sprzeciw wobec zgłoszenia nazwy sieci</string>
+    <string name="team_audit_name_claim_withdrawn">Wycofano zgłoszenie nazwy</string>
+    <string name="team_audit_name_claimed">Zgłoszono nazwę sieci</string>
+    <string name="team_audit_name_moved">Zmieniono nazwę sieci po zgłoszeniu lub decyzji</string>
     <string name="team_audit_network_alias_changed">Zmieniono alias sieci</string>
     <string name="team_audit_network_name_returned">Przywrócono nazwę sieci</string>
     <string name="team_audit_network_renamed">Zmieniono nazwę sieci</string>
@@ -7734,6 +7654,7 @@
     <string name="team_audit_person_added">Dodano osobę</string>
     <string name="team_audit_person_approved">Zatwierdzono osobę</string>
     <string name="team_audit_person_asked">Poproszono o dodanie osoby</string>
+    <string name="team_audit_person_deadline_cleared">Usunięto termin logowania osoby</string>
     <string name="team_audit_person_invited">Zaproszono osobę</string>
     <string name="team_audit_person_left">Osoba odeszła</string>
     <string name="team_audit_person_let_back_in">Wpuszczono osobę z powrotem</string>
@@ -7763,7 +7684,6 @@
     <string name="team_audit_roles_changed">Zmieniono role</string>
     <string name="team_audit_seats_added">Dodano miejsca</string>
     <string name="team_audit_seats_removed">Usunięto miejsca</string>
-    <string name="team_audit_sign_in_deadline_lifted">Zniesiono termin ponownego logowania</string>
     <string name="team_audit_sign_in_not_required">Zezwolono na inne sposoby logowania</string>
     <string name="team_audit_sign_in_repaired">Właściciel otworzył naprawę logowania</string>
     <string name="team_audit_sign_in_required">Wymagane logowanie przez dostawcę</string>
@@ -7824,10 +7744,7 @@
     <string name="team_charges_off_title">Przestać płacić za cudze witryny?</string>
     <string name="team_charges_who">Może to zmienić właściciel, administrator lub administrator rozliczeń.</string>
     <string name="team_create_continuity">Zmień plan swojej sieci osobistej. Urządzenia, adresy i poczta pozostaną w sieci, a Ty zostaniesz jej pierwszym właścicielem.</string>
-    <string name="team_create_credit">Przy zmianie planu sieci osobistej wartość niewykorzystanych dni Pro jest zaliczana na poczet opłat.</string>
     <string name="team_create_features">Dodawaj osoby i urządzenia, nadaj każdej roli własny zakres adresów i korzystaj z własnego logowania oraz domeny. Każde miejsce zwiększa limity zespołu mniej więcej o limity jednego planu Pro.</string>
-    <string name="team_create_seats">Subskrypcja Google Play obejmuje trzy miejsca. Dodatkowe miejsca można kupić na ur.io.</string>
-    <string name="team_create_storage">W planie Community każde urządzenie korzysta z własnej pamięci do czasu zakończenia przenoszenia jego danych do hostowanej pamięci Team.</string>
     <string name="team_custom_domain">Domena niestandardowa</string>
     <string name="team_delete_action">Usuń zespół</string>
     <string name="team_delete_effect">Usunięcie zespołu %1$s usuwa jego dane i odbiera dostęp wszystkim członkom. Każdy zachowuje własne konto.</string>
@@ -8094,10 +8011,8 @@
     <string name="team_removals_owed">Usunięcia do podpisania</string>
     <string name="team_remove">Usuń z zespołu</string>
     <string name="team_remove_agents">Agenci, którzy zostają w zespole</string>
-    <string name="team_remove_agents_count">Agenci tej osoby, którzy zostają: %1$s</string>
     <string name="team_remove_anyway">Przeczytano. Usuń mimo to.</string>
     <string name="team_remove_devices">Urządzenia, które stracą dostęp</string>
-    <string name="team_remove_devices_count">Urządzenia, które stracą dostęp: %1$s</string>
     <string name="team_remove_effect">Ta osoba straci dostęp do zespołu na wszystkich urządzeniach. Zachowa własne konto.</string>
     <string name="team_remove_invites">Otwarte zaproszenia, które ta osoba wysłała lub otrzymała, też wygasną.</string>
     <string name="team_remove_keeps">Urządzenia tej osoby nie dostaną już nic nowego z tej sieci. Zachowają to, co już pobrały.</string>
@@ -8187,7 +8102,6 @@
     <string name="team_roles_policy_groups">Grupy i tagi w zasadach</string>
     <string name="team_roles_range">Zakres adresów</string>
     <string name="team_roles_range_none">Nie ustawiono</string>
-    <string name="team_roles_rules">Role i reguły dostępu</string>
     <string name="team_roles_search">Szukaj ról, grup i tagów</string>
     <string name="team_roles_upgrade">W zasadach zespołu są reguły, których ta wersja aplikacji nie potrafi odczytać. Zaktualizuj aplikację.</string>
     <string name="team_rule_added">Dodana</string>
@@ -8380,7 +8294,6 @@
     <string name="team_scope_policy">Reguły dostępu</string>
     <string name="team_seat_waiting">Czeka na miejsce</string>
     <string name="team_seat_waiting_self">Wszystkie miejsca w zespole są zajęte. Uzyskasz dostęp, gdy jakieś się zwolni lub zostanie dodane.</string>
-    <string name="team_seat_waiting_since">Od %1$s</string>
     <string name="team_seats_add">Dodaj miejsca</string>
     <string name="team_seats_after">Miejsca po zmianie: %1$d</string>
     <string name="team_seats_busy">Trwa jeszcze inna zmiana miejsc. Spróbuj ponownie za chwilę.</string>
@@ -8454,7 +8367,6 @@
     <string name="team_wait_confirm_own">Każda osoba potwierdza nowe urządzenie na jednym ze swoich, zanim odczyta ono jej osobiste projekty.</string>
     <string name="team_wait_empty">Dla tego logowania nie zweryfikowano żadnych zgłoszeń urządzeń.</string>
     <string name="team_wait_gone">To urządzenie już nie czeka.</string>
-    <string name="team_wait_leave">Nie można jeszcze odrzucić urządzenia. Jeśli go nie znasz, zostaw je. Nie ma dostępu, dopóki ktoś go nie zatwierdzi.</string>
     <string name="team_wait_matches">Zgadza się. Zatwierdź</string>
     <string name="team_wait_no_match">Nie zgadza się</string>
     <string name="team_wait_no_match_warning">Nie zatwierdzaj go. Być może ktoś inny próbuje się dostać.</string>
@@ -8593,7 +8505,6 @@
     <string name="templates_without_rule">Bez reguły</string>
     <string name="templates_without_skill">Bez umiejętności</string>
     <string name="templates_wordings">Z regułą i bez niej</string>
-    <string name="test_animation">Testuj animację</string>
     <string name="thanks_for_building_the_new_internet_with_us">Dziękujemy za budowanie z nami nowego internetu</string>
     <string name="thanks_for_the_feedback">Dziękujemy za informację zwrotną!</string>
     <string name="this_region">tym regionie</string>
@@ -8608,10 +8519,8 @@
     <string name="thread_search_passed_unavailable">%1$s nie odpowiada, więc odpowiada %2$s. %1$s też mógł przeczytać to wyszukiwanie.</string>
     <string name="tile_status_connected">Połączono</string>
     <string name="tile_status_disconnected">Rozłączono</string>
-    <string name="title_login">Logowanie</string>
     <string name="top200">Top 200</string>
     <string name="top200_bound_detail">Emisja trafia bezpośrednio na twój coldkey. Powiązanie trwa najwyżej 12 epok, potem trzeba je odnowić.</string>
-    <string name="top200_bound_status">UID %1$d · miejsce #%2$d</string>
     <string name="top200_claim_again_body">Rejestracja innego górnika zastąpiła twoją. Ponowne zajęcie miejsca oznacza ponowną zapłatę kosztu rejestracji, który nie podlega zwrotowi.</string>
     <string name="top200_claim_again_title">Utracono twoje miejsce</string>
     <string name="top200_claim_choosing_body">Trwa to około 12 godzin od zajęcia miejsca. Twoje urządzenia się zgłaszają, a potem URnetwork wybiera po jednym na każdy prefiks IP. Potem otwórz aplikację ponownie, aby dokończyć.</string>
@@ -8683,7 +8592,6 @@
     <string name="top200_claim_window_title">Rejestracja będzie dostępna później</string>
     <string name="top200_copy_address">Kopiuj adres</string>
     <string name="top200_demotion_warning">Twój wynik jest blisko progu usunięcia. Dodaj routowalne adresy IP, aby utrzymać miejsce.</string>
-    <string name="top200_detail">Zasięg routowalnych adresów IP twojej sieci plasuje się mniej więcej na miejscu #%1$d z %2$d czołowych miejsc. Czołowi górnicy zarabiają SN25α natywnie, w każdym tempie.</string>
     <string name="top200_sign_action">Podpisz tym urządzeniem</string>
     <string name="top200_sign_binding">Podpisz powiązanie floty</string>
     <string name="top200_sign_binding_label">Powiązanie do podpisania</string>
@@ -8706,15 +8614,10 @@
     <string name="top200_sign_this_device">To urządzenie</string>
     <string name="top200_starts_epoch">Twoje miejsce zaczyna się od epoki %1$d, około %2$s.</string>
     <string name="top200_starts_epoch_undated">Twoje miejsce zaczyna się od epoki %1$d.</string>
-    <string name="top200_you_qualify">Kwalifikujesz się</string>
     <string name="top_matches">Najlepsze dopasowania</string>
-    <string name="total_account_points">Łączna liczba punktów konta</string>
-    <string name="total_clients">Łączna liczba klientów</string>
     <string name="total_referrals">Liczba wszystkich poleceń</string>
     <string name="traffic_dns">DNS ruchu</string>
     <string name="transaction">Transakcja</string>
-    <string name="transfer">Przenieś</string>
-    <string name="transfer_funds">Przenieś środki</string>
     <string name="transfer_submitted">Transfer przesłany</string>
     <string name="transfer_submitted_details">Twój transfer został zainicjowany i zostanie zakończony po przetworzeniu transakcji w łańcuchu.</string>
     <string name="transport">Transport</string>
@@ -8749,7 +8652,6 @@
     <string name="trial_used_card_body">Ta karta miała już bezpłatny okres próbny, więc nie rozpoczęliśmy nowego. Nic nie zostało pobrane. Czy chcesz teraz wykupić subskrypcję?</string>
     <string name="trial_used_title">Bezpłatny okres próbny już wykorzystany</string>
     <string name="try_again">Spróbuj ponownie</string>
-    <string name="try_guest_mode">Wypróbuj tryb gościa</string>
     <string name="tuning_about">Około %1$s</string>
     <string name="tuning_about_most">Około %1$s, najwyżej %2$s</string>
     <string name="tuning_again">Dostrój ponownie</string>
@@ -8909,12 +8811,10 @@
     <string name="unsent_there_unread">Drugiej wersji nie można teraz odczytać.</string>
     <string name="unsent_title">Zmiany, których nie ma w Twojej przestrzeni</string>
     <string name="unstable_connection">Niestabilne połączenie</string>
-    <string name="unstable_providers_warning">* (może być niestabilny)</string>
     <string name="update">Aktualizuj</string>
     <string name="update_notification_settings">Zaktualizuj uprawnienia powiadomień w ustawieniach Androida</string>
     <string name="update_referral_network">Zaktualizuj sieć poleceń</string>
     <string name="upgrade_now">Uaktualnij teraz</string>
-    <string name="upgrade_subscription">Ulepsz subskrypcję</string>
     <string name="usdc_solana_network_only">Wysyłaj USDC wyłącznie w sieci Solana. USDC wysłane w innej sieci nie dotrą.</string>
     <string name="use_extender_settings">Użyj ustawień extendera</string>
     <string name="use_most_stable_provider">Używa najstabilniejszego dostawcy</string>
@@ -8931,9 +8831,6 @@
     <string name="verified_project_on">Zweryfikowany projekt na %1$s</string>
     <string name="verify_error">Coś poszło nie tak. Spróbuj ponownie.</string>
     <string name="verify_input_invalid">Wystąpił problem z uwierzytelnieniem twojego kodu weryfikacyjnego.</string>
-    <string name="verify_seeker">Zweryfikuj Seeker</string>
-    <string name="verify_seeker_token_btn">Zweryfikuj token zamówienia przedpremierowego Seeker</string>
-    <string name="verify_send_error">Błąd</string>
     <string name="verify_send_outcome_unknown">Nie udało się potwierdzić, że kod został wysłany. Sprawdź skrzynkę odbiorczą, zanim poprosisz o kolejny.</string>
     <string name="version_info">Informacje o wersji i kompilacji</string>
     <string name="via_exit">przez %1$s</string>
@@ -8967,7 +8864,6 @@
     <string name="vless_server_address">Adres serwera</string>
     <string name="vless_server_name">Nazwa serwera (SNI)</string>
     <string name="vless_settings_description">Łącz się z URnetwork przez własny serwer VLESS, gdy połączenia bezpośrednie są zablokowane. Twój ruch do URnetwork pozostaje szyfrowany end-to-end.</string>
-    <string name="vless_settings_next_connect">VPN użyje nowych ustawień VLESS przy następnym połączeniu.</string>
     <string name="vless_settings_saved">Zapisano ustawienia VLESS</string>
     <string name="vless_short_id">Krótki identyfikator</string>
     <string name="vless_user_id">Identyfikator użytkownika (UUID)</string>
@@ -9032,13 +8928,11 @@
     <string name="widget_connect_once">Połącz się raz, aby zobaczyć tu swój ruch</string>
     <string name="widget_connect_to_see_contracts">Połącz się, aby zobaczyć swoje kontrakty</string>
     <string name="widget_contracts_description">Twoje główne kontrakty klienta, płynące, gdy przychodzą i odchodzą.</string>
-    <string name="widget_control_description">Połącz lub rozłącz VPN URnetwork.</string>
     <string name="widget_dashboard_description">Saldo danych, połączona lokalizacja i ruch, z szybkim połączeniem.</string>
     <string name="widget_globe_description">Twoi połączeni dostawcy na globusie.</string>
     <string name="widget_more_providers">+%1$d więcej</string>
     <string name="widget_no_contracts">Brak kontraktów</string>
     <string name="widget_no_providers">Brak dostawców</string>
-    <string name="widget_not_providing">Nie udostępnia</string>
     <string name="widget_not_signed_in">Nie zalogowano</string>
     <string name="widget_open">Otwórz</string>
     <string name="widget_open_to_set_up">Otwórz URnetwork, aby skonfigurować</string>
@@ -9048,7 +8942,6 @@
     <string name="widget_provider_mode_title">Dostawca · %1$s</string>
     <string name="widget_provider_stats_when_enabled">Statystyki dostawcy pojawią się, gdy dostawca zostanie włączony.</string>
     <string name="widget_quick_tile_added">Dodano kafelek szybkiego połączenia</string>
-    <string name="widget_toggle_intent_title">Włącz/wyłącz VPN URnetwork</string>
     <string name="widget_traffic_today">Ruch dzisiaj</string>
     <string name="widget_updated_ago">Zaktualizowano %1$s</string>
     <string name="widget_updated_just_now">Zaktualizowano przed chwilą</string>
@@ -9151,6 +9044,12 @@
         <item quantity="many">Jeszcze %1$d z usuniętej poczty</item>
         <item quantity="other">Jeszcze %1$d z usuniętej poczty</item>
     </plurals>
+    <plurals name="bot_file_repos_away_device">
+        <item quantity="one">Na tym urządzeniu nie przeszukano %1$d repozytorium</item>
+        <item quantity="few">Na tym urządzeniu nie przeszukano %1$d repozytoriów</item>
+        <item quantity="many">Na tym urządzeniu nie przeszukano %1$d repozytoriów</item>
+        <item quantity="other">Na tym urządzeniu nie przeszukano %1$d repozytorium</item>
+    </plurals>
     <plurals name="bot_harnesses_agents">
         <item quantity="one">%1$d agent</item>
         <item quantity="few">%1$d agenty</item>
@@ -9222,18 +9121,6 @@
         <item quantity="few">%1$d nieudane</item>
         <item quantity="many">%1$d nieudanych</item>
         <item quantity="other">%1$d nieudanego</item>
-    </plurals>
-    <plurals name="bot_work_hours_left">
-        <item quantity="one">została ok. %1$d godz.</item>
-        <item quantity="few">zostały ok. %1$d godz.</item>
-        <item quantity="many">zostało ok. %1$d godz.</item>
-        <item quantity="other">zostało ok. %1$d godz.</item>
-    </plurals>
-    <plurals name="bot_work_minutes_left">
-        <item quantity="one">zostało ok. %1$d min</item>
-        <item quantity="few">zostały ok. %1$d min</item>
-        <item quantity="many">zostało ok. %1$d min</item>
-        <item quantity="other">zostało ok. %1$d min</item>
     </plurals>
     <plurals name="bot_work_skipped">
         <item quantity="one">%1$d pominięty</item>
@@ -9373,12 +9260,6 @@
         <item quantity="many">Połączono z %1$d dostawcami</item>
         <item quantity="other">Połączono z %1$d dostawcami</item>
     </plurals>
-    <plurals name="contract_count">
-        <item quantity="one">%1$d kontrakt</item>
-        <item quantity="few">%1$d kontrakty</item>
-        <item quantity="many">%1$d kontraktów</item>
-        <item quantity="other">Kontrakty: %1$d</item>
-    </plurals>
     <plurals name="deleted_network_unread">
         <item quantity="one">Nie udało się sprawdzić, czy w %1$d sesji tutaj jest niezapisana praca. Jeśli jest, też zostanie usunięta.</item>
         <item quantity="few">Nie udało się sprawdzić, czy w %1$d sesjach tutaj jest niezapisana praca. Jeśli jest, też zostanie usunięta.</item>
@@ -9444,12 +9325,6 @@
         <item quantity="few">Ukryte części %1$d rozmów</item>
         <item quantity="many">Ukryte części %1$d rozmów</item>
         <item quantity="other">Ukryte części %1$d rozmowy</item>
-    </plurals>
-    <plurals name="host_count">
-        <item quantity="one">%1$d host</item>
-        <item quantity="few">%1$d hosty</item>
-        <item quantity="many">%1$d hostów</item>
-        <item quantity="other">%1$d hosta</item>
     </plurals>
     <plurals name="import_extenders_imported">
         <item quantity="one">Zaimportowano %1$d extender</item>
@@ -9918,6 +9793,12 @@
         <item quantity="few">%1$d zmiany nie są w Twojej przestrzeni. Wylogowanie je usunie.</item>
         <item quantity="many">%1$d zmian nie ma w Twojej przestrzeni. Wylogowanie je usunie.</item>
         <item quantity="other">%1$d zmiany nie ma w Twojej przestrzeni. Wylogowanie je usunie.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">Nowe sesje mogą korzystać z %1$d poradnika ze SkillHub, który agenci otwierają, gdy wymaga go ich praca. Przeszukuje go to urządzenie, a nikt w URnetwork go nie czytał.</item>
+        <item quantity="few">Nowe sesje mogą korzystać z %1$d poradników ze SkillHub, które agenci otwierają, gdy któregoś wymaga ich praca. Przeszukuje je to urządzenie, a nikt w URnetwork ich nie czytał.</item>
+        <item quantity="many">Nowe sesje mogą korzystać z %1$d poradników ze SkillHub, które agenci otwierają, gdy któregoś wymaga ich praca. Przeszukuje je to urządzenie, a nikt w URnetwork ich nie czytał.</item>
+        <item quantity="other">Nowe sesje mogą korzystać z %1$d poradnika ze SkillHub, które agenci otwierają, gdy któregoś wymaga ich praca. Przeszukuje je to urządzenie, a nikt w URnetwork ich nie czytał.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">Za „Odbierz teraz” płaci URnetwork, raz dziennie.</item>
