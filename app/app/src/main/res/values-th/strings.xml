@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">ทั้งหมด</string>
     <string name="advanced_carrier_note">ต้องมีข้อมูลเครือข่ายมือถือของผู้ให้บริการแต่ละรายก่อน</string>
     <string name="advanced_chip_carrier">เครือข่ายมือถือ: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">ตำแหน่งใกล้เคียงปิดอยู่</string>
     <string name="advanced_chip_post_quantum_off">โพสต์ควอนตัมปิดอยู่</string>
     <string name="advanced_chip_providers">ผู้ให้บริการ %1$d–%2$d ราย</string>
     <string name="advanced_chip_residential_only">เฉพาะที่อยู่อาศัย</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">ใช้ได้ขณะที่คุณเชื่อมต่อกับตำแหน่งที่ตั้ง</string>
     <string name="advanced_new_address_rate_limited">คุณขอที่อยู่ใหม่ได้นาทีละหนึ่งครั้ง และสูงสุดวันละ 60 ครั้ง โปรดลองอีกครั้งในภายหลัง</string>
     <string name="advanced_new_address_unconfirmed">เรายืนยันไม่ได้ว่าที่อยู่เปลี่ยนแล้ว</string>
+    <string name="advanced_no_location_supply">ขณะนี้ไม่มีผู้ให้บริการที่พร้อมใช้งานที่นี่</string>
     <string name="advanced_no_residential_supply">ขณะนี้ไม่มีทางออกแบบที่อยู่อาศัยให้ใช้ที่นี่</string>
     <string name="advanced_no_unique_supply">ขณะนี้ไม่มีทางออกที่ไม่ซ้ำให้ใช้ที่นี่</string>
     <string name="advanced_providers_note">โหมดเว็บและสตรีมมิงใช้ทั้งสองค่า โหมดอัตโนมัติใช้เฉพาะค่าสูงสุด</string>
@@ -6331,6 +6333,7 @@
     <string name="reset_link_sent_to">ลิงก์ตั้งรหัสส่งไปที่</string>
     <string name="reset_password_email_sent">อีเมลรีเซ็ตรหัสผ่านถูกส่งไปที่ %1$s</string>
     <string name="resolvers">รีโซลเวอร์</string>
+    <string name="restore_account_used_lately">แพ็กเกจนี้อยู่ในบัญชีที่มีการใช้งานในช่วง 30 วันที่ผ่านมา หากเป็นการใช้งานบนโทรศัพท์ที่คุณไม่มีแล้ว ให้แตะ “กู้คืนการซื้อ” อีกครั้งตั้งแต่วันที่ %1$s</string>
     <string name="restore_default_transports">คืนค่าทรานสปอร์ตเริ่มต้น</string>
     <string name="restore_purchases">กู้คืนการซื้อ</string>
     <string name="retry">ลองอีกครั้ง</string>
@@ -8608,6 +8611,8 @@
     <string name="top200_sign_paste">วาง</string>
     <string name="top200_sign_review">ก่อนลงนาม ตรวจสอบว่า ID ฟลีต ฮอตคีย์ และ epoch ตรงกับหน้า Top 200</string>
     <string name="top200_sign_this_device">อุปกรณ์นี้</string>
+    <string name="top200_starts_epoch">ที่ของคุณจะเริ่มในอีพอค %1$d ประมาณวันที่ %2$s</string>
+    <string name="top200_starts_epoch_undated">ที่ของคุณจะเริ่มในอีพอค %1$d</string>
     <string name="top_matches">คำค้นที่ใกล้เคียง</string>
     <string name="total_referrals">ยอดแนะนำทั้งหมด</string>
     <string name="traffic_dns">DNS ของทราฟฟิก</string>
@@ -8812,6 +8817,8 @@
     <string name="usdc_solana_network_only">ส่ง USDC บนเครือข่าย Solana เท่านั้น USDC ที่ส่งบนเครือข่ายอื่นจะไม่เข้าบัญชี</string>
     <string name="use_extender_settings">ใช้การตั้งค่าตัวขยาย</string>
     <string name="use_most_stable_provider">ใช้ผู้ให้บริการที่เสถียรที่สุด</string>
+    <string name="use_nearby_locations">ใช้ตำแหน่งใกล้เคียง</string>
+    <string name="use_nearby_locations_note">หากไม่มีผู้ให้บริการที่พร้อมใช้งานในสถานที่ที่คุณเลือก ให้เชื่อมต่อผ่านผู้ให้บริการในภูมิภาคหรือประเทศเดียวกัน</string>
     <string name="use_on_tv_console_router">ใช้บนทีวี คอนโซล หรือเราเตอร์</string>
     <string name="use_on_tv_console_router_note">เปิด ur.io ในเบราว์เซอร์ของคุณ WireGuard, OpenVPN และ SOCKS ต้องใช้ Pro ส่วน HTTPS ไม่ต้อง</string>
     <string name="used_data_key">ใช้แล้ว</string>

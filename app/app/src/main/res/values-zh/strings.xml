@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">任意</string>
     <string name="advanced_carrier_note">需要先获取每个提供商的运营商数据。</string>
     <string name="advanced_chip_carrier">运营商：%1$s</string>
+    <string name="advanced_chip_nearby_locations_off">附近的位置已关闭</string>
     <string name="advanced_chip_post_quantum_off">后量子已关闭</string>
     <string name="advanced_chip_providers">%1$d–%2$d 个提供商</string>
     <string name="advanced_chip_residential_only">仅限住宅</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">连接到某个位置时可用。</string>
     <string name="advanced_new_address_rate_limited">每分钟可更换一次地址，每天最多 60 次。请稍后再试。</string>
     <string name="advanced_new_address_unconfirmed">我们无法确认地址是否已更换。</string>
+    <string name="advanced_no_location_supply">此位置目前没有可用的提供商。</string>
     <string name="advanced_no_residential_supply">此位置目前没有可用的住宅出口。</string>
     <string name="advanced_no_unique_supply">此位置目前没有可用的独立出口。</string>
     <string name="advanced_providers_note">网页和流媒体模式会同时使用这两项设置，自动模式只使用最多提供商数。</string>
@@ -6331,6 +6333,7 @@
     <string name="reset_link_sent_to">重置链接已发送至</string>
     <string name="reset_password_email_sent">重置密码邮件已发送至 %1$s</string>
     <string name="resolvers">解析器</string>
+    <string name="restore_account_used_lately">此方案位于一个在过去 30 天内使用过的账户中。如果当时使用的手机已不在您手中，请从 %1$s 起再次点按“恢复购买”。</string>
     <string name="restore_default_transports">恢复默认传输方式</string>
     <string name="restore_purchases">恢复购买</string>
     <string name="retry">重试</string>
@@ -8608,6 +8611,8 @@
     <string name="top200_sign_paste">粘贴</string>
     <string name="top200_sign_review">签名前，请确认设备群 ID、hotkey 和纪元与前 200 名页面一致。</string>
     <string name="top200_sign_this_device">这台设备</string>
+    <string name="top200_starts_epoch">您的席位从第 %1$d 个周期开始生效，大约在 %2$s。</string>
+    <string name="top200_starts_epoch_undated">您的席位从第 %1$d 个周期开始生效。</string>
     <string name="top_matches">最佳匹配</string>
     <string name="total_referrals">推荐总数</string>
     <string name="traffic_dns">流量 DNS</string>
@@ -8812,6 +8817,8 @@
     <string name="usdc_solana_network_only">请仅在 Solana 网络上发送 USDC。通过其他网络发送的 USDC 将无法到账。</string>
     <string name="use_extender_settings">使用扩展器设置</string>
     <string name="use_most_stable_provider">使用最稳定的提供商</string>
+    <string name="use_nearby_locations">使用附近的位置</string>
+    <string name="use_nearby_locations_note">如果您选择的位置没有可用的提供商，则通过同一地区或国家的提供商连接。</string>
     <string name="use_on_tv_console_router">在电视、游戏机或路由器上使用</string>
     <string name="use_on_tv_console_router_note">在浏览器中打开 ur.io。WireGuard、OpenVPN 和 SOCKS 需要 Pro；HTTPS 不需要。</string>
     <string name="used_data_key">已用</string>

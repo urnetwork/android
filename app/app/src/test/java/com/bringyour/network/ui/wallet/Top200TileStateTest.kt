@@ -6,6 +6,7 @@ import com.bringyour.network.ui.leaderboard.ProtocolMe
 import com.bringyour.network.ui.leaderboard.ProtocolNotMeasurableReason
 import com.bringyour.network.ui.leaderboard.ProtocolRow
 import com.bringyour.network.ui.leaderboard.ProtocolSnapshot
+import com.bringyour.network.ui.leaderboard.ProtocolSpotStart
 import com.bringyour.network.ui.leaderboard.ProtocolTile
 import com.bringyour.network.ui.leaderboard.ProtocolTopMe
 import com.bringyour.sdk.Sdk
@@ -57,6 +58,7 @@ class Top200TileStateTest {
         label: ProtocolLabel? = ProtocolLabel.ESTIMATE,
         fleets: List<ProtocolFleet> = listOf(),
         claimPrompt: Boolean = false,
+        start: ProtocolSpotStart? = null,
     ) = ProtocolTopMe(
         snapshot = snapshot,
         me = ProtocolMe(
@@ -72,6 +74,7 @@ class Top200TileStateTest {
                 claimPrompt = claimPrompt,
                 isMe = true,
                 fleets = fleets,
+                start = start,
             ),
             soloScore = 61.0,
             distinctPrefixes = 58,
@@ -143,6 +146,28 @@ class Top200TileStateTest {
             answer(205, tile = tile(Sdk.SnTopTileKindClaimed, Sdk.SnTopTileActionNone, closeToLine = true), fleets = listOf(fleet(81))),
         )
         assertEquals(false, (unwarned as Top200TileState.Claimed).nearLine)
+    }
+
+    @Test
+    fun aSpotThatHasNotStartedSaysWhenRankedOrNot() {
+        // the server ends the claim prompt once a binding is on record, so the tile was gone,
+        // and with it the claim it shows, from then until the spot's first epoch
+        val start = ProtocolSpotStart(textId = Sdk.SnTopStartsTextDated, epoch = 13, startMillis = 1_798_828_800_000)
+        val ranked = top200TileState(
+            answer(143, tile = tile(Sdk.SnTopTileKindStarts, Sdk.SnTopTileActionSign), start = start),
+        )
+        assertEquals(
+            Top200TileState.Starts(position = 143, margin = 0.285, label = ProtocolLabel.ESTIMATE, start = start, bindingOpen = true),
+            ranked,
+        )
+        val unranked = top200TileState(
+            answer(0, tile = tile(Sdk.SnTopTileKindStarts, Sdk.SnTopTileActionNone), label = ProtocolLabel.NOT_MEASURABLE, start = start),
+        )
+        assertEquals(0L, (unranked as Top200TileState.Starts).position)
+        assertEquals(false, unranked.bindingOpen)
+        // the network's own claim is read beside it: it can have more devices to bind
+        assertEquals(true, top200TileShowsSpot(ranked))
+        assertEquals(true, top200TileShowsSpot(unranked))
     }
 
     @Test

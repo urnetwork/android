@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.settings
 
+import android.content.Context
+import android.text.format.DateUtils
 import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,12 +24,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.PurchaseReportPolicy.Restore
 import com.bringyour.network.PurchaseReportPolicy.RestoreOutcome
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.theme.TextMuted
 import kotlinx.coroutines.launch
+import java.util.Formatter
 
 /**
  * "Restore purchases", under the balance codes as on apple: reports every
@@ -48,13 +52,13 @@ fun RestorePurchasesRow(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(enabled = !isRestoring, role = Role.Button) {
-                planViewModel.restorePurchases { outcome ->
-                    if (outcome == RestoreOutcome.Restored) {
+                planViewModel.restorePurchases { restore ->
+                    if (restore.outcome == RestoreOutcome.Restored) {
                         pollSubscriptionBalance()
                     }
                     scope.launch {
                         snackbarHostState.showSnackbar(
-                            message = context.getString(restoreOutcomeLine(outcome)),
+                            message = restoreLine(context, restore),
                             withDismissAction = true,
                         )
                     }
@@ -85,10 +89,29 @@ fun RestorePurchasesRow(
     }
 }
 
+private fun restoreLine(context: Context, restore: Restore): String {
+    val line = restoreOutcomeLine(restore.outcome)
+    return when (restore.outcome) {
+        RestoreOutcome.UsedLately -> context.getString(line, retryDay(context, restore.retryDayMillis))
+        else -> context.getString(line)
+    }
+}
+
+/** The server's calendar day in the person's language ("January 24"), so in UTC. */
+private fun retryDay(context: Context, dayMillis: Long): String = DateUtils.formatDateRange(
+    context,
+    Formatter(),
+    dayMillis,
+    dayMillis,
+    DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_NO_YEAR,
+    "UTC",
+).toString()
+
 @StringRes
 internal fun restoreOutcomeLine(outcome: RestoreOutcome): Int = when (outcome) {
     RestoreOutcome.Restored -> R.string.purchase_found_confirming_your_plan
     RestoreOutcome.WrongNetwork -> R.string.subscription_purchased_under_different_account
+    RestoreOutcome.UsedLately -> R.string.restore_account_used_lately
     RestoreOutcome.Unverified -> R.string.purchase_could_not_be_verified
     RestoreOutcome.AwaitingApproval -> R.string.purchase_pending_body
     RestoreOutcome.Failed -> R.string.couldn_t_restore_purchases

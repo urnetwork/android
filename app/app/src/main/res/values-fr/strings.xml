@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">Indifférent</string>
     <string name="advanced_carrier_note">Nécessite d’abord les données d’opérateur de chaque fournisseur.</string>
     <string name="advanced_chip_carrier">Opérateur : %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Emplacements proches désactivés</string>
     <string name="advanced_chip_post_quantum_off">Post-quantique désactivé</string>
     <string name="advanced_chip_providers">%1$d–%2$d fournisseurs</string>
     <string name="advanced_chip_residential_only">Résidentiel uniquement</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">Fonctionne quand vous êtes connecté à un emplacement.</string>
     <string name="advanced_new_address_rate_limited">Vous pouvez obtenir une nouvelle adresse une fois par minute et jusqu’à 60 fois par jour. Réessayez plus tard.</string>
     <string name="advanced_new_address_unconfirmed">Nous n’avons pas pu confirmer que l’adresse a changé.</string>
+    <string name="advanced_no_location_supply">Aucun fournisseur n’est disponible ici pour le moment.</string>
     <string name="advanced_no_residential_supply">Aucune sortie résidentielle n’est disponible ici pour le moment.</string>
     <string name="advanced_no_unique_supply">Aucune sortie unique n’est disponible ici pour le moment.</string>
     <string name="advanced_providers_note">Web et Streaming utilisent les deux. Automatique n’utilise que le maximum.</string>
@@ -6331,6 +6333,7 @@
     <string name="reset_link_sent_to">Lien de réinitialisation envoyé à</string>
     <string name="reset_password_email_sent">E-mail de réinitialisation du mot de passe envoyé à %1$s</string>
     <string name="resolvers">Résolveurs</string>
+    <string name="restore_account_used_lately">Ce forfait se trouve sur un compte utilisé au cours des 30 derniers jours. Si c’était sur un téléphone que vous n’avez plus, touchez à nouveau « Restaurer les achats » à partir du %1$s.</string>
     <string name="restore_default_transports">Rétablir les transports par défaut</string>
     <string name="restore_purchases">Restaurer les achats</string>
     <string name="retry">Réessayer</string>
@@ -8608,6 +8611,8 @@
     <string name="top200_sign_paste">Coller</string>
     <string name="top200_sign_review">Avant de signer, vérifiez que l’ID de flotte, la hotkey et les époques correspondent à la page Top 200.</string>
     <string name="top200_sign_this_device">Cet appareil</string>
+    <string name="top200_starts_epoch">Votre place commence avec l’époque %1$d, vers le %2$s.</string>
+    <string name="top200_starts_epoch_undated">Votre place commence avec l’époque %1$d.</string>
     <string name="top_matches">Meilleures correspondances</string>
     <string name="total_referrals">Nombre total de parrainages</string>
     <string name="traffic_dns">DNS du trafic</string>
@@ -8812,6 +8817,8 @@
     <string name="usdc_solana_network_only">Envoyez des USDC uniquement sur le réseau Solana. Les USDC envoyés sur un autre réseau n\'arriveront pas.</string>
     <string name="use_extender_settings">Utiliser les paramètres de l’extendeur</string>
     <string name="use_most_stable_provider">Utilise le fournisseur le plus stable</string>
+    <string name="use_nearby_locations">Utiliser des emplacements proches</string>
+    <string name="use_nearby_locations_note">Si aucun fournisseur n’est disponible à l’endroit que vous avez choisi, la connexion passe par un fournisseur de la même région ou du même pays.</string>
     <string name="use_on_tv_console_router">Utiliser sur une TV, une console ou un routeur</string>
     <string name="use_on_tv_console_router_note">Ouvre ur.io dans votre navigateur. WireGuard, OpenVPN et SOCKS nécessitent Pro ; HTTPS non.</string>
     <string name="used_data_key">Utilisé</string>

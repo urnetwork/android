@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">هر کدام</string>
     <string name="advanced_carrier_note">ابتدا به داده‌های اپراتور هر ارائه‌دهنده نیاز دارد.</string>
     <string name="advanced_chip_carrier">اپراتور: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">مکان‌های نزدیک خاموش</string>
     <string name="advanced_chip_post_quantum_off">پساکوانتومی خاموش</string>
     <string name="advanced_chip_providers">%1$d–%2$d ارائه‌دهنده</string>
     <string name="advanced_chip_residential_only">فقط خانگی</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">وقتی به یک مکان وصل هستید کار می‌کند.</string>
     <string name="advanced_new_address_rate_limited">می‌توانید هر دقیقه یک بار و حداکثر ۶۰ بار در روز آدرس جدید بگیرید. بعداً دوباره امتحان کنید.</string>
     <string name="advanced_new_address_unconfirmed">نتوانستیم تأیید کنیم که آدرس تغییر کرده است.</string>
+    <string name="advanced_no_location_supply">در حال حاضر هیچ ارائه‌دهنده‌ای اینجا در دسترس نیست.</string>
     <string name="advanced_no_residential_supply">در حال حاضر هیچ خروجی خانگی‌ای اینجا در دسترس نیست.</string>
     <string name="advanced_no_unique_supply">در حال حاضر هیچ خروجی منحصربه‌فردی اینجا در دسترس نیست.</string>
     <string name="advanced_providers_note">«وب» و «استریم» از هر دو استفاده می‌کنند. «خودکار» فقط از حداکثر استفاده می‌کند.</string>
@@ -6331,6 +6333,7 @@
     <string name="reset_link_sent_to">لینک بازنشانی ارسال شد به</string>
     <string name="reset_password_email_sent">ایمیل بازنشانی رمز عبور به %1$s ارسال شد</string>
     <string name="resolvers">حل‌کننده‌های DNS</string>
+    <string name="restore_account_used_lately">این طرح روی حسابی است که در ۳۰ روز گذشته استفاده شده است. اگر روی تلفنی بوده که دیگر ندارید، از %1$s دوباره روی «بازیابی خریدها» بزنید.</string>
     <string name="restore_default_transports">بازگردانی پروتکل‌های انتقال پیش‌فرض</string>
     <string name="restore_purchases">بازیابی خریدها</string>
     <string name="retry">تلاش دوباره</string>
@@ -8608,6 +8611,8 @@
     <string name="top200_sign_paste">جای‌گذاری</string>
     <string name="top200_sign_review">پیش از امضا، بررسی کنید که شناسهٔ ناوگان، hotkey و دوره‌ها با صفحهٔ Top 200 مطابقت داشته باشند.</string>
     <string name="top200_sign_this_device">این دستگاه</string>
+    <string name="top200_starts_epoch">جایگاه شما با دورهٔ %1$d آغاز می‌شود، حدود %2$s.</string>
+    <string name="top200_starts_epoch_undated">جایگاه شما با دورهٔ %1$d آغاز می‌شود.</string>
     <string name="top_matches">بهترین تطابق‌ها</string>
     <string name="total_referrals">مجموع دعوت‌ها</string>
     <string name="traffic_dns">DNS ترافیک</string>
@@ -8812,6 +8817,8 @@
     <string name="usdc_solana_network_only">USDC را فقط در شبکهٔ Solana ارسال کنید. هر مقدار USDC که در شبکهٔ دیگری ارسال شود، به مقصد نمی‌رسد.</string>
     <string name="use_extender_settings">استفاده از تنظیمات گسترش‌دهنده</string>
     <string name="use_most_stable_provider">از پایدارترین ارائه‌دهنده استفاده می‌شود</string>
+    <string name="use_nearby_locations">استفاده از مکان‌های نزدیک</string>
+    <string name="use_nearby_locations_note">اگر در مکانی که انتخاب کرده‌اید هیچ ارائه‌دهنده‌ای در دسترس نباشد، اتصال از طریق ارائه‌دهنده‌ای در همان منطقه یا کشور برقرار می‌شود.</string>
     <string name="use_on_tv_console_router">استفاده روی تلویزیون، کنسول یا روتر</string>
     <string name="use_on_tv_console_router_note">سایت ur.io را در مرورگر شما باز می‌کند. برای WireGuard، OpenVPN و SOCKS به Pro نیاز دارید، اما برای HTTPS نه.</string>
     <string name="used_data_key">مصرف‌شده</string>

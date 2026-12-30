@@ -74,10 +74,10 @@ class ProFeaturesNoticeTest {
     }
 
     // Google Play restricts pointing at a way to pay outside it: no build of the
-    // Android app names the Embed plan
+    // Android app names the Embed plan or asks about special proxy needs
     @Test
-    fun noBuildNamesTheEmbedPlan() {
-        assertFalse(strings(moduleFile("src/main/res/values")).containsKey("embed_plan_many_proxies"))
+    fun noBuildAsksAboutProxyNeeds() {
+        assertFalse(strings(moduleFile("src/main/res/values")).containsKey("special_proxy_needs"))
         for (source in moduleFile("src").walkTopDown()) {
             if (!source.isFile || source.extension != "kt" || source.path.contains("/test/")) continue
             assertFalse(source.path, source.readText().contains("ur.io/embed"))

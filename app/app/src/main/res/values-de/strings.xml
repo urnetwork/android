@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">Beliebig</string>
     <string name="advanced_carrier_note">Erfordert zuerst Netzbetreiberdaten zu jedem Anbieter.</string>
     <string name="advanced_chip_carrier">Netzbetreiber: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Standorte in der Nähe aus</string>
     <string name="advanced_chip_post_quantum_off">Post-Quanten aus</string>
     <string name="advanced_chip_providers">%1$d–%2$d Anbieter</string>
     <string name="advanced_chip_residential_only">Nur Privatanschlüsse</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">Funktioniert, solange du mit einem Standort verbunden bist.</string>
     <string name="advanced_new_address_rate_limited">Du kannst einmal pro Minute und bis zu 60-mal am Tag eine neue Adresse bekommen. Versuche es später erneut.</string>
     <string name="advanced_new_address_unconfirmed">Wir konnten nicht bestätigen, dass die Adresse gewechselt wurde.</string>
+    <string name="advanced_no_location_supply">Hier ist gerade kein Anbieter verfügbar.</string>
     <string name="advanced_no_residential_supply">Hier sind gerade keine Exits an Privatanschlüssen verfügbar.</string>
     <string name="advanced_no_unique_supply">Hier ist gerade kein eindeutiger Exit verfügbar.</string>
     <string name="advanced_providers_note">„Web“ und „Streaming“ nutzen beide Werte. „Automatisch“ nutzt nur die Höchstzahl.</string>
@@ -6331,6 +6333,7 @@
     <string name="reset_link_sent_to">Link zum Zurücksetzen gesendet an</string>
     <string name="reset_password_email_sent">E-Mail zum Zurücksetzen des Passworts wurde an %1$s gesendet</string>
     <string name="resolvers">Resolver</string>
+    <string name="restore_account_used_lately">Dieser Plan gehört zu einem Konto, das in den letzten 30 Tagen genutzt wurde. Wenn das auf einem Telefon war, das du nicht mehr hast, tippe ab dem %1$s noch einmal auf „Käufe wiederherstellen“.</string>
     <string name="restore_default_transports">Standard-Transporte wiederherstellen</string>
     <string name="restore_purchases">Käufe wiederherstellen</string>
     <string name="retry">Erneut versuchen</string>
@@ -8608,6 +8611,8 @@
     <string name="top200_sign_paste">Einfügen</string>
     <string name="top200_sign_review">Prüfe vor dem Signieren, dass Flotten-ID, Hotkey und Epochen mit der Top-200-Seite übereinstimmen.</string>
     <string name="top200_sign_this_device">Dieses Gerät</string>
+    <string name="top200_starts_epoch">Dein Platz beginnt mit Epoche %1$d, etwa am %2$s.</string>
+    <string name="top200_starts_epoch_undated">Dein Platz beginnt mit Epoche %1$d.</string>
     <string name="top_matches">Beste Übereinstimmungen</string>
     <string name="total_referrals">Gesamtzahl der Empfehlungen</string>
     <string name="traffic_dns">DNS für Datenverkehr</string>
@@ -8812,6 +8817,8 @@
     <string name="usdc_solana_network_only">Sende USDC nur über das Solana-Netzwerk. USDC, die über ein anderes Netzwerk gesendet werden, kommen nicht an.</string>
     <string name="use_extender_settings">Extender-Einstellungen verwenden</string>
     <string name="use_most_stable_provider">Verwendet den stabilsten Anbieter</string>
+    <string name="use_nearby_locations">Standorte in der Nähe verwenden</string>
+    <string name="use_nearby_locations_note">Wenn an dem Ort, den du gewählt hast, kein Anbieter verfügbar ist, über einen in derselben Region oder demselben Land verbinden.</string>
     <string name="use_on_tv_console_router">Auf Fernseher, Konsole oder Router nutzen</string>
     <string name="use_on_tv_console_router_note">Öffnet ur.io in deinem Browser. WireGuard, OpenVPN und SOCKS erfordern Pro, HTTPS nicht.</string>
     <string name="used_data_key">Verbraucht</string>

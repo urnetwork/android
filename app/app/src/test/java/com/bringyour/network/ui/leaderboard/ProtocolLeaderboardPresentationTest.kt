@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.leaderboard
 
 import com.bringyour.network.R
+import com.bringyour.sdk.Sdk
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -34,6 +35,8 @@ class ProtocolLeaderboardPresentationTest {
         override fun share(fraction: Double) = String.format(java.util.Locale.US, "%.1f%%", fraction * 100)
 
         override fun relativeTime(timeMillis: Long) = "at-$timeMillis"
+
+        override fun date(timeMillis: Long) = "on-$timeMillis"
     }
 
     private val names = mapOf(
@@ -64,6 +67,8 @@ class ProtocolLeaderboardPresentationTest {
         R.string.leaderboard_protocol_detail_generation to "generation",
         R.string.leaderboard_protocol_detail_valid_until to "valid-until",
         R.string.leaderboard_protocol_detail_epoch to "epoch",
+        R.string.top200_starts_epoch to "starts",
+        R.string.top200_starts_epoch_undated to "starts-undated",
     )
 
     private val settings = defaultProtocolLeaderboardSettings()
@@ -300,6 +305,38 @@ class ProtocolLeaderboardPresentationTest {
         assertEquals(
             ProtocolCard.NotRanked(ProtocolUnranked(tag = "", name = "", namePublic = false, reason = null)),
             protocolCard(signedIn(me(unranked, reason = ProtocolNotMeasurableReason.NONE))),
+        )
+    }
+
+    @Test
+    fun theCardSaysWhenAClaimedSpotStartsRankedOrNot() {
+        val start = ProtocolSpotStart(textId = Sdk.SnTopStartsTextDated, epoch = 13, startMillis = 1_798_828_800_000)
+        val ranked = protocolCard(signedIn(me(row(173, claimPrompt = false).copy(start = start))))
+        assertEquals(start, (ranked as ProtocolCard.Standing).standing.start)
+        // the server prompts no network with a spot on record
+        assertNull(ranked.standing.prompt)
+        val unranked = protocolCard(
+            signedIn(
+                me(
+                    row(0, label = ProtocolLabel.NOT_MEASURABLE, measurable = false, claimPrompt = false).copy(start = start),
+                    reason = ProtocolNotMeasurableReason.NOT_PROVIDING,
+                )
+            )
+        )
+        assertEquals(start, (unranked as ProtocolCard.NotRanked).unranked.start)
+        // without one, neither says anything
+        assertNull((protocolCard(signedIn(me(row(173)))) as ProtocolCard.Standing).standing.start)
+    }
+
+    @Test
+    fun theStartOfASpotIsTheSdksTextWithTheEpochAndTheDate() {
+        assertEquals(
+            "starts(13,on-1798828800000)",
+            protocolSpotStartText(ProtocolSpotStart(Sdk.SnTopStartsTextDated, epoch = 13, startMillis = 1_798_828_800_000), text),
+        )
+        assertEquals(
+            "starts-undated(13)",
+            protocolSpotStartText(ProtocolSpotStart(Sdk.SnTopStartsTextUndated, epoch = 13, startMillis = null), text),
         )
     }
 

@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">Tümü</string>
     <string name="advanced_carrier_note">Önce her sağlayıcının operatör verisi gerekir.</string>
     <string name="advanced_chip_carrier">Operatör: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Yakındaki konumlar kapalı</string>
     <string name="advanced_chip_post_quantum_off">Kuantum sonrası kapalı</string>
     <string name="advanced_chip_providers">%1$d–%2$d sağlayıcı</string>
     <string name="advanced_chip_residential_only">Yalnızca ev bağlantıları</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">Bir konuma bağlıyken çalışır.</string>
     <string name="advanced_new_address_rate_limited">Dakikada bir kez ve günde en fazla 60 kez yeni adres alabilirsiniz. Daha sonra tekrar deneyin.</string>
     <string name="advanced_new_address_unconfirmed">Adresin değiştiğini doğrulayamadık.</string>
+    <string name="advanced_no_location_supply">Şu anda burada kullanılabilir sağlayıcı yok.</string>
     <string name="advanced_no_residential_supply">Şu anda burada kullanılabilir ev bağlantısı çıkışı yok.</string>
     <string name="advanced_no_unique_supply">Şu anda burada kullanılabilir benzersiz çıkış yok.</string>
     <string name="advanced_providers_note">Web ve Akış ikisini de kullanır. Otomatik yalnızca maksimumu kullanır.</string>
@@ -6331,6 +6333,7 @@
     <string name="reset_link_sent_to">Sıfırlama bağlantısı şu adrese gönderildi:</string>
     <string name="reset_password_email_sent">Şifre sıfırlama e-postası %1$s adresine gönderildi</string>
     <string name="resolvers">Çözümleyiciler</string>
+    <string name="restore_account_used_lately">Bu plan, son 30 gün içinde kullanılan bir hesapta. Hesap artık sizde olmayan bir telefonda kullanıldıysa %1$s tarihinden itibaren “Satın alımları geri yükle” seçeneğine yeniden dokunun.</string>
     <string name="restore_default_transports">Varsayılan aktarımları geri yükle</string>
     <string name="restore_purchases">Satın alımları geri yükle</string>
     <string name="retry">Tekrar dene</string>
@@ -8608,6 +8611,8 @@
     <string name="top200_sign_paste">Yapıştır</string>
     <string name="top200_sign_review">İmzalamadan önce filo kimliği, hotkey ve dönemlerin Top 200 sayfasıyla eşleştiğini kontrol edin.</string>
     <string name="top200_sign_this_device">Bu cihaz</string>
+    <string name="top200_starts_epoch">Yeriniz %1$d dönemiyle başlar (%2$s civarı).</string>
+    <string name="top200_starts_epoch_undated">Yeriniz %1$d dönemiyle başlar.</string>
     <string name="top_matches">En iyi eşleşmeler</string>
     <string name="total_referrals">Toplam davet</string>
     <string name="traffic_dns">Trafik DNS\'i</string>
@@ -8812,6 +8817,8 @@
     <string name="usdc_solana_network_only">USDC\'yi yalnızca Solana ağında gönderin. Başka herhangi bir ağda gönderilen USDC yerine ulaşmaz.</string>
     <string name="use_extender_settings">Genişletici ayarlarını kullan</string>
     <string name="use_most_stable_provider">En kararlı sağlayıcı kullanılıyor</string>
+    <string name="use_nearby_locations">Yakındaki konumları kullan</string>
+    <string name="use_nearby_locations_note">Seçtiğiniz yerde kullanılabilir sağlayıcı yoksa aynı bölgedeki veya aynı ülkedeki bir sağlayıcı üzerinden bağlanılır.</string>
     <string name="use_on_tv_console_router">TV, konsol veya yönlendiricide kullan</string>
     <string name="use_on_tv_console_router_note">ur.io\'yu tarayıcınızda açar. WireGuard, OpenVPN ve SOCKS için Pro gerekir; HTTPS için gerekmez.</string>
     <string name="used_data_key">Kullanılan</string>
