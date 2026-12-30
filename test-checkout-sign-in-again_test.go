@@ -121,7 +121,7 @@ const (
 func TestPaymentSheetNotSentSaysSignInAgain(t *testing.T) {
 	refusal := checkoutSignInAgainKotlin(t, checkoutSignInAgainRefusal)
 	checkoutSignInAgainRequire(t, checkoutSignInAgainRefusal, refusal,
-		`is StripeSheetFailure.NoAnswer -> text(startFailedLine(failure.errorKind))`,
+		`is StripeSheetFailure.NoAnswer -> text(startFailedLine(failure.errorKind), emptyArray())`,
 		`fun startFailedLine(errorKind: String): Int = apiFailureCommonLineRes(ApiFailure(errorKind)) ?: startUnknownLine`,
 		`val startUnknownLine: Int = R.string.site_payment_error_outcome_unknown`,
 	)
