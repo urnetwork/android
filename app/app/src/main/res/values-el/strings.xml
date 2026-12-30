@@ -5245,7 +5245,7 @@
     <string name="plan_assumption">Παραδοχή</string>
     <string name="plan_billed_monthly_cancel_anytime">Μηνιαία χρέωση · ακύρωση οποτεδήποτε</string>
     <string name="plan_billed_yearly_price_for_country">Χρέωση μία φορά τον χρόνο · τιμή για %1$s</string>
-    <string name="plan_change_bank_confirm">Η τράπεζά σας θέλει να επιβεβαιώσει αυτή την πληρωμή. Ολοκληρώστε την επιβεβαίωση στο πρόγραμμα περιήγησης και μετά επιστρέψτε εδώ.</string>
+    <string name="plan_change_bank_confirm">Ολοκληρώστε αυτή την πληρωμή στο πρόγραμμα περιήγησης και μετά επιστρέψτε εδώ.</string>
     <string name="plan_change_credit">Αφαιρέσαμε %1$s για τις μέρες του μήνα σας που δεν χρησιμοποιήσατε.</string>
     <string name="plan_change_pay">Πληρωμή %1$s</string>
     <string name="plan_change_to_pay_today">Πληρωτέο σήμερα: %1$s</string>
@@ -5278,7 +5278,6 @@
     <string name="plan_storage_pro">%1$s χώρου αποθήκευσης στο URnetwork, μόλις μεταφέρετε εκεί τον δικό σας. Στις δικές σας συσκευές είναι δωρεάν και χωρίς όριο.</string>
     <string name="plan_storage_seat">%1$s χώρου αποθήκευσης στο URnetwork για κάθε θέση, κοινός για όλη την ομάδα</string>
     <string name="plan_terms_first_year_billed_today">%1$s χρεώνονται σήμερα για τον πρώτο χρόνο, μετά %2$s/έτος. Ακύρωση οποιαδήποτε στιγμή.</string>
-    <string name="plan_terms_first_year_price">%1$s για τον πρώτο χρόνο, μετά %2$s/έτος. Ακύρωση οποιαδήποτε στιγμή.</string>
     <string name="plan_terms_yearly_billed_today">%1$s χρεώνονται σήμερα, μετά κάθε χρόνο. Ακύρωση οποιαδήποτε στιγμή.</string>
     <string name="plan_unanswered">Χωρίς απάντηση</string>
     <string name="plan_understood">Τι κατάλαβα</string>
@@ -5995,6 +5994,7 @@
     <string name="purchase_found_confirming_your_plan">Η αγορά βρέθηκε. Επιβεβαιώνουμε το πρόγραμμά σας — θα ενημερωθεί αυτόματα.</string>
     <string name="purchase_pending_body">Η αγορά σας αναμένει έγκριση. Το UR Pro θα ενεργοποιηθεί αυτόματα μόλις ολοκληρωθεί — δεν χρειάζεται να αγοράσετε ξανά.</string>
     <string name="purchase_pending_title">Σχεδόν έτοιμο.</string>
+    <string name="purchase_refused_try_after">Πάρα πολλές προσπάθειες. Μπορείτε να προσπαθήσετε ξανά μετά τις %1$s. Δεν χρεωθήκατε τίποτα.</string>
     <string name="qr_code_not_found">Δεν βρέθηκε κωδικός QR στην εικόνα.</string>
     <string name="ranked_networks_count">%1$s δίκτυα με κατάταξη</string>
     <string name="ready_to_connect">Έτοιμο για σύνδεση</string>
@@ -8637,6 +8637,13 @@
     <string name="trial_needs_card_body">Αυτό δεν είναι κάρτα, οπότε δεν ξεκινήσαμε δωρεάν δοκιμή. Δεν χρεωθήκατε τίποτα. Θέλετε να εγγραφείτε τώρα;</string>
     <string name="trial_needs_card_title">Η δωρεάν δοκιμή χρειάζεται κάρτα</string>
     <string name="trial_question_not_now_notice">Δεν χρεωθήκατε τίποτα. Έχετε το δωρεάν πρόγραμμα.</string>
+    <string name="trial_refused_pay_charge">Αν πληρώσετε τώρα, θα χρεωθείτε %1$s σήμερα και μετά κάθε χρόνο.</string>
+    <string name="trial_refused_pay_charge_offer">Αν πληρώσετε τώρα, θα χρεωθείτε %1$s σήμερα για τον πρώτο χρόνο και μετά %2$s κάθε χρόνο.</string>
+    <string name="trial_refused_pay_now">Πληρωμή %1$s τώρα</string>
+    <string name="trial_refused_pay_time">Μπορείτε να ξεκινήσετε ξανά τη δωρεάν δοκιμή μετά τις %1$s.</string>
+    <string name="trial_refused_pay_title">Πληρωμή %1$s σήμερα, χωρίς τη δωρεάν δοκιμή;</string>
+    <string name="trial_refused_try_after">Η δωρεάν δοκιμή ξεκίνησε πάρα πολλές φορές τις τελευταίες 24 ώρες. Μπορείτε να την ξεκινήσετε ξανά μετά τις %1$s. Δεν χρεωθήκατε τίποτα και έχετε ακόμη τη δωρεάν δοκιμή σας.</string>
+    <string name="trial_refused_wait">Αναμονή για τη δωρεάν δοκιμή</string>
     <string name="trial_reminder_body">Τότε το UR Pro ανανεώνεται. Μπορείτε να ακυρώσετε οποιαδήποτε στιγμή πριν από τότε.</string>
     <string name="trial_reminder_body_monthly">Στη συνέχεια το UR Pro ανανεώνεται με %1$s τον μήνα. Μπορείτε να ακυρώσετε οποιαδήποτε στιγμή πριν από τότε.</string>
     <string name="trial_reminder_body_yearly">Στη συνέχεια το UR Pro ανανεώνεται με %1$s τον χρόνο. Μπορείτε να ακυρώσετε οποιαδήποτε στιγμή πριν από τότε.</string>

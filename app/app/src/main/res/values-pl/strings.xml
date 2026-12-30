@@ -5245,7 +5245,7 @@
     <string name="plan_assumption">Założenie</string>
     <string name="plan_billed_monthly_cancel_anytime">Płatne co miesiąc · anuluj w każdej chwili</string>
     <string name="plan_billed_yearly_price_for_country">Płatne raz w roku · cena dla %1$s</string>
-    <string name="plan_change_bank_confirm">Twój bank chce potwierdzić tę płatność. Dokończ to w przeglądarce, a potem wróć tutaj.</string>
+    <string name="plan_change_bank_confirm">Dokończ tę płatność w przeglądarce, a potem wróć tutaj.</string>
     <string name="plan_change_credit">Odjęliśmy %1$s za niewykorzystane dni Twojego miesiąca.</string>
     <string name="plan_change_pay">Zapłać %1$s</string>
     <string name="plan_change_to_pay_today">Do zapłaty dziś: %1$s</string>
@@ -5278,7 +5278,6 @@
     <string name="plan_storage_pro">%1$s miejsca na dane w URnetwork, gdy przeniesiesz tam swoje dane. Na Twoich własnych urządzeniach jest bezpłatne i bez limitu.</string>
     <string name="plan_storage_seat">%1$s miejsca na dane w URnetwork na każde miejsce, wspólne dla zespołu</string>
     <string name="plan_terms_first_year_billed_today">%1$s płatne dziś za pierwszy rok, potem %2$s/rok. Anuluj w dowolnym momencie.</string>
-    <string name="plan_terms_first_year_price">%1$s za pierwszy rok, potem %2$s/rok. Anuluj w dowolnym momencie.</string>
     <string name="plan_terms_yearly_billed_today">%1$s płatne dziś, potem co roku. Anuluj w dowolnym momencie.</string>
     <string name="plan_unanswered">Bez odpowiedzi</string>
     <string name="plan_understood">Jak to rozumiem</string>
@@ -5995,6 +5994,7 @@
     <string name="purchase_found_confirming_your_plan">Znaleziono zakup. Potwierdzamy twój plan — zaktualizuje się automatycznie.</string>
     <string name="purchase_pending_body">Twój zakup czeka na zatwierdzenie. UR Pro włączy się samo, gdy zakup zostanie zatwierdzony — nie musisz kupować ponownie.</string>
     <string name="purchase_pending_title">Prawie gotowe.</string>
+    <string name="purchase_refused_try_after">Zbyt wiele prób. Możesz spróbować ponownie po %1$s. Nic nie zostało pobrane.</string>
     <string name="qr_code_not_found">Na obrazie nie znaleziono kodu QR.</string>
     <string name="ranked_networks_count">%1$s sklasyfikowanych sieci</string>
     <string name="ready_to_connect">Gotowy do połączenia</string>
@@ -8637,6 +8637,13 @@
     <string name="trial_needs_card_body">To nie jest karta, więc nie rozpoczęliśmy bezpłatnego okresu próbnego. Nic nie zostało pobrane. Czy chcesz teraz wykupić subskrypcję?</string>
     <string name="trial_needs_card_title">Bezpłatny okres próbny wymaga karty</string>
     <string name="trial_question_not_now_notice">Nic nie zostało pobrane. Masz darmowy plan.</string>
+    <string name="trial_refused_pay_charge">Jeśli zapłacisz teraz, %1$s zostanie pobrane dziś, a potem co roku.</string>
+    <string name="trial_refused_pay_charge_offer">Jeśli zapłacisz teraz, %1$s zostanie pobrane dziś za pierwszy rok, a potem %2$s co roku.</string>
+    <string name="trial_refused_pay_now">Zapłać %1$s teraz</string>
+    <string name="trial_refused_pay_time">Bezpłatny okres próbny możesz rozpocząć ponownie po %1$s.</string>
+    <string name="trial_refused_pay_title">Zapłacić dziś %1$s, bez bezpłatnego okresu próbnego?</string>
+    <string name="trial_refused_try_after">Bezpłatny okres próbny rozpoczęto zbyt wiele razy w ciągu ostatnich 24 godzin. Możesz go rozpocząć ponownie po %1$s. Nic nie zostało pobrane, a bezpłatny okres próbny nadal na Ciebie czeka.</string>
+    <string name="trial_refused_wait">Poczekaj na bezpłatny okres próbny</string>
     <string name="trial_reminder_body">Wtedy UR Pro się odnowi. Do tego czasu możesz anulować w dowolnym momencie.</string>
     <string name="trial_reminder_body_monthly">Potem UR Pro odnowi się w cenie %1$s miesięcznie. Do tego czasu możesz anulować w dowolnym momencie.</string>
     <string name="trial_reminder_body_yearly">Potem UR Pro odnowi się w cenie %1$s rocznie. Do tego czasu możesz anulować w dowolnym momencie.</string>

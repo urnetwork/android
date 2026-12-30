@@ -5245,7 +5245,7 @@
     <string name="plan_assumption">สมมติฐาน</string>
     <string name="plan_billed_monthly_cancel_anytime">เรียกเก็บรายเดือน · ยกเลิกได้ทุกเมื่อ</string>
     <string name="plan_billed_yearly_price_for_country">เรียกเก็บปีละครั้ง · ราคาสำหรับ %1$s</string>
-    <string name="plan_change_bank_confirm">ธนาคารของคุณต้องการยืนยันการชำระเงินนี้ ทำให้เสร็จในเบราว์เซอร์ แล้วกลับมาที่นี่</string>
+    <string name="plan_change_bank_confirm">ชำระเงินรายการนี้ให้เสร็จในเบราว์เซอร์ แล้วกลับมาที่นี่</string>
     <string name="plan_change_credit">เราหัก %1$s สำหรับวันที่ยังไม่ได้ใช้ในเดือนของคุณ</string>
     <string name="plan_change_pay">ชำระ %1$s</string>
     <string name="plan_change_to_pay_today">ยอดที่ต้องชำระวันนี้: %1$s</string>
@@ -5278,7 +5278,6 @@
     <string name="plan_storage_pro">พื้นที่เก็บข้อมูล %1$s กับ URnetwork เมื่อคุณย้ายของคุณไปที่นั่น ในอุปกรณ์ของคุณเองใช้ได้ฟรีและไม่จำกัด</string>
     <string name="plan_storage_seat">พื้นที่เก็บข้อมูล %1$s กับ URnetwork ต่อที่นั่ง ใช้ร่วมกันทั้งทีม</string>
     <string name="plan_terms_first_year_billed_today">เรียกเก็บ %1$s วันนี้สำหรับปีแรก จากนั้น %2$s/ปี ยกเลิกได้ทุกเมื่อ</string>
-    <string name="plan_terms_first_year_price">%1$s สำหรับปีแรก จากนั้น %2$s/ปี ยกเลิกได้ทุกเมื่อ</string>
     <string name="plan_terms_yearly_billed_today">เรียกเก็บ %1$s วันนี้ จากนั้นทุกปี ยกเลิกได้ทุกเมื่อ</string>
     <string name="plan_unanswered">ยังไม่ได้ตอบ</string>
     <string name="plan_understood">สิ่งที่ฉันเข้าใจ</string>
@@ -5995,6 +5994,7 @@
     <string name="purchase_found_confirming_your_plan">พบการซื้อแล้ว กำลังยืนยันแพ็กเกจของคุณ — แพ็กเกจจะอัปเดตโดยอัตโนมัติ</string>
     <string name="purchase_pending_body">การซื้อของคุณกำลังรอการอนุมัติ UR Pro จะเปิดใช้งานเองเมื่อการซื้อเสร็จสมบูรณ์ — ไม่ต้องซื้อซ้ำ</string>
     <string name="purchase_pending_title">ใกล้เสร็จแล้ว</string>
+    <string name="purchase_refused_try_after">พยายามหลายครั้งเกินไป คุณลองใหม่ได้อีกครั้งหลัง %1$s ไม่มีการเรียกเก็บเงิน</string>
     <string name="qr_code_not_found">ไม่พบรหัส QR ในรูปภาพ</string>
     <string name="ranked_networks_count">เครือข่ายที่มีอันดับ %1$s รายการ</string>
     <string name="ready_to_connect">พร้อมเชื่อมต่อ</string>
@@ -8637,6 +8637,13 @@
     <string name="trial_needs_card_body">นี่ไม่ใช่บัตร เราจึงไม่ได้เริ่มการทดลองใช้ฟรี ไม่มีการเรียกเก็บเงิน คุณต้องการสมัครสมาชิกตอนนี้ไหม</string>
     <string name="trial_needs_card_title">การทดลองใช้ฟรีต้องใช้บัตร</string>
     <string name="trial_question_not_now_notice">ไม่มีการเรียกเก็บเงิน คุณใช้แพ็กเกจฟรีอยู่</string>
+    <string name="trial_refused_pay_charge">หากคุณชำระเงินตอนนี้ ระบบจะเรียกเก็บ %1$s วันนี้ จากนั้นทุกปี</string>
+    <string name="trial_refused_pay_charge_offer">หากคุณชำระเงินตอนนี้ ระบบจะเรียกเก็บ %1$s วันนี้สำหรับปีแรก จากนั้น %2$s ทุกปี</string>
+    <string name="trial_refused_pay_now">ชำระ %1$s ตอนนี้</string>
+    <string name="trial_refused_pay_time">คุณเริ่มทดลองใช้ฟรีได้อีกครั้งหลัง %1$s</string>
+    <string name="trial_refused_pay_title">ชำระ %1$s วันนี้โดยไม่ใช้การทดลองใช้ฟรีใช่ไหม</string>
+    <string name="trial_refused_try_after">มีการเริ่มทดลองใช้ฟรีหลายครั้งเกินไปในช่วง 24 ชั่วโมงที่ผ่านมา คุณเริ่มใหม่ได้อีกครั้งหลัง %1$s ไม่มีการเรียกเก็บเงิน และคุณยังมีสิทธิ์ทดลองใช้ฟรีอยู่</string>
+    <string name="trial_refused_wait">รอทดลองใช้ฟรี</string>
     <string name="trial_reminder_body">UR Pro จะต่ออายุในวันนั้น คุณยกเลิกได้ทุกเมื่อก่อนหน้านั้น</string>
     <string name="trial_reminder_body_monthly">จากนั้น UR Pro จะต่ออายุในราคา %1$s ต่อเดือน คุณยกเลิกได้ทุกเมื่อก่อนหน้านั้น</string>
     <string name="trial_reminder_body_yearly">จากนั้น UR Pro จะต่ออายุในราคา %1$s ต่อปี คุณยกเลิกได้ทุกเมื่อก่อนหน้านั้น</string>

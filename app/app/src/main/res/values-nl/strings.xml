@@ -5245,7 +5245,7 @@
     <string name="plan_assumption">Aanname</string>
     <string name="plan_billed_monthly_cancel_anytime">Maandelijks gefactureerd · altijd opzegbaar</string>
     <string name="plan_billed_yearly_price_for_country">Eenmaal per jaar gefactureerd · prijs voor %1$s</string>
-    <string name="plan_change_bank_confirm">Je bank wil deze betaling bevestigen. Rond het af in de browser en kom daarna hier terug.</string>
+    <string name="plan_change_bank_confirm">Rond deze betaling af in de browser en kom daarna hier terug.</string>
     <string name="plan_change_credit">We hebben %1$s afgetrokken voor de ongebruikte dagen van je maand.</string>
     <string name="plan_change_pay">%1$s betalen</string>
     <string name="plan_change_to_pay_today">Vandaag te betalen: %1$s</string>
@@ -5278,7 +5278,6 @@
     <string name="plan_storage_pro">%1$s opslag bij URnetwork, zodra je die van jou daarheen verplaatst. Op je eigen apparaten is opslag gratis en onbeperkt.</string>
     <string name="plan_storage_seat">%1$s opslag bij URnetwork voor elke plaats, gedeeld door het team</string>
     <string name="plan_terms_first_year_billed_today">%1$s wordt vandaag in rekening gebracht voor je eerste jaar, daarna %2$s/jaar. Altijd opzegbaar.</string>
-    <string name="plan_terms_first_year_price">%1$s voor je eerste jaar, daarna %2$s/jaar. Altijd opzegbaar.</string>
     <string name="plan_terms_yearly_billed_today">%1$s wordt vandaag in rekening gebracht, daarna elk jaar. Altijd opzegbaar.</string>
     <string name="plan_unanswered">Onbeantwoord</string>
     <string name="plan_understood">Wat ik heb begrepen</string>
@@ -5995,6 +5994,7 @@
     <string name="purchase_found_confirming_your_plan">Aankoop gevonden. Je abonnement wordt bevestigd — het wordt automatisch bijgewerkt.</string>
     <string name="purchase_pending_body">Je aankoop wacht op goedkeuring. UR Pro gaat vanzelf aan zodra die rond is — je hoeft niet opnieuw te kopen.</string>
     <string name="purchase_pending_title">Bijna klaar.</string>
+    <string name="purchase_refused_try_after">Te veel pogingen. Je kunt het na %1$s opnieuw proberen. Er is niets in rekening gebracht.</string>
     <string name="qr_code_not_found">Er is geen QR-code in de afbeelding gevonden.</string>
     <string name="ranked_networks_count">%1$s gerangschikte netwerken</string>
     <string name="ready_to_connect">Klaar om te verbinden</string>
@@ -8637,6 +8637,13 @@
     <string name="trial_needs_card_body">Dit is geen kaart, dus we hebben geen gratis proefperiode gestart. Er is niets in rekening gebracht. Wil je nu een abonnement nemen?</string>
     <string name="trial_needs_card_title">Voor de gratis proefperiode is een kaart nodig</string>
     <string name="trial_question_not_now_notice">Er is niets in rekening gebracht. Je hebt het gratis abonnement.</string>
+    <string name="trial_refused_pay_charge">Als je nu betaalt, wordt %1$s vandaag in rekening gebracht en daarna elk jaar.</string>
+    <string name="trial_refused_pay_charge_offer">Als je nu betaalt, wordt %1$s vandaag in rekening gebracht voor het eerste jaar en daarna %2$s elk jaar.</string>
+    <string name="trial_refused_pay_now">Nu %1$s betalen</string>
+    <string name="trial_refused_pay_time">Je kunt de gratis proefperiode na %1$s opnieuw starten.</string>
+    <string name="trial_refused_pay_title">Vandaag %1$s betalen, zonder de gratis proefperiode?</string>
+    <string name="trial_refused_try_after">De gratis proefperiode is in de afgelopen 24 uur te vaak gestart. Je kunt hem na %1$s opnieuw starten. Er is niets in rekening gebracht en je hebt je gratis proefperiode nog.</string>
+    <string name="trial_refused_wait">Wachten op de gratis proefperiode</string>
     <string name="trial_reminder_body">UR Pro wordt dan verlengd. Tot dan kun je altijd opzeggen.</string>
     <string name="trial_reminder_body_monthly">Daarna wordt UR Pro verlengd voor %1$s per maand. Tot dan kun je altijd opzeggen.</string>
     <string name="trial_reminder_body_yearly">Daarna wordt UR Pro verlengd voor %1$s per jaar. Tot dan kun je altijd opzeggen.</string>

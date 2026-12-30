@@ -169,8 +169,8 @@ fun rememberPlanPurchaser(
         )
     }
 
-    return remember(planViewModel, paymentSheet) {
-        PlanPurchaser(store = Sdk.EventStoreStripe) { plan, presentation ->
+    val purchaser = remember(planViewModel, paymentSheet) {
+        stripePlanPurchaser { plan, presentation, skipTrial ->
             scope.startPurchaseWhenReady(
                 inProgress = planViewModel.inProgress,
                 setInProgress = planViewModel.setInProgress,
@@ -184,11 +184,11 @@ fun rememberPlanPurchaser(
                 val planName = if (yearly) Sdk.PlanYearly else Sdk.PlanMonthly
                 // the attempt the sheet's result, or the preparation's failure, ends
                 val attempt = ClientEvents.startPurchase(
-                    Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly,
+                    Sdk.EventStoreStripe, ClientEvents.PRODUCT_STRIPE_PRO, planName, yearly && !skipTrial,
                     presentation.firstChargeAmount(plan),
                     presentation.currency,
                 )
-                StripeSheetRequest.request(api, plan, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->
+                StripeSheetRequest.request(api, plan, skipTrial, subscriptionBalanceViewModel.storefrontCountry) { result, failure, refusal ->
                     if (result == null) {
                         subscriptionBalanceViewModel.cancelPurchaseConfirmation()
                         planViewModel.setInProgress(false)
@@ -201,7 +201,9 @@ fun rememberPlanPurchaser(
                         ClientEvents.endPurchase(attempt) { it.fail("prepare", "") }
                         // a refusal the app has a line for reads that line, in the reader's language
                         planViewModel.setChangePlanError(
-                            failure?.let { CheckoutRefusal.message(it, notCharged) { id -> context.getString(id) } } ?: notCharged
+                            failure?.let {
+                                CheckoutRefusal.message(it, notCharged, context.resources.configuration.locales[0]) { id, args -> context.getString(id, *args) }
+                            } ?: notCharged
                         )
                         return@request
                     }
@@ -237,6 +239,8 @@ fun rememberPlanPurchaser(
             }
         }
     }
+    // after a refused trial, today's charge gets a yes of its own
+    return rememberPurchaserThatAsks(planViewModel, subscriptionBalanceViewModel, purchaser)
 }
 
 /**

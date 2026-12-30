@@ -3,6 +3,8 @@ package com.bringyour.network.ui.upgrade
 import com.bringyour.network.R
 import com.bringyour.sdk.Sdk
 import java.io.File
+import java.util.Locale
+import java.util.TimeZone
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -24,7 +26,30 @@ class CheckoutRefusalTest {
     private val text: (Int) -> String = { id -> "string resource $id" }
 
     private fun shown(failure: StripeSheetFailure): String =
-        CheckoutRefusal.message(failure, screenLine, text)
+        CheckoutRefusal.message(failure, screenLine, Locale.US) { id, args ->
+            args.joinToString(separator = "") { arg -> " with $arg" }.let { values -> text(id) + values }
+        }
+
+    /**
+     * A free trial that was started too often says when it can start again, in the
+     * reader's own time.
+     */
+    @Test
+    fun aTrialStartedTooOftenSaysWhenItCanStartAgain() {
+        val zone = TimeZone.getDefault()
+        try {
+            // 2026-12-30T14:11:00Z
+            val retryAt = StripeSheetFailure.TrialLimit(1798639860000)
+            TimeZone.setDefault(TimeZone.getTimeZone("Asia/Shanghai"))
+            val evening = shown(retryAt).replace('\u202f', ' ')
+            assertEquals("string resource ${R.string.trial_refused_try_after} with Dec 30, 2026, 10:11 PM", evening.replace(" at ", ", "))
+            // a limit on every card purchase has a line of its own
+            val anyCard = shown(StripeSheetFailure.PurchaseLimit(1798639860000)).replace('\u202f', ' ')
+            assertEquals("string resource ${R.string.purchase_refused_try_after} with Dec 30, 2026, 10:11 PM", anyCard.replace(" at ", ", "))
+        } finally {
+            TimeZone.setDefault(zone)
+        }
+    }
 
     // the server's exact refusals (controller.StripePaymentSheet)
     private val alreadySubscribed = StripeSheetFailure.Refused(
@@ -105,6 +130,30 @@ class CheckoutRefusalTest {
         )) {
             assertEquals(kind, shown(StripeSheetFailure.NoAnswer(kind)), "string resource ${CheckoutRefusal.startFailedLine(kind)}")
         }
+    }
+
+    // a reported purchase (owner 2026-12-22): a trial that didn't start read "We
+    // don't know whether you were charged" above the server's "nothing was charged"
+    @Test
+    fun aTrialThatDidNotStartSaysWhyAndThatNothingWasCharged() {
+        fun refused(code: String, words: String, trialKey: String = "") =
+            CheckoutRefusal.reportRefusedMessage(StripePurchaseRefusal(code, words, trialKey), text)
+
+        assertEquals(
+            "string resource ${R.string.checkout_error_trial_used_card}",
+            refused("trial_used", "the server's words", "checkout_error_trial_used_card"),
+        )
+        assertEquals(
+            "string resource ${R.string.checkout_error_trial_used_account}",
+            refused("trial_used", "the server's words", "checkout_error_trial_used_account"),
+        )
+        // a reason this app has no line for: the server's words, alone
+        assertEquals("the server's words", refused("trial_used", "the server's words"))
+        assertEquals("the server's words", refused("trial_needs_card", "the server's words"))
+        assertEquals("string resource ${R.string.payment_failed_not_charged}", refused("trial_needs_card", ""))
+        // any other refusal of a purchase the person has paid
+        assertEquals("string resource ${R.string.checkout_error_card_declined}", refused("card_declined", "words"))
+        assertEquals("string resource ${R.string.payment_outcome_unknown}\nwords", refused("refusal_from_a_newer_server", "words"))
     }
 
     // whether money moved (owner 2026-12-22): a sheet that failed said only that

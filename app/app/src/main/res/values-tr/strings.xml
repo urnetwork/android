@@ -5245,7 +5245,7 @@
     <string name="plan_assumption">Varsayım</string>
     <string name="plan_billed_monthly_cancel_anytime">Aylık faturalandırılır · istediğiniz zaman iptal edin</string>
     <string name="plan_billed_yearly_price_for_country">Yılda bir kez faturalandırılır · %1$s için fiyat</string>
-    <string name="plan_change_bank_confirm">Bankanız bu ödemeyi onaylamak istiyor. İşlemi tarayıcıda tamamlayın, ardından buraya dönün.</string>
+    <string name="plan_change_bank_confirm">Bu ödemeyi tarayıcıda tamamlayın, ardından buraya dönün.</string>
     <string name="plan_change_credit">Ayınızın kullanılmayan günleri için %1$s düştük.</string>
     <string name="plan_change_pay">%1$s öde</string>
     <string name="plan_change_to_pay_today">Bugün ödenecek: %1$s</string>
@@ -5278,7 +5278,6 @@
     <string name="plan_storage_pro">Depolamanızı oraya taşıdığınızda URnetwork’te %1$s depolama. Kendi cihazlarınızda ücretsizdir ve sınırı yoktur.</string>
     <string name="plan_storage_seat">Her koltuk için URnetwork’te %1$s depolama, ekipçe ortak kullanılır</string>
     <string name="plan_terms_first_year_billed_today">İlk yılınız için bugün %1$s faturalandırılır, ardından %2$s/yıl. İstediğiniz zaman iptal edin.</string>
-    <string name="plan_terms_first_year_price">İlk yılınız için %1$s, ardından %2$s/yıl. İstediğiniz zaman iptal edin.</string>
     <string name="plan_terms_yearly_billed_today">Bugün ve sonrasında her yıl %1$s faturalandırılır. İstediğiniz zaman iptal edin.</string>
     <string name="plan_unanswered">Yanıtlanmadı</string>
     <string name="plan_understood">Anladıklarım</string>
@@ -5995,6 +5994,7 @@
     <string name="purchase_found_confirming_your_plan">Satın alma bulundu. Planınız doğrulanıyor — otomatik olarak güncellenecek.</string>
     <string name="purchase_pending_body">Satın alma işleminiz onay bekliyor. İşlem tamamlandığında UR Pro kendiliğinden etkinleşecek — tekrar satın almanıza gerek yok.</string>
     <string name="purchase_pending_title">Neredeyse tamam.</string>
+    <string name="purchase_refused_try_after">Çok fazla deneme yapıldı. %1$s tarihinden sonra yeniden deneyebilirsiniz. Sizden ücret alınmadı.</string>
     <string name="qr_code_not_found">Görselde QR kodu bulunamadı.</string>
     <string name="ranked_networks_count">Sıralamada %1$s ağ</string>
     <string name="ready_to_connect">Bağlanmaya hazır</string>
@@ -8637,6 +8637,13 @@
     <string name="trial_needs_card_body">Bu bir kart değil, bu yüzden ücretsiz denemeyi başlatmadık. Sizden ücret alınmadı. Şimdi abone olmak ister misiniz?</string>
     <string name="trial_needs_card_title">Ücretsiz deneme için kart gerekir</string>
     <string name="trial_question_not_now_notice">Sizden ücret alınmadı. Ücretsiz plandasınız.</string>
+    <string name="trial_refused_pay_charge">Şimdi öderseniz %1$s bugün, ardından her yıl tahsil edilir.</string>
+    <string name="trial_refused_pay_charge_offer">Şimdi öderseniz ilk yıl için bugün %1$s, ardından her yıl %2$s tahsil edilir.</string>
+    <string name="trial_refused_pay_now">Şimdi %1$s öde</string>
+    <string name="trial_refused_pay_time">Ücretsiz denemeyi %1$s tarihinden sonra yeniden başlatabilirsiniz.</string>
+    <string name="trial_refused_pay_title">Ücretsiz deneme olmadan bugün %1$s ödensin mi?</string>
+    <string name="trial_refused_try_after">Ücretsiz deneme son 24 saat içinde çok fazla kez başlatıldı. %1$s tarihinden sonra yeniden başlatabilirsiniz. Sizden ücret alınmadı ve ücretsiz deneme hakkınız duruyor.</string>
+    <string name="trial_refused_wait">Ücretsiz denemeyi bekle</string>
     <string name="trial_reminder_body">UR Pro o tarihte yenilenir. O tarihe kadar istediğiniz zaman iptal edebilirsiniz.</string>
     <string name="trial_reminder_body_monthly">Ardından UR Pro aylık %1$s ücretle yenilenir. O tarihe kadar istediğiniz zaman iptal edebilirsiniz.</string>
     <string name="trial_reminder_body_yearly">Ardından UR Pro yıllık %1$s ücretle yenilenir. O tarihe kadar istediğiniz zaman iptal edebilirsiniz.</string>

@@ -5245,7 +5245,7 @@
     <string name="plan_assumption">अनुमान</string>
     <string name="plan_billed_monthly_cancel_anytime">मासिक बिल · कभी भी रद्द करें</string>
     <string name="plan_billed_yearly_price_for_country">साल में एक बार बिल · %1$s के लिए कीमत</string>
-    <string name="plan_change_bank_confirm">आपका बैंक इस भुगतान की पुष्टि करना चाहता है। इसे ब्राउज़र में पूरा करें, फिर यहाँ वापस आएँ।</string>
+    <string name="plan_change_bank_confirm">इस भुगतान को ब्राउज़र में पूरा करें, फिर यहाँ वापस आएँ।</string>
     <string name="plan_change_credit">हमने आपके महीने के बचे हुए दिनों के लिए %1$s घटा दिए हैं।</string>
     <string name="plan_change_pay">%1$s का भुगतान करें</string>
     <string name="plan_change_to_pay_today">आज देय राशि: %1$s</string>
@@ -5278,7 +5278,6 @@
     <string name="plan_storage_pro">URnetwork के पास %1$s स्टोरेज, जब आप अपना स्टोरेज वहाँ ले जाएँ। आपके अपने डिवाइस पर यह मुफ़्त है और इसकी कोई सीमा नहीं है।</string>
     <string name="plan_storage_seat">हर सीट के लिए URnetwork के पास %1$s स्टोरेज, जिसे पूरी टीम साझा करती है</string>
     <string name="plan_terms_first_year_billed_today">पहले साल के लिए आज %1$s का बिल, फिर %2$s/साल। कभी भी रद्द करें।</string>
-    <string name="plan_terms_first_year_price">पहले साल के लिए %1$s, फिर %2$s/साल। कभी भी रद्द करें।</string>
     <string name="plan_terms_yearly_billed_today">आज %1$s का बिल, फिर हर साल। कभी भी रद्द करें।</string>
     <string name="plan_unanswered">जवाब नहीं मिला</string>
     <string name="plan_understood">मैंने क्या समझा</string>
@@ -5995,6 +5994,7 @@
     <string name="purchase_found_confirming_your_plan">खरीदारी मिल गई। आपके प्लान की पुष्टि हो रही है — यह अपने-आप अपडेट हो जाएगा।</string>
     <string name="purchase_pending_body">आपकी खरीदारी अनुमोदन की प्रतीक्षा में है। पूरी होते ही UR Pro अपने आप चालू हो जाएगा — दोबारा खरीदने की ज़रूरत नहीं है।</string>
     <string name="purchase_pending_title">बस थोड़ा और।</string>
+    <string name="purchase_refused_try_after">बहुत ज़्यादा कोशिशें हुईं। आप %1$s के बाद फिर से कोशिश कर सकते हैं। कोई शुल्क नहीं लिया गया।</string>
     <string name="qr_code_not_found">इमेज में कोई QR कोड नहीं मिला।</string>
     <string name="ranked_networks_count">%1$s रैंक वाले नेटवर्क</string>
     <string name="ready_to_connect">कनेक्ट करने के लिए तैयार</string>
@@ -8637,6 +8637,13 @@
     <string name="trial_needs_card_body">यह कार्ड नहीं है, इसलिए हमने मुफ़्त ट्रायल शुरू नहीं किया। कोई शुल्क नहीं लिया गया। क्या आप अभी सदस्यता लेना चाहते हैं?</string>
     <string name="trial_needs_card_title">मुफ़्त ट्रायल के लिए कार्ड ज़रूरी है</string>
     <string name="trial_question_not_now_notice">कोई शुल्क नहीं लिया गया। आप मुफ़्त प्लान पर हैं।</string>
+    <string name="trial_refused_pay_charge">अगर आप अभी भुगतान करते हैं, तो आज %1$s का शुल्क लिया जाएगा और फिर हर साल।</string>
+    <string name="trial_refused_pay_charge_offer">अगर आप अभी भुगतान करते हैं, तो आज पहले साल के लिए %1$s का शुल्क लिया जाएगा और फिर हर साल %2$s का।</string>
+    <string name="trial_refused_pay_now">अभी %1$s का भुगतान करें</string>
+    <string name="trial_refused_pay_time">आप %1$s के बाद मुफ़्त ट्रायल फिर से शुरू कर सकते हैं।</string>
+    <string name="trial_refused_pay_title">मुफ़्त ट्रायल के बिना आज %1$s का भुगतान करें?</string>
+    <string name="trial_refused_try_after">पिछले 24 घंटों में मुफ़्त ट्रायल बहुत ज़्यादा बार शुरू किया गया। आप इसे %1$s के बाद फिर से शुरू कर सकते हैं। कोई शुल्क नहीं लिया गया, और आपका मुफ़्त ट्रायल अब भी बाकी है।</string>
+    <string name="trial_refused_wait">मुफ़्त ट्रायल का इंतज़ार करें</string>
     <string name="trial_reminder_body">तब UR Pro नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>
     <string name="trial_reminder_body_monthly">उसके बाद UR Pro हर महीने %1$s पर नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>
     <string name="trial_reminder_body_yearly">उसके बाद UR Pro हर साल %1$s पर नवीनीकृत होगा। आप उससे पहले कभी भी रद्द कर सकते हैं।</string>
