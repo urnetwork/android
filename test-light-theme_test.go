@@ -1411,7 +1411,7 @@ func TestLightThemeReviewPalette(t *testing.T) {
 		"buttonBlue":        0xFF2A60FF,
 		"buttonBlueHover":   0xFF2152E6,
 		"buttonBluePressed": 0xFF1A47CC,
-		// a control that is off, and the switch's thumb (owner decision 1721)
+		// a control that is off, and the switch's thumb (mmm DESIGNSTYLE.md, the controls)
 		"controlOff":  0xFF7A7F87,
 		"switchThumb": 0xFFF1F3F7,
 		// one focus ring
