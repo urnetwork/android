@@ -1238,7 +1238,7 @@
     <string name="plan_account_name">Účet: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Účtováno měsíčně · zrušit lze kdykoli</string>
     <string name="plan_billed_yearly_price_for_country">Účtováno jednou ročně · cena pro %1$s</string>
-    <string name="plan_change_bank_confirm">Vaše banka chce tuto platbu potvrdit. Dokončete to v prohlížeči a pak se vraťte sem.</string>
+    <string name="plan_change_bank_confirm">Dokončete tuto platbu v prohlížeči a pak se vraťte sem.</string>
     <string name="plan_change_credit">Odečetli jsme %1$s za nevyužité dny vašeho měsíce.</string>
     <string name="plan_change_pay">Zaplatit %1$s</string>
     <string name="plan_change_to_pay_today">Dnes k úhradě: %1$s</string>
@@ -1248,7 +1248,6 @@
     <string name="plan_price_per_year">%1$s/rok</string>
     <string name="plan_skip_trial_pay_now">Přeskočit zkušební období a zaplatit hned</string>
     <string name="plan_terms_first_year_billed_today">%1$s účtováno dnes za první rok, potom %2$s/rok. Zrušit můžete kdykoli.</string>
-    <string name="plan_terms_first_year_price">%1$s za první rok, potom %2$s/rok. Zrušit můžete kdykoli.</string>
     <string name="plan_terms_yearly_billed_today">%1$s účtováno dnes, potom každý rok. Zrušit můžete kdykoli.</string>
     <string name="please_try_again">Prosím, zkuste to znovu.</string>
     <string name="please_wait">Prosím, počkejte několik minut a zkuste to znovu.</string>
@@ -1388,6 +1387,7 @@
     <string name="purchase_found_confirming_your_plan">Nákup nalezen. Potvrzujeme váš tarif — aktualizuje se automaticky.</string>
     <string name="purchase_pending_body">Váš nákup čeká na schválení. Jakmile projde, UR Pro se zapne samo — není třeba kupovat znovu.</string>
     <string name="purchase_pending_title">Už to skoro je.</string>
+    <string name="purchase_refused_try_after">Příliš mnoho pokusů. Znovu to můžete zkusit po %1$s. Nic vám nebylo účtováno.</string>
     <string name="qr_code_not_found">V obrázku nebyl nalezen žádný QR kód.</string>
     <string name="ranked_networks_count">%1$s hodnocených sítí</string>
     <string name="ready_to_connect">Připraveno k připojení</string>
@@ -1891,6 +1891,13 @@
     <string name="trial_needs_card_body">Toto není karta, takže jsme zkušební období zdarma nezahájili. Nic vám nebylo účtováno. Chcete si předplatné pořídit teď?</string>
     <string name="trial_needs_card_title">Zkušební období zdarma vyžaduje kartu</string>
     <string name="trial_question_not_now_notice">Nic vám nebylo účtováno. Máte bezplatný tarif.</string>
+    <string name="trial_refused_pay_charge">Pokud zaplatíte teď, %1$s se vám naúčtuje dnes a pak každý rok.</string>
+    <string name="trial_refused_pay_charge_offer">Pokud zaplatíte teď, %1$s se vám naúčtuje dnes za první rok a pak %2$s každý rok.</string>
+    <string name="trial_refused_pay_now">Zaplatit %1$s hned</string>
+    <string name="trial_refused_pay_time">Zkušební období zdarma můžete znovu zahájit po %1$s.</string>
+    <string name="trial_refused_pay_title">Zaplatit dnes %1$s bez zkušebního období zdarma?</string>
+    <string name="trial_refused_try_after">Zkušební období zdarma bylo za posledních 24 hodin zahájeno příliš mnohokrát. Znovu ho můžete zahájit po %1$s. Nic vám nebylo účtováno a zkušební období zdarma vám zůstává.</string>
+    <string name="trial_refused_wait">Počkat na zkušební období zdarma</string>
     <string name="trial_reminder_body">Tehdy se UR Pro obnoví. Do té doby ho můžete kdykoli zrušit.</string>
     <string name="trial_reminder_body_monthly">Poté se UR Pro obnoví za %1$s měsíčně. Do té doby ho můžete kdykoli zrušit.</string>
     <string name="trial_reminder_body_yearly">Poté se UR Pro obnoví za %1$s ročně. Do té doby ho můžete kdykoli zrušit.</string>

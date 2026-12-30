@@ -1238,7 +1238,7 @@
     <string name="plan_account_name">حساب: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">پرداخت ماهانه · هر زمان که بخواهید لغو کنید</string>
     <string name="plan_billed_yearly_price_for_country">پرداخت یک بار در سال · قیمت برای %1$s</string>
-    <string name="plan_change_bank_confirm">بانک شما می‌خواهد این پرداخت را تأیید کند. آن را در مرورگر کامل کنید و سپس به اینجا برگردید.</string>
+    <string name="plan_change_bank_confirm">این پرداخت را در مرورگر کامل کنید و سپس به اینجا برگردید.</string>
     <string name="plan_change_credit">%1$s بابت روزهای استفاده‌نشدهٔ ماه شما کم کردیم.</string>
     <string name="plan_change_pay">پرداخت %1$s</string>
     <string name="plan_change_to_pay_today">مبلغ قابل پرداخت امروز: %1$s</string>
@@ -1248,7 +1248,6 @@
     <string name="plan_price_per_year">%1$s در سال</string>
     <string name="plan_skip_trial_pay_now">رد کردن دورهٔ آزمایشی و پرداخت همین حالا</string>
     <string name="plan_terms_first_year_billed_today">%1$s امروز برای سال اول پرداخت می‌شود، سپس %2$s در سال. هر زمان که بخواهید لغو کنید.</string>
-    <string name="plan_terms_first_year_price">%1$s برای سال اول، سپس %2$s در سال. هر زمان که بخواهید لغو کنید.</string>
     <string name="plan_terms_yearly_billed_today">%1$s امروز و سپس هر سال پرداخت می‌شود. هر زمان که بخواهید لغو کنید.</string>
     <string name="please_try_again">لطفاً دوباره امتحان کنید.</string>
     <string name="please_wait">لطفاً چند دقیقه صبر کنید و دوباره امتحان کنید.</string>
@@ -1388,6 +1387,7 @@
     <string name="purchase_found_confirming_your_plan">خرید پیدا شد. در حال تأیید طرح شما؛ طرح به‌طور خودکار به‌روزرسانی می‌شود.</string>
     <string name="purchase_pending_body">خرید شما در انتظار تأیید است. UR Pro پس از نهایی شدن خرید، خودبه‌خود فعال می‌شود؛ نیازی به خرید دوباره نیست.</string>
     <string name="purchase_pending_title">تقریباً تمام شد.</string>
+    <string name="purchase_refused_try_after">تعداد تلاش‌ها بیش از حد است. پس از %1$s می‌توانید دوباره امتحان کنید. هیچ مبلغی از شما دریافت نشد.</string>
     <string name="qr_code_not_found">هیچ کد QR در تصویر پیدا نشد.</string>
     <string name="ranked_networks_count">%1$s شبکهٔ رتبه‌بندی‌شده</string>
     <string name="ready_to_connect">آمادهٔ اتصال</string>
@@ -1891,6 +1891,13 @@
     <string name="trial_needs_card_body">این کارت نیست، بنابراین دورهٔ آزمایشی رایگان را شروع نکردیم. هیچ مبلغی از شما دریافت نشد. می‌خواهید اکنون اشتراک بخرید؟</string>
     <string name="trial_needs_card_title">دورهٔ آزمایشی رایگان به کارت نیاز دارد</string>
     <string name="trial_question_not_now_notice">هیچ مبلغی از شما دریافت نشد. شما از طرح رایگان استفاده می‌کنید.</string>
+    <string name="trial_refused_pay_charge">اگر اکنون پرداخت کنید، %1$s امروز و سپس هر سال از شما دریافت می‌شود.</string>
+    <string name="trial_refused_pay_charge_offer">اگر اکنون پرداخت کنید، %1$s امروز برای سال اول و سپس هر سال %2$s از شما دریافت می‌شود.</string>
+    <string name="trial_refused_pay_now">پرداخت %1$s همین حالا</string>
+    <string name="trial_refused_pay_time">پس از %1$s می‌توانید دوباره دورهٔ آزمایشی رایگان را شروع کنید.</string>
+    <string name="trial_refused_pay_title">امروز %1$s بدون دورهٔ آزمایشی رایگان پرداخت شود؟</string>
+    <string name="trial_refused_try_after">دورهٔ آزمایشی رایگان در 24 ساعت گذشته بیش از حد شروع شده است. پس از %1$s می‌توانید دوباره آن را شروع کنید. هیچ مبلغی از شما دریافت نشد و دورهٔ آزمایشی رایگان شما همچنان باقی است.</string>
+    <string name="trial_refused_wait">صبر برای دورهٔ آزمایشی رایگان</string>
     <string name="trial_reminder_body">UR Pro در همان روز تمدید می‌شود. تا پیش از آن هر زمان که بخواهید می‌توانید لغو کنید.</string>
     <string name="trial_reminder_body_monthly">پس از آن UR Pro با قیمت ماهانه %1$s تمدید می‌شود. تا پیش از آن هر زمان که بخواهید می‌توانید لغو کنید.</string>
     <string name="trial_reminder_body_yearly">پس از آن UR Pro با قیمت سالانه %1$s تمدید می‌شود. تا پیش از آن هر زمان که بخواهید می‌توانید لغو کنید.</string>

@@ -1238,7 +1238,7 @@
     <string name="plan_account_name">الحساب: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">يُدفع شهريًا · يمكنك الإلغاء في أي وقت</string>
     <string name="plan_billed_yearly_price_for_country">يُدفع مرة واحدة سنويًا · السعر لـ %1$s</string>
-    <string name="plan_change_bank_confirm">يريد البنك الذي تتعامل معه تأكيد هذه الدفعة. أكمل التأكيد في المتصفح، ثم عد إلى هنا.</string>
+    <string name="plan_change_bank_confirm">أكمل هذه الدفعة في المتصفح، ثم عد إلى هنا.</string>
     <string name="plan_change_credit">خصمنا %1$s مقابل الأيام غير المستخدمة من شهرك.</string>
     <string name="plan_change_pay">ادفع %1$s</string>
     <string name="plan_change_to_pay_today">المبلغ المستحق اليوم: %1$s</string>
@@ -1248,7 +1248,6 @@
     <string name="plan_price_per_year">%1$s/سنة</string>
     <string name="plan_skip_trial_pay_now">تخطي التجربة والدفع الآن</string>
     <string name="plan_terms_first_year_billed_today">%1$s يُحصَّل اليوم للسنة الأولى، ثم %2$s/سنة. ألغِ في أي وقت.</string>
-    <string name="plan_terms_first_year_price">%1$s للسنة الأولى، ثم %2$s/سنة. ألغِ في أي وقت.</string>
     <string name="plan_terms_yearly_billed_today">%1$s يُحصَّل اليوم، ثم كل عام. ألغِ في أي وقت.</string>
     <string name="please_try_again">يرجى المحاولة مرة أخرى.</string>
     <string name="please_wait">يرجى الانتظار بضع دقائق وحاول مرة أخرى.</string>
@@ -1388,6 +1387,7 @@
     <string name="purchase_found_confirming_your_plan">تم العثور على عملية الشراء. جارٍ تأكيد خطتك — سيتم تحديثها تلقائيًا.</string>
     <string name="purchase_pending_body">عملية الشراء بانتظار الموافقة. سيتم تفعيل UR Pro تلقائيًا بمجرد إتمامها — لا حاجة للشراء مرة أخرى.</string>
     <string name="purchase_pending_title">اقتربت من الانتهاء.</string>
+    <string name="purchase_refused_try_after">محاولات كثيرة جدًا. يمكنك المحاولة مرة أخرى بعد %1$s. لم يُخصم أي مبلغ.</string>
     <string name="qr_code_not_found">لم يتم العثور على رمز QR في الصورة.</string>
     <string name="ranked_networks_count">%1$s شبكة مصنفة</string>
     <string name="ready_to_connect">جاهز للاتصال</string>
@@ -1891,6 +1891,13 @@
     <string name="trial_needs_card_body">هذه ليست بطاقة، لذا لم نبدأ تجربة مجانية. لم يُخصم أي مبلغ. هل تريد الاشتراك الآن؟</string>
     <string name="trial_needs_card_title">التجربة المجانية تتطلب بطاقة</string>
     <string name="trial_question_not_now_notice">لم يُخصم أي مبلغ. أنت على الخطة المجانية.</string>
+    <string name="trial_refused_pay_charge">إذا دفعت الآن، فسيُخصم %1$s اليوم، ثم كل عام.</string>
+    <string name="trial_refused_pay_charge_offer">إذا دفعت الآن، فسيُخصم %1$s اليوم عن السنة الأولى، ثم %2$s كل عام.</string>
+    <string name="trial_refused_pay_now">ادفع %1$s الآن</string>
+    <string name="trial_refused_pay_time">يمكنك بدء التجربة المجانية مرة أخرى بعد %1$s.</string>
+    <string name="trial_refused_pay_title">هل تريد دفع %1$s اليوم بدون التجربة المجانية؟</string>
+    <string name="trial_refused_try_after">بدأت التجربة المجانية مرات كثيرة جدًا خلال آخر 24 ساعة. يمكنك بدؤها مرة أخرى بعد %1$s. لم يُخصم أي مبلغ، وما زالت تجربتك المجانية متاحة لك.</string>
+    <string name="trial_refused_wait">انتظار التجربة المجانية</string>
     <string name="trial_reminder_body">يتجدد UR Pro في ذلك اليوم. يمكنك الإلغاء في أي وقت قبل ذلك.</string>
     <string name="trial_reminder_body_monthly">بعد ذلك يتجدد UR Pro بسعر %1$s شهريًا. يمكنك الإلغاء في أي وقت قبل ذلك.</string>
     <string name="trial_reminder_body_yearly">بعد ذلك يتجدد UR Pro بسعر %1$s سنويًا. يمكنك الإلغاء في أي وقت قبل ذلك.</string>

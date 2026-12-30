@@ -5,6 +5,9 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.shared.models.ApiFailure
 import com.bringyour.network.ui.shared.models.apiFailureCommonLineRes
 import com.bringyour.sdk.Sdk
+import java.text.DateFormat
+import java.util.Date
+import java.util.Locale
 
 /**
  * Why the server did not prepare an inline Stripe purchase
@@ -16,6 +19,18 @@ sealed interface StripeSheetFailure {
      * values, empty from an older server) and its words.
      */
     data class Refused(val code: String, val words: String) : StripeSheetFailure
+
+    /**
+     * The free trial was started too often (Sdk.StripeRefusedStartLineTrial): when it can
+     * be started again. Nothing was charged, and the account keeps its trial.
+     */
+    data class TrialLimit(val retryAtMillis: Long) : StripeSheetFailure
+
+    /**
+     * Too many card purchases were started, with a free trial or without one
+     * (Sdk.StripeRefusedStartLineGeneral): when to try again. Nothing was charged.
+     */
+    data class PurchaseLimit(val retryAtMillis: Long) : StripeSheetFailure
 
     /**
      * No answer: the sdk's kind of the call's error (Sdk.ApiErrorKind*), never
@@ -72,6 +87,11 @@ object CheckoutRefusal {
     // without the native sdk
     const val CARD_DECLINED = Sdk.PurchaseErrorCodeCardDeclined
 
+    // a yearly trial that didn't start (owner 2026-12-22): its card or its account
+    // already had one, or the way to pay is no card. Nothing was charged
+    const val TRIAL_USED = Sdk.PurchaseErrorCodeTrialUsed
+    const val TRIAL_NEEDS_CARD = Sdk.PurchaseErrorCodeTrialNeedsCard
+
     /** The payment certainly failed and nothing was charged. */
     @StringRes
     val notChargedLine: Int = R.string.payment_failed_not_charged
@@ -110,14 +130,23 @@ object CheckoutRefusal {
 
     /**
      * The error text for [failure]. [screenLine] is the screen's own line
-     * ([notChargedLine] for a start), and [text] reads a string resource.
+     * ([notChargedLine] for a start), [locale] the reader's, and [text] reads a string
+     * resource with its arguments.
      */
-    fun message(failure: StripeSheetFailure, screenLine: String, text: (Int) -> String): String =
+    fun message(failure: StripeSheetFailure, screenLine: String, locale: Locale, text: (Int, Array<out Any>) -> String): String =
         when (failure) {
-            is StripeSheetFailure.Refused -> refusedMessage(failure.code, failure.words, screenLine, text)
+            is StripeSheetFailure.Refused -> refusedMessage(failure.code, failure.words, screenLine) { id -> text(id, emptyArray()) }
+            is StripeSheetFailure.TrialLimit ->
+                text(R.string.trial_refused_try_after, arrayOf(retryTime(failure.retryAtMillis, locale)))
+            is StripeSheetFailure.PurchaseLimit ->
+                text(R.string.purchase_refused_try_after, arrayOf(retryTime(failure.retryAtMillis, locale)))
             // busy or sign in again by the sdk's kind, else that nothing was charged
-            is StripeSheetFailure.NoAnswer -> text(startFailedLine(failure.errorKind))
+            is StripeSheetFailure.NoAnswer -> text(startFailedLine(failure.errorKind), emptyArray())
         }
+
+    /** When a refused start can be tried again, in the reader's own time and language. */
+    fun retryTime(millis: Long, locale: Locale): String =
+        DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, locale).format(Date(millis))
 
     /**
      * The line for a start (a sheet's or a crypto invoice's) whose call failed,
@@ -134,6 +163,27 @@ object CheckoutRefusal {
             line != null -> text(line)
             code == INVALID_REQUEST || code == START_FAILED -> screenLine
             else -> withWords(screenLine, words)
+        }
+    }
+
+    /**
+     * The error text for a card purchase the server refused when it was reported.
+     * The person has paid, so a refusal without a line of its own doesn't say
+     * whether the money comes back. A trial that didn't start took none, and the
+     * server's words say so: they stand alone where [StripePurchaseRefusal.trialKey]
+     * has no line.
+     */
+    fun reportRefusedMessage(refusal: StripePurchaseRefusal, text: (Int) -> String): String {
+        val trialLine = when (refusal.trialKey) {
+            "checkout_error_trial_used_card" -> R.string.checkout_error_trial_used_card
+            "checkout_error_trial_used_account" -> R.string.checkout_error_trial_used_account
+            else -> null
+        }
+        return when {
+            trialLine != null -> text(trialLine)
+            refusal.code == TRIAL_USED || refusal.code == TRIAL_NEEDS_CARD ->
+                refusal.words.ifEmpty { text(notChargedLine) }
+            else -> refusedMessage(refusal.code, refusal.words, text(outcomeUnknownLine), text)
         }
     }
 

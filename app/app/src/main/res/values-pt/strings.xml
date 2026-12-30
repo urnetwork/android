@@ -1238,7 +1238,7 @@
     <string name="plan_account_name">Conta: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Cobrado mensalmente · cancele quando quiser</string>
     <string name="plan_billed_yearly_price_for_country">Cobrado uma vez por ano · preço para %1$s</string>
-    <string name="plan_change_bank_confirm">O seu banco quer confirmar este pagamento. Conclua no navegador e depois volte aqui.</string>
+    <string name="plan_change_bank_confirm">Conclua este pagamento no navegador e depois volte aqui.</string>
     <string name="plan_change_credit">Descontámos %1$s pelos dias não utilizados do seu mês.</string>
     <string name="plan_change_pay">Pagar %1$s</string>
     <string name="plan_change_to_pay_today">A pagar hoje: %1$s</string>
@@ -1248,7 +1248,6 @@
     <string name="plan_price_per_year">%1$s/ano</string>
     <string name="plan_skip_trial_pay_now">Saltar o teste e pagar agora</string>
     <string name="plan_terms_first_year_billed_today">%1$s cobrados hoje pelo primeiro ano, depois %2$s/ano. Cancele quando quiser.</string>
-    <string name="plan_terms_first_year_price">%1$s no primeiro ano, depois %2$s/ano. Cancele quando quiser.</string>
     <string name="plan_terms_yearly_billed_today">%1$s cobrados hoje, depois todo ano. Cancele quando quiser.</string>
     <string name="please_try_again">Por favor, tente novamente.</string>
     <string name="please_wait">Aguarde alguns minutos e tente novamente.</string>
@@ -1388,6 +1387,7 @@
     <string name="purchase_found_confirming_your_plan">Compra encontrada. A confirmar o seu plano — vai ser atualizado automaticamente.</string>
     <string name="purchase_pending_body">A sua compra está a aguardar aprovação. O UR Pro será ativado automaticamente assim que for concluída — não precisa de comprar novamente.</string>
     <string name="purchase_pending_title">Quase lá.</string>
+    <string name="purchase_refused_try_after">Demasiadas tentativas. Pode tentar novamente depois de %1$s. Nada foi cobrado.</string>
     <string name="qr_code_not_found">Não foi encontrado nenhum código QR na imagem.</string>
     <string name="ranked_networks_count">%1$s redes classificadas</string>
     <string name="ready_to_connect">Pronto para conectar</string>
@@ -1891,6 +1891,13 @@
     <string name="trial_needs_card_body">Isto não é um cartão, por isso não iniciámos o teste grátis. Nada foi cobrado. Quer subscrever agora?</string>
     <string name="trial_needs_card_title">O teste grátis precisa de um cartão</string>
     <string name="trial_question_not_now_notice">Nada foi cobrado. Tem o plano gratuito.</string>
+    <string name="trial_refused_pay_charge">Se pagar agora, são cobrados %1$s hoje e depois todos os anos.</string>
+    <string name="trial_refused_pay_charge_offer">Se pagar agora, são cobrados %1$s hoje pelo primeiro ano e depois %2$s todos os anos.</string>
+    <string name="trial_refused_pay_now">Pagar %1$s agora</string>
+    <string name="trial_refused_pay_time">Pode iniciar novamente o teste grátis depois de %1$s.</string>
+    <string name="trial_refused_pay_title">Pagar %1$s hoje, sem o teste grátis?</string>
+    <string name="trial_refused_try_after">O teste grátis foi iniciado demasiadas vezes nas últimas 24 horas. Pode iniciá-lo novamente depois de %1$s. Nada foi cobrado e continua a ter o seu teste grátis.</string>
+    <string name="trial_refused_wait">Esperar pelo teste grátis</string>
     <string name="trial_reminder_body">Nessa data, o UR Pro é renovado. Pode cancelar a qualquer momento antes disso.</string>
     <string name="trial_reminder_body_monthly">Depois, o UR Pro é renovado pelo preço de %1$s por mês. Pode cancelar a qualquer momento antes disso.</string>
     <string name="trial_reminder_body_yearly">Depois, o UR Pro é renovado pelo preço de %1$s por ano. Pode cancelar a qualquer momento antes disso.</string>

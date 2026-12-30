@@ -1238,7 +1238,7 @@
     <string name="plan_account_name">アカウント：%1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">月ごとに請求 · いつでもキャンセル可</string>
     <string name="plan_billed_yearly_price_for_country">年1回請求 · %1$s向け価格</string>
-    <string name="plan_change_bank_confirm">ご利用の銀行がこのお支払いの確認を求めています。ブラウザーで手続きを完了してから、ここに戻ってください。</string>
+    <string name="plan_change_bank_confirm">ブラウザーでこのお支払いを完了してから、ここに戻ってください。</string>
     <string name="plan_change_credit">今月分の未使用日数に対して %1$s を差し引きました。</string>
     <string name="plan_change_pay">%1$s を支払う</string>
     <string name="plan_change_to_pay_today">本日のお支払い額: %1$s</string>
@@ -1248,7 +1248,6 @@
     <string name="plan_price_per_year">%1$s/年</string>
     <string name="plan_skip_trial_pay_now">トライアルなしで今すぐ支払う</string>
     <string name="plan_terms_first_year_billed_today">最初の 1 年分として本日 %1$s を請求し、その後は %2$s/年。いつでもキャンセルできます。</string>
-    <string name="plan_terms_first_year_price">最初の 1 年は %1$s、その後は %2$s/年。いつでもキャンセルできます。</string>
     <string name="plan_terms_yearly_billed_today">本日 %1$s を請求し、以降は毎年請求します。いつでもキャンセルできます。</string>
     <string name="please_try_again">もう一度お試しください。</string>
     <string name="please_wait">しばらく待ってから再試行してください。</string>
@@ -1388,6 +1387,7 @@
     <string name="purchase_found_confirming_your_plan">購入が見つかりました。プランを確認しています。自動的に更新されます。</string>
     <string name="purchase_pending_body">購入は承認待ちです。承認されると UR Pro が自動的に有効になります。再度購入する必要はありません。</string>
     <string name="purchase_pending_title">あと少しです。</string>
+    <string name="purchase_refused_try_after">試行回数が多すぎます。%1$s以降にもう一度お試しいただけます。料金は請求されていません。</string>
     <string name="qr_code_not_found">画像から QR コードが見つかりませんでした。</string>
     <string name="ranked_networks_count">ランク付けされたネットワーク %1$s</string>
     <string name="ready_to_connect">接続準備完了</string>
@@ -1891,6 +1891,13 @@
     <string name="trial_needs_card_body">これはカードではないため、無料トライアルは開始していません。料金は請求されていません。今すぐ購読しますか？</string>
     <string name="trial_needs_card_title">無料トライアルにはカードが必要です</string>
     <string name="trial_question_not_now_notice">料金は請求されていません。現在は無料プランをご利用中です。</string>
+    <string name="trial_refused_pay_charge">今すぐ支払うと、本日 %1$s が請求され、以降は毎年請求されます。</string>
+    <string name="trial_refused_pay_charge_offer">今すぐ支払うと、最初の 1 年分として本日 %1$s が請求され、以降は毎年 %2$s が請求されます。</string>
+    <string name="trial_refused_pay_now">今すぐ %1$s を支払う</string>
+    <string name="trial_refused_pay_time">無料トライアルは%1$s以降にもう一度開始できます。</string>
+    <string name="trial_refused_pay_title">無料トライアルなしで本日 %1$s を支払いますか？</string>
+    <string name="trial_refused_try_after">過去24時間に無料トライアルを開始した回数が多すぎます。%1$s以降にもう一度開始できます。料金は請求されておらず、無料トライアルは引き続きご利用いただけます。</string>
+    <string name="trial_refused_wait">無料トライアルを待つ</string>
     <string name="trial_reminder_body">その時点で UR Pro が更新されます。それまではいつでもキャンセルできます。</string>
     <string name="trial_reminder_body_monthly">その後、UR Pro は月額 %1$s で更新されます。それまではいつでもキャンセルできます。</string>
     <string name="trial_reminder_body_yearly">その後、UR Pro は年額 %1$s で更新されます。それまではいつでもキャンセルできます。</string>

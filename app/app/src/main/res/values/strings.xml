@@ -1253,7 +1253,7 @@
     <string name="plan_account_name">Account: %1$s</string>
     <string name="plan_billed_monthly_cancel_anytime">Billed monthly · cancel anytime</string>
     <string name="plan_billed_yearly_price_for_country">Billed once a year · price for %1$s</string>
-    <string name="plan_change_bank_confirm">Your bank wants to confirm this payment. Finish it in the browser, then come back here.</string>
+    <string name="plan_change_bank_confirm">Finish this payment in the browser, then come back here.</string>
     <string name="plan_change_credit">We took off %1$s for the unused days of your month.</string>
     <string name="plan_change_pay">Pay %1$s</string>
     <string name="plan_change_to_pay_today">To pay today: %1$s</string>
@@ -1263,7 +1263,6 @@
     <string name="plan_price_per_year">%1$s/year</string>
     <string name="plan_skip_trial_pay_now">Skip the trial and pay now</string>
     <string name="plan_terms_first_year_billed_today">%1$s billed today for your first year, then %2$s/year. Cancel anytime.</string>
-    <string name="plan_terms_first_year_price">%1$s for your first year, then %2$s/year. Cancel anytime.</string>
     <string name="plan_terms_yearly_billed_today">%1$s billed today, then every year. Cancel anytime.</string>
     <string name="please_try_again">Please try again.</string>
     <string name="please_wait">Please wait a few minutes and try again.</string>
@@ -1403,6 +1402,7 @@
     <string name="purchase_found_confirming_your_plan">Purchase found. Confirming your plan — it will update automatically.</string>
     <string name="purchase_pending_body">Your purchase is waiting for approval. UR Pro will turn on by itself once it goes through — there\'s no need to buy again.</string>
     <string name="purchase_pending_title">Almost there.</string>
+    <string name="purchase_refused_try_after">Too many attempts. You can try again after %1$s. Nothing was charged.</string>
     <string name="qr_code_not_found">No QR code was found in the image.</string>
     <string name="ranked_networks_count">%1$s ranked networks</string>
     <string name="ready_to_connect">Ready to connect</string>
@@ -1910,6 +1910,13 @@
     <string name="trial_needs_card_body">This isn\'t a card, so we didn\'t start a free trial. Nothing was charged. Do you want to subscribe now?</string>
     <string name="trial_needs_card_title">Free trials need a card</string>
     <string name="trial_question_not_now_notice">Nothing was charged. You\'re on the free plan.</string>
+    <string name="trial_refused_pay_charge">If you pay now, %1$s is charged today, then every year.</string>
+    <string name="trial_refused_pay_charge_offer">If you pay now, %1$s is charged today for the first year, then %2$s every year.</string>
+    <string name="trial_refused_pay_now">Pay %1$s now</string>
+    <string name="trial_refused_pay_time">You can start the free trial again after %1$s.</string>
+    <string name="trial_refused_pay_title">Pay %1$s today, without the free trial?</string>
+    <string name="trial_refused_try_after">The free trial was started too many times in the last 24 hours. You can start it again after %1$s. Nothing was charged, and you still have your free trial.</string>
+    <string name="trial_refused_wait">Wait for the free trial</string>
     <string name="trial_reminder_body">UR Pro renews then. You can cancel anytime before then.</string>
     <string name="trial_reminder_body_monthly">UR Pro then renews at %1$s per month. You can cancel anytime before then.</string>
     <string name="trial_reminder_body_yearly">UR Pro then renews at %1$s per year. You can cancel anytime before then.</string>
