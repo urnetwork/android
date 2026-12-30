@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Bất kỳ</string>
     <string name="advanced_carrier_note">Trước tiên cần có dữ liệu nhà mạng của từng nhà cung cấp.</string>
     <string name="advanced_chip_carrier">Nhà mạng: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Vị trí lân cận đang tắt</string>
     <string name="advanced_chip_post_quantum_off">Hậu lượng tử đang tắt</string>
     <string name="advanced_chip_providers">%1$d–%2$d nhà cung cấp</string>
     <string name="advanced_chip_residential_only">Chỉ dân cư</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Hoạt động khi bạn đang kết nối với một vị trí.</string>
     <string name="advanced_new_address_rate_limited">Bạn có thể nhận địa chỉ mới mỗi phút một lần và tối đa 60 lần mỗi ngày. Hãy thử lại sau.</string>
     <string name="advanced_new_address_unconfirmed">Chúng tôi không thể xác nhận rằng địa chỉ đã đổi.</string>
+    <string name="advanced_no_location_supply">Hiện không có nhà cung cấp nào khả dụng ở đây.</string>
     <string name="advanced_no_residential_supply">Hiện không có điểm thoát dân cư nào ở đây.</string>
     <string name="advanced_no_unique_supply">Hiện không có điểm thoát riêng biệt nào ở đây.</string>
     <string name="advanced_providers_note">Web và Phát trực tuyến dùng cả hai. Tự động chỉ dùng mức tối đa.</string>
@@ -1067,6 +1069,7 @@
     <string name="manage_devices_help">Mỗi thiết bị hoặc proxy đang kết nối dùng một chỗ trong gói của bạn. Hãy xóa cái bạn không còn dùng để giải phóng chỗ.</string>
     <string name="manage_devices_last_seen">Lần cuối: %1$s</string>
     <string name="manage_devices_load_failed">Không thể tải thiết bị của bạn.</string>
+    <string name="manage_devices_newest_only">Bạn có quá nhiều thiết bị và nhà cung cấp nên không thể liệt kê hết. Đây là các thiết bị mới nhất của bạn; nhà cung cấp không được hiển thị.</string>
     <string name="manage_devices_proxy">Proxy được lưu trữ</string>
     <string name="manage_devices_remove_failed">Không thể xóa thiết bị. Hãy thử lại.</string>
     <string name="manage_devices_remove_title">Xóa thiết bị này?</string>
@@ -1922,6 +1925,8 @@
     <string name="usdc_solana_network_only">Chỉ gửi USDC trên mạng Solana. USDC gửi trên mạng khác sẽ không đến nơi.</string>
     <string name="use_extender_settings">Dùng cài đặt bộ mở rộng</string>
     <string name="use_most_stable_provider">Sử dụng nhà cung cấp ổn định nhất</string>
+    <string name="use_nearby_locations">Dùng vị trí lân cận</string>
+    <string name="use_nearby_locations_note">Nếu không có nhà cung cấp nào khả dụng ở nơi bạn chọn, kết nối qua nhà cung cấp trong cùng khu vực hoặc quốc gia.</string>
     <string name="use_on_tv_console_router">Dùng trên TV, máy chơi game hoặc router</string>
     <string name="use_on_tv_console_router_note">Mở ur.io trong trình duyệt của bạn. WireGuard, OpenVPN và SOCKS cần gói Pro; HTTPS thì không.</string>
     <string name="used_data_key">Đã dùng</string>

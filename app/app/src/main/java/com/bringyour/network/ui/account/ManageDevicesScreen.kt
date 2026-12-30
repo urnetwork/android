@@ -454,6 +454,19 @@ private fun ManageDevicesList(
                         )
                     }
                 }
+                if (ui.newestDevicesOnly) {
+                    item(key = "newest-only") {
+                        Text(
+                            stringResource(id = R.string.manage_devices_newest_only),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 8.dp)
+                                .testTag("acceptance.manage_devices_newest_only")
+                        )
+                    }
+                }
                 items(ui.devices, key = { it.clientId }) { device ->
                     Column {
                         ManagedDeviceRow(

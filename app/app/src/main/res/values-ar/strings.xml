@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">أي مشغّل</string>
     <string name="advanced_carrier_note">يحتاج أولًا إلى بيانات المشغّل لكل مزود.</string>
     <string name="advanced_chip_carrier">المشغّل: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">المواقع القريبة متوقفة</string>
     <string name="advanced_chip_post_quantum_off">ما بعد الكمومي متوقف</string>
     <string name="advanced_chip_providers">المزوّدون: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">سكنية فقط</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">يعمل أثناء اتصالك بموقع.</string>
     <string name="advanced_new_address_rate_limited">يمكنك الحصول على عنوان جديد مرة في الدقيقة وحتى 60 مرة في اليوم. حاول مرة أخرى لاحقًا.</string>
     <string name="advanced_new_address_unconfirmed">تعذّر علينا تأكيد تغيّر العنوان.</string>
+    <string name="advanced_no_location_supply">لا يتوفر أي مزود هنا حاليًا.</string>
     <string name="advanced_no_residential_supply">لا تتوفر مخارج سكنية هنا حاليًا.</string>
     <string name="advanced_no_unique_supply">لا يتوفر مخرج فريد هنا حاليًا.</string>
     <string name="advanced_providers_note">يستخدم «الويب» و«البث» كلا الحدّين. ويستخدم «تلقائي» الحد الأقصى فقط.</string>
@@ -1067,6 +1069,7 @@
     <string name="manage_devices_help">يستخدم كل جهاز أو وكيل متصل مكانًا من خطتك. أزل ما لم تعد تستخدمه لتحرير مكانه.</string>
     <string name="manage_devices_last_seen">آخر ظهور: %1$s</string>
     <string name="manage_devices_load_failed">تعذّر تحميل أجهزتك.</string>
+    <string name="manage_devices_newest_only">عدد أجهزتك ومزوديك أكبر من أن يُعرض كاملًا. هذه أحدث أجهزتك، ولا يظهر المزودون هنا.</string>
     <string name="manage_devices_proxy">وكيل مستضاف</string>
     <string name="manage_devices_remove_failed">تعذّرت إزالة الجهاز. حاول مرة أخرى.</string>
     <string name="manage_devices_remove_title">إزالة هذا الجهاز؟</string>
@@ -1922,6 +1925,8 @@
     <string name="usdc_solana_network_only">أرسل USDC على شبكة Solana فقط. لن تصل عملات USDC المُرسَلة عبر أي شبكة أخرى.</string>
     <string name="use_extender_settings">استخدام إعدادات الموسّع</string>
     <string name="use_most_stable_provider">استخدام مزود الخدمة الأكثر استقرارًا</string>
+    <string name="use_nearby_locations">استخدام مواقع قريبة</string>
+    <string name="use_nearby_locations_note">إذا لم يتوفر أي مزود في المكان الذي اخترته، يتم الاتصال عبر مزود في المنطقة نفسها أو الدولة نفسها.</string>
     <string name="use_on_tv_console_router">استخدمه على تلفاز أو جهاز ألعاب أو موجّه</string>
     <string name="use_on_tv_console_router_note">يفتح ur.io في متصفحك. يتطلب WireGuard وOpenVPN وSOCKS اشتراك Pro، ولا يتطلبه HTTPS.</string>
     <string name="used_data_key">مستخدم</string>

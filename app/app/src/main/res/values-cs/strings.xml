@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Libovolný</string>
     <string name="advanced_carrier_note">Vyžaduje nejprve údaje o operátorovi u každého poskytovatele.</string>
     <string name="advanced_chip_carrier">Operátor: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Místa v okolí vypnuta</string>
     <string name="advanced_chip_post_quantum_off">Postkvantové vypnuto</string>
     <string name="advanced_chip_providers">Poskytovatelé: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Pouze rezidenční</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Funguje, když jste připojeni k lokalitě.</string>
     <string name="advanced_new_address_rate_limited">Novou adresu můžete získat jednou za minutu a nejvýše 60krát denně. Zkuste to později.</string>
     <string name="advanced_new_address_unconfirmed">Nepodařilo se potvrdit, že se adresa změnila.</string>
+    <string name="advanced_no_location_supply">Momentálně tu není k dispozici žádný poskytovatel.</string>
     <string name="advanced_no_residential_supply">Momentálně tu nejsou k dispozici žádné rezidenční výstupy.</string>
     <string name="advanced_no_unique_supply">Momentálně tu není k dispozici žádný unikátní výstup.</string>
     <string name="advanced_providers_note">Režimy Web a Streamování používají obě hodnoty. Režim Auto používá jen maximum.</string>
@@ -1067,6 +1069,7 @@
     <string name="manage_devices_help">Každé připojené zařízení nebo proxy zabírá jedno místo vašeho tarifu. Odeberte to, které už nepoužíváte, a uvolněte jeho místo.</string>
     <string name="manage_devices_last_seen">Naposledy viděno: %1$s</string>
     <string name="manage_devices_load_failed">Zařízení se nepodařilo načíst.</string>
+    <string name="manage_devices_newest_only">Máte příliš mnoho zařízení a poskytovatelů na to, aby se zobrazili všichni. Toto jsou vaše nejnovější zařízení; poskytovatelé se nezobrazují.</string>
     <string name="manage_devices_proxy">Hostovaná proxy</string>
     <string name="manage_devices_remove_failed">Zařízení se nepodařilo odebrat. Zkuste to znovu.</string>
     <string name="manage_devices_remove_title">Odebrat toto zařízení?</string>
@@ -1922,6 +1925,8 @@
     <string name="usdc_solana_network_only">USDC posílejte pouze v síti Solana. USDC odeslané v jiné síti nedorazí.</string>
     <string name="use_extender_settings">Použít nastavení extenderu</string>
     <string name="use_most_stable_provider">Používá nejstabilnějšího poskytovatele</string>
+    <string name="use_nearby_locations">Používat místa v okolí</string>
+    <string name="use_nearby_locations_note">Pokud na zvoleném místě není dostupný žádný poskytovatel, připojit se přes jiného ve stejném regionu nebo zemi.</string>
     <string name="use_on_tv_console_router">Použít na televizi, konzoli nebo routeru</string>
     <string name="use_on_tv_console_router_note">Otevře ur.io v prohlížeči. WireGuard, OpenVPN a SOCKS vyžadují Pro, HTTPS ne.</string>
     <string name="used_data_key">Použité</string>

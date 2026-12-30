@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Cualquiera</string>
     <string name="advanced_carrier_note">Primero necesita los datos de operador de cada proveedor.</string>
     <string name="advanced_chip_carrier">Operador: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Ubicaciones cercanas desactivadas</string>
     <string name="advanced_chip_post_quantum_off">Poscuántico desactivado</string>
     <string name="advanced_chip_providers">%1$d–%2$d proveedores</string>
     <string name="advanced_chip_residential_only">Solo residenciales</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Funciona mientras estás conectado a una ubicación.</string>
     <string name="advanced_new_address_rate_limited">Puedes obtener una dirección nueva una vez por minuto y hasta 60 veces al día. Vuelve a intentarlo más tarde.</string>
     <string name="advanced_new_address_unconfirmed">No pudimos confirmar que la dirección haya cambiado.</string>
+    <string name="advanced_no_location_supply">Ahora no hay ningún proveedor disponible aquí.</string>
     <string name="advanced_no_residential_supply">Ahora no hay salidas residenciales disponibles aquí.</string>
     <string name="advanced_no_unique_supply">Ahora no hay ninguna salida única disponible aquí.</string>
     <string name="advanced_providers_note">Web y Streaming usan ambos. Automático usa solo el máximo.</string>
@@ -1067,6 +1069,7 @@
     <string name="manage_devices_help">Cada dispositivo o proxy conectado ocupa un lugar de tu plan. Quita el que ya no uses para liberar su lugar.</string>
     <string name="manage_devices_last_seen">Visto por última vez: %1$s</string>
     <string name="manage_devices_load_failed">No se pudieron cargar tus dispositivos.</string>
+    <string name="manage_devices_newest_only">Tienes demasiados dispositivos y proveedores para mostrarlos todos. Estos son tus dispositivos más nuevos; los proveedores no se muestran.</string>
     <string name="manage_devices_proxy">Proxy alojado</string>
     <string name="manage_devices_remove_failed">No se pudo quitar el dispositivo. Vuelve a intentarlo.</string>
     <string name="manage_devices_remove_title">¿Quitar este dispositivo?</string>
@@ -1922,6 +1925,8 @@
     <string name="usdc_solana_network_only">Envía USDC solo por la red Solana. Los USDC enviados por cualquier otra red no llegarán.</string>
     <string name="use_extender_settings">Usar la configuración del extensor</string>
     <string name="use_most_stable_provider">Usa el proveedor más estable</string>
+    <string name="use_nearby_locations">Usar ubicaciones cercanas</string>
+    <string name="use_nearby_locations_note">Si no hay ningún proveedor disponible en el lugar que elegiste, conectar a través de uno de la misma región o del mismo país.</string>
     <string name="use_on_tv_console_router">Usar en una TV, consola o router</string>
     <string name="use_on_tv_console_router_note">Abre ur.io en tu navegador. WireGuard, OpenVPN y SOCKS requieren Pro; HTTPS no.</string>
     <string name="used_data_key">Usado</string>

@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">هر کدام</string>
     <string name="advanced_carrier_note">ابتدا به داده‌های اپراتور هر ارائه‌دهنده نیاز دارد.</string>
     <string name="advanced_chip_carrier">اپراتور: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">مکان‌های نزدیک خاموش</string>
     <string name="advanced_chip_post_quantum_off">پساکوانتومی خاموش</string>
     <string name="advanced_chip_providers">%1$d–%2$d ارائه‌دهنده</string>
     <string name="advanced_chip_residential_only">فقط خانگی</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">وقتی به یک مکان وصل هستید کار می‌کند.</string>
     <string name="advanced_new_address_rate_limited">می‌توانید هر دقیقه یک بار و حداکثر ۶۰ بار در روز آدرس جدید بگیرید. بعداً دوباره امتحان کنید.</string>
     <string name="advanced_new_address_unconfirmed">نتوانستیم تأیید کنیم که آدرس تغییر کرده است.</string>
+    <string name="advanced_no_location_supply">در حال حاضر هیچ ارائه‌دهنده‌ای اینجا در دسترس نیست.</string>
     <string name="advanced_no_residential_supply">در حال حاضر هیچ خروجی خانگی‌ای اینجا در دسترس نیست.</string>
     <string name="advanced_no_unique_supply">در حال حاضر هیچ خروجی منحصربه‌فردی اینجا در دسترس نیست.</string>
     <string name="advanced_providers_note">«وب» و «استریم» از هر دو استفاده می‌کنند. «خودکار» فقط از حداکثر استفاده می‌کند.</string>
@@ -1067,6 +1069,7 @@
     <string name="manage_devices_help">هر دستگاه یا پروکسی متصل، یکی از جایگاه‌های طرح شما را اشغال می‌کند. موردی را که دیگر از آن استفاده نمی‌کنید حذف کنید تا جایگاهش آزاد شود.</string>
     <string name="manage_devices_last_seen">آخرین فعالیت: %1$s</string>
     <string name="manage_devices_load_failed">دستگاه‌های شما بارگذاری نشد.</string>
+    <string name="manage_devices_newest_only">تعداد دستگاه‌ها و ارائه‌دهندگان شما بیشتر از آن است که همه نمایش داده شوند. این‌ها جدیدترین دستگاه‌های شما هستند؛ ارائه‌دهندگان نمایش داده نمی‌شوند.</string>
     <string name="manage_devices_proxy">پروکسی میزبانی‌شده</string>
     <string name="manage_devices_remove_failed">حذف دستگاه ممکن نشد. دوباره امتحان کنید.</string>
     <string name="manage_devices_remove_title">این دستگاه حذف شود؟</string>
@@ -1922,6 +1925,8 @@
     <string name="usdc_solana_network_only">USDC را فقط در شبکهٔ Solana ارسال کنید. هر مقدار USDC که در شبکهٔ دیگری ارسال شود، به مقصد نمی‌رسد.</string>
     <string name="use_extender_settings">استفاده از تنظیمات گسترش‌دهنده</string>
     <string name="use_most_stable_provider">از پایدارترین ارائه‌دهنده استفاده می‌شود</string>
+    <string name="use_nearby_locations">استفاده از مکان‌های نزدیک</string>
+    <string name="use_nearby_locations_note">اگر در مکانی که انتخاب کرده‌اید هیچ ارائه‌دهنده‌ای در دسترس نباشد، اتصال از طریق ارائه‌دهنده‌ای در همان منطقه یا کشور برقرار می‌شود.</string>
     <string name="use_on_tv_console_router">استفاده روی تلویزیون، کنسول یا روتر</string>
     <string name="use_on_tv_console_router_note">سایت ur.io را در مرورگر شما باز می‌کند. برای WireGuard، OpenVPN و SOCKS به Pro نیاز دارید، اما برای HTTPS نه.</string>
     <string name="used_data_key">مصرف‌شده</string>

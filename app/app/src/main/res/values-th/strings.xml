@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">ทั้งหมด</string>
     <string name="advanced_carrier_note">ต้องมีข้อมูลเครือข่ายมือถือของผู้ให้บริการแต่ละรายก่อน</string>
     <string name="advanced_chip_carrier">เครือข่ายมือถือ: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">ตำแหน่งใกล้เคียงปิดอยู่</string>
     <string name="advanced_chip_post_quantum_off">โพสต์ควอนตัมปิดอยู่</string>
     <string name="advanced_chip_providers">ผู้ให้บริการ %1$d–%2$d ราย</string>
     <string name="advanced_chip_residential_only">เฉพาะที่อยู่อาศัย</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">ใช้ได้ขณะที่คุณเชื่อมต่อกับตำแหน่งที่ตั้ง</string>
     <string name="advanced_new_address_rate_limited">คุณขอที่อยู่ใหม่ได้นาทีละหนึ่งครั้ง และสูงสุดวันละ 60 ครั้ง โปรดลองอีกครั้งในภายหลัง</string>
     <string name="advanced_new_address_unconfirmed">เรายืนยันไม่ได้ว่าที่อยู่เปลี่ยนแล้ว</string>
+    <string name="advanced_no_location_supply">ขณะนี้ไม่มีผู้ให้บริการที่พร้อมใช้งานที่นี่</string>
     <string name="advanced_no_residential_supply">ขณะนี้ไม่มีทางออกแบบที่อยู่อาศัยให้ใช้ที่นี่</string>
     <string name="advanced_no_unique_supply">ขณะนี้ไม่มีทางออกที่ไม่ซ้ำให้ใช้ที่นี่</string>
     <string name="advanced_providers_note">โหมดเว็บและสตรีมมิงใช้ทั้งสองค่า โหมดอัตโนมัติใช้เฉพาะค่าสูงสุด</string>
@@ -1067,6 +1069,7 @@
     <string name="manage_devices_help">อุปกรณ์หรือพร็อกซีที่เชื่อมต่ออยู่แต่ละรายการใช้ช่องหนึ่งในแพ็กเกจของคุณ นำรายการที่ไม่ได้ใช้แล้วออกเพื่อเพิ่มช่องว่าง</string>
     <string name="manage_devices_last_seen">เห็นล่าสุด: %1$s</string>
     <string name="manage_devices_load_failed">โหลดอุปกรณ์ของคุณไม่ได้</string>
+    <string name="manage_devices_newest_only">คุณมีอุปกรณ์และผู้ให้บริการมากเกินกว่าจะแสดงได้ทั้งหมด รายการนี้คืออุปกรณ์ใหม่ล่าสุดของคุณ โดยไม่แสดงผู้ให้บริการ</string>
     <string name="manage_devices_proxy">พร็อกซีที่โฮสต์ไว้</string>
     <string name="manage_devices_remove_failed">นำอุปกรณ์ออกไม่ได้ ลองอีกครั้ง</string>
     <string name="manage_devices_remove_title">นำอุปกรณ์นี้ออกไหม</string>
@@ -1922,6 +1925,8 @@
     <string name="usdc_solana_network_only">ส่ง USDC บนเครือข่าย Solana เท่านั้น USDC ที่ส่งบนเครือข่ายอื่นจะไม่เข้าบัญชี</string>
     <string name="use_extender_settings">ใช้การตั้งค่าตัวขยาย</string>
     <string name="use_most_stable_provider">ใช้ผู้ให้บริการที่เสถียรที่สุด</string>
+    <string name="use_nearby_locations">ใช้ตำแหน่งใกล้เคียง</string>
+    <string name="use_nearby_locations_note">หากไม่มีผู้ให้บริการที่พร้อมใช้งานในสถานที่ที่คุณเลือก ให้เชื่อมต่อผ่านผู้ให้บริการในภูมิภาคหรือประเทศเดียวกัน</string>
     <string name="use_on_tv_console_router">ใช้บนทีวี คอนโซล หรือเราเตอร์</string>
     <string name="use_on_tv_console_router_note">เปิด ur.io ในเบราว์เซอร์ของคุณ WireGuard, OpenVPN และ SOCKS ต้องใช้ Pro ส่วน HTTPS ไม่ต้อง</string>
     <string name="used_data_key">ใช้แล้ว</string>

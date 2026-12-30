@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">Yoyote</string>
     <string name="advanced_carrier_note">Inahitaji kwanza data ya kampuni ya simu ya kila mtoa huduma.</string>
     <string name="advanced_chip_carrier">Kampuni ya simu: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Maeneo ya karibu yamezimwa</string>
     <string name="advanced_chip_post_quantum_off">Baada ya kwantamu imezimwa</string>
     <string name="advanced_chip_providers">Watoa huduma %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Makazi pekee</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">Hufanya kazi ukiwa umeunganishwa kwenye eneo.</string>
     <string name="advanced_new_address_rate_limited">Unaweza kupata anwani mpya mara moja kwa dakika na hadi mara 60 kwa siku. Jaribu tena baadaye.</string>
     <string name="advanced_new_address_unconfirmed">Hatukuweza kuthibitisha kwamba anwani ilibadilika.</string>
+    <string name="advanced_no_location_supply">Hakuna mtoa huduma anayepatikana hapa kwa sasa.</string>
     <string name="advanced_no_residential_supply">Hakuna njia za kutoka za makazi zinazopatikana hapa kwa sasa.</string>
     <string name="advanced_no_unique_supply">Hakuna njia ya kipekee ya kutoka inayopatikana hapa kwa sasa.</string>
     <string name="advanced_providers_note">\"Wavuti\" na \"Utiririshaji\" hutumia zote mbili. \"Moja kwa moja\" hutumia idadi ya juu pekee.</string>
@@ -1067,6 +1069,7 @@
     <string name="manage_devices_help">Kila kifaa au proksi iliyounganishwa hutumia nafasi moja ya mpango wako. Ondoa usichokitumia tena ili kuachilia nafasi yake.</string>
     <string name="manage_devices_last_seen">Ilionekana mwisho: %1$s</string>
     <string name="manage_devices_load_failed">Imeshindwa kupakia vifaa vyako.</string>
+    <string name="manage_devices_newest_only">Una vifaa na watoa huduma wengi mno kuweza kuorodheshwa wote. Hivi ni vifaa vyako vipya zaidi; watoa huduma hawaonyeshwi.</string>
     <string name="manage_devices_proxy">Proksi iliyopangishwa</string>
     <string name="manage_devices_remove_failed">Imeshindwa kuondoa kifaa. Jaribu tena.</string>
     <string name="manage_devices_remove_title">Ondoa kifaa hiki?</string>
@@ -1922,6 +1925,8 @@
     <string name="usdc_solana_network_only">Tuma USDC kwenye mtandao wa Solana pekee. USDC zilizotumwa kwenye mtandao mwingine hazitafika.</string>
     <string name="use_extender_settings">Tumia mipangilio ya kipanuzi</string>
     <string name="use_most_stable_provider">Hutumia mtoa huduma thabiti zaidi</string>
+    <string name="use_nearby_locations">Tumia maeneo ya karibu</string>
+    <string name="use_nearby_locations_note">Ikiwa hakuna mtoa huduma anayepatikana mahali ulipochagua, unganisha kupitia mwingine katika mkoa uleule au nchi ileile.</string>
     <string name="use_on_tv_console_router">Tumia kwenye TV, konsoli au ruta</string>
     <string name="use_on_tv_console_router_note">Hufungua ur.io kwenye kivinjari chako. WireGuard, OpenVPN na SOCKS zinahitaji Pro; HTTPS haihitaji.</string>
     <string name="used_data_key">Imetumika</string>

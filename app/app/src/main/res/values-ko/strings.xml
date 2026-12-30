@@ -32,6 +32,7 @@
     <string name="advanced_carrier_any">전체</string>
     <string name="advanced_carrier_note">먼저 각 제공자의 통신사 정보가 필요합니다.</string>
     <string name="advanced_chip_carrier">통신사: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">가까운 위치 꺼짐</string>
     <string name="advanced_chip_post_quantum_off">포스트 양자 꺼짐</string>
     <string name="advanced_chip_providers">제공자 %1$d~%2$d개</string>
     <string name="advanced_chip_residential_only">주거용만</string>
@@ -54,6 +55,7 @@
     <string name="advanced_new_address_not_connected">위치에 연결되어 있을 때 사용할 수 있습니다.</string>
     <string name="advanced_new_address_rate_limited">새 주소는 1분에 한 번, 하루 최대 60번까지 받을 수 있습니다. 나중에 다시 시도하세요.</string>
     <string name="advanced_new_address_unconfirmed">주소가 변경되었는지 확인하지 못했습니다.</string>
+    <string name="advanced_no_location_supply">지금은 이곳에서 사용할 수 있는 제공자가 없습니다.</string>
     <string name="advanced_no_residential_supply">지금은 이곳에서 사용할 수 있는 주거용 출구가 없습니다.</string>
     <string name="advanced_no_unique_supply">지금은 이곳에서 사용할 수 있는 고유 출구가 없습니다.</string>
     <string name="advanced_providers_note">\'웹\'과 \'스트리밍\'은 둘 다 사용하고, \'자동\'은 최대 수만 사용합니다.</string>
@@ -1067,6 +1069,7 @@
     <string name="manage_devices_help">연결된 기기나 프록시는 각각 요금제의 자리를 하나씩 사용합니다. 더 이상 사용하지 않는 것을 제거하면 자리가 비워집니다.</string>
     <string name="manage_devices_last_seen">마지막 확인: %1$s</string>
     <string name="manage_devices_load_failed">기기를 불러오지 못했습니다.</string>
+    <string name="manage_devices_newest_only">기기와 제공업체가 너무 많아 모두 표시할 수 없습니다. 여기에는 가장 새로운 기기가 표시되며, 제공업체는 표시되지 않습니다.</string>
     <string name="manage_devices_proxy">호스팅 프록시</string>
     <string name="manage_devices_remove_failed">기기를 제거하지 못했습니다. 다시 시도하세요.</string>
     <string name="manage_devices_remove_title">이 기기를 제거할까요?</string>
@@ -1922,6 +1925,8 @@
     <string name="usdc_solana_network_only">USDC는 Solana 네트워크로만 보내세요. 다른 네트워크로 보낸 USDC는 도착하지 않습니다.</string>
     <string name="use_extender_settings">익스텐더 설정 사용</string>
     <string name="use_most_stable_provider">가장 안정적인 제공업체를 사용합니다</string>
+    <string name="use_nearby_locations">가까운 위치 사용</string>
+    <string name="use_nearby_locations_note">선택한 곳에 사용할 수 있는 제공자가 없으면 같은 지역이나 같은 국가의 제공자를 통해 연결합니다.</string>
     <string name="use_on_tv_console_router">TV, 게임 콘솔 또는 라우터에서 사용</string>
     <string name="use_on_tv_console_router_note">브라우저에서 ur.io를 엽니다. WireGuard, OpenVPN, SOCKS는 Pro가 필요하며 HTTPS는 필요하지 않습니다.</string>
     <string name="used_data_key">사용됨</string>
