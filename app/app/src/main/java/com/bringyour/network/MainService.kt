@@ -1746,7 +1746,7 @@ private fun createPacketFlow(
  * only forwards it. excludeRoute builds the IpPrefix the builder takes, and
  * allowFamily maps the family onto AF_INET or AF_INET6.
  */
-private class VpnServiceTunnelBuilder(private val builder: VpnService.Builder) : VpnTunnelBuilder {
+internal class VpnServiceTunnelBuilder(private val builder: VpnService.Builder) : VpnTunnelBuilder {
     override fun setSession(session: String) {
         builder.setSession(session)
     }

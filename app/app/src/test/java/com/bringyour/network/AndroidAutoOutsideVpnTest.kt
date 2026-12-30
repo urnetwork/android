@@ -1,8 +1,10 @@
 package com.bringyour.network
 
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 
 /**
@@ -133,6 +135,22 @@ class AndroidAutoOutsideVpnTest {
                 }
             }
         }
+    }
+
+    /**
+     * The sdk beside this repository (or URNETWORK_SDK_SOURCE) has the rule
+     * among Android's defaults, and this app may see Android Auto, or Android
+     * would not know the name it gives. Skipped without an sdk checkout.
+     */
+    @Test
+    fun theSdkHasTheRuleByDefault() {
+        assertTrue(ANDROID_AUTO in APP_RULE_PACKAGES_WITHOUT_ICON)
+        val source = VpnRouteFixtures.sdkRoutesSource()?.let { File(it.absoluteFile.parentFile, "split_tunnel_migration.go") }
+        assumeTrue("no sdk split_tunnel_migration.go beside this repository (set URNETWORK_SDK_SOURCE)", source?.isFile == true)
+        val text = source!!.readText()
+        val defaults = text.substringAfter("SplitAppIdKindAndroidPackage: {", "").substringBefore("\n\t},")
+        assertTrue("$source has no default for Android Auto", defaults.contains("\t\tsplitTunnelAndroidAutoPackage,"))
+        assertTrue(text.contains("const splitTunnelAndroidAutoPackage = \"$ANDROID_AUTO\""))
     }
 
     @Test
