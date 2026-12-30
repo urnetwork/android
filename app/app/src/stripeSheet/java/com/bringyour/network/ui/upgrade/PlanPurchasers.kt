@@ -240,7 +240,7 @@ fun rememberPlanPurchaser(
         }
     }
     // after a refused trial, today's charge gets a yes of its own
-    return rememberPurchaserThatAsks(planViewModel, purchaser)
+    return rememberPurchaserThatAsks(planViewModel, subscriptionBalanceViewModel, purchaser)
 }
 
 /**

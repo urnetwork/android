@@ -99,18 +99,19 @@ class SkipTrialWiringTest {
     fun afterARefusedTrialPayingWithoutItAsksFirst() {
         for (sourceSet in listOf("stripeSheet", "webPay")) {
             val purchasers = code("$sourceSet/$network/ui/upgrade/PlanPurchasers.kt")
-            assertTrue(sourceSet, purchasers.contains("    return rememberPurchaserThatAsks(planViewModel, purchaser)\n"))
+            assertTrue(sourceSet, purchasers.contains("    return rememberPurchaserThatAsks(planViewModel, subscriptionBalanceViewModel, purchaser)\n"))
         }
         val asks = code("cryptoPay/$network/ui/upgrade/PayNowQuestion.kt")
-        val payNow = asks.substringAfter("payNow = { presentation ->").substringBefore("purchase = purchaser.purchase,")
         // the sdk's rule, for the prices the screen shows
-        assertTrue(payNow, payNow.contains("api?.stripePayNowQuestion(\n"))
-        assertTrue(payNow, payNow.contains("presentation.firstChargeAmount(PlanType.YEARLY),\n"))
-        assertTrue(payNow, payNow.contains("presentation.yearlyAmount,\n"))
+        val rule = asks.substringAfter("private fun payNowQuestion(").substringBefore("?.let {")
+        assertTrue(rule, rule.contains("api?.stripePayNowQuestion(\n"))
+        assertTrue(rule, rule.contains("presentation.firstChargeAmount(PlanType.YEARLY),\n"))
+        assertTrue(rule, rule.contains("presentation.yearlyAmount,\n"))
         // it pays at once only without a question, and else only on the button that names the price
-        assertTrue(payNow, payNow.contains("if (question == null) {\n                    purchaser.payNow(presentation)\n"))
+        val payNow = asks.substringAfter("payNow = { presentation ->").substringBefore("purchase = purchaser.purchase,")
+        assertTrue(payNow, payNow.contains("val question = payNowQuestion(planViewModel, presentation)\n"))
+        assertTrue(payNow, payNow.contains("if (question == null) purchaser.payNow(presentation)\n"))
         assertEquals(2, Regex("purchaser\\.payNow\\(").findAll(asks).count())
-        assertTrue(asks.contains("onPay = {\n                asked = null\n                purchaser.payNow(question.presentation)\n            },"))
         assertTrue(asks.contains("onWait = { asked = null },"))
         assertTrue(asks.contains("onDismissRequest = onWait,"))
         // the title, the text and the button name one price

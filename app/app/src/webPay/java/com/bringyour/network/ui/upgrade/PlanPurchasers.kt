@@ -166,7 +166,7 @@ fun rememberPlanPurchaser(
         }
     }
     // after a refused trial, today's charge gets a yes of its own
-    return rememberPurchaserThatAsks(planViewModel, purchaser)
+    return rememberPurchaserThatAsks(planViewModel, subscriptionBalanceViewModel, purchaser)
 }
 
 // the pay page's hand-back (Sdk.PaySheetReturnLink, which the page's url carries)
