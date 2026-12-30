@@ -1000,8 +1000,12 @@ import com.bringyour.network.ui.theme.DarkURColors
                         if (packetFlow === endedPacketFlow) {
                             packetFlow = null
                             // the interface stays up with nothing reading it
-                            // until the retry's tunnel replaces it, however
-                            // long the retry waits, or the service stops
+                            // until the retry's tunnel replaces it, or the
+                            // service stops: the apps' traffic waits as long
+                            // as the retry does, from no time after a run that
+                            // stayed up to 5 min after failures in a row. The
+                            // connect screen then shows the lost tunnel with
+                            // Reconnect, and Disconnect lets the traffic go
                             interfaceHold?.let { tunnelEstablish.hold(it) }
                             if (app.service?.get() == this@MainService) {
                                 device.tunnelStarted = false
