@@ -42,6 +42,7 @@ class AdvancedSettingsReading(
     val fixedIpBackup: ConnectLocation?,
     val fixedIpBackupEnabled: Boolean,
     val fixedIpBackupReason: String,
+    val useNearbyLocations: Boolean,
     val postQuantumEncryption: Boolean,
     // whether the panel has the switch at all
     val postQuantumEncryptionAvailable: Boolean,
@@ -124,6 +125,7 @@ internal fun readAdvancedSettings(vc: AdvancedSettingsViewController): AdvancedS
         fixedIpBackup = snapshot.fixedIpBackup,
         fixedIpBackupEnabled = snapshot.fixedIpBackupEnabled,
         fixedIpBackupReason = snapshot.fixedIpBackupReason,
+        useNearbyLocations = snapshot.useNearbyLocations,
         postQuantumEncryption = snapshot.postQuantumEncryption,
         postQuantumEncryptionAvailable = snapshot.postQuantumEncryptionAvailable,
         exitFilterStatus = snapshot.exitFilterStatus,

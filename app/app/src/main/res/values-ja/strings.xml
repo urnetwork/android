@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">指定なし</string>
     <string name="advanced_carrier_note">先に各プロバイダーのキャリア情報が必要です。</string>
     <string name="advanced_chip_carrier">キャリア: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">近くの場所オフ</string>
     <string name="advanced_chip_post_quantum_off">ポスト量子オフ</string>
     <string name="advanced_chip_providers">%1$d〜%2$d プロバイダー</string>
     <string name="advanced_chip_residential_only">住宅用のみ</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">ロケーションに接続している間に使えます。</string>
     <string name="advanced_new_address_rate_limited">新しいアドレスは1分に1回、1日に60回まで取得できます。しばらくしてからもう一度お試しください。</string>
     <string name="advanced_new_address_unconfirmed">アドレスが変更されたことを確認できませんでした。</string>
+    <string name="advanced_no_location_supply">現在、ここで利用できるプロバイダーはありません。</string>
     <string name="advanced_no_residential_supply">現在、ここで利用できる住宅用の出口はありません。</string>
     <string name="advanced_no_unique_supply">現在、ここで利用できる固有の出口はありません。</string>
     <string name="advanced_providers_note">「ウェブ」と「ストリーミング」は両方を使い、「自動」は最大数のみを使います。</string>
@@ -4448,6 +4450,7 @@
     <string name="manage_devices_last_seen">最終確認: %1$s</string>
     <string name="manage_devices_load_failed">デバイスを読み込めませんでした。</string>
     <string name="manage_devices_load_more_failed">これ以上のデバイスを読み込めませんでした。</string>
+    <string name="manage_devices_newest_only">デバイスとプロバイダーが多すぎるため、すべてを表示することはできません。表示しているのは最も新しいデバイスで、プロバイダーは表示されません。</string>
     <string name="manage_devices_no_match">「%1$s」に一致するデバイスはありません。</string>
     <string name="manage_devices_none">このネットワークにはデバイスがありません。</string>
     <string name="manage_devices_none_connected">接続中のデバイスはありません。</string>
@@ -6405,6 +6408,7 @@
     <string name="reset_link_sent_to">リセットリンクを次のアドレスに送信しました：</string>
     <string name="reset_password_email_sent">パスワードリセットのメールが %1$s に送信されました</string>
     <string name="resolvers">リゾルバー</string>
+    <string name="restore_account_used_lately">このプランは、過去30日以内に使用されたアカウントにあります。すでに手元にない携帯電話で使用されていた場合は、%1$s以降に「購入を復元」をもう一度タップしてください。</string>
     <string name="restore_default_transports">デフォルトのトランスポートに戻す</string>
     <string name="restore_purchases">購入を復元</string>
     <string name="retry">再試行</string>
@@ -8914,6 +8918,8 @@
     <string name="usdc_solana_network_only">USDCはSolanaネットワークでのみ送金してください。他のネットワークで送金したUSDCは届きません。</string>
     <string name="use_extender_settings">エクステンダー設定を使う</string>
     <string name="use_most_stable_provider">最も安定したプロバイダーを使用します</string>
+    <string name="use_nearby_locations">近くの場所を使用</string>
+    <string name="use_nearby_locations_note">選択した場所に利用できるプロバイダーがない場合は、同じ地域または同じ国のプロバイダーを経由して接続します。</string>
     <string name="use_on_tv_console_router">テレビ・ゲーム機・ルーターで使う</string>
     <string name="use_on_tv_console_router_note">ブラウザで ur.io を開きます。WireGuard、OpenVPN、SOCKS には Pro が必要です。HTTPS には不要です。</string>
     <string name="used_data_key">使用済み</string>

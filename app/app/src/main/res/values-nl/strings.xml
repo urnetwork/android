@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">Alle</string>
     <string name="advanced_carrier_note">Vereist eerst operatorgegevens van elke provider.</string>
     <string name="advanced_chip_carrier">Operator: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Locaties in de buurt uit</string>
     <string name="advanced_chip_post_quantum_off">Post-quantum uit</string>
     <string name="advanced_chip_providers">%1$d–%2$d providers</string>
     <string name="advanced_chip_residential_only">Alleen residentieel</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">Werkt zolang je met een locatie verbonden bent.</string>
     <string name="advanced_new_address_rate_limited">Je kunt één keer per minuut en tot 60 keer per dag een nieuw adres krijgen. Probeer het later opnieuw.</string>
     <string name="advanced_new_address_unconfirmed">We konden niet bevestigen dat het adres is gewijzigd.</string>
+    <string name="advanced_no_location_supply">Er is hier nu geen provider beschikbaar.</string>
     <string name="advanced_no_residential_supply">Er zijn hier nu geen residentiële exits beschikbaar.</string>
     <string name="advanced_no_unique_supply">Er is hier nu geen unieke exit beschikbaar.</string>
     <string name="advanced_providers_note">Web en Streamen gebruiken beide. Auto gebruikt alleen het maximum.</string>
@@ -4448,6 +4450,7 @@
     <string name="manage_devices_last_seen">Laatst gezien: %1$s</string>
     <string name="manage_devices_load_failed">Je apparaten konden niet worden geladen.</string>
     <string name="manage_devices_load_more_failed">Kon niet meer apparaten laden.</string>
+    <string name="manage_devices_newest_only">Je hebt te veel apparaten en providers om ze allemaal te tonen. Dit zijn je nieuwste apparaten; providers worden niet getoond.</string>
     <string name="manage_devices_no_match">Geen apparaat komt overeen met ‘%1$s’.</string>
     <string name="manage_devices_none">Dit netwerk heeft geen apparaten.</string>
     <string name="manage_devices_none_connected">Er is geen apparaat verbonden.</string>
@@ -6405,6 +6408,7 @@
     <string name="reset_link_sent_to">Herstellink verzonden naar</string>
     <string name="reset_password_email_sent">E-mail voor wachtwoordherstel verzonden naar %1$s</string>
     <string name="resolvers">Resolvers</string>
+    <string name="restore_account_used_lately">Dit abonnement staat op een account dat in de afgelopen 30 dagen is gebruikt. Was dat op een telefoon die je niet meer hebt, tik dan vanaf %1$s opnieuw op “Aankopen herstellen”.</string>
     <string name="restore_default_transports">Standaardtransports herstellen</string>
     <string name="restore_purchases">Aankopen herstellen</string>
     <string name="retry">Opnieuw proberen</string>
@@ -8914,6 +8918,8 @@
     <string name="usdc_solana_network_only">Stuur USDC alleen via het Solana-netwerk. USDC die via een ander netwerk wordt verstuurd, komt niet aan.</string>
     <string name="use_extender_settings">Extender-instellingen gebruiken</string>
     <string name="use_most_stable_provider">Gebruikt de stabielste provider</string>
+    <string name="use_nearby_locations">Locaties in de buurt gebruiken</string>
+    <string name="use_nearby_locations_note">Als er geen provider beschikbaar is op de plek die je hebt gekozen, verbinden via een provider in dezelfde regio of hetzelfde land.</string>
     <string name="use_on_tv_console_router">Gebruiken op een tv, console of router</string>
     <string name="use_on_tv_console_router_note">Opent ur.io in je browser. Voor WireGuard, OpenVPN en SOCKS heb je Pro nodig, voor HTTPS niet.</string>
     <string name="used_data_key">Gebruikt</string>

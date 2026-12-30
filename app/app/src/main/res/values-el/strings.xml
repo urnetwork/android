@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">Οποιαδήποτε</string>
     <string name="advanced_carrier_note">Απαιτούνται πρώτα δεδομένα εταιρείας κινητής για κάθε πάροχο.</string>
     <string name="advanced_chip_carrier">Εταιρεία κινητής: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Κοντινές τοποθεσίες ανενεργές</string>
     <string name="advanced_chip_post_quantum_off">Μετακβαντική ανενεργή</string>
     <string name="advanced_chip_providers">%1$d–%2$d πάροχοι</string>
     <string name="advanced_chip_residential_only">Μόνο οικιακές</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">Λειτουργεί όσο είστε συνδεδεμένοι σε μια τοποθεσία.</string>
     <string name="advanced_new_address_rate_limited">Μπορείτε να παίρνετε νέα διεύθυνση μία φορά το λεπτό και έως 60 φορές την ημέρα. Δοκιμάστε ξανά αργότερα.</string>
     <string name="advanced_new_address_unconfirmed">Δεν μπορέσαμε να επιβεβαιώσουμε ότι η διεύθυνση άλλαξε.</string>
+    <string name="advanced_no_location_supply">Δεν υπάρχει διαθέσιμος πάροχος εδώ αυτή τη στιγμή.</string>
     <string name="advanced_no_residential_supply">Δεν υπάρχουν διαθέσιμες οικιακές έξοδοι εδώ αυτή τη στιγμή.</string>
     <string name="advanced_no_unique_supply">Δεν υπάρχει διαθέσιμη μοναδική έξοδος εδώ αυτή τη στιγμή.</string>
     <string name="advanced_providers_note">Οι λειτουργίες Ιστός και Ροή χρησιμοποιούν και τα δύο. Η λειτουργία Αυτόματο χρησιμοποιεί μόνο το μέγιστο.</string>
@@ -4448,6 +4450,7 @@
     <string name="manage_devices_last_seen">Τελευταία εμφάνιση: %1$s</string>
     <string name="manage_devices_load_failed">Δεν ήταν δυνατή η φόρτωση των συσκευών σας.</string>
     <string name="manage_devices_load_more_failed">Δεν ήταν δυνατή η φόρτωση περισσότερων συσκευών.</string>
+    <string name="manage_devices_newest_only">Έχετε πάρα πολλές συσκευές και παρόχους για να εμφανιστούν όλοι. Αυτές είναι οι νεότερες συσκευές σας· οι πάροχοι δεν εμφανίζονται.</string>
     <string name="manage_devices_no_match">Καμία συσκευή δεν ταιριάζει με «%1$s».</string>
     <string name="manage_devices_none">Αυτό το δίκτυο δεν έχει συσκευές.</string>
     <string name="manage_devices_none_connected">Δεν υπάρχει συνδεδεμένη συσκευή.</string>
@@ -6405,6 +6408,7 @@
     <string name="reset_link_sent_to">Ο σύνδεσμος επαναφοράς στάλθηκε στο</string>
     <string name="reset_password_email_sent">Το email επαναφοράς κωδικού στάλθηκε στο %1$s</string>
     <string name="resolvers">Επιλυτές</string>
+    <string name="restore_account_used_lately">Αυτό το πρόγραμμα βρίσκεται σε λογαριασμό που χρησιμοποιήθηκε τις τελευταίες 30 ημέρες. Αν αυτό έγινε σε τηλέφωνο που δεν έχετε πια, πατήστε ξανά «Επαναφορά αγορών» από τις %1$s.</string>
     <string name="restore_default_transports">Επαναφορά προεπιλεγμένων μεταφορών</string>
     <string name="restore_purchases">Επαναφορά αγορών</string>
     <string name="retry">Προσπαθήστε ξανά</string>
@@ -8914,6 +8918,8 @@
     <string name="usdc_solana_network_only">Στείλτε USDC μόνο στο δίκτυο Solana. Τα USDC που στέλνονται σε άλλο δίκτυο δεν θα φτάσουν.</string>
     <string name="use_extender_settings">Χρήση ρυθμίσεων επεκτατή</string>
     <string name="use_most_stable_provider">Χρησιμοποιεί τον πιο σταθερό πάροχο</string>
+    <string name="use_nearby_locations">Χρήση κοντινών τοποθεσιών</string>
+    <string name="use_nearby_locations_note">Αν δεν υπάρχει διαθέσιμος πάροχος στο μέρος που επιλέξατε, η σύνδεση γίνεται μέσω ενός στην ίδια περιοχή ή χώρα.</string>
     <string name="use_on_tv_console_router">Χρήση σε τηλεόραση, κονσόλα ή δρομολογητή</string>
     <string name="use_on_tv_console_router_note">Ανοίγει το ur.io στο πρόγραμμα περιήγησης. Τα WireGuard, OpenVPN και SOCKS απαιτούν Pro· το HTTPS όχι.</string>
     <string name="used_data_key">Χρησιμοποιημένα</string>

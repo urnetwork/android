@@ -18,12 +18,16 @@ class QuickConnectTileRefreshTest {
     private var postQuantumUnavailable: String? = null
     private var renderedPostQuantumUnavailable: String? = null
     private var placed = false
+    private var statusReads = 0
     private var requests = 0
     private val posted = ArrayDeque<Runnable>()
 
     private val refresh = QuickConnectTileRefresh(
         post = { posted.addLast(it) },
-        status = { status },
+        status = {
+            statusReads += 1
+            status
+        },
         rendered = { rendered },
         placed = { placed },
         requestUpdate = { requests += 1 },
@@ -115,6 +119,23 @@ class QuickConnectTileRefreshTest {
         refresh.changed()
         runPosted()
         assertEquals(1, requests)
+    }
+
+    @Test
+    fun aTileNobodyPlacedReadsNoStatus() {
+        // the status reads the device on the main thread, once per report of
+        // the window, for a tile most users never add
+        rendered = null
+        repeat(3) {
+            refresh.changed()
+            runPosted()
+        }
+        assertEquals(0, statusReads)
+
+        placed = true
+        refresh.changed()
+        runPosted()
+        assertEquals(1, statusReads)
     }
 
     @Test

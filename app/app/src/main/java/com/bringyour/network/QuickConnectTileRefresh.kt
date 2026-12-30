@@ -51,15 +51,20 @@ internal class QuickConnectTileRefresh(
 
     private val check = CoalescedPost(post = post) {
         val said = rendered()
-        val now = status()
-        // the notice comes, goes or names another location with the status
-        // unchanged
-        val differs = now != said || postQuantumUnavailable(now) != renderedPostQuantumUnavailable()
-        val ask = always || (differs && (said != null || placed()))
+        // whether the tile is there is asked first: the status reads the
+        // device, on the main thread, and most users never add the tile
+        val ask = always || ((said != null || placed()) && differs(said))
         always = false
         if (ask) {
             requestUpdate()
         }
+    }
+
+    private fun differs(said: QuickConnectStatus?): Boolean {
+        val now = status()
+        // the notice comes, goes or names another location with the status
+        // unchanged
+        return now != said || postQuantumUnavailable(now) != renderedPostQuantumUnavailable()
     }
 
     /** The window, the tunnel or the sdk's no post-quantum exits notice changed. Any thread. */

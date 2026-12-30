@@ -538,6 +538,19 @@ private fun ManageDevicesRows(
                         )
                     }
                 }
+                if (ui.newestDevicesOnly) {
+                    item(key = "newest-only") {
+                        Text(
+                            stringResource(id = R.string.manage_devices_newest_only),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = TextMuted,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = KitSpace.l, vertical = KitSpace.s)
+                                .testTag("acceptance.manage_devices_newest_only")
+                        )
+                    }
+                }
                 if (ui.search.isNotEmpty() && ui.emptyId.isEmpty()) {
                     item(key = "match-count") {
                         Text(

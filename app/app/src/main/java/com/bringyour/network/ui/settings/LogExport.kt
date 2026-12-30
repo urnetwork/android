@@ -52,6 +52,20 @@ fun prepareLogExportDir(dir: File) {
     dir.mkdirs()
 }
 
+/**
+ * Writes the logs that an upload sends, masked as it sends them, as a zip into
+ * the export folder, which it empties first (Sdk.exportUploadLogs). Null when
+ * there is no log. It reads and writes files, so it runs off the main thread.
+ * Every log that leaves the app as a file is written here.
+ */
+fun writeLogExport(cacheDir: File, nowMillis: Long): File? {
+    val dir = logExportDir(cacheDir)
+    prepareLogExportDir(dir)
+    val dest = File(dir, logExportFileName(nowMillis))
+    // FileCount is a Go int, which gobind binds as a java long
+    return if (0L < Sdk.exportUploadLogs(dest.absolutePath).fileCount) dest else null
+}
+
 /** Why an export has nothing to share. */
 enum class LogExportNotice(val messageId: Int) {
     NoLogs(R.string.no_log_files_found),
@@ -69,8 +83,8 @@ private data class LogExportOutcome(val file: File?, val notice: LogExportNotice
  * newest glog files that fit the upload's cap with the exit diagnostics and
  * crash files first, written by the sdk's upload writer after the same glog
  * flush. Android runs the tunnel in the app's process, so these are the app's
- * and the tunnel's logs together. Like the upload, it holds the logs as they
- * were written. The developer bundle (DeveloperViewModel) is the export with a
+ * and the tunnel's logs together. Their lines are masked as the upload's are.
+ * The developer bundle (DeveloperViewModel) is the export with a
  * choice of files, a manifest and redaction.
  *
  * The zip is a handoff to the share sheet, never storage: each export empties
@@ -106,16 +120,8 @@ class LogExportViewModel @Inject constructor() : ViewModel() {
             try {
                 val outcome = withContext(Dispatchers.IO) {
                     try {
-                        val dir = logExportDir(cacheDir)
-                        prepareLogExportDir(dir)
-                        val dest = File(dir, logExportFileName(nowMillis))
-                        val result = Sdk.exportUploadLogs(dest.absolutePath)
-                        // FileCount is a Go int, which gobind binds as a java long
-                        if (0L < result.fileCount) {
-                            LogExportOutcome(dest, null)
-                        } else {
-                            LogExportOutcome(null, LogExportNotice.NoLogs)
-                        }
+                        val zip = writeLogExport(cacheDir, nowMillis)
+                        LogExportOutcome(zip, if (zip == null) LogExportNotice.NoLogs else null)
                     } catch (e: Exception) {
                         Log.i(LOG_EXPORT_TAG, "export logs failed: ${e.message}")
                         LogExportOutcome(null, LogExportNotice.Failed)
@@ -177,7 +183,7 @@ fun LogExportEffects(
 }
 
 /** The share sheet for one export, as the developer bundle is shared (DeveloperScreen). */
-private fun shareLogExport(context: Context, file: File) {
+fun shareLogExport(context: Context, file: File) {
     val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
     val intent = Intent(Intent.ACTION_SEND).apply {
         type = "application/zip"

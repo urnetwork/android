@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">कोई भी</string>
     <string name="advanced_carrier_note">पहले हर प्रदाता के ऑपरेटर का डेटा ज़रूरी है।</string>
     <string name="advanced_chip_carrier">ऑपरेटर: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">आस-पास के स्थान बंद</string>
     <string name="advanced_chip_post_quantum_off">पोस्ट-क्वांटम बंद</string>
     <string name="advanced_chip_providers">%1$d–%2$d प्रदाता</string>
     <string name="advanced_chip_residential_only">केवल आवासीय</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">यह तब काम करता है जब आप किसी लोकेशन से कनेक्ट हों।</string>
     <string name="advanced_new_address_rate_limited">आप हर मिनट में एक बार और दिन में 60 बार तक नया पता ले सकते हैं। बाद में फिर कोशिश करें।</string>
     <string name="advanced_new_address_unconfirmed">हम पुष्टि नहीं कर सके कि पता बदला है।</string>
+    <string name="advanced_no_location_supply">यहाँ अभी कोई प्रदाता उपलब्ध नहीं है।</string>
     <string name="advanced_no_residential_supply">यहाँ अभी कोई आवासीय एग्ज़िट उपलब्ध नहीं है।</string>
     <string name="advanced_no_unique_supply">यहाँ अभी कोई अद्वितीय एग्ज़िट उपलब्ध नहीं है।</string>
     <string name="advanced_providers_note">वेब और स्ट्रीमिंग दोनों का इस्तेमाल करते हैं। स्वचालित केवल अधिकतम का इस्तेमाल करता है।</string>
@@ -4448,6 +4450,7 @@
     <string name="manage_devices_last_seen">आख़िरी बार देखा गया: %1$s</string>
     <string name="manage_devices_load_failed">आपके डिवाइस लोड नहीं हो सके।</string>
     <string name="manage_devices_load_more_failed">और डिवाइस लोड नहीं हो सके।</string>
+    <string name="manage_devices_newest_only">आपके डिवाइस और प्रदाता इतने ज़्यादा हैं कि सभी को सूची में नहीं दिखाया जा सकता। ये आपके सबसे नए डिवाइस हैं; प्रदाता नहीं दिखाए गए हैं।</string>
     <string name="manage_devices_no_match">कोई डिवाइस “%1$s” से नहीं मिलता।</string>
     <string name="manage_devices_none">इस नेटवर्क में कोई डिवाइस नहीं है।</string>
     <string name="manage_devices_none_connected">कोई डिवाइस कनेक्ट नहीं है।</string>
@@ -6405,6 +6408,7 @@
     <string name="reset_link_sent_to">रीसेट लिंक भेजा गया</string>
     <string name="reset_password_email_sent">पासवर्ड रीसेट ईमेल %1$s पर भेजा गया है</string>
     <string name="resolvers">रिज़ॉल्वर</string>
+    <string name="restore_account_used_lately">यह प्लान ऐसे खाते पर है जिसका इस्तेमाल पिछले 30 दिनों में हुआ है। अगर वह ऐसे फ़ोन पर हुआ था जो अब आपके पास नहीं है, तो %1$s से “खरीदारियाँ बहाल करें” पर दोबारा टैप करें।</string>
     <string name="restore_default_transports">डिफ़ॉल्ट ट्रांसपोर्ट बहाल करें</string>
     <string name="restore_purchases">खरीदारियाँ बहाल करें</string>
     <string name="retry">पुनः प्रयास करें</string>
@@ -8914,6 +8918,8 @@
     <string name="usdc_solana_network_only">USDC केवल Solana नेटवर्क पर भेजें। किसी अन्य नेटवर्क पर भेजे गए USDC नहीं पहुंचेंगे।</string>
     <string name="use_extender_settings">एक्सटेंडर सेटिंग इस्तेमाल करें</string>
     <string name="use_most_stable_provider">सबसे स्थिर प्रदाता का उपयोग करता है</string>
+    <string name="use_nearby_locations">आस-पास के स्थान इस्तेमाल करें</string>
+    <string name="use_nearby_locations_note">अगर आपकी चुनी हुई जगह पर कोई प्रदाता उपलब्ध नहीं है, तो उसी क्षेत्र या देश के किसी प्रदाता के ज़रिए कनेक्ट करें।</string>
     <string name="use_on_tv_console_router">TV, कंसोल या राउटर पर इस्तेमाल करें</string>
     <string name="use_on_tv_console_router_note">आपके ब्राउज़र में ur.io खोलता है। WireGuard, OpenVPN और SOCKS के लिए Pro ज़रूरी है; HTTPS के लिए नहीं।</string>
     <string name="used_data_key">उपयोग किया गया</string>

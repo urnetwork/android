@@ -7,6 +7,7 @@ import com.android.billingclient.api.BillingClient.BillingResponseCode
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.queryPurchasesAsync
+import com.bringyour.sdk.Sdk
 
 /**
  * "Restore purchases" (settings/RestorePurchasesRow.kt): the one report the user
@@ -19,26 +20,32 @@ import com.android.billingclient.api.queryPurchasesAsync
  */
 internal object PurchaseRestorer {
 
-    suspend fun restore(context: Context): PurchaseReportPolicy.RestoreOutcome {
+    suspend fun restore(context: Context): PurchaseReportPolicy.Restore {
         val client = purchaseReadingBillingClient(context)
         try {
-            if (!client.connect()) {
+            if (PurchaseReportPolicy.restorePlayAnswer { client.connect() } != true) {
                 Log.i(TAG, "PurchaseRestorer: billing connection failed")
-                return PurchaseReportPolicy.RestoreOutcome.Failed
+                return PurchaseReportPolicy.Restore(PurchaseReportPolicy.RestoreOutcome.Failed)
             }
 
-            val queryResult = client.queryPurchasesAsync(
-                QueryPurchasesParams.newBuilder()
-                    .setProductType(BillingClient.ProductType.SUBS)
-                    .build()
-            )
+            val queryResult = PurchaseReportPolicy.restorePlayAnswer {
+                client.queryPurchasesAsync(
+                    QueryPurchasesParams.newBuilder()
+                        .setProductType(BillingClient.ProductType.SUBS)
+                        .build()
+                )
+            }
+            if (queryResult == null) {
+                Log.i(TAG, "PurchaseRestorer: queryPurchasesAsync gave no answer")
+                return PurchaseReportPolicy.Restore(PurchaseReportPolicy.RestoreOutcome.Failed)
+            }
             if (queryResult.billingResult.responseCode != BillingResponseCode.OK) {
                 Log.i(
                     TAG,
                     "PurchaseRestorer: queryPurchasesAsync error " +
                             "${queryResult.billingResult.responseCode} ${queryResult.billingResult.debugMessage}"
                 )
-                return PurchaseReportPolicy.RestoreOutcome.Failed
+                return PurchaseReportPolicy.Restore(PurchaseReportPolicy.RestoreOutcome.Failed)
             }
 
             val purchased = queryResult.purchasesList.filter {
@@ -56,8 +63,8 @@ internal object PurchaseRestorer {
             }
 
             val api = (context.applicationContext as? MainApplication)?.api
-            val outcomes = purchased.map {
-                PurchaseReporter.reportAndAcknowledge(context, api, client, it).outcome
+            val results = purchased.map {
+                PurchaseReporter.reportAndAcknowledge(context, api, client, it)
             }
 
             // a proof is dropped only once its purchase is answered and acknowledged
@@ -65,7 +72,13 @@ internal object PurchaseRestorer {
                 PendingPurchaseReconcileWorker.markSettled(context)
             }
 
-            return PurchaseReportPolicy.restoreOutcomeOf(outcomes, hasPending)
+            val retryDayMillis = results.fold(0L) { dayMillis, result ->
+                Sdk.purchaseRestoreEarlierRetryDayMillis(dayMillis, result.retryDayMillis)
+            }
+            return PurchaseReportPolicy.Restore(
+                PurchaseReportPolicy.restoreOutcomeOf(results.map { it.outcome }, hasPending, retryDayMillis),
+                retryDayMillis,
+            )
         } finally {
             client.endConnection()
         }

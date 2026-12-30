@@ -38,6 +38,7 @@
     <string name="advanced_carrier_any">Любой</string>
     <string name="advanced_carrier_note">Сначала нужны данные об операторе каждого провайдера.</string>
     <string name="advanced_chip_carrier">Оператор: %1$s</string>
+    <string name="advanced_chip_nearby_locations_off">Места поблизости выключены</string>
     <string name="advanced_chip_post_quantum_off">Постквантовое выключено</string>
     <string name="advanced_chip_providers">Провайдеры: %1$d–%2$d</string>
     <string name="advanced_chip_residential_only">Только резидентные</string>
@@ -60,6 +61,7 @@
     <string name="advanced_new_address_not_connected">Работает, пока вы подключены к локации.</string>
     <string name="advanced_new_address_rate_limited">Новый адрес можно получать раз в минуту и до 60 раз в день. Повторите позже.</string>
     <string name="advanced_new_address_unconfirmed">Не удалось подтвердить, что адрес изменился.</string>
+    <string name="advanced_no_location_supply">Сейчас здесь нет доступных провайдеров.</string>
     <string name="advanced_no_residential_supply">Сейчас здесь нет доступных резидентных выходов.</string>
     <string name="advanced_no_unique_supply">Сейчас здесь нет свободного уникального выхода.</string>
     <string name="advanced_providers_note">Режимы «Веб» и «Стриминг» используют оба значения, «Авто» — только максимум.</string>
@@ -4448,6 +4450,7 @@
     <string name="manage_devices_last_seen">Последняя активность: %1$s</string>
     <string name="manage_devices_load_failed">Не удалось загрузить устройства.</string>
     <string name="manage_devices_load_more_failed">Не удалось загрузить другие устройства.</string>
+    <string name="manage_devices_newest_only">У вас слишком много устройств и провайдеров, чтобы показать их все. Это ваши самые новые устройства; провайдеры не показаны.</string>
     <string name="manage_devices_no_match">Нет устройств, подходящих под «%1$s».</string>
     <string name="manage_devices_none">В этой сети нет устройств.</string>
     <string name="manage_devices_none_connected">Ни одно устройство не подключено.</string>
@@ -6405,6 +6408,7 @@
     <string name="reset_link_sent_to">Ссылка для сброса отправлена на</string>
     <string name="reset_password_email_sent">Письмо для сброса пароля отправлено на %1$s</string>
     <string name="resolvers">Резолверы</string>
+    <string name="restore_account_used_lately">Этот тариф привязан к аккаунту, которым пользовались в последние 30 дней. Если это было на телефоне, которого у вас больше нет, нажмите «Восстановить покупки» ещё раз начиная с %1$s.</string>
     <string name="restore_default_transports">Восстановить транспорты по умолчанию</string>
     <string name="restore_purchases">Восстановить покупки</string>
     <string name="retry">Повторить попытку</string>
@@ -8914,6 +8918,8 @@
     <string name="usdc_solana_network_only">Отправляйте USDC только в сети Solana. USDC, отправленные в другой сети, не дойдут.</string>
     <string name="use_extender_settings">Использовать настройки экстендера</string>
     <string name="use_most_stable_provider">Используется самый стабильный провайдер</string>
+    <string name="use_nearby_locations">Использовать места поблизости</string>
+    <string name="use_nearby_locations_note">Если в выбранном вами месте нет доступных провайдеров, подключаться через провайдера в том же регионе или в той же стране.</string>
     <string name="use_on_tv_console_router">Использовать на телевизоре, консоли или роутере</string>
     <string name="use_on_tv_console_router_note">Открывает ur.io в браузере. Для WireGuard, OpenVPN и SOCKS нужен Pro, для HTTPS — нет.</string>
     <string name="used_data_key">Использовано</string>

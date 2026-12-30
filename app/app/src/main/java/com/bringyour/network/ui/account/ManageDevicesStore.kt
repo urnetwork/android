@@ -73,6 +73,9 @@ data class SignInClientLimit(
 data class ManageDevicesUi(
     // this device first, then the connected ones, then the latest seen
     val devices: List<ManagedDeviceUi> = emptyList(),
+    // the network has too many clients to list them all: these devices are its
+    // newest ones, without its providers
+    val newestDevicesOnly: Boolean = false,
     val loaded: Boolean = false,
     val loading: Boolean = false,
     // the client a removal is in flight for
@@ -330,6 +333,7 @@ private fun manageDevicesUiFromSdk(snapshot: ManageDevicesSnapshot?): ManageDevi
     }
     return ManageDevicesUi(
         devices = devices,
+        newestDevicesOnly = snapshot.newestDevicesOnly,
         loaded = snapshot.loaded,
         loading = snapshot.loading,
         removingClientId = snapshot.removingClientId?.toString(),
