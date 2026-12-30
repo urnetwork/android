@@ -4,41 +4,67 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsHoveredAsState
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitShape
-import com.bringyour.network.ui.theme.FaintMark
-import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.PageBackground
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.theme.ButtonBlue
-import com.bringyour.network.ui.theme.SwitchHighlight
+import com.bringyour.network.ui.theme.ButtonBlueHover
+import com.bringyour.network.ui.theme.ButtonBluePressed
+import com.bringyour.network.ui.theme.ControlOff
+import com.bringyour.network.ui.theme.SwitchThumb
+import com.bringyour.network.ui.theme.TextPrimary
+import com.bringyour.network.ui.theme.URNetworkTheme
+import kotlinx.coroutines.delay
 
-// credit to https://stackoverflow.com/a/70567213/3703043
+// a control that isn't available is the same control this faint
+internal const val UNAVAILABLE_ALPHA = 0.38f
+
+// a change that takes longer shows the spinner in the control's place
+internal const val PENDING_SPINNER_MILLIS = 1_000L
+
+// what lies over a part that is off, under a pointer and pressed
+private const val HOVER_WASH = 0.08f
+private const val PRESSED_WASH = 0.12f
+
+private val TrackWidth = 44.dp
+private val TrackHeight = 24.dp
+private val ThumbInset = 4.dp
+
 /**
- * The app's switch. It is a toggleable with the switch role: a tap or a
- * click toggles it, and so do Enter and Space while it has keyboard focus,
- * and assistive tech reads it as a switch and its state. The keyboard's focus
- * shows as a ring around it, and a pointer over it lightens the thumb and
- * the track (adaptive app quality, Drawable_Focus and Hover_States).
+ * The app's switch, the one look of every switch (mmm/DESIGNSTYLE.md
+ * "Controls"): a 44 by 24 track with no edge and a 16 dp thumb, the thumb at
+ * the start on a ControlOff track when off and at the end on the button blue
+ * when on. A state changes a colour or the thumb's side, never the shape.
+ *
+ * It is a toggleable with the switch role: a tap or a click toggles it, and so
+ * do Enter and Space while it has keyboard focus, and assistive tech reads it
+ * as a switch and its state. The keyboard's focus shows as a ring around it.
+ * With [busy], its change is on its way: it stands where the person put it and
+ * takes no second press, and after a second the spinner takes its place.
  *
  * It takes a 48 dp square in the layout, the track drawn in its middle, as
  * Material's own switch does (Touch_Targets). Compose would grow its touch
@@ -50,94 +76,77 @@ import com.bringyour.network.ui.theme.SwitchHighlight
 fun URSwitch(
     checked: Boolean,
     enabled: Boolean = true,
+    busy: Boolean = false,
     toggle: () -> Unit
 ) {
-    val width = 36.dp
-    val height = 20.dp
-    val gapBetweenThumbAndTrackEdge = 4.dp
-    val strokeWidth: Dp = 2.dp
-
-    val thumbRadius = (height / 2) - gapBetweenThumbAndTrackEdge
-
-    val animatePosition = animateFloatAsState(
-        targetValue = if (checked)
-            with(LocalDensity.current) { (width - thumbRadius - gapBetweenThumbAndTrackEdge).toPx() }
-        else
-            with(LocalDensity.current) { (thumbRadius + gapBetweenThumbAndTrackEdge).toPx() },
-        label = ""
-    )
-
-    val targetBackgroundColor = when {
-        checked && enabled -> ButtonBlue
-        checked && !enabled -> FaintMark
-        else -> Color.Transparent
+    var slow by remember { mutableStateOf(false) }
+    LaunchedEffect(busy) {
+        slow = false
+        if (busy) {
+            delay(PENDING_SPINNER_MILLIS)
+            slow = true
+        }
+    }
+    if (busy && slow) {
+        Box(Modifier.minimumInteractiveComponentSize(), contentAlignment = Alignment.Center) {
+            KitSpinner(stringResource(R.string.loading), Modifier.size(TrackHeight))
+        }
+        return
     }
 
-    val backgroundColor by animateColorAsState(targetValue = targetBackgroundColor, label = "")
+    // 0 at the start, 1 at the end
+    val position by animateFloatAsState(targetValue = if (checked) 1f else 0f, label = "")
     val interactionSource = remember { MutableInteractionSource() }
-    val isFocused by interactionSource.collectIsFocusedAsState()
     val isHovered by interactionSource.collectIsHoveredAsState()
-    // focus and a pointer over it light the switch alike
-    val isHighlighted = enabled && (isFocused || isHovered)
+    val isPressed by interactionSource.collectIsPressedAsState()
+    val takes = enabled && !busy
 
-    val thumbColor = when {
-        checked -> PageBackground
-        !checked && !enabled -> FaintMark
-        !checked && isHighlighted -> SwitchHighlight
-        else -> ButtonBlue
+    val trackColor = when {
+        checked && takes && isPressed -> ButtonBluePressed
+        checked && takes && isHovered -> ButtonBlueHover
+        checked -> ButtonBlue
+        else -> ControlOff
+    }
+    val track by animateColorAsState(targetValue = trackColor, label = "")
+    val wash = when {
+        checked || !takes -> 0f
+        isPressed -> PRESSED_WASH
+        isHovered -> HOVER_WASH
+        else -> 0f
     }
 
     Box(
         modifier = Modifier
             .minimumInteractiveComponentSize()
             .focusRing(shape = KitShape.full, outset = FocusRingOutset)
-            .size(width = width, height = height)
-            .then(if (enabled) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
+            .size(width = TrackWidth, height = TrackHeight)
+            .then(if (enabled) Modifier else Modifier.alpha(UNAVAILABLE_ALPHA))
+            .then(if (takes) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
             .toggleable(
                 value = checked,
-                enabled = enabled,
+                enabled = takes,
                 role = Role.Switch,
                 interactionSource = interactionSource,
-                // the switch draws its own focus and hover, below
+                // the switch draws its own hover and press, below
                 indication = null,
                 onValueChange = { toggle() },
             )
     ) {
-        Canvas(
-            modifier = Modifier
-                .matchParentSize()
-        ) {
+        val washColor = TextPrimary.copy(alpha = wash)
+        Canvas(Modifier.matchParentSize()) {
+            val corner = CornerRadius(size.height / 2)
+            drawRoundRect(color = track, cornerRadius = corner)
+            if (wash > 0f) drawRoundRect(color = washColor, cornerRadius = corner)
 
-            // under a pointer or focus a checked track takes the highlight,
-            // with no fade: the deep blue in the light theme (5.95:1, where the
-            // fade fell to 1.9:1) and #A4C4F4 in the dark one (where it fell
-            // to 2.35:1); the theme reviews of 2026-12-07 and 2026-12-08
-            val focusBackgroundColor = when {
-                !isHighlighted -> backgroundColor
-                checked && enabled -> SwitchHighlight
-                else -> backgroundColor
-            }
-
-            drawRoundRect(
-                color = focusBackgroundColor,
-                cornerRadius = CornerRadius(x = 10.dp.toPx(), y = 10.dp.toPx())
-            )
-
-            // Track
-            drawRoundRect(
-                color = if (enabled) ButtonBlue else FaintMark,
-                cornerRadius = CornerRadius(x = 10.dp.toPx(), y = 10.dp.toPx()),
-                style = Stroke(width = strokeWidth.toPx()),
-            )
-
-            // Thumb
+            val radius = size.height / 2 - ThumbInset.toPx()
+            val start = size.height / 2
+            val at = start + (size.width - 2 * start) * position
+            // the start is the right side where the language runs right to left
+            val x = if (layoutDirection == LayoutDirection.Rtl) size.width - at else at
             drawCircle(
-                color = thumbColor,
-                radius = thumbRadius.toPx(),
-                center = Offset(
-                    x = animatePosition.value,
-                    y = size.height / 2
-                )
+                color = SwitchThumb,
+                radius = radius,
+                center = Offset(x, size.height / 2),
             )
         }
     }

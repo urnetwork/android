@@ -368,7 +368,8 @@ func TestLightThemeDarkPaletteIsTheAppsLookBefore(t *testing.T) {
 		"proGoldStrongText":      "#FFFFC400",
 		"referralGoldText":       "#FFFFD76A",
 		"referralGoldStrongText": "#FFF5B93C",
-		"switchHighlight":        "#FFA4C4F4",
+		"controlOff":             "#59FFFFFF",
+		"switchThumb":            "#FFFFFFFF",
 		"cursor":                 "#FF2A60FF",
 		// the guide: a panel in a card, and what lies over the page under a sheet
 		"panelBackground":      "#FF2A2A2A",
@@ -539,7 +540,7 @@ var lightThemeTextRoles = []string{
 
 var lightThemeIconRoles = []string{
 	"buttonBlue", "navSelected", "redIcon", "statusBlue", "statusGreen", "statusYellow", "statusRed",
-	"mutedCoral", "yellowStrong", "blueDeep", "cursor", "focusRing", "switchHighlight",
+	"mutedCoral", "yellowStrong", "blueDeep", "cursor", "focusRing",
 }
 
 // Text is at least 4.5:1 and icons at least 3:1 on the dim page, the raised
@@ -1391,8 +1392,9 @@ func TestLightThemeReviewPalette(t *testing.T) {
 		"buttonBlue":        0xFF2A60FF,
 		"buttonBlueHover":   0xFF2152E6,
 		"buttonBluePressed": 0xFF1A47CC,
-		// the switch under a pointer or focus
-		"switchHighlight": 0xFF0039DE,
+		// a control that is off, and the switch's thumb (owner decision 1721)
+		"controlOff":  0xFF7A7F87,
+		"switchThumb": 0xFFF1F3F7,
 		// one focus ring
 		"focusRing": 0xFF0039DE,
 		// hairlines, the floating edge, and the control outline, which is all
@@ -1443,7 +1445,7 @@ func TestLightThemeReviewPalette(t *testing.T) {
 		}
 	}
 	floor([]string{"textFaint", "textDanger", "red", "green", "blueMedium", "blueLight", "yellow", "amber", "cautionChip", "proGoldText", "referralGoldText"}, 4.5)
-	floor([]string{"statusYellow", "mutedCoral", "statusRed", "buttonBlue", "focusRing", "switchHighlight"}, 3)
+	floor([]string{"statusYellow", "mutedCoral", "statusRed", "buttonBlue", "focusRing"}, 3)
 	// white on the filled blue in every state
 	for _, role := range []string{"buttonBlue", "buttonBlueHover", "buttonBluePressed"} {
 		if ratio := lightThemeContrast(0xFFFFFFFF, palette.light[role].argb); ratio < 4.5 {
@@ -1513,7 +1515,12 @@ func TestLightThemeReviewComponents(t *testing.T) {
 		"border = FloatingEdgeBorder,",
 	)
 	expect("ui/components/URSwitch.kt",
-		"checked && enabled -> SwitchHighlight",
+		// one look: the state changes the colour and the thumb's side, never the
+		// shape, and a switch that isn't available is the same switch fainter
+		"checked -> ButtonBlue",
+		"else -> ControlOff",
+		"color = SwitchThumb,",
+		"Modifier.alpha(UNAVAILABLE_ALPHA)",
 		".focusRing(shape = KitShape.full, outset = FocusRingOutset)",
 	)
 	expect("ui/theme/Floating.kt",
@@ -1849,7 +1856,8 @@ func TestDarkThemeReviewPalette(t *testing.T) {
 		"buttonBlueHover":        0xFF5C81E9,
 		"buttonBluePressed":      0xFF597CE0,
 		"focusRing":              0xFFD6E6F4,
-		"switchHighlight":        0xFFA4C4F4,
+		"controlOff":             0x59FFFFFF,
+		"switchThumb":            0xFFFFFFFF,
 		"onHueFill":              0xFF101010,
 		// sheets and dialogs, #101010 lightened 3% in Oklab, and a panel in a card
 		"sheetBackground":      0xFF151515,
@@ -1891,7 +1899,7 @@ func TestDarkThemeReviewPalette(t *testing.T) {
 	}, 4.5, words)
 	floor([]string{
 		"buttonBlue", "navSelected", "redIcon", "statusBlue", "statusGreen", "statusYellow", "statusRed",
-		"mutedCoral", "yellowStrong", "blueDeep", "cursor", "focusRing", "switchHighlight",
+		"mutedCoral", "yellowStrong", "blueDeep", "cursor", "focusRing",
 		"connectGridNotAdded", "connectGridEvaluating",
 	}, 3, marks)
 	// a label follows its fill: ink under 24px on the blue (6.0:1), white only

@@ -76,6 +76,8 @@ val Dim200 = Color(0xFFDCDFE4)
 // grid's dots in evaluation (owner, 2026-12-07: "use light gray grid not dark")
 val Dim300 = Color(0xFFC9CCD1)
 val Dim400 = Color(0xFFA9AEB6)
+// a control's part that is off, in the light theme
+val Dim500 = Color(0xFF7A7F87)
 val Dim700 = Color(0xFF4A4D52)
 
 // The neutrals of the dark theme.
@@ -280,9 +282,11 @@ class URColors(
     val referralGoldText: Color,
     val referralGoldStrongText: Color,
 
-    // the switch's thumb under a pointer or focus: a lighter blue in the dark
-    // theme, the deeper blue in the light one
-    val switchHighlight: Color,
+    // the part of a control that is off: a switch's track, a check box's edge,
+    // a slider's rest (mmm/DESIGNSTYLE.md "Controls")
+    val controlOff: Color,
+    // the switch's thumb, on and off
+    val switchThumb: Color,
     // the Advanced row's chips (design, Drawer.dc.html)
     val chipBackground: Color,
     // the Advanced editor's steppers
@@ -395,7 +399,8 @@ val DarkURColors = URColors(
     proGoldStrongText = ProGold,
     referralGoldText = ReferralGoldLight,
     referralGoldStrongText = ReferralGold,
-    switchHighlight = Blue300,
+    controlOff = Color(0x59FFFFFF),
+    switchThumb = Color.White,
     chipBackground = Color(0xFF2B2B2B),
     stepperOutline = Color(0x59FFFFFF),
     cursor = Blue500,
@@ -483,7 +488,8 @@ val LightURColors = URColors(
     proGoldStrongText = LightGold,
     referralGoldText = LightGold,
     referralGoldStrongText = LightGold,
-    switchHighlight = Blue600,
+    controlOff = Dim500,
+    switchThumb = Dim50,
     chipBackground = Dim100,
     stepperOutline = Color(0x59101010),
     cursor = Blue500,
@@ -587,7 +593,8 @@ val ProGoldStrongText: Color get() = URTheme.colors.proGoldStrongText
 val ReferralGoldText: Color get() = URTheme.colors.referralGoldText
 val ReferralGoldStrongText: Color get() = URTheme.colors.referralGoldStrongText
 
-val SwitchHighlight: Color get() = URTheme.colors.switchHighlight
+val ControlOff: Color get() = URTheme.colors.controlOff
+val SwitchThumb: Color get() = URTheme.colors.switchThumb
 val ChipBackground: Color get() = URTheme.colors.chipBackground
 val StepperOutline: Color get() = URTheme.colors.stepperOutline
 val CursorColor: Color get() = URTheme.colors.cursor
