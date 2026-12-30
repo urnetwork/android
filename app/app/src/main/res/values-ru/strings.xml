@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s ещё не в текущем хранилище вашей сети</string>
     <string name="migration_bar_review">Проверить</string>
     <string name="migration_bar_skipped">%1$s по-прежнему только на %2$s</string>
+    <string name="missing_commands">Недостающие команды</string>
+    <string name="missing_commands_failed">Не удалось прочитать отчёт о недостающих командах.</string>
+    <string name="missing_commands_line">Если скрипт просит команду, которой у нас нет, сообщать URnetwork её имя и число таких случаев. Сам скрипт не отправляется никогда.</string>
+    <string name="missing_commands_other">Другие, без названий</string>
+    <string name="missing_commands_sent">Отправлено %1$s</string>
+    <string name="missing_commands_waiting">Ожидает отправки</string>
     <string name="mock_location_active">Синхронизация: %1$s</string>
     <string name="mock_location_disclosure_detectable">Приложения могут определить, что местоположение фиктивное. Банковские приложения, сервисы такси и доставки, а также некоторые игры могут отказаться работать, пока эта функция включена.</string>
     <string name="mock_location_disclosure_device_wide">Это изменяет местоположение, которое видят все приложения на вашем устройстве, а не только URnetwork.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">Заканчивается %1$s</string>
     <string name="site_sub_past_due_title">Платёж не прошёл</string>
     <string name="site_sub_renews_on">Продление %1$s</string>
+    <string name="skill_library_alone_unread">Не удалось прочитать библиотеку навыков.</string>
+    <string name="skill_library_coming">Загрузка</string>
+    <string name="skill_library_delete_body">Новые сеансы не будут её использовать, и вы сможете загрузить её снова. Ваши собственные навыки останутся.</string>
+    <string name="skill_library_delete_title">Удалить библиотеку навыков?</string>
+    <string name="skill_library_error_agent">Это приложение запустил агент, поэтому изменить это здесь нельзя. Закройте приложение, откройте его сами и попробуйте ещё раз.</string>
+    <string name="skill_library_failed_download">Не удалось загрузить</string>
+    <string name="skill_library_from">Из SkillHub, URnetwork их не читала</string>
+    <string name="skill_library_line_unknown">Новые сеансы могут использовать руководства из SkillHub: агенты открывают их, когда они нужны для работы. Поиск по ним идёт на этом устройстве, и никто в URnetwork их не читал.</string>
+    <string name="skill_library_not_here">Нет на этом устройстве</string>
+    <string name="skill_library_owned">Уже есть</string>
+    <string name="skill_library_title">Библиотека навыков</string>
+    <string name="skill_library_waiting">Ожидание Wi-Fi</string>
     <string name="skills_an_hour">%1$s в час</string>
     <string name="skills_before">было %1$s</string>
     <string name="skills_binary">Двоичный файл</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">Ваши импорты</string>
     <string name="skills_model_price">%1$s за ввод, %2$s за вывод за миллион токенов</string>
     <string name="skills_none">В этом выпуске нет рекомендуемых навыков</string>
+    <string name="skills_none_found">Среди рекомендуемых навыков по запросу «%1$s» ничего не найдено.</string>
     <string name="skills_open">Открыть импорт</string>
+    <string name="skills_own">Ваши навыки</string>
+    <string name="skills_own_failed">Не удалось прочитать ваши навыки.</string>
+    <string name="skills_own_none">Своих навыков пока нет</string>
+    <string name="skills_own_remove_body">Навык исчезнет со всех ваших устройств, и ваши агенты больше его не найдут. Это нельзя отменить.</string>
+    <string name="skills_own_remove_failed">Навык не удалён. Повторите попытку.</string>
     <string name="skills_paste">Вставьте репозиторий, ссылку или архив</string>
     <string name="skills_phase_fetch">Чтение файлов</string>
     <string name="skills_phase_setup">Идёт настройка</string>
@@ -9761,6 +9785,12 @@
         <item quantity="few">%1$d изменений нет в вашем хранилище. При выходе они будут удалены.</item>
         <item quantity="many">%1$d изменений нет в вашем хранилище. При выходе они будут удалены.</item>
         <item quantity="other">%1$d изменения нет в вашем хранилище. При выходе они будут удалены.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">Новые сеансы могут использовать %1$d руководство из SkillHub: агенты открывают его, когда оно нужно для работы. Поиск идёт на этом устройстве, и никто в URnetwork его не читал.</item>
+        <item quantity="few">Новые сеансы могут использовать %1$d руководства из SkillHub: агенты открывают их, когда они нужны для работы. Поиск по ним идёт на этом устройстве, и никто в URnetwork их не читал.</item>
+        <item quantity="many">Новые сеансы могут использовать %1$d руководств из SkillHub: агенты открывают их, когда они нужны для работы. Поиск по ним идёт на этом устройстве, и никто в URnetwork их не читал.</item>
+        <item quantity="other">Новые сеансы могут использовать %1$d руководства из SkillHub: агенты открывают их, когда они нужны для работы. Поиск по ним идёт на этом устройстве, и никто в URnetwork их не читал.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">«Получить сейчас» оплачивается URnetwork, раз в %1$d день.</item>

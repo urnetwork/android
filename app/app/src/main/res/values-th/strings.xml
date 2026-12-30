@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s ยังไม่อยู่ในที่จัดเก็บปัจจุบันของเครือข่ายคุณ</string>
     <string name="migration_bar_review">ตรวจสอบ</string>
     <string name="migration_bar_skipped">%1$s ยังอยู่บน %2$s เท่านั้น</string>
+    <string name="missing_commands">คำสั่งที่ไม่มี</string>
+    <string name="missing_commands_failed">อ่านรายงานคำสั่งที่ไม่มีไม่ได้</string>
+    <string name="missing_commands_line">เมื่อสคริปต์ขอคำสั่งที่เราไม่มี ให้แจ้งชื่อคำสั่งและจำนวนครั้งแก่ URnetwork โดยไม่ส่งตัวสคริปต์เด็ดขาด</string>
+    <string name="missing_commands_other">อื่นๆ โดยไม่ระบุชื่อ</string>
+    <string name="missing_commands_sent">ส่งแล้วเมื่อ %1$s</string>
+    <string name="missing_commands_waiting">รอส่ง</string>
     <string name="mock_location_active">กำลังซิงค์กับ %1$s</string>
     <string name="mock_location_disclosure_detectable">แอปสามารถรู้ได้ว่าตำแหน่งเป็นตำแหน่งจำลอง แอปธนาคาร เรียกรถ ส่งของ และเกมบางแอปอาจไม่ยอมทำงานขณะที่เปิดใช้อยู่</string>
     <string name="mock_location_disclosure_device_wide">การตั้งค่านี้จะเปลี่ยนตำแหน่งที่รายงานให้ทุกแอปในอุปกรณ์ของคุณ ไม่ใช่เฉพาะ URnetwork</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">สิ้นสุดในวันที่ %1$s</string>
     <string name="site_sub_past_due_title">การชำระเงินของคุณไม่สำเร็จ</string>
     <string name="site_sub_renews_on">ต่ออายุในวันที่ %1$s</string>
+    <string name="skill_library_alone_unread">อ่านคลังทักษะไม่ได้</string>
+    <string name="skill_library_coming">กำลังดาวน์โหลด</string>
+    <string name="skill_library_delete_body">เซสชันใหม่จะไม่ใช้คลังนี้ และคุณดาวน์โหลดใหม่ได้ ทักษะของคุณเองยังอยู่</string>
+    <string name="skill_library_delete_title">ลบคลังทักษะไหม</string>
+    <string name="skill_library_error_agent">เอเจนต์เป็นผู้เริ่มแอปนี้ จึงเปลี่ยนค่านี้ที่นี่ไม่ได้ ปิดแอปแล้วเปิดด้วยตัวคุณเอง จากนั้นลองอีกครั้ง</string>
+    <string name="skill_library_failed_download">ดาวน์โหลดไม่สำเร็จ</string>
+    <string name="skill_library_from">จาก SkillHub โดย URnetwork ไม่ได้อ่าน</string>
+    <string name="skill_library_line_unknown">เซสชันใหม่ใช้คู่มือจาก SkillHub ได้ โดยเอเจนต์จะเปิดเมื่องานต้องใช้ การค้นหาทำบนอุปกรณ์นี้ และไม่มีใครที่ URnetwork ได้อ่านคู่มือเหล่านี้</string>
+    <string name="skill_library_not_here">ไม่ได้อยู่บนอุปกรณ์นี้</string>
+    <string name="skill_library_owned">คุณมีแล้ว</string>
+    <string name="skill_library_title">คลังทักษะ</string>
+    <string name="skill_library_waiting">กำลังรอ Wi-Fi</string>
     <string name="skills_an_hour">%1$s ต่อชั่วโมง</string>
     <string name="skills_before">เดิม %1$s</string>
     <string name="skills_binary">ไฟล์ไบนารี</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">รายการที่คุณนำเข้า</string>
     <string name="skills_model_price">ขาเข้า %1$s ขาออก %2$s ต่อล้านโทเค็น</string>
     <string name="skills_none">ไม่มีทักษะแนะนำในรุ่นนี้</string>
+    <string name="skills_none_found">ไม่มีทักษะแนะนำที่ตรงกับ “%1$s”</string>
     <string name="skills_open">เปิดรายการที่นำเข้า</string>
+    <string name="skills_own">ทักษะของคุณ</string>
+    <string name="skills_own_failed">อ่านทักษะของคุณไม่ได้</string>
+    <string name="skills_own_none">ยังไม่มีทักษะของคุณเอง</string>
+    <string name="skills_own_remove_body">ทักษะจะหายไปจากอุปกรณ์ทุกเครื่องของคุณ และเอเจนต์ของคุณจะไม่พบอีก การดำเนินการนี้ยกเลิกไม่ได้</string>
+    <string name="skills_own_remove_failed">ลบทักษะไม่สำเร็จ ลองอีกครั้ง</string>
     <string name="skills_paste">วางที่เก็บโค้ด ลิงก์ หรือไฟล์เก็บถาวร</string>
     <string name="skills_phase_fetch">กำลังอ่านไฟล์</string>
     <string name="skills_phase_setup">กำลังตั้งค่า</string>
@@ -9350,6 +9374,9 @@
     </plurals>
     <plurals name="sign_out_unsaved_changes">
         <item quantity="other">การเปลี่ยนแปลง %1$d รายการไม่ได้อยู่ในพื้นที่จัดเก็บของคุณ การออกจากระบบจะลบการเปลี่ยนแปลงเหล่านี้</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="other">เซสชันใหม่ใช้คู่มือ %1$d รายการจาก SkillHub ได้ โดยเอเจนต์จะเปิดเมื่องานต้องใช้ การค้นหาทำบนอุปกรณ์นี้ และไม่มีใครที่ URnetwork ได้อ่านคู่มือเหล่านี้</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="other">“รับตอนนี้” ออกค่าใช้จ่ายโดย URnetwork ใช้ได้ %1$d วันต่อครั้ง</item>

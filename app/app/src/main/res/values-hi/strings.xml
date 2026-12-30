@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s अभी आपके नेटवर्क के मौजूदा स्टोर में नहीं है</string>
     <string name="migration_bar_review">देखें</string>
     <string name="migration_bar_skipped">%1$s अभी भी सिर्फ़ %2$s पर है</string>
+    <string name="missing_commands">अनुपलब्ध कमांड</string>
+    <string name="missing_commands_failed">अनुपलब्ध कमांड की रिपोर्ट पढ़ी नहीं जा सकी।</string>
+    <string name="missing_commands_line">जब कोई स्क्रिप्ट ऐसी कमांड माँगे जो हमारे पास नहीं है, तो URnetwork को उसका नाम और कितनी बार माँगी गई, यह बताएं। स्क्रिप्ट कभी नहीं।</string>
+    <string name="missing_commands_other">अन्य, बिना नाम के</string>
+    <string name="missing_commands_sent">%1$s को भेजा गया</string>
+    <string name="missing_commands_waiting">भेजा जाना बाकी</string>
     <string name="mock_location_active">%1$s के साथ सिंक हो रहा है</string>
     <string name="mock_location_disclosure_detectable">ऐप्लिकेशन पहचान सकते हैं कि स्थान नकली है। बैंकिंग, राइड-हेलिंग, डिलीवरी और कुछ गेम ऐप्लिकेशन इसके चालू रहने पर काम करने से मना कर सकते हैं।</string>
     <string name="mock_location_disclosure_device_wide">इससे आपके डिवाइस के हर ऐप्लिकेशन को दिखने वाला स्थान बदल जाता है, सिर्फ़ URnetwork को नहीं।</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">%1$s को समाप्त होगा</string>
     <string name="site_sub_past_due_title">आपका भुगतान पूरा नहीं हो सका</string>
     <string name="site_sub_renews_on">%1$s को नवीनीकृत होगा</string>
+    <string name="skill_library_alone_unread">कौशल लाइब्रेरी पढ़ी नहीं जा सकी।</string>
+    <string name="skill_library_coming">डाउनलोड हो रहा है</string>
+    <string name="skill_library_delete_body">नए सत्र इसका उपयोग नहीं करेंगे और आप इसे फिर से डाउनलोड कर सकते हैं। आपके अपने कौशल बने रहेंगे।</string>
+    <string name="skill_library_delete_title">कौशल लाइब्रेरी हटाएं?</string>
+    <string name="skill_library_error_agent">यह ऐप किसी एजेंट ने शुरू किया, इसलिए इसे यहाँ बदला नहीं जा सकता। ऐप बंद करें, खुद खोलें और दोबारा कोशिश करें।</string>
+    <string name="skill_library_failed_download">डाउनलोड नहीं हो सका</string>
+    <string name="skill_library_from">SkillHub से, URnetwork ने नहीं पढ़ा</string>
+    <string name="skill_library_line_unknown">नए सत्र SkillHub की गाइड इस्तेमाल कर सकते हैं, जिन्हें एजेंट तब खोलते हैं जब उनके काम को किसी एक की ज़रूरत हो। इनमें खोज इसी डिवाइस पर होती है और URnetwork में किसी ने इन्हें नहीं पढ़ा।</string>
+    <string name="skill_library_not_here">इस डिवाइस पर नहीं</string>
+    <string name="skill_library_owned">आपके पास है</string>
+    <string name="skill_library_title">कौशल लाइब्रेरी</string>
+    <string name="skill_library_waiting">Wi-Fi का इंतज़ार है</string>
     <string name="skills_an_hour">%1$s प्रति घंटा</string>
     <string name="skills_before">पहले %1$s</string>
     <string name="skills_binary">बाइनरी फ़ाइल</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">आपके आयात</string>
     <string name="skills_model_price">इनपुट %1$s, आउटपुट %2$s प्रति दस लाख टोकन</string>
     <string name="skills_none">इस रिलीज़ में कोई चुनिंदा कौशल नहीं है</string>
+    <string name="skills_none_found">“%1$s” से मेल खाता कोई चुनिंदा कौशल नहीं मिला।</string>
     <string name="skills_open">आयात खोलें</string>
+    <string name="skills_own">आपके कौशल</string>
+    <string name="skills_own_failed">आपके कौशल पढ़े नहीं जा सके।</string>
+    <string name="skills_own_none">अभी आपका अपना कोई कौशल नहीं है</string>
+    <string name="skills_own_remove_body">यह आपके सभी डिवाइस से हट जाएगा और आपके एजेंट इसे फिर नहीं ढूँढ पाएँगे। इसे वापस नहीं किया जा सकता।</string>
+    <string name="skills_own_remove_failed">कौशल हटाया नहीं गया। फिर से कोशिश करें।</string>
     <string name="skills_paste">रिपॉज़िटरी, लिंक या आर्काइव पेस्ट करें</string>
     <string name="skills_phase_fetch">फ़ाइलें पढ़ी जा रही हैं</string>
     <string name="skills_phase_setup">सेट अप हो रहा है</string>
@@ -9487,6 +9511,10 @@
     <plurals name="sign_out_unsaved_changes">
         <item quantity="one">%1$d बदलाव आपके स्टोरेज में नहीं है। साइन आउट करने पर वह मिट जाता है।</item>
         <item quantity="other">%1$d बदलाव आपके स्टोरेज में नहीं हैं। साइन आउट करने पर वे मिट जाते हैं।</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">नए सत्र SkillHub की %1$d गाइड इस्तेमाल कर सकते हैं, जिसे एजेंट तब खोलते हैं जब उनके काम को उसकी ज़रूरत हो। इसमें खोज इसी डिवाइस पर होती है और URnetwork में किसी ने इसे नहीं पढ़ा।</item>
+        <item quantity="other">नए सत्र SkillHub की %1$d गाइड इस्तेमाल कर सकते हैं, जिन्हें एजेंट तब खोलते हैं जब उनके काम को किसी एक की ज़रूरत हो। इनमें खोज इसी डिवाइस पर होती है और URnetwork में किसी ने इन्हें नहीं पढ़ा।</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">“अभी दावा करें” का भुगतान URnetwork करता है, दिन में एक बार।</item>

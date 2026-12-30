@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s はまだネットワークの現在のストアにありません</string>
     <string name="migration_bar_review">確認</string>
     <string name="migration_bar_skipped">%1$s はまだ %2$s にしかありません</string>
+    <string name="missing_commands">足りないコマンド</string>
+    <string name="missing_commands_failed">足りないコマンドのレポートを読み込めませんでした。</string>
+    <string name="missing_commands_line">スクリプトが未対応のコマンドを必要としたとき、その名前と回数を URnetwork に知らせます。スクリプトは決して送りません。</string>
+    <string name="missing_commands_other">その他（名前なし）</string>
+    <string name="missing_commands_sent">%1$s に送信</string>
+    <string name="missing_commands_waiting">送信待ち</string>
     <string name="mock_location_active">%1$s と同期中</string>
     <string name="mock_location_disclosure_detectable">アプリは位置情報が仮のものであることを検出できます。銀行、配車、配達、一部のゲームアプリは、この機能がオンの間は動作しない場合があります。</string>
     <string name="mock_location_disclosure_device_wide">これにより、URnetwork だけでなく、デバイス上のすべてのアプリに報告される位置情報が変わります。</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">%1$sに終了</string>
     <string name="site_sub_past_due_title">お支払いが完了しませんでした</string>
     <string name="site_sub_renews_on">%1$sに更新</string>
+    <string name="skill_library_alone_unread">スキルライブラリを読み込めませんでした。</string>
+    <string name="skill_library_coming">ダウンロード中</string>
+    <string name="skill_library_delete_body">新しいセッションでは使われなくなります。もう一度ダウンロードできます。自分のスキルは残ります。</string>
+    <string name="skill_library_delete_title">スキルライブラリを削除しますか？</string>
+    <string name="skill_library_error_agent">エージェントがこのアプリを起動したため、ここでは変更できません。アプリを閉じて自分で開き、もう一度お試しください。</string>
+    <string name="skill_library_failed_download">ダウンロードできませんでした</string>
+    <string name="skill_library_from">SkillHub から（URnetwork は内容を読んでいません）</string>
+    <string name="skill_library_line_unknown">新しいセッションで SkillHub のガイドを使えます。エージェントは作業に必要なときにガイドを開きます。検索はこのデバイスで行われ、URnetwork では誰も内容を読んでいません。</string>
+    <string name="skill_library_not_here">このデバイスにはありません</string>
+    <string name="skill_library_owned">入手済み</string>
+    <string name="skill_library_title">スキルライブラリ</string>
+    <string name="skill_library_waiting">Wi-Fi を待っています</string>
     <string name="skills_an_hour">1 時間あたり %1$s</string>
     <string name="skills_before">変更前 %1$s</string>
     <string name="skills_binary">バイナリファイル</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">インポートしたもの</string>
     <string name="skills_model_price">入力 %1$s、出力 %2$s（100 万トークンあたり）</string>
     <string name="skills_none">このリリースにおすすめのスキルはありません</string>
+    <string name="skills_none_found">「%1$s」に一致するおすすめのスキルはありません。</string>
     <string name="skills_open">インポートしたスキルを開く</string>
+    <string name="skills_own">自分のスキル</string>
+    <string name="skills_own_failed">自分のスキルを読み込めませんでした。</string>
+    <string name="skills_own_none">自分のスキルはまだありません</string>
+    <string name="skills_own_remove_body">すべてのデバイスから削除され、エージェントからも見つからなくなります。この操作は元に戻せません。</string>
+    <string name="skills_own_remove_failed">スキルを削除できませんでした。もう一度お試しください。</string>
     <string name="skills_paste">リポジトリ、リンク、アーカイブを貼り付ける</string>
     <string name="skills_phase_fetch">ファイルを読み取り中</string>
     <string name="skills_phase_setup">セットアップ中</string>
@@ -9350,6 +9374,9 @@
     </plurals>
     <plurals name="sign_out_unsaved_changes">
         <item quantity="other">%1$d 件の変更がストレージに保存されていません。サインアウトすると削除されます。</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="other">新しいセッションで SkillHub の %1$d 件のガイドを使えます。エージェントは作業に必要なときにガイドを開きます。検索はこのデバイスで行われ、URnetwork では誰も内容を読んでいません。</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="other">「今すぐ受け取る」は URnetwork の負担で、%1$d 日に 1 回利用できます。</item>

@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s ainda não está no armazenamento atual da sua rede</string>
     <string name="migration_bar_review">Revisar</string>
     <string name="migration_bar_skipped">%1$s ainda está só em %2$s</string>
+    <string name="missing_commands">Comandos ausentes</string>
+    <string name="missing_commands_failed">Não foi possível ler o relatório de comandos ausentes.</string>
+    <string name="missing_commands_line">Quando um script pedir um comando que não temos, informar à URnetwork o nome dele e quantas vezes. Nunca o script.</string>
+    <string name="missing_commands_other">Outros, sem os nomes</string>
+    <string name="missing_commands_sent">Enviado em %1$s</string>
+    <string name="missing_commands_waiting">Aguardando envio</string>
     <string name="mock_location_active">Sincronizando com %1$s</string>
     <string name="mock_location_disclosure_detectable">Os apps conseguem perceber que a localização é fictícia. Apps de banco, transporte, entrega e alguns jogos podem se recusar a funcionar enquanto isso estiver ativado.</string>
     <string name="mock_location_disclosure_device_wide">Isso altera a localização informada a todos os apps do seu dispositivo, não apenas ao URnetwork.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">Termina em %1$s</string>
     <string name="site_sub_past_due_title">Seu pagamento não foi concluído</string>
     <string name="site_sub_renews_on">Renova em %1$s</string>
+    <string name="skill_library_alone_unread">Não foi possível ler a biblioteca de competências.</string>
+    <string name="skill_library_coming">Baixando</string>
+    <string name="skill_library_delete_body">As novas sessões não vão usá-la, e você pode baixá-la de novo. Suas próprias competências ficam.</string>
+    <string name="skill_library_delete_title">Excluir a biblioteca de competências?</string>
+    <string name="skill_library_error_agent">Um agente iniciou este app, então não é possível alterar isto aqui. Feche o app, abra-o você mesmo e tente de novo.</string>
+    <string name="skill_library_failed_download">Não foi possível baixar</string>
+    <string name="skill_library_from">Do SkillHub, não lidas pela URnetwork</string>
+    <string name="skill_library_line_unknown">As novas sessões podem usar guias do SkillHub, que os agentes abrem quando o trabalho deles precisa de um. A busca é feita neste dispositivo, e ninguém na URnetwork os leu.</string>
+    <string name="skill_library_not_here">Não está neste dispositivo</string>
+    <string name="skill_library_owned">Você já tem</string>
+    <string name="skill_library_title">Biblioteca de competências</string>
+    <string name="skill_library_waiting">Aguardando Wi-Fi</string>
     <string name="skills_an_hour">%1$s por hora</string>
     <string name="skills_before">antes %1$s</string>
     <string name="skills_binary">Arquivo binário</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">Suas importações</string>
     <string name="skills_model_price">%1$s de entrada, %2$s de saída por milhão de tokens</string>
     <string name="skills_none">Nenhuma competência em destaque nesta versão</string>
+    <string name="skills_none_found">Nenhuma competência em destaque corresponde a “%1$s”.</string>
     <string name="skills_open">Abrir a importação</string>
+    <string name="skills_own">Suas competências</string>
+    <string name="skills_own_failed">Não foi possível ler suas competências.</string>
+    <string name="skills_own_none">Você ainda não tem competências próprias</string>
+    <string name="skills_own_remove_body">Ela sai de todos os seus dispositivos, e seus agentes não a encontram mais. Isso não pode ser desfeito.</string>
+    <string name="skills_own_remove_failed">A competência não foi removida. Tente novamente.</string>
     <string name="skills_paste">Cole um repositório, link ou arquivo</string>
     <string name="skills_phase_fetch">Lendo os arquivos</string>
     <string name="skills_phase_setup">Configurando</string>
@@ -9487,6 +9511,10 @@
     <plurals name="sign_out_unsaved_changes">
         <item quantity="one">%1$d alteração não está no seu armazenamento. Sair a exclui.</item>
         <item quantity="other">%1$d alterações não estão no seu armazenamento. Sair as exclui.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="one">As novas sessões podem usar %1$d guia do SkillHub, que os agentes abrem quando o trabalho deles precisa dele. A busca é feita neste dispositivo, e ninguém na URnetwork o leu.</item>
+        <item quantity="other">As novas sessões podem usar %1$d guias do SkillHub, que os agentes abrem quando o trabalho deles precisa de um. A busca é feita neste dispositivo, e ninguém na URnetwork os leu.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="one">“Resgatar agora” é pago pelo URnetwork, uma vez por dia.</item>

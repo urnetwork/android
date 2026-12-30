@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s chưa có trong kho lưu trữ hiện tại của mạng bạn</string>
     <string name="migration_bar_review">Xem lại</string>
     <string name="migration_bar_skipped">%1$s vẫn chỉ có trên %2$s</string>
+    <string name="missing_commands">Lệnh còn thiếu</string>
+    <string name="missing_commands_failed">Không đọc được báo cáo về lệnh còn thiếu.</string>
+    <string name="missing_commands_line">Khi một tập lệnh cần lệnh mà chúng tôi chưa có, hãy cho URnetwork biết tên lệnh và số lần. Không bao giờ gửi tập lệnh.</string>
+    <string name="missing_commands_other">Lệnh khác, không kèm tên</string>
+    <string name="missing_commands_sent">Đã gửi %1$s</string>
+    <string name="missing_commands_waiting">Đang chờ gửi</string>
     <string name="mock_location_active">Đang đồng bộ với %1$s</string>
     <string name="mock_location_disclosure_detectable">Các ứng dụng có thể phát hiện vị trí là mô phỏng. Ứng dụng ngân hàng, gọi xe, giao hàng và một số trò chơi có thể từ chối hoạt động khi tính năng này đang bật.</string>
     <string name="mock_location_disclosure_device_wide">Điều này thay đổi vị trí được báo cho mọi ứng dụng trên thiết bị của bạn, không chỉ URnetwork.</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">Kết thúc vào %1$s</string>
     <string name="site_sub_past_due_title">Thanh toán của bạn không thành công</string>
     <string name="site_sub_renews_on">Gia hạn vào %1$s</string>
+    <string name="skill_library_alone_unread">Không đọc được thư viện kỹ năng.</string>
+    <string name="skill_library_coming">Đang tải xuống</string>
+    <string name="skill_library_delete_body">Các phiên mới sẽ không dùng thư viện này và bạn có thể tải lại. Kỹ năng của riêng bạn vẫn còn.</string>
+    <string name="skill_library_delete_title">Xóa thư viện kỹ năng?</string>
+    <string name="skill_library_error_agent">Một tác nhân đã khởi động ứng dụng này nên không thể thay đổi mục này ở đây. Hãy đóng ứng dụng, tự mở lại rồi thử lại.</string>
+    <string name="skill_library_failed_download">Không tải xuống được</string>
+    <string name="skill_library_from">Từ SkillHub, URnetwork chưa đọc</string>
+    <string name="skill_library_line_unknown">Các phiên mới có thể dùng hướng dẫn từ SkillHub, được tác nhân mở khi công việc cần đến. Việc tìm kiếm diễn ra trên thiết bị này và không ai ở URnetwork đã đọc chúng.</string>
+    <string name="skill_library_not_here">Không có trên thiết bị này</string>
+    <string name="skill_library_owned">Bạn đã có</string>
+    <string name="skill_library_title">Thư viện kỹ năng</string>
+    <string name="skill_library_waiting">Đang chờ Wi-Fi</string>
     <string name="skills_an_hour">%1$s mỗi giờ</string>
     <string name="skills_before">trước đây %1$s</string>
     <string name="skills_binary">Tệp nhị phân</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">Các mục bạn đã nhập</string>
     <string name="skills_model_price">Vào %1$s, ra %2$s mỗi triệu token</string>
     <string name="skills_none">Không có kỹ năng nổi bật nào trong bản phát hành này</string>
+    <string name="skills_none_found">Không có kỹ năng nổi bật nào khớp với “%1$s”.</string>
     <string name="skills_open">Mở mục đã nhập</string>
+    <string name="skills_own">Kỹ năng của bạn</string>
+    <string name="skills_own_failed">Không đọc được kỹ năng của bạn.</string>
+    <string name="skills_own_none">Bạn chưa có kỹ năng riêng nào</string>
+    <string name="skills_own_remove_body">Kỹ năng sẽ bị xóa khỏi mọi thiết bị của bạn và tác nhân của bạn không còn tìm thấy nữa. Không thể hoàn tác thao tác này.</string>
+    <string name="skills_own_remove_failed">Chưa xóa được kỹ năng. Hãy thử lại.</string>
     <string name="skills_paste">Dán kho mã, liên kết hoặc tệp lưu trữ</string>
     <string name="skills_phase_fetch">Đang đọc các tệp</string>
     <string name="skills_phase_setup">Đang thiết lập</string>
@@ -9350,6 +9374,9 @@
     </plurals>
     <plurals name="sign_out_unsaved_changes">
         <item quantity="other">%1$d thay đổi chưa có trong bộ nhớ lưu trữ của bạn. Đăng xuất sẽ xóa chúng.</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="other">Các phiên mới có thể dùng %1$d hướng dẫn từ SkillHub, được tác nhân mở khi công việc cần đến. Việc tìm kiếm diễn ra trên thiết bị này và không ai ở URnetwork đã đọc chúng.</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="other">“Nhận ngay” do URnetwork chi trả, %1$d ngày một lần.</item>

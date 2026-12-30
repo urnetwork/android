@@ -4423,6 +4423,12 @@
     <string name="migration_bar_outside">%1$s 尚未在你网络当前的存储中</string>
     <string name="migration_bar_review">查看</string>
     <string name="migration_bar_skipped">%1$s 仍然只在 %2$s 上</string>
+    <string name="missing_commands">缺少的命令</string>
+    <string name="missing_commands_failed">无法读取缺少的命令报告。</string>
+    <string name="missing_commands_line">当脚本需要我们没有的命令时，将该命令的名称和次数告知 URnetwork。绝不发送脚本。</string>
+    <string name="missing_commands_other">其他，不含名称</string>
+    <string name="missing_commands_sent">已于 %1$s 发送</string>
+    <string name="missing_commands_waiting">等待发送</string>
     <string name="mock_location_active">正在与 %1$s 同步</string>
     <string name="mock_location_disclosure_detectable">应用能够识别出位置是模拟的。银行、打车、外卖和部分游戏应用在此功能开启期间可能拒绝运行。</string>
     <string name="mock_location_disclosure_device_wide">这会更改设备上所有应用看到的位置，而不仅仅是 URnetwork。</string>
@@ -6697,6 +6703,18 @@
     <string name="site_sub_ends_on">将于 %1$s 结束</string>
     <string name="site_sub_past_due_title">您的付款未成功</string>
     <string name="site_sub_renews_on">将于 %1$s 续订</string>
+    <string name="skill_library_alone_unread">无法读取技能库。</string>
+    <string name="skill_library_coming">正在下载</string>
+    <string name="skill_library_delete_body">新会话将不再使用它，你可以重新下载。你自己的技能会保留。</string>
+    <string name="skill_library_delete_title">删除技能库？</string>
+    <string name="skill_library_error_agent">此应用由智能体启动，因此无法在此处更改。请关闭应用并自行打开，然后重试。</string>
+    <string name="skill_library_failed_download">无法下载</string>
+    <string name="skill_library_from">来自 SkillHub，URnetwork 未阅读</string>
+    <string name="skill_library_line_unknown">新会话可以使用 SkillHub 的指南，智能体会在工作需要时打开。搜索在此设备上进行，URnetwork 没有任何人阅读过这些指南。</string>
+    <string name="skill_library_not_here">不在此设备上</string>
+    <string name="skill_library_owned">你已拥有</string>
+    <string name="skill_library_title">技能库</string>
+    <string name="skill_library_waiting">正在等待 Wi-Fi</string>
     <string name="skills_an_hour">每小时 %1$s</string>
     <string name="skills_before">原为 %1$s</string>
     <string name="skills_binary">二进制文件</string>
@@ -6740,7 +6758,13 @@
     <string name="skills_mine">你导入的内容</string>
     <string name="skills_model_price">输入 %1$s，输出 %2$s（每百万 token）</string>
     <string name="skills_none">此版本中没有精选技能</string>
+    <string name="skills_none_found">没有与“%1$s”匹配的精选技能。</string>
     <string name="skills_open">打开导入的内容</string>
+    <string name="skills_own">你的技能</string>
+    <string name="skills_own_failed">无法读取你的技能。</string>
+    <string name="skills_own_none">你还没有自己的技能</string>
+    <string name="skills_own_remove_body">它将从你的所有设备上移除，你的智能体也无法再找到它。此操作无法撤销。</string>
+    <string name="skills_own_remove_failed">未能移除技能。请重试。</string>
     <string name="skills_paste">粘贴代码库、链接或归档文件</string>
     <string name="skills_phase_fetch">正在读取文件</string>
     <string name="skills_phase_setup">正在设置环境</string>
@@ -9350,6 +9374,9 @@
     </plurals>
     <plurals name="sign_out_unsaved_changes">
         <item quantity="other">有 %1$d 项更改不在你的存储中。退出登录会将其删除。</item>
+    </plurals>
+    <plurals name="skill_library_line">
+        <item quantity="other">新会话可以使用 SkillHub 的 %1$d 份指南，智能体会在工作需要时打开。搜索在此设备上进行，URnetwork 没有任何人阅读过这些指南。</item>
     </plurals>
     <plurals name="sn_claim_relay_claim_now_paid">
         <item quantity="other">“立即领取”由 URnetwork 支付费用，每 %1$d 天一次。</item>
