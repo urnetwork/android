@@ -232,10 +232,10 @@ class StorageMoveTest : ScreenshotTest() {
     @Test
     fun aSecondDeviceAndFullCopiesHaveTheirPages() {
         show(StorageMoveSamples.toUs.copy(buttons = listOf(StorageButton(Sdk.SidecarStorageActionOpenDevices, "storage_device_offer_enclave_add_device"))))
-        tap("Add a second device")
+        tapInList("Add a second device")
         assertEquals("devices", called())
         set(StorageMoveSamples.moving.copy(buttons = listOf(StorageButton(Sdk.SidecarStorageActionOpenCopies, "storage_copy_title"))))
-        tap("Full copies")
+        tapInList("Full copies")
         assertEquals("copies", called())
     }
 

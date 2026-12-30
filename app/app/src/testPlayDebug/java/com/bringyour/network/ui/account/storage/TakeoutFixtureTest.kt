@@ -133,7 +133,9 @@ class TakeoutFixtureTest {
         has(words(R.string.takeout_measuring))
         button(words(R.string.takeout_begin)).assertIsNotEnabled()
         show(ready, TakeoutPress(busy = true))
-        compose.onNode(isToggleable()).assertIsNotEnabled()
+        // a save makes nothing look unavailable: the switch stays as it is and takes no press
+        button(words(R.string.takeout_begin)).assertIsNotEnabled()
+        compose.onNode(isToggleable()).assertIsOff().performClick()
         assertAsked()
     }
 

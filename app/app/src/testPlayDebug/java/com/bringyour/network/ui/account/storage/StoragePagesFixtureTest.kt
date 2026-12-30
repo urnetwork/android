@@ -360,7 +360,7 @@ class StoragePagesFixtureTest {
         change {
             asks = asks.copy(version = 5, currentAtMillis = AT, missingKnown = true, missingCount = 4, missingNames = listOf("ledger", "notes"), moreCount = 2, canConfirm = true)
         }
-        has("can’t be used for storage again")
+        has(words(R.string.storage_copy_take_over_body, "desk", "nas"))
         hasNot(words(R.string.other_device_signs_out))
         change { asks = asks.copy(signOutHintId = Sdk.SidecarSignOutHintEnds) }
         has(words(R.string.other_device_signs_out))
