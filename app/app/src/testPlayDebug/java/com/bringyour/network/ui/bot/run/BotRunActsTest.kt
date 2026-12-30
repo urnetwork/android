@@ -19,6 +19,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextReplacement
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
+import com.bringyour.network.screenshots.ShadowSdk
 import com.bringyour.network.ui.bot.sessions.BotRemoteSessionActions
 import com.bringyour.network.ui.bot.sessions.BotRemoteSessionRoute
 import com.bringyour.network.ui.bot.sessions.BotRemoteSessionScreen
@@ -38,7 +39,10 @@ import org.robolectric.annotation.Config
 
 /** One job of a run is stopped, and a message that the agent hasn't read comes back into the composer, over made-up state. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [36], application = Application::class, qualifiers = "en-rUS-w360dp-h1200dp")
+@Config(
+    sdk = [36], application = Application::class, qualifiers = "en-rUS-w360dp-h1200dp",
+    instrumentedPackages = ["go.", "com.bringyour.sdk."], shadows = [ShadowSdk::class],
+)
 class BotRunActsTest {
     @get:Rule val compose = createComposeRule()
     private val application = ApplicationProvider.getApplicationContext<Application>()
@@ -101,10 +105,10 @@ class BotRunActsTest {
         compose.onNode(hasSetTextAction()).performTextReplacement("And the docs.")
         show(ui.copy(queued = emptyList(), acts = BotRunActs(returnedCount = 1, returnedText = "Leave the tests alone.")))
         assertEquals(0, count(R.string.run_act_queued))
-        compose.onNode(hasSetTextAction()).assertTextEquals(Sdk.sidecarReturnedDraft("Leave the tests alone.", "And the docs.")).assertIsFocused()
+        compose.onNode(hasSetTextAction()).assertTextEquals("Leave the tests alone.\n\nAnd the docs.").assertIsFocused()
         // the same one comes back once
         show(ui.copy(running = false))
-        compose.onNode(hasSetTextAction()).assertTextEquals(Sdk.sidecarReturnedDraft("Leave the tests alone.", "And the docs."))
+        compose.onNode(hasSetTextAction()).assertTextEquals("Leave the tests alone.\n\nAnd the docs.")
     }
 
     @Test

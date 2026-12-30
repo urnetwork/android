@@ -24,6 +24,9 @@ internal interface CalendarsActions {
     fun chooseForm(formId: String) = Unit
     fun chooseAccount(key: String) = Unit
 
+    /** True for the device's own connection, false for the network. */
+    fun setOwnConnection(own: Boolean) = Unit
+
     /** Asks the server what it has. [secret] is null for the one that is held; its bytes are cleared before this returns. */
     fun check(address: String, username: String, secret: ByteArray?) = Unit
     fun check() = Unit
@@ -53,6 +56,7 @@ internal class CalendarsViewModel @Inject constructor(access: SidecarSdkAccess, 
     override fun closeAdd() = act { closeAdd() }
     override fun chooseForm(formId: String) = act { chooseForm(formId) }
     override fun chooseAccount(key: String) = act { chooseAccount(key) }
+    override fun setOwnConnection(own: Boolean) = act { setOwnConnection(own) }
     override fun check(address: String, username: String, secret: ByteArray?) {
         act {
             setAddress(address)

@@ -32,6 +32,9 @@ internal interface BotSessionsActions {
     fun openTaken() = Unit
     fun chooseModel(model: String) = Unit
     fun switch(plan: Long) = Unit
+
+    // the person's own press, where the session itself can't go on
+    fun planFromLastChecked() = Unit
     fun dismissSwitch() = Unit
     fun leaveJoined() = Unit
 }
@@ -74,6 +77,7 @@ class BotSessionsViewModel @Inject constructor(host: SidecarHost, access: Sideca
         override fun openTaken() = controller?.openTaken() ?: Unit
         override fun chooseModel(model: String) = controller?.chooseModel(model) ?: Unit
         override fun switch(plan: Long) = controller?.confirmSwitch(plan) ?: Unit
+        override fun planFromLastChecked() = controller?.planFromLastChecked() ?: Unit
         override fun dismissSwitch() = controller?.dismissSwitch() ?: Unit
         override fun leaveJoined() = controller?.leaveJoined() ?: Unit
     }

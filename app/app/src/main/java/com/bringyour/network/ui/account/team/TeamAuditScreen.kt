@@ -24,6 +24,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.burner.mail.rememberDays
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitButton
@@ -49,6 +50,7 @@ import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
 import com.bringyour.network.ui.kit.pageDate
+import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.rows
@@ -73,6 +75,31 @@ internal data class TeamAuditUi(
     val webhooksReasonId: String,
     val webhooksFull: Boolean,
     val change: TeamWebhookChangeUi?,
+    // for an Owner: what this device took from a shortened log, empty where there is nothing to show
+    val decided: List<TeamAuditDecided> = emptyList(),
+)
+
+/** A signed change of which the log's own list alone says whether it took effect (SidecarTeamAuditDecidedRow). */
+@Immutable
+internal data class TeamAuditDecided(
+    val key: String,
+    // Sdk.SidecarTeamDecided*
+    val kindId: String,
+    val took: Boolean,
+    val deviceId: String = "",
+    val deviceName: String = "",
+    val personId: String = "",
+    val personName: String = "",
+    // both ids empty: signed with a recovery key
+    val signerDeviceId: String = "",
+    val signerDeviceName: String = "",
+    val signerPersonId: String = "",
+    val signerPersonName: String = "",
+    val listDeviceId: String = "",
+    val listDeviceName: String = "",
+    val listPersonId: String = "",
+    val listPersonName: String = "",
+    val listMillis: Long = 0,
 )
 
 /** Who did it, or whom or what it was done to. */
@@ -135,7 +162,15 @@ internal fun teamAuditController(controller: SidecarTeamAuditViewController) =
         override fun read(snapshot: SidecarTeamAuditSnapshot, previous: TeamAuditUi?): TeamAuditUi {
             val rows = snapshot.list.rows(previous?.events?.rows, snapshot.rows::get, ::teamAuditEvent)
             val days = sdkValues(snapshot.days.len(), snapshot.days::get) { it.day to it.count.toInt() }
+            val decided = snapshot.decided
             return TeamAuditUi(
+                decided = if (!snapshot.showDecided) emptyList() else sdkValues(decided.len(), decided::get) {
+                    TeamAuditDecided(
+                        it.key, it.kindId, it.took, it.deviceId, it.deviceName, it.personId, it.personName,
+                        it.signerDeviceId, it.signerDeviceName, it.signerPersonId, it.signerPersonName,
+                        it.listDeviceId, it.listDeviceName, it.listPersonId, it.listPersonName, it.listMillis,
+                    )
+                },
                 read = snapshot.read.toPage(),
                 events = snapshot.list.toWindow(teamAuditDays(rows, days), KitNewest.First, snapshot.version),
                 webhooksRead = if (snapshot.showWebhooks) snapshot.webhooksRead.toPage() else null,
@@ -267,6 +302,9 @@ internal fun TeamAuditFrame(ui: TeamAuditUi?, host: SidecarHostState, actions: T
     val words = teamWords(read, host, empty = stringResource(R.string.compute_breakdown_empty))
     val days = rememberDays()
     var open by remember { mutableStateOf<TeamAuditEvent?>(null) }
+    val decided = ui?.decided.orEmpty()
+    val decidedTitle = stringResource(R.string.team_audit_decided_title)
+    val decidedLine = stringResource(R.string.team_audit_decided_line)
     open?.let { event -> KitSheet(title = teamAuditTitle(event), onDismiss = { open = null }) { TeamAuditDetails(event) } }
     KitScreen(
         title = stringResource(R.string.team_audit_log),
@@ -283,6 +321,14 @@ internal fun TeamAuditFrame(ui: TeamAuditUi?, host: SidecarHostState, actions: T
             onFollowing = actions::atNewest,
             groupTitle = days,
             head = { read(read.shown, words, onRetry = actions::refresh, skeletonRows = 6) {} },
+            // after the log, and no alarm: none of these gives anybody a role
+            tail = {
+                if (decided.isNotEmpty()) {
+                    title(decidedTitle, key = "decided:title")
+                    note(decidedLine, key = "decided:line")
+                    rows(decided, key = { "decided:" + it.key }) { TeamAuditDecidedRow(it) }
+                }
+            },
         ) { event ->
             KitRow(
                 title = teamAuditTitle(event),
@@ -354,6 +400,50 @@ private fun teamAuditTime(context: Context, event: TeamAuditEvent): String = Dat
         else -> DateUtils.FORMAT_SHOW_DATE or DateUtils.FORMAT_ABBREV_MONTH or DateUtils.FORMAT_NO_YEAR
     },
 )
+
+@Composable
+private fun TeamAuditDecidedRow(row: TeamAuditDecided) {
+    val device = teamDecidedName("", row.deviceName, row.deviceId)
+    val person = teamDecidedName(row.personName, "", row.personId)
+    val title = when (row.kindId) {
+        Sdk.SidecarTeamDecidedAddDevice -> stringResource(R.string.team_audit_decided_add_device, device)
+        Sdk.SidecarTeamDecidedConfirmDevice -> stringResource(R.string.team_audit_decided_confirm_device, device)
+        Sdk.SidecarTeamDecidedRemoveDevice -> stringResource(R.string.team_audit_decided_remove_device, device)
+        Sdk.SidecarTeamDecidedRemovePerson -> stringResource(R.string.team_audit_decided_remove_person, person)
+        else -> stringResource(R.string.team_audit_decided_other)
+    }
+    val signed = if (row.signerDeviceId.isEmpty() && row.signerPersonId.isEmpty()) {
+        stringResource(R.string.team_audit_decided_recovery)
+    } else {
+        stringResource(
+            R.string.team_audit_decided_signed,
+            teamDecidedName(row.signerPersonName, row.signerDeviceName, row.signerDeviceId.ifEmpty { row.signerPersonId }),
+        )
+    }
+    val list = stringResource(
+        R.string.team_audit_decided_list,
+        teamDecidedName(row.listPersonName, row.listDeviceName, row.listDeviceId.ifEmpty { row.listPersonId }),
+        pageDate(row.listMillis, time = true),
+    )
+    KitRow(
+        title = title,
+        modifier = Modifier.semantics { isSensitiveData = true },
+        titleLines = KIT_WHOLE,
+        supporting = listOf(
+            stringResource(if (row.took) R.string.team_audit_decided_took else R.string.team_audit_decided_not),
+            signed,
+            list,
+        ).joinToString("\n"),
+    )
+}
+
+// a person's address, else a device's name, else the id's start, as the log's own rows do
+@Composable
+private fun teamDecidedName(person: String, device: String, id: String): String = when {
+    person.isNotEmpty() -> pageAddress(person)
+    device.isNotEmpty() -> pageName(device)
+    else -> teamShortId(id).orEmpty()
+}
 
 private val noEvents = KitWindow<TeamAuditEvent>(emptyList(), KitNewest.First)
 

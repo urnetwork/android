@@ -3,8 +3,10 @@ package com.bringyour.network.ui.account.team
 import androidx.annotation.StringRes
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.runtime.Composable
@@ -80,6 +82,8 @@ internal interface TeamRulesActions : TeamDraftActions {
     fun confirmSign(id: Long) = Unit
     fun closeSign(id: Long) = Unit
     fun openApprovals() = Unit
+    // the person has looked at the rules that the device took
+    fun seeTaken(key: String) = Unit
     fun ownSessions(on: Boolean) = Unit
     fun computerUnlock(on: Boolean) = Unit
 
@@ -131,6 +135,10 @@ internal fun TeamRulesPage(viewModel: TeamViewModel, place: TeamPlace, onOpenApp
             override fun openCheck() = viewModel.open(TeamPlace.Check)
 
             override fun openApprovals() = toApprovals()
+
+            override fun seeTaken(key: String) {
+                page.controller?.seeRulesTaken(key)
+            }
 
             override fun ownSessions(on: Boolean) {
                 page.controller?.openOwnSessions(on)
@@ -430,6 +438,7 @@ private fun rulesWords(ui: TeamRulesUi?, of: String) = RulesWords(
 )
 
 private fun KitColumnScope.rulesHead(ui: TeamRulesUi, of: String, words: RulesWords, actions: TeamRulesActions, onChoose: () -> Unit) {
+    ui.taken?.let { taken -> block("taken:" + taken.key) { TeamRulesTakenCard(taken) { actions.seeTaken(taken.key) } } }
     if (!ui.hasPolicy) note(words.defaultPolicy)
     if (ui.editReasonId == Sdk.SidecarTeamRulesNoPolicy) {
         group("start") {
@@ -681,6 +690,68 @@ private fun teamChangeSummary(change: TeamWaitingChange): String? = kitFacts(
 @Composable
 private fun teamChangeSignatures(change: TeamWaitingChange): String =
     stringResource(R.string.team_change_signatures, kitCount(change.signedCount), kitCount(change.neededCount))
+
+/**
+ * The rules that this device took after it was offline for long, above the
+ * rules until the person has looked: since when it couldn't check, who signed
+ * them, and what they allow beyond the rules it had.
+ */
+@Composable
+private fun TeamRulesTakenCard(taken: TeamRulesTaken, onSeen: () -> Unit) {
+    val signer = taken.signedBy?.let { signer ->
+        val date = pageDate(taken.takenMillis, time = true)
+        if (signer.recovery) {
+            kitFacts(stringResource(R.string.team_change_recovery), date)
+        } else {
+            stringResource(R.string.team_rules_taken_signed, teamSubjectNames(listOf(signer), 1), date)
+        }
+    }
+    val allows = stringResource(
+        when {
+            !taken.compared -> R.string.team_rules_taken_unknown
+            taken.gains.isEmpty() -> R.string.team_rules_taken_same
+            else -> R.string.team_rules_taken_more
+        },
+    )
+    val body = if (taken.beforeMillis == 0L) {
+        stringResource(R.string.team_rules_taken_body_unknown)
+    } else {
+        stringResource(R.string.team_rules_taken_body, pageDate(taken.beforeMillis))
+    }
+    KitGroup {
+        KitRow(
+            title = stringResource(R.string.team_rules_taken_title),
+            modifier = Modifier.semantics { isSensitiveData = true },
+            titleLines = KIT_WHOLE,
+            supporting = listOfNotNull(body, signer, allows).joinToString("\n"),
+        )
+        if (taken.compared) {
+            taken.gains.forEach { effect ->
+                KitRow(
+                    title = teamSubjectNames(effect.who, effect.whoCount),
+                    modifier = Modifier.semantics { isSensitiveData = true },
+                    titleLines = KIT_WHOLE,
+                    supporting = teamEffect(effect),
+                )
+            }
+            if (0 < taken.moreGainCount) {
+                KitRow(title = stringResource(R.string.team_rules_effects_more, kitCount(taken.moreGainCount)), titleLines = KIT_WHOLE)
+            }
+        }
+        if (taken.stepId == Sdk.SidecarTeamRulesTakenFailed) {
+            KitRow(title = stringResource(R.string.team_rules_taken_failed), titleLines = KIT_WHOLE)
+        }
+        val working = taken.stepId == Sdk.SidecarTeamRulesTakenWorking
+        Box(Modifier.padding(horizontal = KitSpace.edge, vertical = KitSpace.s)) {
+            KitButton(
+                KitAction(stringResource(R.string.team_rules_taken_seen), enabled = !working, onClick = onSeen),
+                KitWeight.Secondary,
+                fill = true,
+                busy = working,
+            )
+        }
+    }
+}
 
 /** A person by their address, a device by its name. */
 @Composable

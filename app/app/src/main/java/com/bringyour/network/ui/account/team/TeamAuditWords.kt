@@ -82,7 +82,6 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditMailRecordsAsked -> R.string.team_audit_mail_records_asked
     Sdk.SidecarTeamAuditProjectNotRestored -> R.string.team_audit_project_not_restored
     Sdk.SidecarTeamAuditProjectPartlyRestored -> R.string.team_audit_project_partly_restored
-    Sdk.SidecarTeamAuditIndexerRestarted -> R.string.team_audit_indexer_restarted
     Sdk.SidecarTeamAuditProviderSecretChanged -> R.string.team_audit_provider_secret_changed
     Sdk.SidecarTeamAuditProviderRemoved -> R.string.team_audit_provider_removed
     Sdk.SidecarTeamAuditProviderKeyMade -> R.string.team_audit_provider_key_made
@@ -93,5 +92,6 @@ internal fun teamAuditWord(id: String): Int? = when (id) {
     Sdk.SidecarTeamAuditPersonLetBackIn -> R.string.team_audit_person_let_back_in
     Sdk.SidecarTeamAuditRestrictionAdded -> R.string.team_audit_restriction_added
     Sdk.SidecarTeamAuditRestrictionLifted -> R.string.team_audit_restriction_lifted
+    Sdk.SidecarTeamAuditIndexerRestarted -> R.string.team_audit_indexer_restarted
     else -> null
 }

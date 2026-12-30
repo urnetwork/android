@@ -50,8 +50,10 @@ class LocalizedUiTextTest {
     )
 
     // content description literals that are never spoken, as "<path under src>: <literal>"
-    // with the reason; none so far, and an entry that matches nothing fails
-    private val spokenAllowed = emptyMap<String, String>()
+    // with the reason; an entry that matches nothing fails
+    private val spokenAllowed = mapOf(
+        "$ui/bot/programs/ArchiveUi.kt: \"\"" to "a program's own description, empty until the person writes one; the file draws nothing",
+    )
 
     private val debugOnly = "shown only in debug builds (BuildConfig.DEBUG): sample data switches for developers"
     private val previewData = "sample data for the @Preview; the real license names and texts come from the bundled licenses"

@@ -657,6 +657,7 @@
     <string name="approval_note_does_assistants_open">Claude, ChatGPT and other assistants can then ask to use your network through this cloud computer. You approve each one by itself.</string>
     <string name="approval_note_does_assistants_provider">If this computer runs on Cathedral, URnetwork’s account key and Cathedral’s staff can run commands on it, so they could read what an assistant reads there.</string>
     <string name="approval_note_does_attached_task">The whole task goes to a session on that device. It runs on your plan, with that device’s permissions.</string>
+    <string name="approval_note_does_calendar_session">If every switch is on, your yes also holds for the rest of this session on this calendar account. An event with other people in it still waits for you each time.</string>
     <string name="approval_note_does_call_service">This goes to a service you connected, as your account.</string>
     <string name="approval_note_does_create_address">Approving creates this address.</string>
     <string name="approval_note_does_create_enclave">This creates a private machine in the cloud.</string>
@@ -694,6 +695,7 @@
     <string name="approval_note_does_push">Approving sends this push to the git host, once.</string>
     <string name="approval_note_does_push_again">This session has asked for this same push before.</string>
     <string name="approval_note_does_raise_budget">Up to the new budget can be spent after this.</string>
+    <string name="approval_note_does_receive_mail">This device receives your network’s mail after this.</string>
     <string name="approval_note_does_recover_ask">Somebody used this person’s recovery code. Ask them in another way whether it was them.</string>
     <string name="approval_note_does_recover_cosign">The new device gets in once three days have passed and enough admins have signed, unless an Owner or another device of this person stops it.</string>
     <string name="approval_note_does_recover_from">The device can get in from %1$s.</string>
@@ -1428,6 +1430,7 @@
     <string name="bot_run_failed_credit">The balance or a budget doesn’t cover this.</string>
     <string name="bot_run_failed_disclosure">First accept who sees what is sent to this model.</string>
     <string name="bot_run_failed_engine">The model stopped or couldn’t be reached. Try again.</string>
+    <string name="bot_run_failed_limited">This session read a Google calendar, which this model may not get. Use a model on this device, or one that may get it: with your own API key, or from a seller.</string>
     <string name="bot_run_failed_long">The session is too long for this model. Compact it or choose another model.</string>
     <string name="bot_run_failed_model">This model can’t be used here. Choose another one.</string>
     <string name="bot_run_failed_paused">Paid model calls are paused for everyone right now.</string>
@@ -1686,6 +1689,26 @@
     <string name="bot_work_unavailable">The plan isn’t available right now</string>
     <string name="bot_work_waiting">Waiting</string>
     <string name="bot_work_working">Working</string>
+    <string name="bridge_access_admin_too">An owner or admin has to approve too</string>
+    <string name="bridge_access_approved">Approved. It opens in a moment.</string>
+    <string name="bridge_access_ask">Request access</string>
+    <string name="bridge_access_cancel">Take back</string>
+    <string name="bridge_access_changed">Not sent. Other people decide now. Look at the names and ask again.</string>
+    <string name="bridge_access_deciders">Who decides</string>
+    <string name="bridge_access_failed">Not sent. Try again.</string>
+    <string name="bridge_access_for">How long</string>
+    <string name="bridge_access_granted">You have access until %1$s.</string>
+    <string name="bridge_access_more">%1$d more</string>
+    <string name="bridge_access_no_rule">Your Team’s rules let nobody ask for this port. Ask an owner or admin to change them.</string>
+    <string name="bridge_access_owner">Owns the device</string>
+    <string name="bridge_access_reason">Why you need it (they read it)</string>
+    <string name="bridge_access_refused">Refused. You can ask again %1$s.</string>
+    <string name="bridge_access_refused_plain">Refused.</string>
+    <string name="bridge_access_role">Any %1$s</string>
+    <string name="bridge_access_sponsor">Answers for the device</string>
+    <string name="bridge_access_title">Request access</string>
+    <string name="bridge_access_too_many">Not sent. Too many of your requests wait already.</string>
+    <string name="bridge_access_waiting">Asked %1$s. It waits for their answer.</string>
     <string name="bridge_address_uncertain">This address may belong to another device.</string>
     <string name="bridge_all_endpoints">All endpoints on this device</string>
     <string name="bridge_confirm">Confirm ports</string>
@@ -2518,6 +2541,15 @@
     <string name="calendar_add_name_invalid">Use only the letters a to z, digits and dashes.</string>
     <string name="calendar_add_name_note">Your agents see this name. It can have the letters a to z, digits and dashes.</string>
     <string name="calendar_add_name_taken">Another calendar has this name.</string>
+    <string name="calendar_add_over_device">Use this device’s own connection</string>
+    <string name="calendar_add_over_device_note">The calendar’s server then sees this device’s IP address.</string>
+    <string name="calendar_add_over_is_device">Reached over this device’s own connection. The calendar’s server sees its IP address.</string>
+    <string name="calendar_add_over_network">Through URnetwork</string>
+    <string name="calendar_add_over_network_note">The calendar’s server sees an exit’s IP address, not yours.</string>
+    <string name="calendar_add_over_private">This server is in your own network, and is reached there.</string>
+    <string name="calendar_add_over_rule_device">Your network’s rules send it over this device’s own connection. The calendar’s server sees its IP address.</string>
+    <string name="calendar_add_over_rule_network">Your network’s rules send it through URnetwork, so this device’s own connection isn’t used.</string>
+    <string name="calendar_add_over_title">How to reach it</string>
     <string name="calendar_add_password">App password</string>
     <string name="calendar_add_password_note">Make one in your account at the calendar’s provider. Don’t use the password you sign in with.</string>
     <string name="calendar_add_reach_fastmail">A Fastmail app password also opens your mail and contacts, unless you limited it to calendars. You can end it in Fastmail’s settings, under Privacy &amp; Security.</string>
@@ -2563,6 +2595,7 @@
     <string name="calendar_remove_note_password">Its app password still works until you end it at %1$s.</string>
     <string name="calendar_remove_title">Remove %1$s?</string>
     <string name="calendar_row_connection">The connection doesn’t work on this device</string>
+    <string name="calendar_row_own_connection">Over each device’s own connection</string>
     <string name="calendar_row_rejected">The server no longer accepts the password</string>
     <string name="calendar_row_set_again">Set up again</string>
     <string name="calendar_row_unreached">Couldn’t be reached</string>
@@ -4074,6 +4107,22 @@
     <string name="help_pending_title">What is Pending?</string>
     <string name="help_provide_body">Providing shares some of your internet with other URnetwork members: their traffic can go out through your connection. Providers can earn rewards for the data they share. Provide mode sets when this device provides, and you can stop at any time.</string>
     <string name="help_provide_title">What is providing?</string>
+    <string name="hidden_texts_changed">This changed, and nothing was done. Check it again.</string>
+    <string name="hidden_texts_erase">Erase</string>
+    <string name="hidden_texts_erase_body">What’s hidden here is erased on all your devices. This can’t be undone.</string>
+    <string name="hidden_texts_erase_title">Erase this for good?</string>
+    <string name="hidden_texts_erased">Erased for good.</string>
+    <string name="hidden_texts_failed">Couldn’t check what removed devices had erased.</string>
+    <string name="hidden_texts_intro">Devices you removed erased parts of your conversations with agents. URnetwork can’t tell whether you wanted that, so they’re hidden, not deleted.</string>
+    <string name="hidden_texts_keep_erased">Keep them erased</string>
+    <string name="hidden_texts_keep_erased_one">Keep it erased</string>
+    <string name="hidden_texts_notes">Hidden notes of your agents</string>
+    <string name="hidden_texts_other_device">This device can’t bring them back. Use one that you approve requests on.</string>
+    <string name="hidden_texts_show">Show them again</string>
+    <string name="hidden_texts_show_one">Show it again</string>
+    <string name="hidden_texts_shown">Shown again, on all your devices.</string>
+    <string name="hidden_texts_shown_later">Saved. What was hidden comes back once this device is online.</string>
+    <string name="hidden_texts_title">Erased conversations to check</string>
     <string name="hosted_proxies">Hosted proxies</string>
     <string name="hosted_proxies_grace">Your hosted proxies work until %1$s. Keep them with UR Pro.</string>
     <string name="hosted_proxies_pro_required">Get hosted proxies with UR Pro.</string>
@@ -4349,6 +4398,8 @@
     <string name="low_data_warning_byte_count">Only %1$s of data is left.</string>
     <string name="low_data_warning_percent">Only %1$d%% of your data is left (%2$s).</string>
     <string name="low_data_warning_title">Running low on data</string>
+    <string name="mail_send_again_anyway">Send again</string>
+    <string name="mail_sent_before">Not sent now. This same message was sent on %1$s.</string>
     <string name="manage_devices">Manage devices</string>
     <string name="manage_devices_connecting">Connecting this device…</string>
     <string name="manage_devices_filter_all">All (%1$d)</string>
@@ -4792,6 +4843,7 @@
     <string name="netshare_make_code">Make the code</string>
     <string name="netshare_network_id">Network ID %1$s</string>
     <string name="netshare_no_code">This code doesn’t work. Ask for a new one.</string>
+    <string name="netshare_none">There is nothing to share yet. Open Bridge on a computer of yours and let your other devices see it.</string>
     <string name="netshare_notice_accepted">Accepted. The other network turns it on.</string>
     <string name="netshare_notice_changed">It changed since you saw it. Look again.</string>
     <string name="netshare_notice_ended">Sharing ended</string>
@@ -4969,7 +5021,7 @@
     <string name="old_versions_state_unsure">Its time has passed. We can’t tell yet whether it ran.</string>
     <string name="old_versions_stays">What stays</string>
     <string name="old_versions_stays_full_copies">Your full copies still have this content until they catch up.</string>
-    <string name="old_versions_stays_may_full_copies">If one of your devices keeps full copies, it keeps this content for now.</string>
+    <string name="old_versions_stays_may_full_copies">If one of your devices keeps full copies, it still has this content until it catches up.</string>
     <string name="old_versions_stays_offline_devices">A device that is offline can still open old versions it opened before.</string>
     <string name="old_versions_stays_small_files">Small files (up to about 16 KB) aren’t deleted. They stay encrypted in storage, but can’t be opened from there. If one held a password or a key, change it.</string>
     <string name="old_versions_stays_undo_copies">Copies this device made for undoing an agent’s changes stay on it too.</string>
@@ -5369,6 +5421,19 @@
     <string name="private_repository">Also in a file’s name in %1$s. The name will stay the same.</string>
     <string name="private_rescan">Checking older history on this device.</string>
     <string name="private_save">Save to my vault</string>
+    <string name="private_save_failed">Not saved. Try again.</string>
+    <string name="private_save_intro">An agent can use it for the service you choose. You’re asked in each run.</string>
+    <string name="private_save_name_characters">Use up to %1$d letters, digits, spaces, dots, hyphens and underscores.</string>
+    <string name="private_save_name_line">Tell your agent this name, never the secret itself.</string>
+    <string name="private_save_name_taken">You already saved a secret with this name. Choose another name, or erase the saved one first.</string>
+    <string name="private_save_no_place">Connect a service first. A secret is saved for a service you connected.</string>
+    <string name="private_save_place">Where it can be sent</string>
+    <string name="private_save_place_gone">Not saved. This service isn’t connected any more. Choose another one.</string>
+    <string name="private_save_redacted">This device redacts the secret in your history from now on, also after you erase it here.</string>
+    <string name="private_save_title">Save a secret</string>
+    <string name="private_save_unsure">No answer came, so it may be saved. Look under Saved secrets before you try again.</string>
+    <string name="private_save_value_line">Don’t save one-time codes: they work only once.</string>
+    <string name="private_save_value_wrong">Not saved. This is too long, or isn’t text.</string>
     <string name="private_saved">Saved secrets</string>
     <string name="private_saved_at">Saved %1$s</string>
     <string name="private_saved_check">Use this saved secret for this run?</string>
@@ -5502,6 +5567,11 @@
     <string name="programs_input_date">Enter a date as 2026-12-31.</string>
     <string name="programs_input_unfit">This can’t be used.</string>
     <string name="programs_inputs">Inputs</string>
+    <string name="programs_keep">Keep this text</string>
+    <string name="programs_keep_body">It becomes yours, on all your devices. Its schedule stays off until you approve it again.</string>
+    <string name="programs_keep_failed">Not kept. Try again.</string>
+    <string name="programs_keep_plan">%1$s uses %2$s, on your own plan</string>
+    <string name="programs_keep_title">Go on with this text?</string>
     <string name="programs_left_out">Left out</string>
     <string name="programs_link_warning">Anyone with the link sees the program’s name, its description and your network’s name. Only members of your network who sign in can see its agents and import it, while a verified device serves the link.</string>
     <string name="programs_link_warning_accounts">Anyone with the link sees the program’s name, its description and your network’s name. Anyone who signs in with a URnetwork account, in any network, can see its agents and import it, while a verified device serves the link.</string>
@@ -5520,6 +5590,10 @@
     <string name="programs_node_launches">launches %1$s</string>
     <string name="programs_node_messages">messages %1$s</string>
     <string name="programs_none_found">No programs match “%1$s”.</string>
+    <string name="programs_not_checked">Off until you keep a text</string>
+    <string name="programs_not_checked_body">%1$s wrote its newest text and was removed since. Choose the text it goes on with.</string>
+    <string name="programs_not_checked_elsewhere">Choose the text on another of your devices.</string>
+    <string name="programs_not_checked_title">This program is off</string>
     <string name="programs_notify_finish">Tell me when it finishes</string>
     <string name="programs_on_time">On time</string>
     <string name="programs_once">Once</string>
@@ -5558,6 +5632,7 @@
     <string name="programs_refine_scheduled">A scheduled run waits for your approval.</string>
     <string name="programs_remote">Remote</string>
     <string name="programs_removed">Secrets removed</string>
+    <string name="programs_removed_device">A device that was removed</string>
     <string name="programs_repository">Repository</string>
     <string name="programs_review_hold">Two checks reserve %1$s</string>
     <string name="programs_review_same_family">Same family as the worker: no other is allowed here</string>
@@ -5606,6 +5681,7 @@
     <string name="programs_schedule_notice">Actions beyond this approval or after untrusted input pause the run and notify you.</string>
     <string name="programs_schedule_notice_failed">A scheduled run failed. The schedule goes on.</string>
     <string name="programs_schedule_notice_paused">The schedule is paused. Open the program to see what to do.</string>
+    <string name="programs_schedule_off_removed">Off. %1$s set it up and was removed since. Approve the schedule again to turn it on.</string>
     <string name="programs_schedule_paused_approval">Paused: your approval no longer covers this program, for example because the program has changed. Open the schedule and confirm it again.</string>
     <string name="programs_schedule_paused_balance">Paused: there is no compute balance left. Add to it, then open the schedule and confirm it again.</string>
     <string name="programs_schedule_paused_budget">Paused: this schedule’s budget is used up. Open the schedule, raise the budget and confirm it again.</string>
@@ -5631,6 +5707,7 @@
     <string name="programs_share_narrow_title">Leave this link to your network’s members only?</string>
     <string name="programs_share_none">No device can serve the link now, so it doesn’t answer yet.</string>
     <string name="programs_share_not_always">The link answers only while one of these devices is online.</string>
+    <string name="programs_share_off_removed">Closed to everyone since %1$s changed it, which was removed. Share the program again for a new link.</string>
     <string name="programs_share_unproved">The name of the device that serves the link isn’t proved yet.</string>
     <string name="programs_share_until_indexer">Once a public index has a copy, the link works without your devices.</string>
     <string name="programs_sites">Sites</string>
@@ -5644,6 +5721,8 @@
     <string name="programs_target">Target branch</string>
     <string name="programs_template">Each pull request needs a tap. No direct push to main.</string>
     <string name="programs_template_name">Template</string>
+    <string name="programs_text_not_checked">Not checked: you read and trust it again before it runs</string>
+    <string name="programs_text_saved">Saved %1$s on %2$s</string>
     <string name="programs_time">Time</string>
     <string name="programs_time_other">Another time, set elsewhere. Pick one above to replace it.</string>
     <string name="programs_tools">Tools</string>
@@ -6377,6 +6456,12 @@
     <string name="sessions_limit_reached">Too many active sessions. Sign out sessions you no longer use in Account &gt; Sessions, then try again.</string>
     <string name="sessions_limit_reached_sign_in">Too many active sessions. On a device that\'s signed in to this account, go to Account &gt; Sessions and sign out sessions you no longer use, then try again.</string>
     <string name="sessions_load_failed">Couldn\'t load sessions.</string>
+    <string name="sessions_not_checked">Not checked</string>
+    <string name="sessions_not_checked_body">%1$s wrote its last part and was removed before any of your devices had checked it. You can read and copy it.</string>
+    <string name="sessions_not_checked_last">The last part that was checked is from %1$s. A new session can start there. What came after it stays here to read.</string>
+    <string name="sessions_not_checked_none">No part of it was checked, so nothing of it can go on.</string>
+    <string name="sessions_not_checked_start">Continue from %1$s</string>
+    <string name="sessions_not_checked_title">This session can’t go on from here</string>
     <string name="sessions_refresh_failed">Couldn\'t refresh. Showing the last list.</string>
     <string name="sessions_show_more">Show more</string>
     <string name="sessions_sign_in_required">Sign in again to manage sessions.</string>
@@ -6583,6 +6668,9 @@
     <string name="sign_out_storage_hosted">URnetwork keeps your network’s storage. It stays there.</string>
     <string name="sign_out_storage_moving">Your storage is being moved. This device can leave your network once that’s finished. You can still sign out and leave everything here.</string>
     <string name="sign_out_storage_own">Only this device uses this network’s storage. Signing out deletes it for good: files, mail, saved logins and sessions. URnetwork has no copy.</string>
+    <string name="sign_out_storage_removed">This device was removed from your network and still has the storage it kept. Signing out deletes it for good: files, mail, saved logins and sessions. URnetwork has no copy. To keep what was saved only here, export it first.</string>
+    <string name="sign_out_storage_removed_others">Others used this storage too: %1$s. What they saved only here is deleted with it.</string>
+    <string name="sign_out_storage_removed_servers">URnetwork says that this device was removed from your network. Its own records don’t say so. Signing out deletes the storage on it for good: files, mail, saved logins and sessions. URnetwork has no copy. To keep what was saved only here, export it first.</string>
     <string name="sign_out_storage_shared">Others use your network’s storage on this device: %1$s. So this device has to stay in your network. You can still sign out and leave everything here.</string>
     <string name="sign_out_storage_shared_reach">They can’t reach it until you sign in again.</string>
     <string name="sign_out_storage_title">Delete this network’s storage?</string>
@@ -6591,6 +6679,7 @@
     <string name="sign_out_unlock_first">Unlock Burner and Bot first, then sign out.</string>
     <string name="sign_out_unsaved_changes_unknown">Changes that aren’t in your storage yet couldn’t be counted. Signing out deletes them.</string>
     <string name="sign_out_unsaved_unknown">Some sessions couldn’t be checked. They may have work that isn’t saved.</string>
+    <string name="sign_up_password_retired">The password from the sign-up no longer works, because the code was entered on another network. Set a new one for your next sign-in.</string>
     <string name="site_app_contracts">Contracts</string>
     <string name="site_app_email">Email</string>
     <string name="site_app_phone">Phone</string>
@@ -6797,10 +6886,13 @@
     <string name="still_working">Still working…</string>
     <string name="storage_act_check">No answer came for that change. Check what’s shown here.</string>
     <string name="storage_act_refused">That change didn’t go through.</string>
+    <string name="storage_apart_further">Another device keeps your network’s storage now. It doesn’t have everything this one has read, so this device stays with what it has. To use the storage there, first save elsewhere what only this device has, then sign out and sign in again.</string>
+    <string name="storage_apart_signed_out">This device was signed out of your network. If another device went on with your storage, it doesn’t have what was saved only here. That is still on this device, and you can export it.</string>
+    <string name="storage_apart_some_left">Not everything from this device could be added to your network’s storage. It’s still on this device:</string>
     <string name="storage_aside_delete_body">It holds what this device stored until %1$s: files, mail, saved logins and sessions.</string>
     <string name="storage_aside_delete_final">After this, this device can’t go back to it.</string>
     <string name="storage_aside_row">Storage this device used before</string>
-    <string name="storage_back_about">Choose an export or a takeout. Nothing in your storage is overwritten.</string>
+    <string name="storage_back_about">Choose an export, or a copy made with “Take everything out”. Nothing in your storage is overwritten.</string>
     <string name="storage_back_as">Comes in as %1$s</string>
     <string name="storage_back_bring">Bring back %1$s</string>
     <string name="storage_back_bringing">Bringing files back</string>
@@ -6811,7 +6903,7 @@
     <string name="storage_back_copy">Use the copy on this device</string>
     <string name="storage_back_done">The files are back.</string>
     <string name="storage_back_erased">Deleted for good since then</string>
-    <string name="storage_back_error_files">This isn’t an export or a takeout, or files are missing.</string>
+    <string name="storage_back_error_files">This isn’t an export or a copy made with “Take everything out”, or files are missing.</string>
     <string name="storage_back_error_folder">The files can’t be read. Choose them again.</string>
     <string name="storage_back_error_network">This is another network’s export.</string>
     <string name="storage_back_error_retry">That didn’t work. Try again.</string>
@@ -6863,8 +6955,8 @@
     <string name="storage_clash_name">The name is taken where it goes</string>
     <string name="storage_clash_no_admin">This device may not move it</string>
     <string name="storage_clash_singleton">Your network keeps only one of these</string>
-    <string name="storage_clash_skip_means">It stays only on %1$s until you move or delete it there</string>
-    <string name="storage_clash_skip_means_here">It stays only on this device until you move or delete it here</string>
+    <string name="storage_clash_skip_means">It stays only on %1$s until you move or delete it there, or until a member who also manages it brings it along</string>
+    <string name="storage_clash_skip_means_here">It stays only on this device until you move or delete it here, or until a member who also manages it brings it along</string>
     <string name="storage_cloud_vm_memory_aws">AWS can read that VM’s memory, as any rented server’s, while what it stores stays sealed.</string>
     <string name="storage_cloud_vm_memory_gcp">Google Cloud can read that VM’s memory, as any rented server’s, while what it stores stays sealed.</string>
     <string name="storage_copy_about">A full copy on another device keeps your files if %1$s is lost.</string>
@@ -6893,9 +6985,9 @@
     <string name="storage_copy_take_over">Use this copy</string>
     <string name="storage_copy_take_over_body">%1$s keeps your network’s storage from now on, and %2$s loses its access to your network.</string>
     <string name="storage_copy_take_over_checking">Checking what this copy doesn’t have</string>
-    <string name="storage_copy_take_over_time">The copy is from %1$s. What was saved only on %2$s after that is gone.</string>
+    <string name="storage_copy_take_over_time">The copy is from %1$s. What was saved only on %2$s after that isn’t in it and stays on that device.</string>
     <string name="storage_copy_take_over_title">Use the copy on %1$s?</string>
-    <string name="storage_copy_take_over_unfinished">This copy was never finished. What it doesn’t have is gone.</string>
+    <string name="storage_copy_take_over_unfinished">This copy was never finished. What it doesn’t have stays on the lost device.</string>
     <string name="storage_copy_taking_over">%1$s is taking over your storage</string>
     <string name="storage_copy_title">Full copies</string>
     <string name="storage_copy_took_over">Your network’s storage is on %1$s now.</string>
@@ -7002,6 +7094,7 @@
     <string name="storage_left_clear_data">You can also free the space by clearing this app’s data in the phone’s settings. That deletes everything the app keeps on this phone, yours included.</string>
     <string name="storage_left_delete_body">It’s from an earlier sign-in and may belong to someone else who used this device. Other devices may still need it.</string>
     <string name="storage_left_delete_title">Delete this storage for good?</string>
+    <string name="storage_left_out">Part of your storage can’t be read any more where it was kept, so it’s missing here.</string>
     <string name="storage_left_person">Only the person who left it here can open or delete it, after signing in on this device.</string>
     <string name="storage_left_row">Storage from an earlier sign-in</string>
     <string name="storage_merge_addresses">Addresses from both. One that’s on both keeps the destination’s settings.</string>
@@ -7155,6 +7248,14 @@
     <string name="storage_on_enclave">On your storage enclave</string>
     <string name="storage_on_indexer">On %1$s, your store indexer</string>
     <string name="storage_on_this_device">On this device</string>
+    <string name="storage_other_holder_body">URnetwork’s servers know another device as the one with your network’s storage: %1$s, in your network since %2$s. This device didn’t know that, so your storage probably moved there later.</string>
+    <string name="storage_other_holder_body_undated">URnetwork’s servers know another device as the one with your network’s storage: %1$s. This device didn’t know that, so your storage probably moved there later.</string>
+    <string name="storage_other_holder_confirm">Sign it out and go on</string>
+    <string name="storage_other_holder_keep">I still have it</string>
+    <string name="storage_other_holder_kept">Nothing changed. URnetwork’s servers know another device as the one with your network’s storage. Open URnetwork on that device.</string>
+    <string name="storage_other_holder_loss">If you still have it, use it instead: your storage is there, with everything newer. If it’s lost, or you don’t know it, you can sign it out for good and go on here. What was saved only there stays on it.</string>
+    <string name="storage_other_holder_title">Do you still have %1$s?</string>
+    <string name="storage_other_holder_unnamed">a device without a name (%1$s)</string>
     <string name="storage_pair_act">Pair</string>
     <string name="storage_pair_asks">Wants to pair</string>
     <string name="storage_pair_check">Check that %1$s shows the same number.</string>
@@ -7501,6 +7602,18 @@
     <string name="team_audit_charges_off">Paying for data on other sites turned off</string>
     <string name="team_audit_charges_on">Paying for data on other sites turned on</string>
     <string name="team_audit_checkout_opened">Payment page for the plan opened</string>
+    <string name="team_audit_decided_add_device">Add %1$s</string>
+    <string name="team_audit_decided_confirm_device">Confirm %1$s</string>
+    <string name="team_audit_decided_line">This device joined a log that had been shortened. For these signed changes it can’t check whether they took effect, so the log’s own list decides. None of them gives anybody a role.</string>
+    <string name="team_audit_decided_list">The list: %1$s, %2$s</string>
+    <string name="team_audit_decided_not">Didn’t take effect</string>
+    <string name="team_audit_decided_other">Another change</string>
+    <string name="team_audit_decided_recovery">Signed with a recovery key</string>
+    <string name="team_audit_decided_remove_device">Remove %1$s</string>
+    <string name="team_audit_decided_remove_person">Remove %1$s</string>
+    <string name="team_audit_decided_signed">Signed by %1$s</string>
+    <string name="team_audit_decided_title">Decided by the shortened log</string>
+    <string name="team_audit_decided_took">Took effect</string>
     <string name="team_audit_device_access_ended">Device’s access ended</string>
     <string name="team_audit_device_owner_changed">Device’s owner changed</string>
     <string name="team_audit_device_refused">Waiting device refused</string>
@@ -7869,6 +7982,7 @@
     <string name="team_provider_note">People sign in with your provider. A new device still waits for approval.</string>
     <string name="team_provider_remove">Remove provider</string>
     <string name="team_provider_remove_effect">People then sign in their own way. Those whose access has already ended stay out until you let them back in.</string>
+    <string name="team_provider_remove_effect_unknown">Some people keep their access without the provider, maybe also someone it had already shut out. This page can\'t say who. Once you\'re signed in, the Team\'s log names them.</string>
     <string name="team_provider_remove_ends_required">Signing in through a provider is no longer required.</string>
     <string name="team_provider_remove_title">Remove %1$s?</string>
     <string name="team_provider_removed">The provider is removed.</string>
@@ -8130,6 +8244,15 @@
     <string name="team_rules_search">Search rules</string>
     <string name="team_rules_start">Give the team its own policy</string>
     <string name="team_rules_start_about">The rules stay the same. After that they can be changed.</string>
+    <string name="team_rules_taken_body">It was offline for long, so it couldn’t check every change since %1$s.</string>
+    <string name="team_rules_taken_body_unknown">It was offline for long, so it couldn’t check every change.</string>
+    <string name="team_rules_taken_failed">Not saved. Try again.</string>
+    <string name="team_rules_taken_more">They allow more than the rules it had before:</string>
+    <string name="team_rules_taken_same">They allow nothing more than the rules it had before.</string>
+    <string name="team_rules_taken_seen">I’ve looked at it</string>
+    <string name="team_rules_taken_signed">Signed by %1$s, %2$s</string>
+    <string name="team_rules_taken_title">This device took over the access rules</string>
+    <string name="team_rules_taken_unknown">It can’t tell whether they allow more than before. Read the rules below.</string>
     <string name="team_rules_test_allow">A test wants this allowed: %1$s, %2$s</string>
     <string name="team_rules_test_refuse">A test wants this refused: %1$s, %2$s</string>
     <string name="team_rules_test_remove">Remove the test</string>
@@ -8364,6 +8487,8 @@
     <string name="templates_teach_proposal">If it helps, a pull request adds the skill and waits for you.</string>
     <string name="templates_teach_split">Written from %1$d tasks, measured on %2$d</string>
     <string name="templates_teach_tasks">%1$d tasks from merged pull requests that use it, %2$d of your own</string>
+    <string name="templates_teach_unread">Not counted, because they can’t be read as a task:</string>
+    <string name="templates_teach_unread_how">A task is a YAML file with a task and a check.</string>
     <string name="templates_unavailable">Unavailable</string>
     <string name="templates_unsupported">Unsupported</string>
     <string name="templates_verdict_none">No detectable difference: it may help or hurt by up to %1$d points</string>
@@ -8376,6 +8501,10 @@
     <string name="thanks_for_building_the_new_internet_with_us">Thanks for building the new internet with us</string>
     <string name="thanks_for_the_feedback">Thanks for the feedback!</string>
     <string name="this_region">this region</string>
+    <string name="thread_gone_hidden">Erased by %1$s, not checked. The text is hidden, not deleted.</string>
+    <string name="thread_gone_hidden_review">Review</string>
+    <string name="thread_not_checked">Not checked: %1$s was removed before any of your devices had read this. You can read and copy it, and it can’t go on from here.</string>
+    <string name="thread_not_checked_part">Not checked</string>
     <string name="thread_search_passed_busy">%1$s had too many searches at once, so %2$s answered this one. %1$s may have read it too.</string>
     <string name="thread_search_passed_closed">Searches with %1$s are turned off, so %2$s answered this one. %1$s may have read it too.</string>
     <string name="thread_search_passed_payment">%1$s asked for a payment that isn\'t allowed, so nothing was paid to it and %2$s answered. %1$s may have read the search too.</string>
@@ -8599,6 +8728,8 @@
     <string name="tuning_start">Tune this model</string>
     <string name="tuning_start_title">Tune %1$s</string>
     <string name="tuning_title">Tuning</string>
+    <string name="tuning_unfinished">What it measured until then is kept, and you can send it.</string>
+    <string name="tuning_updated_app">The app was updated since. The runs already done still count.</string>
     <string name="tuning_use">Use these settings</string>
     <string name="tuning_used">Used %1$s of %2$s</string>
     <string name="tuning_why_price">Nobody knows what its calls cost</string>
@@ -8942,6 +9073,10 @@
         <item quantity="one">%1$d skipped</item>
         <item quantity="other">%1$d skipped</item>
     </plurals>
+    <plurals name="bridge_access_count">
+        <item quantity="one">%1$d of them has to approve</item>
+        <item quantity="other">%1$d of them have to approve</item>
+    </plurals>
     <plurals name="bridge_holds_more">
         <item quantity="one">%1$d more</item>
         <item quantity="other">%1$d more</item>
@@ -9065,6 +9200,10 @@
     <plurals name="gossip_events_per_minute">
         <item quantity="one">%1$d event/min</item>
         <item quantity="other">%1$d events/min</item>
+    </plurals>
+    <plurals name="hidden_texts_conversations">
+        <item quantity="one">Hidden parts of %1$d conversation</item>
+        <item quantity="other">Hidden parts of %1$d conversations</item>
     </plurals>
     <plurals name="import_extenders_imported">
         <item quantity="one">Imported %1$d extender</item>
@@ -9411,8 +9550,8 @@
         <item quantity="other">%1$d full copies</item>
     </plurals>
     <plurals name="storage_copy_take_over_missing">
-        <item quantity="one">%1$d repository isn’t in this copy. If you use the copy, it’s gone.</item>
-        <item quantity="other">%1$d repositories aren’t in this copy. If you use the copy, they’re gone.</item>
+        <item quantity="one">%1$d repository isn’t whole in this copy. What’s missing stays on the lost device.</item>
+        <item quantity="other">%1$d repositories aren’t whole in this copy. What’s missing stays on the lost device.</item>
     </plurals>
     <plurals name="storage_copy_take_over_missing_more">
         <item quantity="one">%1$d more repository</item>

@@ -28,6 +28,7 @@ import com.bringyour.network.ui.bot.run.BotRunOpen
 import com.bringyour.network.ui.bot.run.BotRunPlanRoute
 import com.bringyour.network.ui.bot.run.BotRunRoutes
 import com.bringyour.network.ui.bot.run.BotThreadLinks
+import com.bringyour.network.ui.burner.deletions.rememberHiddenTextReview
 import com.bringyour.network.ui.bot.run.botRunWork
 import com.bringyour.network.ui.kit.KitBody
 import com.bringyour.network.ui.kit.KitSpace
@@ -84,6 +85,7 @@ internal fun BotRunScreen(
     val elsewhere = attached.sidecar.shown()
     val openPlan = { if (session != null) destinations.plan(BotRunPlanRoute(session.agentId, session.runId)) }
     val answerFiles = remember(session?.agentId, viewModel.filesOf) { viewModel.answerFiles(session?.agentId.orEmpty()) }
+    val reviewText = rememberHiddenTextReview()
     val links = remember(destinations, session?.runId, answerFiles) {
         object : BotThreadLinks {
             override val files = answerFiles
@@ -95,6 +97,7 @@ internal fun BotRunScreen(
             override fun plan() = openPlan()
             override fun model() = destinations.routes.models?.invoke() ?: Unit
             override val erase = destinations.routes.erase
+            override val reviewHidden = reviewText
         }
     }
     val ready = viewModel.pages.run.snapshot?.read?.shown?.body == KitBody.Content

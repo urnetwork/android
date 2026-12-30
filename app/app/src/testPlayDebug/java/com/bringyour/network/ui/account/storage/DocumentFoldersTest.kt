@@ -28,7 +28,11 @@ private const val AUTHORITY = "com.example.documents"
 
 /** An export's folder over a documents provider that keeps files in a directory, as a phone's own does. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = Application::class)
+@Config(
+    application = Application::class,
+    instrumentedPackages = ["go.", "com.bringyour.sdk."],
+    shadows = [ShadowSdkFolders::class, ShadowStringList::class],
+)
 class DocumentFoldersTest {
     @get:Rule
     val directory = TemporaryFolder()

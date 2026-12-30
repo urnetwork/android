@@ -273,7 +273,7 @@ private fun KitColumnScope.nameItself(ui: NamePageUi, ways: NamePageWays) {
             pageAddress(ui.labelHost),
             titleLines = KIT_WHOLE,
             end = KitEnd.Act(KitAction(stringResource(R.string.copy)) { copy(title, ui.labelHost, false) }),
-            modifier = Modifier.semantics { contentDescription = title + "\n" + ui.labelHost },
+            modifier = Modifier.semantics { contentDescription = listOf(title, ui.labelHost).joinToString("\n") },
         )
     }
     block("label:line", KitBlock.Note) { KitNote(stringResource(R.string.name_label_line)) }

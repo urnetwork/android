@@ -64,5 +64,19 @@ class ShadowSdk {
             val name = networkName.orEmpty().trim()
             return if (guest || guestNamePattern.matches(name)) "" else name
         }
+
+        /**
+         * A message that came back to a session's field (BotRemoteSessionScreen),
+         * the sdk's SidecarReturnedDraft (sidecar_run_acts.go): it stands over
+         * what was written since.
+         */
+        @JvmStatic
+        @Implementation
+        fun sidecarReturnedDraft(returned: String?, draft: String?): String =
+            when {
+                draft.isNullOrBlank() -> returned.orEmpty()
+                returned.isNullOrBlank() -> draft
+                else -> returned + "\n\n" + draft
+            }
     }
 }

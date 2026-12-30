@@ -274,6 +274,8 @@ class ShellWiringTest {
             ),
             // a sign-in that ended by itself: what this phone has of the network stays
             "SidecarPage.kt" to listOf("val signOut = rememberAppSignOut()"),
+            // buying asks for the account's own sign-in, in the same question (291eb9433), and what this phone has stays there too
+            "PlanHost.kt" to listOf("val signOut = rememberAppSignOut()"),
             // the server deleted the network, as the person confirmed
             "SettingsScreen.kt" to listOf("if (application?.logout(signedOutDevice) == true) {"),
             // a guest network's conversion, whose contract is that it never signs out

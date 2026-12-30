@@ -99,7 +99,7 @@ class SplitAppsOffMainWiringTest {
         // the other way to an establish, a scheduled retry
         assertInOrder(
             functions.getValue("scheduleTunnelRetry"),
-            "if (boundDevice !== retryDevice || configuration == null || tunnelApps.apps == null) { cancelTunnelRetry() reconcilePfd() return@Runnable }",
+            "if (boundDevice !== retryDevice || configuration == null || tunnelApps.apps == null || bridgeRoutes == null) { cancelTunnelRetry() reconcilePfd() return@Runnable }",
             "updatePfd(configuration)",
         )
         assertInOrder(functions.getValue("applyTunnelApps"), "applyPinnedAppLookup()", "reconcilePfd()")

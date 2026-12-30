@@ -28,6 +28,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** The files of an agent's message to support, opened whole before the person may approve it (COMPUTE 28.8). */
 @RunWith(RobolectricTestRunner::class)
@@ -67,8 +68,9 @@ class ApprovalFilesTest {
         Bitmap.createBitmap(64, 64, Bitmap.Config.ARGB_8888).compress(Bitmap.CompressFormat.PNG, 100, it)
     }.toByteArray()
 
+    // the system's own decoder reads the picture, beside the test's clock
     private fun assertFailed() {
-        compose.waitUntil { compose.onAllNodes(hasText("This file can’t be shown, so you can’t approve the message here.")).fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(timeoutMillis = 10_000) { compose.onAllNodes(hasText("This file can’t be shown, so you can’t approve the message here.")).fetchSemanticsNodes().isNotEmpty() }
         compose.mainClock.advanceTimeBy(1_000)
         compose.runOnIdle { assertEquals(listOf<Long>(), said) }
         compose.onNodeWithText("Close").performClick()
@@ -93,17 +95,19 @@ class ApprovalFilesTest {
     }
 
     @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
     fun aPictureIsSaidToBeShownOnlyWhereItDraws() {
         val bytes = png()
         show(picture) { ApprovalFileContent("", bytes) }
         compose.onNodeWithText("Open").performClick()
-        compose.waitUntil { said.isNotEmpty() }
+        compose.waitUntil(timeoutMillis = 10_000) { said.isNotEmpty() }
         compose.onNodeWithContentDescription("screen.png").assertIsDisplayed()
         assertEquals(listOf(2L), said)
     }
 
     /** An agent can write a file that begins like a picture and is none (decision 1623). */
     @Test
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
     fun aFileThatOnlyBeginsLikeAPictureIsNeverSaidToBeShown() {
         val bytes = png().copyOf(24)
         show(picture) { ApprovalFileContent("", bytes) }

@@ -177,7 +177,7 @@ class FoldersFixtureTest {
             button(R.string.repo_folders_start).assertDoesNotExist()
         }
         // a read that failed is tried again
-        show(FoldersUi("r1", "website", PageRead(KitShown(KitBody.Failed))))
+        show(FoldersUi("r1", "website", PageRead(KitShown(KitBody.Failed, retry = true))))
         button(R.string.retry).performClick()
         assertAsked("refresh")
     }

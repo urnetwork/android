@@ -54,6 +54,8 @@ internal data class ComposeUi(
     val onApproval: Boolean = false,
     val refused: Boolean = false,
     val errorId: String = "",
+    // refused because this same message was sent before, at this time; 0 otherwise
+    val sentBeforeMillis: Long = 0,
     val maybeSent: Boolean = false,
     // written anew from one that was never confirmed: it could arrive twice
     val again: Boolean = false,
@@ -212,6 +214,7 @@ internal fun composeController(controller: SidecarMailComposeViewController) =
             onApproval = snapshot.onApproval,
             refused = snapshot.refused,
             errorId = snapshot.errorId,
+            sentBeforeMillis = snapshot.sentBeforeMillis,
             maybeSent = snapshot.maybeSent,
             again = snapshot.again,
             canSend = snapshot.canSend,

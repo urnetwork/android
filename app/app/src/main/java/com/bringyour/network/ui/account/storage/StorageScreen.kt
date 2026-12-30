@@ -180,6 +180,8 @@ internal fun StorageScreen(
         onExportOpened = onExportOpened,
         wantedPage = wantedPage,
         onPageOpened = onPageOpened,
+        // the compute balance's own page model, which the app's graph gives
+        kept = { StorageKept() },
     ) { row, new, close -> RepositoryPage(viewModel, row, new, close) }
 }
 
@@ -212,6 +214,8 @@ internal fun StorageFrame(
     // another page leads to a repository's, by its key
     wantedPage: String = "",
     onPageOpened: () -> Unit = {},
+    // what the compute balance keeps for the files that URnetwork keeps (T35)
+    kept: @Composable () -> Unit = {},
     // the page of one repository, which the Team's part belongs to
     repositoryPage: @Composable (row: Repository, onNew: () -> Unit, onClose: () -> Unit) -> Unit = { row, _, close ->
         RepositoryFrame(row, ui = null, object : RepositoryActions {}, close)
@@ -254,7 +258,7 @@ internal fun StorageFrame(
             else -> null
         },
         onCloseDetail = { open = "" },
-        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }, enclave = enclave, enclaveActions = enclaveActions) { open = it } },
+        list = { StorageList(ui, left, host, actions, links, open, onBack, formOpen = form != null, onForm = { form = it }, takeout = takeout, compiler = compiler?.takeIf { it.shows }, enclave = enclave, enclaveActions = enclaveActions, kept = kept) { open = it } },
     )
     val repositories = ui?.repositories
     form?.let { begins -> if (repositories != null) RepositorySheet(repositories, begins, actions) { form = null } }
@@ -276,6 +280,7 @@ private fun StorageList(
     compiler: GoCompilerUi?,
     enclave: StorageEnclaveUi?,
     enclaveActions: StorageEnclaveActions,
+    kept: @Composable () -> Unit,
     onOpen: (String) -> Unit,
 ) {
     val read = ui?.read ?: pageReadOf(host)
@@ -333,7 +338,7 @@ private fun StorageList(
                 }
                 about.forEach { note(it) }
                 apart(ui)
-                if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { StorageKept() } }
+                if (ui.where?.id == Sdk.SidecarStorageWhereHosted) block("hosted") { Column { kept() } }
                 if (ui.part != null || ui.backup != null || compiler != null) {
                     title(thisDevice, key = "part-title")
                     group("part") {

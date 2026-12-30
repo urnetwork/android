@@ -2,6 +2,8 @@ package com.bringyour.network.ui.account.bridge
 
 import androidx.activity.compose.BackHandler
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
@@ -14,8 +16,14 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.isSensitiveData
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.bringyour.network.R
@@ -23,9 +31,15 @@ import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.account.filelinks.FileLinksPage
 import com.bringyour.network.ui.account.filelinks.FileLinksViewModel
 import com.bringyour.network.ui.account.team.now
+import com.bringyour.network.ui.account.team.repoAccessHours
+import com.bringyour.network.ui.account.team.teamPersonId
+import com.bringyour.network.ui.account.team.teamPersonName
+import com.bringyour.network.ui.account.team.teamRole
+import com.bringyour.network.ui.bot.programs.workDuration
 import com.bringyour.network.ui.bot.tiers.TiersOverAct
 import com.bringyour.network.ui.bot.tiers.tierPill
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KIT_WHOLE
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitAttention
 import com.bringyour.network.ui.kit.KitBody
@@ -40,6 +54,7 @@ import com.bringyour.network.ui.kit.KitDotMark
 import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitFact
 import com.bringyour.network.ui.kit.KitFacts
+import com.bringyour.network.ui.kit.KitGroup
 import com.bringyour.network.ui.kit.KitNewest
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitOption
@@ -58,6 +73,7 @@ import com.bringyour.network.ui.kit.KitWindowList
 import com.bringyour.network.ui.kit.kitCount
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.kit.pageAddress
+import com.bringyour.network.ui.kit.pageDate
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.kit.pageReadOf
 import com.bringyour.network.ui.kit.pageTime
@@ -67,6 +83,7 @@ import com.bringyour.network.ui.kit.rememberKitCopy
 import com.bringyour.network.ui.kit.rememberKitWindowState
 import com.bringyour.network.ui.kit.shown
 import com.bringyour.sdk.Sdk
+import java.util.Locale
 
 /** What the Bridge's pages ask for. */
 internal interface BridgeActions {
@@ -102,6 +119,9 @@ internal interface BridgeActions {
     fun closeChange(id: Long) = Unit
     fun addRule(id: String) = Unit
     fun retryRule() = Unit
+    fun accessHours(hours: Long) = Unit
+    fun askAccess(reason: String) = Unit
+    fun cancelAccess() = Unit
     fun makeEnclave(version: Long) = Unit
     fun cancelEnclave() = Unit
     fun stopEnclave(enclave: BridgeEnclaveUi) = Unit
@@ -279,6 +299,18 @@ private fun bridgeActions(
 
     override fun addRule(id: String) {
         controller?.addRule(id)
+    }
+
+    override fun accessHours(hours: Long) {
+        controller?.setAccessHours(hours)
+    }
+
+    override fun askAccess(reason: String) {
+        controller?.askAccess(reason)
+    }
+
+    override fun cancelAccess() {
+        controller?.cancelAccess()
     }
 
     override fun retryRule() {
@@ -632,7 +664,8 @@ private fun BridgeFilters(ui: BridgeUi, sections: Map<String, String>, actions: 
 private fun KitColumnScope.names(device: BridgeDeviceUi, title: String, none: String, actions: BridgeActions) {
     when (device.publishNameId) {
         Sdk.SidecarBridgePublishNameCan -> group("names") { KitRow(title, end = KitEnd.Go(), onClick = { actions.openNames(device.key) }) }
-        Sdk.SidecarBridgePublishNameEnclave -> group("names") { KitRow(title, supporting = none, enabled = false) }
+        // the row that opens them, which can't be used: a screen reader hears that too
+        Sdk.SidecarBridgePublishNameEnclave -> group("names") { KitRow(title, supporting = none, enabled = false, onClick = { actions.openNames(device.key) }) }
     }
 }
 
@@ -681,12 +714,18 @@ internal fun BridgeEntryFrame(ui: BridgeUi?, host: SidecarHostState, actions: Br
     val using = ui?.use?.stateId == Sdk.SidecarBridgeStepWorking
     // the rule this person may add, or that is being added
     val addable = ui?.rule?.takeIf { it.canAdd || it.stepId == Sdk.SidecarBridgeStepWorking }
+    val access = ui?.access
+    // the person's own words to those who decide, kept while the endpoint is the same
+    var reason by rememberSaveable(entry?.key, stateSaver = TextFieldValue.Saver) { mutableStateOf(TextFieldValue()) }
+    val ask = access?.takeIf { it.canAsk }
+    val accessTitle = stringResource(R.string.bridge_access_title)
+    val locale = LocalConfiguration.current.locales[0]
     KitScreen(
         title = entry?.shownName() ?: stringResource(R.string.bridge_endpoints),
         onBack = onBack,
         overflow = listOfNotNull(entry?.let { shown -> KitAction(stringResource(R.string.netshare_share_this)) { actions.openNetworkShares(shown.key) } }),
-        foot = if (entry == null || !entry.canCopy && !entry.canOpen && addable == null) null else {
-            { BridgeEntryFoot(entry, addable, using, actions) }
+        foot = if (entry == null || !entry.canCopy && !entry.canOpen && addable == null && ask == null) null else {
+            { BridgeEntryFoot(entry, addable, using, actions, ask) { actions.askAccess(reason.text) } }
         },
     ) {
         KitColumn {
@@ -730,7 +769,8 @@ internal fun BridgeEntryFrame(ui: BridgeUi?, host: SidecarHostState, actions: Br
                         }
                     }
                 }
-                ui.rule?.let { rule(entry, it, ruleTitle, ruleWords, actions) }
+                ui.rule?.let { rule(entry, it, ruleTitle, ruleWords, actions, asks = access != null) }
+                access?.let { access(it, accessTitle, ruleWords, locale, reason, { text -> reason = text }, actions) }
             }
         }
     }
@@ -744,8 +784,25 @@ internal fun BridgeEntryFrame(ui: BridgeUi?, host: SidecarHostState, actions: Br
 
 /** Copy and Open, or for a blocked one that this person may open up, Copy and the [rule] that does it. */
 @Composable
-private fun BridgeEntryFoot(entry: BridgeEntryUi, rule: BridgeRuleUi?, using: Boolean, actions: BridgeActions) {
+private fun BridgeEntryFoot(
+    entry: BridgeEntryUi,
+    rule: BridgeRuleUi?,
+    using: Boolean,
+    actions: BridgeActions,
+    // the request that can be made, where the rule is not the person's to add
+    ask: BridgeAccessUi?,
+    onAsk: () -> Unit,
+) {
     val copy = KitAction(stringResource(R.string.copy), enabled = !using, onClick = { actions.use(entry, Sdk.SidecarBridgeUseCopy) })
+    if (rule == null && ask != null) {
+        val request = KitAction(stringResource(R.string.bridge_access_ask), onClick = onAsk)
+        val asking = ask.stepId == Sdk.SidecarBridgeStepWorking
+        if (!entry.canCopy) return KitButton(request, KitWeight.Primary, fill = true, busy = asking)
+        return KitButtonPair(
+            secondary = { KitButton(copy, KitWeight.Secondary, fill = true) },
+            primary = { KitButton(request, KitWeight.Primary, fill = true, busy = asking) },
+        )
+    }
     if (rule != null) {
         val add = KitAction(stringResource(R.string.bridge_rule_add), onClick = { actions.addRule(rule.id) })
         val adding = rule.stepId == Sdk.SidecarBridgeStepWorking
@@ -765,7 +822,7 @@ private fun BridgeEntryFoot(entry: BridgeEntryUi, rule: BridgeRuleUi?, using: Bo
 }
 
 // The one rule that would open a blocked endpoint, and whom else it lets in. Adding it is at the foot.
-private fun KitColumnScope.rule(entry: BridgeEntryUi, rule: BridgeRuleUi, heading: String, words: KitReadWords, actions: BridgeActions) {
+private fun KitColumnScope.rule(entry: BridgeEntryUi, rule: BridgeRuleUi, heading: String, words: KitReadWords, actions: BridgeActions, asks: Boolean) {
     title(heading, key = "rule-title")
     read(rule.read.shown, words, onRetry = actions::retryRule, key = "rule", skeletonRows = 1, inCard = true) {
         group("rule") {
@@ -791,11 +848,116 @@ private fun KitColumnScope.rule(entry: BridgeEntryUi, rule: BridgeRuleUi, headin
         rule.stepId == Sdk.SidecarBridgeRuleChanged -> R.string.team_error_changed
         rule.stepId == Sdk.SidecarBridgeRuleMayNotEdit -> R.string.team_reason_role
         rule.stepId == Sdk.SidecarBridgeStepFailed -> R.string.product_updates_email_outcome_unknown
-        rule.read.shown.body == KitBody.Content && rule.id.isNotEmpty() && !rule.canAdd && rule.stepId.isEmpty() ->
+        // with a way to ask under it, nothing says that there is none
+        !asks && rule.read.shown.body == KitBody.Content && rule.id.isNotEmpty() && !rule.canAdd && rule.stepId.isEmpty() ->
             if (entry.canAskAccess) R.string.bridge_request_unavailable else R.string.team_reason_role
         else -> null
     }
     if (said != null) block("rule-said") { KitNote(stringResource(said)) }
+}
+
+// Asking for access to a blocked endpoint: who decides, for how long, and where the request stands. The button is at the foot.
+private fun KitColumnScope.access(
+    access: BridgeAccessUi,
+    heading: String,
+    words: KitReadWords,
+    locale: Locale,
+    reason: TextFieldValue,
+    onReason: (TextFieldValue) -> Unit,
+    actions: BridgeActions,
+) {
+    title(heading, key = "access-title")
+    read(access.read.shown, words, onRetry = actions::retryRule, key = "access", skeletonRows = 2, inCard = true) {
+        if (access.deciders.isNotEmpty() || access.roleIds.isNotEmpty()) {
+            block("access-deciders") { BridgeDeciders(access) }
+        }
+        // a choice only while it can be asked; a request that stands says its own times
+        if (access.canAsk) {
+            block("access-for") { BridgeAccessFor(access, locale, actions::accessHours) }
+            block("access-reason") {
+                URTextInput(value = reason, onValueChange = onReason, label = stringResource(R.string.bridge_access_reason))
+            }
+        }
+        if (access.stateId.isNotEmpty() || access.stepId.isNotEmpty()) {
+            block("access-state") { BridgeAccessState(access, actions) }
+        }
+    }
+}
+
+/** Who decides, said before the button. Their addresses are their own text. */
+@Composable
+private fun BridgeDeciders(access: BridgeAccessUi) {
+    KitGroup {
+        KitRow(stringResource(R.string.bridge_access_deciders), titleStyle = KitType.detail)
+        access.deciders.forEach { decider ->
+            KitRow(
+                title = teamPersonName(decider.name),
+                modifier = Modifier.semantics { isSensitiveData = true },
+                supporting = kitFacts(
+                    if (decider.you) stringResource(R.string.team_people_you) else null,
+                    when (decider.forId) {
+                        Sdk.SidecarBridgeAccessForOwner -> stringResource(R.string.bridge_access_owner)
+                        Sdk.SidecarBridgeAccessForSponsor -> stringResource(R.string.bridge_access_sponsor)
+                        else -> null
+                    },
+                    teamPersonId(decider.name, decider.memberId),
+                ),
+            )
+        }
+        access.roleIds.forEach { role -> KitRow(stringResource(R.string.bridge_access_role, stringResource(teamRole(role)))) }
+        val more = access.deciderCount - access.deciders.size
+        if (0 < more) KitRow(stringResource(R.string.bridge_access_more, more.toInt()))
+        if (1 < access.count) KitRow(pluralStringResource(R.plurals.bridge_access_count, access.count.toInt(), access.count.toInt()), titleLines = KIT_WHOLE)
+        if (access.adminToo) KitRow(stringResource(R.string.bridge_access_admin_too), titleLines = KIT_WHOLE)
+    }
+}
+
+@Composable
+private fun BridgeAccessFor(access: BridgeAccessUi, locale: Locale, onHours: (Long) -> Unit) {
+    val working = access.stepId == Sdk.SidecarBridgeStepWorking
+    KitGroup {
+        KitRow(stringResource(R.string.bridge_access_for), titleStyle = KitType.detail)
+        if (access.hourChoices.isEmpty()) {
+            KitRow(workDuration(access.forMillis / 1000, locale))
+        } else {
+            access.hourChoices.forEach { hours ->
+                val words = repoAccessHours(hours) ?: return@forEach
+                KitRow(stringResource(words), end = KitEnd.Choice(access.hours == hours), enabled = !working, onClick = { onHours(hours) })
+            }
+        }
+    }
+}
+
+/** Where the request stands, and why the last press did nothing. */
+@Composable
+private fun BridgeAccessState(access: BridgeAccessUi, actions: BridgeActions) {
+    val state = when (access.stateId) {
+        Sdk.SidecarBridgeAccessWaiting ->
+            if (access.askedMillis == 0L) stringResource(R.string.other_device_pending)
+            else stringResource(R.string.bridge_access_waiting, pageDate(access.askedMillis, time = true))
+        Sdk.SidecarBridgeAccessApproved -> stringResource(R.string.bridge_access_approved)
+        Sdk.SidecarBridgeAccessGranted ->
+            if (access.untilMillis == 0L) null else stringResource(R.string.bridge_access_granted, pageDate(access.untilMillis, time = true))
+        Sdk.SidecarBridgeAccessRefused ->
+            if (access.againMillis == 0L) stringResource(R.string.bridge_access_refused_plain)
+            else stringResource(R.string.bridge_access_refused, pageDate(access.againMillis, time = true))
+        Sdk.SidecarBridgeAccessNoRule -> stringResource(R.string.bridge_access_no_rule)
+        else -> null
+    }
+    val step = when (access.stepId) {
+        Sdk.SidecarBridgeAccessChanged -> stringResource(R.string.bridge_access_changed)
+        Sdk.SidecarBridgeAccessTooMany -> stringResource(R.string.bridge_access_too_many)
+        Sdk.SidecarBridgeStepFailed -> stringResource(R.string.bridge_access_failed)
+        else -> null
+    }
+    Column(verticalArrangement = Arrangement.spacedBy(KitSpace.s)) {
+        state?.let { KitNote(it) }
+        step?.let { KitNote(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite }) }
+        if (access.canCancel) {
+            val working = access.stepId == Sdk.SidecarBridgeStepWorking
+            KitButton(KitAction(stringResource(R.string.bridge_access_cancel), enabled = !working, onClick = actions::cancelAccess), KitWeight.Text)
+        }
+    }
 }
 
 @Composable

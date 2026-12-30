@@ -507,14 +507,17 @@ func TestBittensorKeyConfirmationsAsDrawn(t *testing.T) {
 	main := bittensorKeyBlock(t, screen, "private fun BittensorKeyMainContent(")
 	bittensorKeyContainsAll(t, "the Key screen", main, "style = ButtonStyle.WARNING,", "if (screen.offersKeep) {", "if (!screen.offersRetry) {")
 	button := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/components/URButton.kt")
-	// coral with dark ink in both themes (ui/theme/Color.kt: CoralFill, InkOnBright)
-	if !strings.Contains(button, "ButtonStyle.DESTRUCTIVE -> ButtonDefaults.buttonColors(\n            containerColor = CoralFill,\n            contentColor = InkOnBright,") {
-		t.Error("the destructive button is not coral with dark text")
-	}
+	// filled with the theme's danger color, with the ink that reads on a hue (design guide)
+	bittensorKeyContainsAll(t, "the destructive button", button,
+		"else -> TextDanger\n        }",
+		"ButtonStyle.DESTRUCTIVE -> OnHueFill\n",
+	)
 	theme := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/theme/Color.kt")
-	if !strings.Contains(theme, "val CoralFill = Red400\n") || !strings.Contains(theme, "val InkOnBright = Color(0xFF101010)\n") {
-		t.Error("the destructive button's coral or dark ink changed")
-	}
+	bittensorKeyContainsAll(t, "the theme's colors", theme,
+		"textDanger = Red400,",
+		"textDanger = LightDanger,",
+		"val OnHueFill: Color get() = URTheme.colors.onHueFill",
+	)
 }
 
 // The payout card leads Earnings while it needs action, the backup banner above it

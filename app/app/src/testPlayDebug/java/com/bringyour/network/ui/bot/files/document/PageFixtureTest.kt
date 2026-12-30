@@ -41,7 +41,7 @@ private const val TABLET = "en-rUS-w1280dp-h1600dp"
 @RunWith(RobolectricTestRunner::class)
 // a place in a text is measured as a phone does
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [36], application = Application::class, qualifiers = PHONE)
+@Config(sdk = [36], application = Application::class, qualifiers = PHONE, shadows = [ShadowKeys::class])
 class PageFixtureTest {
     @get:Rule val compose = createComposeRule()
     private val file by lazy { StandingFile(compose, "plan.md") }
@@ -174,9 +174,10 @@ class PageFixtureTest {
     @Test
     fun aLineIsChosenWholeAndTakenOff() {
         show()
-        // it has no words: it stands between the picture and the end
+        // it stands between the picture and the end, and has a name in place of words
         compose.onNode(
-            hasClickAction() and SemanticsMatcher.keyNotDefined(SemanticsProperties.Text) and SemanticsMatcher.keyNotDefined(SemanticsProperties.ContentDescription),
+            hasClickAction() and SemanticsMatcher.keyNotDefined(SemanticsProperties.Text) and
+                SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf(file.words(R.string.file_doc_row_line))),
         ).performClick()
         assertAsked("select 6 0..0")
         compose.onAllNodes(hasSetTextAction()).assertCountEquals(0)

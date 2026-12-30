@@ -104,7 +104,15 @@ internal data class ModelTuningUi(
     val failedAct: String = "",
     val failedReason: String = "",
     val failedDetail: String = "",
+    // the app was updated since the tuning paused
+    val updated: Boolean = false,
+    // what a tuning without a result can still send, null for none
+    val unfinished: TuningUnfinishedUi? = null,
 )
+
+/** What a tuning measured before a change ended it or an update paused it, which is no verdict. */
+@Immutable
+internal data class TuningUnfinishedUi(val runs: Int, val canSend: Boolean, val sentDay: String = "")
 
 /** A setting that differs from the release's: a switch, or with [effort] how hard the model thinks. */
 @Immutable
@@ -237,6 +245,8 @@ internal fun modelTuningUi(snapshot: SidecarModelTuningSnapshot) = ModelTuningUi
     failedAct = snapshot.failedAct,
     failedReason = snapshot.failedReason,
     failedDetail = snapshot.failedDetail,
+    updated = snapshot.updated,
+    unfinished = snapshot.unfinished?.let { TuningUnfinishedUi(it.runs.toInt(), it.canSend, it.sentDay) },
 )
 
 private fun settingsUi(settings: SidecarTuningSettingList) =

@@ -280,16 +280,18 @@ private fun ProgramRow(
                 if (program.favorite && program.group != Sdk.SidecarProgramSectionFavorites) stringResource(R.string.programs_favorite) else null,
                 // where any other came from is on its own page
                 if (program.kindId == Sdk.SidecarProgramKindImport) programFrom(program.kindId, program.source) else null,
+                // in place of what it does: it does nothing until a text is kept
+                if (program.notChecked) stringResource(R.string.programs_not_checked) else null,
                 // no agents and no spend say nothing of a program that isn't running
-                if (running) programAgents(program.agentsRunning, program.agentsTotal, program.places, locale) else null,
-                program.spendTodayNanoUsd?.takeIf { running || 0 < it }?.let {
+                if (running && !program.notChecked) programAgents(program.agentsRunning, program.agentsTotal, program.places, locale) else null,
+                program.spendTodayNanoUsd?.takeIf { !program.notChecked && (running || 0 < it) }?.let {
                     stringResource(R.string.programs_row_spend_today, kitMoney(it, KitMoney.Balance, locale))
                 },
-                programNext(program.schedulePaused, program.nextRunAtMillis, locale),
+                if (program.notChecked) null else programNext(program.schedulePaused, program.nextRunAtMillis, locale),
                 if (program.problemCount == 0L) null else {
                     stringResource(R.string.bot_sessions_group_count, stringResource(R.string.programs_open_problems), program.problemCount.toInt())
                 },
-                if (program.status.isRun) null else workProgressWords(program.status),
+                if (program.status.isRun || program.notChecked) null else workProgressWords(program.status),
             ),
             end = if (program.makingId == Sdk.SidecarProgramActStop) {
                 KitEnd.Busy(stringResource(R.string.bot_run_stop))
@@ -298,7 +300,7 @@ private fun ProgramRow(
             },
             onClick = { links.program(program.key) },
         )
-        if (program.status.isRun) {
+        if (program.status.isRun && !program.notChecked) {
             WorkStatusLines(
                 program.status,
                 Modifier

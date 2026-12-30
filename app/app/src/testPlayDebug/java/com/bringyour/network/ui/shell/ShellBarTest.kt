@@ -49,7 +49,7 @@ class ShellBarTest {
         assertEquals(listOf("storage_move"), opened)
         // the days before a plan's files are deleted, in the sdk's own sentences
         compose.runOnIdle { shown = bar.copy(kindId = "plan_end", actionId = "open", screenId = "storage", lines = StorageMoveSamples.barLines) }
-        for (text in listOf("Your plan has ended", "URnetwork keeps your mail, sessions and files until")) compose.onNodeWithText(text, substring = true).assertExists()
+        for (text in listOf("Your plan has ended", "URnetwork keeps what you stored until")) compose.onNodeWithText(text, substring = true).assertExists()
         compose.onNode(hasText("Open") and hasClickAction()).performClick()
         assertEquals(listOf("storage_move", "storage"), opened)
         // what the plan's storage can take, and from where (ST13), with its button on the device that has it alone

@@ -136,6 +136,8 @@ internal data class TeachPlan(
     // 0 where it never asks
     val asksOverNanoUsd: Long,
     val ownTasksPath: String,
+    // the names of task files that can't be read as a task, which no count holds
+    val unreadTasks: List<String> = emptyList(),
 )
 
 @Immutable
@@ -275,6 +277,7 @@ private fun SidecarTemplatePlan.toUi() = TemplatePlan(
             costNanoUsd = it.costNanoUsd,
             asksOverNanoUsd = it.asksOverNanoUsd,
             ownTasksPath = it.ownTasksPath,
+            unreadTasks = it.unreadTasks.strings(),
         )
     },
 )

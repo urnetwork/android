@@ -6,6 +6,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -93,7 +95,8 @@ class StorageMoveTest : ScreenshotTest() {
     /** The same for one that stands in the list, and not at the page's foot. */
     private fun tapInList(label: String) {
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(label) and hasClickAction())
-        tap(label)
+        // it is brought to the page's lower edge, where "More below" lies over it until the page is read
+        button(label).assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
     }
 
     /** The end of what a yes waits for, where the page is longer than its place. */
@@ -374,7 +377,11 @@ class StorageMoveTest : ScreenshotTest() {
     @Test
     fun whatEachDeviceHasAndWhatIsLostIsListed() {
         show(StorageMoveSamples.moving.copy(devices = StorageMoveSamples.devices))
-        for (text in listOf("Your devices", "Starts once you agree there", "Moved")) says(text)
+        for (text in listOf("Your devices", "Starts once you agree there")) says(text)
+        // a folder's row says "Moved" too
+        val moved = hasText("sam-phone") and hasText("Moved")
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(moved)
+        compose.onNode(moved).assertExists()
         // one device alone is what the page is about already
         set(StorageMoveSamples.moving.copy(devices = StorageMoveSamples.devices.take(1)))
         saysNot("Your devices")
@@ -486,7 +493,7 @@ class StorageMoveTest : ScreenshotTest() {
         compose.setContent {
             URNetworkTheme { StoragePlanEndCard(end, StorageMoveLinks(plan = { calls += "plan" }, home = { calls += "home" }, takeout = { calls += "takeout" })) }
         }
-        for (text in listOf("Your plan has ended", "URnetwork keeps your mail, sessions and files until", "60 days left", "You can still read everything.")) {
+        for (text in listOf("Your plan has ended", "URnetwork keeps what you stored until", "60 days left", "You can still read everything.")) {
             compose.onNode(kitSaid(text)).assertExists()
         }
         for ((label, page) in listOf("Move to this device" to "home", "Take everything out" to "takeout", "Choose a plan" to "plan")) {

@@ -66,7 +66,14 @@ internal interface PrivacyActions {
 
 /** T40 and T41: the secrets found in runs, the ones that were saved, and this device's approval key. */
 @Composable
-internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), keys: ApprovalKeyViewModel = hiltViewModel(), onErase: (RecordEraseRoute) -> Unit = {}, onBack: () -> Unit) {
+internal fun PrivacyScreen(
+    model: PrivateScreens = hiltViewModel(),
+    keys: ApprovalKeyViewModel = hiltViewModel(),
+    save: SecretSaveViewModel = hiltViewModel(),
+    onErase: (RecordEraseRoute) -> Unit = {},
+    openConnectedServices: () -> Unit = {},
+    onBack: () -> Unit,
+) {
     LifecycleResumeEffect(model) {
         model.show()
         onPauseOrDispose { model.hide() }
@@ -126,7 +133,12 @@ internal fun PrivacyScreen(model: PrivateScreens = hiltViewModel(), keys: Approv
     val passkeyEnd by model.passkeyEnd.collectAsStateWithLifecycle()
     val offline by keys.phoneOffline.collectAsStateWithLifecycle()
     val passkeys = Passkeys(keys.asksPasskeyFirst, reading?.canRegister, passkeyEnd, offline)
-    PrivacyFrame(reading?.page, reading, actions, onBack, host, approvalKey, passkeys, keyActions, onMakeCode = LocalSetUp.current ?: {}, onErase = onErase)
+    PrivacyFrame(
+        reading?.page, reading, actions, onBack, host, approvalKey, passkeys, keyActions,
+        onMakeCode = LocalSetUp.current ?: {}, onErase = onErase, onSaveSecret = save::open,
+    )
+    // the page under it reads again once it is saved
+    SecretSaveDialog(save, openConnectedServices, onSaved = actions::retry)
 }
 
 /** The page in its frame. A new [token] is a new reading, which no open question outlives. */
@@ -144,6 +156,8 @@ internal fun PrivacyFrame(
     onMakeCode: () -> Unit = {},
     // the page that asks before it erases from the record
     onErase: (RecordEraseRoute) -> Unit = {},
+    // opens the sheet that saves one secret, null where this frame can't
+    onSaveSecret: (() -> Unit)? = null,
 ) {
     var openKey by rememberSaveable { mutableStateOf("") }
     // the long list that is open, an Sdk.SidecarPrivacySection*, "" for none
@@ -172,7 +186,7 @@ internal fun PrivacyFrame(
         onCloseDetail = { openKey = "" },
         list = {
             if (ui == null || openList.isEmpty()) {
-                PrivacyList(ui, token, openKey, actions, onBack, ::show, host, approvalKey, passkeys, keyActions, onMakeCode, { onErase(RecordEraseRoute()) }) { openKey = it }
+                PrivacyList(ui, token, openKey, actions, onBack, ::show, host, approvalKey, passkeys, keyActions, onMakeCode, onSaveSecret, { onErase(RecordEraseRoute()) }) { openKey = it }
             } else {
                 PrivacyLongList(
                     ui, openList, query, { query = it }, sectionId, { sectionId = it },
@@ -196,6 +210,7 @@ private fun PrivacyList(
     passkeys: Passkeys,
     keyActions: ApprovalKeyActions,
     onMakeCode: () -> Unit,
+    onSaveSecret: (() -> Unit)?,
     onErase: () -> Unit,
     onOpen: (String) -> Unit,
 ) {
@@ -219,6 +234,7 @@ private fun PrivacyList(
     val noEntries = stringResource(R.string.private_none)
     val noSaved = stringResource(R.string.private_saved_none)
     val flags = teamFlagsSection(ui?.takeUnless { it.busy }?.teamFlags.orEmpty(), ui?.teamFlagMoreCount ?: 0, openKey) { onOpen(teamFlagKey(it)) }
+    val saveSecret = stringResource(R.string.private_save_title)
     val questions = ui?.questionCount?.takeIf { 0 < it }?.let { stringResource(R.string.private_questions, it) }
     KitScreen(title = stringResource(R.string.private_title), onBack = onBack) {
         KitColumn {
@@ -235,6 +251,7 @@ private fun PrivacyList(
                         ListRow(saved, if (ui.savedUnavailable) unavailable else null, ui.savedCount, !ui.savedUnavailable) {
                             onOpenList(Sdk.SidecarPrivacySectionSaved)
                         }
+                        if (onSaveSecret != null) KitRow(saveSecret, end = KitEnd.Go(), onClick = onSaveSecret)
                     }
                 }
                 else -> {
@@ -252,6 +269,9 @@ private fun PrivacyList(
                         rows(ui.saved, key = { "saved:" + it.key }) { secret ->
                             SavedRow(secret, pageAddress(secret.destination), secret.key == openKey) { onOpen(secret.key) }
                         }
+                    }
+                    if (onSaveSecret != null) {
+                        group("save-secret") { KitRow(saveSecret, end = KitEnd.Go(), onClick = onSaveSecret) }
                     }
                 }
             }

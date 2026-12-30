@@ -59,7 +59,7 @@ class PdfFixtureTest {
     private fun show(pdf: PdfUi = this.pdf, change: (DocumentUi) -> DocumentUi = { it }) =
         file.show(change(DocumentUi(Sdk.FileDocumentPdf, Sdk.FileDocumentShowsPdf, pdf = pdf)))
 
-    private fun field(label: String) = compose.onNode(hasContentDescription(label) and hasSetTextAction())
+    private fun field(label: String) = compose.onNode(hasText(label) and hasSetTextAction())
     private fun entry(words: String) = compose.onNode(hasText(words) and hasClickAction())
     private fun page(number: Int) = compose.onNodeWithContentDescription("$number / 2")
     private fun assertAsked(vararg expected: String) = file.assertAsked(*expected)

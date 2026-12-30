@@ -190,7 +190,7 @@ func TestAdvancedRowIsUnderTheDrawersControls(t *testing.T) {
 	options := advancedFunction(t, actions, "internal fun ConnectOptions(")
 	advancedContainsInOrder(t, "ConnectOptions", options,
 		"advanced: @Composable () -> Unit = {},",
-		"SingleChoiceSegmentedButtonRow(",
+		"URSegmented(",
 		"R.string.fixed_ip",
 		"R.string.strong_anonymization",
 		"advanced()",
@@ -304,8 +304,7 @@ func TestAdvancedEditorSections(t *testing.T) {
 		"R.string.advanced_fixed_ip_backup_note",
 		"viewModel.resetToDefaults()",
 		"R.string.advanced_reset_defaults",
-		"onClick = close,",
-		"R.string.done",
+		"KitButton(KitAction(stringResource(id = R.string.done), onClick = close), KitWeight.Primary)",
 		"if (carrierPickerOpen && snapshot != null) {",
 		"DisposableEffect(viewModel) {",
 		"viewModel.setCarriersWanted(true)",
@@ -427,7 +426,7 @@ func TestAdvancedExitTypeIsPro(t *testing.T) {
 		t.Error("the exit type's upgrade is not the app's feature gate upgrade")
 	}
 	badge := advancedFunction(t, ui, "private fun AdvancedProBadge(")
-	for _, line := range []string{"R.string.supporter", "color = ReferralGoldInk,", ".background(ProGold, RoundedCornerShape(8.dp))"} {
+	for _, line := range []string{"R.string.supporter", "color = ReferralGoldInk,", ".background(ProGold, KitShape.small)"} {
 		if !strings.Contains(badge, line) {
 			t.Errorf("the Pro badge lost %q", line)
 		}
@@ -725,7 +724,7 @@ func TestAdvancedNewAddress(t *testing.T) {
 	advancedContainsInOrder(t, "New address", button,
 		"URButton(",
 		"onClick = requestNewAddress,",
-		"style = ButtonStyle.OUTLINE,",
+		"style = ButtonStyle.SECONDARY,",
 		"enabled = snapshot.newAddressEnabled,",
 		"R.string.advanced_new_address)",
 		"AdvancedNewAddressNotes.forEach { note ->",
@@ -950,7 +949,7 @@ func TestAdvancedSpeedCheckRowLayout(t *testing.T) {
 		"maxLines = 1,",
 		"overflow = TextOverflow.Ellipsis,",
 		// the indicator at the right edge, its box always there
-		"Spacer(modifier = Modifier.width(12.dp))",
+		"Spacer(modifier = Modifier.width(KitSpace.m))",
 		"Box(modifier = Modifier.size(SpeedIndicatorBox), contentAlignment = Alignment.Center) {",
 		"when (row.indicator) {",
 		"Sdk.ProviderSpeedIndicatorRing -> CircularProgressIndicator(",
@@ -1060,26 +1059,34 @@ func TestAdvancedSpeedCheckStop(t *testing.T) {
 		"val testing = stringResource(id = R.string.advanced_testing_providers)",
 		"URButton(",
 		"onClick = if (stopping) stop else test,",
-		"style = if (stopping) ButtonStyle.SECONDARY else ButtonStyle.OUTLINE,",
+		// one outline in both states since the design guide (2026-12-28): the
+		// words and what a screen reader hears say which it is
+		"style = ButtonStyle.SECONDARY,",
 		"enabled = button != Sdk.ProviderSpeedButtonDisabled,",
 		".fillMaxWidth()",
 		".semantics { if (stopping) stateDescription = testing },",
 		"id = if (stopping) R.string.advanced_speed_stop else R.string.advanced_test_providers",
-		"color = if (stopping) InkBlack else TextPrimary",
+		"color = TextPrimary",
 	)
 	// one button: the same one in both states, so nothing jumps
 	if strings.Count(section, "URButton(") != 1 {
 		t.Error("the speed check has more than one test button")
 	}
-	// the secondary style keeps the outline's size: the same least height and a 1dp edge
+	// the secondary style: at least 48 dp high, with a 1 dp edge and corners of 12
 	button := advancedKotlin(t, "ui/components/URButton.kt")
 	for _, line := range []string{
-		".border(1.dp, SecondaryButtonBorder, RoundedCornerShape(12.dp))",
-		".border(1.dp, borderColor ?: ControlOutline, RoundedCornerShape(12.dp))",
-		"Modifier.defaultMinSize(minHeight = 48.dp)",
+		"border = if (filled) null else BorderStroke(KitSpace.hairline, borderColor ?: ControlOutline),",
+		".defaultMinSize(minHeight = KitSpace.target)",
+		"shape = KitShape.group,",
 	} {
 		if !strings.Contains(button, line) {
 			t.Errorf("URButton lost %q", line)
+		}
+	}
+	tokens := advancedKotlin(t, "ui/kit/KitTokens.kt")
+	for _, line := range []string{"val hairline = 1.dp", "val m = 12.dp", "val target = 48.dp", "val group = RoundedCornerShape(12.dp)", "val small = RoundedCornerShape(8.dp)"} {
+		if !strings.Contains(tokens, line) {
+			t.Errorf("the kit's sizes lost %q", line)
 		}
 	}
 	english, err := os.ReadFile(filepath.Join(advancedRoot(t), "app/app/src/main/res/values/strings.xml"))

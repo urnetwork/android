@@ -7,6 +7,8 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
@@ -253,7 +255,9 @@ class RecordEraseFixtureTest {
     @Config(qualifiers = "en-rUS-w360dp-h640dp", fontScale = 2f)
     fun theButtonIsReachedWithTheLargestText() {
         draw(review)
-        button(R.string.record_erase_yes).performScrollTo().assertIsDisplayed()
+        // a list composes only what is in view, and the button stands after all of what goes and stays
+        compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(words(R.string.record_erase_yes)) and hasClickAction())
+        button(R.string.record_erase_yes).assertIsDisplayed()
     }
 
     /** A message is erased from its own menu, and one that the record doesn't have offers nothing. */

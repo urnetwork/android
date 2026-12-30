@@ -489,6 +489,7 @@ private fun BotRunTranscript(
     val incomplete = stringResource(R.string.bot_run_incomplete)
     val none = if (thread == null) ui?.noModel else null
     val waysToAModel = stringResource(R.string.model_none_ways)
+    val notChecked = threadNotCheckedWords(thread?.notChecked.orEmpty())
     val state = rememberKitWindowState()
     val ways = rememberCallLinks(links, state, thread?.window?.rows.orEmpty())
     KitWindowList(
@@ -515,6 +516,7 @@ private fun BotRunTranscript(
                 thread.olderUnavailable -> note(trimmed)
                 thread.incomplete -> note(incomplete)
             }
+            notChecked.forEach { note(it) }
         },
     ) { row -> BotThreadRowContent(row, thread?.texts?.get(row.key)?.string.orEmpty(), ways, disclosures) }
     if (thread != null) BotToNewest(state, actions::goToNewest)

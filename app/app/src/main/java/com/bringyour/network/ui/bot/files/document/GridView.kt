@@ -491,7 +491,7 @@ private fun CellBox(draw: GridDraw, row: Int, column: Int, cell: GridCell?, modi
         box
             .then(if (cell?.isOld != true) Modifier else Modifier.drawBehind { drawCircle(dot, KitSpace.segment.toPx(), Offset(KitSpace.xs.toPx() * 1.5f, KitSpace.xs.toPx() * 1.5f)) })
             .clearAndSetSemantics {
-                contentDescription = if (text.isEmpty()) name else "$name, $text"
+                contentDescription = if (text.isEmpty()) name else listOf(name, text).joinToString(", ")
                 selected = chosen
                 onClick {
                     state.choose(row, column)
@@ -630,7 +630,14 @@ private class GridTouch(
 
     fun isSelected(row: Int, column: Int): Boolean {
         val range = state.range
-        return (row < 0 || row in range.row until range.row + range.rowCount) && (column < 0 || column in range.column until range.column + range.columnCount)
+        val rowIn = row in range.row until range.row + range.rowCount
+        val columnIn = column in range.column until range.column + range.columnCount
+        return when {
+            // a name is chosen with its whole row or column: a chosen row holds no column, though it crosses each
+            row < 0 -> columnIn && range.row == 0 && grid.filledRowCount <= range.rowCount
+            column < 0 -> rowIn && range.column == 0 && grid.filledColumnCount <= range.columnCount
+            else -> rowIn && columnIn
+        }
     }
 
     fun menu(row: Int, column: Int, at: Offset) {

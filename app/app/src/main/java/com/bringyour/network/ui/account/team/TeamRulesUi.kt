@@ -59,6 +59,25 @@ internal data class TeamRulesUi(
     // of how many admins a change like these takes how many
     val neededCount: Long,
     val adminCount: Long,
+    // rules that this device took as it found them, null where nobody has to look at any
+    val taken: TeamRulesTaken? = null,
+)
+
+/** The rules as a device that was offline for long took them (SidecarTeamRulesTaken). */
+@Immutable
+internal data class TeamRulesTaken(
+    val key: String,
+    val moreCount: Long = 0,
+    // up to when every change was checked, 0 where that isn't known
+    val beforeMillis: Long = 0,
+    val takenMillis: Long = 0,
+    val signedBy: TeamSubject? = null,
+    // false: whether they allow more can't be told
+    val compared: Boolean = false,
+    val gains: List<TeamEffect> = emptyList(),
+    val moreGainCount: Long = 0,
+    // Sdk.SidecarTeamRulesTaken*, "" before anything
+    val stepId: String = "",
 )
 
 /** A change of the rules that the person is asked about, or what became of it. */
@@ -396,6 +415,12 @@ internal fun teamRulesController(controller: SidecarTeamRulesViewController) =
                 testCount = snapshot.testCount,
                 neededCount = snapshot.neededCount,
                 adminCount = snapshot.adminCount,
+                taken = snapshot.taken?.let {
+                    TeamRulesTaken(
+                        it.key, it.moreCount, it.beforeMillis, it.takenMillis, it.signedBy?.let(::teamSubject), it.compared,
+                        teamEffects(it.gains), it.moreGainCount, it.stepId,
+                    )
+                },
             )
         }
     }
