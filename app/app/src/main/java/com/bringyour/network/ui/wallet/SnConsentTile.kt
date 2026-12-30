@@ -9,10 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,7 +32,7 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
-import com.bringyour.network.ui.theme.FaintMark
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
@@ -251,12 +249,7 @@ private fun ConsentSpinner() {
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        CircularProgressIndicator(
-            modifier = Modifier.size(16.dp),
-            color = TextMuted,
-            trackColor = FaintMark,
-            strokeWidth = KitSpace.segment
-        )
+        KitSpinner(null)
     }
 }
 

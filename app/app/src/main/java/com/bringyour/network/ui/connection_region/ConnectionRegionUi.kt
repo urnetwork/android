@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -30,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -39,6 +41,7 @@ import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.device_clock.DeviceClockMessage
 import com.bringyour.network.ui.device_clock.DeviceClockPrompt
+import com.bringyour.network.ui.kit.KitChoiceMark
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
@@ -270,17 +273,18 @@ fun ConnectionRegionPicker(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { model.select(option.countryCode) },
+                            .heightIn(min = KitSpace.target)
+                            .selectable(selected = model.selected == option.countryCode, role = Role.RadioButton) {
+                                model.select(option.countryCode)
+                            },
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        RadioButton(
-                            selected = model.selected == option.countryCode,
-                            onClick = { model.select(option.countryCode) }
-                        )
                         Text(
                             option.displayName
-                                ?: stringResource(id = R.string.connection_region_undisclosed)
+                                ?: stringResource(id = R.string.connection_region_undisclosed),
+                            modifier = Modifier.weight(1f),
                         )
+                        KitChoiceMark(model.selected == option.countryCode, Modifier.padding(start = KitSpace.m))
                     }
                 }
                 Spacer(modifier = Modifier.height(KitSpace.m))

@@ -9,6 +9,7 @@ import androidx.compose.ui.text.style.TextAlign
 import com.bringyour.network.ui.kit.KIT_DISABLED
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.OnHueFill
@@ -29,11 +30,9 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,7 +45,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextDanger
-import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.ppNeueBitBold
@@ -159,13 +157,7 @@ fun URButton(
                 }
 
                 if (isProcessing) {
-                    CircularProgressIndicator(
-                        modifier = Modifier
-                            .align(Alignment.CenterEnd)
-                            .size(KitSpace.l),
-                        color = words,
-                        strokeWidth = KitSpace.segment,
-                    )
+                    KitSpinner(null, modifier = Modifier.align(Alignment.CenterEnd), color = words)
                 }
             }
         }

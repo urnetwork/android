@@ -15,7 +15,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,7 +32,7 @@ import androidx.compose.ui.unit.sp
 import com.bringyour.network.ui.components.buttonTextStyle
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.kit.KitSpace
-import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.InkBlack
 import com.bringyour.network.ui.theme.WhiteFill
@@ -137,14 +136,7 @@ fun SsoSignInButton(
 
             // URButton's spinner, at the same place
             if (processing) {
-                CircularProgressIndicator(
-                    modifier = Modifier
-                        .align(Alignment.CenterEnd)
-                        .padding(end = KitSpace.xs)
-                        .size(24.dp),
-                    color = MaterialTheme.colorScheme.secondary,
-                    trackColor = TextMuted,
-                )
+                KitSpinner(null, modifier = Modifier.align(Alignment.CenterEnd).padding(end = KitSpace.xs), color = MaterialTheme.colorScheme.secondary)
             }
         }
     }

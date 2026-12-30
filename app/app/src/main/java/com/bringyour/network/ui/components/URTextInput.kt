@@ -11,13 +11,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -28,6 +26,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -45,13 +44,13 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KIT_DISABLED
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
-import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.MainBorderBase
+import com.bringyour.network.ui.theme.ButtonBlue
 import com.bringyour.network.ui.theme.ControlOutline
-import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextDanger
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
@@ -87,9 +86,8 @@ fun URTextInput(
 
     // a field's resting edge is the control outline
     val edgeColor = when {
-        !enabled -> MainBorderBase
         !isValid -> TextDanger
-        isFocused -> BlueMedium
+        isFocused -> ButtonBlue
         else -> ControlOutline
     }
 
@@ -106,6 +104,8 @@ fun URTextInput(
             modifier = Modifier
                 .fillMaxWidth()
                 .heightIn(min = KitSpace.target)
+                // one that isn't available is the same field, fainter
+                .alpha(if (enabled) 1f else KIT_DISABLED)
                 .border(KitSpace.hairline, edgeColor, KitShape.small)
                 .padding(horizontal = KitSpace.m, vertical = KitSpace.m),
         ) {
@@ -156,14 +156,7 @@ fun URTextInput(
             )
 
             if (isValidating) {
-                CircularProgressIndicator(
-                    modifier = Modifier
-                        .width(KitSpace.l)
-                        .height(KitSpace.l),
-                    color = TextMuted,
-                    trackColor = FaintMark,
-                    strokeWidth = KitSpace.segment
-                )
+                KitSpinner(null)
             }
 
             if (!isValidating && !isValid) {

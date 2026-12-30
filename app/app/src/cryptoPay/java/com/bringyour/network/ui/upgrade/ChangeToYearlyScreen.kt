@@ -14,7 +14,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,7 +39,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.kit.KitSpace
-import com.bringyour.network.ui.theme.FaintMark
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -144,12 +143,7 @@ internal fun ChangeToYearlyContent(state: PlanChangeSnapshot, open: () -> Unit, 
 
     if (state.phase == Sdk.PlanChangePhaseLoading || state.phase == Sdk.PlanChangePhaseNone) {
         Box(modifier = Modifier.fillMaxWidth().padding(vertical = KitSpace.xl), contentAlignment = Alignment.Center) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(24.dp),
-                color = TextMuted,
-                trackColor = FaintMark,
-                strokeWidth = 2.dp,
-            )
+            KitSpinner(null, size = KitSpace.icon)
         }
     }
 

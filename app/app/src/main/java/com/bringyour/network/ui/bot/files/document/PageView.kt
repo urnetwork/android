@@ -24,7 +24,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -69,6 +68,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitCheckBox
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSkeleton
@@ -277,7 +277,7 @@ private fun RowMark(row: PageRow, actions: DocumentActions, canEdit: Boolean) {
     when (row.kindId) {
         Sdk.FileRowBullet -> Text("•", Modifier.widthIn(min = INDENT), style = KitType.body, color = TextMuted)
         Sdk.FileRowNumber -> Text(row.label, Modifier.widthIn(min = INDENT).padding(end = KitSpace.xs), style = KitType.body, color = TextMuted)
-        Sdk.FileRowCheck -> Checkbox(
+        Sdk.FileRowCheck -> KitCheckBox(
             checked = row.isChecked,
             onCheckedChange = { actions.checkRow(row.id, it) },
             enabled = canEdit,

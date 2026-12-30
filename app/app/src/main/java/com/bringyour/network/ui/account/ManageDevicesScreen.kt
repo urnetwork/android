@@ -20,7 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -60,6 +59,7 @@ import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
@@ -74,7 +74,6 @@ import com.bringyour.network.ui.connect.proFeaturesTitleId
 import com.bringyour.network.ui.kit.KitChoice
 import com.bringyour.network.ui.kit.KitListSearch
 import com.bringyour.network.ui.kit.KitOption
-import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
@@ -484,12 +483,7 @@ private fun ManageDevicesRows(
                         .testTag("acceptance.manage_devices_connecting"),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    CircularProgressIndicator(
-                        color = TextMuted,
-                        trackColor = FaintMark,
-                        strokeWidth = KitSpace.segment,
-                        modifier = Modifier.size(16.dp)
-                    )
+                    KitSpinner(null)
                     Spacer(modifier = Modifier.width(KitSpace.s))
                     Text(
                         stringResource(id = R.string.manage_devices_connecting),
@@ -522,10 +516,7 @@ private fun ManageDevicesRows(
                         .semantics { contentDescription = loadingLabel },
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(
-                        color = TextMuted,
-                        trackColor = FaintMark,
-                    )
+                    KitSpinner(null, size = KitSpace.icon)
                 }
             }
 
@@ -588,12 +579,7 @@ private fun ManageDevicesRows(
                                 .semantics { contentDescription = loadingLabel },
                             contentAlignment = Alignment.Center
                         ) {
-                            CircularProgressIndicator(
-                                color = TextMuted,
-                                trackColor = FaintMark,
-                                strokeWidth = KitSpace.segment,
-                                modifier = Modifier.size(20.dp)
-                            )
+                            KitSpinner(null)
                         }
                     }
                 } else if (ui.loadMoreFailed) {
@@ -797,12 +783,7 @@ private fun ManagedDeviceRow(
         if (!device.thisDevice) {
             Spacer(modifier = Modifier.width(KitSpace.s))
             if (removing == device.clientId) {
-                CircularProgressIndicator(
-                    color = TextMuted,
-                    trackColor = FaintMark,
-                    strokeWidth = KitSpace.segment,
-                    modifier = Modifier.size(20.dp)
-                )
+                KitSpinner(null)
             } else {
                 URTextButton(
                     onClick = onRemove,

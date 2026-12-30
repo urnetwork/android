@@ -21,7 +21,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -55,10 +54,10 @@ import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.expandableRow
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.TextFaint
-import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.PageBackground
 import com.bringyour.network.ui.kit.kitIconColors
@@ -497,12 +496,7 @@ private fun ExtenderActionRow(
         )
         Spacer(modifier = Modifier.width(KitSpace.l))
         if (processing) {
-            CircularProgressIndicator(
-                // the arrow's size, so the row keeps its height
-                modifier = Modifier.size(24.dp),
-                color = MaterialTheme.colorScheme.secondary,
-                trackColor = TextMuted,
-            )
+            KitSpinner(null, size = KitSpace.icon)
         } else {
             Icon(
                 Icons.AutoMirrored.Filled.KeyboardArrowRight,

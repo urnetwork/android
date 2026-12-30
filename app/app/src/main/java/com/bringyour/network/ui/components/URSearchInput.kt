@@ -1,7 +1,6 @@
 package com.bringyour.network.ui.components
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -52,7 +51,8 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
-import com.bringyour.network.ui.theme.MainTintedBackgroundBase
+import com.bringyour.network.ui.theme.ButtonBlue
+import com.bringyour.network.ui.theme.ControlOutline
 import com.bringyour.network.ui.theme.TextFaint
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -75,15 +75,6 @@ fun URSearchInput(
 
     var isFocused by remember { mutableStateOf(false) }
     val focusManager = LocalFocusManager.current
-    val isFocusedBgColor = MainTintedBackgroundBase.copy(alpha = 0.6f)
-    val bgColor = animateColorAsState(
-        targetValue = if (isFocused) {
-            isFocusedBgColor
-        } else {
-            MainTintedBackgroundBase
-        }, label = ""
-    )
-
     // the field is the one focus stop: Tab lands where typing goes. 4 dp clear
     // above and below the 40 dp pill make it 48 dp to touch: Compose grows
     // the field and the clear button to 48 dp, and this keeps a neighbor, a
@@ -93,8 +84,9 @@ fun URSearchInput(
         modifier = Modifier
             .padding(vertical = KitSpace.xs)
             .fillMaxWidth()
+            // the one field look, with the search field's full radius
+            .border(KitSpace.hairline, if (isFocused) ButtonBlue else ControlOutline, KitShape.full)
             .clip(KitShape.full)
-            .background(bgColor.value)
             .padding(horizontal = KitSpace.m, vertical = KitSpace.s)
     ) {
         Row(

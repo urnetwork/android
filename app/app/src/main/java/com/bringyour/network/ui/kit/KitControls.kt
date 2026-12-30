@@ -29,7 +29,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
@@ -172,11 +171,7 @@ internal fun KitButton(
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                 Text(action.label, style = KitType.button, textAlign = TextAlign.Center)
                 if (busy) {
-                    CircularProgressIndicator(
-                        Modifier.align(Alignment.CenterEnd).size(KitSpace.l),
-                        color = words,
-                        strokeWidth = KitSpace.segment,
-                    )
+                    KitSpinner(null, modifier = Modifier.align(Alignment.CenterEnd), color = words)
                 }
             }
         }
@@ -527,8 +522,16 @@ internal fun <T> KitFilters(
                 enabled = option.enabled,
                 shape = KitShape.small,
                 label = { Text(option.label, style = KitType.detail) },
+                // the chosen one has a check, so the choice is not a color alone
+                leadingIcon = if (on) {
+                    { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(KitSpace.l)) }
+                } else {
+                    null
+                },
+                border = if (on) null else BorderStroke(KitSpace.hairline, ControlOutline),
                 colors = FilterChipDefaults.filterChipColors(
-                    labelColor = TextMuted,
+                    labelColor = TextPrimary,
+                    selectedLeadingIconColor = MaterialTheme.colorScheme.onSecondaryContainer,
                     selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer,
                 ),

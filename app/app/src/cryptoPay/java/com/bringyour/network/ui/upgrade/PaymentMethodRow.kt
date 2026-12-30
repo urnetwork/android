@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitChoiceMark
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.FaintMark
@@ -301,8 +302,6 @@ private fun CoinChoiceRow(coin: CryptoPayCoin, selected: Boolean, onClick: () ->
             .padding(vertical = KitSpace.xs),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        RadioButton(selected = selected, onClick = null, enabled = coin.available)
-        Spacer(modifier = Modifier.width(KitSpace.xs))
         coinMarkIcon(coin.iconKey)?.let { icon ->
             CoinMark(icon = icon, size = 20.dp)
             Spacer(modifier = Modifier.width(KitSpace.m))
@@ -319,6 +318,7 @@ private fun CoinChoiceRow(coin: CryptoPayCoin, selected: Boolean, onClick: () ->
                 color = TextMuted
             )
         }
+        KitChoiceMark(selected, Modifier.padding(start = KitSpace.m), coin.available)
     }
 }
 

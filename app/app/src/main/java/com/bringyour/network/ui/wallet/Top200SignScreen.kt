@@ -57,6 +57,7 @@ import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.kitFieldColors
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
@@ -271,6 +272,7 @@ fun Top200SignContent(
             // ---- the binding
 
             OutlinedTextField(
+                colors = kitFieldColors(),
                 value = state.text,
                 onValueChange = onTextChange,
                 label = { Text(stringResource(id = R.string.top200_sign_binding_label)) },

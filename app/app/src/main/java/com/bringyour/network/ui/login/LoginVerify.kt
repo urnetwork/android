@@ -1,6 +1,7 @@
 package com.bringyour.network.ui.login
 
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.models.ApiErrorClassifier
 import com.bringyour.network.ui.connection_region.CantReachPrompt
@@ -21,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -29,7 +29,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -444,11 +443,7 @@ internal fun ResendCode(
 
             if (resendInProgress) {
                 Spacer(modifier = Modifier.width(KitSpace.s))
-                CircularProgressIndicator(
-                    modifier = Modifier.size(16.dp),
-                    color = MaterialTheme.colorScheme.secondary,
-                    trackColor = TextMuted,
-                )
+                KitSpinner(null)
             }
         }
 

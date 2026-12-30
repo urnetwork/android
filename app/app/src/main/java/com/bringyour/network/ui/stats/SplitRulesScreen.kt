@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.stats
 
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.ui.semantics.Role
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.rememberFoldSafeSheetState
@@ -69,6 +72,8 @@ import com.bringyour.network.ui.components.InfoIconWithOverlay
 import com.bringyour.network.ui.components.SwipeToRevealRow
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitCheckBox
+import com.bringyour.network.ui.kit.KitChoiceMark
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
@@ -917,14 +922,11 @@ private fun SplitRuleEditor(
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { mode = option },
+                    .heightIn(min = KitSpace.target)
+                    .selectable(selected = mode == option, role = Role.RadioButton) { mode = option },
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                RadioButton(
-                    selected = mode == option,
-                    onClick = { mode = option }
-                )
-                Column {
+                Column(Modifier.weight(1f)) {
                     Text(
                         stringResource(id = splitModeTitle(option)),
                         style = MaterialTheme.typography.bodyLarge,
@@ -936,6 +938,7 @@ private fun SplitRuleEditor(
                         color = TextMuted
                     )
                 }
+                KitChoiceMark(mode == option, Modifier.padding(start = KitSpace.m))
             }
         }
 
@@ -1005,21 +1008,13 @@ private fun SplitRuleEditor(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable {
-                            selected = if (selected.contains(host)) {
-                                selected - host
-                            } else {
-                                selected + host
-                            }
+                        .heightIn(min = KitSpace.target)
+                        .toggleable(value = selected.contains(host), role = Role.Checkbox) { checked ->
+                            selected = if (checked) selected + host else selected - host
                         },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Checkbox(
-                        checked = selected.contains(host),
-                        onCheckedChange = { checked ->
-                            selected = if (checked) selected + host else selected - host
-                        }
-                    )
+                    KitCheckBox(selected.contains(host), onCheckedChange = null, modifier = Modifier.padding(end = KitSpace.m))
                     Text(
                         host,
                         style = MaterialTheme.typography.bodyLarge,

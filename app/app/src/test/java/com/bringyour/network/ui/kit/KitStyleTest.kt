@@ -188,6 +188,38 @@ class KitStyleTest {
 
     private class Source(val path: String, val lines: List<String>)
 
+    // every screen uses the app's one control of each kind (mmm/DESIGNSTYLE.md "Controls"): a platform's own stands in the kit alone
+    @Test
+    fun noScreenDrawsAControlOfThePlatformsOwn() {
+        val bare = Regex(
+            "(?<![\\w.])(Switch|Checkbox|TriStateCheckbox|RadioButton|FilterChip|Slider|CircularProgressIndicator|OutlinedTextField|TextField)\\(",
+        )
+        // by name, each with what it draws that the kit doesn't
+        val measures = mapOf(
+            // a provider's speed, as far as it is measured
+            "AdvancedSettings.kt" to "CircularProgressIndicator",
+            // how far the optimizing is
+            "OptimizeLine.kt" to "CircularProgressIndicator",
+            // the connect button's own, the brand's
+            "ConnectButton.kt" to "CircularProgressIndicator",
+        )
+        val found = listOf("main", "google", "cryptoPay", "ungoogle", "solana_dapp").flatMap { set ->
+            val root = moduleFile("src/main").resolveSibling(set)
+            root.walk().filter { it.extension == "kt" && "/ui/kit/" !in it.invariantSeparatorsPath }.flatMap { file ->
+                val code = file.readText()
+                bare.findAll(code).filter { match ->
+                    val control = match.groupValues[1]
+                    val line = code.substring(code.lastIndexOf('\n', match.range.first) + 1, match.range.first)
+                    val comment = line.trimStart().let { it.startsWith("//") || it.startsWith("*") }
+                    // a platform field is let in with the one field look
+                    val looks = control == "OutlinedTextField" && "kitFieldColors()" in code.substring(match.range.first).take(400)
+                    !comment && !line.endsWith("fun ") && !looks && measures[file.name] != control
+                }.map { "${file.name}: ${it.groupValues[1]}" }.toList()
+            }.toList()
+        }
+        assertEquals(emptyList<String>(), found)
+    }
+
     // the module's directory, or one above it, as the other source checks find it
     private fun moduleFile(path: String): File =
         listOf("", "app/", "app/app/").map { File(it + path) }.first { it.exists() }

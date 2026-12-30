@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.HourglassEmpty
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +38,7 @@ import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
 import com.bringyour.network.ui.kit.KitSearch
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitFacts
 import com.bringyour.network.ui.theme.BlueMedium
@@ -208,7 +208,7 @@ private fun AutofillProgress(modifier: Modifier = Modifier) {
                 .semantics { progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate },
         )
     } else {
-        CircularProgressIndicator(modifier = modifier.size(40.dp))
+        KitSpinner(null, modifier = modifier, size = KitSpace.icon)
     }
 }
 

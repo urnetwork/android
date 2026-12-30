@@ -5,6 +5,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
+import com.bringyour.network.ui.kit.KitChoiceMark
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -18,7 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -71,6 +72,7 @@ fun ProvideControlModePicker(
                     // the whole row picks, and reads as one radio button
                     modifier = Modifier
                         .fillMaxWidth()
+                        .heightIn(min = KitSpace.target)
                         .selectable(
                             selected = selected,
                             role = Role.RadioButton,
@@ -78,12 +80,6 @@ fun ProvideControlModePicker(
                         ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    RadioButton(
-                        selected = selected,
-                        onClick = null,
-                        // the 48 dp a radio button with a tap of its own has
-                        modifier = Modifier.minimumInteractiveComponentSize()
-                    )
                     Column(
                         modifier = Modifier
                             .weight(1f)
@@ -101,6 +97,7 @@ fun ProvideControlModePicker(
                             )
                         }
                     }
+                    KitChoiceMark(selected, Modifier.padding(start = KitSpace.m))
                 }
             }
         }

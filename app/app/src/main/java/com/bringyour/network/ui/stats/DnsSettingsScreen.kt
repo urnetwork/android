@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.stats
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.background
@@ -68,6 +71,7 @@ import com.bringyour.network.ui.components.URLearnMoreText
 import com.bringyour.network.ui.connection_region.ConnectionRegionSettingsRow
 import com.bringyour.network.ui.components.URSwitch
 import com.bringyour.network.ui.components.URTextInput
+import com.bringyour.network.ui.kit.KitChoiceMark
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
@@ -749,13 +753,10 @@ private fun DnsPickRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clickable { select() },
+            .heightIn(min = KitSpace.target)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = select),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        RadioButton(
-            selected = selected,
-            onClick = select
-        )
         Column(
             modifier = Modifier
                 .weight(1f)
@@ -784,6 +785,7 @@ private fun DnsPickRow(
                 DnsPresetFacts(preset)
             }
         }
+        KitChoiceMark(selected, Modifier.padding(start = KitSpace.s))
     }
 }
 

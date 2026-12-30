@@ -4,6 +4,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -12,7 +15,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitChoiceMark
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.shared.models.ProvidePowerMode
 import com.bringyour.network.ui.theme.TextPrimary
 
@@ -38,18 +44,19 @@ fun ProvidePowerModePicker(
 
         ProvidePowerMode.entries.forEach { mode ->
             Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = KitSpace.target)
+                    .selectable(selected = mode == providePowerMode, role = Role.RadioButton) { setProvidePowerMode(mode) },
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                RadioButton(
-                    selected = (mode == providePowerMode),
-                    onClick = { setProvidePowerMode(mode) }
-                )
                 Text(
                     stringResource(id = ProvidePowerMode.toStringResourceId(mode)),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.weight(1f)
                 )
+                KitChoiceMark(mode == providePowerMode, Modifier.padding(start = KitSpace.m))
             }
         }
     }

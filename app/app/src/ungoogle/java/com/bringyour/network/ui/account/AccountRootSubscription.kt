@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetState
@@ -31,9 +30,9 @@ import com.bringyour.network.ShownPlan
 import com.bringyour.network.ui.components.LoginMode
 import com.bringyour.network.ui.components.ShownPlanName
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.shared.viewmodels.Plan
-import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.upgrade.BuyProAction
@@ -99,14 +98,7 @@ fun AccountRootSubscription(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
 
-                            CircularProgressIndicator(
-                                modifier = Modifier
-                                    .width(24.dp)
-                                    .height(24.dp),
-                                color = TextMuted,
-                                trackColor = FaintMark,
-                                strokeWidth = KitSpace.segment
-                            )
+                            KitSpinner(null, size = KitSpace.icon)
 
                             Spacer(modifier = Modifier.width(KitSpace.s))
 

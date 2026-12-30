@@ -17,7 +17,6 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalMinimumInteractiveComponentSize
@@ -294,9 +293,7 @@ private fun RowScope.KitRowEnd(end: KitEnd, rowTaps: Boolean, enabled: Boolean) 
                 URSwitch(checked = end.checked, enabled = enabled, toggle = { end.onChange(!end.checked) })
             }
         }
-        is KitEnd.Choice -> Box(Modifier.padding(start = KitSpace.m).size(KitSpace.icon)) {
-            if (end.chosen) Icon(Icons.Filled.Check, contentDescription = null, tint = BlueMedium)
-        }
+        is KitEnd.Choice -> KitChoiceMark(end.chosen, Modifier.padding(start = KitSpace.m), enabled)
         is KitEnd.Act -> if (rowTaps) KitButton(end.action, KitWeight.Text, Modifier.padding(start = KitSpace.xs).reachIntoPadding(KitSpace.s))
         is KitEnd.Menu -> KitMenuButton(end.actions, end.label, Modifier.reachIntoPadding(KitSpace.m))
         is KitEnd.Busy -> Box(Modifier.padding(start = KitSpace.m)) { KitSpinner(end.label) }
@@ -320,12 +317,17 @@ internal fun KitRowIcon(icon: ImageVector, tint: Color = TextMuted) {
     Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(KitSpace.icon))
 }
 
-/** A small spinner for a change on its way, never for content that loads (KitSkeleton). */
+/**
+ * The one spinner, a ring of 2: 16 beside words and in a button, [KitSpace.icon]
+ * where it stands alone. For a change on its way, or what has no shape to
+ * show (content that has one takes KitSkeleton). With no [label] a screen
+ * reader hears the words beside it alone.
+ */
 @Composable
-internal fun KitSpinner(label: String, modifier: Modifier = Modifier) {
+internal fun KitSpinner(label: String?, modifier: Modifier = Modifier, size: Dp = KitSpace.l, color: Color = TextMuted) {
     CircularProgressIndicator(
-        modifier = modifier.size(KitSpace.l).semantics { contentDescription = label },
-        color = TextMuted,
+        modifier = modifier.size(size).then(if (label == null) Modifier else Modifier.semantics { contentDescription = label }),
+        color = color,
         trackColor = Color.Transparent,
         strokeWidth = KitSpace.segment,
     )

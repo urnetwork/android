@@ -40,7 +40,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -102,6 +101,7 @@ import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.pageName
 import com.bringyour.network.ui.theme.BlueLight
@@ -1076,7 +1076,7 @@ private fun SettingsScreen(
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if ((hasSeedphrase && isRegeneratingSeedphrase) || (!hasSeedphrase && isGeneratingSeedphrase)) {
-                        CircularProgressIndicator(modifier = Modifier.width(16.dp))
+                        KitSpinner(null)
                     } else {
                         URTextButton(onClick = {
                             onSeedphraseActionClick(
@@ -2069,11 +2069,7 @@ private fun SettingsScreen(
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 if (exportingLogs) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        strokeWidth = 2.dp,
-                        color = TextMuted,
-                    )
+                    KitSpinner(null, size = KitSpace.icon)
                 } else {
                     Icon(
                         Icons.Filled.Share,

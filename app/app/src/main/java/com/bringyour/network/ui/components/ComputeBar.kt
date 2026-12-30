@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,6 +42,7 @@ import com.bringyour.network.ui.kit.KitMoney
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.kitMoney
 import com.bringyour.network.ui.kit.kitShown
@@ -145,7 +145,7 @@ internal fun ComputeBar(ui: ComputeBarUi, onOpen: () -> Unit) {
                             maxLines = 1,
                         )
                         ui.read.body == KitBody.Skeleton ->
-                            CircularProgressIndicator(Modifier.size(12.dp), color = TextMuted, strokeWidth = 1.5.dp)
+                            KitSpinner(null)
                     }
                     Spacer(Modifier.width(KitSpace.xs))
                     Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = TextFaint, modifier = Modifier.size(16.dp))

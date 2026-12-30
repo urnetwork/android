@@ -18,7 +18,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.OpenInNew
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -45,9 +44,9 @@ import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.PanelBackground
-import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
@@ -99,12 +98,7 @@ fun ClaimDialog(
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            color = TextMuted,
-                            trackColor = FaintMark,
-                            strokeWidth = KitSpace.segment
-                        )
+                        KitSpinner(null)
                     }
                 }
                 ClaimDialogState.NoWallet -> {
@@ -440,12 +434,7 @@ internal fun ClaimStatusTrailing(
 
     Row(verticalAlignment = Alignment.CenterVertically) {
         when (status) {
-            ClaimProgressStatus.PENDING -> CircularProgressIndicator(
-                modifier = Modifier.size(16.dp),
-                color = TextMuted,
-                trackColor = FaintMark,
-                strokeWidth = KitSpace.segment
-            )
+            ClaimProgressStatus.PENDING -> KitSpinner(null)
             ClaimProgressStatus.SENT -> {
                 Text(
                     stringResource(id = R.string.claim_sent),
@@ -453,12 +442,7 @@ internal fun ClaimStatusTrailing(
                     color = BlueMedium
                 )
                 Spacer(modifier = Modifier.width(KitSpace.s))
-                CircularProgressIndicator(
-                    modifier = Modifier.size(14.dp),
-                    color = BlueMedium,
-                    trackColor = FaintMark,
-                    strokeWidth = KitSpace.segment
-                )
+                KitSpinner(null, color = BlueMedium)
             }
             ClaimProgressStatus.CONFIRMED -> {
                 Icon(Icons.Filled.Check, contentDescription = null, tint = Green, modifier = Modifier.size(16.dp))

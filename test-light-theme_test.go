@@ -1954,7 +1954,7 @@ func TestDarkThemeReviewComponents(t *testing.T) {
 		t.Error("the switch's track still fades under the pointer")
 	}
 	expect("ui/components/SwipeToRevealRow.kt", "tint = OnHueFill", "color = OnHueFill,")
-	expect("ui/components/URTextInput.kt", "else -> ControlOutline", "trackColor = FaintMark,", "textStyle = KitType.body.copy(color = TextPrimary),")
+	expect("ui/components/URTextInput.kt", "else -> ControlOutline", "isFocused -> ButtonBlue", "textStyle = KitType.body.copy(color = TextPrimary),")
 	expect("ui/components/FoldSafeDialogs.kt", "dragHandle: @Composable () -> Unit = { BottomSheetDefaults.DragHandle(color = DragHandle) },",
 		"dragHandle = dragHandle,")
 	expect("ui/components/UsageBar.kt", "val usedColor = BlueDeep", "val availableColor = FaintMark")

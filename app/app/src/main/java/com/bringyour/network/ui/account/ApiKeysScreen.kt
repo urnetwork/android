@@ -4,6 +4,7 @@ import com.bringyour.network.ui.components.StillWorkingText
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.sdk.Sdk
 import android.annotation.SuppressLint
 import android.content.ClipData
@@ -35,7 +36,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -91,7 +91,6 @@ import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.components.apiKeyRemoveControls
 import com.bringyour.network.ui.components.tabletReadableColumn
-import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.MainTintedBackgroundBase
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
@@ -298,10 +297,7 @@ private fun ApiKeysContent(
                                 .semantics { contentDescription = loadingLabel },
                             contentAlignment = Alignment.Center
                         ) {
-                            CircularProgressIndicator(
-                                color = TextMuted,
-                                trackColor = FaintMark,
-                            )
+                            KitSpinner(null, size = KitSpace.icon)
                         }
                     }
 
@@ -440,12 +436,7 @@ private fun ApiKeyRow(
                 ) {
                     if (row.deleting) {
                         // the delete runs: progress, and no control
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(20.dp),
-                            color = TextMuted,
-                            trackColor = FaintMark,
-                            strokeWidth = KitSpace.segment
-                        )
+                        KitSpinner(null)
                     } else {
                         IconButton(onClick = onDelete, colors = kitIconColors()) {
                             Icon(

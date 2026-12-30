@@ -21,7 +21,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -60,6 +59,7 @@ import com.bringyour.network.ui.components.keyboardScrollable
 import com.bringyour.network.ui.indexedLazyListKey
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.GreenStrong
 import com.bringyour.network.ui.theme.MainBorderBase
@@ -718,7 +718,7 @@ private fun PointsFooter(
     ) {
         when {
             isLoading -> {
-                CircularProgressIndicator(modifier = Modifier.size(24.dp))
+                KitSpinner(null, size = KitSpace.icon)
             }
             errorMessage.isNotEmpty() -> {
                 Text(

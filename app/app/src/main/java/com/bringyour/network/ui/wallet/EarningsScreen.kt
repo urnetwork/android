@@ -4,6 +4,7 @@ import com.bringyour.network.ui.components.tabletReadableColumn
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.leaderboard.ProtocolLabel
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -30,7 +31,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material.icons.filled.Verified
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -74,7 +74,6 @@ import com.bringyour.network.ui.stats.ThroughputViewModel
 import com.bringyour.network.ui.shared.viewmodels.OverlayViewModel
 import com.bringyour.network.ui.stats.ProviderStatsSection
 import com.bringyour.network.ui.stats.ProviderStatusViewModel
-import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Amber
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Green
@@ -990,12 +989,7 @@ internal fun WalletSection(
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(16.dp),
-                color = TextMuted,
-                trackColor = FaintMark,
-                strokeWidth = KitSpace.segment
-            )
+            KitSpinner(null)
         }
         return
     }

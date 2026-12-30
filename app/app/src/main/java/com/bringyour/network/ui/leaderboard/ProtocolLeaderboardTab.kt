@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.leaderboard
 
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import android.content.Context
 import android.text.format.DateUtils
@@ -34,7 +35,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -1164,7 +1164,7 @@ private fun ProtocolFooter(
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         when (footer) {
-            ProtocolListFooter.Loading -> CircularProgressIndicator(modifier = Modifier.size(24.dp))
+            ProtocolListFooter.Loading -> KitSpinner(null, size = KitSpace.icon)
             ProtocolListFooter.Failed -> SectionLoadError(onRetry = onRetry)
             ProtocolListFooter.None -> Spacer(modifier = Modifier.height(KitSpace.s))
         }

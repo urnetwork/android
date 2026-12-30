@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Key
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -42,6 +41,7 @@ import com.bringyour.network.ui.components.FocusRingOutset
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.InkBlack
 import com.bringyour.network.ui.theme.WhiteFill
@@ -183,11 +183,7 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
         ) {
             Box(modifier = Modifier.size(22.dp), contentAlignment = Alignment.Center) {
                 if (method.processing) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(18.dp),
-                        strokeWidth = KitSpace.segment,
-                        color = InkBlack
-                    )
+                    KitSpinner(null, color = InkBlack)
                 } else {
                     method.icon(22.dp)
                 }

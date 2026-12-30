@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -61,13 +60,13 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.SectionLoadError
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.theme.BlueLight
 import com.bringyour.network.ui.theme.ReferralGold
 import com.bringyour.network.ui.theme.ReferralGoldInk
 import com.bringyour.network.ui.theme.ReferralGoldLight
 import com.bringyour.network.ui.theme.ReferralGoldPale
-import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TopBarTitleTextStyle
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.PageBackground
@@ -237,11 +236,7 @@ fun ReferralGoldPanel(
                     color = BlueLight.copy(alpha = 0.85f),
                 )
             } else {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(24.dp),
-                    color = ReferralGoldText,
-                    trackColor = TextMuted,
-                )
+                KitSpinner(null, size = KitSpace.icon, color = ReferralGoldText)
             }
 
             Spacer(modifier = Modifier.height(KitSpace.l))

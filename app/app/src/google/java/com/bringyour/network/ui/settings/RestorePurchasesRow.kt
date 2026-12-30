@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -25,6 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.PurchaseReportPolicy.RestoreOutcome
 import com.bringyour.network.R
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.shared.viewmodels.PlanViewModel
 import com.bringyour.network.ui.theme.TextMuted
 import kotlinx.coroutines.launch
@@ -70,11 +70,7 @@ fun RestorePurchasesRow(
         )
 
         if (isRestoring) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(24.dp),
-                strokeWidth = 2.dp,
-                color = TextMuted,
-            )
+            KitSpinner(null, size = KitSpace.icon)
         } else {
             Icon(
                 imageVector = Icons.Filled.Refresh,

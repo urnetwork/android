@@ -19,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.StarBorder
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +48,7 @@ import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.stats.NetworkPeersListOff
 import com.bringyour.network.ShownPlan
@@ -76,7 +76,6 @@ import com.bringyour.network.ui.stats.IpFamilyPoint
 import com.bringyour.network.ui.stats.DnsSettingsViewModel
 import com.bringyour.network.ui.stats.ThroughputViewModel
 import com.bringyour.network.ui.stats.dnsPresetName
-import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.Green
 import com.bringyour.network.ui.theme.Pink
 import com.bringyour.network.ui.theme.Amber
@@ -946,14 +945,7 @@ internal fun ConnectPlanCard(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
 
-                        CircularProgressIndicator(
-                            modifier = Modifier
-                                .width(24.dp)
-                                .height(24.dp),
-                            color = TextMuted,
-                            trackColor = FaintMark,
-                            strokeWidth = 2.dp
-                        )
+                        KitSpinner(null, size = KitSpace.icon)
 
                         Spacer(modifier = Modifier.width(KitSpace.s))
 

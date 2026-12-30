@@ -53,7 +53,7 @@ class SegmentedRowsTest {
         val picker = source("components/ProvideControlModePicker.kt")
         assertFalse(picker.contains("SegmentedButton"))
         assertTrue(picker.contains("role = Role.RadioButton,"))
-        assertTrue(picker.contains("RadioButton("))
+        assertTrue(picker.contains("KitChoiceMark("))
     }
 
     @Test

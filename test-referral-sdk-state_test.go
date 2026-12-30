@@ -304,7 +304,7 @@ func TestReferralNetworkRowDrawsTheSdkState(t *testing.T) {
 		"ReferralNetworkAction.Failed -> {",
 		"SectionLoadError(onRetry = onRetryReferralNetwork)",
 		"ReferralNetworkAction.Loading -> {",
-		"CircularProgressIndicator(",
+		"KitSpinner(",
 	)
 	page := referralStateBody(t, where, screen, "fun ReferralsScreen(")
 	referralStateHas(t, where, page,

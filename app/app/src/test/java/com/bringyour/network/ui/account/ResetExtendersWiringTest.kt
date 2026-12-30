@@ -83,7 +83,7 @@ class ResetExtendersWiringTest {
         assertTrue(screen.contains("val changeOffered = changing == null && !controlDohViewModel.saving"))
         val row = between(screen, "private fun ExtenderActionRow(", "\n}\n")
         assertTrue(row.contains("enabled = enabled && !processing"))
-        assertTrue(between(row, "if (processing) {", "} else {").contains("CircularProgressIndicator("))
+        assertTrue(between(row, "if (processing) {", "} else {").contains("KitSpinner("))
 
         val saveSettings = between(screen, "viewModel.saveSettings(", "Text(stringResource(id = R.string.save)")
         assertTrue(saveSettings.contains("tell(saved, R.string.extender_settings_saved)"))

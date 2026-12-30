@@ -2,10 +2,8 @@ package com.bringyour.network.ui.settings
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -22,6 +20,7 @@ import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.theme.FaintMark
 
 @Composable
@@ -59,9 +58,7 @@ fun AuthCodeCreateDialog(
             } else if (errorText != null) {
                 Text(text = errorText)
             } else {
-                CircularProgressIndicator(
-                    modifier = Modifier.width(16.dp)
-                )
+                KitSpinner(null)
 
             }
         },

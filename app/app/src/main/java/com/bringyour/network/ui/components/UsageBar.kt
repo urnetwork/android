@@ -5,6 +5,7 @@ import com.bringyour.network.ui.components.referral.LocalReferralEarnedGibPerDay
 import com.bringyour.network.ui.components.referral.ReferralBonusLine
 import com.bringyour.network.ui.components.referral.referralBonusLine
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.shared.models.SectionLoad
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -25,7 +26,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -271,11 +271,7 @@ fun UsageBar(
                     color = TextMuted
                 )
                 // the first balance read is on its way: not "0 B"
-                SectionLoad.Loading -> CircularProgressIndicator(
-                    modifier = Modifier.size(12.dp),
-                    color = TextMuted,
-                    strokeWidth = 1.5.dp,
-                )
+                SectionLoad.Loading -> KitSpinner(null)
                 // the read failed: Try again is below, or on the plan above
                 SectionLoad.Failed -> {}
             }
@@ -355,11 +351,7 @@ fun UsageBar(
                         color = TextMuted
                     )
                     // the count is not known yet: not "+0"
-                    ReferralBonusLine.Loading -> CircularProgressIndicator(
-                        modifier = Modifier.size(12.dp),
-                        color = TextMuted,
-                        strokeWidth = 1.5.dp,
-                    )
+                    ReferralBonusLine.Loading -> KitSpinner(null)
                     // a failed read is not "+0"; the referral screen offers Try again
                     ReferralBonusLine.Unavailable -> {}
                 }

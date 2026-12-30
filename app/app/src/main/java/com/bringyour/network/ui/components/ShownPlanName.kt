@@ -1,9 +1,6 @@
 package com.bringyour.network.ui.components
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -14,8 +11,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ShownPlan
-import com.bringyour.network.ui.theme.FaintMark
-import com.bringyour.network.ui.theme.TextMuted
+import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 
 /**
  * The plan's name on a plan card (Account, Connect, Settings): Pro or Free as
@@ -33,14 +30,7 @@ fun ShownPlanName(
     onPlanLabelTap: (() -> Unit)? = null,
 ) {
     when (shownPlan) {
-        ShownPlan.Loading -> CircularProgressIndicator(
-            modifier = Modifier
-                .width(24.dp)
-                .height(24.dp),
-            color = TextMuted,
-            trackColor = FaintMark,
-            strokeWidth = 2.dp
-        )
+        ShownPlan.Loading -> KitSpinner(null, size = KitSpace.icon)
         ShownPlan.Unreachable -> SectionLoadError(onRetry = retryPlan)
         ShownPlan.Pro -> Text(
             stringResource(id = R.string.supporter),

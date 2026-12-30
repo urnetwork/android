@@ -35,7 +35,9 @@ import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URInlineErrorText
+import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.kitFieldColors
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.network.ui.theme.InkOnBright
@@ -108,6 +110,8 @@ fun SeedphraseLoginSheet(
                 Spacer(modifier = Modifier.height(KitSpace.xxl))
 
                 OutlinedTextField(
+                    shape = KitShape.small,
+                    colors = kitFieldColors(),
                     value = seedphrase,
                     onValueChange = {
                         seedphrase = it

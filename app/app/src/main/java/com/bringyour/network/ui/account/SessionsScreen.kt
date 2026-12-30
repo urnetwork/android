@@ -31,7 +31,6 @@ import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -89,8 +88,8 @@ import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.components.tabletReadableColumn
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
-import com.bringyour.network.ui.theme.FaintMark
 import com.bringyour.network.ui.theme.BlueMedium
 import com.bringyour.network.ui.theme.Red
 import com.bringyour.network.ui.theme.TextMuted
@@ -270,10 +269,7 @@ private fun SessionsContent(
                                 .semantics { contentDescription = loadingLabel },
                             contentAlignment = Alignment.Center
                         ) {
-                            CircularProgressIndicator(
-                                color = TextMuted,
-                                trackColor = FaintMark,
-                            )
+                            KitSpinner(null, size = KitSpace.icon)
                         }
                     }
 
@@ -597,12 +593,7 @@ private fun SessionRow(
                 if (row.signingOut) {
                     Spacer(modifier = Modifier.height(KitSpace.s))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        CircularProgressIndicator(
-                            modifier = Modifier.size(12.dp),
-                            color = TextMuted,
-                            trackColor = FaintMark,
-                            strokeWidth = KitSpace.segment
-                        )
+                        KitSpinner(null)
                         Spacer(modifier = Modifier.width(KitSpace.s))
                         Text(
                             signingOutLabel,

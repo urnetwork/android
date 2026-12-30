@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.stats
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
 import com.bringyour.network.ui.components.URTextButton
 import com.bringyour.network.ui.components.tabletReadableColumn
 import android.widget.Toast
@@ -22,7 +25,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -51,8 +53,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.background
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
+import com.bringyour.network.ui.kit.KitChoiceMark
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.kit.KitType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -178,10 +182,7 @@ fun AppSplitRulesScreen(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(
-                        modifier = Modifier.size(24.dp),
-                        color = TextMuted
-                    )
+                    KitSpinner(null, size = KitSpace.icon)
                 }
 
             } else {
@@ -574,14 +575,11 @@ private fun AppRuleDialog(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clickable { mode = option },
+                        .heightIn(min = KitSpace.target)
+                        .selectable(selected = mode == option, role = Role.RadioButton) { mode = option },
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    RadioButton(
-                        selected = mode == option,
-                        onClick = { mode = option }
-                    )
-                    Column {
+                    Column(Modifier.weight(1f)) {
                         Text(
                             stringResource(
                                 id = when (option) {
@@ -605,6 +603,7 @@ private fun AppRuleDialog(
                             color = TextMuted
                         )
                     }
+                    KitChoiceMark(mode == option, Modifier.padding(start = KitSpace.m))
                 }
                 Spacer(modifier = Modifier.padding(KitSpace.xs))
             }

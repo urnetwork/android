@@ -103,11 +103,11 @@ class AutofillWiringTest {
         val screen = source("autofill/AutofillFillScreen.kt")
         val progress = between(screen, "private fun AutofillProgress(", "\n}\n")
         val reduced = progress.indexOf("if (rememberReducedMotion())")
-        val spinner = progress.indexOf("CircularProgressIndicator(")
+        val spinner = progress.indexOf("KitSpinner(")
         assertTrue(0 <= reduced && reduced < spinner)
         assertTrue(progress.contains("progressBarRangeInfo = ProgressBarRangeInfo.Indeterminate"))
         // the sheet has no other spinner
-        assertEquals(1, Regex("""CircularProgressIndicator\(""").findAll(screen).count())
+        assertEquals(1, Regex("""KitSpinner\(""").findAll(screen).count())
     }
 
     @Test

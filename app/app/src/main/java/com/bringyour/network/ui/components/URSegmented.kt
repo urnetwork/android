@@ -65,6 +65,7 @@ fun URSegmented(
                 (if (fill) Modifier.weight(1f) else Modifier)
                     .fillMaxHeight()
                     .heightIn(min = KitSpace.avatar)
+                    .focusRing(KitShape.inner)
                     .clip(KitShape.inner)
                     .background(if (chosen) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
                     .selectable(selected = chosen, enabled = enabled(index), role = Role.RadioButton) { onSelect(index) }

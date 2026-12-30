@@ -47,9 +47,11 @@ import com.bringyour.network.ui.kit.KitEnd
 import com.bringyour.network.ui.kit.KitMessage
 import com.bringyour.network.ui.kit.KitRow
 import com.bringyour.network.ui.kit.KitScreen
+import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.kitFieldColors
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
 import com.bringyour.sdk.Sdk
@@ -280,6 +282,8 @@ private fun ProviderSheet(page: ProviderPage, onCancel: () -> Unit, onSetup: (Bo
             ProviderNotice(onCancel, KitAction(stringResource(R.string.next), enabled = host != null) { host?.let(page.choose) }) {
                 Text(stringResource(R.string.burner_provider_native_site, page.caller), style = KitType.body)
                 OutlinedTextField(
+                    shape = KitShape.small,
+                    colors = kitFieldColors(),
                     value = site,
                     onValueChange = { site = it },
                     singleLine = true,

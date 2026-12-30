@@ -21,7 +21,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetState
 import androidx.compose.material3.Text
 import androidx.compose.foundation.layout.Box
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -38,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.connect.FetchLocationsError
 import com.bringyour.network.ui.kit.KitSpace
+import com.bringyour.network.ui.kit.KitSpinner
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.sdk.Sdk
 import com.bringyour.network.ui.components.FoldSafeModalBottomSheet
@@ -136,7 +136,7 @@ fun AddBlockedLocationSheet(
                         modifier = Modifier.fillMaxWidth().padding(KitSpace.l),
                         contentAlignment = Alignment.Center,
                     ) {
-                        CircularProgressIndicator()
+                        KitSpinner(null, size = KitSpace.icon)
                     }
                     Sdk.LocationsFeedNoticeFailed -> Column(
                         modifier = Modifier.padding(horizontal = KitSpace.l)

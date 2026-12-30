@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
@@ -32,10 +33,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.FoldSafeAlertDialog
 import com.bringyour.network.ui.components.URTextButton
+import com.bringyour.network.ui.kit.KitChoiceMark
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
@@ -168,14 +171,12 @@ private fun AppLanguageSettingsRowWithLocaleManager() {
                         Row(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clickable { choose(option.tag) },
+                                .heightIn(min = KitSpace.target)
+                                .selectable(selected = option.tag == selected, role = Role.RadioButton) { choose(option.tag) },
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            RadioButton(
-                                selected = option.tag == selected,
-                                onClick = { choose(option.tag) }
-                            )
-                            Text(option.name)
+                            Text(option.name, Modifier.weight(1f))
+                            KitChoiceMark(option.tag == selected, Modifier.padding(start = KitSpace.m))
                         }
                     }
                 }

@@ -6,8 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CheckboxDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,6 +30,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
+import com.bringyour.network.ui.kit.KitCheckBox
 import com.bringyour.network.ui.kit.KitNote
 import com.bringyour.network.ui.kit.KitSheet
 import com.bringyour.network.ui.kit.KitSpace
@@ -39,7 +38,6 @@ import com.bringyour.network.ui.kit.KitText
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.theme.BlueMedium
-import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.TextPrimary
 import java.text.NumberFormat
 
@@ -112,11 +110,10 @@ internal fun NameDisclosureBox(accepted: Boolean, onAccepted: (Boolean) -> Unit,
     var reading by rememberSaveable { mutableStateOf(false) }
     val words = stringResource(R.string.name_disclosure_accept)
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Checkbox(
+        KitCheckBox(
             checked = accepted,
             onCheckedChange = onAccepted,
             enabled = enabled,
-            colors = CheckboxDefaults.colors(checkedColor = BlueMedium, uncheckedColor = TextMuted),
             modifier = Modifier.semantics { contentDescription = words },
         )
         Row(

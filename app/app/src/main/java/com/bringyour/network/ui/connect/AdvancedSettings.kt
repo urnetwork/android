@@ -1,5 +1,8 @@
 package com.bringyour.network.ui.connect
 
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
+import com.bringyour.network.ui.kit.KitChoiceMark
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitAction
@@ -1042,14 +1045,11 @@ private fun AdvancedCarrierChoice(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { choose() },
+            .heightIn(min = KitSpace.target)
+            .selectable(selected = selected, role = Role.RadioButton, onClick = choose),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        RadioButton(
-            selected = selected,
-            onClick = choose
-        )
-        Column {
+        Column(Modifier.weight(1f)) {
             Text(name)
             if (providerCount != null) {
                 Text(
@@ -1063,6 +1063,7 @@ private fun AdvancedCarrierChoice(
                 )
             }
         }
+        KitChoiceMark(selected, Modifier.padding(start = KitSpace.m))
     }
 }
 
