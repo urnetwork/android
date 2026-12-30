@@ -7,11 +7,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.R
@@ -67,7 +67,10 @@ class URSwitchTest {
         switch().performClick()
         assertEquals(0, presses)
         compose.mainClock.advanceTimeBy(PENDING_SPINNER_MILLIS + 100)
-        switch().assertDoesNotExist()
-        compose.onNodeWithContentDescription(application.getString(R.string.loading)).assertExists()
+        // the same switch, still on, and it says that it is loading
+        val words = application.getString(R.string.on) + ", " + application.getString(R.string.loading)
+        switch().assertIsOn().assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, words))
+        switch().performClick()
+        assertEquals(0, presses)
     }
 }

@@ -25,6 +25,9 @@ import androidx.compose.ui.input.pointer.PointerIcon
 import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -64,7 +67,9 @@ private val ThumbInset = 4.dp
  * do Enter and Space while it has keyboard focus, and assistive tech reads it
  * as a switch and its state. The keyboard's focus shows as a ring around it.
  * With [busy], its change is on its way: it stands where the person put it and
- * takes no second press, and after a second the spinner takes its place.
+ * takes no second press, and after a second the spinner is drawn in the track's
+ * place. It stays the same switch, so a keyboard or a screen reader doesn't lose
+ * it, and it says its state and that it is loading.
  *
  * It takes a 48 dp square in the layout, the track drawn in its middle, as
  * Material's own switch does (Touch_Targets). Compose would grow its touch
@@ -87,12 +92,9 @@ fun URSwitch(
             slow = true
         }
     }
-    if (busy && slow) {
-        Box(Modifier.minimumInteractiveComponentSize(), contentAlignment = Alignment.Center) {
-            KitSpinner(stringResource(R.string.loading), Modifier.size(TrackHeight))
-        }
-        return
-    }
+    val spins = busy && slow
+    val loading = stringResource(R.string.loading)
+    val waits = stringResource(if (checked) R.string.on else R.string.off) + ", " + loading
 
     // 0 at the start, 1 at the end
     val position by animateFloatAsState(targetValue = if (checked) 1f else 0f, label = "")
@@ -122,18 +124,24 @@ fun URSwitch(
             .size(width = TrackWidth, height = TrackHeight)
             .then(if (enabled) Modifier else Modifier.alpha(UNAVAILABLE_ALPHA))
             .then(if (takes) Modifier.pointerHoverIcon(PointerIcon.Hand) else Modifier)
+            // a busy one stays enabled, or it would lose the keyboard's focus
             .toggleable(
                 value = checked,
-                enabled = takes,
+                enabled = enabled,
                 role = Role.Switch,
                 interactionSource = interactionSource,
                 // the switch draws its own hover and press, below
                 indication = null,
-                onValueChange = { toggle() },
+                onValueChange = { if (!busy) toggle() },
             )
+            .then(if (spins) Modifier.semantics { stateDescription = waits } else Modifier),
+        contentAlignment = Alignment.Center,
     ) {
         val washColor = TextPrimary.copy(alpha = wash)
-        Canvas(Modifier.matchParentSize()) {
+        if (spins) {
+            // the switch's own words say it
+            KitSpinner(loading, Modifier.clearAndSetSemantics {})
+        } else Canvas(Modifier.matchParentSize()) {
             val corner = CornerRadius(size.height / 2)
             drawRoundRect(color = track, cornerRadius = corner)
             if (wash > 0f) drawRoundRect(color = washColor, cornerRadius = corner)
