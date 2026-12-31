@@ -46,7 +46,14 @@ sealed interface GoogleIdSignIn {
  */
 suspend fun signInWithGoogle(context: Context, serverClientId: String): GoogleIdSignIn {
     val request = GetCredentialRequest.Builder()
-        .addCredentialOption(GetSignInWithGoogleOption.Builder(serverClientId).build())
+        .addCredentialOption(
+            GetSignInWithGoogleOption.Builder(serverClientId)
+                // Google signs the nonce into the token: the server then takes
+                // the token once, and only with the secret that the sdk made the
+                // nonce from and sends along
+                .setNonce(Sdk.newGoogleSignInNonce())
+                .build()
+        )
         .build()
     val credential = try {
         CredentialManager.create(context).getCredential(context, request).credential
