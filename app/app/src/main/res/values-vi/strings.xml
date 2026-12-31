@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">Khi đạt giới hạn, tệp, thư và lịch sử mới không được lưu cho đến khi có chỗ. Vẫn đọc và xóa được.</string>
     <string name="storage_clash_changed">Đã thay đổi ở cả hai nơi</string>
     <string name="storage_clash_choice">Lựa chọn</string>
+    <string name="storage_clash_git">Phiên bản này chưa thể gộp các kho Git</string>
     <string name="storage_clash_keep_both">Giữ cả hai</string>
     <string name="storage_clash_keep_both_as">Chuyển sang với tên %1$s</string>
     <string name="storage_clash_mismatch">Nội dung đến nơi không giống nội dung đã gửi</string>
@@ -7383,6 +7384,8 @@
     <string name="storage_stays_devices_unnamed">Một số thư mục của riêng bạn ở lại tại URnetwork cho đến khi bạn mở URnetwork trên thiết bị đã tạo chúng.</string>
     <string name="storage_stays_devices_unnamed_device">Một số thư mục của riêng bạn ở lại trên %1$s cho đến khi bạn mở URnetwork trên thiết bị đã tạo chúng.</string>
     <string name="storage_stays_differs">Không thể gộp với mục đã có ở đó.</string>
+    <string name="storage_stays_git">Phiên bản này chưa thể chuyển lịch sử Git của kho này. Kho vẫn ở nguyên chỗ cũ.</string>
+    <string name="storage_stays_git_file">Phiên bản này chưa thể đưa lịch sử Git trở lại. Tệp Git vẫn nằm trong bản xuất. Bạn có thể mở tệp bằng git clone.</string>
     <string name="storage_stays_keep_on">Hãy để %1$s bật đến lúc đó.</string>
     <string name="storage_stays_left_out">Bạn đã bỏ nó ra.</string>
     <string name="storage_stays_lost">Một số thư mục của %1$s ở lại tại URnetwork. Không thiết bị nào còn lại mở hay chuyển được.</string>

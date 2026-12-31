@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">达到上限后，有空间之前不会保存新的文件、邮件和历史记录。仍可阅读和删除。</string>
     <string name="storage_clash_changed">两处都有更改</string>
     <string name="storage_clash_choice">选择</string>
+    <string name="storage_clash_git">此版本尚不能合并 Git 仓库</string>
     <string name="storage_clash_keep_both">两者都保留</string>
     <string name="storage_clash_keep_both_as">以 %1$s 的名称移入</string>
     <string name="storage_clash_mismatch">收到的内容与发送的不一致</string>
@@ -7383,6 +7384,8 @@
     <string name="storage_stays_devices_unnamed">你自己的部分文件夹保留在 URnetwork，直到你在创建它们的设备上打开 URnetwork。</string>
     <string name="storage_stays_devices_unnamed_device">你自己的部分文件夹保留在 %1$s 上，直到你在创建它们的设备上打开 URnetwork。</string>
     <string name="storage_stays_differs">无法与那里已有的内容合并。</string>
+    <string name="storage_stays_git">此版本尚不能转移它的 Git 历史记录。它会留在原处。</string>
+    <string name="storage_stays_git_file">此版本尚不能恢复 Git 历史记录。Git 文件会留在导出副本中。你可以用 git clone 打开它。</string>
     <string name="storage_stays_keep_on">在此之前请让 %1$s 保持开机。</string>
     <string name="storage_stays_left_out">你没有选择它。</string>
     <string name="storage_stays_lost">%1$s 的部分文件夹保留在 URnetwork。剩下的设备都无法打开或移动它们。</string>

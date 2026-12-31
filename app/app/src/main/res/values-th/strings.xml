@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">เมื่อถึงขีดจำกัด ไฟล์ อีเมล และประวัติใหม่จะไม่ถูกบันทึกจนกว่าจะมีพื้นที่ว่าง การอ่านและการลบยังใช้ได้</string>
     <string name="storage_clash_changed">มีการเปลี่ยนแปลงทั้งสองที่</string>
     <string name="storage_clash_choice">ตัวเลือก</string>
+    <string name="storage_clash_git">เวอร์ชันนี้ยังรวมที่เก็บ Git ไม่ได้</string>
     <string name="storage_clash_keep_both">เก็บทั้งสอง</string>
     <string name="storage_clash_keep_both_as">จะย้ายมาในชื่อ %1$s</string>
     <string name="storage_clash_mismatch">สิ่งที่มาถึงไม่ตรงกับที่ส่ง</string>
@@ -7383,6 +7384,8 @@
     <string name="storage_stays_devices_unnamed">โฟลเดอร์ของคุณเองบางรายการยังอยู่กับ URnetwork จนกว่าคุณจะเปิด URnetwork บนอุปกรณ์ที่สร้างโฟลเดอร์นั้น</string>
     <string name="storage_stays_devices_unnamed_device">โฟลเดอร์ของคุณเองบางรายการยังอยู่บน %1$s จนกว่าคุณจะเปิด URnetwork บนอุปกรณ์ที่สร้างโฟลเดอร์นั้น</string>
     <string name="storage_stays_differs">รวมกับรายการที่อยู่ที่นั่นไม่ได้</string>
+    <string name="storage_stays_git">เวอร์ชันนี้ยังย้ายประวัติ Git ของรายการนี้ไม่ได้ รายการจะอยู่ที่เดิม</string>
+    <string name="storage_stays_git_file">เวอร์ชันนี้ยังนำประวัติ Git กลับมาไม่ได้ ไฟล์ Git ยังอยู่ในข้อมูลที่ส่งออก คุณเปิดไฟล์นี้ได้ด้วย git clone</string>
     <string name="storage_stays_keep_on">เปิด %1$s ไว้จนถึงตอนนั้น</string>
     <string name="storage_stays_left_out">คุณเว้นไว้</string>
     <string name="storage_stays_lost">โฟลเดอร์บางรายการของ %1$s ยังอยู่กับ URnetwork ไม่มีอุปกรณ์ที่เหลืออยู่เครื่องใดเปิดหรือย้ายได้</string>

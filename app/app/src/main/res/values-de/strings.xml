@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">Am Limit werden neue Dateien, Mails und Verläufe erst gespeichert, wenn Platz ist. Lesen und Löschen gehen weiter.</string>
     <string name="storage_clash_changed">An beiden Orten geändert</string>
     <string name="storage_clash_choice">Entscheidung</string>
+    <string name="storage_clash_git">Diese Version kann Git-Repositorys noch nicht zusammenführen</string>
     <string name="storage_clash_keep_both">Beide behalten</string>
     <string name="storage_clash_keep_both_as">Kommt als %1$s dazu</string>
     <string name="storage_clash_mismatch">Was ankam, ist nicht, was gesendet wurde</string>
@@ -7383,6 +7384,8 @@
     <string name="storage_stays_devices_unnamed">Einige deiner eigenen Ordner bleiben bei URnetwork, bis du URnetwork auf dem Gerät öffnest, das sie erstellt hat.</string>
     <string name="storage_stays_devices_unnamed_device">Einige deiner eigenen Ordner bleiben auf %1$s, bis du URnetwork auf dem Gerät öffnest, das sie erstellt hat.</string>
     <string name="storage_stays_differs">Es kann nicht mit dem zusammengeführt werden, was dort ist.</string>
+    <string name="storage_stays_git">Diese Version kann den Git-Verlauf davon noch nicht übernehmen. Es bleibt, wo es ist.</string>
+    <string name="storage_stays_git_file">Diese Version kann den Git-Verlauf noch nicht zurückholen. Die Git-Datei bleibt im Export. Du kannst sie mit git clone öffnen.</string>
     <string name="storage_stays_keep_on">Lass %1$s bis dahin eingeschaltet.</string>
     <string name="storage_stays_left_out">Du hast es weggelassen.</string>
     <string name="storage_stays_lost">Einige Ordner von %1$s bleiben bei URnetwork. Kein verbliebenes Gerät kann sie öffnen oder umziehen.</string>

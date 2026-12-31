@@ -143,6 +143,17 @@ class StorageMoveTest : ScreenshotTest() {
     }
 
     // what only its owner can move is said before the yes: whose it is, where it stays, what brings it and until when
+    /** Merge isn't among the answers where git's history can't be merged yet, and the reason says so. */
+    @Test
+    fun aClashOfGitHistorySaysWhyThereIsNoMerge() {
+        val clash = MoveClash(1, repoName = "code", kindId = "general", reasonId = "git", choiceIds = listOf(Sdk.SidecarMigrationKeepBoth, Sdk.SidecarMigrationSkip), keepBothName = "code (Pixel)")
+        show(StorageMoveSamples.toUs)
+        compose.runOnIdle { ui = ui.copy(clash = clash) }
+        says("This version can’t merge git repositories yet")
+        says("code (Pixel)")
+        saysNot("Merge")
+    }
+
     @Test
     fun whoseFoldersStayIsSaidWithTheirNames() {
         val caution = Sdk.SidecarStorageLineToneCaution

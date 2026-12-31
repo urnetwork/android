@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">सीमा पर पहुँचने पर, जगह होने तक नई फ़ाइलें, मेल और इतिहास सहेजे नहीं जाते। पढ़ना और मिटाना चलता रहता है।</string>
     <string name="storage_clash_changed">दोनों जगह बदला है</string>
     <string name="storage_clash_choice">चुनाव</string>
+    <string name="storage_clash_git">यह वर्शन अभी Git रिपॉज़िटरी मर्ज नहीं कर सकता</string>
     <string name="storage_clash_keep_both">दोनों रखें</string>
     <string name="storage_clash_keep_both_as">यह %1$s नाम से आएगा</string>
     <string name="storage_clash_mismatch">जो पहुँचा वह भेजा हुआ नहीं है</string>
@@ -7383,6 +7384,8 @@
     <string name="storage_stays_devices_unnamed">जब तक आप उन्हें बनाने वाले डिवाइस पर URnetwork नहीं खोलते, आपके कुछ अपने फ़ोल्डर URnetwork के पास रहते हैं।</string>
     <string name="storage_stays_devices_unnamed_device">जब तक आप उन्हें बनाने वाले डिवाइस पर URnetwork नहीं खोलते, आपके कुछ अपने फ़ोल्डर %1$s पर रहते हैं।</string>
     <string name="storage_stays_differs">इसे वहाँ मौजूद वाले के साथ जोड़ा नहीं जा सकता।</string>
+    <string name="storage_stays_git">यह वर्शन अभी इसका Git इतिहास नहीं ला सकता। यह जहाँ है वहीं रहता है।</string>
+    <string name="storage_stays_git_file">यह वर्शन अभी Git इतिहास वापस नहीं ला सकता। Git फ़ाइल एक्सपोर्ट में रहती है। आप इसे git clone से खोल सकते हैं।</string>
     <string name="storage_stays_keep_on">तब तक %1$s को चालू रखें।</string>
     <string name="storage_stays_left_out">आपने इसे छोड़ दिया।</string>
     <string name="storage_stays_lost">%1$s के कुछ फ़ोल्डर URnetwork के पास रहते हैं। बचा हुआ कोई डिवाइस उन्हें खोल या ले जा नहीं सकता।</string>

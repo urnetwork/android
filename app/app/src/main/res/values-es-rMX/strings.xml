@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">Al llegar al límite, los archivos, el correo y el historial nuevos no se guardan hasta que haya espacio. Leer y borrar siguen funcionando.</string>
     <string name="storage_clash_changed">Cambió en los dos lugares</string>
     <string name="storage_clash_choice">Decisión</string>
+    <string name="storage_clash_git">Esta versión aún no puede combinar repositorios de Git</string>
     <string name="storage_clash_keep_both">Conservar ambos</string>
     <string name="storage_clash_keep_both_as">Pasa con el nombre %1$s</string>
     <string name="storage_clash_mismatch">Lo que llegó no es lo que se envió</string>
@@ -7383,6 +7384,8 @@
     <string name="storage_stays_devices_unnamed">Algunas de tus carpetas se quedan en URnetwork hasta que abras URnetwork en el dispositivo que las creó.</string>
     <string name="storage_stays_devices_unnamed_device">Algunas de tus carpetas se quedan en %1$s hasta que abras URnetwork en el dispositivo que las creó.</string>
     <string name="storage_stays_differs">No se puede combinar con el que ya está allí.</string>
+    <string name="storage_stays_git">Esta versión aún no puede traer su historial de Git. Se queda donde está.</string>
+    <string name="storage_stays_git_file">Esta versión aún no puede recuperar el historial de Git. El archivo de Git se queda en la exportación. Puedes abrirlo con git clone.</string>
     <string name="storage_stays_keep_on">Mantén %1$s encendido hasta entonces.</string>
     <string name="storage_stays_left_out">Lo dejaste fuera.</string>
     <string name="storage_stays_lost">Algunas carpetas de %1$s se quedan en URnetwork. Ningún dispositivo que quede puede abrirlas ni moverlas.</string>

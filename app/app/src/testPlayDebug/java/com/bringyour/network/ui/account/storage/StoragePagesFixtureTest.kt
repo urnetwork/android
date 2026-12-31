@@ -251,6 +251,29 @@ class StoragePagesFixtureTest {
         compose.onNode(hasText("Bring back", substring = true) and hasClickAction()).assertIsNotEnabled()
     }
 
+    /** That git's history can't come back yet is said before anything is chosen, by a row without a tick, and again at the end. */
+    @Test
+    fun gitHistoryThatStaysIsSaid() {
+        val rows = listOf(
+            choose.rows.first(),
+            StorageBackRow("g", Sdk.SidecarStorageBroughtRepositories, "code", Sdk.SidecarStorageBringBackMissing, 1, stayedId = Sdk.SidecarStorageStaysGitFile),
+            StorageBackRow("h", Sdk.SidecarStorageBroughtRepositories, "site", Sdk.SidecarStorageBringBackMissing, 1, stayedId = Sdk.SidecarStorageStaysGit),
+            StorageBackRow("i", Sdk.SidecarStorageBroughtRepositories, "books", Sdk.SidecarStorageBringBackMissing, 1, stayedId = Sdk.SidecarStorageStaysReaders),
+        )
+        var ui by mutableStateOf(choose.copy(rows = rows))
+        draw { StorageBringBackFrame(ui, SidecarHostState.Online, TypedCode(), wordsWrong = false, backActions) {} }
+        val said = { compose.onAllNodesWithText(words(R.string.storage_stays_git_file), substring = true).assertCountEquals(1) }
+        said()
+        compose.onAllNodesWithText(words(R.string.storage_stays_git), substring = true).assertCountEquals(1)
+        // the person hasn't said no to anybody yet
+        hasNot(words(R.string.storage_stays_readers))
+        // all, and the one that can come
+        compose.onAllNodes(isToggleable()).assertCountEquals(2)
+        change { ui = ui.copy(stateId = Sdk.SidecarStorageBringBackDone, canDone = true) }
+        said()
+        has(words(R.string.storage_stays_readers))
+    }
+
     /** A copy with more than the storage in use is brought back from beside the picker, and only where this device has one. */
     @Test
     fun whatAFullCopyHasComesBackWithoutAPicker() {
