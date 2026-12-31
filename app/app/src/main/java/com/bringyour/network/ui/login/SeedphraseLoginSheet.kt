@@ -40,7 +40,6 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.kitFieldColors
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.InkOnBright
 import kotlinx.coroutines.launch
 
 /**
@@ -174,7 +173,6 @@ fun SeedphraseLoginSheet(
                             }
                         )
                     },
-                    borderColor = if (seedphrase.isNotBlank()) InkOnBright else TextMuted,
                     enabled = seedphrase.isNotBlank() && !processing,
                     isProcessing = processing,
                     modifier = Modifier.testTag("acceptance.secret.submit")
@@ -183,11 +181,7 @@ fun SeedphraseLoginSheet(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        Text(
-                            stringResource(id = R.string.sign_in),
-                            style = buttonTextStyle,
-                            color = if (seedphrase.isNotBlank()) InkOnBright else TextMuted
-                        )
+                        Text(stringResource(id = R.string.sign_in), style = buttonTextStyle)
                     }
                 }
 

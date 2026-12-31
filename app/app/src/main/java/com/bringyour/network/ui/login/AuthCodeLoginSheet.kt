@@ -37,7 +37,6 @@ import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.URTextInput
 import com.bringyour.network.ui.theme.TextMuted
 import com.bringyour.network.ui.theme.URNetworkTheme
-import com.bringyour.network.ui.theme.InkOnBright
 import kotlinx.coroutines.launch
 
 // the requester's lines keep the tag they logged under in the view model
@@ -160,7 +159,6 @@ fun AuthCodeLoginSheet(
                         )
 
                     },
-                    borderColor = if (authCode.text.isNotEmpty()) InkOnBright else TextMuted,
                     enabled = authCode.text.isNotEmpty() && !authCodeLoginLoading,
                     isProcessing = authCodeLoginLoading
                 ) { buttonTextStyle ->
@@ -168,11 +166,7 @@ fun AuthCodeLoginSheet(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        Text(
-                            stringResource(id = R.string.launch),
-                            style = buttonTextStyle,
-                            color = if (authCode.text.isNotEmpty()) InkOnBright else TextMuted
-                        )
+                        Text(stringResource(id = R.string.launch), style = buttonTextStyle)
                     }
                 }
 

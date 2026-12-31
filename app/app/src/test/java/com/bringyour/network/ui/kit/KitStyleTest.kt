@@ -235,6 +235,17 @@ class KitStyleTest {
         assertEquals(emptyList<String>(), found)
     }
 
+    /**
+     * A button that can't be pressed dims as a whole. A label that takes a grey of its own there is dimmed twice, and
+     * was gone from the sign-in sheets' buttons.
+     */
+    @Test
+    fun aButtonsLabelHasNoOtherColorWhenItIsOff() {
+        val own = Regex("""Text\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*?style = (?:buttonTextStyle|style),\s*color = if \(""")
+        val found = appSources().filter { own.containsMatchIn(it.readText()) }.map { it.name }.toList()
+        assertEquals(emptyList<String>(), found)
+    }
+
     private fun appSources(): Sequence<File> = listOf("main", "google", "cryptoPay", "ungoogle", "solana_dapp").asSequence()
         .flatMap { set -> moduleFile("src/main").resolveSibling(set).walk().filter { it.extension == "kt" } }
 
