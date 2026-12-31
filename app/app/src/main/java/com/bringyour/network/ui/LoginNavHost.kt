@@ -138,7 +138,7 @@ fun LoginNavHost(
     }
 
     val teamSignIn = (LocalContext.current.applicationContext as? MainApplication)?.teamSignIn
-    val teamRepair = teamSignIn?.repair?.collectAsState()?.value
+    val teamRepair = teamSignIn?.repair?.collectAsState()?.value?.controller
 
     // a new recovery phrase whose account was signed out before the person had
     // saved it, which is the only way back in. Not over an account that is

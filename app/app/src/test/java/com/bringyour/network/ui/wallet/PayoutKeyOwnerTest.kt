@@ -53,6 +53,8 @@ class PayoutKeyOwnerTest {
         val owner = checkNotNull(PayoutKeyOwner.create(network, first) { true })
         val digits = checkNotNull(PayoutKeyOwner.create(network.replace("-", ""), first.replace("-", "")) { true })
         assertEquals(owner.storageId, digits.storageId)
+        // a stored key is found by this name alone, so the name never changes
+        assertEquals("v2.fa2c2800f62e03d5615ffbe352e80a1b5ffd6f33c92c5a2379ca0155d64ac597", owner.storageId)
         assertEquals(network, digits.networkId)
         assertNotEquals(owner.storageId, checkNotNull(PayoutKeyOwner.create(network, second.replace("-", "")) { true }).storageId)
         for (bad in listOf(null, "", "0".repeat(32), network.replaceFirst("-", ""), "network")) {
@@ -130,6 +132,25 @@ class PayoutKeyOwnerTest {
         assertEquals("first", restored.keyAddress(network))
         assertEquals("first note", restored.readNote(network, "saved"))
         assertEquals("unattributed", items.markers[network])
+    }
+
+    // The spot asks by the network's id. The store keeps the key under its owner, so it found none, and a person with
+    // their key on this phone was sent to a wallet to sign.
+    @Test
+    fun theTop200SpotFindsTheKeyOfWhoeverIsSignedIn() {
+        val items = Items()
+        items.markers[network] = "unattributed"
+        var signedIn = true
+        val a = checkNotNull(PayoutKeyOwner.create(network, first) { signedIn })
+        val b = checkNotNull(PayoutKeyOwner.create(network, second) { true })
+        assertEquals("", ownPayoutKeyPhrase(a, network, items))
+        assertTrue(OwnerPayoutKeyStore(a, items).addKey(network, null, "first"))
+        assertEquals("first", ownPayoutKeyPhrase(a, network, items))
+        assertEquals("", ownPayoutKeyPhrase(b, network, items))
+        assertEquals(Sdk.BittensorLocalKeyStoreUnavailable, ownPayoutKeyPhrase(a, second, items))
+        assertEquals(Sdk.BittensorLocalKeyStoreUnavailable, ownPayoutKeyPhrase(null, network, items))
+        signedIn = false
+        assertEquals(Sdk.BittensorLocalKeyStoreUnavailable, ownPayoutKeyPhrase(a, network, items))
     }
 
     @Test

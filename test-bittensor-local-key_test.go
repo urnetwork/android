@@ -247,14 +247,16 @@ func TestBittensorKeyDecisionsStayInTheSdk(t *testing.T) {
 		"keyModel.reset(device?.api, owner)",
 	)
 	// The SDK signs for the network. The local store also identifies the person and rejects a retired login.
+	// Both ids go in as their one text (idTextOf), so the name of an item doesn't change with an id's spelling.
 	owner := bittensorKeyWallet(t, "PayoutKeyOwner.kt")
 	bittensorKeySequence(t, "the owner", owner,
-		`val bytes = "urnetwork android payout owner v2\u0000$networkId\u0000$userId".toByteArray(Charsets.UTF_8)`,
-		`return PayoutKeyOwner(networkId, "v2.$name", current).takeIf { current() }`,
+		"val network = idTextOf(networkId) ?: return null val user = idTextOf(userId) ?: return null",
+		`val bytes = "urnetwork android payout owner v2\u0000$network\u0000$user".toByteArray(Charsets.UTF_8)`,
+		`return PayoutKeyOwner(network, "v2.$name", current).takeIf { current() }`,
 		"create(signIn.networkId?.idStr, signIn.userId?.idStr) {",
 		"manager.deviceGeneration == generation && device.get()?.let { it === manager.device } == true && identity.get()?.let { it === manager.jwtFlow.value } == true",
-		"return active(app.deviceManager)?.takeIf { it.networkId == networkId }",
-		"networkId == owner.networkId && owner.current()",
+		"return active(app.deviceManager)?.takeIf { it.networkId == idTextOf(networkId) }",
+		"idTextOf(networkId) == owner.networkId && owner.current()",
 		"if (!active(networkId)) return unavailable val result = block(owner.storageId) return if (active(networkId)) result else unavailable",
 		"withOwner(networkId, false) { store.addKey(it, mnemonic, address) }",
 		"withOwner(networkId, Sdk.BittensorLocalKeyStoreUnavailable) { store.keyPhrase(it) }",
@@ -605,8 +607,8 @@ func TestBittensorKeyCardLeadsAndBackUpFirstOpensTheKey(t *testing.T) {
 	settings := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/settings/SettingsScreen.kt")
 	scope := bittensorKeyRead(t, bittensorKeySourceRoot+"/ui/settings/AccountDeletionSession.kt")
 	bittensorKeyContainsAll(t, "personal account scope", bittensorKeyCode(scope),
-		"networkId?.takeIf { !member && checkedPersonalScope && isTeamMemberId(it) }",
-		"confirmed?.takeIf { isTeamMemberId(it) && it == committed }",
+		"if (!member && checkedPersonalScope) idTextOf(networkId) else null",
+		"idTextOf(confirmed)?.takeIf { it == idTextOf(committed) }",
 	)
 	bittensorKeySequence(t, "Delete account", settings,
 		"val keyNetworkId = personalPayoutKey( signIn?.networkId?.idStr, member = signIn?.memberId != null, checkedPersonalScope = !deleteAccountWarning.checking && !deleteAccountWarning.checkFailed, )",

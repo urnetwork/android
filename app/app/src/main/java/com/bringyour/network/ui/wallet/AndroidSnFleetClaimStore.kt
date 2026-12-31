@@ -54,9 +54,13 @@ class AndroidSnFleetClaimStore(context: Context) : SnFleetClaimStore {
 
     override fun saveSnFleetHotkeySeed(networkId: String?, seedHex: String?): Boolean = seeds.save(networkId, seedHex)
 
-    /** The payout key's phrase, as its own store answers. */
+    /** The payout key's phrase, as its own store answers the person who is signed in. */
     override fun loadSnFleetColdkeyPhrase(networkId: String?): String =
-        AndroidBittensorLocalKeyStore.shared(appContext).keyPhrase(networkId)
+        ownPayoutKeyPhrase(
+            owner = networkId?.let { PayoutKeyOwner.active(appContext, it) },
+            networkId = networkId,
+            store = AndroidBittensorLocalKeyStore.shared(appContext),
+        )
 
     /** Removes the network's spot key after an account deletion. False if it could not be shown gone. */
     fun forgetNetwork(networkId: String?): Boolean = seeds.forget(networkId)
