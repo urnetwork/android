@@ -49,6 +49,19 @@ class PayoutKeyOwnerTest {
     }
 
     @Test
+    fun anOwnerIsOneInEitherSpellingOfTheIds() {
+        val owner = checkNotNull(PayoutKeyOwner.create(network, first) { true })
+        val digits = checkNotNull(PayoutKeyOwner.create(network.replace("-", ""), first.replace("-", "")) { true })
+        assertEquals(owner.storageId, digits.storageId)
+        assertEquals(network, digits.networkId)
+        assertNotEquals(owner.storageId, checkNotNull(PayoutKeyOwner.create(network, second.replace("-", "")) { true }).storageId)
+        for (bad in listOf(null, "", "0".repeat(32), network.replaceFirst("-", ""), "network")) {
+            assertNull(PayoutKeyOwner.create(bad, first) { true })
+            assertNull(PayoutKeyOwner.create(network, bad) { true })
+        }
+    }
+
+    @Test
     fun pendingKeyScreenDoesNotSurviveALoginChangeBeforeTheFlowIsReady() {
         var signedIn = true
         val owner = checkNotNull(PayoutKeyOwner.create(network, first) { signedIn })
