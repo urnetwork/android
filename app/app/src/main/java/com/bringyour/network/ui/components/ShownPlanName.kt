@@ -28,10 +28,12 @@ fun ShownPlanName(
     style: TextStyle = MaterialTheme.typography.headlineMedium,
     // a Pro network's plan label replays the Pro celebration
     onPlanLabelTap: (() -> Unit)? = null,
+    // the error is a sentence: what stands beside it says here how much of the row it leaves
+    errorModifier: Modifier = Modifier,
 ) {
     when (shownPlan) {
         ShownPlan.Loading -> KitSpinner(null, size = KitSpace.icon)
-        ShownPlan.Unreachable -> SectionLoadError(onRetry = retryPlan)
+        ShownPlan.Unreachable -> SectionLoadError(onRetry = retryPlan, modifier = errorModifier)
         ShownPlan.Pro -> Text(
             stringResource(id = R.string.supporter),
             style = style,
