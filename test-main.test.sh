@@ -104,7 +104,7 @@ grep -Fq 'Sdk.writeGoroutineStacks(startupGoroutinesFile.absolutePath)' \
 # All shipping initial forms must expose the same error-presence contract. The
 # physical login driver records only its presence, never server/user text.
 for login_flavor in google ungoogle solana_dapp; do
-  grep -Fq 'URInlineErrorText(loginError, Modifier.testTag("acceptance.password.discovery-error"))' \
+  grep -Fq 'SignInErrorLine(loginError, Modifier.testTag("acceptance.password.discovery-error"))' \
     "$here/app/app/src/$login_flavor/java/com/bringyour/network/ui/login/LoginInitial.kt" || \
     fail "$login_flavor does not expose terminal password-discovery errors"
 done
