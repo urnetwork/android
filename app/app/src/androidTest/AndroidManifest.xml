@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- NetworkTieProvider finds the Wi-Fi network -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- AGP injects runner settings into the first instrumentation element.
          Keep that slot on the default runner (testInstrumentationRunner), which
@@ -37,5 +39,12 @@
             android:exported="true"
             android:process=":egress_probe"
             android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+        <!-- The same for an app that ties its connection to the Wi-Fi
+             (AppsOutsideTheVpnTest). -->
+        <provider
+            android:name="com.bringyour.network.acceptance.NetworkTieProvider"
+            android:authorities="${applicationId}.network_tie"
+            android:exported="true"
+            android:process=":network_tie" />
     </application>
 </manifest>

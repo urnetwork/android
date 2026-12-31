@@ -2710,7 +2710,7 @@ class MainApplication : Application(), Configuration.Provider {
      * when the same network loses what open sockets use.
      *
      * From API 31 registerDefaultNetworkCallback reports the per-app default,
-     * which is this app's own VPN while the ESCAPE tunnel (no app rules) covers
+     * which is this app's own VPN while the ESCAPE tunnel (this app alone) covers
      * it, and that network keeps its identity across wifi<->cell. The best
      * match for the physical request is the system default in every tunnel
      * mode. Before API 31 the default callback already follows the system

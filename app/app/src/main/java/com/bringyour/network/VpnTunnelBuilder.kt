@@ -93,12 +93,10 @@ internal data class VpnTunnelRouteLists(
 /**
  * Configures the packet flow's builder for one configuration. ESCAPE (up
  * purely for provide, offline or with no live exit) keeps the tunnel
- * established but adds no routes, no DNS and no IPv6 address, so Android
- * points nothing at it: every app (the tunnel owner included) keeps its native
- * network and DNS, and there is no dependence on an installed allow-listed
- * package. Every other mode captures both families and installs the tunnel's
- * DNS. The calls, their order and their values are the ones updatePfd made on
- * the builder itself.
+ * established for the tunnel owner alone and adds no routes, no DNS and no
+ * IPv6 address, so Android points nothing at it: every app (the tunnel owner
+ * included) keeps its native network and DNS. Every other mode captures both
+ * families and installs the tunnel's DNS.
  */
 internal fun configureVpnTunnel(
     builder: VpnTunnelBuilder,
@@ -118,15 +116,21 @@ internal fun configureVpnTunnel(
     builder.setUnderlyingNetworks(null)
 
     // Routing mode is a pure decision so the fail-closed/escape path is
-    // unit-testable without an Android runtime. The owner stays inside the
-    // ESCAPE tunnel: MainApplication tracks the physical default with a
-    // VPN-blind callback, not the per-app default. The same mode decides
-    // whether Always-on holds its guard instead.
+    // unit-testable without an Android runtime. The owner is the one app
+    // inside the ESCAPE tunnel: MainApplication tracks the physical default
+    // with a VPN-blind callback, not the per-app default. The same mode
+    // decides whether Always-on holds its guard instead.
     val mode = configuration.packetFlowMode
     when (mode) {
         VpnPacketFlowMode.ESCAPE -> {
-            // no app rules; routes and DNS below are only for non-escape
-            // modes, so nothing is captured
+            // the owner alone: with no app rule every app is in the tunnel,
+            // and Android then refuses an app that ties its connection to one
+            // network (Network.bindSocket, bindProcessToNetwork), with or
+            // without a route here. Wireless Android Auto ties its connection
+            // to the car's Wi-Fi that way, as apps for cameras and home
+            // devices do. Routes and DNS below are only for non-escape modes,
+            // so nothing is captured
+            builder.addAllowedApplication(packageName)
         }
         VpnPacketFlowMode.PER_APP_ALLOWLIST -> {
             // per-app inclusions take precedence: allowlist mode, only the
@@ -185,11 +189,11 @@ internal fun configureVpnTunnel(
     val tunnelAddress = configuration.clientIpv4 ?: ESCAPE_FALLBACK_ADDRESS
     val tunnelAddressIpv6 = configuration.clientIpv6 ?: ESCAPE_FALLBACK_ADDRESS_IPV6
     if (isEscape) {
-        // Escaping: allow both families. With no app rules every app is in
-        // scope, so without allowFamily(AF_INET6) the unconfigured IPv6
-        // family would be blocked for every app. IPv4 address only, no IPv6
-        // address, no routes, no DNS: Android routes nothing into it and
-        // every app keeps its native network and DNS.
+        // Escaping: allow both families. The owner is in scope, so without
+        // allowFamily(AF_INET6) the unconfigured IPv6 family would be blocked
+        // for it. IPv4 address only, no IPv6 address, no routes, no DNS:
+        // Android routes nothing into it and every app keeps its native
+        // network and DNS.
         builder.allowFamily(VpnAddressFamily.IPV4)
         builder.allowFamily(VpnAddressFamily.IPV6)
     } else {
