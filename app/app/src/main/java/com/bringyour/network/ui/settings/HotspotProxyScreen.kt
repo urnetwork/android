@@ -71,6 +71,7 @@ import com.bringyour.network.HotspotProxyJoinNotification
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FoldSafeBasicAlertDialog
+import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.URDialog
 import com.bringyour.network.ui.components.URInlineErrorText
@@ -768,7 +769,7 @@ private fun HotspotProxyDisconnectConfirmDialog(
 ) {
     val cancelFocus = remember { FocusRequester() }
     FoldSafeBasicAlertDialog(onDismissRequest = cancel) {
-        Column(modifier = Modifier.padding(KitSpace.l)) {
+        Column(modifier = Modifier.padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))) {
             Text(
                 stringResource(id = R.string.hotspot_proxy_disconnect_confirm, name),
                 style = MaterialTheme.typography.bodyLarge
@@ -792,7 +793,7 @@ private fun HotspotProxyDisconnectConfirmDialog(
                 }
                 URButton(
                     onClick = confirm,
-                    style = ButtonStyle.WARNING,
+                    style = ButtonStyle.DESTRUCTIVE,
                     modifier = Modifier.weight(1f)
                 ) { buttonTextStyle ->
                     Text(

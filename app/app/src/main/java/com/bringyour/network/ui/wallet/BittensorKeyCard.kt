@@ -618,7 +618,7 @@ fun BittensorKeyReplaceDialog(
             Spacer(modifier = Modifier.height(KitSpace.l))
             URButton(
                 onClick = onConfirm,
-                style = ButtonStyle.WARNING,
+                style = ButtonStyle.DESTRUCTIVE,
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.bittensor_key_replace_confirm), style = buttonTextStyle)
             }

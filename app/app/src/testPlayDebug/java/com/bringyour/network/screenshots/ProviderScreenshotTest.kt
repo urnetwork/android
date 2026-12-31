@@ -67,7 +67,7 @@ class ProviderScreenshotTest : ScreenshotTest() {
     private companion object {
         const val CENT = 10_000_000L
 
-        // the rows say how long ago a call was
+        // the rows say how long ago a call was: whole days, or the words change with the hour of the run
         fun hoursAgo(hours: Long) = System.currentTimeMillis() - hours * 3_600_000
 
         val call = OverrunUi(
@@ -96,7 +96,7 @@ class ProviderScreenshotTest : ScreenshotTest() {
             open = sample.rows.first(),
             overrunsRead = kitShown("content", "", false),
             overruns = KitWindow(
-                listOf(call, call.copy(key = "c2", settleMillis = hoursAgo(30), budget = "device_month", model = "Qwen4 Coder", askedModel = "DeepSeek R2")),
+                listOf(call, call.copy(key = "c2", settleMillis = hoursAgo(72), budget = "device_month", model = "Qwen4 Coder", askedModel = "DeepSeek R2")),
                 KitNewest.First, KitMore.End, KitMore.End, 1,
             ),
         )

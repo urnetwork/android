@@ -120,6 +120,7 @@ import com.bringyour.network.TAG
 import com.bringyour.network.ui.Route
 import com.bringyour.network.ui.navigateToUpgrade
 import com.bringyour.network.ui.components.ButtonStyle
+import com.bringyour.network.ui.components.LocalWindowLayout
 import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.shared.models.ProvideControlMode
 import com.bringyour.network.ui.shared.models.ProvidePowerMode
@@ -2345,14 +2346,14 @@ private fun SettingsScreen(
                 Column(
                     modifier = Modifier
                         .verticalScroll(rememberScrollState())
-                        .padding(KitSpace.l)
+                        .padding(KitSpace.dialog(LocalWindowLayout.current.widthDp))
                 ) {
 
 
                     Row {
                         Text(
                             stringResource(id = R.string.delete_account_action),
-                            style = MaterialTheme.typography.headlineMedium
+                            style = MaterialTheme.typography.headlineSmall
                         )
                     }
 
@@ -2540,7 +2541,8 @@ private fun SettingsScreen(
 
                         URButton(
                             onClick = { askForDeletion(false) },
-                            style = ButtonStyle.WARNING,
+                            // one filled button: with a key to back up first, that one
+                            style = if (keyNeedsBackup) ButtonStyle.WARNING else ButtonStyle.DESTRUCTIVE,
                             enabled = deleteEnabled,
                             isProcessing = isDeletingAccount,
                             modifier = Modifier.weight(1f)

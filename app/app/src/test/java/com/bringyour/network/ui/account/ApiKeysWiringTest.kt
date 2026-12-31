@@ -164,7 +164,7 @@ class ApiKeysWiringTest {
         assertTrue(screen.contains("onConfirmDelete = viewModel::confirmDelete,"))
         val confirm = between(screen, "private fun ApiKeysConfirmDeleteDialog(", "\n}\n")
         assertTrue(confirm.contains("R.string.api_keys_delete_confirm_title"))
-        assertTrue(confirm.contains("style = ButtonStyle.WARNING,"))
+        assertTrue(confirm.contains("style = ButtonStyle.DESTRUCTIVE,"))
         // Cancel is the default
         assertTrue(confirm.contains("cancelFocus.requestFocus()"))
         assertTrue(screen.contains("body = apiKeyDeleteConfirmBody(dialog.row, text),"))

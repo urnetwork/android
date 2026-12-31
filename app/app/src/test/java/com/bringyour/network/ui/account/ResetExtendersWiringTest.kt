@@ -60,7 +60,7 @@ class ResetExtendersWiringTest {
         val dialog = between(screen, "private fun ResetExtendersDialog(", "\n}\n")
         assertTrue(dialog.contains("R.string.reset_extenders_confirm"))
         val confirm = between(dialog, "onClick = onConfirm,", "}")
-        assertTrue(confirm.contains("style = ButtonStyle.WARNING,"))
+        assertTrue(confirm.contains("style = ButtonStyle.DESTRUCTIVE,"))
         assertTrue(dialog.contains("R.string.cancel"))
 
         // confirmed: the view model resets, and once a reset has run the form
