@@ -65,9 +65,12 @@ class PayPageWebViewTest {
                 },
             )
             container.addView(page, ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
-            page.loadDataWithBaseURL(PAGE_URL, PAGE, "text/html", "utf-8", null)
+            // its address in the history too: the view names a page without one
+            // about:blank, and from there the return url hands nothing back
+            page.loadDataWithBaseURL(PAGE_URL, PAGE, "text/html", "utf-8", PAGE_URL)
         }
         awaitScript(page, "window.payPageReady === true && document.getElementById('challenge').dataset.loaded === '1'", "true")
+        scenario.onActivity { assertEquals("the page the view says it shows", PAGE_URL, page.url) }
     }
 
     @After

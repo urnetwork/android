@@ -222,6 +222,8 @@ private class ConnectViewModels(context: Context) : ViewModelStoreOwner {
     val networkPeers = keep(NetworkPeersViewModel(deviceManager))
     // the drawer's extender panel asks hiltViewModel() for its own (ConnectStatsSections)
     val extenderStatus = keep(ExtenderStatusViewModel(deviceManager))
+    // the drawer's Advanced row for its own (AdvancedSettingsRow)
+    val advancedSettings = keep(AdvancedSettingsViewModel(deviceManager))
     // and the screen for its Optimize line
     val optimize = keep(OptimizeViewModel(deviceManager))
 
