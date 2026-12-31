@@ -348,14 +348,14 @@ fun LoginVerify(
                     modifier = Modifier
                         .fillMaxHeight()
                         .tabletForm()
+                        // outside of the scroll: the page then ends above the keyboard and moves the field in use there
+                        .imePadding()
                         .verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
 
-                    Column(
-                        modifier = Modifier.imePadding()
-                    ) {
+                    Column {
                         // both lines say a code was sent
                         if (codeSent) {
                             Text(

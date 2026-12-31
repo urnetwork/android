@@ -494,6 +494,8 @@ fun LoginInitial(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    // outside of the scroll: the page then ends above the keyboard and moves the field in use there
+                    .imePadding()
                     .verticalScroll(rememberScrollState())
                     .padding(innerPadding)
                     .padding(KitSpace.l),
@@ -504,7 +506,6 @@ fun LoginInitial(
                 Column(
                     modifier = Modifier
                         .tabletForm()
-                        .imePadding()
                 ) {
                     OnboardingCarousel()
 
