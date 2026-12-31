@@ -16,10 +16,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Key
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -36,8 +38,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
-import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.FocusRingOutset
+import com.bringyour.network.ui.components.URButton
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
@@ -57,7 +59,7 @@ import com.bringyour.network.ui.theme.WhiteFill
 // LoginInitial in the flavor source sets); the email / phone form follows the
 // stack in the caller.
 
-/** One way to sign in: its label, glyph and action. */
+/** One way to sign in: its label, glyph and action. A glyph of one colour draws in LocalContentColor: a pill's is light, a tile's black. */
 class LoginMethod(
     val label: String,
     val icon: @Composable (size: Dp) -> Unit,
@@ -185,7 +187,7 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
                 if (method.processing) {
                     KitSpinner(null, color = InkBlack)
                 } else {
-                    method.icon(22.dp)
+                    CompositionLocalProvider(LocalContentColor provides InkBlack) { method.icon(22.dp) }
                 }
             }
             Text(
@@ -212,7 +214,6 @@ fun instantAccountLoginMethod(onClick: () -> Unit) = LoginMethod(
         Icon(
             imageVector = Icons.Filled.Bolt,
             contentDescription = null,
-            tint = InkBlack,
             modifier = Modifier.size(size)
         )
     },
@@ -227,7 +228,6 @@ fun secretKeyLoginMethod(onClick: () -> Unit) = LoginMethod(
         Icon(
             imageVector = Icons.Filled.Key,
             contentDescription = null,
-            tint = InkBlack,
             modifier = Modifier.size(size)
         )
     },
@@ -252,11 +252,11 @@ fun authCodeLoginMethod(onClick: () -> Unit, tile: Boolean = false) = LoginMetho
 fun bittensorLoginMethod(onClick: () -> Unit, processing: Boolean = false, tile: Boolean = false) = LoginMethod(
     label = stringResource(id = if (tile) R.string.bittensor else R.string.bittensor_sign_in),
     icon = { size ->
-        // the glyph is drawn white in the drawable; black on the white button
+        // the glyph is drawn white in the drawable
         Image(
             painter = painterResource(id = R.drawable.bittensor_logo),
             contentDescription = null,
-            colorFilter = ColorFilter.tint(InkBlack),
+            colorFilter = ColorFilter.tint(LocalContentColor.current),
             modifier = Modifier.size(size)
         )
     },
