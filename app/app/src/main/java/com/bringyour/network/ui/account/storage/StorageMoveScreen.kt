@@ -501,6 +501,7 @@ private fun ClashAbout(clash: MoveClash, move: Move) {
     val reason = when (clash.reasonId) {
         "singleton" -> stringResource(R.string.storage_clash_singleton)
         "name" -> stringResource(R.string.storage_clash_name)
+        "git" -> stringResource(R.string.storage_clash_git)
         "no_admin" -> stringResource(R.string.storage_clash_no_admin)
         "mismatch" -> stringResource(R.string.storage_clash_mismatch)
         "no_room" -> stringResource(R.string.storage_move_no_room)

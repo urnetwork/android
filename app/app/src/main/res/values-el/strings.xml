@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">Στο όριο, νέα αρχεία, μηνύματα και ιστορικό δεν αποθηκεύονται μέχρι να υπάρξει χώρος. Η ανάγνωση και η διαγραφή λειτουργούν.</string>
     <string name="storage_clash_changed">Άλλαξε και στα δύο μέρη</string>
     <string name="storage_clash_choice">Απόφαση</string>
+    <string name="storage_clash_git">Αυτή η έκδοση δεν μπορεί ακόμη να συγχωνεύσει αποθετήρια Git</string>
     <string name="storage_clash_keep_both">Διατήρηση και των δύο</string>
     <string name="storage_clash_keep_both_as">Μετακινείται ως %1$s</string>
     <string name="storage_clash_mismatch">Αυτό που έφτασε δεν είναι αυτό που στάλθηκε</string>
@@ -7383,6 +7384,8 @@
     <string name="storage_stays_devices_unnamed">Ορισμένοι δικοί σας φάκελοι μένουν στο URnetwork μέχρι να ανοίξετε το URnetwork στη συσκευή που τους δημιούργησε.</string>
     <string name="storage_stays_devices_unnamed_device">Ορισμένοι δικοί σας φάκελοι μένουν στη συσκευή %1$s μέχρι να ανοίξετε το URnetwork στη συσκευή που τους δημιούργησε.</string>
     <string name="storage_stays_differs">Δεν μπορεί να συνδυαστεί με αυτό που είναι εκεί.</string>
+    <string name="storage_stays_git">Αυτή η έκδοση δεν μπορεί ακόμη να μεταφέρει το ιστορικό Git του. Μένει εκεί που είναι.</string>
+    <string name="storage_stays_git_file">Αυτή η έκδοση δεν μπορεί ακόμη να επαναφέρει το ιστορικό Git. Το αρχείο Git μένει στην εξαγωγή. Μπορείτε να το ανοίξετε με git clone.</string>
     <string name="storage_stays_keep_on">Κρατήστε τη συσκευή %1$s ανοιχτή μέχρι τότε.</string>
     <string name="storage_stays_left_out">Το αφήσατε εκτός.</string>
     <string name="storage_stays_lost">Ορισμένοι φάκελοι των χρηστών %1$s μένουν στο URnetwork. Καμία συσκευή που απομένει δεν μπορεί να τους ανοίξει ή να τους μεταφέρει.</string>

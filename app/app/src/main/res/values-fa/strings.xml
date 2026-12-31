@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">با رسیدن به سقف، فایل‌ها، ایمیل‌ها و تاریخچهٔ تازه تا وقتی جا نباشد ذخیره نمی‌شوند. خواندن و حذف همچنان کار می‌کند.</string>
     <string name="storage_clash_changed">در هر دو جا تغییر کرده است</string>
     <string name="storage_clash_choice">انتخاب</string>
+    <string name="storage_clash_git">این نسخه هنوز نمی‌تواند مخزن‌های Git را ادغام کند</string>
     <string name="storage_clash_keep_both">نگه‌داشتن هر دو</string>
     <string name="storage_clash_keep_both_as">با نام %1$s منتقل می‌شود</string>
     <string name="storage_clash_mismatch">آنچه رسید همان نیست که فرستاده شد</string>
@@ -7383,6 +7384,8 @@
     <string name="storage_stays_devices_unnamed">برخی پوشه‌های خودتان نزد URnetwork می‌مانند تا URnetwork را روی دستگاهی که آن‌ها را ساخته باز کنید.</string>
     <string name="storage_stays_devices_unnamed_device">برخی پوشه‌های خودتان روی %1$s می‌مانند تا URnetwork را روی دستگاهی که آن‌ها را ساخته باز کنید.</string>
     <string name="storage_stays_differs">نمی‌توان آن را با آنچه آنجاست ترکیب کرد.</string>
+    <string name="storage_stays_git">این نسخه هنوز نمی‌تواند تاریخچهٔ Git آن را منتقل کند. همان‌جا که هست می‌ماند.</string>
+    <string name="storage_stays_git_file">این نسخه هنوز نمی‌تواند تاریخچهٔ Git را برگرداند. فایل Git در برون‌بری می‌ماند. می‌توانید آن را با git clone باز کنید.</string>
     <string name="storage_stays_keep_on">تا آن زمان %1$s را روشن نگه دارید.</string>
     <string name="storage_stays_left_out">خودتان آن را کنار گذاشتید.</string>
     <string name="storage_stays_lost">برخی پوشه‌های %1$s نزد URnetwork می‌مانند. هیچ دستگاه باقی‌مانده‌ای نمی‌تواند بازشان کند یا منتقلشان کند.</string>

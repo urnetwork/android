@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">Sınıra ulaşınca yer açılana kadar yeni dosyalar, e-postalar ve geçmiş kaydedilmez. Okuma ve silme çalışmaya devam eder.</string>
     <string name="storage_clash_changed">İki yerde de değişti</string>
     <string name="storage_clash_choice">Seçim</string>
+    <string name="storage_clash_git">Bu sürüm Git depolarını henüz birleştiremiyor</string>
     <string name="storage_clash_keep_both">İkisini de tut</string>
     <string name="storage_clash_keep_both_as">%1$s adıyla taşınır</string>
     <string name="storage_clash_mismatch">Gelen, gönderilenle aynı değil</string>
@@ -7383,6 +7384,8 @@
     <string name="storage_stays_devices_unnamed">Siz onları oluşturan cihazda URnetwork\'ü açana kadar kendi klasörlerinizin bazıları URnetwork\'te kalır.</string>
     <string name="storage_stays_devices_unnamed_device">Siz onları oluşturan cihazda URnetwork\'ü açana kadar kendi klasörlerinizin bazıları %1$s üzerinde kalır.</string>
     <string name="storage_stays_differs">Orada olanla birleştirilemiyor.</string>
+    <string name="storage_stays_git">Bu sürüm Git geçmişini henüz taşıyamıyor. Olduğu yerde kalır.</string>
+    <string name="storage_stays_git_file">Bu sürüm Git geçmişini henüz geri getiremiyor. Git dosyası dışa aktarımda kalır. Dosyayı git clone ile açabilirsiniz.</string>
     <string name="storage_stays_keep_on">O zamana kadar %1$s cihazını açık tutun.</string>
     <string name="storage_stays_left_out">Dışarıda bıraktınız.</string>
     <string name="storage_stays_lost">%1$s kullanıcılarının bazı klasörleri URnetwork\'te kalıyor. Kalan hiçbir cihaz onları açamaz veya taşıyamaz.</string>

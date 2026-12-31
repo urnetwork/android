@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">No limite, novos arquivos, e-mails e histórico não são salvos até haver espaço. Ler e apagar continuam funcionando.</string>
     <string name="storage_clash_changed">Mudou nos dois lugares</string>
     <string name="storage_clash_choice">Escolha</string>
+    <string name="storage_clash_git">Esta versão ainda não consegue mesclar repositórios Git</string>
     <string name="storage_clash_keep_both">Manter os dois</string>
     <string name="storage_clash_keep_both_as">Vai com o nome %1$s</string>
     <string name="storage_clash_mismatch">O que chegou não é o que foi enviado</string>
@@ -7383,6 +7384,8 @@
     <string name="storage_stays_devices_unnamed">Algumas pastas suas ficam na URnetwork até você abrir a URnetwork no dispositivo que as criou.</string>
     <string name="storage_stays_devices_unnamed_device">Algumas pastas suas ficam em %1$s até você abrir a URnetwork no dispositivo que as criou.</string>
     <string name="storage_stays_differs">Não pode ser combinado com o que está lá.</string>
+    <string name="storage_stays_git">Esta versão ainda não consegue trazer o histórico do Git dele. Ele fica onde está.</string>
+    <string name="storage_stays_git_file">Esta versão ainda não consegue recuperar o histórico do Git. O arquivo do Git fica na exportação. Você pode abri-lo com git clone.</string>
     <string name="storage_stays_keep_on">Mantenha %1$s ligado até lá.</string>
     <string name="storage_stays_left_out">Você deixou de fora.</string>
     <string name="storage_stays_lost">Algumas pastas de %1$s ficam na URnetwork. Nenhum dispositivo que restou pode abri-las ou movê-las.</string>
