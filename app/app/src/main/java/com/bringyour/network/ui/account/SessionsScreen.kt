@@ -744,7 +744,7 @@ private fun SessionsConfirmDialog(
 
                 URButton(
                     onClick = onConfirm,
-                    style = ButtonStyle.WARNING,
+                    style = ButtonStyle.DESTRUCTIVE,
                     modifier = Modifier.weight(1f)
                 ) { buttonTextStyle ->
                     Text(

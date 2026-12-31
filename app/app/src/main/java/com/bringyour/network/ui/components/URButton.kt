@@ -61,8 +61,8 @@ enum class ButtonStyle {
     SECONDARY,
     // a secondary button whose act is dangerous: its words in the danger color
     WARNING,
-    // a dangerous act that stands alone, filled: coral under ink in the dark
-    // theme, dark red under white in the light one (the payout key's Delete)
+    // the dangerous act a dialog asks about, or one that stands alone, filled:
+    // coral under ink in the dark theme, dark red under white in the light one
     DESTRUCTIVE,
 }
 

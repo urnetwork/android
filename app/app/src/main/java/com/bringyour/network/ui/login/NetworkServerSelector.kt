@@ -370,7 +370,7 @@ private fun NetworkApiDialog(
         ) {
             Text(
                 text = stringResource(id = R.string.change_network_api_title),
-                style = MaterialTheme.typography.headlineMedium,
+                style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
             )
             Spacer(modifier = Modifier.height(KitSpace.s))

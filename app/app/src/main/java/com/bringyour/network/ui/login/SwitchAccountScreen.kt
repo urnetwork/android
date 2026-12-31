@@ -102,7 +102,7 @@ fun SwitchAccountScreen(
         ) {
             Text(
                 stringResource(id = R.string.switch_account),
-                style = MaterialTheme.typography.headlineMedium
+                style = MaterialTheme.typography.headlineSmall
             )
 
             Text(

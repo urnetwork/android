@@ -422,7 +422,7 @@ private fun Top200LeaveDialog(
             Spacer(modifier = Modifier.height(KitSpace.l))
             URButton(
                 onClick = onConfirm,
-                style = ButtonStyle.WARNING,
+                style = ButtonStyle.DESTRUCTIVE,
                 modifier = Modifier.testTag(TOP200_CLAIM_LEAVE_CONFIRM_TAG),
             ) { buttonTextStyle ->
                 Text(stringResource(id = R.string.top200_claim_leave_confirm), style = buttonTextStyle)

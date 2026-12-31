@@ -57,7 +57,7 @@ fun SignInLinkScreen(
         ) {
             Text(
                 stringResource(id = R.string.sign_in_link_title, linkNetworkName),
-                style = MaterialTheme.typography.headlineMedium
+                style = MaterialTheme.typography.headlineSmall
             )
 
             Text(
