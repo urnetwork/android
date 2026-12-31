@@ -45,6 +45,9 @@ class AccountDeletionSessionTest {
     fun onlyTheReviewedDeletedPersonalNetworkCanLoseItsPayoutKey() {
         val personal = personalPayoutKey(network, member = false, checkedPersonalScope = true)
         assertEquals(network, deletedPayoutKey(personal, network))
+        // the same network in the other spelling of its id, and another one in neither
+        assertEquals(network, deletedPayoutKey(personal, network.replace("-", "")))
+        assertNull(deletedPayoutKey(personal, other.replace("-", "")))
         assertNull(deletedPayoutKey(personal, other))
         assertNull(deletedPayoutKey(personal, ""))
         assertNull(deletedPayoutKey(personal, null))

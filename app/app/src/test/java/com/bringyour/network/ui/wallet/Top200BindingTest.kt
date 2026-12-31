@@ -82,6 +82,8 @@ class Top200BindingTest {
         assertTrue(check(BINDING, clientKey = "0x" + CLIENT_KEY.substring(2).uppercase()) is Top200BindingCheck.Valid)
         assertTrue(check(BINDING, clientId = "0x019b2e105a7c4d3e8f0123456789abcd") is Top200BindingCheck.Valid)
         assertTrue(check(withField("client_id", "\"0x019B2E105A7C4D3E8F0123456789ABCD\"")) is Top200BindingCheck.Valid)
+        assertTrue(check(BINDING, clientId = "019B2E105A7C4D3E8F0123456789ABCD") is Top200BindingCheck.Valid)
+        assertTrue(check(withField("client_id", "\"019b2e105a7c4d3e8f0123456789abcd\"")) is Top200BindingCheck.Valid)
     }
 
     @Test
@@ -192,6 +194,8 @@ class Top200BindingTest {
             "commitment_hash" to "\"0x9e1d\"",
             "client_id" to "\"019b2e10-5a7c-4d3e-8f01-23456789abc\"",
             "client_id" to "\"0x019b2e105a7c4d3e8f0123456789ab\"",
+            "client_id" to "\"019b2e105a7c4d3e8f0123456789ab\"",
+            "client_id" to "\"019b2e105a7c-4d3e-8f01-23456789abcd\"",
             // integers
             "chain_id" to "0",
             "chain_id" to "\"945\"",

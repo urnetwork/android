@@ -38,6 +38,7 @@ import com.bringyour.network.ui.account.cloud.CloudEntry
 import com.bringyour.network.ui.account.cloud.CloudSetupEntry
 import com.bringyour.network.ui.account.cloud.CloudSetupScreen
 import com.bringyour.network.ui.account.storage.StoragePairScreen
+import com.bringyour.network.ui.account.team.idTextOf
 import com.bringyour.network.ui.kit.KitAction
 import com.bringyour.network.ui.kit.KitButton
 import com.bringyour.network.ui.kit.KitSpace
@@ -62,7 +63,6 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.util.UUID
 import javax.inject.Inject
 import kotlin.coroutines.resume
 
@@ -116,9 +116,8 @@ internal class BurnerStoreCandidate(
     companion object {
         fun parse(json: String): BurnerStoreCandidate? = runCatching {
             val candidate = Json.decodeFromString<BurnerStoreCandidate>(json)
-            val id = UUID.fromString(candidate.id)
-            require(id.toString() == candidate.id && id != UUID(0, 0) && candidate.freeBytes > 0)
-            candidate
+            require(candidate.freeBytes > 0)
+            BurnerStoreCandidate(requireNotNull(idTextOf(candidate.id)), candidate.name, candidate.freeBytes)
         }.getOrNull()
     }
 }
