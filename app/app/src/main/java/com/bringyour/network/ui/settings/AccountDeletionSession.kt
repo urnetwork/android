@@ -1,6 +1,6 @@
 package com.bringyour.network.ui.settings
 
-import com.bringyour.network.ui.account.team.isTeamMemberId
+import com.bringyour.network.ui.account.team.idTextOf
 
 /** Holds no token. Identity and controller checks must still stand when the callback is applied. */
 internal class AccountDeletionSession<Device : Any, SignIn : Any>(
@@ -23,7 +23,7 @@ internal class AccountDeletionSession<Device : Any, SignIn : Any>(
 
 /** A Team or an uncertain billing scope cannot speak for a different personal key. */
 internal fun personalPayoutKey(networkId: String?, member: Boolean, checkedPersonalScope: Boolean): String? =
-    networkId?.takeIf { !member && checkedPersonalScope && isTeamMemberId(it) }
+    if (!member && checkedPersonalScope) idTextOf(networkId) else null
 
 internal fun deletedPayoutKey(confirmed: String?, committed: String?): String? =
-    confirmed?.takeIf { isTeamMemberId(it) && it == committed }
+    idTextOf(confirmed)?.takeIf { it == idTextOf(committed) }

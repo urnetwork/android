@@ -1,5 +1,7 @@
 package com.bringyour.network.ui.settings
 
+import com.bringyour.network.ui.account.team.idTextOf
+
 /**
  * What a delete-account call did, decided from the SDK callback.
  *
@@ -41,9 +43,10 @@ sealed interface DeleteAccountOutcome {
                 return Failed(null)
             }
             if (resultHasError) {
-                val transfer = if (resultErrorCode == "last_team_owner" && !teamNetworkName.isNullOrBlank() &&
-                    teamNetworkId != null && com.bringyour.network.ui.account.team.isTeamMemberId(teamNetworkId)
-                ) OwnerTransfer(teamNetworkId, teamNetworkName) else null
+                val team = idTextOf(teamNetworkId)
+                val transfer = if (resultErrorCode == "last_team_owner" && !teamNetworkName.isNullOrBlank() && team != null) {
+                    OwnerTransfer(team, teamNetworkName)
+                } else null
                 return Failed(resultErrorMessage?.trim()?.takeIf { it.isNotEmpty() }, transfer)
             }
             return Deleted

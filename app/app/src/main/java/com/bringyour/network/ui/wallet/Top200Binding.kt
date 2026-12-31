@@ -83,7 +83,7 @@ object Top200Bindings {
     private val hex40Pattern = Regex("^0x[0-9a-fA-F]{40}$")
     private val hex64Pattern = Regex("^0x[0-9a-fA-F]{64}$")
     private val uuidPattern = Regex("^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
-    private val hex32IdPattern = Regex("^0x[0-9a-fA-F]{32}$")
+    private val hex32IdPattern = Regex("^(?:0x)?[0-9a-fA-F]{32}$")
     private val base64UrlPattern = Regex("^[A-Za-z0-9_-]*$")
 
     /**
@@ -92,7 +92,7 @@ object Top200Bindings {
      * integers whole JSON numbers >= 0 with netuid <= 65535, chain_id and
      * generation > 0 and valid_to_epoch >= valid_from_epoch; the coordinator
      * 0x + 40 hex; fleet_id, hotkey, client_key and commitment_hash 0x + 64
-     * hex; client_id a uuid or 0x + 32 hex. Hex case is not significant.
+     * hex; client_id a uuid, 32 hex or 0x + 32 hex. Hex case is not significant.
      */
     fun parse(text: String): Top200Binding? {
         val json = try {
@@ -227,10 +227,10 @@ object Top200Bindings {
         return Top200BindingCheck.Valid(text = trimmed, binding = binding)
     }
 
-    /** The 16 id bytes as 32 lowercase hex, from a uuid or 0x + 32 hex; else null. */
+    /** The 16 id bytes as 32 lowercase hex, from a uuid, 32 hex or 0x + 32 hex; else null. */
     fun clientIdHex(clientId: String): String? = when {
         uuidPattern.matches(clientId) -> clientId.replace("-", "").lowercase()
-        hex32IdPattern.matches(clientId) -> clientId.substring(2).lowercase()
+        hex32IdPattern.matches(clientId) -> clientId.takeLast(32).lowercase()
         else -> null
     }
 

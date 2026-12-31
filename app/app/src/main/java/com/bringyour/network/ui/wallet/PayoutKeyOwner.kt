@@ -3,7 +3,7 @@ package com.bringyour.network.ui.wallet
 import android.content.Context
 import com.bringyour.network.DeviceManager
 import com.bringyour.network.MainApplication
-import com.bringyour.network.ui.account.team.isTeamMemberId
+import com.bringyour.network.ui.account.team.idTextOf
 import com.bringyour.sdk.BittensorLocalKeyStore
 import com.bringyour.sdk.Sdk
 import java.lang.ref.WeakReference
@@ -21,11 +21,12 @@ internal class PayoutKeyOwner private constructor(
 ) {
     companion object {
         fun create(networkId: String?, userId: String?, current: () -> Boolean): PayoutKeyOwner? {
-            if (networkId == null || userId == null || !isTeamMemberId(networkId) || !isTeamMemberId(userId)) return null
-            val bytes = "urnetwork android payout owner v2\u0000$networkId\u0000$userId".toByteArray(Charsets.UTF_8)
+            val network = idTextOf(networkId) ?: return null
+            val user = idTextOf(userId) ?: return null
+            val bytes = "urnetwork android payout owner v2\u0000$network\u0000$user".toByteArray(Charsets.UTF_8)
             val name = MessageDigest.getInstance("SHA-256").digest(bytes)
                 .joinToString("") { (it.toInt() and 0xff).toString(16).padStart(2, '0') }
-            return PayoutKeyOwner(networkId, "v2.$name", current).takeIf { current() }
+            return PayoutKeyOwner(network, "v2.$name", current).takeIf { current() }
         }
 
         fun active(manager: DeviceManager): PayoutKeyOwner? {
@@ -43,7 +44,7 @@ internal class PayoutKeyOwner private constructor(
 
         fun active(context: Context, networkId: String): PayoutKeyOwner? {
             val app = context.applicationContext as? MainApplication ?: return null
-            return active(app.deviceManager)?.takeIf { it.networkId == networkId }
+            return active(app.deviceManager)?.takeIf { it.networkId == idTextOf(networkId) }
         }
     }
 }
@@ -53,7 +54,7 @@ internal class OwnerPayoutKeyStore(
     private val owner: PayoutKeyOwner,
     private val store: BittensorLocalKeyStore,
 ) : BittensorLocalKeyStore {
-    private fun active(networkId: String?): Boolean = networkId == owner.networkId && owner.current()
+    private fun active(networkId: String?): Boolean = idTextOf(networkId) == owner.networkId && owner.current()
 
     private fun <T> withOwner(networkId: String?, unavailable: T, block: (String) -> T): T {
         if (!active(networkId)) return unavailable

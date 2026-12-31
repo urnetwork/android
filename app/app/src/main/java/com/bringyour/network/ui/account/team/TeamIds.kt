@@ -1,9 +1,15 @@
 package com.bringyour.network.ui.account.team
 
-private val teamMemberId = Regex("[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}")
+private val idPattern = Regex("(?:[a-fA-F0-9]{32}|[a-fA-F0-9]{8}(?:-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12})")
+private val idParts = Regex("(.{8})(.{4})(.{4})(.{4})(.{12})")
 
-internal fun isTeamMemberId(value: String): Boolean =
-    value != "00000000-0000-0000-0000-000000000000" && teamMemberId.matches(value)
+/**
+ * An id's one text, lower case with dashes, from 32 hex digits or the dashed form in either case; null for anything
+ * else and for the zero id. Ids are compared and kept by it, so two spellings of one id are one.
+ */
+internal fun idTextOf(value: String?): String? =
+    value?.takeIf(idPattern::matches)?.replace("-", "")?.lowercase()?.takeIf { id -> id.any { it != '0' } }
+        ?.replace(idParts, "$1-$2-$3-$4-$5")
 
 internal data class TeamSafetyNumberSettings(val groups: Int, val groupSize: Int, val groupsPerLine: Int) {
     companion object {
