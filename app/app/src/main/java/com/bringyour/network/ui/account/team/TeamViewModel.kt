@@ -3,6 +3,7 @@ package com.bringyour.network.ui.account.team
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.referentialEqualityPolicy
 import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModel
@@ -152,7 +153,7 @@ internal class TeamViewModel @Inject constructor(
     }
 
     /** The people of the group whose page is open. */
-    var group by mutableStateOf<SidecarPage<*, SidecarTeamGroupViewController, TeamGroupUi>?>(null)
+    var group by mutableStateOf<SidecarPage<*, SidecarTeamGroupViewController, TeamGroupUi>?>(null, referentialEqualityPolicy())
         private set
 
     fun openGroup(roleKey: String) {
@@ -170,7 +171,7 @@ internal class TeamViewModel @Inject constructor(
     }
 
     /** The sheet that leaves the Team, while it is open: each opening has a controller of its own. */
-    var leaving by mutableStateOf<SidecarPage<*, SidecarTeamLeaveViewController, TeamLeaveUi>?>(null)
+    var leaving by mutableStateOf<SidecarPage<*, SidecarTeamLeaveViewController, TeamLeaveUi>?>(null, referentialEqualityPolicy())
         private set
 
     fun openLeaving() {
@@ -196,7 +197,7 @@ internal class TeamViewModel @Inject constructor(
      * asked for it (RepairSignIn), null for none. It is kept over a background: the
      * new secret is made on the provider's own page.
      */
-    var repair by mutableStateOf<TeamRepairViewController?>(null)
+    var repair by mutableStateOf<TeamRepairViewController?>(null, referentialEqualityPolicy())
         private set
 
     fun openRepair() {
