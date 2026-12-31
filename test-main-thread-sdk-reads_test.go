@@ -3243,11 +3243,13 @@ fun TidePage(ui: TideUi, notes: TideNoteList) {
 `,
 		}
 	}
-	const site = "list main/java/pages/TidePage.kt TidePage"
+	const page = "list main/java/pages/TidePage.kt TidePage"
+	// where no call is one of it, the walk stands as the function's own and not as the page's
+	const own = "list main/java/tides/TideWords.kt note"
 	for _, c := range []struct {
 		name    string
 		sources map[string]string
-		found   bool
+		called  bool
 	}{
 		{"its package", app("app.tides", "", "Text(note(notes).first())"), true},
 		{"an import", app("app.pages", "import app.tides.note", "Text(note(notes, short = true).first())"), true},
@@ -3259,9 +3261,9 @@ fun TidePage(ui: TideUi, notes: TideNoteList) {
 		{"a parameter it has not", app("app.tides", "", `note(ui.text, key = "tide")`), false},
 		{"more than it takes", app("app.tides", "", "note(ui.text, ui.short) { Dot() }"), false},
 	} {
-		want := []string{}
-		if c.found {
-			want = append(want, site)
+		want := []string{own}
+		if c.called {
+			want = []string{page}
 		}
 		if found := mainReadsFound(c.sources); !slices.Equal(found, want) {
 			t.Errorf("%s: found %q, want %q", c.name, found, want)

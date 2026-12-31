@@ -81,3 +81,10 @@ internal class OwnerPayoutKeyStore(
         if (active(networkId)) store.writeNote(owner.storageId, name, value)
     }
 }
+
+/**
+ * The phrase of [owner]'s key of the network, for what asks by the network alone (the Top 200 spot): [store] keeps it
+ * under the owner. With no owner it can't be said whether there is one.
+ */
+internal fun ownPayoutKeyPhrase(owner: PayoutKeyOwner?, networkId: String?, store: BittensorLocalKeyStore): String =
+    if (owner == null) Sdk.BittensorLocalKeyStoreUnavailable else OwnerPayoutKeyStore(owner, store).keyPhrase(networkId)
