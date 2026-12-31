@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bolt
 import androidx.compose.material.icons.filled.Key
@@ -22,6 +24,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -33,6 +38,9 @@ import androidx.compose.ui.input.pointer.pointerHoverIcon
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -40,6 +48,7 @@ import com.bringyour.network.R
 import com.bringyour.network.ui.components.ButtonStyle
 import com.bringyour.network.ui.components.FocusRingOutset
 import com.bringyour.network.ui.components.URButton
+import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.focusRing
 import com.bringyour.network.ui.kit.KitShape
 import com.bringyour.network.ui.kit.KitSpace
@@ -199,6 +208,24 @@ private fun LoginTile(method: LoginMethod, enabled: Boolean, modifier: Modifier)
             )
         }
     }
+}
+
+/**
+ * Why a sign-in didn't work, under the form. The buttons above fill a phone's
+ * screen, so the page moves to the line when it comes, and a screen reader
+ * says it.
+ */
+@Composable
+internal fun SignInErrorLine(error: String?, modifier: Modifier = Modifier) {
+    if (error.isNullOrEmpty()) return
+    val view = remember { BringIntoViewRequester() }
+    LaunchedEffect(error) {
+        // the line has its place with the next frame
+        withFrameNanos {}
+        view.bringIntoView()
+    }
+    Spacer(modifier = Modifier.height(KitSpace.l))
+    URInlineErrorText(error, modifier.bringIntoViewRequester(view).semantics { liveRegion = LiveRegionMode.Polite })
 }
 
 // ── the methods, with their store labels and glyphs ──────────────────────────

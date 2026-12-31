@@ -75,7 +75,6 @@ import com.bringyour.network.LoginRequest
 import com.bringyour.network.MainApplication
 import com.bringyour.network.R
 import com.bringyour.network.TAG
-import com.bringyour.network.ui.components.URInlineErrorText
 import com.bringyour.network.ui.components.overlays.WelcomeAnimatedOverlayLogin
 import com.solana.mobilewalletadapter.clientlib.ActivityResultSender
 import kotlinx.coroutines.launch
@@ -750,10 +749,7 @@ fun LoginInitialActions(
                 Text(stringResource(id = R.string.get_started), style = buttonTextStyle)
             }
 
-            if (!loginError.isNullOrEmpty()) {
-                Spacer(modifier = Modifier.height(KitSpace.l))
-                URInlineErrorText(loginError, Modifier.testTag("acceptance.password.discovery-error"))
-            }
+            SignInErrorLine(loginError, Modifier.testTag("acceptance.password.discovery-error"))
 
             TeamSignInSection()
 
