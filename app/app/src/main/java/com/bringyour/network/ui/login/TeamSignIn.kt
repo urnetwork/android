@@ -39,7 +39,6 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.Sdk
@@ -435,7 +434,7 @@ internal fun TeamSignInSectionContent(now: TeamLoginUi, onOpen: () -> Unit, onCa
     Column(Modifier.fillMaxWidth()) {
         Spacer(Modifier.height(KitSpace.l))
         URButton(onClick = onOpen, style = ButtonStyle.SECONDARY, enabled = !busy, isProcessing = busy, modifier = Modifier.testTag("team.sign-in.continue")) { style ->
-            Text(stringResource(R.string.team_sso_continue), style = style, color = if (busy) TextMuted else TextPrimary)
+            Text(stringResource(R.string.team_sso_continue), style = style)
         }
         teamLoginErrorText(now.errorId)?.let {
             Spacer(Modifier.height(KitSpace.s))

@@ -1,5 +1,6 @@
 package com.bringyour.network.ui.components
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -11,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.R
+import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.theme.TextMuted
 import kotlinx.coroutines.delay
 
@@ -42,7 +44,8 @@ fun StillWorkingText(
             stringResource(id = R.string.still_working),
             style = MaterialTheme.typography.bodySmall,
             color = TextMuted,
-            modifier = modifier,
+            // it stands right under the call's button
+            modifier = modifier.padding(top = KitSpace.s),
         )
     }
 }

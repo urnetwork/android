@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.sizeIn
@@ -74,7 +73,7 @@ fun AccountRootSubscription(
                     .fillMaxWidth()
                     .then(
                         if (loginMode == LoginMode.Guest) Modifier.heightIn(min = KitSpace.target)
-                        else Modifier.height(40.dp)
+                        else Modifier.heightIn(min = 40.dp)
                     ),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Bottom
@@ -98,6 +97,7 @@ fun AccountRootSubscription(
                             shownPlan = shownPlan,
                             retryPlan = retryPlan,
                             onPlanLabelTap = onPlanLabelTap,
+                            errorModifier = Modifier.weight(1f, fill = false),
                         )
                     }
                 }
