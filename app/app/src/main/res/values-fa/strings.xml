@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">برخی پوشه‌های %2$s روی %1$s می‌مانند. هیچ دستگاه باقی‌مانده‌ای نمی‌تواند بازشان کند یا منتقلشان کند.</string>
     <string name="storage_stays_lost_unnamed">دستگاه هیچ‌کس دیگر نمی‌تواند برخی پوشه‌ها را باز یا منتقل کند. آن‌ها نزد URnetwork می‌مانند.</string>
     <string name="storage_stays_lost_unnamed_device">دستگاه هیچ‌کس دیگر نمی‌تواند برخی پوشه‌ها را باز یا منتقل کند. آن‌ها روی %1$s می‌مانند.</string>
+    <string name="storage_stays_new_readers">برگردانده نمی‌شود تا هیچ فرد جدیدی نتواند آن را بخواند.</string>
     <string name="storage_stays_not_admin">فقط مدیرش می‌تواند آن را بیاورد.</string>
     <string name="storage_stays_other_member">مال شخص دیگری است. دستگاه او می‌آوردش.</string>
     <string name="storage_stays_people">آنچه فقط مالکش می‌تواند منتقل کند نزد URnetwork می‌ماند: رمزهای عبور، ایمیل، نشست‌ها و پوشه‌های %1$s. وقتی URnetwork را روی دستگاهی از خود باز کنند خودش دنبال می‌آید.</string>

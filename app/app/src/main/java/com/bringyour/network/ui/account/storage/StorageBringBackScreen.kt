@@ -251,7 +251,7 @@ private fun BackRow(row: StorageBackRow, waits: Boolean, busy: Boolean, actions:
             backState(row),
             if (row.asName.isEmpty()) null else stringResource(R.string.storage_back_as, pageName(row.asName)),
             // said before anything is chosen; the other reasons are for the end
-            if (row.stayedId == Sdk.SidecarStorageStaysGit || row.stayedId == Sdk.SidecarStorageStaysGitFile) storageStays(row.stayedId) else null,
+            if (row.stayedId in listOf(Sdk.SidecarStorageStaysNewReaders, Sdk.SidecarStorageStaysGit, Sdk.SidecarStorageStaysGitFile)) storageStays(row.stayedId) else null,
         ),
         enabled = row.canChoose,
         end = when {

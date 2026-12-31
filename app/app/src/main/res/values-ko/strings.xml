@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">%2$s의 일부 폴더는 %1$s에 남습니다. 남은 기기 중 어느 것도 열거나 옮길 수 없습니다.</string>
     <string name="storage_stays_lost_unnamed">일부 폴더는 이제 어떤 사람의 기기도 열거나 옮길 수 없습니다. URnetwork에 남습니다.</string>
     <string name="storage_stays_lost_unnamed_device">일부 폴더는 이제 어떤 사람의 기기도 열거나 옮길 수 없습니다. %1$s에 남습니다.</string>
+    <string name="storage_stays_new_readers">새로운 사람이 읽을 수 없도록 가져오지 않습니다.</string>
     <string name="storage_stays_not_admin">관리자만 가져올 수 있습니다.</string>
     <string name="storage_stays_other_member">다른 사람의 것입니다. 그 사람의 기기가 가져옵니다.</string>
     <string name="storage_stays_people">소유자만 옮길 수 있는 것은 URnetwork에 남습니다: %1$s의 비밀번호, 메일, 세션, 폴더. 그 사람들이 자기 기기에서 URnetwork를 열면 알아서 따라옵니다.</string>

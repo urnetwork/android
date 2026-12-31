@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">Algunas carpetas de %2$s se quedan en %1$s. Ningún dispositivo que quede puede abrirlas ni moverlas.</string>
     <string name="storage_stays_lost_unnamed">El dispositivo de ninguna persona puede ya abrir ni mover algunas carpetas. Se quedan en URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">El dispositivo de ninguna persona puede ya abrir ni mover algunas carpetas. Se quedan en %1$s.</string>
+    <string name="storage_stays_new_readers">Se queda fuera para que nadie nuevo pueda leerlo.</string>
     <string name="storage_stays_not_admin">Solo su administrador puede traerlo.</string>
     <string name="storage_stays_other_member">Es de otra persona. Lo trae su dispositivo.</string>
     <string name="storage_stays_people">Lo que solo puede mover su propietario se queda en URnetwork: contraseñas, correo, sesiones y carpetas de %1$s. Sigue solo cuando abran URnetwork en un dispositivo suyo.</string>

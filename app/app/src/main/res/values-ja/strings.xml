@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">%2$s の一部のフォルダは %1$s に残ります。残っているどのデバイスも、それを開くことも移すこともできません。</string>
     <string name="storage_stays_lost_unnamed">一部のフォルダは、どの人のデバイスも開くことや移すことができなくなりました。URnetwork に残ります。</string>
     <string name="storage_stays_lost_unnamed_device">一部のフォルダは、どの人のデバイスも開くことや移すことができなくなりました。%1$s に残ります。</string>
+    <string name="storage_stays_new_readers">新しい人が読めるようにならないよう、戻されません。</string>
     <string name="storage_stays_not_admin">取り込めるのは管理者だけです。</string>
     <string name="storage_stays_other_member">別の人のものです。その人のデバイスが取り込みます。</string>
     <string name="storage_stays_people">所有者だけが移せるものは URnetwork に残ります: %1$s のパスワード、メール、セッション、フォルダです。本人が自分のデバイスで URnetwork を開くと、自動的に後から移ります。</string>

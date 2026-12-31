@@ -69,6 +69,7 @@ internal fun storageStays(reasonId: String): String? = when (reasonId) {
     Sdk.SidecarStorageStaysOtherMember -> stringResource(R.string.storage_stays_other_member)
     Sdk.SidecarStorageStaysNotAdmin -> stringResource(R.string.storage_stays_not_admin)
     Sdk.SidecarStorageStaysReaders -> stringResource(R.string.storage_stays_readers)
+    Sdk.SidecarStorageStaysNewReaders -> stringResource(R.string.storage_stays_new_readers)
     Sdk.SidecarStorageStaysRules -> stringResource(R.string.storage_stays_rules)
     Sdk.SidecarStorageStaysDiffers -> stringResource(R.string.storage_stays_differs)
     Sdk.SidecarStorageStaysLeftOut -> stringResource(R.string.storage_stays_left_out)

@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">%2$s 的部分文件夹保留在 %1$s 上。剩下的设备都无法打开或移动它们。</string>
     <string name="storage_stays_lost_unnamed">已没有任何人的设备可以打开或移动某些文件夹。它们保留在 URnetwork。</string>
     <string name="storage_stays_lost_unnamed_device">已没有任何人的设备可以打开或移动某些文件夹。它们保留在 %1$s 上。</string>
+    <string name="storage_stays_new_readers">它不会被找回，这样就不会有新的人能读取它。</string>
     <string name="storage_stays_not_admin">只有它的管理员可以带过来。</string>
     <string name="storage_stays_other_member">它属于另一个人。由对方的设备带过来。</string>
     <string name="storage_stays_people">只有所有者才能移动的内容保留在 URnetwork：%1$s 的密码、邮件、会话和文件夹。对方在自己的某台设备上打开 URnetwork 后，它们会自行跟随过来。</string>

@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">Certains dossiers de %2$s restent sur %1$s. Aucun appareil restant ne peut les ouvrir ni les déplacer.</string>
     <string name="storage_stays_lost_unnamed">L’appareil d’aucune personne ne peut plus ouvrir ni déplacer certains dossiers. Ils restent chez URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">L’appareil d’aucune personne ne peut plus ouvrir ni déplacer certains dossiers. Ils restent sur %1$s.</string>
+    <string name="storage_stays_new_readers">Il reste en dehors pour qu’aucune nouvelle personne ne puisse le lire.</string>
     <string name="storage_stays_not_admin">Seul son administrateur peut l’apporter.</string>
     <string name="storage_stays_other_member">C’est à une autre personne. Son appareil l’apporte.</string>
     <string name="storage_stays_people">Ce que seul son propriétaire peut déplacer reste chez URnetwork : mots de passe, e-mails, sessions et dossiers de %1$s. Cela suit tout seul dès que ces personnes ouvrent URnetwork sur un appareil à elles.</string>

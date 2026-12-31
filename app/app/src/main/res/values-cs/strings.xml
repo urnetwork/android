@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">Některé složky uživatelů %2$s zůstávají na zařízení %1$s. Žádné zbývající zařízení je nemůže otevřít ani přesunout.</string>
     <string name="storage_stays_lost_unnamed">Zařízení žádné osoby už nemůže některé složky otevřít ani přesunout. Zůstávají u URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Zařízení žádné osoby už nemůže některé složky otevřít ani přesunout. Zůstávají na zařízení %1$s.</string>
+    <string name="storage_stays_new_readers">Nevrací se, aby to nemohl číst nikdo nový.</string>
     <string name="storage_stays_not_admin">Přenést to může jen jeho správce.</string>
     <string name="storage_stays_other_member">Patří to jiné osobě. Přenese to její zařízení.</string>
     <string name="storage_stays_people">To, co může přesunout jen vlastník, zůstává u URnetwork: hesla, pošta, relace a složky uživatelů %1$s. Přesune se to samo, jakmile otevřou URnetwork na některém ze svých zařízení.</string>

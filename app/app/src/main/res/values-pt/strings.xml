@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">Algumas pastas de %2$s ficam em %1$s. Nenhum dispositivo que resta as pode abrir ou mover.</string>
     <string name="storage_stays_lost_unnamed">Já nenhum dispositivo de uma pessoa pode abrir ou mover algumas pastas. Ficam na URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Já nenhum dispositivo de uma pessoa pode abrir ou mover algumas pastas. Ficam em %1$s.</string>
+    <string name="storage_stays_new_readers">Fica de fora para que ninguém novo o possa ler.</string>
     <string name="storage_stays_not_admin">Só o administrador o pode trazer.</string>
     <string name="storage_stays_other_member">É de outra pessoa. O dispositivo dela trá-lo.</string>
     <string name="storage_stays_people">O que só o proprietário pode mover fica na URnetwork: palavras-passe, correio, sessões e pastas de %1$s. Segue sozinho quando abrirem a URnetwork num dispositivo seu.</string>

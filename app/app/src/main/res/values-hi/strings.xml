@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">%2$s के कुछ फ़ोल्डर %1$s पर रहते हैं। बचा हुआ कोई डिवाइस उन्हें खोल या ले जा नहीं सकता।</string>
     <string name="storage_stays_lost_unnamed">अब किसी व्यक्ति का कोई डिवाइस कुछ फ़ोल्डर खोल या ले जा नहीं सकता। वे URnetwork के पास रहते हैं।</string>
     <string name="storage_stays_lost_unnamed_device">अब किसी व्यक्ति का कोई डिवाइस कुछ फ़ोल्डर खोल या ले जा नहीं सकता। वे %1$s पर रहते हैं।</string>
+    <string name="storage_stays_new_readers">इसे वापस नहीं लाया जाता, ताकि कोई नया व्यक्ति इसे न पढ़ सके।</string>
     <string name="storage_stays_not_admin">इसे सिर्फ़ इसका व्यवस्थापक ला सकता है।</string>
     <string name="storage_stays_other_member">यह किसी दूसरे व्यक्ति का है। उनका डिवाइस इसे लाता है।</string>
     <string name="storage_stays_people">जिसे सिर्फ़ उसका मालिक ले जा सकता है, वह URnetwork के पास रहता है: %1$s के पासवर्ड, मेल, सत्र और फ़ोल्डर। उनके अपने किसी डिवाइस पर URnetwork खोलने पर वह अपने आप पीछे आ जाता है।</string>

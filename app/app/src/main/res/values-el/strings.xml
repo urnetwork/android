@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">Ορισμένοι φάκελοι των χρηστών %2$s μένουν στη συσκευή %1$s. Καμία συσκευή που απομένει δεν μπορεί να τους ανοίξει ή να τους μεταφέρει.</string>
     <string name="storage_stays_lost_unnamed">Καμία συσκευή κανενός ατόμου δεν μπορεί πια να ανοίξει ή να μεταφέρει ορισμένους φακέλους. Μένουν στο URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Καμία συσκευή κανενός ατόμου δεν μπορεί πια να ανοίξει ή να μεταφέρει ορισμένους φακέλους. Μένουν στη συσκευή %1$s.</string>
+    <string name="storage_stays_new_readers">Μένει εκτός, ώστε να μην μπορεί να το διαβάσει κανείς νέος.</string>
     <string name="storage_stays_not_admin">Μόνο ο διαχειριστής του μπορεί να το φέρει.</string>
     <string name="storage_stays_other_member">Είναι άλλου ατόμου. Το φέρνει η δική του συσκευή.</string>
     <string name="storage_stays_people">Ό,τι μπορεί να μεταφέρει μόνο ο κάτοχός του μένει στο URnetwork: κωδικοί πρόσβασης, αλληλογραφία, συνεδρίες και φάκελοι των χρηστών %1$s. Ακολουθεί από μόνο του μόλις ανοίξουν το URnetwork σε δική τους συσκευή.</string>

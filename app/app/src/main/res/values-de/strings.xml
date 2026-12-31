@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">Einige Ordner von %2$s bleiben auf %1$s. Kein verbliebenes Gerät kann sie öffnen oder umziehen.</string>
     <string name="storage_stays_lost_unnamed">Kein Gerät einer Person kann einige Ordner noch öffnen oder umziehen. Sie bleiben bei URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Kein Gerät einer Person kann einige Ordner noch öffnen oder umziehen. Sie bleiben auf %1$s.</string>
+    <string name="storage_stays_new_readers">Es bleibt draußen, damit niemand Neues es lesen kann.</string>
     <string name="storage_stays_not_admin">Nur sein Admin kann es mitbringen.</string>
     <string name="storage_stays_other_member">Es gehört einer anderen Person. Ihr Gerät bringt es mit.</string>
     <string name="storage_stays_people">Was nur sein Inhaber umziehen kann, bleibt bei URnetwork: Passwörter, E-Mails, Sitzungen und Ordner von %1$s. Es folgt von selbst, sobald sie URnetwork auf einem ihrer Geräte öffnen.</string>
