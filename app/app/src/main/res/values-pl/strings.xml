@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">Niektóre foldery osób %2$s zostają na urządzeniu %1$s. Żadne pozostałe urządzenie nie może ich otworzyć ani przenieść.</string>
     <string name="storage_stays_lost_unnamed">Urządzenie żadnej osoby nie może już otworzyć ani przenieść niektórych folderów. Zostają w URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Urządzenie żadnej osoby nie może już otworzyć ani przenieść niektórych folderów. Zostają na urządzeniu %1$s.</string>
+    <string name="storage_stays_new_readers">Nie wraca, aby nikt nowy nie mógł tego przeczytać.</string>
     <string name="storage_stays_not_admin">Może to przenieść tylko jego administrator.</string>
     <string name="storage_stays_other_member">To należy do innej osoby. Przenosi to jej urządzenie.</string>
     <string name="storage_stays_people">To, co może przenieść tylko właściciel, zostaje w URnetwork: hasła, poczta, sesje i foldery osób %1$s. Trafi dalej samo, gdy otworzą URnetwork na swoim urządzeniu.</string>

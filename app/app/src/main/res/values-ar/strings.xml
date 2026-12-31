@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">تبقى بعض مجلدات %2$s على %1$s. لا يستطيع أي جهاز متبقٍ فتحها أو نقلها.</string>
     <string name="storage_stays_lost_unnamed">لم يعد بإمكان جهاز أي شخص فتح بعض المجلدات أو نقلها. تبقى لدى URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">لم يعد بإمكان جهاز أي شخص فتح بعض المجلدات أو نقلها. تبقى على %1$s.</string>
+    <string name="storage_stays_new_readers">لا يُسترجع، حتى لا يتمكن أي شخص جديد من قراءته.</string>
     <string name="storage_stays_not_admin">لا يمكن إلا لمشرفه إحضاره.</string>
     <string name="storage_stays_other_member">إنه يخص شخصًا آخر. جهازه يحضره.</string>
     <string name="storage_stays_people">ما لا يمكن إلا لمالكه نقله يبقى لدى URnetwork: كلمات المرور والبريد والجلسات والمجلدات الخاصة بـ %1$s. ويلحق من تلقاء نفسه عندما يفتحون URnetwork على جهاز لهم.</string>

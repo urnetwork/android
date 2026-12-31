@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">Некоторые папки (%2$s) остаются на %1$s. Ни одно из оставшихся устройств не может их открыть или перенести.</string>
     <string name="storage_stays_lost_unnamed">Ни одно устройство какого-либо человека больше не может открыть или перенести некоторые папки. Они остаются в URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Ни одно устройство какого-либо человека больше не может открыть или перенести некоторые папки. Они остаются на %1$s.</string>
+    <string name="storage_stays_new_readers">Это не возвращается, чтобы никто новый не мог это прочитать.</string>
     <string name="storage_stays_not_admin">Перенести это может только его администратор.</string>
     <string name="storage_stays_other_member">Это принадлежит другому человеку. Перенесёт это его устройство.</string>
     <string name="storage_stays_people">То, что может перенести только владелец, остаётся в URnetwork: пароли, почта, сеансы и папки (%1$s). Это перенесётся само, когда они откроют URnetwork на своём устройстве.</string>

@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">Một số thư mục của %2$s ở lại trên %1$s. Không thiết bị nào còn lại mở hay chuyển được.</string>
     <string name="storage_stays_lost_unnamed">Không thiết bị của người nào còn mở hay chuyển được một số thư mục. Chúng ở lại tại URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Không thiết bị của người nào còn mở hay chuyển được một số thư mục. Chúng ở lại trên %1$s.</string>
+    <string name="storage_stays_new_readers">Mục này không được đưa trở lại, để không có người mới nào đọc được.</string>
     <string name="storage_stays_not_admin">Chỉ quản trị viên của nó mới mang được.</string>
     <string name="storage_stays_other_member">Nó là của người khác. Thiết bị của họ sẽ mang.</string>
     <string name="storage_stays_people">Những gì chỉ chủ sở hữu chuyển được vẫn ở tại URnetwork: mật khẩu, thư, phiên và thư mục của %1$s. Chúng tự theo sang khi họ mở URnetwork trên một thiết bị của họ.</string>

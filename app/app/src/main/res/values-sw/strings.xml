@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">Baadhi ya folda za %2$s zinabaki kwenye %1$s. Hakuna kifaa kilichobaki kinachoweza kuzifungua au kuzihamisha.</string>
     <string name="storage_stays_lost_unnamed">Hakuna kifaa cha mtu yeyote kinachoweza tena kufungua au kuhamisha baadhi ya folda. Zinabaki kwa URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Hakuna kifaa cha mtu yeyote kinachoweza tena kufungua au kuhamisha baadhi ya folda. Zinabaki kwenye %1$s.</string>
+    <string name="storage_stays_new_readers">Hairudishwi, ili mtu mpya asiweze kuisoma.</string>
     <string name="storage_stays_not_admin">Msimamizi wake pekee anaweza kuileta.</string>
     <string name="storage_stays_other_member">Ni ya mtu mwingine. Kifaa chake kinaileta.</string>
     <string name="storage_stays_people">Kile ambacho mmiliki wake pekee anaweza kuhamisha kinabaki kwa URnetwork: manenosiri, barua pepe, vipindi na folda za %1$s. Kinafuata chenyewe wakifungua URnetwork kwenye kifaa chao.</string>

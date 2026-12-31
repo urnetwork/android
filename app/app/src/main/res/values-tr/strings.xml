@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">%2$s kullanıcılarının bazı klasörleri %1$s üzerinde kalıyor. Kalan hiçbir cihaz onları açamaz veya taşıyamaz.</string>
     <string name="storage_stays_lost_unnamed">Artık hiçbir kişinin cihazı bazı klasörleri açamıyor veya taşıyamıyor. Bunlar URnetwork\'te kalıyor.</string>
     <string name="storage_stays_lost_unnamed_device">Artık hiçbir kişinin cihazı bazı klasörleri açamıyor veya taşıyamıyor. Bunlar %1$s üzerinde kalıyor.</string>
+    <string name="storage_stays_new_readers">Yeni biri okuyamasın diye geri getirilmez.</string>
     <string name="storage_stays_not_admin">Onu yalnızca yöneticisi getirebilir.</string>
     <string name="storage_stays_other_member">Başka bir kişiye ait. Onu onun cihazı getirir.</string>
     <string name="storage_stays_people">Yalnızca sahibinin taşıyabildikleri URnetwork\'te kalır: %1$s kullanıcılarının şifreleri, e-postaları, oturumları ve klasörleri. Onlar kendi cihazlarından birinde URnetwork\'ü açtığında kendiliğinden gelir.</string>

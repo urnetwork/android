@@ -7392,6 +7392,7 @@
     <string name="storage_stays_lost_device">โฟลเดอร์บางรายการของ %2$s ยังอยู่บน %1$s ไม่มีอุปกรณ์ที่เหลืออยู่เครื่องใดเปิดหรือย้ายได้</string>
     <string name="storage_stays_lost_unnamed">ไม่มีอุปกรณ์ของบุคคลใดเปิดหรือย้ายโฟลเดอร์บางรายการได้อีกแล้ว โฟลเดอร์เหล่านั้นยังอยู่กับ URnetwork</string>
     <string name="storage_stays_lost_unnamed_device">ไม่มีอุปกรณ์ของบุคคลใดเปิดหรือย้ายโฟลเดอร์บางรายการได้อีกแล้ว โฟลเดอร์เหล่านั้นยังอยู่บน %1$s</string>
+    <string name="storage_stays_new_readers">สิ่งนี้ไม่ถูกนำกลับมา เพื่อไม่ให้คนใหม่อ่านได้</string>
     <string name="storage_stays_not_admin">มีเพียงผู้ดูแลระบบของสิ่งนี้เท่านั้นที่นำมาได้</string>
     <string name="storage_stays_other_member">เป็นของคนอื่น อุปกรณ์ของคนนั้นจะนำมา</string>
     <string name="storage_stays_people">สิ่งที่มีเพียงเจ้าของย้ายได้ยังอยู่กับ URnetwork: รหัสผ่าน อีเมล เซสชัน และโฟลเดอร์ของ %1$s จะตามมาเองเมื่อพวกเขาเปิด URnetwork บนอุปกรณ์ของตัวเอง</string>
