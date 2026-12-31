@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">上限に達すると、空きができるまで新しいファイル、メール、履歴は保存されません。閲覧と削除は引き続きできます。</string>
     <string name="storage_clash_changed">両方で変更されています</string>
     <string name="storage_clash_choice">選択</string>
+    <string name="storage_clash_git">このバージョンでは、Gitリポジトリの統合はまだできません</string>
     <string name="storage_clash_keep_both">両方を残す</string>
     <string name="storage_clash_keep_both_as">%1$s という名前で移動します</string>
     <string name="storage_clash_mismatch">届いた内容が送った内容と違います</string>
@@ -7383,12 +7384,15 @@
     <string name="storage_stays_devices_unnamed">あなた自身の一部のフォルダは、作成したデバイスで URnetwork を開くまで URnetwork に残ります。</string>
     <string name="storage_stays_devices_unnamed_device">あなた自身の一部のフォルダは、作成したデバイスで URnetwork を開くまで %1$s に残ります。</string>
     <string name="storage_stays_differs">そこにあるものと結合できません。</string>
+    <string name="storage_stays_git">このバージョンでは、Gitの履歴をまだ移せません。今の場所に残ります。</string>
+    <string name="storage_stays_git_file">このバージョンでは、Gitの履歴をまだ戻せません。Gitのファイルは書き出しに残ります。git clone で開けます。</string>
     <string name="storage_stays_keep_on">それまで %1$s の電源を入れたままにしてください。</string>
     <string name="storage_stays_left_out">あなたが除外しました。</string>
     <string name="storage_stays_lost">%1$s の一部のフォルダは URnetwork に残ります。残っているどのデバイスも、それを開くことも移すこともできません。</string>
     <string name="storage_stays_lost_device">%2$s の一部のフォルダは %1$s に残ります。残っているどのデバイスも、それを開くことも移すこともできません。</string>
     <string name="storage_stays_lost_unnamed">一部のフォルダは、どの人のデバイスも開くことや移すことができなくなりました。URnetwork に残ります。</string>
     <string name="storage_stays_lost_unnamed_device">一部のフォルダは、どの人のデバイスも開くことや移すことができなくなりました。%1$s に残ります。</string>
+    <string name="storage_stays_new_readers">新しい人が読めるようにならないよう、戻されません。</string>
     <string name="storage_stays_not_admin">取り込めるのは管理者だけです。</string>
     <string name="storage_stays_other_member">別の人のものです。その人のデバイスが取り込みます。</string>
     <string name="storage_stays_people">所有者だけが移せるものは URnetwork に残ります: %1$s のパスワード、メール、セッション、フォルダです。本人が自分のデバイスで URnetwork を開くと、自動的に後から移ります。</string>

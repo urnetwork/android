@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">Bij de limiet worden nieuwe bestanden, mail en geschiedenis pas bewaard als er ruimte is. Lezen en verwijderen werken gewoon.</string>
     <string name="storage_clash_changed">Op beide plaatsen gewijzigd</string>
     <string name="storage_clash_choice">Keuze</string>
+    <string name="storage_clash_git">Deze versie kan Git-repository’s nog niet samenvoegen</string>
     <string name="storage_clash_keep_both">Beide bewaren</string>
     <string name="storage_clash_keep_both_as">Komt over als %1$s</string>
     <string name="storage_clash_mismatch">Wat aankwam is niet wat verstuurd is</string>
@@ -7383,12 +7384,15 @@
     <string name="storage_stays_devices_unnamed">Sommige van je eigen mappen blijven bij URnetwork tot je URnetwork opent op het apparaat dat ze heeft gemaakt.</string>
     <string name="storage_stays_devices_unnamed_device">Sommige van je eigen mappen blijven op %1$s tot je URnetwork opent op het apparaat dat ze heeft gemaakt.</string>
     <string name="storage_stays_differs">Het kan niet worden samengevoegd met wat er al staat.</string>
+    <string name="storage_stays_git">Deze versie kan de Git-geschiedenis ervan nog niet overzetten. Het blijft waar het is.</string>
+    <string name="storage_stays_git_file">Deze versie kan de Git-geschiedenis nog niet terughalen. Het Git-bestand blijft in de export. Je kunt het openen met git clone.</string>
     <string name="storage_stays_keep_on">Houd %1$s tot dan aan.</string>
     <string name="storage_stays_left_out">Je hebt het weggelaten.</string>
     <string name="storage_stays_lost">Sommige mappen van %1$s blijven bij URnetwork. Geen overgebleven apparaat kan ze openen of verplaatsen.</string>
     <string name="storage_stays_lost_device">Sommige mappen van %2$s blijven op %1$s. Geen overgebleven apparaat kan ze openen of verplaatsen.</string>
     <string name="storage_stays_lost_unnamed">Van niemand kan een apparaat sommige mappen nog openen of verplaatsen. Ze blijven bij URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Van niemand kan een apparaat sommige mappen nog openen of verplaatsen. Ze blijven op %1$s.</string>
+    <string name="storage_stays_new_readers">Het blijft erbuiten, zodat geen nieuwe mensen het kunnen lezen.</string>
     <string name="storage_stays_not_admin">Alleen de beheerder ervan kan het overbrengen.</string>
     <string name="storage_stays_other_member">Het is van iemand anders. Het apparaat van die persoon brengt het over.</string>
     <string name="storage_stays_people">Wat alleen de eigenaar kan verplaatsen, blijft bij URnetwork: wachtwoorden, mail, sessies en mappen van %1$s. Het volgt vanzelf zodra zij URnetwork openen op een eigen apparaat.</string>

@@ -3,6 +3,9 @@ package com.bringyour.network.sidecar
 import android.os.Build
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyInfo
+import android.security.keystore.KeyProperties
 import android.view.KeyEvent
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -12,6 +15,7 @@ import com.bringyour.sdk.Sdk
 import java.math.BigInteger
 import java.security.KeyFactory
 import java.security.KeyPairGenerator
+import java.security.KeyStore
 import java.security.Signature
 import java.security.interfaces.ECPublicKey
 import java.security.spec.ECGenParameterSpec
@@ -24,6 +28,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeFalse
 import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
@@ -70,8 +75,21 @@ class PhonePresenceKeysDeviceTest {
         assertEquals(Sdk.SidecarPresenceKeyLost, keys.find(NAME))
     }
 
+    /** An emulator's, mostly: its key store is software alone, and §16.6 wants no weaker key than a chip's. */
+    @Test
+    fun aPhoneThatKeepsKeysInSoftwareAloneMakesNone() {
+        assumeFalse("this phone keeps keys in its hardware", keepsKeysInHardware())
+        shell("locksettings set-pin $PIN")
+        assertEquals(Sdk.SidecarPresenceKeyOk, keys.ready())
+        val made = keys.create(NAME)
+        assertEquals(Sdk.SidecarPresenceKeyUnsupported, made.statusId)
+        assertNull(made.value)
+        assertEquals(Sdk.SidecarPresenceKeyLost, keys.find(NAME))
+    }
+
     @Test
     fun aKeyAsksAtEachUseAndGoesWithTheLock() {
+        assumeTrue("this phone keeps keys in software alone", keepsKeysInHardware())
         shell("locksettings set-pin $PIN")
         assertEquals(Sdk.SidecarPresenceKeyOk, keys.ready())
         val made = keys.create(NAME)
@@ -104,6 +122,22 @@ class PhonePresenceKeysDeviceTest {
         // a new lock doesn't bring it back
         shell("locksettings set-pin $PIN")
         assertEquals(Sdk.SidecarPresenceKeyLost, keys.find(NAME))
+    }
+
+    /** Where the phone puts a plain key, asked for without the code under test. */
+    private fun keepsKeysInHardware(): Boolean {
+        val store = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
+        try {
+            val pair = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore").run {
+                initialize(KeyGenParameterSpec.Builder(PLAIN, KeyProperties.PURPOSE_SIGN).setDigests(KeyProperties.DIGEST_SHA256).build())
+                generateKeyPair()
+            }
+            val info = KeyFactory.getInstance(pair.private.algorithm, "AndroidKeyStore").getKeySpec(pair.private, KeyInfo::class.java)
+            @Suppress("DEPRECATION")
+            return info.isInsideSecureHardware
+        } finally {
+            store.deleteEntry(PLAIN)
+        }
     }
 
     /** Asks on a thread of its own, as Go does, and returns once the prompt is up. */
@@ -145,6 +179,7 @@ class PhonePresenceKeysDeviceTest {
 
     private companion object {
         const val NAME = "device-test"
+        const val PLAIN = "device-test-plain"
         const val PIN = "2468"
         const val TITLE = "Presence device test"
         const val ABOUT = "Signs a few bytes"

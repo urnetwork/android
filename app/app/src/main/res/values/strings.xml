@@ -6977,6 +6977,7 @@
     <string name="storage_cap_store_note">At the cap, new files, mail and history aren’t saved until there’s room. Reading and deleting still work.</string>
     <string name="storage_clash_changed">It changed in both places</string>
     <string name="storage_clash_choice">Choice</string>
+    <string name="storage_clash_git">This version can’t merge git repositories yet</string>
     <string name="storage_clash_keep_both">Keep both</string>
     <string name="storage_clash_keep_both_as">It comes over as %1$s</string>
     <string name="storage_clash_mismatch">What arrived isn’t what was sent</string>
@@ -7402,12 +7403,15 @@
     <string name="storage_stays_devices_unnamed">Some of your own folders stay with URnetwork until you open URnetwork on the device that made them.</string>
     <string name="storage_stays_devices_unnamed_device">Some of your own folders stay on %1$s until you open URnetwork on the device that made them.</string>
     <string name="storage_stays_differs">It can’t be combined with the one that’s there.</string>
+    <string name="storage_stays_git">This version can’t bring its git history over yet. It stays where it is.</string>
+    <string name="storage_stays_git_file">This version can’t bring git history back yet. The git file stays in the export. You can open it with git clone.</string>
     <string name="storage_stays_keep_on">Keep %1$s on until then.</string>
     <string name="storage_stays_left_out">You left it out.</string>
     <string name="storage_stays_lost">Some folders of %1$s stay with URnetwork. No device that’s left can open or move them.</string>
     <string name="storage_stays_lost_device">Some folders of %2$s stay on %1$s. No device that’s left can open or move them.</string>
     <string name="storage_stays_lost_unnamed">No person’s device can open or move some folders any more. They stay with URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">No person’s device can open or move some folders any more. They stay on %1$s.</string>
+    <string name="storage_stays_new_readers">It stays out so that nobody new can read it.</string>
     <string name="storage_stays_not_admin">Only its admin can bring it.</string>
     <string name="storage_stays_other_member">It’s another person’s. Their device brings it.</string>
     <string name="storage_stays_people">What only its owner can move stays with URnetwork: passwords, mail, sessions and folders of %1$s. It follows by itself once they open URnetwork on a device of theirs.</string>

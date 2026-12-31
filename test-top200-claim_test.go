@@ -161,9 +161,13 @@ func TestTop200ClaimKeyIsAnItemOfItsOwn(t *testing.T) {
 		`ANDROID_KEY_STORE = "AndroidKeyStore"`,
 		`out.fd.sync()`,
 		`Files.move(partial.toPath(), target)`,
-		// the phrase as its own store answers
-		`AndroidBittensorLocalKeyStore.shared(appContext).keyPhrase(networkId)`,
+		// the phrase as its own store answers whoever is signed in: that store keeps it under its owner, not the network
+		`owner = networkId?.let { PayoutKeyOwner.active(appContext, it) },`,
+		`store = AndroidBittensorLocalKeyStore.shared(appContext),`,
 	)
+	if strings.Contains(store, "keyPhrase(networkId)") {
+		t.Error("the spot asks for the payout key by the network alone, under which none is kept")
+	}
 	payoutKey := top200ClaimWallet(t, "AndroidBittensorLocalKeyStore.kt")
 	for _, name := range []string{"sn-fleet-hotkey", "network.ur.sn-fleet-hotkey."} {
 		if strings.Contains(payoutKey, name) {

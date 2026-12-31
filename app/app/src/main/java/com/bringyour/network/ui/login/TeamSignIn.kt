@@ -39,7 +39,6 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
 import com.bringyour.network.ui.theme.TextMuted
-import com.bringyour.network.ui.theme.TextPrimary
 import com.bringyour.sdk.Api
 import com.bringyour.sdk.NetworkSpace
 import com.bringyour.sdk.Sdk
@@ -314,10 +313,16 @@ internal class TeamSignIn(
         own?.invoke(null)
     }
 
-    private val repairing = MutableStateFlow<TeamRepairViewController?>(null)
+    /**
+     * A repair whose page is open. It is equal to itself alone: the binding calls any two
+     * controllers equal, and a flow then keeps the one before, which is closed.
+     */
+    class OpenRepair(val controller: TeamRepairViewController)
+
+    private val repairing = MutableStateFlow<OpenRepair?>(null)
 
     /** The page of an Owner's repair, null for none (TeamRepairPage). */
-    val repair: StateFlow<TeamRepairViewController?> = repairing.asStateFlow()
+    val repair: StateFlow<OpenRepair?> = repairing.asStateFlow()
 
     /**
      * A sign-in of the person's own was refused, since their Team takes only its
@@ -327,13 +332,13 @@ internal class TeamSignIn(
     fun ownWayRefused(api: Api?) {
         val opened = api?.teamRepair?.let { api.openTeamRepairViewController() } ?: return
         closeRepair()
-        repairing.value = opened
+        repairing.value = OpenRepair(opened)
     }
 
     fun closeRepair() {
         val opened = repairing.value ?: return
         repairing.value = null
-        opened.close()
+        opened.controller.close()
     }
 
     companion object {
@@ -429,7 +434,7 @@ internal fun TeamSignInSectionContent(now: TeamLoginUi, onOpen: () -> Unit, onCa
     Column(Modifier.fillMaxWidth()) {
         Spacer(Modifier.height(KitSpace.l))
         URButton(onClick = onOpen, style = ButtonStyle.SECONDARY, enabled = !busy, isProcessing = busy, modifier = Modifier.testTag("team.sign-in.continue")) { style ->
-            Text(stringResource(R.string.team_sso_continue), style = style, color = if (busy) TextMuted else TextPrimary)
+            Text(stringResource(R.string.team_sso_continue), style = style)
         }
         teamLoginErrorText(now.errorId)?.let {
             Spacer(Modifier.height(KitSpace.s))

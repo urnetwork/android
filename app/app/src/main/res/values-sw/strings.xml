@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">Kikomo kikifikiwa, faili, barua pepe na historia mpya hazihifadhiwi hadi kuwe na nafasi. Kusoma na kufuta bado kunafanya kazi.</string>
     <string name="storage_clash_changed">Imebadilika sehemu zote mbili</string>
     <string name="storage_clash_choice">Uamuzi</string>
+    <string name="storage_clash_git">Toleo hili bado haliwezi kuunganisha hazina za Git</string>
     <string name="storage_clash_keep_both">Weka zote mbili</string>
     <string name="storage_clash_keep_both_as">Itahamishwa kwa jina %1$s</string>
     <string name="storage_clash_mismatch">Kilichofika si kilichotumwa</string>
@@ -7383,12 +7384,15 @@
     <string name="storage_stays_devices_unnamed">Baadhi ya folda zako mwenyewe zinabaki kwa URnetwork hadi ufungue URnetwork kwenye kifaa kilichozitengeneza.</string>
     <string name="storage_stays_devices_unnamed_device">Baadhi ya folda zako mwenyewe zinabaki kwenye %1$s hadi ufungue URnetwork kwenye kifaa kilichozitengeneza.</string>
     <string name="storage_stays_differs">Haiwezi kuunganishwa na ile iliyoko huko.</string>
+    <string name="storage_stays_git">Toleo hili bado haliwezi kuleta historia yake ya Git. Inabaki ilipo.</string>
+    <string name="storage_stays_git_file">Toleo hili bado haliwezi kurudisha historia ya Git. Faili ya Git inabaki kwenye uhamishaji. Unaweza kuifungua kwa git clone.</string>
     <string name="storage_stays_keep_on">Acha %1$s kikiwa kimewashwa hadi wakati huo.</string>
     <string name="storage_stays_left_out">Uliiacha nje.</string>
     <string name="storage_stays_lost">Baadhi ya folda za %1$s zinabaki kwa URnetwork. Hakuna kifaa kilichobaki kinachoweza kuzifungua au kuzihamisha.</string>
     <string name="storage_stays_lost_device">Baadhi ya folda za %2$s zinabaki kwenye %1$s. Hakuna kifaa kilichobaki kinachoweza kuzifungua au kuzihamisha.</string>
     <string name="storage_stays_lost_unnamed">Hakuna kifaa cha mtu yeyote kinachoweza tena kufungua au kuhamisha baadhi ya folda. Zinabaki kwa URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Hakuna kifaa cha mtu yeyote kinachoweza tena kufungua au kuhamisha baadhi ya folda. Zinabaki kwenye %1$s.</string>
+    <string name="storage_stays_new_readers">Hairudishwi, ili mtu mpya asiweze kuisoma.</string>
     <string name="storage_stays_not_admin">Msimamizi wake pekee anaweza kuileta.</string>
     <string name="storage_stays_other_member">Ni ya mtu mwingine. Kifaa chake kinaileta.</string>
     <string name="storage_stays_people">Kile ambacho mmiliki wake pekee anaweza kuhamisha kinabaki kwa URnetwork: manenosiri, barua pepe, vipindi na folda za %1$s. Kinafuata chenyewe wakifungua URnetwork kwenye kifaa chao.</string>

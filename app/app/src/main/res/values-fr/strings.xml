@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">À la limite, les nouveaux fichiers, e-mails et historiques ne sont pas enregistrés tant qu’il n’y a pas de place. Lire et supprimer restent possibles.</string>
     <string name="storage_clash_changed">Modifié aux deux endroits</string>
     <string name="storage_clash_choice">Choix</string>
+    <string name="storage_clash_git">Cette version ne peut pas encore fusionner les dépôts Git</string>
     <string name="storage_clash_keep_both">Garder les deux</string>
     <string name="storage_clash_keep_both_as">Il arrive sous le nom %1$s</string>
     <string name="storage_clash_mismatch">Ce qui est arrivé n’est pas ce qui a été envoyé</string>
@@ -7383,12 +7384,15 @@
     <string name="storage_stays_devices_unnamed">Certains de vos propres dossiers restent chez URnetwork jusqu’à ce que vous ouvriez URnetwork sur l’appareil qui les a créés.</string>
     <string name="storage_stays_devices_unnamed_device">Certains de vos propres dossiers restent sur %1$s jusqu’à ce que vous ouvriez URnetwork sur l’appareil qui les a créés.</string>
     <string name="storage_stays_differs">Il ne peut pas être combiné avec celui qui y est.</string>
+    <string name="storage_stays_git">Cette version ne peut pas encore transférer son historique Git. Il reste où il est.</string>
+    <string name="storage_stays_git_file">Cette version ne peut pas encore restaurer l’historique Git. Le fichier Git reste dans l’export. Vous pouvez l’ouvrir avec git clone.</string>
     <string name="storage_stays_keep_on">Gardez %1$s allumé jusque-là.</string>
     <string name="storage_stays_left_out">Vous l’avez laissé de côté.</string>
     <string name="storage_stays_lost">Certains dossiers de %1$s restent chez URnetwork. Aucun appareil restant ne peut les ouvrir ni les déplacer.</string>
     <string name="storage_stays_lost_device">Certains dossiers de %2$s restent sur %1$s. Aucun appareil restant ne peut les ouvrir ni les déplacer.</string>
     <string name="storage_stays_lost_unnamed">L’appareil d’aucune personne ne peut plus ouvrir ni déplacer certains dossiers. Ils restent chez URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">L’appareil d’aucune personne ne peut plus ouvrir ni déplacer certains dossiers. Ils restent sur %1$s.</string>
+    <string name="storage_stays_new_readers">Il reste en dehors pour qu’aucune nouvelle personne ne puisse le lire.</string>
     <string name="storage_stays_not_admin">Seul son administrateur peut l’apporter.</string>
     <string name="storage_stays_other_member">C’est à une autre personne. Son appareil l’apporte.</string>
     <string name="storage_stays_people">Ce que seul son propriétaire peut déplacer reste chez URnetwork : mots de passe, e-mails, sessions et dossiers de %1$s. Cela suit tout seul dès que ces personnes ouvrent URnetwork sur un appareil à elles.</string>

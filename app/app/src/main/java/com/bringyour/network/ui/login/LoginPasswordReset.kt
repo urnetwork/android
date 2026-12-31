@@ -182,6 +182,8 @@ fun LoginPasswordReset(
             Column(
                 modifier = Modifier
                     .fillMaxHeight()
+                    // outside of the scroll: the page then ends above the keyboard and moves the field in use there
+                    .imePadding()
                     .verticalScroll(rememberScrollState())
                     .tabletForm()
                     .padding(top = KitSpace.l, start = KitSpace.l, bottom = 124.dp, end = KitSpace.l),
@@ -189,10 +191,7 @@ fun LoginPasswordReset(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
 
-                Column(
-                    modifier = Modifier
-                        .imePadding()
-                ) {
+                Column {
                     Text(
                         stringResource(id = R.string.forgot_password),
                         style = MaterialTheme.typography.headlineSmall

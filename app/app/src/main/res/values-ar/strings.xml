@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">عند بلوغ الحد، لا تُحفظ الملفات والرسائل والسجل الجديد حتى يتوفر مكان. تبقى القراءة والحذف ممكنين.</string>
     <string name="storage_clash_changed">تغيّر في المكانين</string>
     <string name="storage_clash_choice">القرار</string>
+    <string name="storage_clash_git">لا يمكن لهذا الإصدار دمج مستودعات Git بعد</string>
     <string name="storage_clash_keep_both">الاحتفاظ بكليهما</string>
     <string name="storage_clash_keep_both_as">يُنقل باسم %1$s</string>
     <string name="storage_clash_mismatch">ما وصل ليس ما أُرسل</string>
@@ -7383,12 +7384,15 @@
     <string name="storage_stays_devices_unnamed">تبقى بعض مجلداتك الخاصة لدى URnetwork حتى تفتح URnetwork على الجهاز الذي أنشأها.</string>
     <string name="storage_stays_devices_unnamed_device">تبقى بعض مجلداتك الخاصة على %1$s حتى تفتح URnetwork على الجهاز الذي أنشأها.</string>
     <string name="storage_stays_differs">لا يمكن دمجه مع الموجود هناك.</string>
+    <string name="storage_stays_git">لا يمكن لهذا الإصدار نقل سجل Git الخاص به بعد. يبقى في مكانه.</string>
+    <string name="storage_stays_git_file">لا يمكن لهذا الإصدار استعادة سجل Git بعد. يبقى ملف Git في النسخة المصدّرة. يمكنك فتحه باستخدام git clone.</string>
     <string name="storage_stays_keep_on">أبقِ %1$s مُشغّلًا حتى ذلك الحين.</string>
     <string name="storage_stays_left_out">تركته خارجًا.</string>
     <string name="storage_stays_lost">تبقى بعض مجلدات %1$s لدى URnetwork. لا يستطيع أي جهاز متبقٍ فتحها أو نقلها.</string>
     <string name="storage_stays_lost_device">تبقى بعض مجلدات %2$s على %1$s. لا يستطيع أي جهاز متبقٍ فتحها أو نقلها.</string>
     <string name="storage_stays_lost_unnamed">لم يعد بإمكان جهاز أي شخص فتح بعض المجلدات أو نقلها. تبقى لدى URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">لم يعد بإمكان جهاز أي شخص فتح بعض المجلدات أو نقلها. تبقى على %1$s.</string>
+    <string name="storage_stays_new_readers">لا يُسترجع، حتى لا يتمكن أي شخص جديد من قراءته.</string>
     <string name="storage_stays_not_admin">لا يمكن إلا لمشرفه إحضاره.</string>
     <string name="storage_stays_other_member">إنه يخص شخصًا آخر. جهازه يحضره.</string>
     <string name="storage_stays_people">ما لا يمكن إلا لمالكه نقله يبقى لدى URnetwork: كلمات المرور والبريد والجلسات والمجلدات الخاصة بـ %1$s. ويلحق من تلقاء نفسه عندما يفتحون URnetwork على جهاز لهم.</string>

@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">No limite, novos ficheiros, e-mails e histórico não são guardados até haver espaço. Ler e eliminar continuam a funcionar.</string>
     <string name="storage_clash_changed">Mudou nos dois sítios</string>
     <string name="storage_clash_choice">Escolha</string>
+    <string name="storage_clash_git">Esta versão ainda não consegue juntar repositórios Git</string>
     <string name="storage_clash_keep_both">Manter ambos</string>
     <string name="storage_clash_keep_both_as">Passa com o nome %1$s</string>
     <string name="storage_clash_mismatch">O que chegou não é o que foi enviado</string>
@@ -7383,12 +7384,15 @@
     <string name="storage_stays_devices_unnamed">Algumas pastas suas ficam na URnetwork até abrir a URnetwork no dispositivo que as criou.</string>
     <string name="storage_stays_devices_unnamed_device">Algumas pastas suas ficam em %1$s até abrir a URnetwork no dispositivo que as criou.</string>
     <string name="storage_stays_differs">Não pode ser combinado com o que lá está.</string>
+    <string name="storage_stays_git">Esta versão ainda não consegue trazer o histórico Git dele. Fica onde está.</string>
+    <string name="storage_stays_git_file">Esta versão ainda não consegue recuperar o histórico Git. O ficheiro Git fica na exportação. Pode abri-lo com git clone.</string>
     <string name="storage_stays_keep_on">Mantenha %1$s ligado até lá.</string>
     <string name="storage_stays_left_out">Deixou-o de fora.</string>
     <string name="storage_stays_lost">Algumas pastas de %1$s ficam na URnetwork. Nenhum dispositivo que resta as pode abrir ou mover.</string>
     <string name="storage_stays_lost_device">Algumas pastas de %2$s ficam em %1$s. Nenhum dispositivo que resta as pode abrir ou mover.</string>
     <string name="storage_stays_lost_unnamed">Já nenhum dispositivo de uma pessoa pode abrir ou mover algumas pastas. Ficam na URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Já nenhum dispositivo de uma pessoa pode abrir ou mover algumas pastas. Ficam em %1$s.</string>
+    <string name="storage_stays_new_readers">Fica de fora para que ninguém novo o possa ler.</string>
     <string name="storage_stays_not_admin">Só o administrador o pode trazer.</string>
     <string name="storage_stays_other_member">É de outra pessoa. O dispositivo dela trá-lo.</string>
     <string name="storage_stays_people">O que só o proprietário pode mover fica na URnetwork: palavras-passe, correio, sessões e pastas de %1$s. Segue sozinho quando abrirem a URnetwork num dispositivo seu.</string>

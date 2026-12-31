@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">Po osiągnięciu limitu nowe pliki, poczta i historia nie są zapisywane, dopóki nie będzie miejsca. Czytanie i usuwanie nadal działa.</string>
     <string name="storage_clash_changed">Zmieniono w obu miejscach</string>
     <string name="storage_clash_choice">Wybór</string>
+    <string name="storage_clash_git">Ta wersja nie potrafi jeszcze scalać repozytoriów Git</string>
     <string name="storage_clash_keep_both">Zachowaj oba</string>
     <string name="storage_clash_keep_both_as">Przejdzie pod nazwą %1$s</string>
     <string name="storage_clash_mismatch">To, co dotarło, nie jest tym, co wysłano</string>
@@ -7383,12 +7384,15 @@
     <string name="storage_stays_devices_unnamed">Część Twoich własnych folderów zostaje w URnetwork, dopóki nie otworzysz URnetwork na urządzeniu, które je utworzyło.</string>
     <string name="storage_stays_devices_unnamed_device">Część Twoich własnych folderów zostaje na urządzeniu %1$s, dopóki nie otworzysz URnetwork na urządzeniu, które je utworzyło.</string>
     <string name="storage_stays_differs">Nie można tego połączyć z tym, co już tam jest.</string>
+    <string name="storage_stays_git">Ta wersja nie potrafi jeszcze przenieść jego historii Git. Zostaje tam, gdzie jest.</string>
+    <string name="storage_stays_git_file">Ta wersja nie potrafi jeszcze przywrócić historii Git. Plik Git zostaje w eksporcie. Możesz go otworzyć za pomocą git clone.</string>
     <string name="storage_stays_keep_on">Do tego czasu nie wyłączaj urządzenia %1$s.</string>
     <string name="storage_stays_left_out">Pominięto to na Twoje życzenie.</string>
     <string name="storage_stays_lost">Niektóre foldery osób %1$s zostają w URnetwork. Żadne pozostałe urządzenie nie może ich otworzyć ani przenieść.</string>
     <string name="storage_stays_lost_device">Niektóre foldery osób %2$s zostają na urządzeniu %1$s. Żadne pozostałe urządzenie nie może ich otworzyć ani przenieść.</string>
     <string name="storage_stays_lost_unnamed">Urządzenie żadnej osoby nie może już otworzyć ani przenieść niektórych folderów. Zostają w URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Urządzenie żadnej osoby nie może już otworzyć ani przenieść niektórych folderów. Zostają na urządzeniu %1$s.</string>
+    <string name="storage_stays_new_readers">Nie wraca, aby nikt nowy nie mógł tego przeczytać.</string>
     <string name="storage_stays_not_admin">Może to przenieść tylko jego administrator.</string>
     <string name="storage_stays_other_member">To należy do innej osoby. Przenosi to jej urządzenie.</string>
     <string name="storage_stays_people">To, co może przenieść tylko właściciel, zostaje w URnetwork: hasła, poczta, sesje i foldery osób %1$s. Trafi dalej samo, gdy otworzą URnetwork na swoim urządzeniu.</string>

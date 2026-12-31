@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">Při dosažení limitu se nové soubory, pošta a historie neuloží, dokud nebude místo. Číst a mazat jde dál.</string>
     <string name="storage_clash_changed">Změnilo se na obou místech</string>
     <string name="storage_clash_choice">Rozhodnutí</string>
+    <string name="storage_clash_git">Tato verze zatím neumí sloučit repozitáře Git</string>
     <string name="storage_clash_keep_both">Ponechat obojí</string>
     <string name="storage_clash_keep_both_as">Přesune se pod názvem %1$s</string>
     <string name="storage_clash_mismatch">To, co dorazilo, není to, co bylo odesláno</string>
@@ -7383,12 +7384,15 @@
     <string name="storage_stays_devices_unnamed">Některé vaše vlastní složky zůstávají u URnetwork, dokud neotevřete URnetwork na zařízení, které je vytvořilo.</string>
     <string name="storage_stays_devices_unnamed_device">Některé vaše vlastní složky zůstávají na zařízení %1$s, dokud neotevřete URnetwork na zařízení, které je vytvořilo.</string>
     <string name="storage_stays_differs">Nedá se to spojit s tím, co už tam je.</string>
+    <string name="storage_stays_git">Tato verze zatím neumí přenést jeho historii Gitu. Zůstává tam, kde je.</string>
+    <string name="storage_stays_git_file">Tato verze zatím neumí vrátit historii Gitu. Soubor Git zůstává v exportu. Otevřete ho pomocí git clone.</string>
     <string name="storage_stays_keep_on">Do té doby nechte zařízení %1$s zapnuté.</string>
     <string name="storage_stays_left_out">Toto jste vynechali.</string>
     <string name="storage_stays_lost">Některé složky uživatelů %1$s zůstávají u URnetwork. Žádné zbývající zařízení je nemůže otevřít ani přesunout.</string>
     <string name="storage_stays_lost_device">Některé složky uživatelů %2$s zůstávají na zařízení %1$s. Žádné zbývající zařízení je nemůže otevřít ani přesunout.</string>
     <string name="storage_stays_lost_unnamed">Zařízení žádné osoby už nemůže některé složky otevřít ani přesunout. Zůstávají u URnetwork.</string>
     <string name="storage_stays_lost_unnamed_device">Zařízení žádné osoby už nemůže některé složky otevřít ani přesunout. Zůstávají na zařízení %1$s.</string>
+    <string name="storage_stays_new_readers">Nevrací se, aby to nemohl číst nikdo nový.</string>
     <string name="storage_stays_not_admin">Přenést to může jen jeho správce.</string>
     <string name="storage_stays_other_member">Patří to jiné osobě. Přenese to její zařízení.</string>
     <string name="storage_stays_people">To, co může přesunout jen vlastník, zůstává u URnetwork: hesla, pošta, relace a složky uživatelů %1$s. Přesune se to samo, jakmile otevřou URnetwork na některém ze svých zařízení.</string>

@@ -220,6 +220,35 @@ class KitStyleTest {
         assertEquals(emptyList<String>(), found)
     }
 
+    /**
+     * A page with fields ends above the keyboard: its room for the keyboard stands outside of its scroll. Inside, the
+     * page only grows longer, and the field in use stays where it is, behind the keyboard (the sign-in page's email
+     * field, seen on Android 15).
+     */
+    @Test
+    fun theKeyboardsRoomIsOutsideOfThePagesScroll() {
+        val found = appSources().filter { file ->
+            val code = file.readLines().filterNot { it.trimStart().startsWith("//") }.joinToString("\n")
+            val scroll = code.indexOf(".verticalScroll(")
+            0 <= scroll && scroll < code.indexOf(".imePadding()")
+        }.map { it.name }.toList()
+        assertEquals(emptyList<String>(), found)
+    }
+
+    /**
+     * A button that can't be pressed dims as a whole. A label that takes a grey of its own there is dimmed twice, and
+     * was gone from the sign-in sheets' buttons.
+     */
+    @Test
+    fun aButtonsLabelHasNoOtherColorWhenItIsOff() {
+        val own = Regex("""Text\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*?style = (?:buttonTextStyle|style),\s*color = if \(""")
+        val found = appSources().filter { own.containsMatchIn(it.readText()) }.map { it.name }.toList()
+        assertEquals(emptyList<String>(), found)
+    }
+
+    private fun appSources(): Sequence<File> = listOf("main", "google", "cryptoPay", "ungoogle", "solana_dapp").asSequence()
+        .flatMap { set -> moduleFile("src/main").resolveSibling(set).walk().filter { it.extension == "kt" } }
+
     // the module's directory, or one above it, as the other source checks find it
     private fun moduleFile(path: String): File =
         listOf("", "app/", "app/app/").map { File(it + path) }.first { it.exists() }

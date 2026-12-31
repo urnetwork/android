@@ -6958,6 +6958,7 @@
     <string name="storage_cap_store_note">한도에 이르면 공간이 생길 때까지 새 파일, 메일, 기록이 저장되지 않습니다. 읽기와 삭제는 계속됩니다.</string>
     <string name="storage_clash_changed">양쪽에서 변경되었습니다</string>
     <string name="storage_clash_choice">선택</string>
+    <string name="storage_clash_git">이 버전에서는 아직 Git 저장소를 병합할 수 없습니다</string>
     <string name="storage_clash_keep_both">둘 다 유지</string>
     <string name="storage_clash_keep_both_as">%1$s(이)라는 이름으로 옮겨집니다</string>
     <string name="storage_clash_mismatch">도착한 내용이 보낸 내용과 다릅니다</string>
@@ -7383,12 +7384,15 @@
     <string name="storage_stays_devices_unnamed">내 폴더 중 일부는 그 폴더를 만든 기기에서 URnetwork를 열 때까지 URnetwork에 남습니다.</string>
     <string name="storage_stays_devices_unnamed_device">내 폴더 중 일부는 그 폴더를 만든 기기에서 URnetwork를 열 때까지 %1$s에 남습니다.</string>
     <string name="storage_stays_differs">거기에 있는 것과 합칠 수 없습니다.</string>
+    <string name="storage_stays_git">이 버전에서는 아직 Git 기록을 옮길 수 없습니다. 지금 있는 곳에 그대로 남습니다.</string>
+    <string name="storage_stays_git_file">이 버전에서는 아직 Git 기록을 되돌릴 수 없습니다. Git 파일은 내보낸 파일에 남습니다. git clone으로 열 수 있습니다.</string>
     <string name="storage_stays_keep_on">그때까지 %1$s을(를) 켜 두세요.</string>
     <string name="storage_stays_left_out">내가 제외했습니다.</string>
     <string name="storage_stays_lost">%1$s의 일부 폴더는 URnetwork에 남습니다. 남은 기기 중 어느 것도 열거나 옮길 수 없습니다.</string>
     <string name="storage_stays_lost_device">%2$s의 일부 폴더는 %1$s에 남습니다. 남은 기기 중 어느 것도 열거나 옮길 수 없습니다.</string>
     <string name="storage_stays_lost_unnamed">일부 폴더는 이제 어떤 사람의 기기도 열거나 옮길 수 없습니다. URnetwork에 남습니다.</string>
     <string name="storage_stays_lost_unnamed_device">일부 폴더는 이제 어떤 사람의 기기도 열거나 옮길 수 없습니다. %1$s에 남습니다.</string>
+    <string name="storage_stays_new_readers">새로운 사람이 읽을 수 없도록 가져오지 않습니다.</string>
     <string name="storage_stays_not_admin">관리자만 가져올 수 있습니다.</string>
     <string name="storage_stays_other_member">다른 사람의 것입니다. 그 사람의 기기가 가져옵니다.</string>
     <string name="storage_stays_people">소유자만 옮길 수 있는 것은 URnetwork에 남습니다: %1$s의 비밀번호, 메일, 세션, 폴더. 그 사람들이 자기 기기에서 URnetwork를 열면 알아서 따라옵니다.</string>

@@ -181,10 +181,11 @@ internal fun CreateNetworkInstantContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                // outside of the scroll: the page then ends above the keyboard and moves the field in use there
+                .imePadding()
                 .verticalScroll(rememberScrollState())
                 .padding(innerPadding)
-                .padding(KitSpace.l)
-                .imePadding(),
+                .padding(KitSpace.l),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

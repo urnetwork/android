@@ -251,6 +251,30 @@ class StoragePagesFixtureTest {
         compose.onNode(hasText("Bring back", substring = true) and hasClickAction()).assertIsNotEnabled()
     }
 
+    /** What can't come back says why before anything is chosen, by a row without a tick, and again at the end. */
+    @Test
+    fun whatCantComeBackSaysWhy() {
+        val rows = listOf(
+            choose.rows.first(),
+            StorageBackRow("g", Sdk.SidecarStorageBroughtRepositories, "code", Sdk.SidecarStorageBringBackMissing, 1, stayedId = Sdk.SidecarStorageStaysGitFile),
+            StorageBackRow("h", Sdk.SidecarStorageBroughtRepositories, "site", Sdk.SidecarStorageBringBackMissing, 1, stayedId = Sdk.SidecarStorageStaysGit),
+            StorageBackRow("i", Sdk.SidecarStorageBroughtRepositories, "books", Sdk.SidecarStorageBringBackMissing, 1, stayedId = Sdk.SidecarStorageStaysNewReaders),
+        )
+        var ui by mutableStateOf(choose.copy(rows = rows))
+        draw { StorageBringBackFrame(ui, SidecarHostState.Online, TypedCode(), wordsWrong = false, backActions) {} }
+        val said = { compose.onAllNodesWithText(words(R.string.storage_stays_git_file), substring = true).assertCountEquals(1) }
+        said()
+        compose.onAllNodesWithText(words(R.string.storage_stays_git), substring = true).assertCountEquals(1)
+        has(words(R.string.storage_stays_new_readers))
+        // all, and the one that can come
+        compose.onAllNodes(isToggleable()).assertCountEquals(2)
+        change { ui = ui.copy(stateId = Sdk.SidecarStorageBringBackDone, canDone = true) }
+        said()
+        has(words(R.string.storage_stays_new_readers))
+        // nobody was asked here
+        hasNot(words(R.string.storage_stays_readers))
+    }
+
     /** A copy with more than the storage in use is brought back from beside the picker, and only where this device has one. */
     @Test
     fun whatAFullCopyHasComesBackWithoutAPicker() {
