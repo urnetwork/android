@@ -1,7 +1,16 @@
 package com.bringyour.network.screenshots
 
 import android.app.Application
+import android.os.Handler
+import android.os.Looper
+import android.view.View
+import android.view.ViewGroup
+import android.view.inspector.WindowInspector
+import androidx.compose.runtime.snapshots.ObserverHandle
+import androidx.compose.runtime.snapshots.Snapshot
+import androidx.compose.ui.platform.ViewRootForTest
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.core.view.children
 import androidx.test.core.app.ApplicationProvider
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.ui.theme.DarkURColors
@@ -50,6 +59,27 @@ abstract class ScreenshotTest {
         URTheme.colors = if (System.getenv("SCREENSHOTS_LIGHT") == null) DarkURColors else LightURColors
     }
 
+    private lateinit var placing: ObserverHandle
+
+    /**
+     * A text field changes where its text stands each time it is measured, and
+     * is placed again for that. A phone does it in its next frame, and rests.
+     * The test's clock asks for a layout of the whole window instead, in which
+     * a dialog's window is measured twice, once narrower: the text changes
+     * again, and it never rests. So what waits to be placed after a change is
+     * placed here first. DialogAtRestDeviceTest counts on a phone.
+     */
+    @Before
+    fun placeAsAPhoneDoes() {
+        val main = Handler(Looper.getMainLooper())
+        placing = Snapshot.registerApplyObserver { _, _ ->
+            main.post { WindowInspector.getGlobalWindowViews().forEach { window -> window.composeRoots().forEach { it.measureAndLayoutForTest() } } }
+        }
+    }
+
+    @After
+    fun stopPlacing() = placing.dispose()
+
     @Before
     fun createViewModels() {
         viewModels = ScreenshotViewModels(ApplicationProvider.getApplicationContext())
@@ -63,3 +93,8 @@ abstract class ScreenshotTest {
 
 /** The host of a phone where the sidecar couldn't be set up, as without a connection: trying again can help. */
 internal fun cannotRun(retry: () -> Unit) = SidecarHostState.Unavailable(SidecarHostState.UNAVAILABLE_ENROLL_REFUSED, retry = retry)
+
+private fun View.composeRoots(): Sequence<ViewRootForTest> = sequence {
+    (this@composeRoots as? ViewRootForTest)?.let { yield(it) }
+    (this@composeRoots as? ViewGroup)?.children?.forEach { yieldAll(it.composeRoots()) }
+}
