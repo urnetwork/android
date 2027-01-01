@@ -1737,7 +1737,6 @@
     <string name="bridge_enclave_stop_title">Dừng vùng bảo mật này?</string>
     <string name="bridge_enclave_stopped">Đã dừng</string>
     <string name="bridge_enclave_tier">Mức riêng tư của người bán này đang tắt. Hãy chọn người bán khác hoặc bật lại mức đó.</string>
-    <string name="bridge_enclave_waits">Đang chờ bạn phê duyệt trên một thiết bị khác của bạn.</string>
     <string name="bridge_endpoints">Điểm cuối</string>
     <string name="bridge_field_full">Danh sách này đã đầy.</string>
     <string name="bridge_field_held">Đã có trong danh sách.</string>
@@ -2494,7 +2493,6 @@
     <string name="burner_unflag">Bỏ cờ</string>
     <string name="burner_unread_mark">Chưa đọc</string>
     <string name="burner_unreadable">Một số thư không đọc được trên thiết bị này.</string>
-    <string name="burner_waiting">Đang chờ phê duyệt trên thiết bị khác</string>
     <string name="burner_waiting_address_line">Địa chỉ chưa được tạo. Sau khi bạn phê duyệt ở đó, hãy thử lại.</string>
     <string name="burner_waiting_line">Chưa có gì được gửi. Sau khi phê duyệt ở đó, hãy gửi lại.</string>
     <string name="burner_write">Viết thư của bạn</string>

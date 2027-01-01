@@ -1737,7 +1737,6 @@
     <string name="bridge_enclave_stop_title">Остановить этот анклав?</string>
     <string name="bridge_enclave_stopped">Остановлен</string>
     <string name="bridge_enclave_tier">Уровень конфиденциальности этого продавца отключён. Выберите другого продавца или снова включите этот уровень.</string>
-    <string name="bridge_enclave_waits">Ждёт вашего одобрения на другом вашем устройстве.</string>
     <string name="bridge_endpoints">Конечные точки</string>
     <string name="bridge_field_full">Этот список заполнен.</string>
     <string name="bridge_field_held">Уже есть в списке.</string>
@@ -2494,7 +2493,6 @@
     <string name="burner_unflag">Снять флажок</string>
     <string name="burner_unread_mark">Не прочитано</string>
     <string name="burner_unreadable">Часть писем нельзя прочитать на этом устройстве.</string>
-    <string name="burner_waiting">Ожидает одобрения на другом устройстве</string>
     <string name="burner_waiting_address_line">Адрес ещё не создан. После одобрения на том устройстве попробуйте снова.</string>
     <string name="burner_waiting_line">Пока ничего не отправлено. Одобрите там и отправьте снова.</string>
     <string name="burner_write">Напишите письмо</string>

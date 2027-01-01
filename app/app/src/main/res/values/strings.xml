@@ -1740,7 +1740,6 @@
     <string name="bridge_enclave_stop_title">Stop this enclave?</string>
     <string name="bridge_enclave_stopped">Stopped</string>
     <string name="bridge_enclave_tier">This seller’s privacy tier is off. Choose another seller, or turn the tier on again.</string>
-    <string name="bridge_enclave_waits">Waiting for your approval on another of your devices.</string>
     <string name="bridge_endpoints">Endpoints</string>
     <string name="bridge_field_full">This list is full.</string>
     <string name="bridge_field_held">Already in the list.</string>
@@ -2498,7 +2497,6 @@
     <string name="burner_unflag">Remove flag</string>
     <string name="burner_unread_mark">Unread</string>
     <string name="burner_unreadable">Some mail here can’t be read on this device.</string>
-    <string name="burner_waiting">Waiting for approval on another device</string>
     <string name="burner_waiting_address_line">The address isn’t created yet. After you approve it there, try again.</string>
     <string name="burner_waiting_line">Nothing was sent yet. After you approve it there, send it again.</string>
     <string name="burner_write">Write your message</string>

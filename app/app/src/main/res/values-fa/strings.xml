@@ -1737,7 +1737,6 @@
     <string name="bridge_enclave_stop_title">این محفظه متوقف شود؟</string>
     <string name="bridge_enclave_stopped">متوقف‌شده</string>
     <string name="bridge_enclave_tier">سطح حریم خصوصی این فروشنده خاموش است. فروشنده دیگری انتخاب کنید یا آن سطح را دوباره روشن کنید.</string>
-    <string name="bridge_enclave_waits">منتظر تأیید شما در یکی دیگر از دستگاه‌هایتان است.</string>
     <string name="bridge_endpoints">نقاط پایانی</string>
     <string name="bridge_field_full">این فهرست پر است.</string>
     <string name="bridge_field_held">از قبل در فهرست است.</string>
@@ -2494,7 +2493,6 @@
     <string name="burner_unflag">برداشتن پرچم</string>
     <string name="burner_unread_mark">خوانده‌نشده</string>
     <string name="burner_unreadable">برخی نامه‌ها در این دستگاه خوانده نمی‌شوند.</string>
-    <string name="burner_waiting">در انتظار تأیید روی دستگاهی دیگر</string>
     <string name="burner_waiting_address_line">این نشانی هنوز ایجاد نشده است. پس از تأیید آنجا، دوباره امتحان کنید.</string>
     <string name="burner_waiting_line">هنوز چیزی فرستاده نشده است. پس از تأیید آنجا، دوباره بفرستید.</string>
     <string name="burner_write">پیام خود را بنویسید</string>

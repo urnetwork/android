@@ -1737,7 +1737,6 @@
     <string name="bridge_enclave_stop_title">Parar este enclave?</string>
     <string name="bridge_enclave_stopped">Parado</string>
     <string name="bridge_enclave_tier">O nível de privacidade deste vendedor está desativado. Escolha outro vendedor ou volte a ativar o nível.</string>
-    <string name="bridge_enclave_waits">A aguardar a sua aprovação noutro dos seus dispositivos.</string>
     <string name="bridge_endpoints">Pontos de extremidade</string>
     <string name="bridge_field_full">Esta lista está cheia.</string>
     <string name="bridge_field_held">Já está na lista.</string>
@@ -2494,7 +2493,6 @@
     <string name="burner_unflag">Remover sinalização</string>
     <string name="burner_unread_mark">Não lido</string>
     <string name="burner_unreadable">Algum correio não pode ser lido neste dispositivo.</string>
-    <string name="burner_waiting">À espera de aprovação noutro dispositivo</string>
     <string name="burner_waiting_address_line">O endereço ainda não foi criado. Depois de o aprovar lá, tente novamente.</string>
     <string name="burner_waiting_line">Ainda nada foi enviado. Depois de aprovar lá, envie novamente.</string>
     <string name="burner_write">Escreva a sua mensagem</string>

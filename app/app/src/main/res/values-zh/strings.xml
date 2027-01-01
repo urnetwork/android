@@ -1737,7 +1737,6 @@
     <string name="bridge_enclave_stop_title">要停止这个飞地吗？</string>
     <string name="bridge_enclave_stopped">已停止</string>
     <string name="bridge_enclave_tier">这个卖家的隐私级别已关闭。请选择其他卖家，或重新打开该级别。</string>
-    <string name="bridge_enclave_waits">正在等待你在另一台设备上批准。</string>
     <string name="bridge_endpoints">端点</string>
     <string name="bridge_field_full">此列表已满。</string>
     <string name="bridge_field_held">已在列表中。</string>
@@ -2494,7 +2493,6 @@
     <string name="burner_unflag">移除旗标</string>
     <string name="burner_unread_mark">未读</string>
     <string name="burner_unreadable">部分邮件无法在此设备上读取。</string>
-    <string name="burner_waiting">正在等待另一台设备批准</string>
     <string name="burner_waiting_address_line">地址尚未创建。在那台设备上批准后，请重试。</string>
     <string name="burner_waiting_line">尚未发送任何内容。在那台设备上批准后，请重新发送。</string>
     <string name="burner_write">写邮件</string>

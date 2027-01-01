@@ -1737,7 +1737,6 @@
     <string name="bridge_enclave_stop_title">Bu enklav durdurulsun mu?</string>
     <string name="bridge_enclave_stopped">Durduruldu</string>
     <string name="bridge_enclave_tier">Bu satıcının gizlilik düzeyi kapalı. Başka bir satıcı seçin veya düzeyi yeniden açın.</string>
-    <string name="bridge_enclave_waits">Başka bir cihazınızda onayınızı bekliyor.</string>
     <string name="bridge_endpoints">Uç noktalar</string>
     <string name="bridge_field_full">Bu liste dolu.</string>
     <string name="bridge_field_held">Zaten listede.</string>
@@ -2494,7 +2493,6 @@
     <string name="burner_unflag">Bayrağı kaldır</string>
     <string name="burner_unread_mark">Okunmadı</string>
     <string name="burner_unreadable">Bazı postalar bu cihazda okunamıyor.</string>
-    <string name="burner_waiting">Başka bir cihazda onay bekleniyor</string>
     <string name="burner_waiting_address_line">Adres henüz oluşturulmadı. Orada onayladıktan sonra yeniden deneyin.</string>
     <string name="burner_waiting_line">Henüz bir şey gönderilmedi. Orada onayladıktan sonra yeniden gönderin.</string>
     <string name="burner_write">İletinizi yazın</string>

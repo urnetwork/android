@@ -1737,7 +1737,6 @@
     <string name="bridge_enclave_stop_title">Zastavit tuto enklávu?</string>
     <string name="bridge_enclave_stopped">Zastavená</string>
     <string name="bridge_enclave_tier">Úroveň soukromí tohoto prodejce je vypnutá. Vyberte jiného prodejce, nebo úroveň znovu zapněte.</string>
-    <string name="bridge_enclave_waits">Čeká na schválení na jiném z vašich zařízení.</string>
     <string name="bridge_endpoints">Koncové body</string>
     <string name="bridge_field_full">Tento seznam je plný.</string>
     <string name="bridge_field_held">Už je v seznamu.</string>
@@ -2494,7 +2493,6 @@
     <string name="burner_unflag">Odebrat vlaječku</string>
     <string name="burner_unread_mark">Nepřečteno</string>
     <string name="burner_unreadable">Část pošty nelze na tomto zařízení přečíst.</string>
-    <string name="burner_waiting">Čeká se na schválení na jiném zařízení</string>
     <string name="burner_waiting_address_line">Adresa zatím není vytvořená. Až to tam schválíte, zkuste to znovu.</string>
     <string name="burner_waiting_line">Zatím se nic neodeslalo. Až to tam schválíte, odešlete zprávu znovu.</string>
     <string name="burner_write">Napište zprávu</string>
