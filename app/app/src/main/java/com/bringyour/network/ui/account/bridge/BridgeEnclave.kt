@@ -346,7 +346,7 @@ internal fun ColumnScope.BridgeNewEnclave(new: BridgeNewEnclaveUi, onMake: (vers
         )
         when {
             waiting -> {
-                KitNote(stringResource(R.string.bridge_enclave_waits))
+                KitNote(stringResource(R.string.publish_name_asking))
                 KitButton(KitAction(stringResource(R.string.cancel), onClick = onCancel), KitWeight.Text)
             }
             new.stateId == Sdk.SidecarBridgeMakeFailed -> KitNote(stringResource(R.string.compute_launch_failed))
