@@ -1823,7 +1823,8 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * The sdk's own startup, on the startup thread (applicationStartup): the
      * memory profile rate, the log directory (gomobile's load), the earlier
-     * processes' crashes and exit reasons, the process memory limit and DNS preset catalog,
+     * processes' crashes and exit reasons, the preference files the published
+     * device asks for, the process memory limit and DNS preset catalog,
      * the network country, the network space manager and the bundled space.
      * It reads and writes nothing the main thread reads before
      * initializeApplicationState: the provider's fields are volatile and the
@@ -1897,6 +1898,8 @@ class MainApplication : Application(), Configuration.Provider {
         // the lines (see ProcessExitDiagnostics).
         logProcessExitReasons(applicationContext, activityManager, diagnosticLog)
         crashReports?.addNativeCrashes(applicationContext, activityManager)
+
+        readStartupPreferences()
 
         // Publish the applied limit so DeviceLocal uses the full allowance
         // without exceeding the memory-class clamp on smaller devices.
@@ -1994,6 +1997,19 @@ class MainApplication : Application(), Configuration.Provider {
                     " -> ${bundleIdentity.hostName}/${bundleIdentity.envName}",
             )
         }
+    }
+
+    /**
+     * Reads the preference files that the published device asks for on the main
+     * thread: the provide pause, a system stop and whether the tile is placed.
+     * The first read of a file waits for the disk; the values stay in memory
+     * from then on. Startup thread, so after the unlock and before anything
+     * the startup publishes; each can be read from any thread.
+     */
+    private fun readStartupPreferences() {
+        providePauseState.powerMode.value
+        vpnSystemStop.stopped
+        QuickConnectTileService.isAdded(this)
     }
 
     /**
