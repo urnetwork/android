@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">Bạn đã để nó ở đây vì những người có thể đọc nó.</string>
     <string name="storage_stays_rules">Quy tắc của mạng bạn không cho phép.</string>
     <string name="storage_stays_unfinished">Một thiết bị khác chưa bao giờ hoàn tất nó ở đây.</string>
+    <string name="storage_stays_unknown">Phiên bản này không thể giải thích vì sao mục này bị bỏ qua.</string>
     <string name="storage_stays_until">URnetwork xóa những gì còn ở đó vào %1$s.</string>
     <string name="storage_sync_offline">%1$s đang ngoại tuyến</string>
     <string name="storage_unread">Không thể đọc bộ nhớ của bạn.</string>

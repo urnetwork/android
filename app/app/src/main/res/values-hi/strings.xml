@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">इसे कौन पढ़ सकता था, इस कारण आपने इसे यहीं छोड़ा।</string>
     <string name="storage_stays_rules">आपके नेटवर्क के नियम इसकी अनुमति नहीं देते।</string>
     <string name="storage_stays_unfinished">किसी दूसरे डिवाइस ने इसे यहाँ कभी पूरा नहीं किया।</string>
+    <string name="storage_stays_unknown">यह वर्शन नहीं बता सकता कि इसे क्यों छोड़ दिया गया।</string>
     <string name="storage_stays_until">URnetwork वहाँ जो अब भी है उसे %1$s को डिलीट कर देता है।</string>
     <string name="storage_sync_offline">%1$s ऑफ़लाइन है</string>
     <string name="storage_unread">आपका स्टोरेज पढ़ा नहीं जा सका।</string>

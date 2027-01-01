@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">Το αφήσατε εδώ λόγω του ποιος θα μπορούσε να το διαβάσει.</string>
     <string name="storage_stays_rules">Οι κανόνες του δικτύου σας δεν το επιτρέπουν.</string>
     <string name="storage_stays_unfinished">Άλλη συσκευή δεν το ολοκλήρωσε ποτέ εδώ.</string>
+    <string name="storage_stays_unknown">Αυτή η έκδοση δεν μπορεί να εξηγήσει γιατί το στοιχείο έμεινε εκτός.</string>
     <string name="storage_stays_until">Το URnetwork διαγράφει ό,τι είναι ακόμη εκεί στις %1$s.</string>
     <string name="storage_sync_offline">Το %1$s είναι εκτός σύνδεσης</string>
     <string name="storage_unread">Δεν ήταν δυνατή η ανάγνωση του χώρου αποθήκευσής σας.</string>

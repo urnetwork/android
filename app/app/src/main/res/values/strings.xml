@@ -7422,6 +7422,7 @@
     <string name="storage_stays_readers">You left it here because of who could read it.</string>
     <string name="storage_stays_rules">Your network’s rules don’t allow it.</string>
     <string name="storage_stays_unfinished">Another device never finished it here.</string>
+    <string name="storage_stays_unknown">This version can’t explain why it stayed out.</string>
     <string name="storage_stays_until">URnetwork deletes what’s still there on %1$s.</string>
     <string name="storage_sync_offline">%1$s is offline</string>
     <string name="storage_unread">Your storage couldn’t be read.</string>

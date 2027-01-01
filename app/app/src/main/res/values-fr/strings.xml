@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">Vous l’avez laissé ici à cause de qui pouvait le lire.</string>
     <string name="storage_stays_rules">Les règles de votre réseau ne le permettent pas.</string>
     <string name="storage_stays_unfinished">Un autre appareil ne l’a jamais terminé ici.</string>
+    <string name="storage_stays_unknown">Cette version ne peut pas expliquer pourquoi cet élément a été écarté.</string>
     <string name="storage_stays_until">URnetwork supprime ce qui s’y trouve encore le %1$s.</string>
     <string name="storage_sync_offline">%1$s est hors ligne</string>
     <string name="storage_unread">Impossible de lire votre stockage.</string>

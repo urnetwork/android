@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">Je hebt het hier gelaten vanwege wie het kon lezen.</string>
     <string name="storage_stays_rules">De regels van je netwerk staan het niet toe.</string>
     <string name="storage_stays_unfinished">Een ander apparaat heeft het hier nooit voltooid.</string>
+    <string name="storage_stays_unknown">Deze versie kan niet uitleggen waarom dit onderdeel is overgeslagen.</string>
     <string name="storage_stays_until">URnetwork verwijdert op %1$s wat er dan nog staat.</string>
     <string name="storage_sync_offline">%1$s is offline</string>
     <string name="storage_unread">Je opslag kon niet worden gelezen.</string>

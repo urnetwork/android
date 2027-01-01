@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">Uliiacha hapa kwa sababu ya nani angeweza kuisoma.</string>
     <string name="storage_stays_rules">Sheria za mtandao wako haziruhusu.</string>
     <string name="storage_stays_unfinished">Kifaa kingine hakikuikamilisha hapa kamwe.</string>
+    <string name="storage_stays_unknown">Toleo hili haliwezi kueleza kwa nini kipengee hiki kiliachwa.</string>
     <string name="storage_stays_until">URnetwork hufuta kile ambacho bado kiko huko tarehe %1$s.</string>
     <string name="storage_sync_offline">%1$s haiko mtandaoni</string>
     <string name="storage_unread">Hifadhi yako haikuweza kusomwa.</string>

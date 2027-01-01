@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">誰が読めるかを理由に、あなたがここに残しました。</string>
     <string name="storage_stays_rules">ネットワークのルールで許可されていません。</string>
     <string name="storage_stays_unfinished">別のデバイスがここで完了しませんでした。</string>
+    <string name="storage_stays_unknown">このバージョンでは、除外された理由を表示できません。</string>
     <string name="storage_stays_until">URnetwork は、そこに残っているものを %1$s に削除します。</string>
     <string name="storage_sync_offline">%1$s はオフラインです</string>
     <string name="storage_unread">ストレージを読み取れませんでした。</string>

@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">Onu kimin okuyabileceği nedeniyle burada bıraktınız.</string>
     <string name="storage_stays_rules">Ağınızın kuralları buna izin vermiyor.</string>
     <string name="storage_stays_unfinished">Başka bir cihaz onu burada hiç tamamlamadı.</string>
+    <string name="storage_stays_unknown">Bu sürüm, bu öğenin neden atlandığını açıklayamıyor.</string>
     <string name="storage_stays_until">URnetwork orada hâlâ duranları %1$s tarihinde siler.</string>
     <string name="storage_sync_offline">%1$s çevrimdışı</string>
     <string name="storage_unread">Depolamanız okunamadı.</string>

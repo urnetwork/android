@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">آن را به‌خاطر کسانی که می‌توانستند بخوانندش اینجا گذاشتید.</string>
     <string name="storage_stays_rules">قوانین شبکهٔ شما اجازه نمی‌دهد.</string>
     <string name="storage_stays_unfinished">دستگاه دیگری هرگز آن را اینجا تمام نکرد.</string>
+    <string name="storage_stays_unknown">این نسخه نمی‌تواند توضیح دهد چرا این مورد کنار گذاشته شد.</string>
     <string name="storage_stays_until">URnetwork آنچه هنوز آنجاست را در %1$s حذف می‌کند.</string>
     <string name="storage_sync_offline">%1$s آفلاین است</string>
     <string name="storage_unread">فضای ذخیره‌سازی شما خوانده نشد.</string>

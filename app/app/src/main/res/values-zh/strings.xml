@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">因为可读取它的人的问题，你将它留在了这里。</string>
     <string name="storage_stays_rules">你网络的规则不允许。</string>
     <string name="storage_stays_unfinished">另一台设备一直未在这里完成它。</string>
+    <string name="storage_stays_unknown">此版本无法说明为什么跳过了此项。</string>
     <string name="storage_stays_until">URnetwork 将于 %1$s 删除仍在那里的内容。</string>
     <string name="storage_sync_offline">%1$s 离线</string>
     <string name="storage_unread">无法读取你的存储。</string>

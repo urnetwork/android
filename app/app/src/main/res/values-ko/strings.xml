@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">누가 읽을 수 있는지 때문에 내가 여기에 남겨 두었습니다.</string>
     <string name="storage_stays_rules">네트워크 규칙에서 허용하지 않습니다.</string>
     <string name="storage_stays_unfinished">다른 기기가 여기에서 끝내지 못했습니다.</string>
+    <string name="storage_stays_unknown">이 버전에서는 이 항목이 제외된 이유를 설명할 수 없어요.</string>
     <string name="storage_stays_until">URnetwork는 거기에 남은 것을 %1$s에 삭제합니다.</string>
     <string name="storage_sync_offline">%1$s 오프라인</string>
     <string name="storage_unread">저장 공간을 읽을 수 없습니다.</string>

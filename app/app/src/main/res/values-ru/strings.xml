@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">Вы оставили это здесь из-за того, кто мог бы это читать.</string>
     <string name="storage_stays_rules">Правила вашей сети это не разрешают.</string>
     <string name="storage_stays_unfinished">Другое устройство так и не закончило это здесь.</string>
+    <string name="storage_stays_unknown">Эта версия не может объяснить, почему элемент был пропущен.</string>
     <string name="storage_stays_until">URnetwork удалит то, что там ещё остаётся, %1$s.</string>
     <string name="storage_sync_offline">%1$s не в сети</string>
     <string name="storage_unread">Не удалось прочитать хранилище.</string>

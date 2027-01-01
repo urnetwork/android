@@ -7403,6 +7403,7 @@
     <string name="storage_stays_readers">Nechali jste to tady kvůli tomu, kdo by to mohl číst.</string>
     <string name="storage_stays_rules">Pravidla vaší sítě to nedovolují.</string>
     <string name="storage_stays_unfinished">Jiné zařízení to tady nikdy nedokončilo.</string>
+    <string name="storage_stays_unknown">Tato verze nedokáže vysvětlit, proč se položka vynechala.</string>
     <string name="storage_stays_until">URnetwork smaže to, co tam ještě je, %1$s.</string>
     <string name="storage_sync_offline">%1$s je offline</string>
     <string name="storage_unread">Úložiště se nepodařilo načíst.</string>
