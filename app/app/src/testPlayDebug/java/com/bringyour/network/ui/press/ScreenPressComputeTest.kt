@@ -69,7 +69,7 @@ class ScreenPressComputeTest : ScreenPressTest() {
         val purchaser = PlanPurchaser("play") { plan, _ -> calls += "purchase $plan" }
         compose.setContent {
             URNetworkTheme {
-                PlanPicker(presentation, selected, { selected = it }, purchaser, upgradeInProgress = false, surface = "account", experiment = "" to "", freeTrialDays = 0)
+                PlanPicker(presentation, selected, { selected = it }, purchaser, upgradeInProgress = false, surface = "account", experiment = "" to "", freeTrialDays = 0, trialNoteKey = "", skipTrialButton = { _, _ -> "" })
                 failure?.let { PurchaseErrorDialog(it, retry = { calls += "again" }, dismiss = { failure = null }) }
             }
         }
