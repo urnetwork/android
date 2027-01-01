@@ -192,8 +192,8 @@ internal class BotRunCalls(private val pages: BotRunPages) : BotRunActions, BotR
         requests?.acknowledge(key, disclosure.textVersion, disclosure.textRevision, disclosure.locale) ?: Unit
     override fun setAlwaysWait(plan: String, wait: Boolean) = requests?.setAlwaysWait(plan, wait) ?: Unit
 
-    fun decide(approval: BotApproval, approve: Boolean) =
-        pages.approvals.controller?.decide(approval.key, approval.version, if (approve) "approve" else "deny") ?: Unit
+    fun decide(approval: BotApproval, decision: String) =
+        pages.approvals.controller?.decide(approval.key, approval.version, decision) ?: Unit
 
     override fun send(key: String, revision: Long) = pages.deliveries.controller?.send(key, revision) ?: Unit
     override fun refuse(key: String, revision: Long) = pages.deliveries.controller?.refuse(key, revision) ?: Unit

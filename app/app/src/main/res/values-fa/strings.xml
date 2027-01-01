@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">دستگاهی با بازیابی افزوده شد</string>
     <string name="approval_kind_recovery_window">بازیابی آغاز شد</string>
     <string name="approval_kind_revocation_proposal">حذف دستگاه به امضای شما نیاز دارد</string>
+    <string name="approval_mail_send_one">فقط همین ایمیل را بفرست</string>
     <string name="approval_more_below">ادامه در پایین</string>
     <string name="approval_note_act_done">%1$s دقیقاً همین کار را پیش از ادامهٔ نشست در اینجا انجام داده است (%2$s). اگر تأیید کنید، دوباره انجام می‌شود.</string>
     <string name="approval_note_act_done_similar">%1$s کاری از این نوع را پیش از ادامهٔ نشست در اینجا انجام داده است (%2$s). شاید این همان کار باشد. اگر تأیید کنید، ممکن است دو بار انجام شود.</string>
@@ -7402,6 +7403,7 @@
     <string name="storage_stays_readers">آن را به‌خاطر کسانی که می‌توانستند بخوانندش اینجا گذاشتید.</string>
     <string name="storage_stays_rules">قوانین شبکهٔ شما اجازه نمی‌دهد.</string>
     <string name="storage_stays_unfinished">دستگاه دیگری هرگز آن را اینجا تمام نکرد.</string>
+    <string name="storage_stays_unknown">این نسخه نمی‌تواند توضیح دهد چرا این مورد کنار گذاشته شد.</string>
     <string name="storage_stays_until">URnetwork آنچه هنوز آنجاست را در %1$s حذف می‌کند.</string>
     <string name="storage_sync_offline">%1$s آفلاین است</string>
     <string name="storage_unread">فضای ذخیره‌سازی شما خوانده نشد.</string>

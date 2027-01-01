@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Appareil ajouté par récupération</string>
     <string name="approval_kind_recovery_window">Récupération lancée</string>
     <string name="approval_kind_revocation_proposal">Le retrait d’un appareil attend votre signature</string>
+    <string name="approval_mail_send_one">Envoyer seulement cet e-mail</string>
     <string name="approval_more_below">Suite ci-dessous</string>
     <string name="approval_note_act_done">%1$s a déjà effectué exactement cette action (%2$s), avant que la session se poursuive ici. Si vous l’approuvez, elle aura lieu de nouveau.</string>
     <string name="approval_note_act_done_similar">%1$s a déjà effectué une action de ce type (%2$s), avant que la session se poursuive ici. Il s’agit peut-être de la même. Si vous l’approuvez, elle peut avoir lieu deux fois.</string>
@@ -7402,6 +7403,7 @@
     <string name="storage_stays_readers">Vous l’avez laissé ici à cause de qui pouvait le lire.</string>
     <string name="storage_stays_rules">Les règles de votre réseau ne le permettent pas.</string>
     <string name="storage_stays_unfinished">Un autre appareil ne l’a jamais terminé ici.</string>
+    <string name="storage_stays_unknown">Cette version ne peut pas expliquer pourquoi cet élément a été écarté.</string>
     <string name="storage_stays_until">URnetwork supprime ce qui s’y trouve encore le %1$s.</string>
     <string name="storage_sync_offline">%1$s est hors ligne</string>
     <string name="storage_unread">Impossible de lire votre stockage.</string>

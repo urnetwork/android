@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">เพิ่มอุปกรณ์ผ่านการกู้คืน</string>
     <string name="approval_kind_recovery_window">เริ่มการกู้คืนแล้ว</string>
     <string name="approval_kind_revocation_proposal">การนำอุปกรณ์ออกต้องใช้ลายเซ็นของคุณ</string>
+    <string name="approval_mail_send_one">ส่งเฉพาะอีเมลนี้</string>
     <string name="approval_more_below">มีต่อด้านล่าง</string>
     <string name="approval_note_act_done">%1$s ดำเนินการเดียวกันนี้ทุกประการไปแล้ว (%2$s) ก่อนที่เซสชันจะดำเนินต่อที่นี่ หากคุณอนุมัติ การดำเนินการนี้จะเกิดขึ้นอีกครั้ง</string>
     <string name="approval_note_act_done_similar">%1$s ดำเนินการประเภทนี้ไปแล้ว (%2$s) ก่อนที่เซสชันจะดำเนินต่อที่นี่ นี่อาจเป็นการดำเนินการเดียวกัน หากคุณอนุมัติ การดำเนินการนี้อาจเกิดขึ้นสองครั้ง</string>
@@ -7402,6 +7403,7 @@
     <string name="storage_stays_readers">คุณเว้นไว้ที่นี่เพราะคนที่อ่านได้</string>
     <string name="storage_stays_rules">กฎของเครือข่ายคุณไม่อนุญาต</string>
     <string name="storage_stays_unfinished">อุปกรณ์อื่นยังทำสิ่งนี้ที่นี่ไม่เสร็จ</string>
+    <string name="storage_stays_unknown">เวอร์ชันนี้ไม่สามารถอธิบายได้ว่าทำไมจึงข้ามรายการนี้</string>
     <string name="storage_stays_until">URnetwork จะลบสิ่งที่ยังอยู่ที่นั่นในวันที่ %1$s</string>
     <string name="storage_sync_offline">%1$s ออฟไลน์</string>
     <string name="storage_unread">อ่านพื้นที่จัดเก็บของคุณไม่ได้</string>

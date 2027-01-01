@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">أُضيف جهاز عبر الاسترداد</string>
     <string name="approval_kind_recovery_window">بدأ الاسترداد</string>
     <string name="approval_kind_revocation_proposal">إزالة جهاز تحتاج إلى توقيعك</string>
+    <string name="approval_mail_send_one">إرسال هذه الرسالة فقط</string>
     <string name="approval_more_below">المزيد في الأسفل</string>
     <string name="approval_note_act_done">نفّذ %1$s هذا الإجراء بعينه من قبل (%2$s)، قبل متابعة الجلسة هنا. إذا وافقت، فسيحدث مرة أخرى.</string>
     <string name="approval_note_act_done_similar">نفّذ %1$s إجراءً من هذا النوع من قبل (%2$s)، قبل متابعة الجلسة هنا. قد يكون هذا هو الإجراء نفسه. إذا وافقت، فقد يحدث مرتين.</string>
@@ -7402,6 +7403,7 @@
     <string name="storage_stays_readers">تركته هنا بسبب من يمكنه قراءته.</string>
     <string name="storage_stays_rules">لا تسمح قواعد شبكتك بذلك.</string>
     <string name="storage_stays_unfinished">لم يُكمله جهاز آخر هنا قط.</string>
+    <string name="storage_stays_unknown">لا يمكن لهذا الإصدار توضيح سبب استبعاده.</string>
     <string name="storage_stays_until">يحذف URnetwork ما لا يزال هناك في %1$s.</string>
     <string name="storage_sync_offline">%1$s غير متصل</string>
     <string name="storage_unread">تعذّرت قراءة مساحة التخزين لديك.</string>

@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">रिकवरी से डिवाइस जोड़ा गया</string>
     <string name="approval_kind_recovery_window">रिकवरी शुरू हुई</string>
     <string name="approval_kind_revocation_proposal">डिवाइस हटाने के लिए आपका हस्ताक्षर चाहिए</string>
+    <string name="approval_mail_send_one">सिर्फ़ यह ईमेल भेजें</string>
     <string name="approval_more_below">नीचे और है</string>
     <string name="approval_note_act_done">सत्र के यहाँ जारी होने से पहले %1$s ठीक यही कार्रवाई कर चुका है (%2$s)। मंज़ूरी देने पर यह फिर से होगी।</string>
     <string name="approval_note_act_done_similar">सत्र के यहाँ जारी होने से पहले %1$s इस तरह की एक कार्रवाई कर चुका है (%2$s)। हो सकता है यह वही कार्रवाई हो। मंज़ूरी देने पर यह दो बार हो सकती है।</string>
@@ -7402,6 +7403,7 @@
     <string name="storage_stays_readers">इसे कौन पढ़ सकता था, इस कारण आपने इसे यहीं छोड़ा।</string>
     <string name="storage_stays_rules">आपके नेटवर्क के नियम इसकी अनुमति नहीं देते।</string>
     <string name="storage_stays_unfinished">किसी दूसरे डिवाइस ने इसे यहाँ कभी पूरा नहीं किया।</string>
+    <string name="storage_stays_unknown">यह वर्शन नहीं बता सकता कि इसे क्यों छोड़ दिया गया।</string>
     <string name="storage_stays_until">URnetwork वहाँ जो अब भी है उसे %1$s को डिलीट कर देता है।</string>
     <string name="storage_sync_offline">%1$s ऑफ़लाइन है</string>
     <string name="storage_unread">आपका स्टोरेज पढ़ा नहीं जा सका।</string>

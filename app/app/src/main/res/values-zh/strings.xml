@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">通过恢复添加了设备</string>
     <string name="approval_kind_recovery_window">恢复已开始</string>
     <string name="approval_kind_revocation_proposal">移除设备需要你的签名</string>
+    <string name="approval_mail_send_one">仅发送这封邮件</string>
     <string name="approval_more_below">下方还有内容</string>
     <string name="approval_note_act_done">在会话转到这里继续之前，%1$s 已执行过完全相同的操作（%2$s）。如果你批准，它会再次发生。</string>
     <string name="approval_note_act_done_similar">在会话转到这里继续之前，%1$s 已执行过此类操作（%2$s）。这可能是同一项操作。如果你批准，它可能会发生两次。</string>
@@ -7402,6 +7403,7 @@
     <string name="storage_stays_readers">因为可读取它的人的问题，你将它留在了这里。</string>
     <string name="storage_stays_rules">你网络的规则不允许。</string>
     <string name="storage_stays_unfinished">另一台设备一直未在这里完成它。</string>
+    <string name="storage_stays_unknown">此版本无法说明为什么跳过了此项。</string>
     <string name="storage_stays_until">URnetwork 将于 %1$s 删除仍在那里的内容。</string>
     <string name="storage_sync_offline">%1$s 离线</string>
     <string name="storage_unread">无法读取你的存储。</string>

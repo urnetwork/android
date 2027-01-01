@@ -453,10 +453,10 @@ private fun ApprovalDecisions(
     }
     val approve: @Composable () -> Unit = {
         KitButton(
-            KitAction(stringResource(R.string.bot_run_approve), enabled = detail.canApprove && read && idle) {
+            KitAction(stringResource(if (detail.mailSession) R.string.approval_mail_send_one else R.string.bot_run_approve), enabled = detail.canApprove && read && idle) {
                 actions.decide(detail, Sdk.SidecarDecisionApprove)
             },
-            KitWeight.Primary,
+            if (detail.mailSession) KitWeight.Secondary else KitWeight.Primary,
             fill = true,
             busy = ui.decidingId == Sdk.SidecarDecisionApprove,
         )
@@ -470,6 +470,19 @@ private fun ApprovalDecisions(
         )
     }
     when {
+        detail.mailSession && detail.offersApprove -> Column {
+            KitButtonPair(secondary = approve, primary = {
+                KitButton(
+                    KitAction(stringResource(R.string.burner_send), enabled = detail.canApprove && read && idle) {
+                        actions.decide(detail, Sdk.SidecarDecisionMailSession)
+                    },
+                    KitWeight.Primary,
+                    fill = true,
+                    busy = ui.decidingId == Sdk.SidecarDecisionMailSession,
+                )
+            })
+            if (detail.canDeny) deny()
+        }
         detail.canRevoke && detail.canDeny -> KitButtonPair(secondary = deny, primary = revoke)
         detail.canRevoke && detail.offersApprove -> KitButtonPair(secondary = approve, primary = revoke)
         detail.canRevoke -> revoke()

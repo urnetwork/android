@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Dispositivo adicionado por recuperação</string>
     <string name="approval_kind_recovery_window">Recuperação iniciada</string>
     <string name="approval_kind_revocation_proposal">A remoção de um dispositivo precisa da sua assinatura</string>
+    <string name="approval_mail_send_one">Enviar apenas este e-mail</string>
     <string name="approval_more_below">Há mais abaixo</string>
     <string name="approval_note_act_done">%1$s já fez exatamente esta ação (%2$s), antes de a sessão continuar aqui. Se a aprovar, acontece de novo.</string>
     <string name="approval_note_act_done_similar">%1$s já fez uma ação deste tipo (%2$s), antes de a sessão continuar aqui. Esta pode ser a mesma. Se a aprovar, pode acontecer duas vezes.</string>
@@ -7402,6 +7403,7 @@
     <string name="storage_stays_readers">Deixou-o aqui por causa de quem o podia ler.</string>
     <string name="storage_stays_rules">As regras da sua rede não o permitem.</string>
     <string name="storage_stays_unfinished">Outro dispositivo nunca o terminou aqui.</string>
+    <string name="storage_stays_unknown">Esta versão não consegue explicar por que este item ficou de fora.</string>
     <string name="storage_stays_until">A URnetwork elimina o que ainda lá estiver a %1$s.</string>
     <string name="storage_sync_offline">%1$s está offline</string>
     <string name="storage_unread">Não foi possível ler o seu armazenamento.</string>
