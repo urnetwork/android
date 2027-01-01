@@ -107,8 +107,8 @@ class BotAgentsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT)
     fun anAgentsRuns() = agent("agents-card-runs-compact", BotAgentPart.Runs)
 
-    // 13:20 on the day the sample happens
-    private val now = 1_796_736_000_000L
+    // the minute the sample happens
+    private val now = thisYear(12, 8, 13, 20)
 
     private fun ago(minutes: Long) = now - minutes * 60_000
 

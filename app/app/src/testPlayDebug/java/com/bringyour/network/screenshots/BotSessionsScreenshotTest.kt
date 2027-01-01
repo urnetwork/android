@@ -230,8 +230,8 @@ class BotSessionsScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = WindowSizes.COMPACT, fontScale = LARGEST_FONT_SCALE)
     fun theHarnessesAtTheLargestFont() = harnesses("bot-harnesses-large-font-compact")
 
-    // 13:20 UTC on the day the sample happens
-    private val now = 1_796_736_000_000L
+    // the minute the sample happens
+    private val now = thisYear(12, 8, 13, 20)
 
     private fun ago(minutes: Long) = now - minutes * 60_000
 
