@@ -77,5 +77,6 @@ internal fun storageStays(reasonId: String): String? = when (reasonId) {
     Sdk.SidecarStorageStaysUnfinished -> stringResource(R.string.storage_stays_unfinished)
     Sdk.SidecarStorageStaysGit -> stringResource(R.string.storage_stays_git)
     Sdk.SidecarStorageStaysGitFile -> stringResource(R.string.storage_stays_git_file)
-    else -> null
+    "" -> null
+    else -> stringResource(R.string.storage_stays_unknown)
 }

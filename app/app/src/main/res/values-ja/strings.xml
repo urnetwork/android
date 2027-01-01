@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">復元でデバイスが追加されました</string>
     <string name="approval_kind_recovery_window">復元が開始されました</string>
     <string name="approval_kind_revocation_proposal">デバイスの削除に署名が必要です</string>
+    <string name="approval_mail_send_one">このメールのみ送信</string>
     <string name="approval_more_below">下に続きます</string>
     <string name="approval_note_act_done">セッションがここで続けられる前に、%1$s がまったく同じ操作をすでに行っています（%2$s）。承認すると、もう一度行われます。</string>
     <string name="approval_note_act_done_similar">セッションがここで続けられる前に、%1$s が同じ種類の操作をすでに行っています（%2$s）。これは同じ操作かもしれません。承認すると、2 回行われる可能性があります。</string>
@@ -7400,6 +7401,7 @@
     <string name="storage_stays_readers">誰が読めるかを理由に、あなたがここに残しました。</string>
     <string name="storage_stays_rules">ネットワークのルールで許可されていません。</string>
     <string name="storage_stays_unfinished">別のデバイスがここで完了しませんでした。</string>
+    <string name="storage_stays_unknown">このバージョンでは、除外された理由を表示できません。</string>
     <string name="storage_stays_until">URnetwork は、そこに残っているものを %1$s に削除します。</string>
     <string name="storage_sync_offline">%1$s はオフラインです</string>
     <string name="storage_unread">ストレージを読み取れませんでした。</string>

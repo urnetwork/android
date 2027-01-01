@@ -144,7 +144,7 @@ class ApprovalFilesTest {
     /** Approve stands there from the start, and the sdk alone says when it counts; Deny never waits. */
     @Test
     fun theCardApprovesOnlyOnceTheSdkSaysThatEachFileWasSeen() {
-        val decided = mutableListOf<Boolean>()
+        val decided = mutableListOf<String>()
         var approval by mutableStateOf(
             BotApproval(
                 "request:p1", version = 1, text = "To support: it fails", actionId = "support_send", approvalId = "p1",
@@ -156,11 +156,11 @@ class ApprovalFilesTest {
         compose.onNodeWithText("Approve").assertIsNotEnabled().performClick()
         compose.onNodeWithText("Deny").assertIsEnabled().performClick()
         compose.runOnIdle {
-            assertEquals(listOf(false), decided)
+            assertEquals(listOf("deny"), decided)
             approval = approval.copy(version = 2, files = ApprovalFiles(listOf(note, picture.copy(shown = true))), canApprove = true)
         }
         compose.onAllNodes(hasText("Open each file before you approve.")).assertCountEquals(0)
         compose.onNodeWithText("Approve").assertIsEnabled().performClick()
-        compose.runOnIdle { assertEquals(listOf(false, true), decided) }
+        compose.runOnIdle { assertEquals(listOf("deny", "approve"), decided) }
     }
 }

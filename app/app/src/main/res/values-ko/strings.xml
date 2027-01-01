@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">복구로 기기가 추가되었습니다</string>
     <string name="approval_kind_recovery_window">복구가 시작되었습니다</string>
     <string name="approval_kind_revocation_proposal">기기 제거에 서명이 필요합니다</string>
+    <string name="approval_mail_send_one">이 이메일만 보내기</string>
     <string name="approval_more_below">아래에 더 있음</string>
     <string name="approval_note_act_done">세션이 여기서 계속되기 전에 %1$s에서 이미 정확히 같은 작업을 실행했습니다(%2$s). 승인하면 다시 실행됩니다.</string>
     <string name="approval_note_act_done_similar">세션이 여기서 계속되기 전에 %1$s에서 이미 같은 종류의 작업을 실행했습니다(%2$s). 이 작업이 그 작업일 수 있습니다. 승인하면 두 번 실행될 수 있습니다.</string>
@@ -7400,6 +7401,7 @@
     <string name="storage_stays_readers">누가 읽을 수 있는지 때문에 내가 여기에 남겨 두었습니다.</string>
     <string name="storage_stays_rules">네트워크 규칙에서 허용하지 않습니다.</string>
     <string name="storage_stays_unfinished">다른 기기가 여기에서 끝내지 못했습니다.</string>
+    <string name="storage_stays_unknown">이 버전에서는 이 항목이 제외된 이유를 설명할 수 없어요.</string>
     <string name="storage_stays_until">URnetwork는 거기에 남은 것을 %1$s에 삭제합니다.</string>
     <string name="storage_sync_offline">%1$s 오프라인</string>
     <string name="storage_unread">저장 공간을 읽을 수 없습니다.</string>

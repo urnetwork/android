@@ -24,12 +24,21 @@ import com.bringyour.sdk.Sdk
 @Composable
 internal fun BotApprovalCard(
     approval: BotApproval,
-    onDecide: (approve: Boolean) -> Unit,
+    onDecide: (decision: String) -> Unit,
 ) {
     val enabled = !approval.deciding
-    val approve =
-        if (approval.offersApprove) KitAction(stringResource(R.string.bot_run_approve), enabled = enabled && approval.canApprove) { onDecide(true) } else null
-    val deny = if (approval.canDeny) KitAction(stringResource(R.string.bot_run_deny), enabled = enabled) { onDecide(false) } else null
+    val offerSession = approval.mailSession && approval.offersApprove
+    val approve = if (approval.offersApprove) {
+        KitAction(stringResource(if (offerSession) R.string.burner_send else R.string.bot_run_approve), enabled = enabled && approval.canApprove) {
+            onDecide(if (offerSession) Sdk.SidecarDecisionMailSession else Sdk.SidecarDecisionApprove)
+        }
+    } else null
+    val once = if (offerSession) {
+        KitAction(stringResource(R.string.approval_mail_send_one), enabled = enabled && approval.canApprove) {
+            onDecide(Sdk.SidecarDecisionApprove)
+        }
+    } else null
+    val deny = if (approval.canDeny) KitAction(stringResource(R.string.bot_run_deny), enabled = enabled) { onDecide(Sdk.SidecarDecisionDeny) } else null
     // said once, also where the request says it itself
     val outside = stringResource(R.string.private_outside).takeIf { approval.tainted && !approval.page.saysOutside }
     Column {
@@ -39,6 +48,7 @@ internal fun BotApprovalCard(
             body = outside,
             // in the approval page's order, so that a habit from there is right here
             refuse = deny.takeIf { approve != null },
+            once = once,
             asks = approve != null,
             details = {
                 ApprovalPageParts(approval.page, approval.text)
@@ -46,7 +56,7 @@ internal fun BotApprovalCard(
                 // no part of the request, which stays the one that was read
                 if (approval.retired) KitNote(stringResource(R.string.approval_retired), tone = KitTone.Caution)
             },
-            request = approval.text + "\n" + approval.page,
+            request = approval.mailSession.toString() + "\n" + approval.text + "\n" + approval.page,
         )
         approvalLine(approval)?.let { KitNote(it) }
     }

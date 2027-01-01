@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Thiết bị được thêm qua khôi phục</string>
     <string name="approval_kind_recovery_window">Đã bắt đầu khôi phục</string>
     <string name="approval_kind_revocation_proposal">Việc gỡ thiết bị cần chữ ký của bạn</string>
+    <string name="approval_mail_send_one">Chỉ gửi email này</string>
     <string name="approval_more_below">Còn tiếp bên dưới</string>
     <string name="approval_note_act_done">%1$s đã thực hiện đúng thao tác này (%2$s), trước khi phiên tiếp tục tại đây. Nếu bạn phê duyệt, thao tác này sẽ diễn ra lần nữa.</string>
     <string name="approval_note_act_done_similar">%1$s đã thực hiện một thao tác thuộc loại này (%2$s), trước khi phiên tiếp tục tại đây. Đây có thể là cùng một thao tác. Nếu bạn phê duyệt, thao tác này có thể diễn ra hai lần.</string>
@@ -7400,6 +7401,7 @@
     <string name="storage_stays_readers">Bạn đã để nó ở đây vì những người có thể đọc nó.</string>
     <string name="storage_stays_rules">Quy tắc của mạng bạn không cho phép.</string>
     <string name="storage_stays_unfinished">Một thiết bị khác chưa bao giờ hoàn tất nó ở đây.</string>
+    <string name="storage_stays_unknown">Phiên bản này không thể giải thích vì sao mục này bị bỏ qua.</string>
     <string name="storage_stays_until">URnetwork xóa những gì còn ở đó vào %1$s.</string>
     <string name="storage_sync_offline">%1$s đang ngoại tuyến</string>
     <string name="storage_unread">Không thể đọc bộ nhớ của bạn.</string>

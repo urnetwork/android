@@ -608,6 +608,7 @@
     <string name="approval_kind_recovery_unseen">Device added by recovery</string>
     <string name="approval_kind_recovery_window">Recovery started</string>
     <string name="approval_kind_revocation_proposal">Device removal needs your signature</string>
+    <string name="approval_mail_send_one">Send only this one</string>
     <string name="approval_more_below">More below</string>
     <string name="approval_note_act_done">%1$s already did exactly this action (%2$s), before the session went on here. If you approve, it happens again.</string>
     <string name="approval_note_act_done_similar">%1$s already did an action of this kind (%2$s), before the session went on here. This may be the same one. If you approve, it can happen twice.</string>
@@ -7419,6 +7420,7 @@
     <string name="storage_stays_readers">You left it here because of who could read it.</string>
     <string name="storage_stays_rules">Your network’s rules don’t allow it.</string>
     <string name="storage_stays_unfinished">Another device never finished it here.</string>
+    <string name="storage_stays_unknown">This version can’t explain why it stayed out.</string>
     <string name="storage_stays_until">URnetwork deletes what’s still there on %1$s.</string>
     <string name="storage_sync_offline">%1$s is offline</string>
     <string name="storage_unread">Your storage couldn’t be read.</string>

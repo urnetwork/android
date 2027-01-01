@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Προστέθηκε συσκευή μέσω ανάκτησης</string>
     <string name="approval_kind_recovery_window">Ξεκίνησε ανάκτηση</string>
     <string name="approval_kind_revocation_proposal">Η αφαίρεση συσκευής χρειάζεται την υπογραφή σας</string>
+    <string name="approval_mail_send_one">Αποστολή μόνο αυτού του μηνύματος</string>
     <string name="approval_more_below">Περισσότερα παρακάτω</string>
     <string name="approval_note_act_done">Η συσκευή %1$s έχει ήδη κάνει ακριβώς αυτή την ενέργεια (%2$s), πριν συνεχιστεί η συνεδρία εδώ. Αν την εγκρίνετε, θα γίνει ξανά.</string>
     <string name="approval_note_act_done_similar">Η συσκευή %1$s έχει ήδη κάνει μια ενέργεια αυτού του είδους (%2$s), πριν συνεχιστεί η συνεδρία εδώ. Αυτή μπορεί να είναι η ίδια. Αν την εγκρίνετε, μπορεί να γίνει δύο φορές.</string>
@@ -7400,6 +7401,7 @@
     <string name="storage_stays_readers">Το αφήσατε εδώ λόγω του ποιος θα μπορούσε να το διαβάσει.</string>
     <string name="storage_stays_rules">Οι κανόνες του δικτύου σας δεν το επιτρέπουν.</string>
     <string name="storage_stays_unfinished">Άλλη συσκευή δεν το ολοκλήρωσε ποτέ εδώ.</string>
+    <string name="storage_stays_unknown">Αυτή η έκδοση δεν μπορεί να εξηγήσει γιατί το στοιχείο έμεινε εκτός.</string>
     <string name="storage_stays_until">Το URnetwork διαγράφει ό,τι είναι ακόμη εκεί στις %1$s.</string>
     <string name="storage_sync_offline">Το %1$s είναι εκτός σύνδεσης</string>
     <string name="storage_unread">Δεν ήταν δυνατή η ανάγνωση του χώρου αποθήκευσής σας.</string>
