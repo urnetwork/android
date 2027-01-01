@@ -115,6 +115,15 @@
         android:networkSecurityConfig="@xml/network_security_config"
         >
 
+        <!-- the phone's graphics chip, for AI models that run on the phone (local-engine.gradle): from Android 12 on an app
+             finds the maker's libraries only when it names them here. A phone without them computes on its processor -->
+        <uses-native-library
+            android:name="libvndksupport.so"
+            android:required="false" />
+        <uses-native-library
+            android:name="libOpenCL.so"
+            android:required="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

@@ -67,6 +67,18 @@ class SidecarHostWiringTest {
         assertTrue(0 <= check && check < engine.indexOf("into localEngineOutput.get().dir(abi)"))
         val address = Regex("(?m)^def localEngineAddress = '(.*)'$").find(engine)!!.groupValues[1]
         assertTrue(address.isEmpty() || address.startsWith("https://github.com/urnetwork/litert-lm/releases/download/"))
+        // from Android 12 on the engine finds the graphics chip's libraries only when the manifest names them, and a phone
+        // without them still gets the app
+        val application = between(moduleFile("src/main/AndroidManifest.xml").readText(), "    <application\n", "    </application>")
+        for (library in listOf("libvndksupport.so", "libOpenCL.so")) {
+            assertTrue(
+                application.contains(
+                    "        <uses-native-library\n" +
+                        "            android:name=\"$library\"\n" +
+                        "            android:required=\"false\" />\n"
+                )
+            )
+        }
     }
 
     // SidecarSafetyCheck.kt: without it no request is approved by the check here, and the page says so
