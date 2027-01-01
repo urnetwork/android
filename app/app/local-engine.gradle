@@ -1,29 +1,29 @@
-// The engine that runs AI models on the phone itself (sidecar's DESIGN-COMPUTE §6.5): LiteRT-LM's C library, Apache 2.0,
-// as its publisher builds it. The app carries it, and the sdk loads it by its name (sidecar/SidecarLocalEngine.kt); a
-// model's own file comes later, from the network's servers, when a person asks for it.
+// The engine that runs AI models on the phone itself (sidecar's DESIGN-COMPUTE §6.5): LiteRT-LM's C library, Apache 2.0, in
+// our own build, from our fork of Google's source (urnetwork/litert-lm, whose PATCHES.md says what differs). The app carries
+// it, and the sdk loads it by its name (sidecar/SidecarLocalEngine.kt); a model's own file comes later, from the network's
+// servers, when a person asks for it.
 //
-// It is a program built by others, so an F-Droid build has none: build.gradle applies this file on a line marked
-// build:google, which that build takes out, and the app then says that models can't run on the phone.
+// It is built ahead of the app and comes as a file, so an F-Droid build has none: build.gradle applies this file on a line
+// marked build:google, which that build takes out, and the app then says that models can't run on the phone.
 //
-// The library is fetched once from the publisher's release, by its place in the archive there, and kept as <sha256>.so
-// under Gradle's own folder, or in the one that -PurnetworkLocalEngineDir names. Its SHA-256 is checked each time it is put
-// among the native libraries, and a build without a network needs it there already. To move to a new version, change the
-// pins below together with sidecar's infer_manifest.json, whose engine version they have to be.
+// The library is android/<arch>/liblitert-lm.so in the folder that UR_ENGINE_FILES_DIR or -PurnetworkLocalEngineDir names.
+// Without either it is fetched once from localEngineAddress and kept as <sha256>.so under Gradle's own folder. Its SHA-256 is
+// checked each time it is put among the native libraries. One that is missing or off its pin ends the build, and no other
+// engine takes its place. To move to a new version, change the pins below together with sidecar's infer_manifest.json, whose
+// engine has to be of the same commit.
 
 import java.security.MessageDigest
-import java.util.zip.Inflater
-import java.util.zip.InflaterInputStream
 
 ext.localEngineLibrary = 'liblitert-lm.so'
 
-def localEngineVersion = 'v0.21.0'
-def localEngineArchive = "https://github.com/google-ai-edge/LiteRT-LM/releases/download/${localEngineVersion}/litert_lm_c_api-1.2.0.zip"
-// where each phone's library lies in the archive, compressed, and what it is once it is whole
+// the commit of urnetwork/litert-lm that the library was built from
+def localEngineCommit = '0000000000000000000000000000000000000000'
+// the folder of the release's files, with a / at its end; empty while there is none
+def localEngineAddress = ''
+// A phone with an x86-64 processor gets none until the library has run on one: the app then says that models can't run there.
 def localEngineParts = [
-        'arm64-v8a': [offset: 11660696L, deflated: 9221910L, size: 20175712L,
-                      sha256: 'd2b3a55166ccb14c81ce8042b713abf4f53d471fc6eb7e95fa71a919dda6a11b'],
-        'x86_64'   : [offset: 758439L, deflated: 10902090L, size: 26116896L,
-                      sha256: '8b81f73b347f043e70fe6c63fb3fba647dfe5f0b8a065acdf14153df24b4e5da'],
+        'arm64-v8a': [arch: 'arm64', size: 0L,
+                      sha256: '0000000000000000000000000000000000000000000000000000000000000000'],
 ]
 
 def localEngineSha256 = { File file ->
@@ -32,24 +32,23 @@ def localEngineSha256 = { File file ->
     digest.digest().encodeHex().toString()
 }
 
-// the part's own bytes, inflated into target; no more than its size is written, whatever is sent
+// no more than its size is written, whatever is sent
 def fetchLocalEnginePart = { Map part, File target ->
-    def connection = new URL(localEngineArchive).openConnection() as HttpURLConnection
+    def connection = new URL("${localEngineAddress}android-${part.arch}-${localEngineLibrary}").openConnection() as HttpURLConnection
     connection.connectTimeout = 30_000
     connection.readTimeout = 60_000
-    connection.setRequestProperty('Range', "bytes=${part.offset}-${part.offset + part.deflated - 1}")
     try {
-        if (connection.responseCode != 206) {
-            throw new GradleException("the engine's release answered ${connection.responseCode}")
+        if (connection.responseCode != 200) {
+            throw new GradleException("The engine for local models is missing: ${connection.URL} answered ${connection.responseCode}.")
         }
-        def inflater = new InflaterInputStream(connection.inputStream, new Inflater(true))
         target.withOutputStream { output ->
+            def input = connection.inputStream
             def buffer = new byte[1 << 16]
             def written = 0L
-            for (int count = inflater.read(buffer); count >= 0; count = inflater.read(buffer)) {
+            for (int count = input.read(buffer); count >= 0; count = input.read(buffer)) {
                 written += count
                 if (written > part.size) {
-                    throw new GradleException("the engine's library is longer than its pin")
+                    throw new GradleException("The engine for local models is longer than its pin: ${connection.URL}.")
                 }
                 output.write(buffer, 0, count)
             }
@@ -63,30 +62,45 @@ def localEngineOutput = layout.buildDirectory.dir('local-engine/jniLibs')
 
 def fetchLocalEngine = tasks.register('fetchLocalEngine') {
     description = 'Puts the pinned engine for models on the phone among the native libraries.'
+    def named = project.findProperty('urnetworkLocalEngineDir') ?: System.getenv('UR_ENGINE_FILES_DIR')
     inputs.property('pins', localEngineParts.toString())
+    inputs.property('folder', named?.toString() ?: '')
     outputs.dir(localEngineOutput)
+    // the file in the folder can be another one than last time
+    outputs.upToDateWhen { false }
     doLast {
-        def named = project.findProperty('urnetworkLocalEngineDir')
-        def kept = named ? file(named.toString()) : new File(gradle.gradleUserHomeDir, 'urnetwork-local-engine')
         localEngineParts.each { abi, part ->
-            def source = new File(kept, "${part.sha256}.so")
-            if (!source.isFile() || localEngineSha256(source) != part.sha256) {
-                if (gradle.startParameter.offline) {
-                    throw new GradleException("no engine library ${part.sha256}.so for ${abi}, and this build is offline (see local-engine.gradle)")
-                }
-                kept.mkdirs()
-                def download = File.createTempFile('engine', '.part', kept)
-                try {
-                    fetchLocalEnginePart(part, download)
-                    def sha256 = localEngineSha256(download)
-                    if (sha256 != part.sha256) {
-                        throw new GradleException("the engine's library for ${abi} is ${sha256}, not its pin")
-                    }
-                    java.nio.file.Files.move(download.toPath(), source.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
-                } finally {
-                    download.delete()
+            def refuseOther = { File file ->
+                def sha256 = localEngineSha256(file)
+                if (sha256 != part.sha256) {
+                    throw new GradleException("${file} isn't the engine that this app was made for: its SHA-256 is ${sha256}, and the pin is ${part.sha256}.")
                 }
             }
+            File source
+            if (named) {
+                source = new File(file(named.toString()), "android/${part.arch}/${localEngineLibrary}")
+                if (!source.isFile()) {
+                    throw new GradleException("The engine for local models is missing: there is no ${source} (urnetwork/litert-lm at ${localEngineCommit}).")
+                }
+            } else {
+                def kept = new File(gradle.gradleUserHomeDir, 'urnetwork-local-engine')
+                source = new File(kept, "${part.sha256}.so")
+                if (!source.isFile() || localEngineSha256(source) != part.sha256) {
+                    if (!localEngineAddress || gradle.startParameter.offline) {
+                        throw new GradleException("The engine for local models is missing: name the folder that has android/${part.arch}/${localEngineLibrary} in UR_ENGINE_FILES_DIR (urnetwork/litert-lm at ${localEngineCommit}).")
+                    }
+                    kept.mkdirs()
+                    def download = File.createTempFile('engine', '.part', kept)
+                    try {
+                        fetchLocalEnginePart(part, download)
+                        refuseOther(download)
+                        java.nio.file.Files.move(download.toPath(), source.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                    } finally {
+                        download.delete()
+                    }
+                }
+            }
+            refuseOther(source)
             copy {
                 from source
                 into localEngineOutput.get().dir(abi)
@@ -102,7 +116,7 @@ android {
     }
     packaging {
         jniLibs {
-            // the publisher's own bytes, so a built app can be checked against the pins
+            // the library's own bytes, so a built app can be checked against the pins
             keepDebugSymbols += '**/liblitert-lm.so'
         }
     }

@@ -59,7 +59,14 @@ class SidecarHostWiringTest {
         val build = moduleFile("build.gradle").readText()
         val none = build.indexOf("ext.localEngineLibrary = ''")
         assertTrue(0 <= none && none < build.indexOf("/*build:google*/apply from: 'local-engine.gradle'"))
-        assertTrue(moduleFile("local-engine.gradle").readText().contains("ext.localEngineLibrary = 'liblitert-lm.so'"))
+        val engine = moduleFile("local-engine.gradle").readText()
+        assertTrue(engine.contains("ext.localEngineLibrary = 'liblitert-lm.so'"))
+        // our own build, held to its pin before it goes into the app, and nobody else's in its place
+        assertFalse(engine.contains("google-ai-edge"))
+        val check = engine.lastIndexOf("refuseOther(source)")
+        assertTrue(0 <= check && check < engine.indexOf("into localEngineOutput.get().dir(abi)"))
+        val address = Regex("(?m)^def localEngineAddress = '(.*)'$").find(engine)!!.groupValues[1]
+        assertTrue(address.isEmpty() || address.startsWith("https://github.com/urnetwork/litert-lm/releases/download/"))
     }
 
     // SidecarSafetyCheck.kt: without it no request is approved by the check here, and the page says so
