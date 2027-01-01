@@ -49,6 +49,12 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.bringyour.network.ui.POST_LOGIN_WELCOME_ENTER_TAG
 
+/**
+ * The welcome over the main screens right after a sign-in ([animateIn]), until
+ * its button closes it. Every other start of the app has none, and composes
+ * nothing of it: its full-screen image is decoded as it is composed, on the
+ * main thread.
+ */
 @Composable
 fun WelcomeAnimatedMainOverlay(
     animateIn: Boolean,
@@ -71,7 +77,7 @@ fun WelcomeAnimatedMainOverlay(
 
     }
 
-    if (!overlayClosed) {
+    if (animateIn && !overlayClosed) {
         WelcomeAnimatedMainOverlay(
             isVisible,
             close,

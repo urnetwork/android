@@ -1,5 +1,6 @@
 package com.bringyour.network
 
+import java.io.Closeable
 import java.util.concurrent.locks.ReentrantLock
 
 /**
@@ -44,3 +45,35 @@ internal class PacketFlow(
         }
     }
 }
+
+/**
+ * A packet flow whose interface is up beside it. An interface is up while a
+ * descriptor of it is open, and the io loop owns and closes the one it reads:
+ * [interfaceHold] is a second one, null when there is none.
+ *   - [PacketFlow.close] closes the io loop and the hold, and the interface
+ *     goes with them.
+ *   - A flow that ends on its own leaves the hold open and hands it to
+ *     [endCallback]. Whoever takes it keeps the interface, which still takes
+ *     the apps' traffic with nothing reading it, until the next tunnel is up.
+ *     A flow that was replaced meanwhile had its hold closed by its close.
+ */
+internal fun <D : Closeable> packetFlowBesideItsInterface(
+    interfaceHold: D?,
+    createIoLoop: (done: () -> Unit) -> (() -> Unit),
+    endCallback: (PacketFlow, D?) -> Unit,
+): PacketFlow = PacketFlow(
+    createIoLoop = { done ->
+        val closeIoLoop = try {
+            createIoLoop(done)
+        } catch (e: Throwable) {
+            runCatching { interfaceHold?.close() }
+            throw e
+        }
+        val close: () -> Unit = {
+            closeIoLoop()
+            runCatching { interfaceHold?.close() }
+        }
+        close
+    },
+    endCallback = { endedPacketFlow -> endCallback(endedPacketFlow, interfaceHold) },
+)

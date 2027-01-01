@@ -136,11 +136,12 @@ internal enum class VpnIpv6Policy {
 /**
  * Which routing policy to apply when building the VPN packet flow.
  *
- * ESCAPE keeps the tunnel technically up (so provide stays armed) but lets no
- * real app see it: used when the tunnel is up only to provide, with no connect
- * requested and the kill switch off, while the device is offline or has no
- * live provider exit. Other apps are then not captured into a tunnel that has
- * no working egress, which would blackhole their DNS and connectivity.
+ * ESCAPE keeps the tunnel technically up (so provide stays armed) for this app
+ * alone, so no other app is in it: used when the tunnel is up only to provide,
+ * with no connect requested and the kill switch off, while the device is
+ * offline or has no live provider exit. Other apps are then not captured into
+ * a tunnel that has no working egress, which would blackhole their DNS and
+ * connectivity.
  */
 internal enum class VpnPacketFlowMode {
     ESCAPE,

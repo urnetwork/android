@@ -203,6 +203,28 @@ peer or 100.64.0.0/10 destination for it) is a SKIP with its reason in
 ./test-main.sh --profile=device-checks --flavor=github --headless   # AVD only
 ```
 
+### Apps outside the VPN
+
+`AppsOutsideTheVpnTest` asks Android what another app may do while our VPN is
+up: tie its connection to the Wi-Fi (`Network.bindSocket`,
+`ConnectivityManager.bindProcessToNetwork`), the step wireless Android Auto needs
+for the car's Wi-Fi. The other app is the test APK in its own user id, the
+interface is the one `MainService` builds, and the rules are the sdk's. An app
+inside the VPN is refused (`EPERM`); one that a rule leaves outside, or an
+interface that is up only to provide, is not. It needs a device or an emulator
+with Wi-Fi connected and the app signed out, and no account or server:
+
+```bash
+cd app
+ANDROID_SERIAL=emulator-5570 ./gradlew :app:connectedGithubDebugAndroidTest \
+    -Pandroid.testInstrumentationRunnerArguments.class=com.bringyour.network.AppsOutsideTheVpnTest
+```
+
+The rules in every state of the service, without a device, are
+`AndroidAutoOutsideVpnTest` here and `split_tunnel_android_auto_test.go` in the
+sdk. The car's own part (Bluetooth, the car's Wi-Fi, the projection) needs a car
+or a wireless dongle; the Desktop Head Unit connects over USB or adb.
+
 ### Window size tests
 
 Screenshot tests draw the connect screen and the Account and Leaderboard

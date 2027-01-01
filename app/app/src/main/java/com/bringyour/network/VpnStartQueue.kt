@@ -75,7 +75,8 @@ internal class VpnStartQueue(
  *     then. The guard establishes under the same lock, so its interface comes
  *     after any establish that was in flight.
  * [hold] keeps a descriptor the same way (an answer for a device that is no
- * longer bound, until the next tunnel replaces it).
+ * longer bound, and the interface of a packet flow that ended on its own,
+ * until the next tunnel replaces it).
  */
 internal class VpnTunnelEstablish<K, D : Closeable>(private val queue: VpnStartQueue) {
     // moves on each stop or supersede: an establish asked before it is not

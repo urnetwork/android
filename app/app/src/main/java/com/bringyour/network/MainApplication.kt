@@ -1754,6 +1754,8 @@ class MainApplication : Application(), Configuration.Provider {
         if (userUnlockReceiver != null || isCredentialStorageUnlocked()) return
         userUnlockReceiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
+                // a broadcast between the removal and its unregistration
+                if (userUnlockReceiver !== this) return
                 if (intent?.action == Intent.ACTION_USER_UNLOCKED) {
                     // Return from the broadcast before credential-state restore;
                     // the existing main-looper initialization can be substantial
@@ -1773,11 +1775,8 @@ class MainApplication : Application(), Configuration.Provider {
     }
 
     private fun removeUserUnlockReceiver() {
-        userUnlockReceiver?.let {
-            try {
-                unregisterReceiver(it)
-            } catch (_: IllegalArgumentException) {
-            }
+        userUnlockReceiver?.let { receiver ->
+            systemListeners.unregister { unregisterReceiver(receiver) }
         }
         userUnlockReceiver = null
     }
@@ -2173,7 +2172,7 @@ class MainApplication : Application(), Configuration.Provider {
         if (!powerManager.isInteractive) {
             sleepStartedAtMillis = SystemClock.elapsedRealtime()
         }
-        tunnelLifecycleReceiver = object : BroadcastReceiver() {
+        val receiver = object : BroadcastReceiver() {
             override fun onReceive(context: Context?, intent: Intent?) {
                 when (intent?.action) {
                     Intent.ACTION_SCREEN_OFF -> recordTunnelSleep("screen-off")
@@ -2196,6 +2195,7 @@ class MainApplication : Application(), Configuration.Provider {
                 }
             }
         }
+        tunnelLifecycleReceiver = receiver
         val filter = IntentFilter().apply {
             addAction(Intent.ACTION_SCREEN_OFF)
             addAction(Intent.ACTION_SCREEN_ON)
@@ -2205,15 +2205,19 @@ class MainApplication : Application(), Configuration.Provider {
                 addAction(PowerManager.ACTION_DEVICE_LIGHT_IDLE_MODE_CHANGED)
             }
         }
-        ContextCompat.registerReceiver(
-            this,
-            tunnelLifecycleReceiver,
-            filter,
-            // These are protected system broadcasts. Android recommends an
-            // exported context receiver for system-originated actions; using
-            // NOT_EXPORTED can exclude privileged framework senders on OEMs.
-            ContextCompat.RECEIVER_EXPORTED,
-        )
+        systemListeners.register({
+            ContextCompat.registerReceiver(
+                this,
+                receiver,
+                filter,
+                // These are protected system broadcasts. Android recommends an
+                // exported context receiver for system-originated actions; using
+                // NOT_EXPORTED can exclude privileged framework senders on OEMs.
+                ContextCompat.RECEIVER_EXPORTED,
+            )
+        }) {
+            Log.w(TAG, "[tunnel-lifecycle] screen receiver unavailable: ${it.message}")
+        }
 
         processLifecycleObserver = object : DefaultLifecycleObserver {
             override fun onStart(owner: LifecycleOwner) {
@@ -2789,7 +2793,7 @@ class MainApplication : Application(), Configuration.Provider {
      * when the same network loses what open sockets use.
      *
      * From API 31 registerDefaultNetworkCallback reports the per-app default,
-     * which is this app's own VPN while the ESCAPE tunnel (no app rules) covers
+     * which is this app's own VPN while the ESCAPE tunnel (this app alone) covers
      * it, and that network keeps its identity across wifi<->cell. The best
      * match for the physical request is the system default in every tunnel
      * mode. Before API 31 the default callback already follows the system

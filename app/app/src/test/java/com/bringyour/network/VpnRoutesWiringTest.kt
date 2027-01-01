@@ -152,7 +152,7 @@ class VpnRoutesWiringTest {
     fun theAdapterForwardsEveryCallOneForOne() {
         val adapter = body(
             normalized(MAIN_SERVICE),
-            "private class VpnServiceTunnelBuilder(private val builder: VpnService.Builder) : VpnTunnelBuilder",
+            "internal class VpnServiceTunnelBuilder(private val builder: VpnService.Builder) : VpnTunnelBuilder",
         )
         val forwards = mapOf(
             "setSession(session: String)" to "builder.setSession(session)",
@@ -209,7 +209,7 @@ class VpnRoutesWiringTest {
         assertFalse(tunnelBuilder.contains("vpnSubmitIpv6Routes"))
         val mainService = normalized(MAIN_SERVICE)
         val outsideAdapter = mainService.replace(
-            body(mainService, "private class VpnServiceTunnelBuilder(private val builder: VpnService.Builder) : VpnTunnelBuilder"),
+            body(mainService, "internal class VpnServiceTunnelBuilder(private val builder: VpnService.Builder) : VpnTunnelBuilder"),
             "",
         )
         assertFalse(outsideAdapter.contains(".addRoute("))
