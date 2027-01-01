@@ -107,6 +107,26 @@ class ApplicationStartupWiringTest {
         assertTrue(deferred, deferred.contains("service?.get()?.onDeviceAvailable()"))
     }
 
+    /**
+     * A preference written with commit waits until the disk has the file. The
+     * locked boot, the unlock and the startup's end run on the main thread,
+     * right after a boot when the disk is busiest, so nothing of theirs is
+     * written that way; the files named here each say why theirs is.
+     */
+    @Test
+    fun onlyTheNamedStoresWaitForTheDiskToWriteAPreference() {
+        val root = listOf("", "app/", "app/app/").map { File(it + "src") }.first { File(it, "main/java").isDirectory }
+        val sourceSets = root.listFiles { file -> file.isDirectory }!!
+            .filterNot { it.name.startsWith("test") || it.name.startsWith("androidTest") }
+        val synchronousWrite = Regex("""commit\s*=\s*true|\.commit\(\)""")
+        val stores = sourceSets.flatMap { it.walkTopDown().toList() }
+            .filter { it.isFile && (it.name.endsWith(".kt") || it.name.endsWith(".java")) }
+            .filter { synchronousWrite.containsMatchIn(it.readText()) }
+            .map { it.name }
+            .sorted()
+        assertEquals(listOf("AndroidBittensorLocalKeyStore.kt", "VpnSystemStopState.kt"), stores)
+    }
+
     @Test
     fun theSavedSessionsDeviceIsBuiltOffTheMainThread() {
         val application = source("main/java/com/bringyour/network/MainApplication.kt")

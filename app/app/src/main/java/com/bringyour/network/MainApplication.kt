@@ -820,7 +820,6 @@ class MainApplication : Application(), Configuration.Provider {
     private var tunnelLifecycleReceiver: BroadcastReceiver? = null
     private var processLifecycleObserver: DefaultLifecycleObserver? = null
     private var userUnlockReceiver: BroadcastReceiver? = null
-    private val directBootState by lazy(LazyThreadSafetyMode.NONE) { DirectBootState(this) }
 
     /**
      * A system stop (owner decision 2026-12-17, "System stop always wins"):
@@ -1664,9 +1663,11 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * Keep pre-unlock work deliberately tiny. The SDK store under [filesDir]
      * is credential encrypted and must not be opened until ACTION_USER_UNLOCKED.
+     * Nothing is noted for the restore: the unlock runs it in this process, and
+     * a process started after the unlock, by BOOT_COMPLETED when this one is
+     * gone (StartReceiver), runs the ordinary startup.
      */
     private fun enterDirectBootMode(source: String?) {
-        directBootState.markCredentialRestorePending()
         addUserUnlockReceiver()
         Log.i(TAG, "Direct Boot active; deferring credential state source=$source")
     }
@@ -1730,7 +1731,6 @@ class MainApplication : Application(), Configuration.Provider {
         // own thread: the main thread does not wait for it (Play Android
         // vitals, 60 days to 12-02: ANRs under this restore)
         whenApplicationStateReady(null) {
-            directBootState.markCredentialRestoreComplete()
             restoreVpnServiceFromSystemEvent(source)
             service?.get()?.onDeviceAvailable()
             Log.i(TAG, "Direct Boot credential restore complete source=$source")
@@ -1787,9 +1787,6 @@ class MainApplication : Application(), Configuration.Provider {
             initializeApplicationState {
                 applicationStateInitializing = false
                 applicationStateInitialized = true
-                if (directBootState.credentialRestorePending) {
-                    directBootState.markCredentialRestoreComplete()
-                }
                 // after the state is set: what waited for it may read it
                 applicationStartup.markReady()
                 // WorkManager's start, after the state as before, never on
@@ -4529,7 +4526,6 @@ class MainApplication : Application(), Configuration.Provider {
         systemAlwaysOnState.started(systemAlwaysOn = true)
         vpnStartPending = false
         vpnRequestStart = false
-        directBootState.markCredentialRestorePending()
     }
 
     fun isSystemAlwaysOnVpnActive(): Boolean = systemAlwaysOnVpn
@@ -5283,7 +5279,6 @@ class MainApplication : Application(), Configuration.Provider {
             whenApplicationStateReady(null) { restoreVpnServiceFromSystemEvent(source) }
             return
         }
-        directBootState.markCredentialRestoreComplete()
         if (restoredVpnServiceRequired()) {
             Log.i(TAG, "restoring VPN service after system event=$source")
             startVpnService()

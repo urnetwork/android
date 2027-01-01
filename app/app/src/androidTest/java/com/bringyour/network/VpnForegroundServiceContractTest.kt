@@ -71,20 +71,6 @@ class VpnForegroundServiceContractTest {
     }
 
     @Test
-    fun directBootHandoffPersistsOnlyANonSecretPendingBit() {
-        val state = DirectBootState(context)
-        val wasPending = state.credentialRestorePending
-        try {
-            state.markCredentialRestorePending()
-            assertTrue(state.credentialRestorePending)
-            state.markCredentialRestoreComplete()
-            assertFalse(state.credentialRestorePending)
-        } finally {
-            if (wasPending) state.markCredentialRestorePending()
-        }
-    }
-
-    @Test
     fun appDeclaresBothForegroundServicePermissions() {
         val packageInfo = context.packageManager.getPackageInfo(
             context.packageName,
