@@ -43,7 +43,7 @@ import org.robolectric.annotation.GraphicsMode
     sdk = [36],
     application = Application::class,
     instrumentedPackages = ["go.", "com.bringyour.sdk."],
-    shadows = [ShadowSdk::class, ShadowDateUtilsBridge::class],
+    shadows = [ShadowSdk::class, ShadowDateUtils::class],
 )
 abstract class ScreenshotTest {
 
