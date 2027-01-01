@@ -37,6 +37,7 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTone
 import com.bringyour.network.ui.kit.KitType
 import com.bringyour.network.ui.kit.KitWeight
+import com.bringyour.network.ui.kit.LocalPendingApprovals
 import com.bringyour.network.ui.kit.rememberKitFormText
 import com.bringyour.network.ui.kit.text
 import com.bringyour.network.ui.theme.TextMuted
@@ -110,8 +111,16 @@ internal fun AddressField(form: AddressForm, actions: AddressActions, modifier: 
                     Text(stringResource(R.string.burner_waiting_address_line), style = KitType.detail, color = TextMuted)
                 }
             }
+            if (form.result == Sdk.SidecarAddressResultWaiting) ToApprovals()
         }
     }
+}
+
+/** Under words that something waits for approval: the page where this device decides it, or says which one does. */
+@Composable
+internal fun ToApprovals() {
+    val open = LocalPendingApprovals.current ?: return
+    KitButton(KitAction(stringResource(R.string.settings_pending_approvals), onClick = open), KitWeight.Text)
 }
 
 // its room is always there, so the button under it stays where it is
@@ -146,7 +155,7 @@ internal fun addressCheck(check: String): Pair<Int, KitTone>? = when (check) {
 @Composable
 private fun addressResult(form: AddressForm): Pair<String, KitTone>? = when (form.result) {
     Sdk.SidecarAddressResultNone -> null
-    Sdk.SidecarAddressResultWaiting -> stringResource(R.string.burner_waiting) to KitTone.Caution
+    Sdk.SidecarAddressResultWaiting -> stringResource(R.string.waiting_for_approval) to KitTone.Caution
     Sdk.SidecarAddressResultOnApproval -> stringResource(R.string.burner_approval_creates) to KitTone.Caution
     Sdk.SidecarAddressResultRefused -> stringResource(addressRefusal(form.resultErrorId)) to KitTone.Danger
     else -> stringResource(R.string.burner_create_unreadable) to KitTone.Caution

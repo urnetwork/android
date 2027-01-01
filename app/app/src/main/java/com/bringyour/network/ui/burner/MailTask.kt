@@ -27,7 +27,7 @@ internal fun SidecarMailTask.toUi() = MailTask(state, errorId)
  */
 @Composable
 internal fun taskWords(task: MailTask, unknown: Int, refused: (errorId: String) -> Int): String? = when (task.state) {
-    Sdk.SidecarMailTaskWaiting -> stringResource(R.string.burner_waiting)
+    Sdk.SidecarMailTaskWaiting -> stringResource(R.string.waiting_for_approval)
     Sdk.SidecarMailTaskRefused -> stringResource(refused(task.errorId))
     Sdk.SidecarMailTaskUnknown -> stringResource(unknown)
     else -> null

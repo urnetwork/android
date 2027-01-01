@@ -452,7 +452,7 @@ internal fun unsubscribeWord(state: String, errorId: String): Int? = when (state
     Sdk.SidecarMailUnsubscribeOffered, Sdk.SidecarMailUnsubscribeSending, Sdk.SidecarMailUnsubscribeNone -> null
     Sdk.SidecarMailUnsubscribeSent -> R.string.burner_cleanup_sent
     Sdk.SidecarMailUnsubscribeQueued -> R.string.burner_cleanup_wait
-    Sdk.SidecarMailUnsubscribeWaiting -> R.string.burner_waiting
+    Sdk.SidecarMailUnsubscribeWaiting -> R.string.waiting_for_approval
     Sdk.SidecarMailUnsubscribeRefused -> R.string.burner_cleanup_refused
     Sdk.SidecarMailUnsubscribeUnknown -> R.string.burner_cleanup_timeout
     else -> when (errorId) {
