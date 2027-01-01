@@ -64,12 +64,14 @@ class AppRuleAppsTest {
     fun theManifestAsksToSeeEveryAppWithoutAnIcon() {
         val manifest = DocumentBuilderFactory.newInstance().newDocumentBuilder()
             .parse(moduleFile("src/main/AndroidManifest.xml")).documentElement
+        // a manifest may hold several: another block names the browsers that autofill believes (AutofillWiringTest)
         val queries = manifest.getElementsByTagName("queries")
-        assertEquals(1, queries.length)
-        val packages = (queries.item(0) as org.w3c.dom.Element).getElementsByTagName("package")
-        val names = (0 until packages.length).map { (packages.item(it) as org.w3c.dom.Element).getAttribute("android:name") }
-        assertEquals(APP_RULE_PACKAGES_WITHOUT_ICON, names)
-        assertEquals(listOf(ANDROID_AUTO), names)
+        val names = (0 until queries.length).flatMap { block ->
+            val packages = (queries.item(block) as org.w3c.dom.Element).getElementsByTagName("package")
+            (0 until packages.length).map { (packages.item(it) as org.w3c.dom.Element).getAttribute("android:name") }
+        }
+        assertEquals(listOf(ANDROID_AUTO), APP_RULE_PACKAGES_WITHOUT_ICON)
+        assertTrue(names.containsAll(APP_RULE_PACKAGES_WITHOUT_ICON))
     }
 
     /** The rows and the sdk's controller take the same list. */
