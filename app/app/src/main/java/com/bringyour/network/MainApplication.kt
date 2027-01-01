@@ -859,7 +859,6 @@ class MainApplication : Application(), Configuration.Provider {
     private var tunnelLifecycleReceiver: BroadcastReceiver? = null
     private var processLifecycleObserver: DefaultLifecycleObserver? = null
     private var userUnlockReceiver: BroadcastReceiver? = null
-    private val directBootState by lazy(LazyThreadSafetyMode.NONE) { DirectBootState(this) }
 
     /**
      * A system stop (owner decision 2026-12-17, "System stop always wins"):
@@ -1726,9 +1725,11 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * Keep pre-unlock work deliberately tiny. The SDK store under [filesDir]
      * is credential encrypted and must not be opened until ACTION_USER_UNLOCKED.
+     * Nothing is noted for the restore: the unlock runs it in this process, and
+     * a process started after the unlock, by BOOT_COMPLETED when this one is
+     * gone (StartReceiver), runs the ordinary startup.
      */
     private fun enterDirectBootMode(source: String?) {
-        directBootState.markCredentialRestorePending()
         addUserUnlockReceiver()
         Log.i(TAG, "Direct Boot active; deferring credential state source=$source")
     }
@@ -1792,7 +1793,6 @@ class MainApplication : Application(), Configuration.Provider {
         // own thread: the main thread does not wait for it (Play Android
         // vitals, 60 days to 12-02: ANRs under this restore)
         whenApplicationStateReady(null) {
-            directBootState.markCredentialRestoreComplete()
             restoreVpnServiceFromSystemEvent(source)
             service?.get()?.onDeviceAvailable()
             Log.i(TAG, "Direct Boot credential restore complete source=$source")
@@ -1849,9 +1849,6 @@ class MainApplication : Application(), Configuration.Provider {
             initializeApplicationState {
                 applicationStateInitializing = false
                 applicationStateInitialized = true
-                if (directBootState.credentialRestorePending) {
-                    directBootState.markCredentialRestoreComplete()
-                }
                 // after the state is set: what waited for it may read it
                 applicationStartup.markReady()
                 // WorkManager's start, after the state as before, never on
@@ -1888,7 +1885,8 @@ class MainApplication : Application(), Configuration.Provider {
     /**
      * The sdk's own startup, on the startup thread (applicationStartup): the
      * memory profile rate, the log directory (gomobile's load), the earlier
-     * processes' crashes and exit reasons, the process memory limit and DNS preset catalog,
+     * processes' crashes and exit reasons, the preference files the published
+     * device asks for, the process memory limit and DNS preset catalog,
      * the network country, the network space manager and the bundled space.
      * It reads and writes nothing the main thread reads before
      * initializeApplicationState: the provider's fields are volatile and the
@@ -1966,6 +1964,8 @@ class MainApplication : Application(), Configuration.Provider {
         // the lines (see ProcessExitDiagnostics).
         logProcessExitReasons(applicationContext, activityManager, diagnosticLog)
         crashReports?.addNativeCrashes(applicationContext, activityManager)
+
+        readStartupPreferences()
 
         // Publish the applied limit so DeviceLocal uses the full allowance
         // without exceeding the memory-class clamp on smaller devices.
@@ -2063,6 +2063,19 @@ class MainApplication : Application(), Configuration.Provider {
                     " -> ${bundleIdentity.hostName}/${bundleIdentity.envName}",
             )
         }
+    }
+
+    /**
+     * Reads the preference files that the published device asks for on the main
+     * thread: the provide pause, a system stop and whether the tile is placed.
+     * The first read of a file waits for the disk; the values stay in memory
+     * from then on. Startup thread, so after the unlock and before anything
+     * the startup publishes; each can be read from any thread.
+     */
+    private fun readStartupPreferences() {
+        providePauseState.powerMode.value
+        vpnSystemStop.stopped
+        QuickConnectTileService.isAdded(this)
     }
 
     /**
@@ -4781,7 +4794,6 @@ class MainApplication : Application(), Configuration.Provider {
         systemAlwaysOnState.started(systemAlwaysOn = true)
         vpnStartPending = false
         vpnRequestStart = false
-        directBootState.markCredentialRestorePending()
     }
 
     fun isSystemAlwaysOnVpnActive(): Boolean = systemAlwaysOnVpn
@@ -5535,7 +5547,6 @@ class MainApplication : Application(), Configuration.Provider {
             whenApplicationStateReady(null) { restoreVpnServiceFromSystemEvent(source) }
             return
         }
-        directBootState.markCredentialRestoreComplete()
         if (restoredVpnServiceRequired()) {
             Log.i(TAG, "restoring VPN service after system event=$source")
             startVpnService()
