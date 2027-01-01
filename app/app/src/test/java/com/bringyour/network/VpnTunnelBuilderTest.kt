@@ -328,10 +328,35 @@ class VpnTunnelBuilderTest {
                 assertTrue(mode.name, builder.dnsServers.isEmpty())
                 assertEquals(mode.name, listOf(VpnRoute(ESCAPE_FALLBACK_ADDRESS, 32)), builder.addresses)
                 assertEquals(mode.name, listOf(VpnAddressFamily.IPV4, VpnAddressFamily.IPV6), builder.families)
-                assertTrue(mode.name, builder.allowedPackageNames.isEmpty() && builder.disallowedPackageNames.isEmpty())
                 for (address in localProbesIpv4 + localProbesIpv6 + publicProbesIpv4 + publicProbesIpv6) {
                     assertFalse("${mode.name}, API $apiLevel: $address is captured", builder.captures(address))
                 }
+            }
+        }
+    }
+
+    /**
+     * An interface that is up only to provide has the tunnel owner in it and
+     * no other app. With no app rule every app was in it, and Android does not
+     * let an app in a VPN tie a connection to another network
+     * (Network.bindSocket), as wireless Android Auto needs for the car's
+     * Wi-Fi, with or without a route in the interface.
+     */
+    @Test
+    fun escapeModesHaveNoOtherAppInTheTunnel() {
+        val withAppRules = configuration(
+            connected = false,
+            killSwitch = false,
+            connectRequested = false,
+            includedAppIds = setOf(INCLUDED_APP),
+            excludedAppIds = setOf(EXCLUDED_APP),
+        )
+        assertEquals(VpnPacketFlowMode.ESCAPE, withAppRules.packetFlowMode)
+        for (configuration in escapeModes.map { it.configuration } + withAppRules) {
+            for (apiLevel in apiLevels) {
+                val builder = build(configuration, apiLevel)
+                assertEquals("API $apiLevel", listOf(OWNER), builder.allowedPackageNames)
+                assertTrue("API $apiLevel", builder.disallowedPackageNames.isEmpty())
             }
         }
     }

@@ -11,9 +11,11 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.PowerManager
 import android.util.Base64
 import android.util.Log
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -2136,7 +2138,8 @@ private fun SettingsScreen(
              * bundled release notes (ReleaseNotesSheet) when the app has a note
              * it can read. It is 48 dp tall to touch whether or not it opens
              * anything, so its box stays put when the note loads; the room
-             * above and below its text replaces 4 dp of each spacer around it
+             * above and below its text replaces 4 dp of each spacer around it.
+             * Copy stands in the row, for a report that has to name the version
              */
             val releaseNotesLabel = stringResource(id = R.string.release_notes)
             Row(
@@ -2163,6 +2166,22 @@ private fun SettingsScreen(
                         displayVersion(version),
                         style = MaterialTheme.typography.bodyMedium,
                         color = TextPrimary
+                    )
+                }
+                IconButton(
+                    onClick = {
+                        clipboardManager.setText(AnnotatedString(displayVersion(version)))
+                        // from android 13 the system confirms a copy itself
+                        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+                            Toast.makeText(context, R.string.copied, Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.content_copy),
+                        contentDescription = stringResource(id = R.string.copy),
+                        tint = TextMuted,
+                        modifier = Modifier.width(16.dp)
                     )
                 }
                 if (onOpenReleaseNotes != null) {

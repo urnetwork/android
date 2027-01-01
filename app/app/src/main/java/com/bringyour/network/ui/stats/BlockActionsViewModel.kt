@@ -387,7 +387,7 @@ class BlockActionsViewModel @Inject constructor(
             viewModelScope.launch(ruleEdits) { appVc.setInstalledApps(installedAppList(apps)) }
         } else {
             viewModelScope.launch {
-                val loaded = withContext(Dispatchers.IO) { loadLauncherApps(context) }
+                val loaded = withContext(Dispatchers.IO) { loadRuleApps(context) }
                 setInstalledApps(loaded)
             }
         }

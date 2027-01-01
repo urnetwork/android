@@ -176,6 +176,21 @@ class SystemListenersOffMainWiringTest {
         assertTrue(power, power.contains("if (powerSaveReceiver !== this) return"))
     }
 
+    /**
+     * The process's own receivers too: the screen's register, and the user
+     * unlock's unregister, on the queue. The unlock's registration stays on the
+     * main thread, so the unlock can't come before it (anr-929978bc: the main
+     * thread in IActivityManager.unregisterReceiver at the unlock).
+     */
+    @Test
+    fun theProcessReceiversRegisterOnTheQueue() {
+        val application = normalized(MAIN_APPLICATION)
+        assertQueued(application, "private fun addTunnelLifecycleObservers(")
+        assertQueued(application, "private fun removeUserUnlockReceiver(")
+        val unlock = body(application, "private fun addUserUnlockReceiver(")
+        assertTrue(unlock, unlock.contains("if (userUnlockReceiver !== this) return"))
+    }
+
     /** Battery Saver, the charger and Data Saver are read on the queue, never where the facts are composed. */
     @Test
     fun theirReadsAreMadeOnTheQueue() {
