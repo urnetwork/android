@@ -25,6 +25,8 @@ def localEngineParts = [
         'arm64-v8a': [arch: 'arm64', size: 0L,
                       sha256: '0000000000000000000000000000000000000000000000000000000000000000'],
 ]
+// with another library the phone's graphics chip has to prove itself again
+ext.localEngineLibrarySha256 = localEngineParts['arm64-v8a'].sha256
 
 def localEngineSha256 = { File file ->
     def digest = MessageDigest.getInstance('SHA-256')

@@ -61,6 +61,9 @@ class SidecarHostWiringTest {
         assertTrue(0 <= none && none < build.indexOf("/*build:google*/apply from: 'local-engine.gradle'"))
         val engine = moduleFile("local-engine.gradle").readText()
         assertTrue(engine.contains("ext.localEngineLibrary = 'liblitert-lm.so'"))
+        // the chip proves itself to this very library, and again to another
+        assertTrue(engine.contains("ext.localEngineLibrarySha256 = localEngineParts['arm64-v8a'].sha256"))
+        assertTrue(source("sidecar/SidecarLocalEngine.kt").contains("it.librarySha256 = BuildConfig.LOCAL_ENGINE_SHA256"))
         // our own build, held to its pin before it goes into the app, and nobody else's in its place
         assertFalse(engine.contains("google-ai-edge"))
         val check = engine.lastIndexOf("refuseOther(source)")

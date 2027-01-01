@@ -2,11 +2,13 @@ package com.bringyour.network.sidecar
 
 import android.app.ActivityManager
 import android.content.Context
+import android.os.Build
 import android.util.Log
 import com.bringyour.network.BuildConfig
 import com.bringyour.network.localmodel.LocalModelEngine
 import com.bringyour.network.localmodel.LocalModelService
 import com.bringyour.sdk.Sdk
+import com.bringyour.sdk.SidecarLocalEngineArgs
 import com.bringyour.sdk.SidecarLocalInferenceHost
 import dalvik.system.BaseDexClassLoader
 
@@ -23,7 +25,17 @@ internal fun sidecarLocalEngine(context: Context): SidecarLocalInferenceHost? = 
     // the sdk's own engine only says here what the phone can run; it loads no library before a model
     open = { library, memoryByteCount ->
         LocalModelEngine(
-            Sdk.newSidecarLocalEngine(library, memoryByteCount).capabilities(),
+            Sdk.newSidecarLocalEngineOnGpu(
+                SidecarLocalEngineArgs().also {
+                    it.libraryPath = library
+                    it.librarySha256 = BuildConfig.LOCAL_ENGINE_SHA256
+                    it.memoryByteCount = memoryByteCount
+                    // the sdk has the chip prove itself before it runs a model, and again after each update of the phone,
+                    // which brings its driver
+                    it.gpu = phoneGpu()
+                    it.gpuDriver = Build.FINGERPRINT
+                },
+            ).capabilities(),
             LocalModelService.connect(context, memoryByteCount),
         )
     },
@@ -49,6 +61,12 @@ internal fun <T : Any> localEngineOf(
 private fun phoneMemoryByteCount(context: Context): Long {
     val manager = context.getSystemService(ActivityManager::class.java) ?: return 0
     return ActivityManager.MemoryInfo().also(manager::getMemoryInfo).totalMem
+}
+
+/** The chip that the phone's graphics unit is a part of: no name of that unit is told without opening a window for it. */
+private fun phoneGpu(): String {
+    val model = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) "${Build.SOC_MANUFACTURER} ${Build.SOC_MODEL}" else ""
+    return model.ifBlank { Build.HARDWARE }.ifBlank { "graphics chip" }
 }
 
 private const val TAG = "SidecarLocalEngine"

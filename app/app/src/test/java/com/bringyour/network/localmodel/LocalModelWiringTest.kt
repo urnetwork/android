@@ -29,8 +29,10 @@ class LocalModelWiringTest {
     // the sdk's own engine runs where it is asked to load a model: only the service does
     @Test
     fun theAppsProcessLoadsNoModel() {
-        val makers = sources.walk().filter { it.extension == "kt" && it.readText().contains("Sdk.newSidecarLocalEngine(") }
+        val makers = sources.walk().filter { it.extension == "kt" && it.readText().contains("Sdk.newSidecarLocalEngine") }
         assertEquals(listOf("LocalModelService.kt", "SidecarLocalEngine.kt"), makers.map { it.name }.sorted().toList())
-        assertTrue(File(sources, "sidecar/SidecarLocalEngine.kt").readText().contains("Sdk.newSidecarLocalEngine(library, memoryByteCount).capabilities()"))
+        // the app's own process asks only what the phone can run
+        val asked = File(sources, "sidecar/SidecarLocalEngine.kt").readText().substringAfter("Sdk.newSidecarLocalEngineOnGpu(").substringBefore("LocalModelService.connect(")
+        assertTrue(asked.trimEnd().endsWith(").capabilities(),"))
     }
 }
