@@ -161,7 +161,8 @@ import com.bringyour.network.ui.burner.forwarding.ForwardingUi
 private const val RIGHT_TO_LEFT = "ar-rEG-ldrtl-" + WindowSizes.COMPACT
 private const val LARGEST_FONT_SCALE = 2.0f
 
-private val AT = thisYear(3, 2, 9, 41)
+// 2026-03-02 09:41 UTC
+private const val AT = 1_772_444_460_000L
 
 /**
  * Burner's screens (B1 to B26) drawn from invented mail, as its controllers

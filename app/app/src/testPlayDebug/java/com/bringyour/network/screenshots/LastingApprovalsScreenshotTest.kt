@@ -177,7 +177,7 @@ class LastingApprovalsScreenshotTest : ScreenshotTest() {
     }
 
     private companion object {
-        val AT = thisYear(3, 2, 9, 41)
+        const val AT = 1_772_444_460_000L
         const val DAY = 86_400_000L
         val content = PageRead(KitShown(KitBody.Content), AT)
 
