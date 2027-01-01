@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Zařízení přidáno při obnově</string>
     <string name="approval_kind_recovery_window">Byla zahájena obnova</string>
     <string name="approval_kind_revocation_proposal">Odebrání zařízení čeká na váš podpis</string>
+    <string name="approval_mail_send_one">Odeslat jen tento e-mail</string>
     <string name="approval_more_below">Pokračování níže</string>
     <string name="approval_note_act_done">Zařízení %1$s už přesně tuto akci provedlo (%2$s), než relace pokračovala zde. Pokud ji schválíte, proběhne znovu.</string>
     <string name="approval_note_act_done_similar">Zařízení %1$s už akci tohoto druhu provedlo (%2$s), než relace pokračovala zde. Může jít o tutéž akci. Pokud ji schválíte, může proběhnout dvakrát.</string>

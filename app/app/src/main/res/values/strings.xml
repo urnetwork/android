@@ -608,6 +608,7 @@
     <string name="approval_kind_recovery_unseen">Device added by recovery</string>
     <string name="approval_kind_recovery_window">Recovery started</string>
     <string name="approval_kind_revocation_proposal">Device removal needs your signature</string>
+    <string name="approval_mail_send_one">Send only this one</string>
     <string name="approval_more_below">More below</string>
     <string name="approval_note_act_done">%1$s already did exactly this action (%2$s), before the session went on here. If you approve, it happens again.</string>
     <string name="approval_note_act_done_similar">%1$s already did an action of this kind (%2$s), before the session went on here. This may be the same one. If you approve, it can happen twice.</string>

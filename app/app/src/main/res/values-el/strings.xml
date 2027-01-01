@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Προστέθηκε συσκευή μέσω ανάκτησης</string>
     <string name="approval_kind_recovery_window">Ξεκίνησε ανάκτηση</string>
     <string name="approval_kind_revocation_proposal">Η αφαίρεση συσκευής χρειάζεται την υπογραφή σας</string>
+    <string name="approval_mail_send_one">Αποστολή μόνο αυτού του μηνύματος</string>
     <string name="approval_more_below">Περισσότερα παρακάτω</string>
     <string name="approval_note_act_done">Η συσκευή %1$s έχει ήδη κάνει ακριβώς αυτή την ενέργεια (%2$s), πριν συνεχιστεί η συνεδρία εδώ. Αν την εγκρίνετε, θα γίνει ξανά.</string>
     <string name="approval_note_act_done_similar">Η συσκευή %1$s έχει ήδη κάνει μια ενέργεια αυτού του είδους (%2$s), πριν συνεχιστεί η συνεδρία εδώ. Αυτή μπορεί να είναι η ίδια. Αν την εγκρίνετε, μπορεί να γίνει δύο φορές.</string>

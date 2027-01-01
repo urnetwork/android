@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Gerät durch Wiederherstellung hinzugefügt</string>
     <string name="approval_kind_recovery_window">Wiederherstellung gestartet</string>
     <string name="approval_kind_revocation_proposal">Geräteentfernung braucht deine Signatur</string>
+    <string name="approval_mail_send_one">Nur diese E-Mail senden</string>
     <string name="approval_more_below">Mehr weiter unten</string>
     <string name="approval_note_act_done">%1$s hat genau diese Aktion schon ausgeführt (%2$s), bevor die Sitzung hier weiterging. Wenn du sie freigibst, passiert sie noch einmal.</string>
     <string name="approval_note_act_done_similar">%1$s hat schon eine Aktion dieser Art ausgeführt (%2$s), bevor die Sitzung hier weiterging. Das hier ist vielleicht dieselbe. Wenn du sie freigibst, kann sie zweimal passieren.</string>

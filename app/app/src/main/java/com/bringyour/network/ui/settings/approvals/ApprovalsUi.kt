@@ -117,6 +117,7 @@ internal data class ApprovalDetail(
     val canRevoke: Boolean = false,
     // revoking it signs the device's app out of URnetwork too
     val signOutHintId: String = "",
+    val mailSession: Boolean = false,
 ) {
     /** A device that waits to be let in, whose request has a page of its own. */
     val refusedOnItsPage: Boolean get() = kindId == Sdk.SidecarApprovalKindAdmission && approvalId.isNotEmpty() && deviceId.isNotEmpty()
@@ -132,7 +133,7 @@ internal data class ApprovalDetail(
      * a time they chose makes it another request, though each makes another version. Neither does the mark that nobody waits any more.
      */
     val asked: String
-        get() = listOf(key, kindId, actionId, deviceName, memberId, claimedDeviceName, claimedMemberEmail, claimedMemberMine, invited, invitedEmail, givesRoleId, inTeam, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices, access?.asked, agent)
+        get() = listOf(key, kindId, actionId, mailSession, deviceName, memberId, claimedDeviceName, claimedMemberEmail, claimedMemberMine, invited, invitedEmail, givesRoleId, inTeam, safetyNumber, text, useCount, template, page, events.map { it.copy(on = true) }, devices, access?.asked, agent)
             .joinToString("\n")
 }
 
@@ -236,6 +237,7 @@ private fun approvalDetail(detail: SidecarApprovalDetail) = ApprovalDetail(
     asksCompare = detail.asksCompare,
     compared = detail.compared,
     // a reason keeps Approve away, one that this build has no words for too
+    mailSession = detail.mailSession,
     offersApprove = detail.offersApprove && detail.reasons.len() == 0L,
     canApprove = detail.canApprove && detail.reasons.len() == 0L,
     canDeny = detail.canDeny,

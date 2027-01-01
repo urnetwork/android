@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Kurtarmayla cihaz eklendi</string>
     <string name="approval_kind_recovery_window">Kurtarma başladı</string>
     <string name="approval_kind_revocation_proposal">Cihaz kaldırma imzanızı gerektiriyor</string>
+    <string name="approval_mail_send_one">Yalnızca bu e-postayı gönder</string>
     <string name="approval_more_below">Devamı aşağıda</string>
     <string name="approval_note_act_done">%1$s cihazı, oturum burada devam etmeden önce tam olarak bu işlemi yaptı (%2$s). Onaylarsanız yeniden gerçekleşir.</string>
     <string name="approval_note_act_done_similar">%1$s cihazı, oturum burada devam etmeden önce bu türden bir işlem yaptı (%2$s). Bu, aynı işlem olabilir. Onaylarsanız iki kez gerçekleşebilir.</string>

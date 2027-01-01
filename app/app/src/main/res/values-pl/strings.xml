@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Urządzenie dodane przez odzyskiwanie</string>
     <string name="approval_kind_recovery_window">Rozpoczęto odzyskiwanie</string>
     <string name="approval_kind_revocation_proposal">Usunięcie urządzenia wymaga Twojego podpisu</string>
+    <string name="approval_mail_send_one">Wyślij tylko ten e-mail</string>
     <string name="approval_more_below">Więcej poniżej</string>
     <string name="approval_note_act_done">Urządzenie %1$s już wykonało dokładnie tę czynność (%2$s), zanim sesja była kontynuowana tutaj. Jeśli ją zatwierdzisz, zostanie wykonana ponownie.</string>
     <string name="approval_note_act_done_similar">Urządzenie %1$s już wykonało czynność tego rodzaju (%2$s), zanim sesja była kontynuowana tutaj. To może być ta sama czynność. Jeśli ją zatwierdzisz, może zostać wykonana dwa razy.</string>

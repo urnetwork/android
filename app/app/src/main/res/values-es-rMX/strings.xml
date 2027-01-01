@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Dispositivo añadido por recuperación</string>
     <string name="approval_kind_recovery_window">Se inició la recuperación</string>
     <string name="approval_kind_revocation_proposal">Quitar un dispositivo requiere tu firma</string>
+    <string name="approval_mail_send_one">Enviar solo este correo</string>
     <string name="approval_more_below">Hay más abajo</string>
     <string name="approval_note_act_done">%1$s ya hizo exactamente esta acción (%2$s), antes de que la sesión continuara aquí. Si la apruebas, ocurrirá otra vez.</string>
     <string name="approval_note_act_done_similar">%1$s ya hizo una acción de este tipo (%2$s), antes de que la sesión continuara aquí. Puede que esta sea la misma. Si la apruebas, puede ocurrir dos veces.</string>

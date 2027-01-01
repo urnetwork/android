@@ -62,7 +62,7 @@ class ApprovalRetiredTest {
     private fun card(outcome: String = "") = show {
         BotApprovalCard(
             BotApproval("b", version = 1, text = "publish notes", canApprove = true, canDeny = true, retired = true, outcome = outcome),
-            onDecide = { decided += if (it) Sdk.SidecarDecisionApprove else Sdk.SidecarDecisionDeny },
+            onDecide = { decided += it },
         )
     }
 

@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Kifaa kimeongezwa kupitia urejeshaji</string>
     <string name="approval_kind_recovery_window">Urejeshaji umeanza</string>
     <string name="approval_kind_revocation_proposal">Kuondoa kifaa kunahitaji saini yako</string>
+    <string name="approval_mail_send_one">Tuma barua pepe hii pekee</string>
     <string name="approval_more_below">Kuna zaidi hapa chini</string>
     <string name="approval_note_act_done">Kifaa %1$s tayari kilifanya kitendo hiki hasa (%2$s), kabla ya kipindi kuendelea hapa. Ukiidhinisha, kitafanyika tena.</string>
     <string name="approval_note_act_done_similar">Kifaa %1$s tayari kilifanya kitendo cha aina hii (%2$s), kabla ya kipindi kuendelea hapa. Huenda hiki ndicho kitendo kile kile. Ukiidhinisha, kinaweza kufanyika mara mbili.</string>

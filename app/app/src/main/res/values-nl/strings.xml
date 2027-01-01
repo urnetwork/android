@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Apparaat toegevoegd via herstel</string>
     <string name="approval_kind_recovery_window">Herstel gestart</string>
     <string name="approval_kind_revocation_proposal">Verwijderen van apparaat vraagt je handtekening</string>
+    <string name="approval_mail_send_one">Alleen deze e-mail versturen</string>
     <string name="approval_more_below">Meer hieronder</string>
     <string name="approval_note_act_done">%1$s heeft precies deze actie al uitgevoerd (%2$s), voordat de sessie hier verderging. Als je goedkeurt, gebeurt het nog een keer.</string>
     <string name="approval_note_act_done_similar">%1$s heeft al een actie van deze soort uitgevoerd (%2$s), voordat de sessie hier verderging. Dit is misschien dezelfde. Als je goedkeurt, kan het twee keer gebeuren.</string>

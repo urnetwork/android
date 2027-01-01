@@ -94,7 +94,7 @@ class KitAskedTest : ScreenshotTest() {
     private fun card(room: Dp = 320.dp, canDeny: Boolean = true) = compose.setContent {
         URNetworkTheme {
             CompositionLocalProvider(LocalKitCardRoom provides room) {
-                BotApprovalCard(BotApproval("a1", version = 1, text = text, canApprove = true, canDeny = canDeny)) { decided += if (it) "approve" else "deny" }
+                BotApprovalCard(BotApproval("a1", version = 1, text = text, canApprove = true, canDeny = canDeny)) { decided += it }
             }
         }
     }

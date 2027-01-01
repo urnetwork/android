@@ -40,7 +40,7 @@ internal interface BotAgentsActions {
     fun dismissSendOutcome() = Unit
 
     // on the very request that was shown
-    fun decide(approval: BotApproval, approve: Boolean) = Unit
+    fun decide(approval: BotApproval, decision: String) = Unit
     fun retryApprovals() = Unit
 
     // what a run would send although its review failed (T71), as it was shown
@@ -100,8 +100,8 @@ class BotAgentsViewModel @Inject constructor(host: SidecarHost, access: SidecarS
         override fun send() = controller?.send() ?: Unit
         override fun dismissSendOutcome() = controller?.dismissSendOutcome() ?: Unit
 
-        override fun decide(approval: BotApproval, approve: Boolean) =
-            approvals.controller?.decide(approval.key, approval.version, if (approve) "approve" else "deny") ?: Unit
+        override fun decide(approval: BotApproval, decision: String) =
+            approvals.controller?.decide(approval.key, approval.version, decision) ?: Unit
 
         override fun retryApprovals() = approvals.controller?.retry() ?: Unit
         override fun send(delivery: String, revision: Long) = deliveries.controller?.send(delivery, revision) ?: Unit

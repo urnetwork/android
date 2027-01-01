@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">通过恢复添加了设备</string>
     <string name="approval_kind_recovery_window">恢复已开始</string>
     <string name="approval_kind_revocation_proposal">移除设备需要你的签名</string>
+    <string name="approval_mail_send_one">仅发送这封邮件</string>
     <string name="approval_more_below">下方还有内容</string>
     <string name="approval_note_act_done">在会话转到这里继续之前，%1$s 已执行过完全相同的操作（%2$s）。如果你批准，它会再次发生。</string>
     <string name="approval_note_act_done_similar">在会话转到这里继续之前，%1$s 已执行过此类操作（%2$s）。这可能是同一项操作。如果你批准，它可能会发生两次。</string>

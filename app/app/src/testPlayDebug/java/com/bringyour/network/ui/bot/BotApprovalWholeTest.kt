@@ -127,10 +127,10 @@ class BotApprovalWholeTest {
 
     @Test
     fun theFeedShowsTheWholeActionBesideApprove() {
-        val decided = mutableListOf<Triple<String, Long, Boolean>>()
+        val decided = mutableListOf<Triple<String, Long, String>>()
         val actions = object : BotAgentsActions {
-            override fun decide(approval: BotApproval, approve: Boolean) {
-                decided += Triple(approval.key, approval.version, approve)
+            override fun decide(approval: BotApproval, decision: String) {
+                decided += Triple(approval.key, approval.version, decision)
             }
         }
         val approval = mutableStateOf(BotApproval("p1", version = 3, text = action, tainted = true, canApprove = true, canDeny = true))
@@ -156,13 +156,41 @@ class BotApprovalWholeTest {
         compose.onNodeWithText("Approve").performScrollTo().assertIsEnabled()
             .performSemanticsAction(SemanticsActions.OnClick)
         // the very request that was shown, once: while it is on its way there is nothing to tap
-        assertEquals(listOf(Triple("p1", 3L, true)), decided)
+        assertEquals(listOf(Triple("p1", 3L, "approve")), decided)
         compose.runOnIdle { approval.value = approval.value.copy(deciding = true) }
         compose.onNodeWithText("Approve").assertIsNotEnabled()
         compose.onNodeWithText("Deny").assertIsNotEnabled()
         compose.runOnIdle { approval.value = approval.value.copy(deciding = false, canApprove = false, offersApprove = false, canDeny = false) }
         compose.onNodeWithText("Approve").assertDoesNotExist()
         compose.onNodeWithText("This can be answered on another device", substring = true).assertExists()
+    }
+
+    @Test
+    fun sendAndSendOnlyThisOneMakeDifferentDecisions() {
+        val decided = mutableListOf<String>()
+        val mail = mutableStateOf(
+            BotApproval(
+                "p2", version = 1, text = "To a member", actionId = "mail_send", offersApprove = true,
+                canApprove = true, mailSession = true, canDeny = true,
+            ),
+        )
+        compose.setContent {
+            URNetworkTheme {
+                Column(Modifier.verticalScroll(rememberScrollState())) { BotApprovalCard(mail.value, onDecide = { decided += it }) }
+            }
+        }
+        for (label in listOf("Send only this one", "Send", "Deny")) {
+            compose.onNodeWithText(label).performScrollTo().assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
+        }
+        assertEquals(listOf("approve", "approve_session", "deny"), decided)
+        compose.runOnIdle { mail.value = mail.value.copy(canApprove = false) }
+        compose.onNodeWithText("Send").assertIsNotEnabled()
+        compose.onNodeWithText("Send only this one").assertIsNotEnabled()
+        compose.onNodeWithText("Deny").assertIsEnabled()
+        compose.runOnIdle { mail.value = mail.value.copy(version = 2, mailSession = false, canApprove = true) }
+        compose.onNodeWithText("Send").assertDoesNotExist()
+        compose.onNodeWithText("Send only this one").assertDoesNotExist()
+        compose.onNodeWithText("Approve").assertIsEnabled()
     }
 
     @Test

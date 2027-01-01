@@ -186,6 +186,7 @@ internal fun KitAttention(
     menuLabel: String = title,
     refuse: KitAction? = null,
     asks: Boolean = refuse != null,
+    once: KitAction? = null,
     details: (@Composable () -> Unit)? = null,
     request: String = "",
 ) {
@@ -208,7 +209,16 @@ internal fun KitAttention(
         val taken = if (read) actions else actions.map { if (asks || it.agrees) it.copy(enabled = false) else it }
         val accept = taken.singleOrNull()
         val offered = listOfNotNull(refuse) + taken
-        if (refuse != null && accept != null) KitDecision(refuse, accept) else if (offered.isNotEmpty()) KitActions(offered, menuLabel)
+        if (once != null && accept != null) {
+            Column {
+                KitDecision(once.copy(enabled = read && once.enabled), accept)
+                if (refuse != null) KitButton(refuse, KitWeight.Secondary, fill = true)
+            }
+        } else if (refuse != null && accept != null) {
+            KitDecision(refuse, accept)
+        } else if (offered.isNotEmpty()) {
+            KitActions(offered, menuLabel)
+        }
     }
 }
 

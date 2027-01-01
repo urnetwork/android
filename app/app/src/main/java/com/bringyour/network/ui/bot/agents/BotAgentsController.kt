@@ -391,6 +391,7 @@ internal data class BotApproval(
     // whether it can be approved as it stands, and whether this device takes a yes at all, as while a file wasn't seen yet
     val canApprove: Boolean = false,
     val offersApprove: Boolean = canApprove,
+    val mailSession: Boolean = false,
     val canDeny: Boolean = false,
     // nobody waits for it any more, as after its run ended
     val retired: Boolean = false,
@@ -450,6 +451,7 @@ internal class SdkBotApprovalsController(
             tainted = approval.tainted,
             canApprove = detail.canApprove,
             offersApprove = detail.offersApprove,
+            mailSession = detail.mailSession,
             canDeny = detail.canDeny,
             retired = detail.retired,
             deciding = approval.decidingId.isNotEmpty(),

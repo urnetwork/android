@@ -607,6 +607,7 @@
     <string name="approval_kind_recovery_unseen">Устройство добавлено при восстановлении</string>
     <string name="approval_kind_recovery_window">Начато восстановление</string>
     <string name="approval_kind_revocation_proposal">Удаление устройства требует вашей подписи</string>
+    <string name="approval_mail_send_one">Отправить только это письмо</string>
     <string name="approval_more_below">Продолжение ниже</string>
     <string name="approval_note_act_done">Устройство %1$s уже выполнило именно это действие (%2$s), прежде чем сеанс продолжился здесь. Если одобрить его, оно произойдёт снова.</string>
     <string name="approval_note_act_done_similar">Устройство %1$s уже выполнило действие такого рода (%2$s), прежде чем сеанс продолжился здесь. Возможно, это то же самое действие. Если одобрить его, оно может произойти дважды.</string>
