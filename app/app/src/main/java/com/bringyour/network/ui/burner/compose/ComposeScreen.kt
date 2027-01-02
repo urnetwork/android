@@ -48,6 +48,7 @@ import com.bringyour.network.R
 import com.bringyour.network.sidecar.SidecarHost
 import com.bringyour.network.sidecar.SidecarHostState
 import com.bringyour.network.sidecar.SidecarSdkAccess
+import com.bringyour.network.ui.burner.ToApprovals
 import com.bringyour.network.ui.burner.allowed.AllowDomainAct
 import com.bringyour.network.ui.burner.allowed.AllowDomainSheet
 import com.bringyour.network.ui.burner.allowed.MailAllowedUi
@@ -620,7 +621,10 @@ private fun ColumnScope.SentFoot(sent: ComposeSent, actions: ComposeActions, onB
 private fun SendLines(ui: ComposeUi, actions: ComposeActions) {
     when {
         ui.onApproval -> SendWords(stringResource(R.string.waiting_for_approval), KitTone.Caution, stringResource(R.string.burner_approval_sends))
-        ui.waiting -> SendWords(stringResource(R.string.burner_waiting), KitTone.Caution, stringResource(R.string.burner_waiting_line))
+        ui.waiting -> {
+            SendWords(stringResource(R.string.waiting_for_approval), KitTone.Caution, stringResource(R.string.burner_waiting_line))
+            ToApprovals()
+        }
         ui.again -> {
             // that this try sent nothing is sure here
             if (ui.refused) RefusedWords(ui, actions)

@@ -1738,7 +1738,6 @@
     <string name="bridge_enclave_stop_title">هل تريد إيقاف هذه البيئة المعزولة؟</string>
     <string name="bridge_enclave_stopped">متوقفة</string>
     <string name="bridge_enclave_tier">مستوى خصوصية هذا البائع متوقف. اختر بائعًا آخر، أو شغّل المستوى من جديد.</string>
-    <string name="bridge_enclave_waits">ينتظر موافقتك على جهاز آخر من أجهزتك.</string>
     <string name="bridge_endpoints">نقاط النهاية</string>
     <string name="bridge_field_full">هذه القائمة ممتلئة.</string>
     <string name="bridge_field_held">موجود في القائمة بالفعل.</string>
@@ -2495,7 +2494,6 @@
     <string name="burner_unflag">إزالة العلامة</string>
     <string name="burner_unread_mark">غير مقروءة</string>
     <string name="burner_unreadable">بعض البريد هنا لا يمكن قراءته على هذا الجهاز.</string>
-    <string name="burner_waiting">في انتظار الموافقة على جهاز آخر</string>
     <string name="burner_waiting_address_line">لم يُنشأ العنوان بعد. بعد الموافقة هناك، أعد المحاولة.</string>
     <string name="burner_waiting_line">لم يُرسل شيء بعد. بعد الموافقة هناك، أعد الإرسال.</string>
     <string name="burner_write">اكتب رسالتك</string>

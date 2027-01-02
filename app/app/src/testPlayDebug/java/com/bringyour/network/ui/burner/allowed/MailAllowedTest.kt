@@ -135,7 +135,7 @@ class MailAllowedTest {
         showMessage()
         yes().assertIsNotEnabled()
         compose.runOnIdle { allowing = allowing.copy(ui = MailAllowedUi(empty, shown = shown.copy(task = MailTask(Sdk.SidecarMailTaskWaiting)))) }
-        assertEquals(1, count(R.string.burner_waiting))
+        assertEquals(1, count(R.string.waiting_for_approval))
         yes().assertIsEnabled().performClick()
         // the days stay the ones that were approved
         assertEquals(listOf("allow post.example 30"), asked)

@@ -397,6 +397,9 @@ private fun readWords(
  */
 internal val LocalSignedOutStorage = compositionLocalOf<(() -> Unit)?> { null }
 
+/** Opens Pending approvals, where this device decides what waits for the person. Null outside the main screen. */
+internal val LocalPendingApprovals = compositionLocalOf<(() -> Unit)?> { null }
+
 /** Opens the page that adds a way to sign in to this account. Null outside the main screen, which has that page. */
 internal val LocalAddSignIn = compositionLocalOf<(() -> Unit)?> { null }
 

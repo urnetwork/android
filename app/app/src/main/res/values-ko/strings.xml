@@ -1738,7 +1738,6 @@
     <string name="bridge_enclave_stop_title">이 엔클레이브를 중지할까요?</string>
     <string name="bridge_enclave_stopped">중지됨</string>
     <string name="bridge_enclave_tier">이 판매자의 개인정보 보호 등급이 꺼져 있습니다. 다른 판매자를 선택하거나 등급을 다시 켜세요.</string>
-    <string name="bridge_enclave_waits">다른 내 기기에서 승인하기를 기다리고 있습니다.</string>
     <string name="bridge_endpoints">엔드포인트</string>
     <string name="bridge_field_full">이 목록이 가득 찼습니다.</string>
     <string name="bridge_field_held">이미 목록에 있습니다.</string>
@@ -2495,7 +2494,6 @@
     <string name="burner_unflag">플래그 해제</string>
     <string name="burner_unread_mark">읽지 않음</string>
     <string name="burner_unreadable">이 기기에서 읽을 수 없는 메일이 있습니다.</string>
-    <string name="burner_waiting">다른 기기의 승인을 기다리는 중</string>
     <string name="burner_waiting_address_line">주소가 아직 생성되지 않았습니다. 그 기기에서 승인한 후 다시 시도하세요.</string>
     <string name="burner_waiting_line">아직 아무것도 보내지 않았습니다. 그 기기에서 승인한 뒤 다시 보내세요.</string>
     <string name="burner_write">메시지를 입력하세요</string>

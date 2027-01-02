@@ -1738,7 +1738,6 @@
     <string name="bridge_enclave_stop_title">Deze enclave stoppen?</string>
     <string name="bridge_enclave_stopped">Gestopt</string>
     <string name="bridge_enclave_tier">Het privacyniveau van deze verkoper staat uit. Kies een andere verkoper of zet het niveau weer aan.</string>
-    <string name="bridge_enclave_waits">Wacht op je goedkeuring op een ander apparaat van jou.</string>
     <string name="bridge_endpoints">Eindpunten</string>
     <string name="bridge_field_full">Deze lijst is vol.</string>
     <string name="bridge_field_held">Staat al in de lijst.</string>
@@ -2495,7 +2494,6 @@
     <string name="burner_unflag">Markering verwijderen</string>
     <string name="burner_unread_mark">Ongelezen</string>
     <string name="burner_unreadable">Sommige mail is op dit apparaat niet te lezen.</string>
-    <string name="burner_waiting">Wacht op goedkeuring op een ander apparaat</string>
     <string name="burner_waiting_address_line">Het adres is nog niet aangemaakt. Probeer het opnieuw nadat je het daar hebt goedgekeurd.</string>
     <string name="burner_waiting_line">Er is nog niets verzonden. Verzend het opnieuw nadat je het daar hebt goedgekeurd.</string>
     <string name="burner_write">Schrijf je bericht</string>

@@ -77,7 +77,7 @@ class BotAgentAddressTest {
         inQuestion(R.string.create).performClick()
         assertEquals(listOf("create"), said)
         show(ui.copy(task = MailTask(Sdk.SidecarMailTaskWaiting), taskKind = Sdk.SidecarAgentMailAddressTaskCreate))
-        text(R.string.burner_waiting).assertExists()
+        text(R.string.waiting_for_approval).assertExists()
     }
 
     @Test

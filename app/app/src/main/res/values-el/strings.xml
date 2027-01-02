@@ -1738,7 +1738,6 @@
     <string name="bridge_enclave_stop_title">Διακοπή αυτού του θύλακα;</string>
     <string name="bridge_enclave_stopped">Σταματημένος</string>
     <string name="bridge_enclave_tier">Το επίπεδο απορρήτου αυτού του πωλητή είναι ανενεργό. Επιλέξτε άλλον πωλητή ή ενεργοποιήστε ξανά το επίπεδο.</string>
-    <string name="bridge_enclave_waits">Περιμένει την έγκρισή σας σε άλλη συσκευή σας.</string>
     <string name="bridge_endpoints">Τελικά σημεία</string>
     <string name="bridge_field_full">Αυτή η λίστα είναι πλήρης.</string>
     <string name="bridge_field_held">Υπάρχει ήδη στη λίστα.</string>
@@ -2495,7 +2494,6 @@
     <string name="burner_unflag">Αφαίρεση σημαίας</string>
     <string name="burner_unread_mark">Μη αναγνωσμένο</string>
     <string name="burner_unreadable">Κάποια αλληλογραφία δεν διαβάζεται σε αυτή τη συσκευή.</string>
-    <string name="burner_waiting">Αναμονή έγκρισης σε άλλη συσκευή</string>
     <string name="burner_waiting_address_line">Η διεύθυνση δεν έχει δημιουργηθεί ακόμη. Αφού την εγκρίνετε εκεί, δοκιμάστε ξανά.</string>
     <string name="burner_waiting_line">Δεν στάλθηκε τίποτα ακόμη. Αφού το εγκρίνετε εκεί, στείλτε το ξανά.</string>
     <string name="burner_write">Γράψτε το μήνυμά σας</string>

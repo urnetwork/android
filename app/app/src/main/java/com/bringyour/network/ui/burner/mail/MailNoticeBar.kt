@@ -132,7 +132,7 @@ internal fun reportWords(stateId: String): Int? = when (stateId) {
 @StringRes
 internal fun noticeWords(notice: MailNotice): Int? = when (notice.state) {
     Sdk.SidecarMailNoticeFailed -> if (notice.undoes) R.string.burner_undo_failed else R.string.burner_change_failed
-    Sdk.SidecarMailNoticeWaiting -> R.string.burner_waiting
+    Sdk.SidecarMailNoticeWaiting -> R.string.waiting_for_approval
     else -> when (notice.change) {
         Sdk.SidecarMailChangeArchive -> R.string.burner_done_archived
         Sdk.SidecarMailChangeToInbox -> R.string.burner_done_inbox

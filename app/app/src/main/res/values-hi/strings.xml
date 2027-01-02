@@ -1738,7 +1738,6 @@
     <string name="bridge_enclave_stop_title">यह एन्क्लेव रोकें?</string>
     <string name="bridge_enclave_stopped">रुका हुआ है</string>
     <string name="bridge_enclave_tier">इस विक्रेता का निजता स्तर बंद है। कोई दूसरा विक्रेता चुनें या उस स्तर को फिर से चालू करें।</string>
-    <string name="bridge_enclave_waits">आपके किसी दूसरे डिवाइस पर आपकी स्वीकृति का इंतज़ार है।</string>
     <string name="bridge_endpoints">एंडपॉइंट</string>
     <string name="bridge_field_full">यह सूची भर गई है।</string>
     <string name="bridge_field_held">यह पहले से सूची में है।</string>
@@ -2495,7 +2494,6 @@
     <string name="burner_unflag">फ़्लैग हटाएँ</string>
     <string name="burner_unread_mark">अपठित</string>
     <string name="burner_unreadable">यहाँ का कुछ मेल इस डिवाइस पर नहीं पढ़ा जा सकता।</string>
-    <string name="burner_waiting">दूसरे डिवाइस पर मंज़ूरी का इंतज़ार है</string>
     <string name="burner_waiting_address_line">पता अभी नहीं बना है। वहाँ मंज़ूरी देने के बाद फिर से कोशिश करें।</string>
     <string name="burner_waiting_line">अभी कुछ नहीं भेजा गया। वहाँ मंज़ूरी देने के बाद इसे फिर से भेजें।</string>
     <string name="burner_write">अपना संदेश लिखें</string>

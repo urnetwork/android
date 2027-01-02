@@ -259,6 +259,7 @@ import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitTabMark
 import com.bringyour.network.ui.kit.LocalAddSignIn
 import com.bringyour.network.ui.kit.LocalLostKeys
+import com.bringyour.network.ui.kit.LocalPendingApprovals
 import com.bringyour.network.ui.kit.LocalRestoreExport
 import com.bringyour.network.ui.kit.LocalSetUp
 import com.bringyour.network.ui.kit.LocalSignedOutStorage
@@ -742,6 +743,9 @@ private fun MainNavHostContent(
     val keepsSignedOutStorage by mainNavViewModel.signedOutStorage.collectAsState()
     val signedOutStorage: (() -> Unit)? =
         if (sidecarShell && keepsSignedOutStorage) ({ navController.navigate(Route.Storage) { launchSingleTop = true } }) else null
+
+    val openPendingApprovals: (() -> Unit)? =
+        if (sidecarShell) ({ navController.navigate(Route.PendingApprovals) { launchSingleTop = true } }) else null
 
     // the feedback survey: its own tab, or a page of Settings once the
     // conversation took the tab (Q-UI-16)
@@ -1561,7 +1565,7 @@ private fun MainNavHostContent(
                             val computeBarPlace = computeBar?.let { bar ->
                                 ComputeBarPlace(bar) { navController.navigate(Route.ComputeBalance) { launchSingleTop = true } }
                             }
-                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalSellsBiggerPlan provides sellsBiggerPlan, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout, LocalDeviceClockSaid provides (deviceClock != null), LocalSignedOutStorage provides signedOutStorage) {
+                            CompositionLocalProvider(LocalGuestPaidSignOut provides guestPaidSignOut, LocalComputeBar provides computeBarPlace, LocalSellsBiggerPlan provides sellsBiggerPlan, LocalAddSignIn provides addSignIn, LocalSetUp provides setUp, LocalWaiting provides waiting, LocalRestoreExport provides restoreExport, LocalLostKeys provides lostKeys, LocalTeamPlan provides teamPlan, LocalSignOutLinks provides signOutLinks, LocalTakeout provides openTakeout, LocalDeviceClockSaid provides (deviceClock != null), LocalSignedOutStorage provides signedOutStorage, LocalPendingApprovals provides openPendingApprovals) {
                             SignOutQuestionHost()
                             MainNavContent(
                                 settingsViewModel = settingsViewModel,

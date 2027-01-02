@@ -1738,7 +1738,6 @@
     <string name="bridge_enclave_stop_title">¿Detener este enclave?</string>
     <string name="bridge_enclave_stopped">Detenido</string>
     <string name="bridge_enclave_tier">El nivel de privacidad de este vendedor está desactivado. Elige otro vendedor o vuelve a activar el nivel.</string>
-    <string name="bridge_enclave_waits">Espera tu aprobación en otro de tus dispositivos.</string>
     <string name="bridge_endpoints">Puntos de conexión</string>
     <string name="bridge_field_full">Esta lista está llena.</string>
     <string name="bridge_field_held">Ya está en la lista.</string>
@@ -2495,7 +2494,6 @@
     <string name="burner_unflag">Quitar marca</string>
     <string name="burner_unread_mark">Sin leer</string>
     <string name="burner_unreadable">Parte del correo no se puede leer en este dispositivo.</string>
-    <string name="burner_waiting">A la espera de aprobación en otro dispositivo</string>
     <string name="burner_waiting_address_line">La dirección aún no se ha creado. Cuando la apruebes allí, inténtalo de nuevo.</string>
     <string name="burner_waiting_line">Todavía no se envió nada. Cuando lo apruebes allí, envíalo de nuevo.</string>
     <string name="burner_write">Escribe tu mensaje</string>

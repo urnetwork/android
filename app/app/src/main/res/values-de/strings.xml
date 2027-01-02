@@ -1738,7 +1738,6 @@
     <string name="bridge_enclave_stop_title">Diese Enklave anhalten?</string>
     <string name="bridge_enclave_stopped">Gestoppt</string>
     <string name="bridge_enclave_tier">Die Datenschutzstufe dieses Anbieters ist ausgeschaltet. Wähle einen anderen Anbieter oder schalte die Stufe wieder ein.</string>
-    <string name="bridge_enclave_waits">Wartet auf deine Genehmigung auf einem anderen deiner Geräte.</string>
     <string name="bridge_endpoints">Endpunkte</string>
     <string name="bridge_field_full">Diese Liste ist voll.</string>
     <string name="bridge_field_held">Steht schon in der Liste.</string>
@@ -2495,7 +2494,6 @@
     <string name="burner_unflag">Markierung entfernen</string>
     <string name="burner_unread_mark">Ungelesen</string>
     <string name="burner_unreadable">Einige E-Mails können auf diesem Gerät nicht gelesen werden.</string>
-    <string name="burner_waiting">Wartet auf Genehmigung auf einem anderen Gerät</string>
     <string name="burner_waiting_address_line">Die Adresse ist noch nicht erstellt. Versuch es erneut, sobald du sie dort genehmigt hast.</string>
     <string name="burner_waiting_line">Es wurde noch nichts gesendet. Sende erneut, sobald du es dort genehmigt hast.</string>
     <string name="burner_write">Schreib deine Nachricht</string>

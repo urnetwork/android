@@ -1738,7 +1738,6 @@
     <string name="bridge_enclave_stop_title">Usimamishe enclave hii?</string>
     <string name="bridge_enclave_stopped">Imesimamishwa</string>
     <string name="bridge_enclave_tier">Kiwango cha faragha cha muuzaji huyu kimezimwa. Chagua muuzaji mwingine, au washa kiwango hicho tena.</string>
-    <string name="bridge_enclave_waits">Inasubiri idhini yako kwenye kifaa chako kingine.</string>
     <string name="bridge_endpoints">Ncha za mawasiliano</string>
     <string name="bridge_field_full">Orodha hii imejaa.</string>
     <string name="bridge_field_held">Tayari iko kwenye orodha.</string>
@@ -2495,7 +2494,6 @@
     <string name="burner_unflag">Ondoa bendera</string>
     <string name="burner_unread_mark">Haijasomwa</string>
     <string name="burner_unreadable">Baadhi ya barua haziwezi kusomwa kwenye kifaa hiki.</string>
-    <string name="burner_waiting">Inasubiri idhini kwenye kifaa kingine</string>
     <string name="burner_waiting_address_line">Anwani bado haijaundwa. Baada ya kuiidhinisha kule, jaribu tena.</string>
     <string name="burner_waiting_line">Hakuna kilichotumwa bado. Ukishaidhinisha huko, tuma tena.</string>
     <string name="burner_write">Andika ujumbe wako</string>

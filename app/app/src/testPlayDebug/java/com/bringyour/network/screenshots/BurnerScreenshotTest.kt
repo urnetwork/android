@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -142,6 +143,7 @@ import com.bringyour.network.ui.kit.KitShown
 import com.bringyour.network.ui.kit.KitSpace
 import com.bringyour.network.ui.kit.KitStale
 import com.bringyour.network.ui.kit.KitWindow
+import com.bringyour.network.ui.kit.LocalPendingApprovals
 import com.bringyour.network.ui.kit.PageRead
 import com.bringyour.network.ui.shell.TopLevelTabs
 import com.bringyour.network.ui.theme.DarkURColors
@@ -210,7 +212,9 @@ class BurnerScreenshotTest : ScreenshotTest() {
 
     // the approval makes no address by itself, and the page says so
     @Test @Config(qualifiers = WindowSizes.COMPACT)
-    fun addressWaits() = window("burner-home-address-waits-compact") { FirstRun(Sdk.SidecarAddressResultWaiting) }
+    fun addressWaits() = window("burner-home-address-waits-compact") {
+        CompositionLocalProvider(LocalPendingApprovals provides {}) { FirstRun(Sdk.SidecarAddressResultWaiting) }
+    }
 
     // the network's own policy leaves mail out: there is nothing to press
     @Test @Config(qualifiers = WindowSizes.COMPACT)
@@ -627,7 +631,9 @@ class BurnerScreenshotTest : ScreenshotTest() {
     // the approval sends nothing by itself, and the message says so
     @Test @Config(qualifiers = WindowSizes.COMPACT)
     fun composeWaits() = window("burner-compose-waits-compact") {
-        Compose(draft.copy(locked = true, waiting = true, canSend = true, canEdit = true, canDiscard = true))
+        CompositionLocalProvider(LocalPendingApprovals provides {}) {
+            Compose(draft.copy(locked = true, waiting = true, canSend = true, canEdit = true, canDiscard = true))
+        }
     }
 
     /** With "Send when approved" on, the approval sends it. */

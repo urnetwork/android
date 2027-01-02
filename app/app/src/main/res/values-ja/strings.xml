@@ -1738,7 +1738,6 @@
     <string name="bridge_enclave_stop_title">このエンクレーブを停止しますか？</string>
     <string name="bridge_enclave_stopped">停止中</string>
     <string name="bridge_enclave_tier">この販売者のプライバシー階層はオフです。別の販売者を選ぶか、その階層をもう一度オンにしてください。</string>
-    <string name="bridge_enclave_waits">ほかのお使いのデバイスでの承認を待っています。</string>
     <string name="bridge_endpoints">エンドポイント</string>
     <string name="bridge_field_full">このリストはいっぱいです。</string>
     <string name="bridge_field_held">すでにリストにあります。</string>
@@ -2495,7 +2494,6 @@
     <string name="burner_unflag">フラグを外す</string>
     <string name="burner_unread_mark">未読</string>
     <string name="burner_unreadable">この端末では読めないメールがあります。</string>
-    <string name="burner_waiting">ほかのデバイスでの承認待ちです</string>
     <string name="burner_waiting_address_line">アドレスはまだ作成されていません。そちらで承認してから、もう一度お試しください。</string>
     <string name="burner_waiting_line">まだ何も送信されていません。そのデバイスで承認してから、もう一度送信してください。</string>
     <string name="burner_write">メッセージを入力</string>
